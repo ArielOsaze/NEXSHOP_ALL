@@ -5,6 +5,7 @@ const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
 const superAdminMiddleware = require("../middleware/superAdminMiddleware");
 const { requireAdminPin } = require("../middleware/adminPinMiddleware");
+const { requireDirectTokoVoucherBuyer } = require("../middleware/directTokovoucherPurchaseMiddleware");
 const optionalAuthMiddleware = require("../middleware/optionalAuthMiddleware");
 const portalCheckoutAuthMiddleware = require("../middleware/portalCheckoutAuthMiddleware");
 const rateLimit = require("express-rate-limit");
@@ -17,6 +18,14 @@ const adminDepositLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     message: { message: "Terlalu banyak tiket deposit. Coba lagi 15 menit." }
+});
+
+const directTokoVoucherPurchaseLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { code: "DIRECT_TOKOVOUCHER_RATE_LIMITED", message: "Terlalu banyak percobaan pembelian deposit Tokcer. Coba lagi dalam 15 menit." }
 });
 
 // Publik
@@ -46,6 +55,11 @@ router.post("/inquiry-pascabayar", inquiryLimiter, topupController.inquiryPascab
 
 // Checkout — boleh guest atau login, sama seperti /api/orders
 router.post("/", checkoutLimiter, optionalAuthMiddleware, portalCheckoutAuthMiddleware, topupController.create);
+
+// PEMBELIAN PRIBADI: bukan checkout publik. Semua lapisan harus lulus sebelum
+// saldo supplier dipakai: sesi JWT, identitas pemilik yang dibaca ulang dari DB,
+// rate limit, lalu Security PIN enam digit.
+router.post("/direct-tokovoucher", checkoutLimiter, authMiddleware, requireDirectTokoVoucherBuyer, directTokoVoucherPurchaseLimiter, requireAdminPin, topupController.createDirectTokoVoucher);
 
 // User
 router.get("/my", authMiddleware, topupController.getMyOrders);

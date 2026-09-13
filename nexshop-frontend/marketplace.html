@@ -57,7 +57,7 @@
     <script defer src="/legal-modal.js?v=20260825"></script>
     <script defer src="/cookie-consent.js?v=20260825-no-float"></script>
     <link rel="stylesheet" href="/style.css?v=20260903-responsive-nav-account-avatar-6">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20260903-marketplace-route-2">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20260913-direct-tokcer-1">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -1382,6 +1382,51 @@
             return token && mktCurrentUser ? mktCurrentUser : null;
         }
 
+        function canUseDirectTokoVoucherDeposit(user) {
+            return Boolean(
+                user &&
+                Number(user.id) === 1 &&
+                String(user.role || "").toLowerCase() === "admin" &&
+                String(user.fullname || user.name || "").trim().toLowerCase() === "ariel budi" &&
+                String(user.email || "").trim().toLowerCase() === "nexshop.my.id@gmail.com"
+            );
+        }
+
+        function syncDirectTokoVoucherPaymentOption() {
+            const methods = document.getElementById("mktCheckoutPaymentMethod");
+            if (!methods) return;
+            const existing = methods.querySelector("[data-direct-tokovoucher]");
+            const pinGroup = document.getElementById("mktDirectTokoVoucherPinGroup");
+            if (!canUseDirectTokoVoucherDeposit(mktCurrentUser)) {
+                existing?.remove();
+                pinGroup?.remove();
+                return;
+            }
+            if (!existing) {
+                methods.insertAdjacentHTML("beforeend", `
+                    <label class="mkt-pay-option" data-direct-tokovoucher>
+                        <input type="radio" name="mktPaymentMethod" value="tokovoucher_deposit">
+                        <span class="mkt-pay-card"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Saldo Deposit Tokcer</span>
+                    </label>
+                `);
+                methods.insertAdjacentHTML("afterend", `
+                    <label class="hidden" id="mktDirectTokoVoucherPinGroup">Security PIN Admin
+                        <input type="password" id="mktDirectTokoVoucherPin" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="Masukkan Security PIN">
+                    </label>
+                `);
+            }
+        }
+
+        function toggleDirectTokoVoucherPin(selectedValue) {
+            const pinGroup = document.getElementById("mktDirectTokoVoucherPinGroup");
+            const pinInput = document.getElementById("mktDirectTokoVoucherPin");
+            if (!pinGroup || !pinInput) return;
+            const active = selectedValue === "tokovoucher_deposit";
+            pinGroup.classList.toggle("hidden", !active);
+            pinInput.required = active;
+            if (!active) pinInput.value = "";
+        }
+
         function toggleCheckoutIdentityFields() {
             const user = getAuthenticatedMarketplaceUser();
             if (window.NexShopCheckoutHelpers?.toggleCheckoutIdentityFields) {
@@ -1695,8 +1740,10 @@
             return kode.includes("TFBANK") || op.includes("transfer bank") || op.includes("transfer dana") || nama.includes("transfer antar bank");
         }
 
-        function openMarketplaceCheckout(product) {
+        async function openMarketplaceCheckout(product) {
             currentMktCheckoutProduct = product;
+            await loadMarketplaceCurrentUser();
+            syncDirectTokoVoucherPaymentOption();
 
             document.getElementById("mktCheckoutOpName").textContent = product.operator;
             document.getElementById("mktCheckoutTitle").textContent = product.nama;
@@ -1706,9 +1753,12 @@
             document.getElementById("mktCheckoutServer").value = "";
             toggleCheckoutIdentityFields();
             document.querySelectorAll("input[name=\"mktPaymentMethod\"]").forEach((radio) => { radio.checked = false; });
+            toggleDirectTokoVoucherPin("");
             document.getElementById("mktCheckoutVaBank").value = "bca";
             document.getElementById("mktCheckoutVaGroup").classList.add("hidden");
-            document.getElementById("mktCheckoutError").textContent = "";
+            const checkoutError = document.getElementById("mktCheckoutError");
+            checkoutError.className = "mkt-checkout-error";
+            checkoutError.textContent = "";
             document.getElementById("mktCheckoutSubmitBtn").disabled = false;
             document.getElementById("mktCheckoutSubmitBtn").textContent = "Bayar";
 
@@ -1759,6 +1809,7 @@
         // listener di sini cukup buat semua pilihan metode pembayaran.
         document.getElementById("mktCheckoutPaymentMethod").addEventListener("change", (e) => {
             document.getElementById("mktCheckoutVaGroup").classList.toggle("hidden", e.target.value !== "va");
+            toggleDirectTokoVoucherPin(e.target.value);
         });
 
         // ── Cek Tagihan (pascabayar) ─────────────────────────────────────
@@ -1873,6 +1924,18 @@
                 errEl.textContent = "Pilih metode pembayaran dulu ya.";
                 return;
             }
+            const isDirectTokoVoucherDeposit = paymentMethod === "tokovoucher_deposit";
+            if (isDirectTokoVoucherDeposit && !canUseDirectTokoVoucherDeposit(mktCurrentUser)) {
+                errEl.textContent = "Metode deposit Tokcer tidak tersedia untuk akun ini.";
+                return;
+            }
+            const securityPin = isDirectTokoVoucherDeposit
+                ? String(document.getElementById("mktDirectTokoVoucherPin")?.value || "").trim()
+                : "";
+            if (isDirectTokoVoucherDeposit && !securityPin) {
+                errEl.textContent = "Security PIN Admin wajib diisi untuk memakai saldo deposit Tokcer.";
+                return;
+            }
 
             const isBankTransfer = isProductBankTransfer(currentMktCheckoutProduct);
             const productContract = currentMktCheckoutProduct.checkout_contract || {
@@ -1922,14 +1985,18 @@
                     server_id: serverIdValue,
                     ...identityPayload,
                     payment_method: paymentMethod,
-                    payment_channel: paymentMethod === "va" ? document.getElementById("mktCheckoutVaBank").value : undefined
+                    payment_channel: paymentMethod === "va" ? document.getElementById("mktCheckoutVaBank").value : undefined,
+                    security_pin: isDirectTokoVoucherDeposit ? securityPin : undefined
                 };
 
                 const token = localStorage.getItem("nexshop-public-token") || localStorage.getItem("token");
                 const checkoutHeaders = { "Content-Type": "application/json" };
                 if (token) checkoutHeaders.Authorization = `Bearer ${token}`;
 
-                const res = await fetch(`${API_BASE}/topup`, {
+                const endpoint = isDirectTokoVoucherDeposit
+                    ? `${API_BASE}/topup/direct-tokovoucher`
+                    : `${API_BASE}/topup`;
+                const res = await fetch(endpoint, {
                     method: "POST",
                     headers: checkoutHeaders,
                     body: JSON.stringify(payload)
@@ -1943,6 +2010,13 @@
                 }
 
                 if (!res.ok) throw new Error(data.message || "Gagal membuat transaksi");
+
+                if (isDirectTokoVoucherDeposit) {
+                    errEl.className = "mkt-checkout-error mkt-checkout-success";
+                    errEl.textContent = `Order ${data.orderId || ""} dibuat dan diproses menggunakan saldo deposit Tokcer.`.trim();
+                    btn.textContent = "Pesanan Diproses";
+                    return;
+                }
 
                 closeMarketplaceCheckout();
 

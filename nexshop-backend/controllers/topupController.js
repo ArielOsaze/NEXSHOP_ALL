@@ -5,6 +5,7 @@ const catalogService = require("../services/catalogService");
 const { getCatalogIndex, halamanGrup, urutkanMarketplaceOperators, urutkanPopuler, urutkanPencarian, slugifyCatalogName, invalidateCatalogIndex } = require("../services/catalogIndexService");
 const webhookRelay = require("../services/webhookRelayService");
 const { recordDirectTokoVoucherHistory } = require("../services/tokovoucherDirectHistoryService");
+const { buildDirectTokoVoucherOrder } = require("../services/directTokovoucherPurchaseService");
 const { createRedirectPayment, checkTransactionStatus, createDirectPayment, isDirectPaymentMethod } = require("../config/ipaymu");
 
 const { checkNickname } = require("../config/apigames");
@@ -2068,6 +2069,104 @@ exports.create = async (req, res) => {
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Server Error" });
+    }
+};
+
+// ===========================================================
+// PEMBELIAN PRIBADI VIA SALDO DEPOSIT TOKOVOUCHER
+// Endpoint ini diproteksi berlapis pada route: JWT, identitas admin
+// terverifikasi dari DB, limiter, dan Security PIN. Tidak ada iPaymu,
+// promo, wallet NexShop, atau data pembayaran dari browser di jalur ini.
+// ===========================================================
+exports.createDirectTokoVoucher = async (req, res) => {
+    const buyer = req.directTokoVoucherBuyer;
+    const kodeProduk = String(req.body?.kode_produk || "").trim();
+    if (!buyer || !kodeProduk) {
+        return res.status(400).json({ message: "Produk wajib dipilih." });
+    }
+
+    try {
+        const checkoutProfile = await getCheckoutIdentity(buyer.id);
+        if (checkoutProfile.error === "PHONE_ONBOARDING_REQUIRED") {
+            return res.status(403).json({ code: "PHONE_ONBOARDING_REQUIRED", message: "Verifikasi nomor WhatsApp akun terlebih dahulu sebelum membeli." });
+        }
+        if (checkoutProfile.error || !checkoutProfile.identity) {
+            return res.status(401).json({ message: "Identitas akun tidak dapat diverifikasi." });
+        }
+
+        const { data: product, error: productError } = await supabase
+            .from("topup_products")
+            .select("nama, kode_produk, harga_beli, butuh_server_id, kategori, source_category_name, source_jenis_name, source_format_form, source_requires_server_id, source_operator_name")
+            .eq("kode_produk", kodeProduk)
+            .eq("is_active", true)
+            .maybeSingle();
+        if (productError || !product) {
+            return res.status(404).json({ message: "Produk topup tidak ditemukan atau tidak aktif." });
+        }
+
+        const productContract = getProductContract(product);
+        if (productContract.review_required) {
+            return res.status(409).json({
+                code: "PRODUCT_CONTRACT_REVIEW_REQUIRED",
+                message: "Produk ini belum memiliki kontrak field supplier yang tervalidasi admin."
+            });
+        }
+
+        let supplierInput;
+        try {
+            supplierInput = buildSupplierTransactionInput(productContract, {
+                kode_produk: product.kode_produk,
+                tujuan: req.body?.tujuan,
+                recipient_phone: checkoutProfile.identity.phone,
+                server_id: req.body?.server_id
+            });
+        } catch (contractError) {
+            return res.status(400).json({ code: "PRODUCT_INPUT_INVALID", message: contractError.message });
+        }
+
+        const pendingOrder = await cariCheckoutTopupPending(supabase, buyer.id, product.kode_produk);
+        if (pendingOrder) {
+            return res.status(409).json(responsCheckoutPending(pendingOrder, product.nama));
+        }
+
+        const orderId = "TP" + crypto.randomBytes(12).toString("hex").toUpperCase();
+        const order = buildDirectTokoVoucherOrder({
+            orderId,
+            user: {
+                id: buyer.id,
+                email: checkoutProfile.identity.email,
+                phone_normalized: checkoutProfile.identity.phone
+            },
+            product,
+            target: {
+                tujuan: supplierInput.tujuan,
+                server_id: supplierInput.server_id || null,
+                target_kind: productContract.target.kind
+            }
+        });
+
+        const { error: insertError } = await supabase.from("topup_orders").insert([order]);
+        if (insertError) {
+            console.log("Gagal mencatat pembelian deposit Tokcer:", insertError.message);
+            return res.status(500).json({ message: "Gagal mencatat pesanan pembelian deposit Tokcer." });
+        }
+
+        await fulfillOrder(order);
+        const { data: persistedOrder } = await supabase
+            .from("topup_orders")
+            .select("id, status, tv_trx_id, tv_message")
+            .eq("id", orderId)
+            .maybeSingle();
+
+        return res.status(201).json({
+            message: "Pesanan memakai saldo deposit TokoVoucher telah dikirim untuk diproses.",
+            order_id: orderId,
+            status: persistedOrder?.status || "processing",
+            payment_method: "tokovoucher_deposit"
+        });
+    } catch (error) {
+        console.log("Pembelian deposit Tokcer gagal:", error.message);
+        return res.status(500).json({ message: "Gagal memproses pembelian dengan saldo deposit TokoVoucher." });
     }
 };
 

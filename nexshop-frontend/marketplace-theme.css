@@ -2652,6 +2652,10 @@ i[class*="fa-"] {
     margin: 0;
 }
 
+.mkt-checkout-error.mkt-checkout-success {
+    color: #4ade80;
+}
+
 /* ── Cek Tagihan (pascabayar) ────────────────────────────────── */
 .mkt-spin {
     animation: mkt-rotate 1s linear infinite;
