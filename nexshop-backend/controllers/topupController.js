@@ -4,6 +4,7 @@ const tokovoucher = require("../config/tokovoucher");
 const catalogService = require("../services/catalogService");
 const { getCatalogIndex, halamanGrup, urutkanMarketplaceOperators, urutkanPopuler, urutkanPencarian, slugifyCatalogName, invalidateCatalogIndex } = require("../services/catalogIndexService");
 const webhookRelay = require("../services/webhookRelayService");
+const { recordDirectTokoVoucherHistory } = require("../services/tokovoucherDirectHistoryService");
 const { createRedirectPayment, checkTransactionStatus, createDirectPayment, isDirectPaymentMethod } = require("../config/ipaymu");
 
 const { checkNickname } = require("../config/apigames");
@@ -2658,10 +2659,16 @@ exports.handleTokoVoucherWebhook = async (req, res) => {
             .catch((err) => console.log("[topup-webhook] relay gagal:", err.message));
 
         if (!existingOrder) {
-            // order gak ketemu (ref_id aneh / order lama yg udah dihapus /
-            // punya toko relay) -- tetep balikin 200 biar TokoVoucher gak
-            // retry-retry terus.
-            return res.status(200).json({ message: "OK (order tidak ditemukan, diabaikan)" });
+            // Callback resmi Tokovoucher yang tidak dibuat lewat checkout
+            // NexShop tetap dicatat sebagai riwayat operasional. Payload provider
+            // tidak memuat identitas customer NexShop maupun tujuan, jadi baris ini
+            // sengaja tidak dikaitkan ke user/wallet/invoice mana pun.
+            const recorded = await recordDirectTokoVoucherHistory(body);
+            return res.status(200).json({
+                message: recorded.created
+                    ? "OK (transaksi Tokovoucher langsung tercatat di riwayat admin)"
+                    : "OK (transaksi Tokovoucher langsung sudah tercatat)"
+            });
         }
 
         await reconcileTopupOrder(existingOrder, body);
