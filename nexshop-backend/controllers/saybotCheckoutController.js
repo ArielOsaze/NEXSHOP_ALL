@@ -35,7 +35,7 @@ exports.entitlement = async (req, res) => {
         }
         const { data: order, error } = await supabase
             .from("orders")
-            .select("id, status, items, recipient_email, paid_at")
+            .select("id, user_id, status, items, recipient_email, paid_at")
             .eq("id", orderId)
             .maybeSingle();
         if (error || !order || String(order.recipient_email || "").trim().toLowerCase() !== emailResult.value) {
@@ -61,12 +61,20 @@ exports.create = async (req, res) => {
     const name = typeof body.recipient_name === "string" ? body.recipient_name.trim().slice(0, 120) : "";
     const emailResult = validateEmail(body.recipient_email);
     const phone = normalizePhoneNumber(String(body.recipient_phone || ""));
+    const authenticatedUserId = String(req.user?.id || "");
+    const authenticatedEmail = String(req.user?.email || "").trim().toLowerCase();
 
+    if (!authenticatedUserId || !authenticatedEmail) {
+        return res.status(401).json({ success: false, message: "Sesi akun tidak valid. Silakan login kembali." });
+    }
     if (!/^[a-z0-9-]{3,80}$/.test(planSlug) || !PAYMENT_METHODS[paymentMethod]) {
         return res.status(400).json({ success: false, message: "Paket atau metode pembayaran tidak valid." });
     }
     if (!name || !emailResult.valid || !phone) {
         return res.status(400).json({ success: false, message: "Nama, email, dan nomor WhatsApp wajib valid." });
+    }
+    if (emailResult.value !== authenticatedEmail) {
+        return res.status(403).json({ success: false, message: "Email checkout harus sama dengan email akun yang sedang login." });
     }
     if (!BACKEND_URL) {
         return res.status(503).json({ success: false, message: "Payment gateway belum dikonfigurasi." });
@@ -85,7 +93,7 @@ exports.create = async (req, res) => {
     const total = plan.priceIdr;
     const { error: insertError } = await supabase.from("orders").insert([{
         id: orderId,
-        user_id: null,
+        user_id: authenticatedUserId,
         recipient_name: name,
         recipient_email: emailResult.value,
         recipient_phone: phone,
