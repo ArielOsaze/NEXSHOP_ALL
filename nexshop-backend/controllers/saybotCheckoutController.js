@@ -26,6 +26,34 @@ async function readPublishedPlan(slug) {
     }
 }
 
+exports.entitlement = async (req, res) => {
+    try {
+        const emailResult = validateEmail(req.query.email);
+        const orderId = typeof req.params.id === "string" ? req.params.id.trim() : "";
+        if (!emailResult.valid || !/^[A-Za-z0-9_-]{4,80}$/.test(orderId)) {
+            return res.status(404).json({ message: "Order tidak ditemukan" });
+        }
+        const { data: order, error } = await supabase
+            .from("orders")
+            .select("id, status, items, recipient_email, paid_at")
+            .eq("id", orderId)
+            .maybeSingle();
+        if (error || !order || String(order.recipient_email || "").trim().toLowerCase() !== emailResult.value) {
+            return res.status(404).json({ message: "Order tidak ditemukan" });
+        }
+        const items = (Array.isArray(order.items) ? order.items : [])
+            .filter((item) => typeof item?.id === "string" && /^saybot:[a-z0-9-]{3,80}$/i.test(item.id))
+            .map((item) => ({
+                slug: item.id.slice("saybot:".length),
+                category: typeof item.category === "string" ? item.category.toUpperCase() : "",
+                quantity: Number.isInteger(item.qty) ? item.qty : (Number.isInteger(item.quantity) ? item.quantity : 1)
+            }));
+        return res.json({ id: order.id, status: order.status, paid_at: order.paid_at, items });
+    } catch {
+        return res.status(500).json({ message: "Server Error" });
+    }
+};
+
 exports.create = async (req, res) => {
     const body = req.body || {};
     const planSlug = typeof body.plan_slug === "string" ? body.plan_slug.trim() : "";

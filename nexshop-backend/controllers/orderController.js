@@ -26,6 +26,28 @@ const IPAYMU_PAYMENT_METHODS = Object.freeze({
 // Isi FRONTEND_URL dan BACKEND_URL di .env (lihat .env.example).
 const FRONTEND_URL = (process.env.FRONTEND_URL || "").replace(/\/$/, "");
 const BACKEND_URL = (process.env.BACKEND_URL || "").replace(/\/$/, "");
+const SAYBOT_LID_CLAIM_URL = (process.env.SAYBOT_LID_CLAIM_URL || `${process.env.SAYBOT_FRONTEND_URL || "https://saybot.nexshop.cloud"}/api/lids/claim`).replace(/\/$/, "");
+
+async function fulfillSaybotLidOrder(order) {
+    const items = Array.isArray(order?.items) ? order.items : [];
+    const isLidOrder = items.some((item) => typeof item?.id === "string" && /^saybot:[a-z0-9-]{3,80}$/i.test(item.id) && String(item.category || "").toUpperCase() === "LID");
+    if (!isLidOrder || !order?.id || !order?.recipient_email) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+        const response = await fetch(SAYBOT_LID_CLAIM_URL, {
+            method: "POST",
+            headers: { "Accept": "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({ orderId: order.id, email: order.recipient_email }),
+            signal: controller.signal
+        });
+        if (!response.ok) console.log(`SayBot LID fulfillment returned HTTP ${response.status} for order ${order.id}`);
+    } catch (error) {
+        console.log(`SayBot LID fulfillment unavailable for order ${order.id}:`, error.name === "AbortError" ? "timeout" : error.message);
+    } finally {
+        clearTimeout(timeout);
+    }
+}
 
 function rupiahLog(n) {
     return "Rp" + Number(n).toLocaleString("id-ID");
@@ -553,10 +575,11 @@ exports.handleNotification = async (req, res) => {
         }
 
         if (!updatedRows || updatedRows.length === 0) {
+            if (status === "paid" && existingOrder.status === "paid") await fulfillSaybotLidOrder(existingOrder);
             return res.status(200).json({ message: "OK (No status transition made)" });
         }
 
-        // catat pemakaian kode promo cuma sekali, pas transisi PERTAMA KALI ke "paid"
+        if (status === "paid") await fulfillSaybotLidOrder(updatedRows[0]);
         if (status === "paid" && existingOrder.promo_code) {
             await incrementUsage(existingOrder.promo_code, existingOrder.recipient_email, orderId);
         }
