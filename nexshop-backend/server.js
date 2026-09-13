@@ -22,6 +22,7 @@ require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const orderRoutes = require("./routes/orderRoutes");
+const saybotRoutes = require("./routes/saybotRoutes");
 const productRoutes = require("./routes/productRoutes");
 const userRoutes = require("./routes/userRoutes");
 const promoRoutes = require("./routes/promoRoutes");
@@ -204,6 +205,7 @@ app.use("/api/seo", seoRoutes);
 app.use("/api/docs", docsRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/saybot", saybotRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/users", userRoutes);
