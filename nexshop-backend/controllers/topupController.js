@@ -46,7 +46,7 @@ const { hitungHargaReseller } = require("../utils/resellerPricing");
 const walletService = require("../services/walletService");
 const { dispatchResellerWebhook } = require("../services/resellerWebhookService");
 const { cariCheckoutTopupPending, responsCheckoutPending } = require("../services/pendingCheckoutService");
-const { getProductContract, buildSupplierTransactionInput, isGameVoucher } = require("../utils/productContract");
+const { getProductContract, buildSupplierTransactionInput, isGameVoucher, isBankTransfer } = require("../utils/productContract");
 const adminOrderActionService = require("../services/adminOrderActionService");
 
 const IPAYMU_PAYMENT_METHODS = Object.freeze({
@@ -1676,7 +1676,7 @@ exports.deleteAllProducts = async (req, res) => {
 // sama seperti checkout produk biasa)
 // ===========================================================
 exports.create = async (req, res) => {
-    let { kode_produk, tujuan, server_id, recipient_email, recipient_phone, promo_code, payment_method, payment_channel } = req.body;
+    let { kode_produk, tujuan, server_id, recipient_email, recipient_phone, promo_code, payment_method, payment_channel, nominal } = req.body;
     const userId = req.user ? req.user.id : null;
 
     if (!kode_produk) {
@@ -1812,6 +1812,17 @@ exports.create = async (req, res) => {
 
         // server_id sudah divalidasi dan dibersihkan melalui productContract di atas.
         // Jangan mengirim server_id kosong ke supplier.
+
+        let transferNominal = 0;
+        if (isBankTransfer(product)) {
+            transferNominal = Number(req.body.nominal);
+            if (!Number.isSafeInteger(transferNominal) || transferNominal < 10000 || transferNominal > 50000000) {
+                return res.status(400).json({ message: "Nominal transfer wajib diisi minimal Rp10.000." });
+            }
+            product.harga_jual += transferNominal;
+            product.harga_beli = (product.harga_beli || 0) + transferNominal;
+            server_id = `${server_id}:${transferNominal}`;
+        }
 
         // Cart topup selalu 1 item (id = kode_produk, biar bisa dipakai admin
         // buat batasi kode promo ke produk topup tertentu lewat kode_produk-nya
@@ -2199,6 +2210,16 @@ exports.validatePromo = async (req, res) => {
             product.harga_jual = hitungMarkupWajar(product.harga_beli || 0, product.kategori, product.source_operator_name);
         }
 
+        let transferNominal = 0;
+        if (isBankTransfer(product)) {
+            transferNominal = Number(req.body.nominal);
+            if (!Number.isSafeInteger(transferNominal) || transferNominal < 10000 || transferNominal > 50000000) {
+                return res.status(400).json({ valid: false, message: "Nominal transfer wajib diisi minimal Rp10.000." });
+            }
+            product.harga_jual += transferNominal;
+            // Di validatePromo, kita tidak perlu memodifikasi server_id karena hanya pengecekan promo
+        }
+
         const cartItems = [{ id: product.kode_produk, price: product.harga_jual, quantity: 1 }];
         const result = await validatePromoCode(code, cartItems, email);
         if (!result.valid) {
@@ -2416,12 +2437,31 @@ exports.getAllOrders = async (req, res) => {
 // nyata ke TokoVoucher supaya diamond benar-benar terkirim
 async function fulfillOrder(order) {
     try {
-        const result = await tokovoucher.createTransaction({
-            refId: order.id,
-            kodeProduk: order.kode_produk,
-            tujuan: order.tujuan,
-            serverId: order.server_id
-        });
+        let result;
+        if (isBankTransfer(order)) {
+            // Nominal transfer diselipkan di dalam server_id dengan format "bank_code:nominal"
+            let actualServerId = order.server_id;
+            let transferNominal = 0;
+            if (actualServerId && actualServerId.includes(":")) {
+                const parts = actualServerId.split(":");
+                actualServerId = parts[0];
+                transferNominal = Number(parts[1]) || 0;
+            }
+
+            result = await tokovoucher.createBankTransfer({
+                refId: order.id,
+                bank: actualServerId,
+                tujuan: order.tujuan,
+                nominal: transferNominal
+            });
+        } else {
+            result = await tokovoucher.createTransaction({
+                refId: order.id,
+                kodeProduk: order.kode_produk,
+                tujuan: order.tujuan,
+                serverId: order.server_id
+            });
+        }
 
         // TokoVoucher mengembalikan status: 0 dan error_msg jika terjadi error final (misal IP tidak diizinkan, saldo habis)
         let finalStatus = "processing";

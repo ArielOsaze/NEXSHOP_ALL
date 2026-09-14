@@ -3315,8 +3315,10 @@ let twState = {
     step: 1,
     products: [],
     needsServerId: false,
+    needsNominal: false,
     userId: "",
     serverId: "",
+    nominal: 0,
     email: "",
     phone: "",
     nickname: null,
@@ -3882,8 +3884,10 @@ async function openGameDetail(kategori, overrideGame = null, returnView = 'grid'
         step: 1,
         products: game.products,
         needsServerId: game.products.some(p => p.butuh_server_id),
+        needsNominal: game.products.some(p => p.kode_produk === "TFBANK"),
         userId: "",
         serverId: "",
+        nominal: 0,
         email: checkoutUser ? checkoutUser.email : "",
         phone: checkoutUser ? toLocalPhoneDisplay(checkoutUser.phone_normalized || checkoutUser.phone) : "",
         nickname: null,
@@ -3913,9 +3917,14 @@ async function openGameDetail(kategori, overrideGame = null, returnView = 'grid'
 
     document.getElementById("twUserId").value = "";
     document.getElementById("twServerId").value = "";
+    const nominalInput = document.getElementById("twNominal");
+    if (nominalInput) nominalInput.value = "";
     toggleCheckoutIdentityFields();
 
     document.getElementById("twServerWrap").classList.toggle("hidden", !twState.needsServerId);
+    const nominalWrap = document.getElementById("twNominalWrap");
+    if (nominalWrap) nominalWrap.classList.toggle("hidden", !twState.needsNominal);
+
     document.getElementById("twAccountResult").className = "tw-account-result hidden";
     document.getElementById("twAccountResult").innerHTML = "";
     document.getElementById("twStep1Error").textContent = "";
@@ -4033,13 +4042,17 @@ document.getElementById("twNextBtn").addEventListener("click", async () => {
         const emailResult = validateCheckoutEmail(emailInput?.value || email);
         if (!emailResult.valid) { errorEl.textContent = emailResult.message; return; }
         const normalizedEmail = emailResult.value;
+        const nominalInput = document.getElementById("twNominal");
+        const nominal = nominalInput ? Number(nominalInput.value) : 0;
         if (!userId) { errorEl.textContent = "User ID wajib diisi"; return; }
         if (twState.needsServerId && !serverId) { errorEl.textContent = "Server ID wajib diisi untuk game ini"; return; }
-        if (!twState.product) { errorEl.textContent = "Pilih nominal top up dulu ya"; return; }
-        if (!/^(0|62)[0-9]{8,14}$/.test(phone)) { errorEl.textContent = "Nomor HP wajib diisi dengan format yang benar (contoh: 08... atau 628...)"; return; }
+        if (twState.needsNominal && (!nominal || nominal < 10000)) { errorEl.textContent = "Nominal transfer wajib diisi minimal 10000"; return; }
+        if (!twState.product) { errorEl.textContent = "Pilih produk top up dulu ya"; return; }
+        if (!/^(0|62)[0-9]{8,14}$/.test(phone.replace(/\D/g, ""))) { errorEl.textContent = "Nomor HP wajib diisi dengan format yang benar (contoh: 08... atau 628...)"; return; }
 
         twState.userId = userId;
         twState.serverId = serverId;
+        twState.nominal = twState.needsNominal ? nominal : 0;
         twState.email = normalizedEmail;
         twState.phone = phone;
         goToTwStep(2);
@@ -4202,19 +4215,22 @@ function renderTopupPaymentGrid() {
                     <span class="text-gray-600 dark:text-gray-300">Saldo NexShop Wallet:</span>
                     <span class="text-brand-indigo dark:text-brand-cyan text-sm font-black">${window.currentUserWallet ? rupiah(window.currentUserWallet.balance) : (localStorage.getItem(PUBLIC_TOKEN_STORAGE_KEY) ? "Memuat..." : "Login untuk cek saldo")}</span>
                 </div>
-                ${window.currentUserWallet && twState.product ? (
-                window.currentUserWallet.balance >= twState.product.harga_jual ? `
+                ${(() => {
+                    if (!window.currentUserWallet || !twState.product) return '';
+                    const transferNominal = twState.needsNominal ? (twState.nominal || 0) : 0;
+                    const requiredBalance = twState.product.harga_jual + transferNominal;
+                    return window.currentUserWallet.balance >= requiredBalance ? `
                         <div class="text-emerald-500 font-semibold mt-1 flex items-center gap-1">
                             <i class="fa-solid fa-circle-check text-xs" aria-hidden="true"></i>
-                            <span>Saldo mencukupi. Sisa setelah transaksi: <strong>${rupiah(window.currentUserWallet.balance - twState.product.harga_jual)}</strong></span>
+                            <span>Saldo mencukupi. Sisa setelah transaksi: <strong>${rupiah(window.currentUserWallet.balance - requiredBalance)}</strong></span>
                         </div>
                     ` : `
                         <div class="text-amber-500 font-bold mt-1.5 flex items-center justify-between">
-                            <span>Saldo kurang ${rupiah(twState.product.harga_jual - window.currentUserWallet.balance)}</span>
+                            <span>Saldo kurang ${rupiah(requiredBalance - window.currentUserWallet.balance)}</span>
                             <button type="button" class="py-1 px-3 bg-brand-indigo hover:bg-indigo-600 text-white rounded-lg font-bold text-xs shadow-sm transition-all" data-csp-onclick="openWalletModal(event)">+ Top Up</button>
                         </div>
-                    `
-            ) : ''}
+                    `;
+                })()}
             </div>
         ` : ''}
         ${method.id === "va" && twState.payment === "va" ? `
@@ -4294,7 +4310,8 @@ function renderTwSummary() {
     const el = document.getElementById("twSummary");
     const p = twState.product;
     const paymentLabel = (PAYMENT_METHODS.find((method) => method.id === twState.payment) || {}).label || "-";
-    const subtotal = p ? p.harga_jual : 0;
+    const transferNominal = twState.needsNominal ? (twState.nominal || 0) : 0;
+    const subtotal = p ? p.harga_jual + transferNominal : 0;
     const discount = twState.promo ? twState.promo.discount : 0;
     const total = Math.max(subtotal - discount, 0);
 
@@ -4430,6 +4447,7 @@ async function submitTopupOrder() {
                 kode_produk: twState.product.kode_produk,
                 tujuan: twState.userId,
                 server_id: twState.serverId || undefined,
+                nominal: twState.needsNominal ? twState.nominal : undefined,
                 ...identityPayload,
                 promo_code: twState.promo ? twState.promo.code : undefined,
                 payment_method: twState.payment,

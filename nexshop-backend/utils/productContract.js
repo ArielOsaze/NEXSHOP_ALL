@@ -171,7 +171,15 @@ function getProductContract(product = {}) {
         placeholder: isBankTransfer(product) ? "Pilih Bank ID" : "Masukkan Server ID"
     };
 
-    return {
+    const nominal_transfer = isBankTransfer(product) ? {
+        kind: "nominal",
+        visible: true,
+        required: true,
+        label: "Nominal Transfer",
+        placeholder: "Masukkan Nominal (min Rp10.000)"
+    } : null;
+
+    const contract = {
         version: CONTRACT_VERSION,
         format_form: formatForm,
         order_category: getProductAdminCategory(product),
@@ -179,6 +187,10 @@ function getProductContract(product = {}) {
         target,
         server_id: server
     };
+
+    if (nominal_transfer) contract.nominal_transfer = nominal_transfer;
+
+    return contract;
 }
 
 function buildSupplierTransactionInput(contract, values = {}) {
@@ -213,5 +225,6 @@ module.exports = {
     getProductAdminCategory,
     buildSupplierTransactionInput,
     isGameProduct,
-    isGameVoucher
+    isGameVoucher,
+    isBankTransfer
 };

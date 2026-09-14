@@ -216,6 +216,23 @@ async function verifyWebhookSignature(headerSignature, refId) {
     return crypto.timingSafeEqual(expectedBuf, receivedBuf);
 }
 
+// POST JSON ke endpoint bank transfer TokoVoucher
+async function createBankTransfer({ refId, bank, tujuan, nominal }) {
+    const { memberCode, secret } = await getCreds();
+    const payload = {
+        member_code: memberCode,
+        ref_id: refId,
+        bank,
+        tujuan,
+        signature: buildRefSignature(memberCode, secret, refId),
+        nominal
+    };
+    const { data } = await api.post(`/v1/transfer/bank`, payload, {
+        headers: { "Content-Type": "application/json" }
+    });
+    return data;
+}
+
 module.exports = {
     checkBalance,
     createDeposit,
@@ -226,6 +243,7 @@ module.exports = {
     getJenisProduk,
     getProdukList,
     createTransaction,
+    createBankTransfer,
     checkStatus,
     inquiryPascabayar,
     verifyWebhookSignature
