@@ -1,0 +1,19 @@
+    # Halaman keamanan akun dari tautan notifikasi login.
+    # Tautan berbentuk /security/<id-pendek>; ID dibaca oleh security-action.js
+    # dari pathname, jadi Nginx cukup menyajikan satu dokumen untuk semua ID.
+    #
+    # DUA JEBakan yang sudah kena dan tidak boleh diulang:
+    #
+    # 1. Regex WAJIB dikutip. nginx memperlakukan `{` sebagai pembuka blok, jadi
+    #    quantifier `{8,64}` tanpa kutip membuat parser memotong regex di situ dan
+    #    `nginx -t` gagal dengan "missing closing parenthesis". Ini bukan masalah
+    #    escaping shell — file-nya benar, nginx-nya yang butuh tanda kutip.
+    #
+    # 2. TIDAK BOLEH ada `location = /security.html { return 301 /security }`.
+    #    Versi sebelumnya memasangnya, sehingga `/security` -> rewrite ke
+    #    /security.html -> 301 balik ke /security -> LOOP TAK BERUJUNG. Hasilnya
+    #    `/security` menjawab 404 (redirect loop dihentikan) padahal
+    #    `/security/<id>` normal. Cukup satu rule yang melayani file-nya, dan
+    #    `.html` tetap bisa diakses langsung seperti halaman lain.
+    location = /security { expires -1; rewrite ^ /security.html break; }
+    location ~ "^/security/([A-Za-z0-9_-]{8,64})$" { expires -1; try_files /security.html =404; }

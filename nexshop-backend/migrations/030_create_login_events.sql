@@ -10,6 +10,17 @@
 --    https://nexshop.cloud/security/<id-pendek> dan token mentah tidak
 --    pernah muncul di pesan/log.
 --
+
+-- CATATAN TIPE (diukur langsung pada database produksi, bukan asumsi):
+--   `public.users.id` bertipe BIGINT, bukan UUID. Sampel: 6, 12, 27.
+--   INSERT dengan user_id = 27 diterima; INSERT dengan string UUID ditolak
+--   Postgres dengan 22P02 "invalid input syntax for type bigint".
+--   Versi awal migrasi ini menulis `user_id UUID REFERENCES public.users(id)`,
+--   dan itu TIDAK PERNAH BISA JALAN: Postgres menolak foreign key antara tipe
+--   yang tidak kompatibel (uuid vs bigint). Tabel yang ada sekarang karena itu
+--   dibuat di luar migrasi ini. Tipe di bawah sudah disesuaikan dengan skema
+--   sebenarnya supaya migrasi ini benar-benar bisa dijalankan di database baru.
+
 -- Migration ini idempotent; aman dijalankan ulang di Supabase SQL Editor.
 
 -- ===========================================================
@@ -17,7 +28,7 @@
 -- ===========================================================
 CREATE TABLE IF NOT EXISTS public.login_events (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID REFERENCES public.users(id) ON DELETE SET NULL,
+    user_id BIGINT REFERENCES public.users(id) ON DELETE SET NULL,
     email TEXT,
     role TEXT,
     login_context TEXT NOT NULL DEFAULT 'user',
@@ -74,7 +85,7 @@ COMMENT ON COLUMN public.login_events.notification_sent IS
 -- ===========================================================
 CREATE TABLE IF NOT EXISTS public.security_action_tokens (
     id TEXT PRIMARY KEY,
-    user_id UUID NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+    user_id BIGINT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
     login_event_id UUID REFERENCES public.login_events(id) ON DELETE SET NULL,
     token_hash TEXT NOT NULL,
     purpose TEXT NOT NULL DEFAULT 'secure_account',
