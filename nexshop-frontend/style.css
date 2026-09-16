@@ -374,6 +374,186 @@ body {
     }
 }
 
+/* ---------- Halaman Keamanan Akun (/security/<id>) ---------- */
+.security-context {
+    margin: 0 0 20px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface-subtle, rgba(255, 255, 255, .04));
+}
+
+/* ---------- Keamanan Akun: riwayat login versi customer ----------
+ *
+ * Versi SEDERHANA dari Login Activity admin. Hanya waktu, perangkat,
+ * lokasi, dan status — tidak ada IP, ISP, ASN, koordinat, atau user agent.
+ * Semua warna memakai token tema yang sudah ada supaya mode terang/gelap
+ * ikut otomatis, dan tidak ada teks yang bergantung pada latar tertentu.
+ */
+.security-activity {
+    display: grid;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.security-loading,
+.security-empty {
+    margin: 0;
+    padding: 18px 4px;
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.security-loading i {
+    margin-right: 6px;
+}
+
+.security-activity-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-subtle, rgba(255, 255, 255, .04));
+}
+
+.security-activity-main {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.security-activity-main strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    /* Perangkat bisa berupa nama panjang; biarkan membungkus, jangan memotong. */
+    overflow-wrap: anywhere;
+}
+
+.security-activity-main span {
+    color: var(--text-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.security-activity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.security-activity-meta time {
+    color: var(--text-dim);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.security-status {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.security-status.is-ok {
+    color: var(--text-success);
+    background: color-mix(in srgb, var(--text-success) 16%, transparent);
+}
+
+.security-status.is-warn {
+    color: var(--text-warning);
+    background: color-mix(in srgb, var(--text-warning) 16%, transparent);
+}
+
+@media (max-width: 560px) {
+    .security-activity-item {
+        align-items: flex-start;
+    }
+
+    .security-activity-meta {
+        margin-left: 0;
+    }
+}
+
+.security-context-title {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+}
+
+.security-context-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+}
+
+.security-context-list > div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+}
+
+.security-context-list dt {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.security-context-list dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.security-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.security-actions .btn-secondary {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.security-actions .btn-secondary:hover {
+    border-color: var(--line-strong, var(--line));
+    background: rgba(255, 255, 255, .04);
+}
+
+.security-actions .btn-primary,
+.security-actions .btn-secondary {
+    min-height: 46px;
+}
+
+@media(max-width:400px) {
+    .security-context-list > div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}
+
 h1,
 h2,
 h3,

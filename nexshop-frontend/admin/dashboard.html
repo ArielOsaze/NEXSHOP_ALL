@@ -112,6 +112,7 @@
             <button type="button" class="sidebar-section-toggle" data-nav-group="settings-approval" aria-expanded="false"><span>Settings &amp; Approval</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="settings-approval">
                 <div class="nav-item"><a class="nav-link" href="#" data-view="settings"><i class="bi bi-gear me-2"></i>Settings Toko</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="loginActivity"><i class="bi bi-shield-lock me-2"></i>Login Activity</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="waApi"><i class="bi bi-whatsapp me-2"></i>WhatsApp API</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="approvals"><i class="bi bi-shield-check me-2"></i>Approval Staff <span class="badge rounded-pill text-bg-danger ms-auto d-none" id="approvalNavCount">0</span></a></div>
             </div>
@@ -3096,8 +3097,103 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
         </div>
     </div>
 </section>
+
+<!-- ===== Login Activity (Security) ===== -->
+<section id="view-loginActivity" class="view-section d-none">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+        <div>
+            <h2><i class="bi bi-shield-lock text-warning me-2"></i>Login Activity</h2>
+            <p class="text-muted mb-0">Riwayat login lengkap untuk audit internal. Notifikasi WhatsApp hanya memuat versi ringkas; semua metadata teknis ada di sini.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <select id="loginActivityRoleFilter" class="form-select form-select-sm" data-csp-style="s0d1f2e3a4b5c6">
+                <option value="dashboard">Dashboard (Admin &amp; Staff)</option>
+                <option value="admin">Admin saja</option>
+                <option value="staff">Staff saja</option>
+                <option value="user">Customer</option>
+                <option value="">Semua</option>
+            </select>
+            <button type="button" class="btn btn-outline-primary btn-sm" id="loginActivityRefreshBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="stats-card h-100">
+                <div class="stats-icon"><i class="bi bi-clock-history text-primary"></i></div>
+                <div class="stats-value mt-2" id="loginStatTotal">—</div>
+                <div class="stats-label text-muted">Total Event</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stats-card h-100">
+                <div class="stats-icon"><i class="bi bi-shield-exclamation text-warning"></i></div>
+                <div class="stats-value mt-2" id="loginStatDashboard">—</div>
+                <div class="stats-label text-muted">Login Dashboard</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stats-card h-100">
+                <div class="stats-icon"><i class="bi bi-phone text-info"></i></div>
+                <div class="stats-value mt-2" id="loginStatNewDevice">—</div>
+                <div class="stats-label text-muted">Perangkat Baru</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stats-card h-100">
+                <div class="stats-icon"><i class="bi bi-whatsapp text-success"></i></div>
+                <div class="stats-value mt-2" id="loginStatNotified">—</div>
+                <div class="stats-label text-muted">Notifikasi Terkirim</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Waktu</th>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Perangkat</th>
+                    <th>Browser</th>
+                    <th>OS</th>
+                    <th>Lokasi</th>
+                    <th>IP</th>
+                    <th>Status</th>
+                    <th>Metode</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody id="loginActivityBody">
+                    <tr><td colspan="11" class="text-center text-muted py-4">Memuat...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
 </div>
 </main>
+</div>
+
+<!-- Login Event Detail Modal -->
+<div class="modal fade" id="loginEventModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-shield-lock me-2"></i>Detail Login</h5>
+                <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <tbody id="loginEventDetailBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- Promo Slide Modal -->
@@ -3574,7 +3670,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25" integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2" crossorigin="anonymous"></script>
-<script src="js/dashboard.js?v=20260831-wa-contact-api-1"></script>
+<script src="js/dashboard.js?v=20260916-login-activity-1"></script>
 <script src="js/editorial.js?v=20260830-news-image-upload-2"></script>
 <script src="js/catalogSync.js?v=20260829-visual-regression-1"></script>
 <script src="js/reseller.js?v=20260829-visual-regression-1"></script>

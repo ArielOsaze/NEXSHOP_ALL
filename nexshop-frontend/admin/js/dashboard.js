@@ -708,6 +708,7 @@ document.querySelectorAll("#sidebarNav .nav-link").forEach(link => {
         if (view === "topSpenders") loadAdminTopSpenders();
         if (view === "reseller" && !resellerLoaded) loadResellerAll();
         if (view === "approvals") loadApprovals();
+        if (view === "loginActivity" && !loginActivityLoaded) { loginActivityLoaded = true; loadLoginActivity(); }
     });
 });
 
@@ -742,6 +743,7 @@ function switchView(view) {
     if (view === "topSpenders") loadAdminTopSpenders();
     if (view === "reseller" && !resellerLoaded) loadResellerAll();
     if (view === "approvals") loadApprovals();
+    if (view === "loginActivity") { loginActivityLoaded = true; loadLoginActivity(); }
 }
 
 function openProductModal() {
@@ -1981,6 +1983,130 @@ async function loadApprovals() {
         body.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">${escapeHtml(error.message)}</td></tr>`;
     }
 }
+
+// ================================
+// Login Activity (Security)
+//
+// Dashboard admin/staff: menampilkan SELURUH metadata audit (termasuk IP
+// mentah, ISP, ASN, koordinat, user agent). Ini kebalikan dari notifikasi
+// WhatsApp yang sengaja ringkas — data teknis tetap ada, hanya tidak
+// dikirim lewat pesan.
+// ================================
+let loginActivityLoaded = false;
+
+function loginActivityStatusBadge(status) {
+    const value = String(status || "").toLowerCase();
+    if (value === "success") return '<span class="badge text-bg-success">Berhasil</span>';
+    if (value === "failed") return '<span class="badge text-bg-danger">Gagal</span>';
+    if (value === "blocked") return '<span class="badge text-bg-warning">Diblokir</span>';
+    return `<span class="badge text-bg-secondary">${escapeHtml(status || "-")}</span>`;
+}
+
+function loginActivityRoleBadge(role) {
+    const value = String(role || "").toLowerCase();
+    if (value === "admin") return '<span class="badge text-bg-danger">Admin</span>';
+    if (value === "staff") return '<span class="badge text-bg-warning">Staff</span>';
+    return '<span class="badge text-bg-light">Customer</span>';
+}
+
+function loginActivityRow(event) {
+    const device = [event.browser, event.os].filter(Boolean).join(" — ") || "-";
+    const location = [event.city, event.country].filter(Boolean).join(", ") || "-";
+    return `<tr>
+        <td class="small text-nowrap">${escapeHtml(new Date(event.created_at).toLocaleString("id-ID"))}</td>
+        <td><strong>${escapeHtml(event.email || "-")}</strong><br><small class="text-muted">ID ${escapeHtml(String(event.user_id ?? "-"))}</small></td>
+        <td>${loginActivityRoleBadge(event.role)}</td>
+        <td class="small">${escapeHtml(event.device_type || "-")}${event.is_new_device ? ' <span class="badge text-bg-info">Baru</span>' : ""}</td>
+        <td class="small">${escapeHtml(event.browser || "-")}</td>
+        <td class="small">${escapeHtml(event.os || "-")}</td>
+        <td class="small">${escapeHtml(location)}${event.is_new_location ? ' <span class="badge text-bg-info">Baru</span>' : ""}</td>
+        <td class="small font-monospace">${escapeHtml(event.ip_masked || "-")}</td>
+        <td>${loginActivityStatusBadge(event.status)}</td>
+        <td class="small">${escapeHtml(event.auth_method || "-")}</td>
+        <td><button class="btn btn-sm btn-outline-secondary" data-csp-onclick="loginActivityDetail('${escapeHtml(String(event.id ?? "").replace(/'/g, ""))}')">Detail</button></td>
+    </tr>`;
+}
+
+async function loadLoginActivity() {
+    const body = document.getElementById("loginActivityBody");
+    if (!body) return;
+    body.innerHTML = '<tr><td colspan="11" class="text-center text-muted py-4"><span class="spinner-border spinner-border-sm me-2"></span>Memuat...</td></tr>';
+
+    const roleFilter = document.getElementById("loginActivityRoleFilter")?.value ?? "dashboard";
+    const params = new URLSearchParams({ limit: "100" });
+    if (roleFilter) params.set("role", roleFilter);
+
+    try {
+        const res = await apiFetch(`/auth/admin/login-activity?${params.toString()}`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || "Gagal memuat riwayat login");
+
+        const events = Array.isArray(data.events) ? data.events : [];
+        loginActivityEvents = events;
+        const summary = data.summary || {};
+        document.getElementById("loginStatTotal").textContent = summary.total ?? events.length;
+        document.getElementById("loginStatDashboard").textContent = summary.dashboardLogins ?? 0;
+        document.getElementById("loginStatNewDevice").textContent = summary.newDevices ?? 0;
+        document.getElementById("loginStatNotified").textContent = summary.notified ?? 0;
+
+        body.innerHTML = events.length
+            ? events.map(loginActivityRow).join("")
+            : '<tr><td colspan="11" class="text-center text-muted py-4">Belum ada event login tercatat.</td></tr>';
+    } catch (error) {
+        if (error.message === "unauthorized") return;
+        body.innerHTML = `<tr><td colspan="11" class="text-center text-danger py-4">${escapeHtml(error.message)}</td></tr>`;
+    }
+}
+
+let loginActivityEvents = [];
+
+// Detail lengkap satu event. Nilai-nilai teknis (ISP, ASN, koordinat, user
+// agent) HANYA muncul di sini — tidak pernah di pesan WhatsApp.
+function loginActivityDetail(eventId) {
+    const event = loginActivityEvents.find((row) => String(row.id) === String(eventId));
+    if (!event) return showToast("Data event login tidak ditemukan.", true);
+
+    const coordinates = Number.isFinite(Number(event.latitude)) && Number.isFinite(Number(event.longitude))
+        ? `${Number(event.latitude)}, ${Number(event.longitude)}`
+        : "-";
+    const rows = [
+        ["Waktu", new Date(event.created_at).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) + " WIB"],
+        ["User", `${event.email || "-"} (ID ${event.user_id ?? "-"})`],
+        ["Role", event.role || "-"],
+        ["Konteks login", event.login_context === "admin" ? "Dashboard admin/staff" : "Web utama"],
+        ["Metode autentikasi", event.auth_method || "-"],
+        ["Status", event.status || "-"],
+        ["Perangkat", event.device_type || "-"],
+        ["Browser", event.browser || "-"],
+        ["OS", event.os || "-"],
+        ["IP (mentah)", event.ip || "-"],
+        ["IP (bertopeng)", event.ip_masked || "-"],
+        ["Kota", event.city || "-"],
+        ["Wilayah", event.region || "-"],
+        ["Negara", [event.country, event.country_code].filter(Boolean).join(" ") || "-"],
+        ["Kode pos", event.postal || "-"],
+        ["Koordinat", coordinates],
+        ["Zona waktu", event.timezone || "-"],
+        ["ISP", event.isp || "-"],
+        ["Organisasi", event.organization || "-"],
+        ["ASN", event.asn || "-"],
+        ["Domain jaringan", event.network_domain || "-"],
+        ["Perangkat baru", event.is_new_device ? "Ya" : "Tidak"],
+        ["Lokasi baru", event.is_new_location ? "Ya" : "Tidak"],
+        ["Tingkat risiko", event.risk_level || "-"],
+        ["Notifikasi WA", event.notification_sent ? `Terkirim (${event.notification_reason || "-"})` : `Tidak dikirim (${event.notification_reason || "-"})`],
+        ["User agent", event.user_agent || "-"]
+    ];
+
+    const body = document.getElementById("loginEventDetailBody");
+    body.innerHTML = rows.map(([label, value]) =>
+        `<tr><th class="text-muted small" style="width:190px">${escapeHtml(label)}</th><td class="small" style="overflow-wrap:anywhere">${escapeHtml(String(value))}</td></tr>`
+    ).join("");
+    new bootstrap.Modal(document.getElementById("loginEventModal")).show();
+}
+
+document.getElementById("loginActivityRefreshBtn")?.addEventListener("click", () => loadLoginActivity());
+document.getElementById("loginActivityRoleFilter")?.addEventListener("change", () => loadLoginActivity());
 
 async function reviewApproval(id, action) {
     if (action === "approve" && !window.confirm("Setujui request ini dan terapkan pengaturan?")) return;

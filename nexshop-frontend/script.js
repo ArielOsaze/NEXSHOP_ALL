@@ -1835,6 +1835,90 @@ document.getElementById("myOrdersBtn").addEventListener("click", () => {
     openTrackModal("mine");
 });
 
+/* ---------- Keamanan Akun (riwayat login customer) ----------
+ *
+ * Versi SEDERHANA, sengaja: hanya waktu, perangkat, lokasi, dan status.
+ * IP, ISP, ASN, koordinat, dan user agent TIDAK dikirim ke browser customer —
+ * itu ada di dashboard admin (Login Activity) untuk audit internal.
+ *
+ * Endpoint: GET /api/auth/login-activity (butuh Bearer token).
+ */
+async function openSecurityActivityModal() {
+    accountDropdown.classList.remove("active");
+    const overlay = document.getElementById("securityOverlay");
+    const body = document.getElementById("securityActivityBody");
+    if (!overlay || !body) return;
+
+    const token = localStorage.getItem(PUBLIC_TOKEN_STORAGE_KEY)
+        || localStorage.getItem("nexshop-public-token")
+        || localStorage.getItem("token");
+
+    openOverlay("securityOverlay");
+
+    if (!token) {
+        body.innerHTML = '<p class="security-empty">Masuk dulu untuk melihat riwayat login akunmu.</p>';
+        return;
+    }
+
+    body.innerHTML = '<p class="security-loading"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Memuat riwayat login...</p>';
+
+    try {
+        const response = await fetch(`${API_BASE}/auth/login-activity?limit=10`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            // Pesan dibedakan per penyebab, karena tindakan yang diperlukan beda:
+            //   401 -> sesi habis, user harus login lagi
+            //   503 -> fitur belum diaktifkan admin (migrasi database), user tidak bisa apa-apa
+            //   lain -> pakai pesan server, terakhir baru pesan umum
+            const fallback = response.status === 401
+                ? "Sesi kamu sudah berakhir. Silakan masuk lagi."
+                : response.status === 503
+                    ? "Riwayat login belum aktif. Hubungi admin NexShop."
+                    : "Riwayat login belum dapat dimuat.";
+            body.innerHTML = `<p class="security-empty">${escapeHtml(data.message || fallback)}</p>`;
+            return;
+        }
+
+        const events = Array.isArray(data.events) ? data.events : [];
+        if (!events.length) {
+            body.innerHTML = '<p class="security-empty">Belum ada riwayat login yang tercatat.</p>';
+            return;
+        }
+
+        body.innerHTML = events.map((event) => {
+            const time = event.time
+                ? new Date(event.time).toLocaleString("id-ID", {
+                    day: "2-digit", month: "short", year: "numeric",
+                    hour: "2-digit", minute: "2-digit"
+                })
+                : "Waktu tidak diketahui";
+            const status = String(event.status || "").toLowerCase();
+            const statusClass = status === "success" ? "is-ok" : "is-warn";
+            const statusLabel = status === "success" ? "Berhasil" : (status === "failed" ? "Gagal" : status || "-");
+            return `<div class="security-activity-item">
+                <div class="security-activity-main">
+                    <strong>${escapeHtml(event.device || "Perangkat tidak dikenal")}</strong>
+                    <span>${escapeHtml(event.location || "Lokasi tidak terdeteksi")}</span>
+                </div>
+                <div class="security-activity-meta">
+                    <span class="security-status ${statusClass}">${escapeHtml(statusLabel)}</span>
+                    <time>${escapeHtml(time)}</time>
+                </div>
+            </div>`;
+        }).join("");
+    } catch (error) {
+        body.innerHTML = '<p class="security-empty">Tidak dapat menghubungi server. Periksa koneksi lalu coba lagi.</p>';
+    }
+}
+
+const accountSecurityBtn = document.getElementById("accountSecurityBtn");
+if (accountSecurityBtn) {
+    accountSecurityBtn.addEventListener("click", openSecurityActivityModal);
+}
+
 /* ---------- Checkout ---------- */
 let appliedPromo = null; // { code, discount }
 let selectedPaymentMethod = null;

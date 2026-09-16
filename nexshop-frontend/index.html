@@ -78,7 +78,7 @@
 <script defer src="/clean-url.js?v=20260825"></script>
 <script defer src="/cookie-consent.js?v=20260825-no-float"></script>
 <script defer src="/product-description.js?v=20260827-speed-seo"></script>
-<link rel="stylesheet" href="/style.css?v=20260904-topup-mobile-four-column-1">
+<link rel="stylesheet" href="/style.css?v=20260916-account-security-1">
 <link rel="stylesheet" href="/tailwind.css?v=20260824-cyan-brand">
 
 <style>
@@ -1074,6 +1074,18 @@ Cek Transaksi
     </div>
 </div>
 
+<!-- Keamanan Akun Modal (Login Activity versi customer) -->
+<div class="overlay" id="securityOverlay">
+    <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle">
+        <button class="modal-close" data-close="securityOverlay" aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <div class="auth-form">
+            <h3 id="securityModalTitle"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Keamanan Akun</h3>
+            <p class="otp-info">Riwayat login terbaru ke akun NexShop kamu. Kalau ada yang tidak kamu kenali, segera ganti password.</p>
+            <div id="securityActivityBody" class="security-activity"></div>
+        </div>
+    </div>
+</div>
+
 <!-- Account Dropdown -->
 <div class="account-dropdown" id="accountDropdown">
     <div class="account-info">
@@ -1089,6 +1101,7 @@ Cek Transaksi
         </div>
     </div>
     <button class="dropdown-item" id="myOrdersBtn">Pesanan Saya</button>
+    <button class="dropdown-item" id="accountSecurityBtn"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Keamanan Akun</button>
     <button class="dropdown-item" id="linkGoogleBtn"><i class="fa-brands fa-google" aria-hidden="true"></i> Hubungkan Google</button>
     <button class="dropdown-item logout" id="logoutBtn">Keluar</button>
 </div>
@@ -1558,6 +1571,6 @@ Cek Transaksi
 <script defer src="/nexbot.js?v=20260904-customer-care-scope-1"></script>
 <script defer src="/auth-security.js?v=20260908-auth-resilience-1"></script>
 <script defer src="/checkout-identity.js?v=20260903-guest-identity-3"></script>
-<script defer src="/script.js?v=20260914-tfbank-nominal-1"></script>
+<script defer src="/script.js?v=20260916-account-security-1"></script>
 </body>
 </html>

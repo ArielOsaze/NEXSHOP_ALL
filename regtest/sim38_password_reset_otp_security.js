@@ -11,6 +11,13 @@ const mailer = fs.readFileSync(path.join(root, "nexshop-backend/config/mailer.js
 const settings = fs.readFileSync(path.join(root, "nexshop-backend/config/settings.js"), "utf8").replace(/\r\n/g, "\n");
 const waService = fs.readFileSync(path.join(root, "nexshop-backend/services/userWhatsAppService.js"), "utf8").replace(/\r\n/g, "\n");
 const migration = fs.readFileSync(path.join(root, "nexshop-backend/migrations/020_harden_otp_and_password_reset.sql"), "utf8").replace(/\r\n/g, "\n");
+// UPDATED for the notification refactor: the login alert no longer mints a reset token at all.
+// It now sends a short-lived /security/<id> action link, and the reset token is created only when
+// the user actually clicks "Amankan Akun" (see securityActionController.consumeSecurityAction).
+// That is strictly safer — the alert no longer carries a credential — so the assertions below
+// check the NEW source of truth instead of the old one.
+const securityAction = fs.readFileSync(path.join(root, "nexshop-backend/services/securityActionService.js"), "utf8").replace(/\r\n/g, "\n");
+const securityActionController = fs.readFileSync(path.join(root, "nexshop-backend/controllers/securityActionController.js"), "utf8").replace(/\r\n/g, "\n");
 
 assert.match(phoneOtp, /const OTP_EXPIRY_MINUTES = 5;/, "OTP WhatsApp harus expired 5 menit");
 assert.match(auth, /passwordResetService/, "Auth harus memakai sumber expiry reset terpusat");
@@ -20,7 +27,15 @@ assert.match(migration, /otp_code = NULL/);
 assert.match(migration, /reset_password_token = NULL/);
 assert.match(migration, /wa_template_otp = regexp_replace/);
 assert.doesNotMatch(loginSecurity, /#\/forgot-password/, "Login alert tidak boleh mengirim link forgot-password generik");
-assert.match(loginSecurity, /createPasswordResetToken/, "Login alert harus membuat token reset unik");
+// CHANGED: the alert must NOT mint or embed a reset token; it mints a SHORT security-action id.
+assert.doesNotMatch(loginSecurity, /createPasswordResetToken/, "Login alert tidak boleh lagi membuat token reset langsung");
+assert.match(loginSecurity, /createSecurityAction/, "Login alert harus membuat token aksi keamanan berumur pendek");
+assert.match(loginSecurity, /buildSecurityActionUrl/, "Login alert harus memakai tautan /security/<id> yang pendek");
+assert.match(securityAction, /createPasswordResetToken|consumeSecurityAction/, "Token reset dibuat saat aksi keamanan dikonsumsi");
+assert.match(securityActionController, /createPasswordResetToken/, "Reset token dibuat di jalur konsumsi aksi keamanan");
+assert.match(securityActionController, /consumeSecurityAction/, "Aksi keamanan harus sekali pakai");
+assert.match(securityAction, /token_hash/, "Token aksi keamanan disimpan sebagai hash, bukan mentah");
+assert.match(securityAction, /expires_at/, "Token aksi keamanan harus punya masa berlaku");
 assert.match(auth, /createPasswordResetToken/);
 assert.match(auth, /sendUserSecurityWhatsApp/);
 assert.match(auth, /phone_normalized/, "Forgot password harus mengambil nomor WhatsApp kanonis");

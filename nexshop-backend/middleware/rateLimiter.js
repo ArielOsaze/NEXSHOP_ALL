@@ -326,4 +326,15 @@ const providerWebhookLimiter = rateLimit({
     message: { message: "Terlalu banyak notifikasi provider." }
 });
 
-module.exports = { resellerLoginLimiter, resellerApiLimiter, resellerApiIpLimiter, resellerWebhookTestLimiter, walletNotificationLimiter, providerWebhookLimiter, publicCatalogLimiter, promoValidationLimiter, checkoutLimiter, loginLimiter, loginAccountLimiter, adminLoginLimiter, registerLimiter, otpVerifyLimiter, otpResendLimiter, forgotPasswordLimiter, forgotPasswordAccountLimiter, resetPasswordLimiter, resellerForgotPasswordLimiter, resellerResetPasswordLimiter, aiChatLimiter, resetLoginLimiter, getBlockedLoginIps, checkNicknameLimiter, inquiryLimiter, resellerApplyLimiter, kycUploadLimiter, resellerTwoFactorVerifyLimiter };
+// Tautan keamanan memakai ID pendek (~96 bit), jadi brute-force praktis tidak
+// mungkin — tetapi endpoint-nya tetap perlu batas supaya tidak dipakai
+// menghabiskan koneksi database. Juga melindungi endpoint riwayat login.
+const securityActionLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 60,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { message: "Terlalu banyak permintaan tautan keamanan. Coba lagi beberapa menit." }
+});
+
+module.exports = { resellerLoginLimiter, resellerApiLimiter, resellerApiIpLimiter, resellerWebhookTestLimiter, walletNotificationLimiter, providerWebhookLimiter, publicCatalogLimiter, promoValidationLimiter, checkoutLimiter, loginLimiter, loginAccountLimiter, adminLoginLimiter, registerLimiter, otpVerifyLimiter, otpResendLimiter, forgotPasswordLimiter, forgotPasswordAccountLimiter, resetPasswordLimiter, resellerForgotPasswordLimiter, resellerResetPasswordLimiter, aiChatLimiter, resetLoginLimiter, getBlockedLoginIps, checkNicknameLimiter, inquiryLimiter, resellerApplyLimiter, kycUploadLimiter, resellerTwoFactorVerifyLimiter, securityActionLimiter };

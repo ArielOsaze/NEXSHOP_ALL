@@ -593,7 +593,9 @@ exports.login = async (req, res) => {
         await clearPersistentFailedLogin(user.id);
         const session = issueUserSession(user);
         res.json({ message: "Login berhasil", ...session });
-        sendLoginSecurityNotification(user, req, { loginContext }).catch((notificationError) => {
+        // Notifikasi keamanan: template admin/staff vs user dipilih di service
+        // berdasarkan role DATABASE (bukan route atau login_context browser).
+        sendLoginSecurityNotification(user, req, { loginContext, authMethod: "password" }).catch((notificationError) => {
             console.log("Login security notification gagal:", notificationError.message);
         });
     } catch (error) {
@@ -791,7 +793,7 @@ exports.googleCallback = async (req, res) => {
         const session = issueUserSession(outcome.user);
         const googleLoginContext = /^\/admin(?:\/|$)/i.test(returnPath) ? "admin" : "user";
         if (state.action === "login") {
-            sendLoginSecurityNotification(outcome.user, req, { loginContext: googleLoginContext }).catch((notificationError) => {
+            sendLoginSecurityNotification(outcome.user, req, { loginContext: googleLoginContext, authMethod: "google" }).catch((notificationError) => {
                 console.log("Login security notification Google gagal:", notificationError.message);
             });
         }
@@ -846,6 +848,124 @@ exports.unlockLoginIp = async (req, res) => {
         res.status(500).json({ message: "Gagal membuka blokir" });
     }
 };
+
+// ===========================================================
+// LOGIN ACTIVITY
+//
+// Dua bentuk sengaja dipisah karena kebutuhannya beda:
+//
+// 1) getOwnLoginActivity  -> halaman "Akun > Keamanan" milik user sendiri.
+//    HANYA menampilkan versi sederhana: waktu, perangkat, lokasi, status.
+//    Tidak ada IP, ISP, ASN, koordinat, atau user agent.
+//
+// 2) getAdminLoginActivity -> dashboard admin/staff. Menampilkan kolom
+//    audit lengkap (termasuk IP mentah, ISP, ASN, koordinat, user agent)
+//    karena ini alat investigasi internal.
+// ===========================================================
+
+// ===========================================================
+// Deteksi tabel yang belum dibuat (migration belum dijalankan).
+//
+// Pola yang sudah dipakai fitur lain di repo ini: jawab 503 dengan
+// kode yang bisa dibaca UI, bukan 500 generik. Tanpa ini, admin
+// yang membuka Login Activity sebelum migration 030 dijalankan
+// hanya melihat "terjadi kesalahan" dan tidak tahu harus apa.
+// ===========================================================
+function isMissingTableError(error) {
+    const code = String(error?.code || "");
+    const message = String(error?.message || "");
+    // Postgres: 42P01 = undefined_table, PGRST205 = tabel tidak ada di skema PostgREST.
+    return code === "42P01" || code === "PGRST205"
+        || /does not exist|schema cache|relation .* does not exist/i.test(message);
+}
+
+function loginActivityUnavailable(res, error) {
+    if (isMissingTableError(error)) {
+        return res.status(503).json({
+            code: "LOGIN_ACTIVITY_NOT_SETUP",
+            message: "Riwayat login belum di-setup di database (tabel login_events belum ada). Jalankan migrations/030_create_login_events.sql."
+        });
+    }
+    return res.status(500).json({ message: "Riwayat login belum dapat dibaca." });
+}
+
+const LOGIN_ACTIVITY_SELECT_SIMPLE = "created_at, browser, os, device_type, city, country, status, auth_method, login_context, risk_level";
+
+exports.getOwnLoginActivity = async (req, res) => {
+    if (!req.user?.id) return res.status(401).json({ message: "Token tidak valid" });
+    const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+
+    try {
+        const { data, error } = await supabase
+            .from("login_events")
+            .select(LOGIN_ACTIVITY_SELECT_SIMPLE)
+            .eq("user_id", req.user.id)
+            .order("created_at", { ascending: false })
+            .limit(limit);
+
+        if (error) {
+            console.log("getOwnLoginActivity:", error.message);
+            return loginActivityUnavailable(res, error);
+        }
+
+        return res.json({
+            events: (data || []).map((row) => ({
+                time: row.created_at,
+                device: [row.browser, row.os].filter(Boolean).join(" — ") || "Perangkat tidak dikenal",
+                deviceType: row.device_type || null,
+                location: [row.city, row.country].filter(Boolean).join(", ") || "Tidak terdeteksi",
+                status: row.status,
+                authMethod: row.auth_method,
+                riskLevel: row.risk_level
+            }))
+        });
+    } catch (error) {
+        console.log("getOwnLoginActivity error:", error.message);
+        return res.status(500).json({ message: "Server Error" });
+    }
+};
+
+exports.getAdminLoginActivity = async (req, res) => {
+    const limit = Math.min(Math.max(Number(req.query.limit) || 50, 1), 200);
+    const roleFilter = String(req.query.role || "").trim().toLowerCase();
+
+    try {
+        let query = supabase
+            .from("login_events")
+            .select("id, user_id, email, role, login_context, auth_method, status, ip, ip_masked, user_agent, browser, os, device_type, city, region, country, country_code, postal, latitude, longitude, timezone, isp, organization, asn, network_domain, is_new_device, is_new_location, risk_level, notification_sent, notification_reason, created_at")
+            .order("created_at", { ascending: false })
+            .limit(limit);
+
+        if (roleFilter === "admin" || roleFilter === "staff") query = query.eq("role", roleFilter);
+        else if (roleFilter === "user") query = query.eq("role", "user");
+        else if (roleFilter === "dashboard") query = query.in("role", rolesFor("dashboard"));
+
+        const { data, error } = await query;
+        if (error) {
+            console.log("getAdminLoginActivity:", error.message);
+            return loginActivityUnavailable(res, error);
+        }
+
+        return res.json({
+            events: data || [],
+            // Ringkasan cepat untuk kartu atas dashboard.
+            summary: summarizeLoginEvents(data || [])
+        });
+    } catch (error) {
+        console.log("getAdminLoginActivity error:", error.message);
+        return res.status(500).json({ message: "Server Error" });
+    }
+};
+
+function summarizeLoginEvents(events) {
+    return {
+        total: events.length,
+        dashboardLogins: events.filter((row) => row.login_context === "admin").length,
+        newDevices: events.filter((row) => row.is_new_device).length,
+        newLocations: events.filter((row) => row.is_new_location).length,
+        notified: events.filter((row) => row.notification_sent).length
+    };
+}
 
 // LUPA PASSWORD — minta link reset dikirim ke email
 exports.forgotPassword = async (req, res) => {

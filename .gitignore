@@ -18,3 +18,6 @@ nexshop-backend/public_catalog_audit*.json
 wa-gateway-server/data/
 wa-gateway-server/auth_info/
 wa-gateway-server/runtime-config.json
+
+# screenshot artifacts from the browser-based regtest scripts
+regtest/*.png
