@@ -70,12 +70,31 @@ const IP = "182.9.2.44";
 const SHORT_URL = "https://nexshop.cloud/security/AbCdEf123456GhIj";
 
 // ── load the OLD builder from git so the "before" cannot be flattered ───────
+//
+// MEASURED PITFALL: this used to read `HEAD`, which only works while the refactor is uncommitted.
+// Once the work was committed, HEAD WAS the new code, so the "before" message became the "after"
+// message and the ratios collapsed to 104% / 85% — the test reported a failure that was really
+// itself measuring the wrong baseline. The pre-refactor commit is now pinned by hash.
+//
+//   cd940e0 = the last commit before the notification refactor
+//
+// If that commit ever disappears (history rewrite), the test says so instead of silently comparing
+// the new code against itself.
+const BASELINE_COMMIT = "cd940e0";
 let oldBuild = null;
 try {
-  const oldSource = execSync(
-    `git show HEAD:nexshop-backend/services/userNotificationHelpers.js`,
-    { cwd: REPO, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 }
-  );
+  let oldSource;
+  try {
+    oldSource = execSync(
+      `git show ${BASELINE_COMMIT}:nexshop-backend/services/userNotificationHelpers.js`,
+      { cwd: REPO, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 }
+    );
+  } catch (_) {
+    console.log(`  WARNING: baseline commit ${BASELINE_COMMIT} is not available; the length`);
+    console.log("           comparison cannot run and will be SKIPPED rather than faked.");
+    oldSource = null;
+  }
+  if (!oldSource) throw new Error("no baseline");
   const sandbox = {
     module: { exports: {} },
     exports: {},
@@ -106,6 +125,15 @@ try {
   if (typeof oldBuild !== "function") {
     console.log("  note: the old module does not export buildLoginSecurityMessage");
     oldBuild = null;
+  } else {
+    // Guard against the exact bug that broke this test: if the "old" source somehow still contains
+    // the NEW template names, we are comparing the refactor against itself.
+    const looksOld = /buildAdminLoginMessage|buildUserLoginMessage/.test(oldSource) === false;
+    if (!looksOld) {
+      console.log("  WARNING: the baseline source already contains the NEW builders;");
+      console.log("           the length comparison would be meaningless and is being disabled.");
+      oldBuild = null;
+    }
   }
 } catch (error) {
   console.log(`  note: could not load the old builder (${error.message.split("\n")[0]})`);
