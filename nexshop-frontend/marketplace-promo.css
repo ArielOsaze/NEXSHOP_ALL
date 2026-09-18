@@ -62,9 +62,15 @@
     }
 }
 
+/* TIGA KOLOM, bukan tumpukan vertikal.
+   Di gambar referensi, promo berjajar dan langsung terbaca sebagai satu
+   kelompok. Tumpukan vertikal membuat kartu ketiga jatuh di bawah lipatan
+   layar, jadi hanya sebagian yang terlihat. Grid juga lebih hemat ruang
+   vertikal — bagian ini ada di atas katalog, jadi tingginya harus masuk akal
+   supaya katalog tidak terdorong terlalu jauh. */
 .mktp-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 0.85rem;
 }
 

@@ -57,8 +57,8 @@
     <script defer src="/legal-modal.js?v=20260825"></script>
     <script defer src="/cookie-consent.js?v=20260825-no-float"></script>
     <link rel="stylesheet" href="/style.css?v=20260903-responsive-nav-account-avatar-6">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20260913-direct-tokcer-1">
-    <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-marketplace-promo-2">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20260919-promo-top-1">
+    <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-promo-top-1">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -264,6 +264,37 @@
         </section>
 
         <section class="mkt-route-status hidden" id="mktRouteStatus" aria-live="polite"></section>
+
+        <!-- ===========================================================
+             PROMO MARKETPLACE
+
+             DITARUH DI SINI, SEBELUM KATALOG, DENGAN SENGAJA.
+
+             Sebelumnya bagian ini ada di bawah katalog dan terukur 2,4 layar
+             ke bawah di desktop (4,8 layar di ponsel) — praktis tidak pernah
+             terlihat. Promo yang tidak terlihat sama dengan tidak ada.
+
+             Di gambar referensi, promo duduk SEBELAH alur transaksi supaya
+             orang sudah dalam suasana berbelanja saat membacanya. Letaknya
+             tidak bisa persis di samping form di sini, jadi letak terdekat
+             yang masuk akal adalah tepat setelah baris kepercayaan dan
+             sebelum katalog: masih di layar pertama, dan tetap terbaca
+             sebelum orang memilih produk.
+
+             Isinya dari database (/api/marketplace-promos). Kalau tidak ada
+             promo aktif, wadah ini tidak menampilkan apa-apa — bukan kotak
+             "tidak ada data" yang terlihat seperti error.
+             =========================================================== -->
+        <section class="mkt-promo-section" id="mktPromoSection" hidden aria-labelledby="mktPromoHeading">
+            <div class="mkt-promo-head">
+                <div>
+                    <h2 class="mkt-promo-heading" id="mktPromoHeading">Promo untukmu</h2>
+                    <p class="mkt-promo-sub">Kode bisa disalin langsung, pakai saat checkout.</p>
+                </div>
+            </div>
+            <div class="mktp-list" id="mktPromoList" aria-live="polite"></div>
+        </section>
+
         <div class="mkt-columns">
             <!-- Rail kiri: kategori layanan -->
             <aside class="mkt-col-rail" id="mktRail">
@@ -313,19 +344,6 @@
                      halaman detail operator kebuka (lihat
                      openMarketplaceDetail) supaya layar detail bersih. -->
                 <div id="mktSecondarySections" class="mkt-secondary">
-                    <!-- Promo Marketplace — kartu dinamis dari /api/marketplace-promos.
-                         Sebelumnya bagian ini HARDCODED dan isinya tentang Program
-                         Reseller, jadi admin tidak bisa mengubahnya sama sekali.
-                         Sekarang isinya datang dari database; kalau belum ada promo
-                         aktif, wadah ini tidak menampilkan apa-apa (bukan kotak
-                         "tidak ada data" yang terlihat seperti error). -->
-                    <section class="mkt-promo-section" id="mktPromoSection" hidden>
-                        <div class="mkt-promo-head">
-                            <h3 class="mkt-promo-heading">Promo untukmu</h3>
-                        </div>
-                        <div class="mktp-list" id="mktPromoList" aria-live="polite"></div>
-                    </section>
-
                     <section class="mkt-promo-banner">
                         <div class="mkt-promo-content">
                             <span class="mkt-promo-badge">Program Reseller</span>
