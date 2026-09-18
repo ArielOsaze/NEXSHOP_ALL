@@ -1050,3 +1050,31 @@ main{
     object-fit:cover;
     border-radius:50%;
 }
+
+/* ===========================================================
+   PROMO MARKETPLACE — lebar kolom tabel
+   ===========================================================
+
+   KENAPA DI SINI, BUKAN style="" DI HTML
+   Situs ini menjalankan CSP dengan `style-src-attr 'none'`, jadi atribut
+   style inline DIABAIKAN browser tanpa pesan apa pun ke pengguna. Awalnya
+   lebar kolom ditulis sebagai <th style="width:..."> dan akibatnya lebar itu
+   tidak pernah terpakai — tabelnya tampak benar hanya karena kebetulan.
+
+   Kelas di bawah menggantikannya, jadi lebarnya benar-benar berlaku.
+
+   Hanya berlaku untuk tabel Promo Marketplace (#mktPromoRows), tidak
+   menyentuh tabel lain di dashboard. */
+#view-marketplacepromo .mktp-col-order    { width: 5rem; }
+#view-marketplacepromo .mktp-col-schedule { width: 9rem; }
+#view-marketplacepromo .mktp-col-quota    { width: 8rem; }
+#view-marketplacepromo .mktp-col-status   { width: 7rem; }
+#view-marketplacepromo .mktp-col-actions  { width: 9rem; }
+
+/* Di layar sempit, kolom yang tidak penting disembunyikan supaya yang
+   tersisa (promo + status + aksi) tidak berdesakan. */
+@media (max-width: 768px) {
+    #view-marketplacepromo .mktp-col-order,
+    #view-marketplacepromo .mktp-col-schedule,
+    #view-marketplacepromo .mktp-col-quota { display: none; }
+}
