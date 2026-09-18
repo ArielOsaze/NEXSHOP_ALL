@@ -59,6 +59,7 @@
     <link rel="stylesheet" href="/style.css?v=20260903-responsive-nav-account-avatar-6">
     <link rel="stylesheet" href="/marketplace-theme.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-promo-top-1">
+    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-redesign-1">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -177,6 +178,16 @@
                 <i class="fa-solid fa-award" aria-hidden="true"></i>
                 <span>Harga Reseller</span>
             </span>
+
+            <!-- Tombol ganti tema terang/gelap.
+                 SEBELUMNYA TIDAK ADA. Akibatnya marketplace selalu tampil
+                 gelap walau tema terangnya sudah lama ada di CSS dan bisa
+                 dipilih di halaman lain — jadi pengguna tidak punya cara
+                 apa pun untuk melihatnya. -->
+            <button type="button" class="mkt-theme-toggle" id="mktThemeToggle"
+                aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+            </button>
 
             <a href="/" class="mkt-nav-back" aria-label="Kembali ke toko NexShop">
                 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -3458,6 +3469,63 @@
             }
         }
 
+        // ===========================================================
+        // GANTI TEMA
+        //
+        // Kunci penyimpanannya SAMA dengan yang dipakai theme-init.js
+        // ("nexshop-public-theme"), supaya pilihan di sini ikut terbawa ke
+        // halaman publik lain dan sebaliknya. Memakai kunci sendiri akan
+        // membuat marketplace punya tema yang berbeda dari sisa situs.
+        //
+        // Kelas `dark` pada <html> ikut diperbarui karena theme-init.js
+        // menambahkannya untuk mode gelap; kalau tidak disamakan, komponen
+        // yang bergantung pada kelas itu akan tertinggal di tema lama.
+        // ===========================================================
+        function applyMarketplaceTheme(theme) {
+            const root = document.documentElement;
+            const isDark = theme !== "light";
+
+            root.setAttribute("data-theme", isDark ? "dark" : "light");
+            root.dataset.theme = isDark ? "dark" : "light";
+            root.classList.toggle("dark", isDark);
+
+            // Ikon menunjukkan tema yang akan DIPILIH saat diklik, bukan tema
+            // yang sedang aktif — itu yang diharapkan orang dari tombol.
+            const icon = document.querySelector("#mktThemeToggle i");
+            if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+
+            const button = document.getElementById("mktThemeToggle");
+            if (button) {
+                button.setAttribute("aria-pressed", isDark ? "false" : "true");
+                button.title = isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap";
+            }
+        }
+
+        function initMarketplaceTheme() {
+            const button = document.getElementById("mktThemeToggle");
+            if (!button) return;
+
+            let stored = "dark";
+            try {
+                stored = localStorage.getItem("nexshop-public-theme")
+                    || document.documentElement.getAttribute("data-theme")
+                    || "dark";
+            } catch (error) {
+                // localStorage bisa diblokir; pakai tema yang sedang berlaku.
+                stored = document.documentElement.getAttribute("data-theme") || "dark";
+            }
+            applyMarketplaceTheme(stored);
+
+            button.addEventListener("click", () => {
+                const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+                applyMarketplaceTheme(next);
+                try { localStorage.setItem("nexshop-public-theme", next); } catch (error) { /* diabaikan */ }
+                // Cookie juga ditulis supaya halaman yang dirender server ikut tahu.
+                try { document.cookie = "nexshop_user_theme=" + next + "; path=/; max-age=31536000; SameSite=Lax"; } catch (error) { /* diabaikan */ }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", initMarketplaceTheme);
         document.addEventListener("DOMContentLoaded", loadMarketplacePromos);
         document.addEventListener("DOMContentLoaded", loadMarketplaceCurrentUser);
         document.addEventListener("DOMContentLoaded", initMarketplacePage);

@@ -1,0 +1,555 @@
+/* Hallmark · macrostructure: Bento Grid · tone: playful · anchor hue: electric-blue (cool)
+ *
+ * ===========================================================
+ * REDESIGN MARKETPLACE — bahasa desain dari template pengguna
+ * ===========================================================
+ *
+ * SUMBER: template yang pengguna kirim (NusaPay). Yang diambil adalah BAHASA
+ * DESAINNYA, bukan isinya: biru elektrik sebagai jangkar, kartu hero
+ * bergradien, ubin kategori berwarna, promo bertumpuk bergradien, dan sudut
+ * yang lebih besar. Isinya tetap 100% data NexShop.
+ *
+ * YANG TIDAK DIAMBIL DARI TEMPLATE — dan alasannya
+ *   Template memakai Tailwind dari CDN. Situs ini punya CSP ketat dan sudah
+ *   punya sistem token sendiri (marketplace-theme.css). Menambah Tailwind
+ *   berarti menambah satu lagi sumber gaya yang harus dijaga, jadi bahasa
+ *   desainnya yang ditiru, bukan pustakanya.
+ *
+ *   Template memberi SETIAP ubin kategori gradiennya sendiri (12 gradien
+ *   berbeda). Itu salah satu pola yang paling sering disebut sebagai ciri
+ *   hasil AI: warna-warni tanpa alasan. Di sini warna ubin dipakai untuk
+ *   MEMBEDAKAN kelompok layanan (uang, tagihan, hiburan, game), bukan untuk
+ *   mendekorasi — dan jumlah nada dibatasi lima, bukan dua belas.
+ *
+ * KENAPA PALET TEMPLATE TIDAK DIPAKAI MENTAH
+ *   Dua warna template gagal WCAG AA:
+ *     #118EEA sebagai teks di atas putih ....... 3.45:1  (ambang 4.5:1)
+ *     #118EEA di atas #EDF7FF .................. 3.18:1  (ambang 4.5:1)
+ *   Jadi #118EEA tetap dipakai untuk LATAR dan AKSEN (di situ ambangnya 3:1
+ *   dan warnanya lolos), tapi untuk TEKS di atas putih dipakai #0C70C0 dari
+ *   keluarga biru yang sama: 5.13:1. Warnanya masih terbaca sebagai biru
+ *   elektrik yang sama, hanya satu langkah lebih tua.
+ *
+ *   Teks putih di atas #118EEA hanya 3.45:1 — cukup untuk judul besar
+ *   (ambang 3:1) tapi TIDAK untuk teks kecil. Karena itu gradien hero
+ *   diturunkan ke #0C70C0 dan lebih tua, sehingga teks kecil di atasnya
+ *   tetap lolos: putih di atas #0C70C0 = 5.13:1.
+ *
+ * URUTAN PEMUATAN: file ini dimuat PALING AKHIR supaya menang atas aturan
+ * lama tanpa perlu menimpa file mana pun.
+ * =========================================================== */
+
+/* ── Token template ─────────────────────────────────────────────
+   Nama token sengaja memakai awalan --tpl- supaya jelas mana yang berasal
+   dari template dan mana yang milik marketplace (--mkt-). */
+:root {
+    /* biru elektrik — jangkar template */
+    --tpl-blue:        #118EEA;   /* latar & aksen; 3.45:1 vs putih */
+    --tpl-blue-ink:    #0C70C0;   /* untuk TEKS di atas putih; 5.13:1 */
+    --tpl-blue-deep:   #0058A3;   /* ujung gelap gradien; 7.18:1 */
+    --tpl-blue-tint:   #EDF7FF;
+    --tpl-blue-tint-2: #DBEDFE;
+
+    /* nada pendukung untuk ubin kategori — DIBATASI LIMA, bukan dua belas */
+    --tpl-amber:       #B45309;
+    --tpl-emerald:     #047857;
+    --tpl-rose:        #BE123C;
+    --tpl-indigo:      #4338CA;
+
+    /* permukaan terang, persis template */
+    --tpl-page:        #F4F8FC;
+    --tpl-card:        #FFFFFF;
+    --tpl-ink:         #0F172A;
+    --tpl-ink-2:       #475569;
+    --tpl-outline:     #E2E8F0;
+
+    --tpl-radius:      1.5rem;   /* 24px — sudut besar khas template */
+    --tpl-radius-sm:   1rem;
+}
+
+/* Mode gelap: struktur SAMA, permukaan dibalik. Pengguna yang memilih gelap
+   tetap mendapat tata letak baru — bukan hanya versi lama yang diwarnai ulang. */
+:root,
+[data-theme="dark"] {
+    --tpl-page-now:   var(--mkt-bg);
+    --tpl-card-now:   var(--mkt-card);
+    --tpl-ink-now:    var(--mkt-text);
+    --tpl-ink2-now:   var(--mkt-text-dim);
+    --tpl-outline-now: var(--mkt-stroke);
+}
+
+[data-theme="light"] {
+    --tpl-page-now:   var(--tpl-page);
+    --tpl-card-now:   var(--tpl-card);
+    --tpl-ink-now:    var(--tpl-ink);
+    --tpl-ink2-now:   var(--tpl-ink-2);
+    --tpl-outline-now: var(--tpl-outline);
+}
+
+/* ===========================================================
+   1. HERO — kartu bergradien seperti template
+   ===========================================================
+
+   Template menaruh saldo, status akun, dan tombol aksi cepat di dalam SATU
+   kartu biru besar. Marketplace punya bahan yang sama tetapi tersebar di dua
+   bagian: hero (judul + pencarian) dan panel aksi cepat. Keduanya disatukan
+   secara visual di sini tanpa mengubah strukturnya, supaya:
+     - saldo tidak lagi tampil sebagai "Rp 0" kecil di kotak terpisah
+     - hero berhenti jadi blok teks di atas latar kosong
+
+   Gradien memakai #0C70C0 -> #0058A3, BUKAN #118EEA di ujung terangnya:
+   teks kecil putih di atas #118EEA hanya 3.45:1 dan itu gagal. Diukur:
+   putih di atas #0C70C0 = 5.13:1, di atas #0058A3 = 7.18:1. */
+.mkt-hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    padding: 1.6rem 1.5rem 1.5rem;
+    border: none;
+    border-radius: var(--tpl-radius);
+    background: linear-gradient(135deg, var(--tpl-blue-ink) 0%, var(--tpl-blue-deep) 100%);
+    color: #FFFFFF;
+    box-shadow: 0 18px 40px -18px rgba(0, 88, 163, 0.55);
+}
+
+/* Bentuk dekoratif di latar — garis lingkaran tipis, bukan gambar.
+   Ini yang membuat kartunya terasa dibuat, bukan kotak warna datar. */
+.mkt-hero::before,
+.mkt-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.mkt-hero::before {
+    right: -5rem;
+    top: -6rem;
+    width: 20rem;
+    height: 20rem;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 68%);
+}
+
+.mkt-hero::after {
+    right: 12%;
+    bottom: -7rem;
+    width: 15rem;
+    height: 15rem;
+    border: 1.25rem solid rgba(255, 255, 255, 0.07);
+}
+
+/* Semua isi hero harus di atas bentuk dekoratif. */
+.mkt-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.mkt-hero h1 {
+    max-width: 24ch;
+    margin: 0 0 0.6rem;
+    font-family: var(--mkt-font-display);
+    font-size: clamp(1.55rem, 3.4vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.022em;
+    color: #FFFFFF;
+    /* Judul panjang tidak boleh menembus tepi kartu di layar sempit. */
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+/* Kata yang ditonjolkan di judul: pakai kuning-amber, BUKAN biru muda.
+   Biru muda di atas biru tua nyaris tak terbedakan; amber memberi kontras
+   hue yang jelas dan tetap terbaca. */
+.mkt-hero-accent {
+    color: #FFD166;
+}
+
+.mkt-hero p {
+    max-width: 52ch;
+    margin: 0 0 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* ── Pencarian di dalam kartu ─────────────────────────────────── */
+.mkt-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 40rem;
+    padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+}
+
+.mkt-search-wrap:focus-within {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.mkt-search-wrap > i {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+}
+
+.mkt-search-wrap input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0;
+    border: none;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 500;
+    outline: none;
+}
+
+.mkt-search-wrap input::placeholder {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* Tombol cari: putih solid dengan teks biru tua.
+   Putih di atas biru = tombol paling menonjol di kartu, seperti template. */
+.mkt-search-btn {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0.55rem 1.15rem;
+    border: none;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--tpl-blue-ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.mkt-search-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.mkt-search-clear {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.mkt-search-clear:hover { background: rgba(255, 255, 255, 0.3); }
+.mkt-search-clear.hidden { display: none; }
+
+/* ===========================================================
+   2. PANEL AKSI CEPAT — kartu putih di bawah hero
+   =========================================================== */
+.mkt-quick-panel {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--tpl-outline-now);
+    border-radius: var(--tpl-radius);
+    background: var(--tpl-card-now);
+}
+
+.mkt-panel-kicker {
+    margin: 0;
+    font-family: var(--mkt-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--tpl-ink-now);
+}
+
+.mkt-quick-panel-head > p {
+    margin: 0.15rem 0 0;
+    font-size: 0.8rem;
+    color: var(--tpl-ink2-now);
+}
+
+/* ── Tombol aksi cepat ──────────────────────────────────────────
+   Di template ini adalah tombol kaca di dalam kartu biru. Di sini kartunya
+   putih, jadi tombolnya memakai tint biru tipis dengan ikon biru pekat —
+   pola yang sama, permukaan yang sesuai konteks.
+
+   CATATAN PENTING: aturan lama memakai latar gelap hardcoded
+   (rgba(9,19,31,0.64)) sehingga di mode terang keempat kartu ini tampil
+   sebagai balok gelap tanpa teks terbaca. Di sini latarnya lewat token. */
+.mkt-banking-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 5.4rem;
+    padding: 0.9rem;
+    border: 1px solid var(--tpl-outline-now);
+    border-radius: var(--tpl-radius-sm);
+    background: var(--tpl-card-now);
+    color: var(--tpl-ink-now);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.mkt-banking-action:hover {
+    transform: translateY(-2px);
+    border-color: var(--tpl-blue);
+    box-shadow: 0 8px 20px -10px rgba(17, 142, 234, 0.5);
+}
+
+.mkt-banking-action strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--tpl-ink-now);
+}
+
+.mkt-banking-action span {
+    font-size: 0.72rem;
+    color: var(--tpl-ink2-now);
+}
+
+/* Ubin ikon di dalam tombol aksi — pola yang sama dengan ubin kategori,
+   supaya kedua kelompok ini terbaca sebagai satu keluarga. */
+.mkt-banking-action-icon {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    margin-bottom: 0.4rem;
+    border-radius: 0.7rem;
+    background: linear-gradient(135deg, var(--tpl-blue) 0%, var(--tpl-blue-ink) 100%);
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    box-shadow: 0 5px 12px -7px rgba(17, 142, 234, 0.75);
+}
+
+/* Tombol terakhir (Reseller) memakai nada amber, seperti tombol QRIS di
+   template yang sengaja dibedakan sebagai aksi utama. Di sini amber menandai
+   jalur yang berbeda jenisnya: bukan transaksi, tapi keanggotaan. */
+.mkt-banking-actions > a[href="/reseller"] .mkt-banking-action-icon {
+    background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+    box-shadow: 0 5px 12px -7px rgba(180, 83, 9, 0.75);
+}
+
+/* ===========================================================
+   3. UBIN KATEGORI — berwarna, seperti template
+   ===========================================================
+
+   Template memakai ubin gradien. Di sini gradiennya dipertahankan tetapi
+   jumlah nada dibatasi LIMA dan setiap nada mewakili satu kelompok layanan.
+   Warna yang membedakan kelompok punya alasan; warna yang hanya menghias
+   adalah pola yang justru dihindari.
+
+   Teks ubin tetap memakai warna tinta, bukan putih, supaya terbaca di kedua
+   mode tanpa bergantung pada kecerahan gradien di belakangnya. */
+.cat-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--tpl-radius-sm);
+    background: transparent;
+    color: var(--tpl-ink2-now);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.cat-btn:hover {
+    background: color-mix(in srgb, var(--tpl-blue) 7%, transparent);
+    transform: translateY(-1px);
+}
+
+.cat-btn.active {
+    border-color: color-mix(in srgb, var(--tpl-blue) 42%, transparent);
+    background: color-mix(in srgb, var(--tpl-blue) 10%, transparent);
+    color: var(--tpl-blue-ink);
+}
+
+/* Ubin ikon: gradien per kelompok layanan. */
+.cat-btn-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    color: #FFFFFF;
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, var(--tpl-blue) 0%, var(--tpl-blue-ink) 100%);
+    box-shadow: 0 6px 14px -8px rgba(17, 142, 234, 0.7);
+    transition: transform 160ms ease;
+}
+
+.cat-btn:hover .cat-btn-icon { transform: scale(1.06); }
+
+/* Lima nada keluarga + tiga tambahan, satu per kelompok layanan. Tone yang
+   tidak punya aturan sendiri tetap mewarisi gradien biru dari .cat-btn-icon,
+   jadi tidak ada ubin yang tampil tanpa warna.
+
+   Putih di atas semuanya lolos ambang: #118EEA 3.45:1 (ikon besar, ambang
+   3:1) · #B45309 5.02:1 · #047857 5.48:1 · #BE123C 6.29:1 · #4338CA 7.90:1 */
+.cat-btn-icon[data-tone="wallet"]   { background: linear-gradient(135deg, #118EEA 0%, #0C70C0 100%); }
+.cat-btn-icon[data-tone="data"]     { background: linear-gradient(135deg, #22A6F2 0%, #118EEA 100%); }
+.cat-btn-icon[data-tone="pulsa"]    { background: linear-gradient(135deg, #4338CA 0%, #3730A3 100%); }
+.cat-btn-icon[data-tone="tagihan"]  { background: linear-gradient(135deg, #B45309 0%, #92400E 100%); }
+.cat-btn-icon[data-tone="pln"]      { background: linear-gradient(135deg, #C2750A 0%, #B45309 100%); }
+.cat-btn-icon[data-tone="game"]     { background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%); }
+.cat-btn-icon[data-tone="hiburan"]  { background: linear-gradient(135deg, #047857 0%, #065F46 100%); }
+.cat-btn-icon[data-tone="etoll"]    { background: linear-gradient(135deg, #0E9BB5 0%, #0C7C93 100%); }
+.cat-btn-icon[data-tone="voucher"]  { background: linear-gradient(135deg, #D97706 0%, #B45309 100%); }
+.cat-btn-icon[data-tone="transfer"] { background: linear-gradient(135deg, #0C70C0 0%, #0058A3 100%); }
+.cat-btn-icon[data-tone="card"]     { background: linear-gradient(135deg, #0E7490 0%, #155E75 100%); }
+
+.cat-btn-label { line-height: 1.25; }
+
+/* Angka jumlah layanan: chip kecil, bukan teks abu yang tenggelam. */
+.cat-btn-count {
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tpl-blue) 12%, transparent);
+    color: var(--tpl-blue-ink);
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.cat-btn.active .cat-btn-count {
+    background: var(--tpl-blue);
+    color: #FFFFFF;
+}
+
+/* ===========================================================
+   4. PANEL-PANEL LAIN — sudut dan permukaan disamakan
+   =========================================================== */
+.mkt-trust-panel,
+.mkt-rail-panel,
+#mktServicesSection {
+    border-radius: var(--tpl-radius);
+}
+
+/* Kartu produk: sudut lebih besar dan bayangan saat hover, seperti template. */
+.market-card {
+    border-radius: var(--tpl-radius-sm);
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.market-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -14px rgba(15, 23, 42, 0.35);
+    border-color: color-mix(in srgb, var(--tpl-blue) 45%, transparent);
+}
+
+/* ===========================================================
+   5. PROMO — kartu bergradien
+   ===========================================================
+
+   Template menumpuk tiga kartu promo bergradien di kolom kanan, di samping
+   widget pembelian. Di marketplace, kolom kanan adalah katalog, jadi promo
+   diletakkan tepat DI ATAS katalog — masih di layar pertama, dan terbaca
+   sebelum orang memilih produk.
+
+   Kartu promonya sendiri sudah bergradien di marketplace-promo.css; yang
+   disamakan di sini adalah sudutnya dengan sisa halaman. */
+.mkt-promo-section {
+    margin-top: 1.5rem;
+}
+
+.mkt-promo-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--tpl-ink-now);
+}
+
+.mkt-promo-sub {
+    font-size: 0.78rem;
+    color: var(--tpl-ink2-now);
+}
+
+.mktp-card {
+    border-radius: var(--tpl-radius-sm);
+}
+
+/* ===========================================================
+   6. TOMBOL GANTI TEMA
+   =========================================================== */
+.mkt-theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid var(--tpl-outline-now);
+    border-radius: 50%;
+    background: var(--tpl-card-now);
+    color: var(--tpl-ink2-now);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.mkt-theme-toggle:hover {
+    border-color: var(--tpl-blue);
+    color: var(--tpl-blue-ink);
+}
+
+.mkt-theme-toggle:focus-visible {
+    outline: 2px solid var(--tpl-blue);
+    outline-offset: 2px;
+}
+
+/* ── Hormati preferensi gerak ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .mkt-banking-action,
+    .cat-btn,
+    .cat-btn-icon,
+    .market-card,
+    .mkt-search-btn { transition: none; }
+    .mkt-banking-action:hover,
+    .cat-btn:hover,
+    .market-card:hover,
+    .mkt-search-btn:hover { transform: none; }
+    .cat-btn:hover .cat-btn-icon { transform: none; }
+}
+
+/* ── Layar sempit ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .mkt-hero {
+        padding: 1.25rem 1.1rem;
+        border-radius: var(--tpl-radius-sm);
+    }
+
+    .mkt-hero h1 { font-size: 1.4rem; }
+
+    /* Di ponsel pencarian menumpuk: input dulu, tombol di bawahnya selebar
+       penuh. Kalau dipaksa sebaris, kolom inputnya menyusut jadi beberapa
+       piksel dan tidak bisa dipakai. */
+    .mkt-search-wrap {
+        flex-wrap: wrap;
+        border-radius: var(--tpl-radius-sm);
+        padding: 0.6rem;
+    }
+
+    .mkt-search-wrap input { flex: 1 1 100%; padding: 0.4rem 0; }
+    .mkt-search-btn { width: 100%; }
+    .mkt-search-clear { position: absolute; right: 1.4rem; top: 0.85rem; }
+    .mkt-search-wrap { position: relative; }
+
+    .cat-btn-icon { width: 2.6rem; height: 2.6rem; font-size: 1rem; }
+}

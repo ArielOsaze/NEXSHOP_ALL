@@ -2064,7 +2064,12 @@ i[class*="fa-"] {
     padding: 0.8rem;
     border: 1px solid var(--mkt-stroke);
     border-radius: 15px;
-    background: rgba(9, 19, 31, 0.64);
+    /* Lewat token, bukan warna gelap hardcoded.
+       Sebelumnya rgba(9,19,31,0.64) ditulis langsung, jadi di MODE TERANG kartu
+       ini tetap gelap — teksnya gelap di atas gelap dan tidak terbaca. Sudah
+       dibuktikan di browser: keempat kartu tampak kotak abu-abu kosong.
+       --mkt-card sudah punya nilai berbeda untuk tiap mode. */
+    background: var(--mkt-card);
     color: var(--mkt-text);
     font: inherit;
     text-align: left;
