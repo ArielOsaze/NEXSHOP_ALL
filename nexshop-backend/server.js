@@ -120,7 +120,27 @@ app.use(cors({
     exposedHeaders: ["X-Admin-Pin-Error"]
 }));
 
-app.use(express.json({ limit: "100kb" }));
+/**
+ * ── BODY MENTAH UNTUK TANDA TANGAN ──────────────────────────────────────────────────────────────
+ *
+ * `verify` dipanggil body-parser dengan buffer body MENTAH sebelum di-parse. Di situ byte asli
+ * disalin ke `req.rawBody`.
+ *
+ * Kenapa tidak lewat middleware sendiri yang membaca stream: `express.json()` di bawah ini berjalan
+ * lebih dulu dan sudah menghabiskan stream-nya, jadi handler terpisah tidak akan pernah menerima data
+ * — tanda tangan HMAC-nya akan selalu dihitung atas string kosong dan setiap permintaan SayBot
+ * ditolak. `verify` adalah satu-satunya titik di mana byte asli masih ada.
+ *
+ * Hanya disalin untuk rute internal SayBot, supaya request biasa tidak menahan salinan body di memori
+ * tanpa alasan.
+ */
+function captureRawBody(req, _res, buf) {
+    if (req.path.startsWith("/api/saybot/") && buf && buf.length) {
+        req.rawBody = buf.toString("utf8");
+    }
+}
+
+app.use(express.json({ limit: "100kb", verify: captureRawBody }));
 app.use(express.urlencoded({ extended: false, limit: "100kb" }));
 
 // API responses are private by default. Public catalog endpoints may explicitly
