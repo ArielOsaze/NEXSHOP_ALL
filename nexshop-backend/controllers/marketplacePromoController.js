@@ -45,6 +45,18 @@ function normalizeAccent(value) {
     return ACCENTS.includes(accent) ? accent : DEFAULT_ACCENT;
 }
 
+// Validasi bentuk UUID SEBELUM menyentuh database.
+//
+// Kenapa: kolom `id` bertipe UUID, jadi id yang bukan UUID membuat Postgres
+// melempar "invalid input syntax for type uuid". Tanpa pemeriksaan ini, salah
+// ketik id di URL dilaporkan sebagai 500 "Server Error" dan memenuhi log dengan
+// error palsu — padahal itu murni kesalahan pemanggil, bukan kerusakan server.
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isUuid(value) {
+    return UUID_PATTERN.test(String(value || "").trim());
+}
+
 // Admin boleh mengirim '' untuk mengosongkan kolom opsional. Disimpan sebagai
 // NULL, bukan string kosong, supaya "kosong" hanya punya satu arti.
 function optionalText(value, maxLength) {
@@ -241,6 +253,7 @@ exports.updatePromo = async (req, res) => {
 
     const { id } = req.params;
     if (!id) return res.status(400).json({ message: "ID promo wajib diisi" });
+    if (!isUuid(id)) return res.status(400).json({ message: "ID promo tidak valid" });
 
     try {
         const payload = {};
@@ -328,6 +341,7 @@ exports.deletePromo = async (req, res) => {
 
     const { id } = req.params;
     if (!id) return res.status(400).json({ message: "ID promo wajib diisi" });
+    if (!isUuid(id)) return res.status(400).json({ message: "ID promo tidak valid" });
 
     try {
         const { data, error } = await supabase

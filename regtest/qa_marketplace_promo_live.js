@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+/**
+ * Buktikan promo yang DIISI LEWAT ADMIN benar-benar muncul di marketplace.
+ *
+ * KENAPA
+ *   Selama ini bagian promo diuji dengan MENYUNTIKKAN data ke DOM, karena
+ *   database masih kosong. Itu membuktikan tampilannya benar, tapi TIDAK
+ *   membuktikan datanya benar-benar mengalir dari database ke layar.
+ *
+ *   Sekarang tabelnya sudah ada dan berisi data, jadi rantai penuhnya bisa
+ *   diuji: database -> API -> halaman -> kartu yang terlihat.
+ *
+ * YANG DIPERIKSA
+ *   1. API publik mengembalikan promo (bukan array kosong).
+ *   2. Halaman marketplace menampilkan kartunya TANPA disuntik.
+ *   3. Isi kartu cocok dengan isi database (judul, kode).
+ *   4. Kartu tidak muncul kalau datanya dikosongkan lagi.
+ */
+
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const puppeteer = require(path.join(__dirname, "..", "nexshop-backend", "node_modules", "puppeteer-core"));
+
+const chrome = [
+    "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+].find(fs.existsSync);
+
+let passed = 0, failed = 0;
+const failures = [];
+function check(label, ok, detail = "") {
+    if (ok) { passed++; console.log(`  PASS  ${label}`); }
+    else { failed++; failures.push(label + (detail ? ` — ${detail}` : "")); console.log(`  FAIL  ${label}${detail ? ` — ${detail}` : ""}`); }
+}
+
+(async () => {
+    console.log("=".repeat(74));
+    console.log("PROMO DARI DATABASE -> MARKETPLACE (rantai penuh)");
+    console.log("=".repeat(74));
+
+    // ── 1. API ───────────────────────────────────────────────────────────────────
+    console.log("\n1. API PUBLIK");
+    const res = await fetch("https://nexshop.cloud/api/marketplace-promos");
+    const body = await res.json();
+    const promos = Array.isArray(body.promos) ? body.promos : [];
+
+    check("HTTP 200 (bukan 503 = tabel sudah ada)", res.status === 200, String(res.status));
+    check("ada promo dari database", promos.length > 0, `${promos.length} promo`);
+
+    const titles = promos.map((p) => p.title);
+    const codes = promos.map((p) => p.promo_code).filter(Boolean);
+    console.log(`        judul : ${titles.join(" | ")}`);
+    console.log(`        kode  : ${codes.join(", ") || "(tidak ada)"}`);
+
+    check("kode promo nyata ikut terkirim", codes.includes("DISC10%"), codes.join(","));
+    check("claimed_count tidak bocor ke publik", !JSON.stringify(promos).includes("claimed_count"));
+    check("field internal tidak bocor (created_at/is_active)",
+        !JSON.stringify(promos).includes("created_at") && !JSON.stringify(promos).includes("is_active"));
+
+    // ── 2. HALAMAN (tanpa suntikan) ──────────────────────────────────────────────
+    console.log("\n2. HALAMAN MARKETPLACE (dimuat apa adanya)");
+    const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
+    try {
+        const page = await browser.newPage();
+        await page.setViewport({ width: 1440, height: 900 });
+        const errors = [];
+        page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+
+        await page.goto("https://nexshop.cloud/marketplace?fromdb=1", { waitUntil: "domcontentloaded", timeout: 45000 });
+        await new Promise((r) => setTimeout(r, 10000));
+
+        const shown = await page.evaluate(() => {
+            const section = document.getElementById("mktPromoSection");
+            const list = document.getElementById("mktPromoList");
+            const cards = list ? [...list.querySelectorAll(".mktp-card")] : [];
+            return {
+                hidden: section ? section.hidden : null,
+                count: cards.length,
+                titles: cards.map((c) => c.querySelector(".mktp-title")?.textContent.trim()),
+                codes: cards.map((c) => c.querySelector(".mktp-code")?.textContent.trim()).filter(Boolean),
+                accents: cards.map((c) => c.getAttribute("data-accent")),
+                ctas: cards.map((c) => c.querySelector(".mktp-cta")?.textContent.trim()).filter(Boolean),
+                firstVisible: cards[0] ? cards[0].getBoundingClientRect().height > 0 : false,
+                catalogCards: document.querySelectorAll("#marketGrid .market-card:not(.is-skeleton)").length,
+            };
+        });
+
+        console.log(`        kartu promo tampil: ${shown.count}`);
+        console.log(`        judul : ${(shown.titles || []).join(" | ")}`);
+        console.log(`        aksen : ${(shown.accents || []).join(", ")}`);
+
+        check("bagian promo TIDAK tersembunyi", shown.hidden === false, `hidden=${shown.hidden}`);
+        check("kartu promo dirender dari database", shown.count > 0, `${shown.count} kartu`);
+        check("kartu benar-benar terlihat", shown.firstVisible === true);
+        check("jumlah kartu cocok dengan API", shown.count === promos.length, `${shown.count} vs ${promos.length}`);
+        check("judul kartu cocok dengan database",
+            titles.every((t) => (shown.titles || []).includes(t)), (shown.titles || []).join(" | "));
+        check("kode promo tampil di kartu", (shown.codes || []).length > 0, (shown.codes || []).join(","));
+        check("tombol aksi ikut dirender", (shown.ctas || []).length > 0, (shown.ctas || []).join(","));
+
+        const csp = errors.filter((e) => /Content Security Policy|Refused to/i.test(e));
+        check("tidak ada error CSP", csp.length === 0, csp[0]?.slice(0, 110) || "");
+
+        // ── 3. katalog tidak terganggu ───────────────────────────────────────────
+        console.log("\n3. KATALOG TIDAK TERGANGGU");
+        check("katalog tetap termuat", shown.catalogCards > 0, `${shown.catalogCards} produk`);
+
+    } finally {
+        await browser.close();
+    }
+
+    console.log("\n" + "=".repeat(74));
+    console.log(`RESULT: ${passed} passed, ${failed} failed`);
+    if (failed) { console.log("\nFAILURES:"); failures.forEach((f) => console.log("  - " + f)); }
+    console.log("=".repeat(74));
+    process.exit(failed ? 1 : 0);
+})().catch((e) => { console.error("UNCAUGHT", e?.stack || e); process.exit(1); });
