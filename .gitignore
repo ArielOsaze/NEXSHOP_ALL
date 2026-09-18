@@ -21,3 +21,9 @@ wa-gateway-server/runtime-config.json
 
 # screenshot artifacts from the browser-based regtest scripts
 regtest/*.png
+
+# Backup .env yang dibuat saat pemeliharaan — berisi kredensial, tidak boleh masuk repo.
+.env.bak*
+
+# Cache runtime yang dibuat saat proses berjalan — isinya sementara.
+nexshop-backend/.runtime-cache/
