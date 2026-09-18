@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const supabase = require("../config/db");
 const { createWebpFileName, optimizeImageToWebp } = require("../utils/imageOptimizer");
+const { withStorageRetry, isTransientStorageError } = require("../utils/storageRetry");
 const {
     encryptDocument,
     buildDocumentRef,
@@ -101,15 +102,18 @@ async function uploadImage(req, res) {
             // dari daftar nama berkasnya.
             const objectPath = "kyc/" + new Date().toISOString().slice(0, 7) + "/" + crypto.randomUUID() + ".bin";
 
-            const { error: kycErr } = await supabase.storage
-                .from(KYC_BUCKET)
-                .upload(objectPath, terenkripsi.payload, {
-                    contentType: "application/octet-stream",
-                    cacheControl: "no-store",
-                    upsert: false
-                });
-
-            if (kycErr) throw kycErr;
+            await withStorageRetry("upload KYC", async () => {
+                const { error } = await supabase.storage
+                    .from(KYC_BUCKET)
+                    .upload(objectPath, terenkripsi.payload, {
+                        contentType: "application/octet-stream",
+                        cacheControl: "no-store",
+                        upsert: false
+                    });
+                // Supabase mengembalikan { error } alih-alih melempar, jadi error-nya
+                // dijadikan exception dulu supaya bisa dinilai layak-ulang atau tidak.
+                if (error) throw error;
+            });
 
             return res.json({
                 // Nama field tetap "url" demi kompatibilitas dengan form yang
@@ -133,15 +137,17 @@ async function uploadImage(req, res) {
         const optimizedImage = await optimizeImageToWebp(req.file.buffer, preset);
         const fileName = createWebpFileName();
 
-        const { error } = await supabase.storage
-            .from(bucket)
-            .upload(fileName, optimizedImage.buffer, {
-                contentType: optimizedImage.contentType,
-                cacheControl: "31536000",
-                upsert: false
-            });
-
-        if (error) throw error;
+        await withStorageRetry(`upload ${type}`, async () => {
+            const hasil = await supabase.storage
+                .from(bucket)
+                .upload(fileName, optimizedImage.buffer, {
+                    contentType: optimizedImage.contentType,
+                    cacheControl: "31536000",
+                    upsert: false
+                });
+            if (hasil.error) throw hasil.error;
+            return hasil;
+        });
 
         const { data } = supabase.storage.from(bucket).getPublicUrl(fileName);
 
@@ -153,6 +159,17 @@ async function uploadImage(req, res) {
         });
     } catch (err) {
         console.error("Upload error:", err.message, err.statusCode || "", err);
+
+        // Gangguan jaringan ke Supabase sudah dicoba ulang oleh withStorageRetry.
+        // Kalau masih gagal, jangan bilang "kesalahan server" — itu menyesatkan:
+        // server kita baik-baik saja, yang gagal koneksi ke storage.
+        if (isTransientStorageError(err)) {
+            return res.status(503).json({
+                message: "Gagal terhubung ke penyimpanan gambar. Coba unggah lagi sebentar lagi.",
+                code: "STORAGE_UNREACHABLE"
+            });
+        }
+
         res.status(500).json({
             message: process.env.NODE_ENV === "production" ? "Terjadi kesalahan pada server" : (err.message || "Server Error")
         });
@@ -190,15 +207,17 @@ async function uploadAudio(req, res) {
         const ext = extMap[req.file.mimetype] || "mp3";
         const fileName = `${crypto.randomUUID()}.${ext}`;
 
-        const { error } = await supabase.storage
-            .from(bucket)
-            .upload(fileName, req.file.buffer, {
-                contentType: req.file.mimetype,
-                cacheControl: "31536000",
-                upsert: false
-            });
-
-        if (error) throw error;
+        await withStorageRetry(`upload audio`, async () => {
+            const hasil = await supabase.storage
+                .from(bucket)
+                .upload(fileName, req.file.buffer, {
+                    contentType: req.file.mimetype,
+                    cacheControl: "31536000",
+                    upsert: false
+                });
+            if (hasil.error) throw hasil.error;
+            return hasil;
+        });
 
         const { data } = supabase.storage.from(bucket).getPublicUrl(fileName);
 
