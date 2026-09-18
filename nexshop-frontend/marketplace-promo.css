@@ -164,7 +164,10 @@
     gap: 0.4rem;
     align-self: flex-start;
     max-width: 100%;
-    padding: 0.3rem 0.55rem;
+    /* Tombol ini bisa diklik untuk menyalin kode, jadi target sentuhnya juga
+       harus memenuhi 44px — bukan sekadar label. */
+    min-height: 44px;
+    padding: 0.5rem 0.7rem;
     border-radius: 6px;
     border: 1px dashed color-mix(in srgb, var(--mktp-accent) 45%, transparent);
     background: transparent;
@@ -201,7 +204,12 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.4rem 0.7rem;
+    /* min-height 44px: diukur di browser sungguhan, padding 0.4rem saja hanya
+       menghasilkan 34px — di bawah minimum target sentuh, dan ini tombol yang
+       memang harus ditekan untuk mengklaim promo. Padding vertikal ditambah
+       supaya tingginya pasti, bukan bergantung ukuran font. */
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
     border-radius: 8px;
     border: 1px solid var(--mkt-stroke-strong);
     background: transparent;
