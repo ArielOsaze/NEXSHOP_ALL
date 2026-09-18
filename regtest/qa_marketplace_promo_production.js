@@ -65,9 +65,17 @@ async function main() {
         check("script inline jalan (CSP tidak memblokir)", mkt.scriptRan === true);
         check("CSS promo baru dimuat", mkt.cssLoaded === true);
         check("wadah promo ada di DOM", mkt.promoSectionExists === true);
-        check("bagian promo TERSEMBUNYI saat belum ada data (bukan kotak kosong)",
-            mkt.promoSectionHidden === true, `hidden=${mkt.promoSectionHidden}`);
-        check("daftar promo kosong (tidak ada kartu palsu)", mkt.promoListEmpty === 0, String(mkt.promoListEmpty));
+        // Ada DUA keadaan yang sama-sama benar: promo aktif -> kartu tampil;
+        // tidak ada promo aktif -> bagiannya tersembunyi. Menganggap salah
+        // satunya sebagai kegagalan membuat test menuduh kode yang benar.
+        if (mkt.promoListEmpty > 0) {
+            check("promo aktif -> bagian promo terlihat", mkt.promoSectionHidden === false, `hidden=${mkt.promoSectionHidden}`);
+            check("promo aktif -> kartu dirender", mkt.promoListEmpty > 0, `${mkt.promoListEmpty} kartu`);
+        } else {
+            check("tanpa promo aktif -> bagian promo tersembunyi (bukan kotak kosong)",
+                mkt.promoSectionHidden === true, `hidden=${mkt.promoSectionHidden}`);
+            check("tanpa promo aktif -> tidak ada kartu palsu", mkt.promoListEmpty === 0, String(mkt.promoListEmpty));
+        }
 
         const cspErrors = errors.filter((e) => /Content Security Policy|Refused to execute/i.test(e));
         check("TIDAK ada error CSP", cspErrors.length === 0, cspErrors[0]?.slice(0, 120) || "");
@@ -117,7 +125,11 @@ async function main() {
         const cssBody = await page.evaluate(() => document.body.innerText);
         check("marketplace-promo.css tersaji 200", cssRes.status() === 200, String(cssRes.status()));
         check("CSS berisi kelas kartu promo", /mktp-card/.test(cssBody));
-        check("CSS punya token aksen", /--mktp-accent/.test(cssBody));
+        // Token aksen berganti nama saat kartu promo memakai gradien
+        // (--mktp-a/--mktp-b menggantikan --mktp-accent tunggal). Yang penting
+        // bukan NAMA tokennya, tapi bahwa warnanya lewat token dan bukan hex
+        // yang ditulis langsung di tengah aturan.
+        check("CSS punya token aksen", /--mktp-a|--mktp-accent/.test(cssBody));
 
     } finally {
         await browser.close();

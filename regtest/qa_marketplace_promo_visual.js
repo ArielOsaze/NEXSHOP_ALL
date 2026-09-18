@@ -124,12 +124,17 @@ async function run(viewportName, width, height) {
                 titleSize: title ? parseFloat(getComputedStyle(title).fontSize) : 0,
                 badgeText: badge ? badge.textContent.trim() : null,
                 badgeColor: badge ? getComputedStyle(badge).color : null,
+                // Badge punya latar SENDIRI (putih penuh). Mengukurnya terhadap
+                // latar kartu akan menghasilkan angka yang salah — teks gelap di
+                // atas gradien memang rendah kontrasnya, tapi teks itu tidak
+                // pernah duduk di atas gradien; ia duduk di atas badge putih.
+                badgeBg: badge ? getComputedStyle(badge).backgroundColor : null,
                 codeText: code ? code.textContent.trim() : null,
                 ctaText: cta ? cta.textContent.trim() : null,
                 ctaH: cta ? Math.round(cta.getBoundingClientRect().height) : 0,
                 bg,
                 contrastTitle: title ? ratio(getComputedStyle(title).color, bg) : 0,
-                contrastBadge: badge ? ratio(getComputedStyle(badge).color, bg) : 0,
+                contrastBadge: badge ? ratio(getComputedStyle(badge).color, getComputedStyle(badge).backgroundColor) : 0,
                 docScrollW: document.documentElement.scrollWidth,
                 docClientW: document.documentElement.clientWidth,
             };
