@@ -1,0 +1,20 @@
+[Unit]
+Description=NexShop network health monitor (mencatat kehilangan paket uplink VPS)
+Documentation=file:/var/log/nexshop-net-health.log
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/NEXSHOP_ALL/nexshop-backend
+Environment=NODE_ENV=production
+Environment=NET_MONITOR_INTERVAL_MS=300000
+ExecStart=/usr/bin/node /var/www/NEXSHOP_ALL/nexshop-backend/net-monitor.js --daemon
+Restart=always
+RestartSec=30
+StandardOutput=append:/var/log/nexshop-net-monitor.log
+StandardError=append:/var/log/nexshop-net-monitor.log
+
+[Install]
+WantedBy=multi-user.target
