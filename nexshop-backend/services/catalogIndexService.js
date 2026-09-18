@@ -159,7 +159,11 @@ function bersihkanProduk(p, manualName, displayCategory) {
             order_category: contract.order_category,
             review_required: contract.review_required,
             target: contract.target,
-            server_id: contract.server_id
+            server_id: contract.server_id,
+            // Produk transfer bank butuh nominal dari customer. Tanpa field ini
+            // di kontrak, frontend tidak punya cara tahu harus menampilkan
+            // input nominal — dan checkout-nya ditolak backend.
+            nominal_transfer: contract.nominal_transfer
         },
         order_category: contract.order_category,
         item_icon: p.item_icon || null,

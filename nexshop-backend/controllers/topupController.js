@@ -901,7 +901,11 @@ exports.getProducts = async (req, res) => {
                     order_category: productContract.order_category,
                     review_required: productContract.review_required,
                     target: productContract.target,
-                    server_id: productContract.server_id
+                    server_id: productContract.server_id,
+                    // nominal_transfer dibuat oleh getProductContract() untuk produk
+                    // transfer bank, tapi dulu TIDAK diteruskan ke client — jadi
+                    // frontend tidak pernah tahu harus menampilkan field nominal.
+                    nominal_transfer: productContract.nominal_transfer
                 };
                 p.order_category = productContract.order_category;
                 delete p.harga_beli;
@@ -3668,7 +3672,11 @@ exports.getPublicCatalog = async (req, res) => {
                 order_category: productContract.order_category,
                 review_required: productContract.review_required,
                 target: productContract.target,
-                server_id: productContract.server_id
+                server_id: productContract.server_id,
+                // Lihat catatan di handler katalog di atas: tanpa baris ini,
+                // frontend tidak pernah menerima nominal_transfer dan checkout
+                // transfer bank mustahil diselesaikan.
+                nominal_transfer: productContract.nominal_transfer
             };
             p.order_category = productContract.order_category;
 

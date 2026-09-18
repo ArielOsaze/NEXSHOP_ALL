@@ -575,6 +575,17 @@
                         <input type="text" id="mktCheckoutServer" placeholder="Masukkan Server ID">
                     </label>
                 </div>
+                <!-- Nominal Transfer — khusus produk Transfer Antar Bank / TFBANK.
+                     Halaman utama sudah lama punya field ini (index.html #twNominal),
+                     tapi marketplace tidak pernah punya, jadi checkout transfer bank
+                     di marketplace selalu ditolak backend dengan "Nominal transfer
+                     wajib diisi minimal Rp10.000." Field ini menutup celah itu. -->
+                <div id="mktCheckoutNominalGroup" class="hidden">
+                    <label id="mktCheckoutNominalLabel" for="mktCheckoutNominal">Nominal Transfer
+                        <input type="number" id="mktCheckoutNominal" placeholder="Masukkan Nominal (min Rp10.000)"
+                            min="10000" max="50000000" step="1000" inputmode="numeric">
+                    </label>
+                </div>
                 <!-- Bank ID / Kode Bank Search (khusus produk Transfer Antar Bank / TFBANK) -->
                 <div id="mktCheckoutBankGroup" class="hidden">
                     <label class="mkt-bank-field-label">
@@ -1784,6 +1795,20 @@
 
             resetMarketplaceBankSelector();
 
+            // Nominal transfer: muncul hanya untuk produk bank transfer, dan
+            // label/placeholder-nya diambil dari kontrak produk supaya kalau
+            // backend mengubah teksnya, marketplace ikut otomatis.
+            const nominalContract = productContract.nominal_transfer;
+            const nominalGroup = document.getElementById("mktCheckoutNominalGroup");
+            const nominalInput = document.getElementById("mktCheckoutNominal");
+            const nominalNeeded = isBankTransfer || Boolean(nominalContract?.visible);
+            nominalGroup.classList.toggle("hidden", !nominalNeeded);
+            if (nominalNeeded) {
+                if (nominalContract?.label) document.getElementById("mktCheckoutNominalLabel").childNodes[0].nodeValue = nominalContract.label + " ";
+                if (nominalContract?.placeholder) nominalInput.placeholder = nominalContract.placeholder;
+                nominalInput.value = "";
+            }
+
             if (isBankTransfer) {
                 document.getElementById("mktCheckoutBankGroup").classList.remove("hidden");
                 document.getElementById("mktCheckoutServerGroup").classList.add("hidden");
@@ -1952,6 +1977,24 @@
             }
             let serverIdValue = undefined;
 
+            // Nominal transfer wajib untuk bank transfer. Batasnya disamakan
+            // dengan backend (topupController: 10000..50000000) supaya user
+            // dapat pesan jelas di sini, bukan error dari server.
+            let nominalValue = undefined;
+            if (isBankTransfer || productContract.nominal_transfer?.visible) {
+                const rawNominal = document.getElementById("mktCheckoutNominal").value.trim();
+                const parsedNominal = Number(rawNominal);
+                if (!rawNominal || !Number.isSafeInteger(parsedNominal) || parsedNominal < 10000) {
+                    errEl.textContent = "Nominal transfer wajib diisi minimal Rp10.000.";
+                    return;
+                }
+                if (parsedNominal > 50000000) {
+                    errEl.textContent = "Nominal transfer maksimal Rp50.000.000.";
+                    return;
+                }
+                nominalValue = parsedNominal;
+            }
+
             if (isBankTransfer) {
                 const bankId = document.getElementById("mktCheckoutBankId").value.trim();
                 if (!bankId) {
@@ -1983,6 +2026,7 @@
                     kode_produk: currentMktCheckoutProduct.kode_produk,
                     tujuan: targetValue,
                     server_id: serverIdValue,
+                    nominal: nominalValue,
                     ...identityPayload,
                     payment_method: paymentMethod,
                     payment_channel: paymentMethod === "va" ? document.getElementById("mktCheckoutVaBank").value : undefined,
