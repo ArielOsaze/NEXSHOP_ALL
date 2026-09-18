@@ -45,19 +45,36 @@ for (const retired of RETIRED) {
     );
 }
 
-// ── the security/notification work bumped BOTH files it changed ─────────────
-// These are the two entry points this change touched; if either kept its old version, a returning
-// admin or customer would load the previous file and the new feature would silently not appear.
-assert.match(
-    dashboard,
-    /dashboard\.js\?v=\d{8}-login-activity-\d+/,
-    "dashboard.js harus di-bump setelah penambahan Login Activity"
-);
-assert.match(
-    home,
-    /script\.js\?v=\d{8}-account-security-\d+/,
-    "script.js harus di-bump setelah penambahan modal Keamanan Akun"
-);
+// ── entry point yang sering berubah harus benar-benar di-bump ───────────────
+// Kalau salah satu memakai versi lamanya, admin atau pelanggan yang kembali akan
+// memuat berkas lama dan fitur barunya diam-diam tidak muncul.
+//
+// CATATAN: dulu bagian ini memaku LABEL persisnya (`login-activity-\d+`). Itu
+// membuat setiap perubahan berikutnya yang me-bump buster dengan label baru
+// dianggap gagal, padahal justru itu yang diinginkan. Sekarang yang diuji
+// adalah MAKSUDnya: formatnya benar, tanggalnya tidak lebih tua dari
+// pekerjaan terakhir, dan labelnya bukan label yang sudah pensiun.
+const MIN_DATE = "20260916"; // pekerjaan Login Activity / Keamanan Akun
+
+function assertFreshBuster(html, file, label) {
+    const pattern = new RegExp(file.replace(".", "\\.") + "\\?v=(\\d{8})-([a-z0-9-]+)");
+    const m = html.match(pattern);
+    assert.ok(m, `${file} harus memakai cache-buster berversi (format: YYYYMMDD-label)`);
+    const date = m[1];
+    const slug = m[2];
+    assert.ok(
+        date >= MIN_DATE,
+        `${file} busternya (${date}) lebih tua dari pekerjaan ${MIN_DATE}; berkas lama masih akan tersaji`
+    );
+    assert.ok(
+        !RETIRED.some((r) => `${date}-${slug}` === r),
+        `${file} memakai buster yang sudah pensiun (${date}-${slug})`
+    );
+    console.log(`  ${label}: ${date}-${slug} (>= ${MIN_DATE}) OK`);
+}
+
+assertFreshBuster(dashboard, "dashboard.js", "dashboard admin");
+assertFreshBuster(home, "script.js", "beranda");
 
 // ── unrelated, still-true assertions from the original file ─────────────────
 assert.match(
