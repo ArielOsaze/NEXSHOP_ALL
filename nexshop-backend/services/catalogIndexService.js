@@ -1,4 +1,5 @@
 const supabase = require("../config/db");
+const { withStorageRetry } = require("../utils/storageRetry");
 const {
     hitungMarkupWajar,
     cleanProductName,
@@ -71,14 +72,24 @@ async function ambilSemuaProdukAktif() {
     let halaman = 0;
 
     while (true) {
-        const { data, error } = await supabase
-            .from("topup_products")
-            .select(kolom)
-            .eq("is_active", true)
-            .order("kategori", { ascending: true })
-            .order("sort_order", { ascending: true })
-            .order("harga_jual", { ascending: true })
-            .range(halaman * PAGE_SIZE_DB, (halaman + 1) * PAGE_SIZE_DB - 1);
+        // Retry: jalur ini juga kena gangguan koneksi Supabase yang sama dengan
+        // upload (log berisi "getCatalogOperators: TypeError: fetch failed" dan
+        // ConnectTimeoutError). Diukur: 3 permintaan berturut-turut gagal setelah
+        // 48 detik, lalu 2 permintaan berikutnya sukses dalam 66ms. Tanpa retry,
+        // satu blip membuat SELURUH katalog marketplace gagal dimuat (500).
+        const { data, error } = await withStorageRetry(`katalog halaman ${halaman + 1}`, async () => {
+            const hasil = await supabase
+                .from("topup_products")
+                .select(kolom)
+                .eq("is_active", true)
+                .order("kategori", { ascending: true })
+                .order("sort_order", { ascending: true })
+                .order("harga_jual", { ascending: true })
+                .range(halaman * PAGE_SIZE_DB, (halaman + 1) * PAGE_SIZE_DB - 1);
+
+            if (hasil.error) throw hasil.error;
+            return hasil;
+        });
 
         if (error) throw error;
         if (!data || data.length === 0) break;
