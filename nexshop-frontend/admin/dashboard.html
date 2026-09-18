@@ -290,7 +290,7 @@
         </div>
 
         <div class="d-flex gap-2 flex-wrap">
-            <input id="search" class="form-control" data-csp-style="s9fda40b045c373" placeholder="Cari produk...">
+            <input aria-label="Cari produk..." id="search" class="form-control" data-csp-style="s9fda40b045c373" placeholder="Cari produk...">
             <select id="productCategoryFilter" class="form-select" data-csp-style="s0bbe61ca2ee21d">
                 <option value="">Semua Kategori</option>
             </select>
@@ -422,7 +422,7 @@
                 <div class="d-flex flex-wrap gap-2 align-items-center">
                     <div class="order-search position-relative">
                         <i class="bi bi-search order-search-icon"></i>
-                        <input id="orderSearchInput" class="form-control form-control-sm" placeholder="Cari pesanan / nama pelanggan / ID order">
+                        <input aria-label="Cari pesanan / nama pelanggan / ID order" id="orderSearchInput" class="form-control form-control-sm" placeholder="Cari pesanan / nama pelanggan / ID order">
                     </div>
                     <select id="orderStatusFilter" class="form-select form-select-sm" data-csp-style="sacc5f5eec6fe9c">
                         <option value="">Semua status</option>
@@ -713,7 +713,7 @@
                                     <option value="percent">%</option>
                                     <option value="nominal">Rp</option>
                                 </select>
-                                <input type="number" id="topupBulkMarkupValue" class="form-control" placeholder="Nilai">
+                                <input aria-label="Nilai" type="number" id="topupBulkMarkupValue" class="form-control" placeholder="Nilai">
                                 <button class="btn btn-warning" data-csp-onclick="h0b2ac0e2611b54" title="Terapkan markup"><i class="bi bi-check2"></i></button>
                             </div>
                         </div>
@@ -761,7 +761,7 @@
     <div class="offcanvas offcanvas-end" tabindex="-1" id="productDrawer" aria-labelledby="productDrawerLabel" data-csp-style="sa6a9f6fb4b5f9d">
         <div class="offcanvas-header bg-light">
             <h5 class="offcanvas-title fw-bold" id="productDrawerLabel">Detail Produk</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
         </div>
         <div class="offcanvas-body" id="productDrawerBody">
             <!-- Loaded via JS -->
@@ -778,7 +778,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold">Mapping Kategori</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body p-0">
                     <div class="bg-light p-3 border-bottom text-muted small">
@@ -801,9 +801,9 @@
                 </div>
                 <div class="modal-footer bg-light p-2">
                     <form class="w-100 d-flex gap-2" id="addCategoryMapForm">
-                        <input type="text" class="form-control form-control-sm" id="mapInputTv" placeholder="Kategori TokoVoucher" required>
+                        <input aria-label="Kategori TokoVoucher" type="text" class="form-control form-control-sm" id="mapInputTv" placeholder="Kategori TokoVoucher" required>
                         <i class="bi bi-arrow-right text-muted align-self-center"></i>
-                        <input type="text" class="form-control form-control-sm" id="mapInputNs" placeholder="Kategori NexShop" required>
+                        <input aria-label="Kategori NexShop" type="text" class="form-control form-control-sm" id="mapInputNs" placeholder="Kategori NexShop" required>
                         <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-plus"></i></button>
                     </form>
                 </div>
@@ -1059,7 +1059,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold"><i class="bi bi-person-badge me-2"></i>Verifikasi Berkas KTP (KYC)</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body text-center p-4">
                     <div class="mb-3 text-start bg-light p-3 rounded d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -1170,7 +1170,7 @@
                     <label class="form-label text-muted small mb-1">Cari Artikel</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-search"></i></span>
-                        <input type="search" class="form-control" id="editSearchInput" placeholder="Judul atau kutipan..." data-csp-oninput="h9e4fe246a7997c">
+                        <input aria-label="Judul atau kutipan..." type="search" class="form-control" id="editSearchInput" placeholder="Judul atau kutipan..." data-csp-oninput="h9e4fe246a7997c">
                     </div>
                 </div>
                 <div class="col-md-2">
@@ -1220,7 +1220,7 @@
             <table class="table table-hover align-middle mb-0 admin-table">
                 <thead>
                     <tr>
-                        <th data-csp-style="s593d832185de77"><input type="checkbox" id="editSelectAll" data-csp-onchange="h01372c08e6bdc5" class="form-check-input"></th>
+                        <th data-csp-style="s593d832185de77"><input aria-label="Pilih semua artikel" type="checkbox" id="editSelectAll" data-csp-onchange="h01372c08e6bdc5" class="form-check-input"></th>
                         <th>Artikel</th>
                         <th>Kategori</th>
                         <th>Penulis</th>
@@ -1332,7 +1332,7 @@
                                 <button type="button" class="btn btn-sm btn-outline-info px-2 py-1" id="editInlineImageUploadBtn" title="Tambah foto di tengah artikel">
                                     <i class="bi bi-image me-1"></i>Tambah Foto di Tengah
                                 </button>
-                                <input id="editInlineImageFile" type="file" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif">
+                                <input aria-label="Unggah gambar untuk disisipkan ke artikel" id="editInlineImageFile" type="file" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif">
                             </div>
                             <div class="row g-2 mt-2 align-items-end" id="editInlineImageControls">
                                 <div class="col-lg-5">
@@ -1360,8 +1360,7 @@
                                 class="form-control" data-csp-style="s9d564d0618ebc8"
                                 aria-label="Editor konten artikel"
                                 aria-multiline="true"
-                                spellcheck="true"
-                            ></div>
+                                spellcheck="true"></div>
                             <div class="form-text d-flex justify-content: space-between">
                                 <span>Gunakan format yang memudahkan pembaca. Minimal 100 kata untuk artikel yang solid.</span>
                                 <span id="editWordCount" class="ms-auto text-muted">0 kata</span>
@@ -1446,16 +1445,16 @@
                         <h6 class="mb-3 fw-semibold">Tambah Sumber Baru</h6>
                         <div class="row g-2">
                             <div class="col-md-4">
-                                <input id="addSourceName" class="form-control form-control-sm" maxlength="120" placeholder="Nama media (mis. IGN, Kotaku)">
+                                <input aria-label="Nama media (mis. IGN, Kotaku)" id="addSourceName" class="form-control form-control-sm" maxlength="120" placeholder="Nama media (mis. IGN, Kotaku)">
                             </div>
                             <div class="col-md-8">
-                                <input id="addSourceUrl" type="url" class="form-control form-control-sm font-monospace" placeholder="https://... (URL artikel sumber)">
+                                <input aria-label="https://... (URL artikel sumber)" id="addSourceUrl" type="url" class="form-control form-control-sm font-monospace" placeholder="https://... (URL artikel sumber)">
                             </div>
                             <div class="col-md-6">
-                                <input id="addSourceTitle" class="form-control form-control-sm" maxlength="255" placeholder="Judul artikel sumber (opsional)">
+                                <input aria-label="Judul artikel sumber (opsional)" id="addSourceTitle" class="form-control form-control-sm" maxlength="255" placeholder="Judul artikel sumber (opsional)">
                             </div>
                             <div class="col-md-6">
-                                <input id="addSourceDate" type="date" class="form-control form-control-sm" title="Tanggal terbit artikel sumber">
+                                <input aria-label="Tanggal sumber berita" id="addSourceDate" type="date" class="form-control form-control-sm" title="Tanggal terbit artikel sumber">
                             </div>
                             <div class="col-12">
                                 <textarea id="addSourceNotes" class="form-control form-control-sm" rows="2" maxlength="2000" placeholder="Catatan internal editor — tidak tampil ke publik (opsional)"></textarea>
@@ -1607,7 +1606,7 @@
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-3">
-                    <label class="form-label text-muted small">Cari</label>
+                    <label class="form-label text-muted small" for="searchRating">Cari</label>
                     <input type="text" class="form-control" id="searchRating" placeholder="Order ID / Nama">
                 </div>
                 <div class="col-md-2">
@@ -1630,11 +1629,11 @@
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label text-muted small">Dari Tanggal</label>
+                    <label class="form-label text-muted small" for="filterRatingFrom">Dari Tanggal</label>
                     <input type="date" class="form-control" id="filterRatingFrom">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label text-muted small">Sampai Tanggal</label>
+                    <label class="form-label text-muted small" for="filterRatingTo">Sampai Tanggal</label>
                     <input type="date" class="form-control" id="filterRatingTo">
                 </div>
                 <div class="col-md-1 d-flex align-items-end">
@@ -1711,12 +1710,12 @@
         <div class="modal-content bg-panel">
             <div class="modal-header border-line">
                 <h5 class="modal-title" id="customTestimonialModalTitle"><i class="bi bi-chat-square-quote me-2"></i>Tambah Testimoni</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="ctId">
                 <div class="text-center mb-3">
-                    <img id="ctAvatarPreview" src="" class="d-none rounded-circle mb-2" data-csp-style="sa6e8254138fa18">
+                    <img id="ctAvatarPreview" src="" class="d-none rounded-circle mb-2" data-csp-style="sa6e8254138fa18" alt="">
                     <div class="d-flex justify-content-center">
                         <label class="btn btn-outline-secondary btn-sm mb-0">
                             <i class="bi bi-camera me-1"></i>Foto Profil
@@ -1726,7 +1725,7 @@
                     <div class="form-text">Opsional -- kalau kosong, akan ditampilkan inisial nama.</div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Nama Pembeli</label>
+                    <label class="form-label" for="ctName">Nama Pembeli</label>
                     <input type="text" class="form-control" id="ctName" placeholder="Contoh: Budi S.">
                 </div>
                 <div class="row g-3 mb-3">
@@ -1741,7 +1740,7 @@
                         </select>
                     </div>
                     <div class="col-6">
-                        <label class="form-label">Produk Dibeli</label>
+                        <label class="form-label" for="ctProductName">Produk Dibeli</label>
                         <input type="text" class="form-control" id="ctProductName" placeholder="Contoh: 5 Diamonds">
                     </div>
                 </div>
@@ -1785,21 +1784,21 @@
         <div class="card-body">
             <form id="profileForm" class="row g-3" data-csp-style="s82c063887d988d">
                 <div class="col-12">
-                    <label class="form-label">Nama Lengkap</label>
+                    <label class="form-label" for="profileName">Nama Lengkap</label>
                     <input id="profileName" class="form-control">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Email</label>
+                    <label class="form-label" for="profileEmail">Email</label>
                     <input id="profileEmail" type="email" class="form-control">
                 </div>
                 <hr class="mt-2">
                 <p class="text-muted small mb-0">Kosongkan bagian di bawah ini kalau tidak ingin mengganti password.</p>
                 <div class="col-12">
-                    <label class="form-label">Password Saat Ini</label>
+                    <label class="form-label" for="profileCurrentPassword">Password Saat Ini</label>
                     <input id="profileCurrentPassword" type="password" class="form-control" autocomplete="current-password">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Password Baru</label>
+                    <label class="form-label" for="profileNewPassword">Password Baru</label>
                     <input id="profileNewPassword" type="password" class="form-control" autocomplete="new-password" minlength="4">
                 </div>
                 <p class="text-danger small mb-0" id="profileError"></p>
@@ -1819,32 +1818,32 @@
                 <div id="staffSettingsApprovalNotice" class="col-12 alert alert-warning d-none small">
                     <i class="bi bi-shield-exclamation me-1"></i>
                     Kamu login sebagai <strong>Staff</strong>. Perubahan pengaturan tidak langsung diterapkan; request akan dikirim ke Admin untuk approval.
-                    <label class="form-label mt-2 mb-1">Alasan perubahan (opsional)</label>
+                    <label class="form-label mt-2 mb-1" for="staffApprovalReason">Alasan perubahan (opsional)</label>
                     <input id="staffApprovalReason" class="form-control" maxlength="1000" placeholder="Jelaskan kebutuhan perubahan ini">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Nama Toko</label>
+                    <label class="form-label" for="storeName">Nama Toko</label>
                     <input id="storeName" class="form-control" placeholder="NexShop">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Tagline</label>
+                    <label class="form-label" for="storeTagline">Tagline</label>
                     <input id="storeTagline" class="form-control" placeholder="Play More. Pay Less.">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Nomor WhatsApp Admin</label>
+                    <label class="form-label" for="storeWhatsapp">Nomor WhatsApp Admin</label>
                     <input id="storeWhatsapp" class="form-control" placeholder="6287792634063">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Nomor Telepon (tampil di footer/Kontak)</label>
+                    <label class="form-label" for="storePhone">Nomor Telepon (tampil di footer/Kontak)</label>
                     <input id="storePhone" class="form-control" placeholder="0877-9263-4063">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Email Kontak</label>
+                    <label class="form-label" for="storeEmail">Email Kontak</label>
                     <input id="storeEmail" type="text" class="form-control" placeholder="email1@gmail.com, email2@gmail.com">
                     <div class="form-text">Bisa isi maksimal 2 email. Pisahkan dengan koma, titik koma, atau baris baru supaya tampil sebagai tombol terpisah.</div>
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Instagram</label>
+                    <label class="form-label" for="storeInstagram">Instagram</label>
                     <input id="storeInstagram" class="form-control" placeholder="nexshop_id atau https://instagram.com/nexshop_id">
                     <div class="form-text">Dipakai di halaman Kontak dan saat NexBot mengirim link sosmed resmi ke customer.</div>
                 </div>
@@ -1854,9 +1853,9 @@
                     <div class="form-text text-warning">⚠️ Alamat ini WAJIB sama persis dengan alamat usaha yang kamu daftarkan di iPaymu. Alamat ini otomatis tampil di footer & halaman Kontak.</div>
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Logo Toko</label>
+                    <label class="form-label" for="storeLogoInput">Logo Toko</label>
                     <input type="file" id="storeLogoInput" class="form-control" accept="image/*">
-                    <img id="storeLogoPreview" src="" class="img-thumbnail mt-3 d-none" data-csp-style="s671ff5a4ee1819">
+                    <img id="storeLogoPreview" src="" class="img-thumbnail mt-3 d-none" data-csp-style="s671ff5a4ee1819" alt="">
                 </div>
 
                 <div class="col-12">
@@ -1867,12 +1866,12 @@
                     <div class="form-text">Bar statistik (Transaksi Sukses, Game Didukung, dll) yang tampil di bawah hero banner.</div>
                 </div>
                 <div class="col-6">
-                    <label class="form-label">Boost "Transaksi Sukses"</label>
+                    <label class="form-label" for="storeTrustOrdersOffset">Boost "Transaksi Sukses"</label>
                     <input type="number" id="storeTrustOrdersOffset" class="form-control" placeholder="0" min="0">
                     <div class="form-text">Ditambahkan ke jumlah transaksi sukses asli — angka tetap terus naik seiring transaksi beneran masuk.</div>
                 </div>
                 <div class="col-6">
-                    <label class="form-label">Boost "Game & Voucher Didukung"</label>
+                    <label class="form-label" for="storeTrustGamesOffset">Boost "Game & Voucher Didukung"</label>
                     <input type="number" id="storeTrustGamesOffset" class="form-control" placeholder="0" min="0">
                     <div class="form-text">Ditambahkan ke jumlah kategori game aktif asli.</div>
                 </div>
@@ -1882,7 +1881,7 @@
                     <div class="form-text">Pisahkan tiap pesan dengan tanda <code>|</code>. Ini teks yang berjalan di bawah hero banner (di atas "Hall of Fame").</div>
                 </div>
                 <div class="col-6">
-                    <label class="form-label">Kecepatan Bar Berjalan (detik)</label>
+                    <label class="form-label" for="storeTickerSpeed">Kecepatan Bar Berjalan (detik)</label>
                     <input type="number" id="storeTickerSpeed" class="form-control" placeholder="30" min="5" max="120">
                     <div class="form-text">Makin kecil angkanya, makin cepat jalannya. Default 30 detik.</div>
                 </div>
@@ -1931,11 +1930,11 @@
             <form id="apiKeysForm" class="row g-3" data-csp-style="s16467756961f87">
                 <div class="col-12"><h6 class="text-uppercase text-muted small mb-0">iPaymu</h6></div>
                 <div class="col-12">
-                    <label class="form-label">VA (Virtual Account) iPaymu</label>
+                    <label class="form-label" for="ipaymuVa">VA (Virtual Account) iPaymu</label>
                     <input id="ipaymuVa" class="form-control" placeholder="1179xxxxxx">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">API Key</label>
+                    <label class="form-label" for="ipaymuApiKey">API Key</label>
                     <input id="ipaymuApiKey" class="form-control" placeholder="API Key dari dashboard iPaymu">
                 </div>
                 <div class="col-12">
@@ -1950,11 +1949,11 @@
 
                 <div class="col-12 mt-4"><h6 class="text-uppercase text-muted small mb-0">TokoVoucher</h6></div>
                 <div class="col-12">
-                    <label class="form-label">Member Code</label>
+                    <label class="form-label" for="tvMemberCode">Member Code</label>
                     <input id="tvMemberCode" class="form-control" placeholder="MEMBER20220801UAXH95">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Secret Key</label>
+                    <label class="form-label" for="tvSecret">Secret Key</label>
                     <input id="tvSecret" class="form-control" placeholder="Secret key dari member.tokovoucher.net">
                 </div>
 
@@ -1963,13 +1962,13 @@
                     <span id="agStatus" class="badge bg-secondary">ApiGames belum dikonfigurasi</span>
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Merchant ID</label>
+                    <label class="form-label" for="agMerchantId">Merchant ID</label>
                     <input id="agMerchantId" class="form-control" placeholder="Merchant ID dari dashboard ApiGames">
                 </div>
                 <div class="col-12">
                     <label class="form-label">Secret Key</label>
                     <div class="input-group">
-                        <input id="agSecretKey" type="password" class="form-control" placeholder="Tersembunyi jika sudah di-set...">
+                        <input aria-label="Tersembunyi jika sudah di-set..." id="agSecretKey" type="password" class="form-control" placeholder="Tersembunyi jika sudah di-set...">
                         <button type="button" class="btn btn-outline-secondary" id="agTestBtn" data-csp-onclick="h9b8277ca2c40b8">Cek Konfigurasi</button>
                     </div>
                 </div>
@@ -1979,15 +1978,15 @@
 
                 <div class="col-12 mt-4"><h6 class="text-uppercase text-muted small mb-0">Brevo (Email OTP &amp; Invoice)</h6></div>
                 <div class="col-12">
-                    <label class="form-label">API Key</label>
+                    <label class="form-label" for="brevoApiKey">API Key</label>
                     <input id="brevoApiKey" class="form-control" placeholder="API Key dari dashboard Brevo">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Sender Email</label>
+                    <label class="form-label" for="brevoSenderEmail">Sender Email</label>
                     <input id="brevoSenderEmail" type="email" class="form-control" placeholder="noreply@nexshop.cloud">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Sender Name</label>
+                    <label class="form-label" for="brevoSenderName">Sender Name</label>
                     <input id="brevoSenderName" class="form-control" placeholder="NexShop">
                 </div>
                 <div class="col-12">
@@ -1995,30 +1994,30 @@
                 </div>
 
                 <div class="col-12 mt-4"><h6 class="text-uppercase text-muted small mb-0">Google Gemini (NexShop News &amp; AI)</h6></div>
-                <div class="col-12"><label class="form-label">Gemini API Key</label><input id="geminiApiKey" type="password" class="form-control" placeholder="AIza..."></div>
-                <div class="col-12"><label class="form-label">Model</label><input id="geminiNewsModel" class="form-control" placeholder="gemini-2.5-flash"></div>
+                <div class="col-12"><label class="form-label" for="geminiApiKey">Gemini API Key</label><input id="geminiApiKey" type="password" class="form-control" placeholder="AIza..."></div>
+                <div class="col-12"><label class="form-label" for="geminiNewsModel">Model</label><input id="geminiNewsModel" class="form-control" placeholder="gemini-2.5-flash"></div>
                 <div class="col-12"><div class="form-text">Dipakai untuk merangkum riset artikel NexShop News dan sebagai penyedia jawaban NexBot. Bila Gemini tidak tersedia, fitur terkait jatuh ke penyedia AI lain atau fallback metadata.</div></div>
 
                 <div class="col-12 mt-4"><h6 class="text-uppercase text-muted small mb-0">SMTP (Email)</h6></div>
-                <div class="col-md-8"><label class="form-label">SMTP Host</label><input id="smtpHost" class="form-control" placeholder="smtp.example.com"></div>
-                <div class="col-md-4"><label class="form-label">Port</label><input id="smtpPort" type="number" min="1" max="65535" class="form-control" placeholder="587"></div>
-                <div class="col-12"><label class="form-label">Username</label><input id="smtpUser" class="form-control" autocomplete="username"></div>
-                <div class="col-12"><label class="form-label">Password</label><input id="smtpPassword" type="password" class="form-control" autocomplete="new-password"></div>
-                <div class="col-md-6"><label class="form-label">From Email</label><input id="smtpFromEmail" type="email" class="form-control"></div>
-                <div class="col-md-6"><label class="form-label">From Name</label><input id="smtpFromName" class="form-control" placeholder="NexShop"></div>
+                <div class="col-md-8"><label class="form-label" for="smtpHost">SMTP Host</label><input id="smtpHost" class="form-control" placeholder="smtp.example.com"></div>
+                <div class="col-md-4"><label class="form-label" for="smtpPort">Port</label><input id="smtpPort" type="number" min="1" max="65535" class="form-control" placeholder="587"></div>
+                <div class="col-12"><label class="form-label" for="smtpUser">Username</label><input id="smtpUser" class="form-control" autocomplete="username"></div>
+                <div class="col-12"><label class="form-label" for="smtpPassword">Password</label><input id="smtpPassword" type="password" class="form-control" autocomplete="new-password"></div>
+                <div class="col-md-6"><label class="form-label" for="smtpFromEmail">From Email</label><input id="smtpFromEmail" type="email" class="form-control"></div>
+                <div class="col-md-6"><label class="form-label" for="smtpFromName">From Name</label><input id="smtpFromName" class="form-control" placeholder="NexShop"></div>
 
                 <div id="legacyWaApiSettings" class="d-none">
                 <div class="col-12 mt-4"><h6 class="text-uppercase text-muted small mb-0">WA Gateway (Notifikasi WhatsApp)</h6></div>
                 <div class="col-12">
-                    <label class="form-label">URL WA API Server</label>
+                    <label class="form-label" for="waapiUrl">URL WA API Server</label>
                     <input id="waapiUrl" class="form-control" placeholder="http://127.0.0.1:8080 (WA API server)">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">API Key WA Gateway</label>
+                    <label class="form-label" for="waapiKey">API Key WA Gateway</label>
                     <input id="waapiKey" type="password" class="form-control" placeholder="Klik Generate / Rotasi Key dari Dashboard" readonly>
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Nomor Tujuan Notifikasi</label>
+                    <label class="form-label" for="waapiTargetNumber">Nomor Tujuan Notifikasi</label>
                     <input id="waapiTargetNumber" class="form-control" placeholder="62812xxxxxxxx">
                 </div>
                 <div class="col-12">
@@ -2072,11 +2071,11 @@
                         <h6 class="mb-2"><i class="bi bi-send-check me-1"></i>Test Kirim WhatsApp Pelanggan (WA API)</h6>
                         <div class="row g-2">
                             <div class="col-12 col-md-5">
-                                <label class="form-label small">Nomor Tujuan Test</label>
+                                <label class="form-label small" for="fonnteTestNumber">Nomor Tujuan Test</label>
                                 <input id="fonnteTestNumber" class="form-control form-control-sm" placeholder="08123xxxxxx">
                             </div>
                             <div class="col-12 col-md-7">
-                                <label class="form-label small">Pesan Test</label>
+                                <label class="form-label small" for="fonnteTestMessage">Pesan Test</label>
                                 <input id="fonnteTestMessage" class="form-control form-control-sm" placeholder="Test dari WA API NexShop">
                             </div>
                         </div>
@@ -2096,11 +2095,11 @@
                         <p class="text-muted small mb-3">Kirim pesan percobaan langsung ke gateway WA buat mastiin URL/Key/Nomor di atas sudah bener. Kalau field di atas masih kosong, klik <strong>Simpan API Keys</strong> dulu, baru test.</p>
                         <div class="row g-2">
                             <div class="col-12 col-md-5">
-                                <label class="form-label small">Nomor Tujuan Test</label>
+                                <label class="form-label small" for="waapiTestNumber">Nomor Tujuan Test</label>
                                 <input id="waapiTestNumber" class="form-control form-control-sm" placeholder="62812xxxxxxxx (kosongkan = pakai Nomor Tujuan di atas)">
                             </div>
                             <div class="col-12 col-md-7">
-                                <label class="form-label small">Pesan Test</label>
+                                <label class="form-label small" for="waapiTestMessage">Pesan Test</label>
                                 <input id="waapiTestMessage" class="form-control form-control-sm" placeholder="Test notifikasi WhatsApp dari NexShop Admin Dashboard ✅">
                             </div>
                         </div>
@@ -2173,15 +2172,15 @@
             <p class="text-muted small">Mascot tampil sebagai overlay di bawah logo. Upload PNG/WebP mascot dan web; logo NexShop tidak diubah.</p>
             <form class="row g-3" data-csp-style="s42fa58e979e925">
                 <div class="col-md-6 form-check ms-2"><input id="mascotEnabled" class="form-check-input" type="checkbox"><label class="form-check-label" for="mascotEnabled">Aktifkan Event Mascot</label></div>
-                <div class="col-md-6"><label class="form-label">Nama Event</label><input id="mascotEventName" class="form-control" placeholder="Spider-Man: Brand New Day"></div>
-                <div class="col-md-6"><label class="form-label">Upload Mascot (PNG/WebP)</label><input id="mascotImageInput" type="file" accept="image/png,image/webp" class="form-control"></div>
-                <div class="col-md-6"><label class="form-label">Upload Spider Web (PNG/WebP)</label><input id="mascotWebInput" type="file" accept="image/png,image/webp" class="form-control"></div>
-                <div class="col-md-4"><label class="form-label">Kecepatan animasi</label><input id="mascotSpeed" type="number" min="0.5" max="2" step="0.1" class="form-control" value="1"></div>
-                <div class="col-md-4"><label class="form-label">Delay (ms)</label><input id="mascotDelay" type="number" min="0" max="5000" step="100" class="form-control" value="500"></div>
-                <div class="col-md-4"><label class="form-label">Scale</label><input id="mascotScale" type="number" min="0.5" max="2" step="0.1" class="form-control" value="1"></div>
+                <div class="col-md-6"><label class="form-label" for="mascotEventName">Nama Event</label><input id="mascotEventName" class="form-control" placeholder="Spider-Man: Brand New Day"></div>
+                <div class="col-md-6"><label class="form-label" for="mascotImageInput">Upload Mascot (PNG/WebP)</label><input id="mascotImageInput" type="file" accept="image/png,image/webp" class="form-control"></div>
+                <div class="col-md-6"><label class="form-label" for="mascotWebInput">Upload Spider Web (PNG/WebP)</label><input id="mascotWebInput" type="file" accept="image/png,image/webp" class="form-control"></div>
+                <div class="col-md-4"><label class="form-label" for="mascotSpeed">Kecepatan animasi</label><input id="mascotSpeed" type="number" min="0.5" max="2" step="0.1" class="form-control" value="1"></div>
+                <div class="col-md-4"><label class="form-label" for="mascotDelay">Delay (ms)</label><input id="mascotDelay" type="number" min="0" max="5000" step="100" class="form-control" value="500"></div>
+                <div class="col-md-4"><label class="form-label" for="mascotScale">Scale</label><input id="mascotScale" type="number" min="0.5" max="2" step="0.1" class="form-control" value="1"></div>
                 <div class="col-md-4"><label class="form-label">Position</label><select id="mascotPosition" class="form-select"><option value="center">Tengah logo (fixed)</option></select></div>
-                <div class="col-md-6"><label class="form-label">Mulai</label><input id="mascotStartDate" type="datetime-local" class="form-control"></div>
-                <div class="col-md-6"><label class="form-label">Berakhir</label><input id="mascotEndDate" type="datetime-local" class="form-control"></div>
+                <div class="col-md-6"><label class="form-label" for="mascotStartDate">Mulai</label><input id="mascotStartDate" type="datetime-local" class="form-control"></div>
+                <div class="col-md-6"><label class="form-label" for="mascotEndDate">Berakhir</label><input id="mascotEndDate" type="datetime-local" class="form-control"></div>
                 <div class="col-12"><button type="button" class="btn btn-success" data-csp-onclick="h91dfee8af64336"><i class="bi bi-floppy"></i> Simpan Event</button><button type="button" class="btn btn-outline-primary ms-2" data-csp-onclick="hb4744e4d1aa9ef"><i class="bi bi-play"></i> Preview Animation</button><p id="mascotError" class="text-danger small mt-2 mb-0"></p></div>
             </form>
         </div>
@@ -2216,7 +2215,7 @@
             <div class="border rounded p-3 mb-4 bg-body-tertiary">
                 <label class="form-label small text-uppercase text-muted mb-1">URL Callback di dashboard TokoVoucher</label>
                 <div class="input-group">
-                    <input id="whInboundUrl" class="form-control font-monospace" readonly value="-">
+                    <input aria-label="URL Callback di dashboard TokoVoucher" id="whInboundUrl" class="form-control font-monospace" readonly value="-">
                     <button type="button" class="btn btn-outline-secondary" id="whCopyInboundBtn"><i class="bi bi-clipboard"></i> Salin</button>
                 </div>
                 <div class="form-text">Isi URL ini <strong>sekali</strong> di TokoVoucher. Semua toko di bawah menerima salinannya dari NexShop, bukan langsung dari TokoVoucher.</div>
@@ -2237,24 +2236,24 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Nama Toko / Label <span class="text-danger">*</span></label>
-                    <input id="whLabel" class="form-control" maxlength="80" placeholder="Toko Berkah Cell">
+                    <input aria-label="Toko Berkah Cell" id="whLabel" class="form-control" maxlength="80" placeholder="Toko Berkah Cell">
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Owner User ID (opsional)</label>
+                    <label class="form-label" for="whOwnerUserId">Owner User ID (opsional)</label>
                     <input id="whOwnerUserId" type="number" class="form-control" placeholder="ID user reseller di NexShop">
                 </div>
                 <div class="col-12">
                     <label class="form-label">URL Webhook Tujuan <span class="text-danger">*</span></label>
-                    <input id="whTargetUrl" class="form-control font-monospace" placeholder="https://tokoberkah.id/api/callback/tokovoucher">
+                    <input aria-label="https://tokoberkah.id/api/callback/tokovoucher" id="whTargetUrl" class="form-control font-monospace" placeholder="https://tokoberkah.id/api/callback/tokovoucher">
                     <div class="form-text">Wajib HTTPS dan tidak boleh mengarah ke alamat jaringan internal.</div>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Prefix Ref ID</label>
+                    <label class="form-label" for="whRefPrefix">Prefix Ref ID</label>
                     <input id="whRefPrefix" class="form-control font-monospace" maxlength="40" placeholder="TKB-">
                     <div class="form-text">Callback diteruskan kalau <code>ref_id</code> transaksi diawali prefix ini. Minta toko memakai prefix unik saat membuat transaksi.</div>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Catatan (opsional)</label>
+                    <label class="form-label" for="whOwnerNote">Catatan (opsional)</label>
                     <input id="whOwnerNote" class="form-control" maxlength="300" placeholder="PIC: 08xx, kontrak s/d Des 2026">
                 </div>
                 <div class="col-12">
@@ -2289,7 +2288,7 @@
                 <div class="fw-semibold mb-1"><i class="bi bi-key me-1"></i> Signing Secret</div>
                 <p class="small mb-2">Simpan sekarang dan kirim ke pemilik toko lewat jalur aman. Setelah panel ini ditutup, secret hanya bisa dilihat lagi dengan Security PIN.</p>
                 <div class="input-group">
-                    <input id="whSecretValue" class="form-control font-monospace" readonly>
+                    <input aria-label="Secret webhook TokoVoucher" id="whSecretValue" class="form-control font-monospace" readonly>
                     <button type="button" class="btn btn-outline-secondary" id="whCopySecretBtn"><i class="bi bi-clipboard"></i> Salin</button>
                     <button type="button" class="btn btn-outline-secondary" id="whCloseSecretBtn">Tutup</button>
                 </div>
@@ -2408,7 +2407,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
             </p>
             <form id="unlockLoginForm" class="row g-3" data-csp-style="s954f5c0298736e" data-csp-onsubmit="h511eb8cd57edca">
                 <div class="col-12">
-                    <label class="form-label">Alamat IP</label>
+                    <label class="form-label" for="unlockLoginIp">Alamat IP</label>
                     <input id="unlockLoginIp" class="form-control" placeholder="contoh: 103.10.xx.xx">
                 </div>
                 <p class="text-danger small mb-0" id="unlockLoginError"></p>
@@ -2457,8 +2456,8 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                 <div class="card-body">
                     <h5>Konfigurasi WA API</h5>
                     <p class="text-muted small">API key tidak ditampilkan di halaman ini. Generate/rotasi dilakukan lewat Security PIN dan otomatis disinkronkan ke runtime gateway.</p>
-                    <div class="mb-3"><label class="form-label">URL Gateway</label><input id="waManagerUrl" class="form-control font-monospace" placeholder="http://127.0.0.1:8080"></div>
-                    <div class="mb-3"><label class="form-label">Nomor Notifikasi Admin</label><input id="waManagerTarget" class="form-control" placeholder="087792634063"></div>
+                    <div class="mb-3"><label class="form-label" for="waManagerUrl">URL Gateway</label><input id="waManagerUrl" class="form-control font-monospace" placeholder="http://127.0.0.1:8080"></div>
+                    <div class="mb-3"><label class="form-label" for="waManagerTarget">Nomor Notifikasi Admin</label><input id="waManagerTarget" class="form-control" placeholder="087792634063"></div>
                     <button type="button" class="btn btn-primary" data-csp-onclick="h059a287923a538"><i class="bi bi-shield-lock me-1"></i>Generate / Rotasi Key</button>
                     <div id="waManagerProvisionResult" class="small mt-3"></div>
                 </div>
@@ -2469,9 +2468,9 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                 <div class="card-body">
                     <h5>Testing Chat</h5>
                     <div class="row g-2">
-                        <div class="col-md-4"><label class="form-label small">Nomor Tujuan</label><input id="waManagerTestNumber" class="form-control" placeholder="087..." /></div>
-                        <div class="col-md-8"><label class="form-label small">Pesan</label><input id="waManagerTestMessage" class="form-control" placeholder="Test chat dari Admin NexShop" /></div>
-                        <div class="col-12"><label class="form-label small">URL Foto (opsional, harus HTTPS/public)</label><input id="waManagerTestMedia" class="form-control" placeholder="https://.../promo.jpg" /></div>
+                        <div class="col-md-4"><label class="form-label small" for="waManagerTestNumber">Nomor Tujuan</label><input id="waManagerTestNumber" class="form-control" placeholder="087..." /></div>
+                        <div class="col-md-8"><label class="form-label small" for="waManagerTestMessage">Pesan</label><input id="waManagerTestMessage" class="form-control" placeholder="Test chat dari Admin NexShop" /></div>
+                        <div class="col-12"><label class="form-label small" for="waManagerTestMedia">URL Foto (opsional, harus HTTPS/public)</label><input id="waManagerTestMedia" class="form-control" placeholder="https://.../promo.jpg" /></div>
                     </div>
                     <button type="button" class="btn btn-outline-success mt-3" data-csp-onclick="h2208345317e758"><i class="bi bi-send me-1"></i>Kirim Test Chat</button>
                     <div id="waManagerTestResult" class="small mt-3"></div>
@@ -2485,11 +2484,11 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                     <p class="text-muted small">Campaign hanya dikirim ke kontak terdaftar yang sudah opt-in promo. Pengiriman di-throttle agar tidak spam.</p>
                     <div class="row g-2">
                         <div class="col-md-4"><label class="form-label small">Jenis</label><select id="waCampaignKind" class="form-select"><option value="promo">Promo</option><option value="voucher">Voucher</option><option value="manual">Manual</option></select></div>
-                        <div class="col-md-8"><label class="form-label small">Judul</label><input id="waCampaignTitle" class="form-control" placeholder="Promo akhir pekan"></div>
+                        <div class="col-md-8"><label class="form-label small" for="waCampaignTitle">Judul</label><input id="waCampaignTitle" class="form-control" placeholder="Promo akhir pekan"></div>
                         <div class="col-12"><label class="form-label small">Pesan</label><textarea id="waCampaignMessage" class="form-control" rows="4" placeholder="Halo {name}, ada promo baru di NexShop..."></textarea></div>
-                        <div class="col-md-8"><label class="form-label small">URL Foto (opsional)</label><input id="waCampaignMedia" class="form-control" placeholder="https://.../promo.jpg"></div>
-                        <div class="col-md-4"><label class="form-label small">Kode Voucher (opsional)</label><input id="waCampaignCode" class="form-control" placeholder="HEMAT10"></div>
-                        <div class="col-md-7"><label class="form-label small">Kirim pada</label><input id="waCampaignSchedule" type="datetime-local" class="form-control"></div>
+                        <div class="col-md-8"><label class="form-label small" for="waCampaignMedia">URL Foto (opsional)</label><input id="waCampaignMedia" class="form-control" placeholder="https://.../promo.jpg"></div>
+                        <div class="col-md-4"><label class="form-label small" for="waCampaignCode">Kode Voucher (opsional)</label><input id="waCampaignCode" class="form-control" placeholder="HEMAT10"></div>
+                        <div class="col-md-7"><label class="form-label small" for="waCampaignSchedule">Kirim pada</label><input id="waCampaignSchedule" type="datetime-local" class="form-control"></div>
                     </div>
                     <button class="btn btn-success mt-3" data-csp-onclick="h96e7e4bdbca023"><i class="bi bi-megaphone me-1"></i>Queue Campaign</button>
                     <button class="btn btn-outline-warning mt-3 ms-2" data-csp-onclick="hc1e43f1961beb6"><i class="bi bi-play me-1"></i>Jalankan Queue Sekarang</button>
@@ -2552,7 +2551,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                     <div class="d-flex align-items-center gap-2">
                         <span id="priorityBadge_gemini" class="badge bg-primary text-white">#1</span>
                         <div class="form-check form-switch mb-0" title="Enable / Disable Provider">
-                            <input class="form-check-input" type="checkbox" id="toggle_gemini" checked data-csp-onchange="ha94f61d1195080">
+                            <input aria-label="Aktifkan penyedia AI Gemini" class="form-check-input" type="checkbox" id="toggle_gemini" checked data-csp-onchange="ha94f61d1195080">
                         </div>
                     </div>
                 </div>
@@ -2632,7 +2631,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                     <div class="d-flex align-items-center gap-2">
                         <span id="priorityBadge_groq" class="badge bg-dark text-white">#2</span>
                         <div class="form-check form-switch mb-0" title="Enable / Disable Provider">
-                            <input class="form-check-input" type="checkbox" id="toggle_groq" checked data-csp-onchange="h5cc908ee9a4a7a">
+                            <input aria-label="Aktifkan penyedia AI Groq" class="form-check-input" type="checkbox" id="toggle_groq" checked data-csp-onchange="h5cc908ee9a4a7a">
                         </div>
                     </div>
                 </div>
@@ -2712,7 +2711,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                     <div class="d-flex align-items-center gap-2">
                         <span id="priorityBadge_openrouter" class="badge bg-dark text-white">#3</span>
                         <div class="form-check form-switch mb-0" title="Enable / Disable Provider">
-                            <input class="form-check-input" type="checkbox" id="toggle_openrouter" checked data-csp-onchange="h5480af943110d8">
+                            <input aria-label="Aktifkan penyedia AI OpenRouter" class="form-check-input" type="checkbox" id="toggle_openrouter" checked data-csp-onchange="h5480af943110d8">
                         </div>
                     </div>
                 </div>
@@ -2802,7 +2801,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                     <option value="success">Sukses</option>
                     <option value="failed">Gagal</option>
                 </select>
-                <input id="aiLogDateFilter" type="date" class="form-control form-control-sm" data-csp-style="s78dccdabe86c91" data-csp-onchange="hd8e9d2ff38a3d1">
+                <input aria-label="Filter tanggal log AI" id="aiLogDateFilter" type="date" class="form-control form-control-sm" data-csp-style="s78dccdabe86c91" data-csp-onchange="hd8e9d2ff38a3d1">
                 <button class="btn btn-sm btn-outline-light" data-csp-onclick="h8a1e561c650096"><i class="bi bi-arrow-clockwise me-1"></i> Refresh</button>
             </div>
         </div>
@@ -2891,7 +2890,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                     <i id="modalApiKeyHeaderIcon" class="bi bi-robot text-violet me-2"></i>
                     Konfigurasi AI Provider: <span id="modalApiKeyProviderTitle" data-csp-style="s17b0df4a25b8a7">Provider</span>
                 </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body p-4">
                 <form id="formApiKey" data-csp-onsubmit="h65c58d0d57aab5">
@@ -2927,7 +2926,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                     <div class="mb-4">
                         <label class="form-label fw-bold"><i class="bi bi-key-fill text-warning me-1"></i> API Key Provider</label>
                         <div class="input-group">
-                            <input type="password" id="modalApiKeyInput" class="form-control font-monospace" placeholder="Masukkan API Key baru atau tempel pengganti..." autocomplete="off">
+                            <input aria-label="Masukkan API Key baru atau tempel pengganti..." type="password" id="modalApiKeyInput" class="form-control font-monospace" placeholder="Masukkan API Key baru atau tempel pengganti..." autocomplete="off">
                             <button class="btn btn-outline-light" type="button" data-csp-onclick="h4aa1d36417eec6" title="Tampilkan / Sembunyikan Key">
                                 <i id="iconToggleKey" class="bi bi-eye"></i>
                             </button>
@@ -2948,7 +2947,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-bold"><i class="bi bi-code-square me-1"></i> Nama Model Custom</label>
-                            <input type="text" id="modalApiKeyModelInput" class="form-control font-monospace" placeholder="Atau ketik model custom...">
+                            <input aria-label="Atau ketik model custom..." type="text" id="modalApiKeyModelInput" class="form-control font-monospace" placeholder="Atau ketik model custom...">
                         </div>
                     </div>
 
@@ -2957,11 +2956,11 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                         <h6 class="fw-bold mb-2" data-csp-style="sa9fd68747ac587"><i class="bi bi-globe me-1 text-cyan"></i> Pengaturan Khusus OpenRouter</h6>
                         <div class="row g-2">
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">HTTP-Referer Header</label>
+                                <label class="form-label small fw-semibold" for="modalApiKeyHttpReferer">HTTP-Referer Header</label>
                                 <input type="url" id="modalApiKeyHttpReferer" class="form-control form-control-sm" placeholder="https://nexshop.id">
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">X-Title (App Name) Header</label>
+                                <label class="form-label small fw-semibold" for="modalApiKeyAppName">X-Title (App Name) Header</label>
                                 <input type="text" id="modalApiKeyAppName" class="form-control form-control-sm" placeholder="NexShop NexBot">
                             </div>
                         </div>
@@ -3203,7 +3202,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 
     <div class="modal-header">
         <h5 class="modal-title" id="promoModalTitle"><i class="bi bi-megaphone me-2"></i>Tambah Slide</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
     </div>
 
     <div class="modal-body">
@@ -3225,15 +3224,15 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Urutan Tampil</label>
+                    <label class="form-label" for="promoSortOrder">Urutan Tampil</label>
                     <input id="promoSortOrder" type="number" min="0" class="form-control" placeholder="0">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Badge (teks kecil di atas judul)</label>
+                    <label class="form-label" for="promoBadge">Badge (teks kecil di atas judul)</label>
                     <input id="promoBadge" class="form-control" placeholder="🔥 Promo Minggu Ini">
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Judul</label>
+                    <label class="form-label" for="promoTitle">Judul</label>
                     <input id="promoTitle" class="form-control" required placeholder="Stok Terbatas, Harga Bersahabat">
                     <div class="form-text">Tetap wajib diisi walau "Gambar Full" aktif — dipakai sebagai label internal di dashboard, bukan ditampilkan di toko.</div>
                 </div>
@@ -3242,24 +3241,24 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                     <textarea id="promoDesc" rows="3" class="form-control" data-csp-style="sd7ffb06d6c82c5" placeholder="Game key & akses premium mulai dari Rp29.000..."></textarea>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Teks Tombol</label>
+                    <label class="form-label" for="promoCtaText">Teks Tombol</label>
                     <input id="promoCtaText" class="form-control" placeholder="Jelajahi Katalog">
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">Link Tombol</label>
+                    <label class="form-label" for="promoCtaLink">Link Tombol</label>
                     <input id="promoCtaLink" class="form-control" placeholder="#games">
                     <div class="form-text">Kalau "Gambar Full" aktif, link ini bikin seluruh gambar bisa diklik (teks tombol diabaikan).</div>
                 </div>
                 <div class="col-12">
-                    <label class="form-label">Gambar Banner (Desktop)</label>
+                    <label class="form-label" for="promoImageInput">Gambar Banner (Desktop)</label>
                     <input type="file" id="promoImageInput" class="form-control" accept="image/*">
-                    <img id="promoImagePreview" src="" class="img-thumbnail mt-3 d-none" data-csp-style="s6e2b86e2c464ff">
+                    <img id="promoImagePreview" src="" class="img-thumbnail mt-3 d-none" data-csp-style="s6e2b86e2c464ff" alt="">
                     <div class="form-text">Upload langsung dari sini — tidak perlu URL manual lagi. Disarankan rasio lebar, mis. 1600x600.</div>
                 </div>
                 <div class="col-12">
                     <label class="form-label">Gambar Banner (Mobile) <span class="text-muted">— opsional</span></label>
-                    <input type="file" id="promoMobileImageInput" class="form-control" accept="image/*">
-                    <img id="promoMobileImagePreview" src="" class="img-thumbnail mt-3 d-none" data-csp-style="s6e2b86e2c464ff">
+                    <input aria-label="Unggah gambar promo untuk tampilan mobile" type="file" id="promoMobileImageInput" class="form-control" accept="image/*">
+                    <img id="promoMobileImagePreview" src="" class="img-thumbnail mt-3 d-none" data-csp-style="s6e2b86e2c464ff" alt="">
                     <div class="form-text">Disarankan rasio 16:9. Kalau kosong, HP bakal pakai gambar Desktop di atas (bisa kepotong kalau rasionya beda jauh).</div>
                 </div>
                 <div class="col-12">
@@ -3292,7 +3291,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 <div class="modal-content">
     <div class="modal-header">
         <h5 class="modal-title"><i class="bi bi-clock-history me-2"></i>Riwayat Pelanggan</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
     </div>
     <div class="modal-body" id="userDetailBody">
         <div class="text-center text-muted py-5"><span class="spinner-border spinner-border-sm me-2"></span>Memuat...</div>
@@ -3307,17 +3306,17 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 <div class="modal-content">
     <div class="modal-header">
         <h5 class="modal-title" id="promoCodeModalTitle"><i class="bi bi-ticket-perforated me-2"></i>Buat Kode Promo</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
     </div>
     <div class="modal-body">
         <form id="promoCodeForm" class="row g-3">
             <div class="col-12">
-                <label class="form-label">Kode</label>
+                <label class="form-label" for="pcCode">Kode</label>
                 <input id="pcCode" class="form-control text-uppercase" placeholder="MERDEKA25" data-csp-style="s00c79ca2dcd977">
             </div>
             <div class="col-12">
                 <label class="form-label">Deskripsi <span class="text-muted">(opsional, buat catatan internal)</span></label>
-                <input id="pcDescription" class="form-control" placeholder="Promo 17 Agustus">
+                <input aria-label="Promo 17 Agustus" id="pcDescription" class="form-control" placeholder="Promo 17 Agustus">
             </div>
             <div class="col-md-6">
                 <label class="form-label">Tipe Diskon</label>
@@ -3327,29 +3326,29 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                 </select>
             </div>
             <div class="col-md-6">
-                <label class="form-label">Nilai Diskon</label>
+                <label class="form-label" for="pcDiscountValue">Nilai Diskon</label>
                 <input id="pcDiscountValue" type="number" min="0" class="form-control" placeholder="Contoh: 25">
             </div>
             <div class="col-md-6">
                 <label class="form-label">Maks. Potongan <span class="text-muted">(khusus tipe %, opsional)</span></label>
-                <input id="pcMaxDiscount" type="number" min="0" class="form-control" placeholder="Contoh: 50000">
+                <input aria-label="Contoh: 50000" id="pcMaxDiscount" type="number" min="0" class="form-control" placeholder="Contoh: 50000">
             </div>
             <div class="col-md-6">
-                <label class="form-label">Minimal Belanja</label>
+                <label class="form-label" for="pcMinPurchase">Minimal Belanja</label>
                 <input id="pcMinPurchase" type="number" min="0" class="form-control" placeholder="0">
             </div>
             <div class="col-md-6">
                 <label class="form-label">Batas Pemakaian <span class="text-muted">(opsional, total semua user)</span></label>
-                <input id="pcMaxUses" type="number" min="1" class="form-control" placeholder="Tanpa batas">
+                <input aria-label="Tanpa batas" id="pcMaxUses" type="number" min="1" class="form-control" placeholder="Tanpa batas">
             </div>
             <div class="col-md-6">
                 <label class="form-label">Batas Pemakaian per User <span class="text-muted">(opsional)</span></label>
-                <input id="pcMaxUsesPerUser" type="number" min="1" class="form-control" placeholder="Tanpa batas">
+                <input aria-label="Tanpa batas" id="pcMaxUsesPerUser" type="number" min="1" class="form-control" placeholder="Tanpa batas">
                 <div class="form-text">Contoh: isi <strong>1</strong> buat kode "khusus pembeli baru" biar 1 email cuma bisa pakai sekali.</div>
             </div>
             <div class="col-md-6">
                 <label class="form-label">Kedaluwarsa <span class="text-muted">(opsional)</span></label>
-                <input id="pcExpiresAt" type="date" class="form-control">
+                <input aria-label="Kedaluwarsa promo (opsional)" id="pcExpiresAt" type="date" class="form-control">
             </div>
             <div class="col-12">
                 <div class="form-check form-switch">
@@ -3392,7 +3391,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 
     <div class="modal-header">
         <h5 class="modal-title" id="modalTitle"><i class="bi bi-box-seam me-2"></i>Tambah Produk</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
     </div>
 
     <div class="modal-body">
@@ -3400,18 +3399,18 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
             <div class="row g-3">
 
                 <div class="col-md-6">
-                    <label class="form-label">Nama Produk</label>
+                    <label class="form-label" for="name">Nama Produk</label>
                     <input id="name" class="form-control" required>
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label">Harga</label>
+                    <label class="form-label" for="price">Harga</label>
                     <input id="price" type="number" min="1" class="form-control" required>
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Harga Coret <span class="text-muted">(opsional)</span></label>
-                    <input id="strikePrice" type="number" min="1" class="form-control" placeholder="Contoh: 200000">
+                    <input aria-label="Contoh: 200000" id="strikePrice" type="number" min="1" class="form-control" placeholder="Contoh: 200000">
                 </div>
 
                 <div class="col-12">
@@ -3433,34 +3432,34 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label">Badge</label>
+                    <label class="form-label" for="badge">Badge</label>
                     <input id="badge" class="form-control">
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label">Kategori</label>
+                    <label class="form-label" for="category">Kategori</label>
                     <input id="category" class="form-control">
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label">Rating</label>
+                    <label class="form-label" for="rating">Rating</label>
                     <input id="rating" type="number" step="0.1" min="0" max="5" placeholder="Contoh: 4.9" class="form-control">
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label">Sold</label>
+                    <label class="form-label" for="sold">Sold</label>
                     <input id="sold" type="number" min="0" class="form-control">
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Urutan Tampil <span class="text-muted">(angka kecil tampil duluan)</span></label>
-                    <input id="sortOrder" type="number" min="0" class="form-control" placeholder="Kosongkan = otomatis di paling akhir">
+                    <input aria-label="Kosongkan = otomatis di paling akhir" id="sortOrder" type="number" min="0" class="form-control" placeholder="Kosongkan = otomatis di paling akhir">
                 </div>
 
                 <div class="col-12">
-                    <label class="form-label">Gambar Produk</label>
+                    <label class="form-label" for="image">Gambar Produk</label>
                     <input type="file" id="image" class="form-control" accept="image/*">
-                    <img id="previewImage" src="" class="img-thumbnail mt-3 d-none" data-csp-style="scdf75b58a18e5a">
+                    <img id="previewImage" src="" class="img-thumbnail mt-3 d-none" data-csp-style="scdf75b58a18e5a" alt="">
                 </div>
 
                 <div class="col-12">
@@ -3490,17 +3489,17 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 <div class="modal-content">
     <div class="modal-header">
         <h5 class="modal-title" id="musicModalTitle"><i class="bi bi-music-note-list me-2"></i>Tambah Lagu</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
     </div>
     <div class="modal-body">
         <form id="musicForm" class="row g-3">
             <input type="hidden" id="musicId">
             <div class="col-12">
-                <label class="form-label">Judul Lagu / Artis</label>
+                <label class="form-label" for="musicTitle">Judul Lagu / Artis</label>
                 <input id="musicTitle" class="form-control" required placeholder="Contoh: NCS - Fade">
             </div>
             <div class="col-12">
-                <label class="form-label">File Audio (MP3/WAV/OGG)</label>
+                <label class="form-label" for="musicAudioInput">File Audio (MP3/WAV/OGG)</label>
                 <input type="file" id="musicAudioInput" class="form-control" accept="audio/*">
                 <div class="form-text">Batas maksimal ukuran file adalah 30MB. File langsung di-upload ke server.</div>
                 <div id="musicAudioPreview" class="mt-3 d-none">
@@ -3508,10 +3507,10 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                 </div>
             </div>
             <div class="col-12">
-                <label class="form-label">Gambar Cover (Square)</label>
+                <label class="form-label" for="musicCoverInput">Gambar Cover (Square)</label>
                 <input type="file" id="musicCoverInput" class="form-control" accept="image/*">
                 <div class="form-text">Gambar akan otomatis dicrop bentuk lingkaran di homepage. Ukuran saran: 500x500px.</div>
-                <img id="musicCoverPreview" src="" class="img-thumbnail mt-3 d-none" data-csp-style="sa77e01714e6818">
+                <img id="musicCoverPreview" src="" class="img-thumbnail mt-3 d-none" data-csp-style="sa77e01714e6818" alt="">
             </div>
             <p class="text-danger small mb-0" id="musicError"></p>
         </form>
@@ -3576,9 +3575,9 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
             <div class="modal-header py-2 border-0">
                 <div class="input-group">
                     <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted"></i></span>
-                    <input id="cmdKSearchInput" type="text" class="form-control border-0 shadow-none" placeholder="Cari menu, tindakan, atau halaman..." data-csp-oninput="h023f0ab6927a9e">
+                    <input aria-label="Cari menu, tindakan, atau halaman..." id="cmdKSearchInput" type="text" class="form-control border-0 shadow-none" placeholder="Cari menu, tindakan, atau halaman..." data-csp-oninput="h023f0ab6927a9e">
                 </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body p-2 border-top" id="cmdKResultsList">
                 <!-- Nav items filled by JS -->
@@ -3596,7 +3595,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
     <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
         <div class="toast-header">
             <strong class="me-auto">NexShop</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Tutup"></button>
         </div>
         <div class="toast-body" id="toastMessage">Berhasil</div>
     </div>
@@ -3615,23 +3614,23 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
                             <input type="hidden" id="tsId">
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label class="form-label text-muted small mb-1">Display Name *</label>
+                                    <label class="form-label text-muted small mb-1" for="tsName">Display Name *</label>
                                     <input type="text" id="tsName" required class="form-control">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label text-muted small mb-1">Rank (Posisi) *</label>
+                                    <label class="form-label text-muted small mb-1" for="tsRank">Rank (Posisi) *</label>
                                     <input type="number" id="tsRank" required min="1" value="99" class="form-control">
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label text-muted small mb-1">Total Spending (Rp) *</label>
+                                    <label class="form-label text-muted small mb-1" for="tsTotal">Total Spending (Rp) *</label>
                                     <input type="number" id="tsTotal" required min="0" class="form-control">
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label text-muted small mb-1">Avatar URL (Opsional)</label>
+                                    <label class="form-label text-muted small mb-1" for="tsAvatar">Avatar URL (Opsional)</label>
                                     <input type="url" id="tsAvatar" class="form-control" placeholder="https://...">
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label text-muted small mb-1">Badge (Opsional)</label>
+                                    <label class="form-label text-muted small mb-1" for="tsBadge">Badge (Opsional)</label>
                                     <input type="text" id="tsBadge" class="form-control" placeholder="ex: SULTAN, VIP">
                                 </div>
                                 <div class="col-12">

@@ -114,14 +114,50 @@ function schedulePatchAfterFailure(attemptCount, errorMessage, responseStatus, r
     };
 }
 
+/**
+ * Catat kegagalan webhook ke log server.
+ *
+ * KENAPA
+ *   Sebelum ini kedua service webhook (relay & reseller) TIDAK menulis log sama
+ *   sekali — kegagalan hanya tersimpan di kolom database. Akibatnya saat partner
+ *   bilang "webhook kami tidak masuk", tidak ada jejak apa pun di log untuk
+ *   ditelusuri, dan pemantauan otomatis (mis. grep log) tidak bisa mendeteksi
+ *   apa-apa.
+ *
+ * KENAPA TIDAK SEMUA KEGAGALAN DICATAT
+ *   Percobaan gagal yang MASIH akan diulang itu normal (partner sedang down
+ *   sebentar). Mencatatnya akan membanjiri log dan menyembunyikan masalah
+ *   sungguhan. Yang dicatat hanya dua hal yang butuh tindakan:
+ *     - PERMANENT: tidak akan pernah berhasil (URL diblokir, secret hilang)
+ *     - DEAD: sudah menyerah setelah semua percobaan habis
+ */
+function logWebhookFailure(scope, delivery, attemptCount, patch) {
+    const detail = {
+        scope,
+        delivery_id: delivery.id,
+        reseller_user_id: delivery.reseller_user_id,
+        event: delivery.payload?.event || delivery.event || "(tanpa event)",
+        attempt: attemptCount,
+        status: patch.status,
+        http_status: patch.response_status,
+        error: patch.last_error
+    };
+    if (patch.status === "dead") {
+        console.error(`[${scope}] webhook MENYERAH setelah ${attemptCount} percobaan:`, JSON.stringify(detail));
+    } else if (patch.response_status === null && patch.last_error) {
+        // Kegagalan permanen tanpa status HTTP = masalah konfigurasi/validasi.
+        console.warn(`[${scope}] webhook TIDAK BISA DIKIRIM (permanen):`, JSON.stringify(detail));
+    }
+}
+
 async function sendQueuedDelivery(delivery) {
     const attemptCount = (delivery.attempt_count || 0) + 1;
     try {
         const keyRecord = await getWebhookKeyRecord(delivery.reseller_user_id);
         if (!keyRecord || !keyRecord.is_active || !keyRecord.webhook_url) {
-            await supabase.from("reseller_webhook_deliveries").update(
-                schedulePatchAfterFailure(attemptCount, "Webhook reseller tidak aktif atau URL belum diatur", null, null, true)
-            ).eq("id", delivery.id);
+            const patch = schedulePatchAfterFailure(attemptCount, "Webhook reseller tidak aktif atau URL belum diatur", null, null, true);
+            await supabase.from("reseller_webhook_deliveries").update(patch).eq("id", delivery.id);
+            logWebhookFailure("reseller-webhook", delivery, attemptCount, patch);
             return { ok: false, permanent: true };
         }
 
@@ -141,14 +177,14 @@ async function sendQueuedDelivery(delivery) {
             return result;
         }
 
-        await supabase.from("reseller_webhook_deliveries").update(
-            schedulePatchAfterFailure(attemptCount, result.error, result.status, result.body, result.permanent)
-        ).eq("id", delivery.id);
+        const patch = schedulePatchAfterFailure(attemptCount, result.error, result.status, result.body, result.permanent);
+        await supabase.from("reseller_webhook_deliveries").update(patch).eq("id", delivery.id);
+        logWebhookFailure("reseller-webhook", delivery, attemptCount, patch);
         return result;
     } catch (error) {
-        await supabase.from("reseller_webhook_deliveries").update(
-            schedulePatchAfterFailure(attemptCount, error.message, null, null)
-        ).eq("id", delivery.id);
+        const patch = schedulePatchAfterFailure(attemptCount, error.message, null, null);
+        await supabase.from("reseller_webhook_deliveries").update(patch).eq("id", delivery.id);
+        logWebhookFailure("reseller-webhook", delivery, attemptCount, patch);
         return { ok: false, error: error.message };
     }
 }

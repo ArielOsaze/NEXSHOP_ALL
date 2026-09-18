@@ -289,6 +289,38 @@ function schedulePatchAfterFailure(attemptCount, errorMessage, responseStatus, r
     };
 }
 
+/**
+ * Catat kegagalan pengiriman relay ke log server.
+ *
+ * KENAPA
+ *   Service relay sebelumnya tidak menulis log sama sekali — kegagalan hanya
+ *   tersimpan di kolom database. Saat pemilik toko bertanya "kenapa webhook
+ *   saya tidak masuk", tidak ada jejak di log untuk ditelusuri.
+ *
+ * KENAPA TIDAK SEMUA KEGAGALAN DICATAT
+ *   Percobaan yang masih akan diulang itu normal dan akan membanjiri log.
+ *   Yang dicatat hanya yang butuh tindakan: sudah MENYERAH, atau gagal karena
+ *   alasan permanen (URL diblokir, endpoint dinonaktifkan).
+ */
+function logWebhookFailure(scope, delivery, endpoint, attemptCount, patch) {
+    const detail = {
+        scope,
+        delivery_id: delivery.id,
+        endpoint_id: endpoint?.id,
+        endpoint_url: endpoint?.url,
+        event: delivery.event,
+        attempt: attemptCount,
+        status: patch.status,
+        http_status: patch.response_status,
+        error: patch.last_error
+    };
+    if (patch.status === "dead") {
+        console.error(`[${scope}] webhook MENYERAH setelah ${attemptCount} percobaan:`, JSON.stringify(detail));
+    } else if (patch.response_status === null && patch.last_error) {
+        console.warn(`[${scope}] webhook gagal tanpa respons HTTP:`, JSON.stringify(detail));
+    }
+}
+
 async function bumpEndpointStats(endpointId, ok) {
     // Statistik ringan buat dashboard. Kalau gagal, diamkan -- angka counter
     // gak sepadan sama risiko bikin pengiriman ikut dianggap gagal.
@@ -366,26 +398,28 @@ async function sendDelivery(delivery, endpoint) {
             return { ok: true, status: res.status };
         }
 
+        const patch = schedulePatchAfterFailure(
+            attemptCount,
+            "Penerima balas HTTP " + res.status,
+            res.status,
+            bodySnippet,
+            delivery.event
+        );
         await supabase
             .from("webhook_deliveries")
-            .update(
-                schedulePatchAfterFailure(
-                    attemptCount,
-                    "Penerima balas HTTP " + res.status,
-                    res.status,
-                    bodySnippet,
-                    delivery.event
-                )
-            )
+            .update(patch)
             .eq("id", delivery.id);
         await bumpEndpointStats(endpoint.id, false);
+        logWebhookFailure("webhook-relay", delivery, endpoint, attemptCount, patch);
         return { ok: false, status: res.status, body: bodySnippet.slice(0, MAX_RESPONSE_SNIPPET) };
     } catch (err) {
+        const patch = schedulePatchAfterFailure(attemptCount, err.message, null, null, delivery.event);
         await supabase
             .from("webhook_deliveries")
-            .update(schedulePatchAfterFailure(attemptCount, err.message, null, null, delivery.event))
+            .update(patch)
             .eq("id", delivery.id);
         await bumpEndpointStats(endpoint.id, false);
+        logWebhookFailure("webhook-relay", delivery, endpoint, attemptCount, patch);
         return { ok: false, error: err.message };
     }
 }

@@ -882,7 +882,7 @@
         }
 
         .tv-fab-help:hover {
-            background: #0891b2;
+            background: #0e7490;
             box-shadow: 0 10px 28px rgba(8, 145, 178, 0.36);
             color: #ffffff;
         }
@@ -1076,7 +1076,7 @@
         /* Polishing portal: satu aksen cyan, focus state terlihat, dan kontrol
            kerja tetap tenang tanpa efek glow/gerak berlebihan. */
         .tv-cat-tab-btn.active {
-            background: #0891b2;
+            background: #0e7490;
             border-color: #22d3ee;
             box-shadow: none;
         }
@@ -1102,10 +1102,10 @@
         }
 
         .tv-btn-buy {
-            min-height: 42px;
+            min-height: 44px;
             justify-content: center;
-            border-color: #0891b2 !important;
-            background: #0891b2 !important;
+            border-color: #0e7490 !important;
+            background: #0e7490 !important;
             color: #ffffff !important;
         }
 
@@ -1525,7 +1525,7 @@
                     <div data-csp-style="sc0cf36691966f4">
                         <label class="form-label">Foto KTP Asli (KYC) <span data-csp-style="sc0b89d302c9562">*</span></label>
                         <div id="ktpDropzone" data-csp-style="sd45a618d56869b">
-                            <input type="file" id="ktpFile" accept="image/*" data-csp-style="sd0466aa33fa806">
+                            <input aria-label="Unggah foto KTP untuk verifikasi" type="file" id="ktpFile" accept="image/*" data-csp-style="sd0466aa33fa806">
                             <div id="ktpUploadPrompt">
                                 <i class="fa-regular fa-image" data-csp-style="s70c22bdd5565f7" aria-hidden="true"></i>
                                 <div data-csp-style="s2706ff4a0d9ff6">Klik untuk Unggah Foto KTP</div>
@@ -1897,7 +1897,7 @@
                     <div data-csp-style="s5d6e5a9c918513">
                         <div class="tv-search-input-wrap" data-csp-style="s000d7b68ecb970">
                             <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
-                            <input type="text" id="inputSearchOperator" placeholder="Cari Operator / Game (misal: Free Fire, Mobile Legends, Telkomsel, PLN, DANA)..." data-csp-oninput="h0c43c7b8e4d7cc">
+                            <input aria-label="Cari Operator / Game (misal: Free Fire, Mobile Legends, Telkomsel, PLN, DANA)..." type="text" id="inputSearchOperator" placeholder="Cari Operator / Game (misal: Free Fire, Mobile Legends, Telkomsel, PLN, DANA)..." data-csp-oninput="h0c43c7b8e4d7cc">
                         </div>
                     </div>
 
@@ -1925,7 +1925,7 @@
                         </div>
                         <div class="tv-search-input-wrap" data-csp-style="s85b149ccc5f308">
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                            <input type="text" id="inputSearchProduct" placeholder="Cari Kode SKU / Denom..." data-csp-oninput="h0d946258cf7080">
+                            <input aria-label="Cari Kode SKU / Denom..." type="text" id="inputSearchProduct" placeholder="Cari Kode SKU / Denom..." data-csp-oninput="h0d946258cf7080">
                         </div>
                     </div>
 
@@ -1986,7 +1986,7 @@
                             </div>
 
                             <div data-csp-style="se7da744a288024">
-                                <label class="form-label">Nominal Deposit (Rp)</label>
+                                <label class="form-label" for="inputDepositAmount">Nominal Deposit (Rp)</label>
                                 <input type="number" id="inputDepositAmount" value="100000" min="20000" step="10000" class="form-control" data-csp-style="sf2644808982644">
                             </div>
 
@@ -2127,7 +2127,7 @@
                         </div>
                         <div class="tv-search-input-wrap">
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                            <input type="text" id="inputSearchTrx" placeholder="Cari Order ID / No. Tujuan..." data-csp-oninput="h1f582852b261cb">
+                            <input aria-label="Cari Order ID / No. Tujuan..." type="text" id="inputSearchTrx" placeholder="Cari Order ID / No. Tujuan..." data-csp-oninput="h1f582852b261cb">
                         </div>
                     </div>
                     <div data-csp-style="sfbff25e9fc50ca">
@@ -2164,11 +2164,11 @@
                     <form id="formResellerProfile" data-csp-onsubmit="h0c25a4462c8d8e">
                         <div class="tv-form-grid" data-csp-style="s116462f33ff055">
                             <div>
-                                <label class="form-label">Nama Lengkap</label>
+                                <label class="form-label" for="settingsFullName">Nama Lengkap</label>
                                 <input type="text" id="settingsFullName" class="form-control" data-csp-style="s3af0c34fd5567a">
                             </div>
                             <div>
-                                <label class="form-label">Email Akun</label>
+                                <label class="form-label" for="settingsEmail">Email Akun</label>
                                 <input type="email" id="settingsEmail" class="form-control" readonly data-csp-style="sa55019b7d4b031">
                             </div>
                         </div>
@@ -2211,8 +2211,8 @@
                                 <form id="formTwoFactorDisable" hidden data-csp-style="s68c68e6397b746">
                                     <p data-csp-style="sda43406f8757ef">Menonaktifkan 2FA memerlukan password portal dan kode authenticator aktif.</p>
                                     <div data-csp-style="s3100dac6e56f52">
-                                        <input type="password" id="twoFactorDisablePassword" required autocomplete="current-password" placeholder="Password Portal Reseller" data-csp-style="sf97e73641f9b4e">
-                                        <input type="text" id="twoFactorDisableCode" required inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Kode 6 digit" data-csp-style="sbdc08cd465cb93">
+                                        <input aria-label="Password Portal Reseller" type="password" id="twoFactorDisablePassword" required autocomplete="current-password" placeholder="Password Portal Reseller" data-csp-style="sf97e73641f9b4e">
+                                        <input aria-label="Kode 6 digit" type="text" id="twoFactorDisableCode" required inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Kode 6 digit" data-csp-style="sbdc08cd465cb93">
                                         <button type="submit" class="tv-btn-deposit-action" id="btnTwoFactorDisable">Nonaktifkan</button>
                                     </div>
                                 </form>
@@ -2259,7 +2259,7 @@
                         <div data-csp-style="se7da744a288024">
                             <label class="form-label">API KEY (Header: <code>X-NexShop-Api-Key</code>)</label>
                             <div data-csp-style="sccc58d95e35d92">
-                                <input type="text" id="inputApiKey" readonly value="Memuat API Key..." data-csp-style="scb60744b11edd8">
+                                <input aria-label="API Key" type="text" id="inputApiKey" readonly value="Memuat API Key..." data-csp-style="scb60744b11edd8">
                                 <button type="button" class="tv-btn-deposit-action" data-csp-onclick="h48a276985ce401">Salin</button>
                             </div>
                         </div>
@@ -2267,7 +2267,7 @@
                         <div data-csp-style="se7da744a288024">
                             <label class="form-label">SECRET KEY (Header: <code>X-NexShop-Secret</code>)</label>
                             <div data-csp-style="sccc58d95e35d92">
-                                <input type="password" id="inputSecretKey" readonly value="••••••••••••••••" data-csp-style="scb60744b11edd8">
+                                <input aria-label="Secret Key" type="password" id="inputSecretKey" readonly value="••••••••••••••••" data-csp-style="scb60744b11edd8">
                                 <button type="button" id="btnToggleSecret" class="tv-btn-deposit-action" data-csp-onclick="h3f7855d2a007d0">Buka</button>
                                 <button type="button" class="tv-btn-deposit-action" data-csp-onclick="headbbf48b7e842">Salin</button>
                             </div>
@@ -2894,8 +2894,8 @@
                     renderCatalog(!hasMore);
                     if (!hasMore) return;
 
-                    const totalPages = Number(firstPage.total_pages ?? firstPage.totalPages) || (total > pageSize ? Math.ceil(total / pageSize) : 0);
-                    if (totalPages > 1) {
+                    const totalPages = Number(firstPage.total_pages ?? firstPage.totalPages) || (total> pageSize ? Math.ceil(total / pageSize) : 0);
+                    if (totalPages> 1) {
                         let nextPage = 2;
                         const worker = async () => {
                             while (nextPage <= totalPages) {
@@ -2912,7 +2912,7 @@
                             const data = await fetchPage(page++);
                             addPage(data);
                             renderCatalog(false);
-                            if (page > 1000) throw new Error("Pagination katalog tidak valid");
+                            if (page> 1000) throw new Error("Pagination katalog tidak valid");
                         }
                     }
                     if (!renderedOnce) renderCatalog(true);
@@ -3065,7 +3065,7 @@
                 });
             });
 
-            if (detectedVariants.size > 1) {
+            if (detectedVariants.size> 1) {
                 let html = `<button type="button" class="tv-subvariant-btn ${activeSubvariant === 'all' ? 'active' : ''}" data-subvariant-index="0">Semua Varian</button>`;
                 Array.from(detectedVariants).forEach((variant, index) => {
                     html += `<button type="button" class="tv-subvariant-btn ${activeSubvariant === variant ? 'active' : ''}" data-subvariant-index="${index + 1}">${escapeHtml(variant)}</button>`;
@@ -3184,7 +3184,7 @@
                 const normalPrice = Number(p.harga_normal) || 0;
                 const resellerPrice = Number(p.harga_modal_reseller) || 0;
                 const saving = Math.max(normalPrice - resellerPrice, 0);
-                const effectiveDiscount = normalPrice > 0 ? ((saving / normalPrice) * 100).toFixed(2) : "0.00";
+                const effectiveDiscount = normalPrice> 0 ? ((saving / normalPrice) * 100).toFixed(2) : "0.00";
                 const productName = escapeHtml(p.nama || "Produk NexShop");
                 const productCode = escapeHtml(p.kode_produk || "-");
                 const operatorName = escapeHtml(p.operator || p.kategori || "Produk digital");
@@ -3195,7 +3195,7 @@
                             <div style="min-width:0;flex:1;">
                                 <div class="tv-product-meta-row">
                                     <code>${productCode}</code>
-                                    ${Number(p.diskon_persen) > 0
+                                    ${Number(p.diskon_persen)> 0
                                         ? `<span class="tv-badge-status tv-badge-sukses">-${Number(p.diskon_persen)}%</span>`
                                         : '<span class="tv-badge-status">Harga umum</span>'}
                                 </div>
@@ -3208,7 +3208,7 @@
                         <div class="tv-product-price-compare">
                             <div class="tv-product-price-line"><span>Harga umum</span><s>Rp ${normalPrice.toLocaleString("id-ID")}</s></div>
                             <div class="tv-product-price-line tv-product-price-line-reseller"><span>Harga reseller</span><strong>Rp ${resellerPrice.toLocaleString("id-ID")}</strong></div>
-                            <small class="tv-product-saving">${saving > 0 ? `Hemat Rp ${saving.toLocaleString("id-ID")} · ${effectiveDiscount}%` : "Harga reseller mengikuti harga umum"}</small>
+                            <small class="tv-product-saving">${saving> 0 ? `Hemat Rp ${saving.toLocaleString("id-ID")} · ${effectiveDiscount}%` : "Harga reseller mengikuti harga umum"}</small>
                         </div>
 
                         <div class="tv-product-actions">
@@ -3253,13 +3253,13 @@
                 const photo = getProductPhoto(p);
                 return `
                     <tr>
-                            <td><img src="${escapeHtml(photo)}" style="width:32px;height:32px;border-radius:8px;object-fit:cover;background:#0f172a;" data-table-product-image></td>
+                            <td><img src="${escapeHtml(photo)}" style="width:32px;height:32px;border-radius:8px;object-fit:cover;background:#0f172a;" data-table-product-image alt=""></td>
                         <td><code style="font-weight:700;color:#60a5fa;">${p.kode_produk}</code></td>
                         <td style="font-weight:700;color:#ffffff;">${p.nama}</td>
                         <td><span class="tv-stat-nominal-pill">${p.operator || p.kategori}</span></td>
                         <td style="color:#475467;text-decoration:line-through;">Rp ${(p.harga_normal || 0).toLocaleString("id-ID")}</td>
                         <td style="font-weight:800;color:#075fd3;">Rp ${(p.harga_modal_reseller || 0).toLocaleString("id-ID")}</td>
-                        <td>${Number(p.diskon_persen) > 0
+                        <td>${Number(p.diskon_persen)> 0
                             ? `<span class="tv-badge-status tv-badge-sukses">-${Number(p.diskon_persen)}%</span>`
                             : '<span class="tv-badge-status">Harga umum</span>'}</td>
                         <td><span class="tv-badge-status tv-badge-sukses">Tersedia</span></td>
@@ -4056,7 +4056,7 @@
             if (!list || !list.length) {
                 const now = new Date();
                 list = [];
-                for (let i = 6; i >= 0; i--) {
+                for (let i = 6; i>= 0; i--) {
                     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
                     list.push({
                         date: d.toLocaleDateString("id-ID", { day: "numeric", month: "short" }),
@@ -4067,12 +4067,12 @@
                 }
             }
 
-            if (list.length >= 2 && document.getElementById("chartDateRangeLabel")) {
+            if (list.length>= 2 && document.getElementById("chartDateRangeLabel")) {
                 document.getElementById("chartDateRangeLabel").textContent = `${list[0].full_date || list[0].date} - ${list[list.length - 1].full_date || list[list.length - 1].date}`;
             }
 
             const rawMax = Math.max(...list.map(d => Number(d.count) || 0));
-            const maxVal = rawMax > 0 ? (rawMax % 2 === 0 ? rawMax : rawMax + 1) : 4;
+            const maxVal = rawMax> 0 ? (rawMax % 2 === 0 ? rawMax : rawMax + 1) : 4;
 
             ctx.strokeStyle = "rgba(16, 24, 40, 0.08)";
             ctx.lineWidth = 1;
@@ -4401,7 +4401,7 @@
             let pollCount = 0;
             activeResellerTopupPoll = setInterval(async () => {
                 pollCount++;
-                if (pollCount > 60) {
+                if (pollCount> 60) {
                     clearInterval(activeResellerTopupPoll);
                     activeResellerTopupPoll = null;
                     showToast("Waktu menunggu pembayaran habis. Silakan coba lagi.");
