@@ -696,6 +696,8 @@ document.querySelectorAll("#sidebarNav .nav-link").forEach(link => {
         if (view === "users") openUsersSecurely();
         if (view === "promo" && !promoLoaded) loadPromo();
         if (view === "promocodes" && !promoCodesLoaded) loadPromoCodes();
+    if (view === "marketplacepromo" && !mktPromoLoaded) loadMktPromos();
+        if (view === "marketplacepromo" && !mktPromoLoaded) loadMktPromos();
         if (view === "topup") {
             window.initTopupCatalog?.();
             if (currentUser?.role !== "staff") loadTvBalance();
@@ -733,6 +735,7 @@ function switchView(view) {
     if (view === "users") openUsersSecurely();
     if (view === "promo" && !promoLoaded) loadPromo();
     if (view === "promocodes" && !promoCodesLoaded) loadPromoCodes();
+    if (view === "marketplacepromo" && !mktPromoLoaded) loadMktPromos();
     if (view === "topup") { window.initTopupCatalog?.(); loadTvBalance(); }
     if (view === "ratings" && !ratingsLoaded) { loadAdminRatings(1); loadAdminRatingSummary(); loadCustomTestimonials(); ratingsLoaded = true; }
     if (view === "settings" && !settingsLoaded) loadSettings();
@@ -1585,6 +1588,261 @@ async function loadPromo() {
         tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-4">${escapeHtml(err.message)}</td></tr>`;
     }
 }
+
+
+// ===========================================================
+// PROMO MARKETPLACE
+//
+// TERPISAH dari `loadPromo` / `renderPromoSlides` di atas — itu banner topup.
+// Yang ini kartu promo sidebar marketplace, endpoint /marketplace-promos.
+// Keduanya tidak berbagi state sama sekali.
+// ===========================================================
+let mktPromoLoaded = false;
+let mktPromoItems = [];
+let mktPromoModalInstance = null;
+
+async function loadMktPromos() {
+    const tbody = document.getElementById("mktPromoRows");
+    const notice = document.getElementById("mktPromoSetupNotice");
+    const noticeMsg = document.getElementById("mktPromoSetupMessage");
+    if (!tbody) return;
+    mktPromoLoaded = true;
+
+    try {
+        const res = await apiFetch("/marketplace-promos/all");
+        const json = await res.json().catch(() => ({}));
+
+        // 503 = migrasi 031 belum dijalankan. Tampilkan cara memperbaikinya,
+        // bukan tabel kosong yang membuat admin mengira fiturnya rusak.
+        if (res.status === 503 || json.code === "MARKETPLACE_PROMO_NOT_SETUP") {
+            if (notice && noticeMsg) {
+                noticeMsg.textContent = json.message || "Jalankan migrasi 031_create_marketplace_promos.sql di Supabase SQL Editor.";
+                notice.classList.remove("d-none");
+            }
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">Belum bisa dipakai sampai migrasi dijalankan.</td></tr>`;
+            return;
+        }
+
+        if (!res.ok) throw new Error(json.message || "Gagal memuat promo");
+        if (notice) notice.classList.add("d-none");
+
+        mktPromoItems = Array.isArray(json.promos) ? json.promos : [];
+        renderMktPromos();
+    } catch (error) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">${escapeHtml(error.message)}</td></tr>`;
+    }
+}
+
+function mktPromoScheduleLabel(promo) {
+    if (!promo.starts_at && !promo.ends_at) return "Selalu";
+    const fmt = (iso) => {
+        const d = new Date(iso);
+        return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "2-digit" });
+    };
+    if (promo.starts_at && promo.ends_at) return `${fmt(promo.starts_at)} – ${fmt(promo.ends_at)}`;
+    if (promo.starts_at) return `Mulai ${fmt(promo.starts_at)}`;
+    return `Sampai ${fmt(promo.ends_at)}`;
+}
+
+function mktPromoQuotaLabel(promo) {
+    if (promo.max_claims === null || promo.max_claims === undefined) return "Tanpa batas";
+    return `${promo.claimed_count || 0} / ${promo.max_claims}`;
+}
+
+function renderMktPromos() {
+    const tbody = document.getElementById("mktPromoRows");
+    if (!tbody) return;
+
+    if (!mktPromoItems.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">Belum ada promo marketplace. Klik "Tambah Promo" untuk membuat yang pertama.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = mktPromoItems.map((promo) => {
+        const accentColor = { primary: "#0891B2", amber: "#F2B233", emerald: "#34D399", rose: "#F4708B", violet: "#8B7CF6" }[promo.accent] || "#0891B2";
+        const code = promo.promo_code
+            ? `<div class="small text-muted font-monospace mt-1">${escapeHtml(promo.promo_code)}</div>`
+            : "";
+        const badge = promo.badge_text
+            ? `<span class="badge rounded-pill me-1" style="background:${accentColor}22;color:${accentColor};border:1px solid ${accentColor}55;">${escapeHtml(promo.badge_text)}</span>`
+            : "";
+        const status = promo.is_active
+            ? `<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">Aktif</span>`
+            : `<span class="badge bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle">Nonaktif</span>`;
+
+        return `<tr>
+            <td class="text-muted">${promo.sort_order ?? 0}</td>
+            <td>
+                ${badge}
+                <div class="fw-semibold">${escapeHtml(promo.title)}</div>
+                ${promo.description ? `<div class="small text-muted">${escapeHtml(promo.description.slice(0, 90))}${promo.description.length > 90 ? "…" : ""}</div>` : ""}
+                ${code}
+            </td>
+            <td class="small text-muted">${mktPromoScheduleLabel(promo)}</td>
+            <td class="small text-muted">${mktPromoQuotaLabel(promo)}</td>
+            <td>${status}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-primary me-1" data-mktpromo-edit="${promo.id}" aria-label="Ubah promo ${escapeHtml(promo.title)}"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-outline-danger" data-mktpromo-delete="${promo.id}" aria-label="Hapus promo ${escapeHtml(promo.title)}"><i class="bi bi-trash"></i></button>
+            </td>
+        </tr>`;
+    }).join("");
+
+    // Listener dipasang lewat addEventListener, bukan atribut onclick: CSP situs
+    // ini memblokir handler inline, dan cara ini juga tidak butuh token hash baru.
+    tbody.querySelectorAll("[data-mktpromo-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => openMktPromoModal(btn.getAttribute("data-mktpromo-edit")));
+    });
+    tbody.querySelectorAll("[data-mktpromo-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => deleteMktPromo(btn.getAttribute("data-mktpromo-delete")));
+    });
+}
+
+function mktPromoModal() {
+    if (!mktPromoModalInstance) {
+        mktPromoModalInstance = new bootstrap.Modal(document.getElementById("mktPromoModal"));
+    }
+    return mktPromoModalInstance;
+}
+
+function mktPromoField(id) { return document.getElementById(id); }
+
+/** datetime-local butuh "YYYY-MM-DDTHH:mm", bukan ISO penuh dari server. */
+function toDateTimeLocal(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function openMktPromoModal(id) {
+    const form = document.getElementById("mktPromoForm");
+    const err = mktPromoField("mktPromoError");
+    if (form) form.reset();
+    if (err) { err.classList.add("d-none"); err.textContent = ""; }
+
+    const promo = id ? mktPromoItems.find((p) => String(p.id) === String(id)) : null;
+
+    document.getElementById("mktPromoModalTitle").innerHTML = promo
+        ? '<i class="bi bi-tags me-2"></i>Ubah Promo Marketplace'
+        : '<i class="bi bi-tags me-2"></i>Tambah Promo Marketplace';
+
+    mktPromoField("mktPromoId").value = promo ? promo.id : "";
+    mktPromoField("mktPromoTitle").value = promo ? (promo.title || "") : "";
+    mktPromoField("mktPromoBadge").value = promo ? (promo.badge_text || "") : "";
+    mktPromoField("mktPromoDesc").value = promo ? (promo.description || "") : "";
+    mktPromoField("mktPromoCode").value = promo ? (promo.promo_code || "") : "";
+    mktPromoField("mktPromoAccent").value = promo ? (promo.accent || "primary") : "primary";
+    mktPromoCtaTextUpdate(promo);
+    mktPromoField("mktPromoStarts").value = promo ? toDateTimeLocal(promo.starts_at) : "";
+    mktPromoField("mktPromoEnds").value = promo ? toDateTimeLocal(promo.ends_at) : "";
+    mktPromoField("mktPromoMaxClaims").value = promo && promo.max_claims ? promo.max_claims : "";
+    mktPromoField("mktPromoTerms").value = promo ? (promo.terms || "") : "";
+    mktPromoField("mktPromoSortOrder").value = promo ? (promo.sort_order ?? 0) : 0;
+    mktPromoField("mktPromoIsActive").checked = promo ? promo.is_active !== false : true;
+
+    updateMktPromoCounters();
+    mktPromoModal().show();
+}
+
+function mktPromoCtaTextUpdate(promo) {
+    mktPromoField("mktPromoCtaText").value = promo ? (promo.cta_text || "") : "";
+    mktPromoField("mktPromoCtaLink").value = promo ? (promo.cta_link || "") : "";
+}
+
+function updateMktPromoCounters() {
+    const title = mktPromoField("mktPromoTitle");
+    const desc = mktPromoField("mktPromoDesc");
+    const tc = document.getElementById("mktPromoTitleCount");
+    const dc = document.getElementById("mktPromoDescCount");
+    if (tc && title) tc.textContent = title.value.length;
+    if (dc && desc) dc.textContent = desc.value.length;
+}
+
+async function saveMktPromo() {
+    const btn = document.getElementById("mktPromoSaveBtn");
+    const err = mktPromoField("mktPromoError");
+    const id = mktPromoField("mktPromoId").value;
+
+    const payload = {
+        title: mktPromoField("mktPromoTitle").value.trim(),
+        badge_text: mktPromoField("mktPromoBadge").value.trim(),
+        description: mktPromoField("mktPromoDesc").value.trim(),
+        promo_code: mktPromoField("mktPromoCode").value.trim(),
+        accent: mktPromoField("mktPromoAccent").value,
+        cta_text: mktPromoField("mktPromoCtaText").value.trim(),
+        cta_link: mktPromoField("mktPromoCtaLink").value.trim(),
+        terms: mktPromoField("mktPromoTerms").value.trim(),
+        sort_order: Number(mktPromoField("mktPromoSortOrder").value || 0),
+        is_active: mktPromoField("mktPromoIsActive").checked
+    };
+
+    // datetime-local menghasilkan waktu LOKAL; server menyimpan TIMESTAMPTZ.
+    // new Date() pada string itu menafsirkannya sebagai waktu lokal lalu
+    // mengubahnya ke UTC, jadi zona waktunya tidak bergeser.
+    const starts = mktPromoField("mktPromoStarts").value;
+    const ends = mktPromoField("mktPromoEnds").value;
+    payload.starts_at = starts ? new Date(starts).toISOString() : "";
+    payload.ends_at = ends ? new Date(ends).toISOString() : "";
+    const maxClaims = mktPromoField("mktPromoMaxClaims").value;
+    payload.max_claims = maxClaims ? Number(maxClaims) : "";
+
+    if (!payload.title) {
+        if (err) { err.textContent = "Judul promo wajib diisi."; err.classList.remove("d-none"); }
+        return;
+    }
+    if (payload.starts_at && payload.ends_at && new Date(payload.ends_at) <= new Date(payload.starts_at)) {
+        if (err) { err.textContent = "Tanggal berakhir harus setelah tanggal mulai."; err.classList.remove("d-none"); }
+        return;
+    }
+
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span>Menyimpan...`;
+
+    try {
+        const res = await apiFetch(id ? `/marketplace-promos/${id}` : "/marketplace-promos", {
+            method: id ? "PUT" : "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.message || "Gagal menyimpan promo");
+
+        mktPromoModal().hide();
+        showToast(json.message || "Promo disimpan");
+        await loadMktPromos();
+    } catch (error) {
+        if (err) { err.textContent = error.message; err.classList.remove("d-none"); }
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = original;
+    }
+}
+
+async function deleteMktPromo(id) {
+    const promo = mktPromoItems.find((p) => String(p.id) === String(id));
+    const label = promo ? promo.title : "promo ini";
+    if (!confirm(`Hapus "${label}"? Tindakan ini tidak bisa dibatalkan.`)) return;
+
+    try {
+        const res = await apiFetch(`/marketplace-promos/${id}`, { method: "DELETE" });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.message || "Gagal menghapus promo");
+        showToast(json.message || "Promo dihapus");
+        await loadMktPromos();
+    } catch (error) {
+        showToast(error.message, true);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("mktPromoAddBtn")?.addEventListener("click", () => openMktPromoModal(null));
+    document.getElementById("mktPromoSaveBtn")?.addEventListener("click", saveMktPromo);
+    document.getElementById("mktPromoTitle")?.addEventListener("input", updateMktPromoCounters);
+    document.getElementById("mktPromoDesc")?.addEventListener("input", updateMktPromoCounters);
+});
 
 function renderPromoSlides() {
     const tbody = document.getElementById("promoSlides");

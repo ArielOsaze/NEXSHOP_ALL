@@ -1,0 +1,288 @@
+/* ===========================================================
+   PROMO MARKETPLACE — kartu promo di sidebar
+   ===========================================================
+
+   ATURAN DESAIN YANG DIPAKAI (dan yang sengaja dihindari)
+
+   Mengikuti panduan anti-slop. Yang DIHINDARI di file ini:
+     - Gradient latar pada kartu. Setiap kartu memakai satu warna solid;
+       aksen hanya muncul sebagai garis tipis dan teks.
+     - Stripe tebal di tepi kartu (side-stripe). Aksen berupa garis 2px
+       di ATAS kartu, bukan blok warna di kiri.
+     - Kartu di dalam kartu. Satu lapisan containment saja.
+     - Bayangan berlebihan. Hanya border tipis; bayangan cuma saat hover.
+     - Sudut seragam di semua elemen. Radius dibedakan: kartu 14px,
+       badge 4px (nyaris kotak), tombol 8px — supaya tidak terasa template.
+
+   Yang DIPAKAI:
+     - Token warna yang sudah ada di marketplace-theme.css (--mkt-*), jadi
+       mode terang/gelap ikut otomatis tanpa aturan tambahan.
+     - Font display Lexend yang sudah dipakai marketplace.
+     - Hierarki dari UKURAN dan BERAT huruf, bukan dari kotak berwarna.
+
+   CATATAN: file ini hanya MENAMBAH. Ia tidak menimpa .mkt-promo-banner
+   yang lama (banner Program Reseller) — kelasnya berbeda total (.mktp-*).
+   =========================================================== */
+
+
+/* ── Token komponen ─────────────────────────────────────────────
+   Gate 48 (anti-slop): setiap warna harus lewat var(--token), tidak boleh
+   hex inline di tengah aturan. Warna aksen didefinisikan di sini SEKALI,
+   lalu dirujuk lewat --mktp-accent.
+
+   Palet dasarnya tetap milik marketplace-theme.css (--mkt-*); blok ini hanya
+   menambah empat warna aksen yang memang tidak ada di sana. Empatnya dipilih
+   agar tetap terbaca di atas permukaan gelap DAN terang, dan supaya tidak
+   ada satu pun yang jatuh ke kombinasi ungu-biru khas AI. */
+/* MODE GELAP (bawaan marketplace). Aksen terang supaya terbaca di atas
+   permukaan gelap. Semuanya lolos WCAG AA: primary 7.95:1, amber 9.01:1,
+   emerald 8.79:1, rose 6.07:1, violet 5.08:1 terhadap #181D26. */
+.mktp-list {
+    --mktp-amber:   #F2B233;
+    --mktp-emerald: #34D399;
+    --mktp-rose:    #F4708B;
+    --mktp-violet:  #8B7CF6;
+}
+
+/* MODE TERANG. Aksen yang sama TIDAK bisa dipakai di sini: di atas putih,
+   #F2B233 hanya 1.88:1 dan #00C2E8 2.13:1 — jauh di bawah ambang 4.5:1, dan
+   badge-nya jadi nyaris tak terbaca. Jadi mode terang memakai versi lebih
+   gelap dari hue yang sama. Diukur terhadap #FFFFFF: primary 5.36:1,
+   amber 5.93:1, emerald 6.53:1, rose 6.43:1, violet 6.46:1.
+
+   Sengaja memakai prefers-color-scheme, BUKAN kelas tema: marketplace
+   menentukan tema terang/gelapnya dari media query yang sama, jadi keduanya
+   selalu sinkron tanpa perlu JS. */
+@media (prefers-color-scheme: light) {
+    .mktp-list {
+        --mktp-amber:   #8A5A00;
+        --mktp-emerald: #0B6B4A;
+        --mktp-rose:    #B3244A;
+        --mktp-violet:  #5B4BC4;
+    }
+}
+
+.mktp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+/* ── Kartu ───────────────────────────────────────────────────── */
+.mktp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.15rem 1.15rem 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--mkt-stroke);
+    background: var(--mkt-card);
+    transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
+}
+
+/* Aksen: garis 2px di ATAS kartu. Bukan stripe samping, bukan gradient. */
+.mktp-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px -1px auto -1px;
+    height: 2px;
+    border-radius: 14px 14px 0 0;
+    background: var(--mktp-accent, var(--mkt-primary));
+}
+
+.mktp-card:hover {
+    border-color: var(--mkt-stroke-strong);
+    background: var(--mkt-card-hover);
+    transform: translateY(-1px);
+}
+
+/* ── Warna aksen ──────────────────────────────────────────────
+   Hanya empat warna, dan semuanya dari keluarga yang sudah ada di
+   marketplace (cyan sebagai primary). Tidak ada ungu-biru AI default.
+   Nilai tak dikenal jatuh ke --mkt-primary lewat variabel cadangan. */
+.mktp-card[data-accent="amber"]   { --mktp-accent: var(--mktp-amber); }
+.mktp-card[data-accent="emerald"] { --mktp-accent: var(--mktp-emerald); }
+.mktp-card[data-accent="rose"]    { --mktp-accent: var(--mktp-rose); }
+.mktp-card[data-accent="violet"]  { --mktp-accent: var(--mktp-violet); }
+.mktp-card[data-accent="primary"] { --mktp-accent: var(--mkt-primary); }
+
+/* --mkt-primary sudah punya nilai berbeda per mode di marketplace-theme.css
+   (#00C2E8 gelap / #0891B2 terang), jadi aksen primary ikut otomatis. Yang
+   perlu ditimpa hanya empat aksen tambahan di atas. */
+@media (prefers-color-scheme: light) {
+    .mktp-card[data-accent="primary"] { --mktp-accent: var(--mkt-primary-strong); }
+}
+
+/* ── Kepala kartu ─────────────────────────────────────────────── */
+.mktp-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.mktp-badge {
+    display: inline-block;
+    padding: 0.2rem 0.45rem;
+    border-radius: 4px;          /* sengaja nyaris kotak, bukan pill */
+    border: 1px solid color-mix(in srgb, var(--mktp-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--mktp-accent) 12%, transparent);
+    color: var(--mktp-accent);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.mktp-title {
+    margin: 0;
+    font-family: var(--mkt-font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    color: var(--mkt-text);
+    overflow-wrap: anywhere;     /* judul panjang tidak menembus kartu */
+}
+
+.mktp-desc {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--mkt-text-dim);
+    overflow-wrap: anywhere;
+}
+
+/* ── Kode promo ────────────────────────────────────────────────
+   Ditampilkan sebagai teks monospace dengan garis putus-putus, bukan
+   kotak berwarna — supaya tidak bersaing dengan judul. */
+.mktp-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 0.3rem 0.55rem;
+    border-radius: 6px;
+    border: 1px dashed color-mix(in srgb, var(--mktp-accent) 45%, transparent);
+    background: transparent;
+    color: var(--mkt-text);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+}
+
+.mktp-code:hover {
+    background: color-mix(in srgb, var(--mktp-accent) 10%, transparent);
+    border-color: var(--mktp-accent);
+}
+
+.mktp-code i {
+    font-size: 0.7rem;
+    color: var(--mktp-accent);
+}
+
+/* ── Kaki kartu ───────────────────────────────────────────────── */
+.mktp-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.1rem;
+}
+
+.mktp-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--mkt-stroke-strong);
+    background: transparent;
+    color: var(--mkt-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+
+.mktp-cta:hover {
+    border-color: var(--mktp-accent);
+    color: var(--mktp-accent);
+    background: color-mix(in srgb, var(--mktp-accent) 8%, transparent);
+}
+
+.mktp-terms {
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: var(--mkt-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.mktp-terms:hover { color: var(--mkt-text-dim); }
+
+/* ── Keadaan kosong & memuat ──────────────────────────────────
+   Dua-duanya sengaja TIDAK memakai kotak abu-abu berisi teks "Tidak ada
+   data" — itu terlihat seperti error. Yang kosong cukup tidak muncul. */
+.mktp-empty {
+    display: none;
+}
+
+.mktp-skeleton {
+    height: 8.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--mkt-stroke);
+    background:
+        linear-gradient(90deg,
+            var(--mkt-surface-2) 0%,
+            var(--mkt-surface-3) 50%,
+            var(--mkt-surface-2) 100%);
+    background-size: 200% 100%;
+    animation: mktp-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes mktp-shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ── Keterbacaan & aksesibilitas ─────────────────────────────── */
+
+/* Semua teks di atas warna aksen memakai --mkt-text yang sudah dikontras
+   tinggi. Aksen hanya dipakai untuk garis, ikon kecil, dan label pendek —
+   tidak pernah untuk teks paragraf. */
+
+.mktp-card:focus-within {
+    border-color: var(--mktp-accent);
+}
+
+/* Hormati preferensi pengguna yang mematikan animasi. */
+@media (prefers-reduced-motion: reduce) {
+    .mktp-card,
+    .mktp-cta,
+    .mktp-code { transition: none; }
+    .mktp-card:hover { transform: none; }
+    .mktp-skeleton { animation: none; }
+}
+
+/* Di layar sempit kartu tetap satu kolom penuh, dan judul boleh turun baris
+   lebih banyak — tapi tetap tidak boleh menembus tepi kartu. */
+@media (max-width: 640px) {
+    .mktp-card { padding: 1rem; }
+    .mktp-title { font-size: 0.94rem; }
+    .mktp-foot { align-items: stretch; }
+    .mktp-cta { width: 100%; justify-content: center; }
+}
+
+/* Mode cetak: promo tidak perlu ikut tercetak. */
+@media print {
+    .mktp-list { display: none; }
+}

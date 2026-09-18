@@ -33,6 +33,7 @@ const resellerRoutes = require("./routes/resellerRoutes");
 const settingsRoutes = require("./routes/settingsRoutes");
 const webhookRelayRoutes = require("./routes/webhookRelayRoutes");
 const promoCodeRoutes = require("./routes/promoCodeRoutes");
+const marketplacePromoRoutes = require("./routes/marketplacePromoRoutes");
 const waCampaignRoutes = require("./routes/waCampaignRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const adminApprovalRoutes = require("./routes/adminApprovalRoutes");
@@ -217,6 +218,9 @@ app.use("/api/reseller", resellerRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/webhooks", webhookRelayRoutes);
 app.use("/api/promo-codes", promoCodeRoutes);
+// Kartu promo sidebar Marketplace — sistem TERPISAH dari /api/promo
+// (banner topup) dan /api/promo-codes (diskon checkout).
+app.use("/api/marketplace-promos", marketplacePromoRoutes);
 app.use("/api/wa-marketing", waCampaignRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/admin/approvals", adminApprovalRoutes);

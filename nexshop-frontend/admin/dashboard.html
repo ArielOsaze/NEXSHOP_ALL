@@ -90,6 +90,7 @@
                 <div class="nav-item"><a class="nav-link" href="#" data-view="products"><i class="bi bi-box-seam me-2"></i>Produk Toko</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="promo"><i class="bi bi-megaphone me-2"></i>Promo &amp; Banner</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="promocodes"><i class="bi bi-ticket-perforated me-2"></i>Kode Promo</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="marketplacepromo"><i class="bi bi-tags me-2"></i>Promo Marketplace</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="ratings"><i class="bi bi-star me-2"></i>Rating &amp; Testimoni</a></div>
             </div>
         </li>
@@ -1110,6 +1111,50 @@
                 </tr>
                 </thead>
                 <tbody id="promoSlides">
+                    <tr><td colspan="6" class="text-center text-muted py-4">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Promo Marketplace =====
+     TERPISAH dari panel "Promo / Iklan / Berita" di atas. Panel itu mengatur
+     banner/carousel halaman TOPUP (gambar). Panel ini mengatur kartu promo
+     berstruktur yang tampil di SIDEBAR MARKETPLACE. Keduanya tidak saling
+     memengaruhi. -->
+<section id="view-marketplacepromo" class="view-section d-none">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2><i class="bi bi-tags me-2"></i>Promo Marketplace</h2>
+            <p class="text-muted mb-0">Kartu promo di sidebar halaman Marketplace. Berbeda dari banner topup &mdash; yang ini punya badge, kode promo, dan masa tayang.</p>
+        </div>
+        <button class="btn btn-success text-nowrap" id="mktPromoAddBtn" type="button">
+            <i class="bi bi-plus-circle"></i> Tambah Promo
+        </button>
+    </div>
+
+    <!-- Peringatan setup: muncul hanya kalau migrasi 031 belum dijalankan.
+         Tanpa ini, admin hanya melihat tabel kosong dan mengira fiturnya rusak. -->
+    <div class="alert alert-warning d-none" id="mktPromoSetupNotice" role="alert">
+        <h6 class="alert-heading"><i class="bi bi-exclamation-triangle me-1"></i>Belum di-setup</h6>
+        <p class="mb-0 small" id="mktPromoSetupMessage"></p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th style="width:5rem;">Urutan</th>
+                    <th>Promo</th>
+                    <th style="width:9rem;">Masa Tayang</th>
+                    <th style="width:8rem;">Kuota</th>
+                    <th style="width:7rem;">Status</th>
+                    <th style="width:9rem;">Aksi</th>
+                </tr>
+                </thead>
+                <tbody id="mktPromoRows">
                     <tr><td colspan="6" class="text-center text-muted py-4">Memuat data...</td></tr>
                 </tbody>
             </table>
@@ -3195,6 +3240,139 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
     </div>
 </div>
 
+<!-- Promo Marketplace Modal — TERPISAH dari Promo Slide Modal di bawah.
+     Yang ini mengatur kartu promo sidebar marketplace, bukan banner topup. -->
+<div class="modal fade" id="mktPromoModal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+
+    <div class="modal-header">
+        <h5 class="modal-title" id="mktPromoModalTitle"><i class="bi bi-tags me-2"></i>Tambah Promo Marketplace</h5>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+    </div>
+
+    <div class="modal-body">
+        <form id="mktPromoForm">
+            <input type="hidden" id="mktPromoId">
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="mktPromoIsActive" checked aria-label="Aktifkan promo">
+                        <label class="form-check-label" for="mktPromoIsActive">Tayangkan promo ini</label>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <label class="form-label" for="mktPromoTitle">Judul Promo <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="mktPromoTitle" maxlength="70" required
+                        aria-label="Judul promo"
+                        placeholder="Contoh: Cashback 50% Tagihan Listrik">
+                    <div class="form-text"><span id="mktPromoTitleCount">0</span>/70 karakter</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label" for="mktPromoBadge">Badge</label>
+                    <input type="text" class="form-control" id="mktPromoBadge" maxlength="24"
+                        aria-label="Badge promo"
+                        placeholder="Contoh: Cashback 50%">
+                    <div class="form-text">Label kecil di atas judul. Maks 24 karakter.</div>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label" for="mktPromoDesc">Deskripsi</label>
+                    <textarea class="form-control" id="mktPromoDesc" rows="2" maxlength="220"
+                        aria-label="Deskripsi promo"
+                        placeholder="Jelaskan promo secara singkat — apa untungnya untuk pembeli"></textarea>
+                    <div class="form-text"><span id="mktPromoDescCount">0</span>/220 karakter</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="mktPromoCode">Kode Promo</label>
+                    <input type="text" class="form-control font-monospace" id="mktPromoCode" maxlength="40"
+                        aria-label="Kode promo"
+                        placeholder="Contoh: NEXSHOPHEMAT">
+                    <div class="form-text">Opsional. Kosongkan kalau promo otomatis tanpa kode.</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="mktPromoAccent">Warna Aksen</label>
+                    <select class="form-select" id="mktPromoAccent" aria-label="Warna aksen kartu">
+                        <option value="primary">Biru (utama)</option>
+                        <option value="amber">Kuning</option>
+                        <option value="emerald">Hijau</option>
+                        <option value="rose">Merah muda</option>
+                        <option value="violet">Ungu</option>
+                    </select>
+                    <div class="form-text">Garis tipis di atas kartu.</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="mktPromoCtaText">Teks Tombol</label>
+                    <input type="text" class="form-control" id="mktPromoCtaText" maxlength="30"
+                        aria-label="Teks tombol ajakan"
+                        placeholder="Contoh: Klaim Sekarang">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="mktPromoCtaLink">Link Tombol</label>
+                    <input type="text" class="form-control" id="mktPromoCtaLink" maxlength="300"
+                        aria-label="Link tombol ajakan"
+                        placeholder="Contoh: /marketplace">
+                    <div class="form-text">Isi keduanya supaya tombol muncul.</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label" for="mktPromoStarts">Mulai Tayang</label>
+                    <input type="datetime-local" class="form-control" id="mktPromoStarts"
+                        aria-label="Tanggal mulai tayang">
+                    <div class="form-text">Kosong = langsung tayang.</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label" for="mktPromoEnds">Berakhir</label>
+                    <input type="datetime-local" class="form-control" id="mktPromoEnds"
+                        aria-label="Tanggal berakhir">
+                    <div class="form-text">Kosong = tanpa batas waktu.</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label" for="mktPromoMaxClaims">Kuota Klaim</label>
+                    <input type="number" class="form-control" id="mktPromoMaxClaims" min="1" step="1"
+                        aria-label="Kuota klaim"
+                        placeholder="Kosong = tanpa batas">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="mktPromoTerms">Syarat &amp; Ketentuan</label>
+                    <input type="text" class="form-control" id="mktPromoTerms" maxlength="160"
+                        aria-label="Syarat dan ketentuan"
+                        placeholder="Contoh: Min. transaksi Rp50.000, 1x per akun">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="mktPromoSortOrder">Urutan Tampil</label>
+                    <input type="number" class="form-control" id="mktPromoSortOrder" value="0" step="1"
+                        aria-label="Urutan tampil">
+                    <div class="form-text">Angka kecil tampil lebih dulu.</div>
+                </div>
+
+                <div class="col-12">
+                    <div class="alert alert-danger d-none py-2" id="mktPromoError" role="alert"></div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary" id="mktPromoSaveBtn">Simpan Promo</button>
+    </div>
+
+</div>
+</div>
+</div>
+
 <!-- Promo Slide Modal -->
 <div class="modal fade" id="promoModal" tabindex="-1">
 <div class="modal-dialog modal-lg">
@@ -3669,7 +3847,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25" integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2" crossorigin="anonymous"></script>
-<script src="js/dashboard.js?v=20260916-login-activity-1"></script>
+<script src="js/dashboard.js?v=20260919-marketplace-promo-1"></script>
 <script src="js/editorial.js?v=20260830-news-image-upload-2"></script>
 <script src="js/catalogSync.js?v=20260829-visual-regression-1"></script>
 <script src="js/reseller.js?v=20260829-visual-regression-1"></script>

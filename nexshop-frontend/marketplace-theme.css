@@ -1588,6 +1588,30 @@ i[class*="fa-"] {
     display: none !important;
 }
 
+/* ── Bagian promo dinamis ─────────────────────────────────────── */
+.mkt-promo-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.mkt-promo-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.mkt-promo-heading {
+    margin: 0;
+    font-family: var(--mkt-font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mkt-text-muted);
+}
+
 .mkt-promo-banner {
     position: relative;
     overflow: hidden;

@@ -58,6 +58,7 @@
     <script defer src="/cookie-consent.js?v=20260825-no-float"></script>
     <link rel="stylesheet" href="/style.css?v=20260903-responsive-nav-account-avatar-6">
     <link rel="stylesheet" href="/marketplace-theme.css?v=20260913-direct-tokcer-1">
+    <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-marketplace-promo-1">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -312,6 +313,19 @@
                      halaman detail operator kebuka (lihat
                      openMarketplaceDetail) supaya layar detail bersih. -->
                 <div id="mktSecondarySections" class="mkt-secondary">
+                    <!-- Promo Marketplace — kartu dinamis dari /api/marketplace-promos.
+                         Sebelumnya bagian ini HARDCODED dan isinya tentang Program
+                         Reseller, jadi admin tidak bisa mengubahnya sama sekali.
+                         Sekarang isinya datang dari database; kalau belum ada promo
+                         aktif, wadah ini tidak menampilkan apa-apa (bukan kotak
+                         "tidak ada data" yang terlihat seperti error). -->
+                    <section class="mkt-promo-section" id="mktPromoSection" hidden>
+                        <div class="mkt-promo-head">
+                            <h3 class="mkt-promo-heading">Promo untukmu</h3>
+                        </div>
+                        <div class="mktp-list" id="mktPromoList" aria-live="polite"></div>
+                    </section>
+
                     <section class="mkt-promo-banner">
                         <div class="mkt-promo-content">
                             <span class="mkt-promo-badge">Program Reseller</span>
@@ -3325,6 +3339,108 @@
             await initMarketplaceOperatorRoute(slug);
         }
 
+        // ===========================================================
+        // PROMO MARKETPLACE
+        //
+        // Kartu promo diambil dari /api/marketplace-promos — TERPISAH dari
+        // banner topup (/api/promo) dan kode diskon checkout
+        // (/api/promo-codes). Endpoint ini mengembalikan HANYA promo yang
+        // aktif, sedang tayang, dan kuotanya masih ada, jadi frontend tidak
+        // perlu menyaring jadwal sendiri.
+        //
+        // Kalau belum ada promo (atau migrasi belum dijalankan), seluruh
+        // bagiannya disembunyikan. Sengaja TIDAK menampilkan kotak "belum ada
+        // promo": itu terlihat seperti error padahal keadaan normal.
+        // ===========================================================
+        let mktPromoLoaded = false;
+
+        function mktPromoCard(promo) {
+            const accent = ["primary", "amber", "violet", "emerald", "rose"].includes(promo.accent)
+                ? promo.accent
+                : "primary";
+
+            const badge = promo.badge_text
+                ? `<span class="mktp-badge">${escapeHtml(promo.badge_text)}</span>`
+                : "";
+
+            const desc = promo.description
+                ? `<p class="mktp-desc">${escapeHtml(promo.description)}</p>`
+                : "";
+
+            // Kode promo bisa diklik untuk menyalin. Kalau clipboard tidak
+            // tersedia (browser lama / bukan HTTPS), tombolnya tetap tampil
+            // dan kodenya tetap bisa dibaca dan diketik manual — tidak ada
+            // jalan buntu.
+            const code = promo.promo_code
+                ? `<button type="button" class="mktp-code" data-promo-code="${escapeHtml(promo.promo_code)}"
+                        aria-label="Salin kode promo ${escapeHtml(promo.promo_code)}">
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i>${escapeHtml(promo.promo_code)}
+                    </button>`
+                : "";
+
+            const cta = promo.cta_link && promo.cta_text
+                ? `<a class="mktp-cta" href="${escapeHtml(promo.cta_link)}">${escapeHtml(promo.cta_text)}
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`
+                : "";
+
+            const terms = promo.terms
+                ? `<span class="mktp-terms" title="${escapeHtml(promo.terms)}">Syarat &amp; ketentuan</span>`
+                : "";
+
+            const foot = (cta || terms)
+                ? `<div class="mktp-foot">${cta}${terms}</div>`
+                : "";
+
+            return `<article class="mktp-card" data-accent="${accent}">
+                ${badge}
+                <h4 class="mktp-title">${escapeHtml(promo.title)}</h4>
+                ${desc}
+                ${code}
+                ${foot}
+            </article>`;
+        }
+
+        async function loadMarketplacePromos() {
+            const section = document.getElementById("mktPromoSection");
+            const list = document.getElementById("mktPromoList");
+            if (!section || !list || mktPromoLoaded) return;
+            mktPromoLoaded = true;
+
+            try {
+                const res = await fetch(`${API_BASE}/marketplace-promos`, {
+                    headers: mktAuthHeaders()
+                });
+                if (!res.ok) return;   // termasuk 503 saat migrasi belum jalan
+                const data = await res.json().catch(() => null);
+                const promos = Array.isArray(data?.promos) ? data.promos : [];
+                if (!promos.length) return;
+
+                list.innerHTML = promos.map(mktPromoCard).join("");
+                section.hidden = false;
+
+                // Salin kode promo saat diklik.
+                list.querySelectorAll("[data-promo-code]").forEach((button) => {
+                    button.addEventListener("click", async () => {
+                        const code = button.getAttribute("data-promo-code") || "";
+                        try {
+                            await navigator.clipboard.writeText(code);
+                            const original = button.innerHTML;
+                            button.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i>Tersalin`;
+                            setTimeout(() => { button.innerHTML = original; }, 1600);
+                        } catch (_) {
+                            // Clipboard diblokir: kodenya sudah terlihat di
+                            // tombol, jadi pengguna tetap bisa mengetik manual.
+                        }
+                    });
+                });
+            } catch (error) {
+                // Promo bersifat tambahan — kegagalannya tidak boleh
+                // mengganggu katalog. Diamkan, bagiannya tetap tersembunyi.
+                console.warn("loadMarketplacePromos:", error.message);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadMarketplacePromos);
         document.addEventListener("DOMContentLoaded", loadMarketplaceCurrentUser);
         document.addEventListener("DOMContentLoaded", initMarketplacePage);
         document.addEventListener("DOMContentLoaded", loadMktStoreSettings);
