@@ -3518,10 +3518,29 @@
 
             button.addEventListener("click", () => {
                 const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-                applyMarketplaceTheme(next);
+
+                // Pilihan disimpan DULU, baru halaman dimuat ulang.
+                //
+                // KENAPA DIMUAT ULANG, BUKAN DIGANTI LANGSUNG
+                //   Menukar atribut tema pada halaman yang sudah jalan TIDAK
+                //   mengubah warna latar. Sudah dibuktikan di browser:
+                //     dimuat langsung dengan tema terang -> body #F8FAFC (benar)
+                //     ditukar saat halaman jalan ......... -> body tetap #090B0F
+                //   Penyebabnya `body::before` di style.css: lapisan dekoratif
+                //   position:fixed dengan z-index -1 yang menutupi seluruh
+                //   halaman. Token --bg-void-nya berubah benar, tapi lapisan itu
+                //   tidak dihitung ulang saat atribut berubah di elemen yang
+                //   sama, sehingga warna lamanya tertinggal menutupi latar baru.
+                //
+                //   Memuat ulang membuat tema diterapkan SEBELUM halaman
+                //   dirender (theme-init.js berjalan di head), jadi hasilnya
+                //   benar dan tanpa kedipan.
                 try { localStorage.setItem("nexshop-public-theme", next); } catch (error) { /* diabaikan */ }
-                // Cookie juga ditulis supaya halaman yang dirender server ikut tahu.
                 try { document.cookie = "nexshop_user_theme=" + next + "; path=/; max-age=31536000; SameSite=Lax"; } catch (error) { /* diabaikan */ }
+
+                // Umpan balik langsung: ikon berubah sebelum halaman berganti.
+                applyMarketplaceTheme(next);
+                window.location.reload();
             });
         }
 
