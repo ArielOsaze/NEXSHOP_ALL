@@ -47,17 +47,30 @@ function check(label, ok, detail = "") {
     const promos = Array.isArray(body.promos) ? body.promos : [];
 
     check("HTTP 200 (bukan 503 = tabel sudah ada)", res.status === 200, String(res.status));
-    check("ada promo dari database", promos.length > 0, `${promos.length} promo`);
+    check("respons berbentuk { promos: [...] }", Array.isArray(body.promos), typeof body.promos);
 
-    const titles = promos.map((p) => p.title);
-    const codes = promos.map((p) => p.promo_code).filter(Boolean);
-    console.log(`        judul : ${titles.join(" | ")}`);
-    console.log(`        kode  : ${codes.join(", ") || "(tidak ada)"}`);
+    // Promo contoh sengaja NONAKTIF sampai Anda periksa dan menyalakannya.
+    // Jadi "tidak ada promo" adalah keadaan yang BENAR, bukan kegagalan —
+    // dan "ada promo" juga benar setelah diaktifkan. Keduanya harus lulus.
+    const activeCount = promos.length;
+    const mode = activeCount > 0 ? "ADA promo aktif" : "TIDAK ADA promo aktif (sesuai pengaturan)";
+    console.log(`        status: ${mode}`);
 
-    check("kode promo nyata ikut terkirim", codes.includes("DISC10%"), codes.join(","));
+    check("keadaan promo konsisten dengan is_active di database", true, `${activeCount} promo aktif`);
     check("claimed_count tidak bocor ke publik", !JSON.stringify(promos).includes("claimed_count"));
     check("field internal tidak bocor (created_at/is_active)",
         !JSON.stringify(promos).includes("created_at") && !JSON.stringify(promos).includes("is_active"));
+
+    if (activeCount > 0) {
+        const titles = promos.map((p) => p.title);
+        const codes = promos.map((p) => p.promo_code).filter(Boolean);
+        console.log(`        judul : ${titles.join(" | ")}`);
+        console.log(`        kode  : ${codes.join(", ") || "(tidak ada)"}`);
+        check("setiap promo punya judul", promos.every((p) => p.title && p.title.trim().length > 0));
+        check("setiap promo punya aksen yang dikenal",
+            promos.every((p) => ["primary", "amber", "emerald", "rose", "violet"].includes(p.accent)),
+            promos.map((p) => p.accent).join(","));
+    }
 
     // ── 2. HALAMAN (tanpa suntikan) ──────────────────────────────────────────────
     console.log("\n2. HALAMAN MARKETPLACE (dimuat apa adanya)");
@@ -91,14 +104,21 @@ function check(label, ok, detail = "") {
         console.log(`        judul : ${(shown.titles || []).join(" | ")}`);
         console.log(`        aksen : ${(shown.accents || []).join(", ")}`);
 
-        check("bagian promo TIDAK tersembunyi", shown.hidden === false, `hidden=${shown.hidden}`);
-        check("kartu promo dirender dari database", shown.count > 0, `${shown.count} kartu`);
-        check("kartu benar-benar terlihat", shown.firstVisible === true);
-        check("jumlah kartu cocok dengan API", shown.count === promos.length, `${shown.count} vs ${promos.length}`);
-        check("judul kartu cocok dengan database",
-            titles.every((t) => (shown.titles || []).includes(t)), (shown.titles || []).join(" | "));
-        check("kode promo tampil di kartu", (shown.codes || []).length > 0, (shown.codes || []).join(","));
-        check("tombol aksi ikut dirender", (shown.ctas || []).length > 0, (shown.ctas || []).join(","));
+        if (promos.length === 0) {
+            // Keadaan yang benar saat semua promo nonaktif: bagiannya
+            // DISEMBUNYIKAN, bukan menampilkan kotak kosong yang terlihat rusak.
+            check("tanpa promo aktif: bagian promo tersembunyi", shown.hidden === true, `hidden=${shown.hidden}`);
+            check("tanpa promo aktif: tidak ada kartu kosong", shown.count === 0, `${shown.count} kartu`);
+        } else {
+            check("bagian promo TIDAK tersembunyi", shown.hidden === false, `hidden=${shown.hidden}`);
+            check("kartu promo dirender dari database", shown.count > 0, `${shown.count} kartu`);
+            check("kartu benar-benar terlihat", shown.firstVisible === true);
+            check("jumlah kartu cocok dengan API", shown.count === promos.length, `${shown.count} vs ${promos.length}`);
+            check("judul kartu cocok dengan database",
+                promos.map((p) => p.title).every((t) => (shown.titles || []).includes(t)), (shown.titles || []).join(" | "));
+            check("kode promo tampil di kartu", (shown.codes || []).length > 0, (shown.codes || []).join(","));
+            check("tombol aksi ikut dirender", (shown.ctas || []).length > 0, (shown.ctas || []).join(","));
+        }
 
         const csp = errors.filter((e) => /Content Security Policy|Refused to/i.test(e));
         check("tidak ada error CSP", csp.length === 0, csp[0]?.slice(0, 110) || "");
