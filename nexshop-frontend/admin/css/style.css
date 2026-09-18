@@ -1078,3 +1078,26 @@ main{
     #view-marketplacepromo .mktp-col-schedule,
     #view-marketplacepromo .mktp-col-quota { display: none; }
 }
+
+/* ===========================================================
+   PROMO MARKETPLACE — warna badge aksen
+   ===========================================================
+
+   KENAPA LEWAT CSS, BUKAN style="" DI JAVASCRIPT
+   Situs ini menjalankan CSP `style-src-attr 'none'`. Atribut style inline
+   DIABAIKAN browser tanpa pesan apa pun — badge-nya tetap tampil, tapi polos
+   tanpa warna aksen, dan tidak ada indikasi apa pun bahwa ada yang gagal.
+   Sudah dibuktikan di browser sungguhan: badge dirender tanpa warnanya.
+
+   Warna dipilih agar terbaca di atas permukaan dashboard yang terang:
+   teks memakai nada gelap dari hue yang sama, latarnya tint tipis. */
+.mktp-accent-badge {
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.mktp-accent-badge[data-accent="primary"] { background: #0891b222; color: #0e7490; border-color: #0891b255; }
+.mktp-accent-badge[data-accent="amber"]   { background: #f2b23322; color: #8a5a00; border-color: #f2b23355; }
+.mktp-accent-badge[data-accent="emerald"] { background: #34d39922; color: #0b6b4a; border-color: #34d39955; }
+.mktp-accent-badge[data-accent="rose"]    { background: #f4708b22; color: #b3244a; border-color: #f4708b55; }
+.mktp-accent-badge[data-accent="violet"]  { background: #8b7cf622; color: #5b4bc4; border-color: #8b7cf655; }

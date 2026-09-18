@@ -1659,12 +1659,19 @@ function renderMktPromos() {
     }
 
     tbody.innerHTML = mktPromoItems.map((promo) => {
-        const accentColor = { primary: "#0891B2", amber: "#F2B233", emerald: "#34D399", rose: "#F4708B", violet: "#8B7CF6" }[promo.accent] || "#0891B2";
         const code = promo.promo_code
             ? `<div class="small text-muted font-monospace mt-1">${escapeHtml(promo.promo_code)}</div>`
             : "";
+
+        // Badge aksen memakai KELAS, bukan atribut style inline.
+        //
+        // KENAPA: situs ini menjalankan CSP `style-src-attr 'none'`, jadi
+        // `style="background:#..."` DIABAIKAN browser tanpa pesan apa pun —
+        // badge-nya tampil polos tanpa warna aksen, dan tidak ada yang tahu.
+        // Sudah dibuktikan di browser: badge dirender tanpa warnanya.
+        // `data-accent` + aturan CSS di admin/css/style.css tidak bisa diblokir.
         const badge = promo.badge_text
-            ? `<span class="badge rounded-pill me-1" style="background:${accentColor}22;color:${accentColor};border:1px solid ${accentColor}55;">${escapeHtml(promo.badge_text)}</span>`
+            ? `<span class="badge rounded-pill me-1 mktp-accent-badge" data-accent="${escapeHtml(promo.accent || "primary")}">${escapeHtml(promo.badge_text)}</span>`
             : "";
         const status = promo.is_active
             ? `<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">Aktif</span>`
