@@ -514,6 +514,28 @@
     outline-offset: 2px;
 }
 
+/* ===========================================================
+   7. MATIKAN LATAR DEKORATIF LAMA DI MODE TERANG
+   ===========================================================
+
+   style.css dan marketplace-theme.css memasang tiga lapisan latar tetap:
+     .mkt-bg-layer   — gradien radial cyan di atas --mkt-bg
+     .mkt-bg-veil    — selubung gelap rgba(5,20,36,.45 -> .82)
+     .ambient-asset  — ikon dompet/kartu/uang yang jatuh pelan
+
+   Ketiganya dirancang untuk tema gelap. Di mode terang hasilnya terbaca
+   sebagai bayangan dan bentuk samar di belakang kartu — bukan efek, tapi
+   terlihat seperti sisa render yang gagal.
+
+   Di mode terang ketiganya dimatikan. Latarnya cukup --mkt-bg yang rata:
+   kartu putih di atas #F8FAFC sudah punya kontras yang jelas tanpa bantuan
+   lapisan dekoratif. */
+:root[data-theme="light"] .mkt-bg-layer,
+:root[data-theme="light"] .mkt-bg-veil,
+:root[data-theme="light"] .ambient-asset {
+    display: none;
+}
+
 /* ── Hormati preferensi gerak ─────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
     .mkt-banking-action,
