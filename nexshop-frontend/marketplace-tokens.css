@@ -41,3 +41,26 @@
     --nx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --nx-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
 }
+
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+    --nx-page-now: var(--nx-panel);
+    --nx-raised-now: var(--nx-panel-2);
+    --nx-raised-2-now: var(--nx-panel-3);
+    --nx-ink-now: var(--nx-panel-text);
+    --nx-ink-soft-now: var(--nx-panel-muted);
+    --nx-muted-now: var(--nx-panel-muted);
+    --nx-rule-now: var(--nx-panel-rule);
+    --nx-tint-now: var(--nx-panel-tint);
+}
+
+:root[data-theme="light"] {
+    --nx-page-now: var(--nx-paper);
+    --nx-raised-now: var(--nx-paper-raised);
+    --nx-raised-2-now: var(--nx-paper-tint);
+    --nx-ink-now: var(--nx-ink);
+    --nx-ink-soft-now: var(--nx-ink-soft);
+    --nx-muted-now: var(--nx-muted);
+    --nx-rule-now: var(--nx-rule);
+    --nx-tint-now: var(--nx-accent-tint);
+}
