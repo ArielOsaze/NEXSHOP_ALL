@@ -85,6 +85,11 @@
     flex-direction: column;
     gap: 0.55rem;
     min-height: 11rem;
+    /* Kartu yang tidak punya kotak kode (mis. promo reseller) secara alami
+       lebih pendek, jadi tingginya tidak sama dengan kartu lain di baris yang
+       sama dan barisnya terlihat bergerigi. height: 100% membuat setiap kartu
+       mengisi tinggi baris grid-nya, sehingga semua rata. */
+    height: 100%;
     padding: 1.15rem;
     border-radius: 16px;
     border: 1px solid color-mix(in srgb, var(--mktp-a) 55%, transparent);
