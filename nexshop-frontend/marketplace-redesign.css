@@ -948,3 +948,12 @@ body::before {
         transform: none;
     }
 }
+
+/* Tombol "Hapus filter" di baris filter aktif.
+   Ukurannya 40px di desktop karena marketplace-theme.css menetapkan
+   min-height: 2.5rem, dan hanya dinaikkan ke 44px di dalam media query mobile.
+   Target sentuh 44px harus berlaku di SEMUA ukuran layar, jadi dinaikkan di
+   sini. Spesifisitas disamakan dengan aturan sumbernya supaya menang. */
+.marketplace-page .mkt-active-filter button {
+    min-height: 2.75rem;
+}

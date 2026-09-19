@@ -27,7 +27,10 @@ const CASES = [
 const TARGETS = [
     ".mkt-nav-back", ".mkt-nav-toggle", ".mkt-search-btn",
     ".mkt-utility-links a", ".mkt-utility-links button",
-    ".cat-btn", ".market-card", ".mkt-support-btn", ".mkt-rail-reset"
+    ".cat-btn", ".market-card", ".mkt-support-btn", ".mkt-rail-reset",
+    // Tombol "Hapus filter" hanya muncul saat ada filter aktif; target
+    // sentuhnya sempat 40px di desktop karena hanya dinaikkan di mobile.
+    ".mkt-active-filter button"
 ];
 
 let passed = 0;
