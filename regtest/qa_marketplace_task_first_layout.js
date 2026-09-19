@@ -1,0 +1,156 @@
+/* Marketplace task-first layout contract.
+ * Success criteria for the redesign, asserted against production:
+ *  1. no horizontal overflow at any real viewport
+ *  2. marketplace navigation/action targets >= 44px on touch widths
+ *  3. category chips are real touch targets, not tiny labels
+ *  4. the provider catalogue is reachable early (not buried under decoration)
+ *  5. catalogue always precedes the promo block
+ *  6. the page is usable while the catalogue is still loading
+ * Usage on VPS: node regtest/qa_marketplace_task_first_layout.js
+ * Read-only: it performs GET requests and clicks nothing that mutates data. */
+const fs = require("fs");
+const path = require("path");
+const puppeteer = require(path.join(__dirname, "..", "nexshop-backend", "node_modules", "puppeteer-core"));
+
+const chrome = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(fs.existsSync);
+const BASE_URL = "https://nexshop.cloud/marketplace";
+
+/* viewport, max catalogue offset in viewport-heights, whether touch rules apply */
+const CASES = [
+    { name: "desktop-1440", width: 1440, height: 1000, maxScreens: 1.15, touch: false },
+    { name: "tablet-768", width: 768, height: 1024, maxScreens: 1.15, touch: true },
+    { name: "mobile-414", width: 414, height: 896, maxScreens: 1.75, touch: true },
+    { name: "mobile-375", width: 375, height: 844, maxScreens: 1.75, touch: true },
+    { name: "mobile-320", width: 320, height: 568, maxScreens: 2.6, touch: true }
+];
+
+const TARGETS = [
+    ".mkt-nav-back", ".mkt-theme-toggle", ".mkt-nav-toggle", ".mkt-search-btn",
+    ".mkt-banking-action", ".mkt-utility-links a", ".mkt-utility-links button",
+    ".cat-btn", ".market-card", ".mkt-support-btn", ".mkt-rail-reset"
+];
+
+let passed = 0;
+let failed = 0;
+function check(condition, label, detail = "") {
+    console.log(`${condition ? "PASS" : "FAIL"} ${label}${detail ? ` — ${detail}` : ""}`);
+    if (condition) passed += 1;
+    else failed += 1;
+}
+
+(async () => {
+    if (!chrome) throw new Error("Chrome/Chromium tidak ditemukan di VPS");
+    const browser = await puppeteer.launch({
+        headless: true,
+        executablePath: chrome,
+        args: ["--no-sandbox", "--disable-dev-shm-usage"]
+    });
+
+    for (const testCase of CASES) {
+        const page = await browser.newPage();
+        await page.setViewport({
+            width: testCase.width,
+            height: testCase.height,
+            deviceScaleFactor: 1,
+            isMobile: testCase.touch,
+            hasTouch: testCase.touch
+        });
+        await page.goto(BASE_URL, { waitUntil: "networkidle2", timeout: 90000 });
+        // Tutup consent lewat UI aplikasi kalau banner memang sedang tampil;
+        // di profil yang sudah memilih, tombolnya ada tapi hidden.
+        const consent = await page.$("[data-cookie-choice='essential']");
+        if (consent) {
+            const consentVisible = await consent.evaluate(element => {
+                const box = element.getBoundingClientRect();
+                const banner = element.closest(".nexshop-cookie-banner");
+                return !banner?.hidden && box.width > 0 && box.height > 0;
+            });
+            if (consentVisible) await consent.click();
+        }
+        await new Promise(resolve => setTimeout(resolve, 600));
+
+        const metrics = await page.evaluate((selectors) => {
+            const rect = element => element.getBoundingClientRect();
+            const visible = element => {
+                const style = getComputedStyle(element);
+                return style.display !== "none" && style.visibility !== "hidden" && rect(element).height > 0;
+            };
+            const targets = [];
+            for (const selector of selectors) {
+                for (const element of document.querySelectorAll(selector)) {
+                    if (!visible(element)) continue;
+                    const box = rect(element);
+                    targets.push({
+                        selector,
+                        label: (element.textContent || element.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 28),
+                        height: Math.round(box.height),
+                        width: Math.round(box.width)
+                    });
+                }
+            }
+            const firstCard = document.querySelector(".market-card");
+            const promo = document.querySelector("#mktPromoSection");
+            const hero = document.querySelector(".mkt-hero");
+            const rail = document.querySelector("#mktRail");
+            const grid = document.querySelector("#marketGrid");
+            return {
+                innerWidth: innerWidth,
+                viewportHeight: innerHeight,
+                overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+                loaderDisplay: getComputedStyle(document.getElementById("appLoader")).display,
+                cards: document.querySelectorAll(".market-card").length,
+                firstCardTop: firstCard ? Math.round(rect(firstCard).top) : null,
+                gridTop: grid ? Math.round(rect(grid).top) : null,
+                promoTop: promo ? Math.round(rect(promo).top) : null,
+                heroHeight: hero ? Math.round(rect(hero).height) : null,
+                railHeight: rail ? Math.round(rect(rail).height) : null,
+                targets
+            };
+        }, TARGETS);
+
+        check(metrics.innerWidth === testCase.width, `${testCase.name}: viewport nyata`, String(metrics.innerWidth));
+        check(metrics.overflow === 0, `${testCase.name}: tanpa overflow horizontal`, String(metrics.overflow));
+        check(metrics.loaderDisplay === "none", `${testCase.name}: halaman terpakai saat katalog dimuat`, metrics.loaderDisplay);
+        check(metrics.cards > 0, `${testCase.name}: provider nyata tampil`, String(metrics.cards));
+
+        if (metrics.firstCardTop !== null) {
+            const screens = metrics.firstCardTop / testCase.height;
+            check(
+                screens <= testCase.maxScreens,
+                `${testCase.name}: katalog provider terjangkau`,
+                `${screens.toFixed(2)} layar (batas ${testCase.maxScreens})`
+            );
+        } else {
+            check(false, `${testCase.name}: katalog provider terjangkau`, "tidak ada kartu provider");
+        }
+
+        if (metrics.promoTop !== null && metrics.gridTop !== null) {
+            check(metrics.gridTop < metrics.promoTop, `${testCase.name}: katalog sebelum promo`, `${metrics.gridTop} < ${metrics.promoTop}`);
+        }
+
+        if (testCase.touch) {
+            const tooSmall = metrics.targets.filter(target => target.height < 44);
+            check(
+                tooSmall.length === 0,
+                `${testCase.name}: target sentuh >= 44px`,
+                tooSmall.map(target => `${target.label || target.selector}:${target.height}`).join(", ")
+            );
+        }
+
+        if (testCase.name === "mobile-375") {
+            check(metrics.heroHeight !== null && metrics.heroHeight <= 340, "mobile-375: hero tidak mendominasi", `${metrics.heroHeight}px`);
+        }
+
+        console.log(
+            `      info ${testCase.name}: hero=${metrics.heroHeight} rail=${metrics.railHeight} grid=${metrics.gridTop} firstCard=${metrics.firstCardTop} promo=${metrics.promoTop}`
+        );
+        await page.close();
+    }
+
+    await browser.close();
+    console.log(`RESULT: ${passed} passed, ${failed} failed`);
+    process.exitCode = failed ? 1 : 0;
+})().catch(error => {
+    console.error(error.stack || error);
+    process.exit(1);
+});

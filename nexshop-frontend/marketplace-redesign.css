@@ -418,6 +418,12 @@ body {
     min-width: 0;
 }
 
+/* Layout sudah linier, jadi rail tidak perlu menempel saat scroll. */
+.mkt-col-rail {
+    position: static;
+    gap: var(--nx-space-sm);
+}
+
 .mkt-rail-panel {
     padding: 0;
     border: 0;
@@ -458,6 +464,11 @@ body {
 
 .cat-filter-wrap {
     display: flex;
+    /* Tema dasar menyimpan flex-direction: column untuk rail dua kolom lama.
+       Di layout linier ini barisnya harus mendatar dan membungkus, bukan
+       menumpuk 10 kategori ke bawah — itu yang mendorong katalog ke 1,5 layar. */
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: var(--nx-space-sm);
     padding: 0 0 var(--nx-space-xs);
     overflow-x: auto;
@@ -702,16 +713,31 @@ body {
 @media (max-width: 59.99rem) {
     .mkt-banking-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* Tema dasar memakai .marketplace-page .mkt-nav-back/.mkt-nav-toggle
+       (spesifisitas 0,2,0) dan mengunci 40px sampai 768px. Aturan 44px harus
+       menang di rentang itu juga, bukan cuma di bawah 640px. */
+    .marketplace-page .mkt-nav-back,
+    .marketplace-page .mkt-nav-toggle,
+    .marketplace-page .mkt-nav-track-btn {
+        width: 2.75rem;
+        height: 2.75rem;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        flex: 0 0 2.75rem;
+        padding: 0;
+        justify-content: center;
+    }
+
+    /* Tombol bantuan juga harus memenuhi target sentuh di tablet, bukan
+       hanya di ponsel. */
+    .mkt-support-btn { min-height: 2.75rem; }
 }
 
 @media (max-width: 39.99rem) {
     .mkt-nav { padding-inline: var(--nx-space-md); }
     .mkt-main { padding-top: calc(4rem + var(--nx-space-md)); }
     .mkt-nav-back span { display: none; }
-    /* Theme lama memberi ukuran 40px pada aksi nav sempit. Ini harus tetap
-       menjadi target sentuh 44px tanpa mengubah mark/logo NexShop. */
-    .mkt-nav-back { width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
-    .mkt-support-btn { min-height: 2.75rem; }
     .mkt-hero { padding: var(--nx-space-lg); border-radius: var(--nx-radius); }
     .mkt-hero h1 { font-size: clamp(1.75rem, 8vw, 2.25rem); }
     .mkt-search-wrap { flex-wrap: nowrap; padding-left: var(--nx-space-sm); }
