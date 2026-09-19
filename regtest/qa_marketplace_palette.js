@@ -52,6 +52,7 @@ function check(condition, label, detail = "") {
         await page.setViewport({ width: 1440, height: 1000 });
         await page.evaluateOnNewDocument(() => {
             try {
+                localStorage.removeItem("nexshop-marketplace-theme");
                 localStorage.removeItem("nexshop-public-theme");
                 document.cookie = "nexshop_user_theme=; Path=/; Max-Age=0";
             } catch { /* ignore */ }
@@ -78,7 +79,12 @@ function check(condition, label, detail = "") {
         const page = await browser.newPage();
         await page.setViewport({ width: 1440, height: 1000 });
         await page.evaluateOnNewDocument(value => {
-            try { localStorage.setItem("nexshop-public-theme", value); } catch { /* ignore */ }
+            try {
+                localStorage.setItem("nexshop-marketplace-theme", value);
+                // Kunci situs sengaja diisi NILAI BERLAWANAN: marketplace harus
+                // mengabaikannya, dan itu yang membuktikan identitasnya terpisah.
+                localStorage.setItem("nexshop-public-theme", value === "dark" ? "light" : "dark");
+            } catch { /* ignore */ }
         }, theme);
         await page.goto(BASE_URL, { waitUntil: "networkidle2", timeout: 90000 });
         await new Promise(resolve => setTimeout(resolve, 700));
