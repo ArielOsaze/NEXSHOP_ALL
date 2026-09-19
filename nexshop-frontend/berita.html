@@ -976,17 +976,20 @@
 
             let html = "";
 
-            html += `<button class="page-btn" ${page <= 1 ? "disabled" : ""} onclick="goToPage(${page - 1})" aria-label="Halaman sebelumnya">
+            // Jangan gunakan onclick="..." di HTML dinamis: CSP NexShop
+            // memang menolak script-src-attr. data-news-page ditangani oleh
+            // satu event listener pada paginationWrap di bawah.
+            html += `<button class="page-btn" ${page <= 1 ? "disabled" : ""} data-news-page="${page - 1}" aria-label="Halaman sebelumnya">
                 <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
              </button>`;
 
             for (let i = Math.max(1, page - 2); i <= Math.min(total_pages, page + 2); i++) {
-                html += `<button class="page-btn ${i === page ? "active" : ""}" onclick="goToPage(${i})" aria-label="Halaman ${i}" ${i === page ? 'aria-current="page"' : ""}>
+                html += `<button class="page-btn ${i === page ? "active" : ""}" data-news-page="${i}" aria-label="Halaman ${i}" ${i === page ? 'aria-current="page"' : ""}>
                     ${i}
                  </button>`;
             }
 
-            html += `<button class="page-btn" ${page >= total_pages ? "disabled" : ""} onclick="goToPage(${page + 1})" aria-label="Halaman berikutnya">
+            html += `<button class="page-btn" ${page >= total_pages ? "disabled" : ""} data-news-page="${page + 1}" aria-label="Halaman berikutnya">
                 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
              </button>`;
 
@@ -1064,6 +1067,13 @@
             loadArticles(page);
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
+
+        document.getElementById("paginationWrap")?.addEventListener("click", (event) => {
+            const button = event.target.closest("button[data-news-page]");
+            if (!button || button.disabled) return;
+            const page = Number(button.dataset.newsPage);
+            if (Number.isInteger(page)) goToPage(page);
+        });
 
         // ── Category filter ─────────────────────────────────────────────
         function initCategoryFilter() {

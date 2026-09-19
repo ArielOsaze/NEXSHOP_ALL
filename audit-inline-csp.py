@@ -44,6 +44,7 @@ PAGES = [
     "marketplace.html",
     "portal-reseller.html",
     "index.html",
+    "berita.html",
     "reseller.html",
     "admin/dashboard.html",
     "admin/login.html",
