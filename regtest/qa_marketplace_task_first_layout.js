@@ -93,6 +93,25 @@ function check(condition, label, detail = "") {
             const hero = document.querySelector(".mkt-hero");
             const rail = document.querySelector("#mktRail");
             const grid = document.querySelector("#marketGrid");
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            const normalise = value => { ctx.fillStyle = "#000000"; ctx.fillStyle = value; return ctx.fillStyle; };
+            const titles = [...document.querySelectorAll(".mkt-panel-kicker, .mkt-section-title, .mkt-grid-header h3")].map(element => {
+                const style = getComputedStyle(element);
+                return {
+                    text: element.textContent.trim().slice(0, 20),
+                    colour: normalise(style.color),
+                    transform: style.textTransform,
+                    size: style.fontSize
+                };
+            });
+            // Teks yang benar-benar dipotong: kontennya lebih tinggi dari kotaknya.
+            const clipped = [];
+            for (const element of document.querySelectorAll(".mkt-hero p, .mkt-banking-action strong, .mkt-banking-action > span:last-child, .market-card h4, .cat-btn-label")) {
+                if (element.scrollHeight > element.clientHeight + 1) {
+                    clipped.push((element.textContent || "").trim().replace(/\s+/g, " ").slice(0, 24));
+                }
+            }
             return {
                 innerWidth: innerWidth,
                 viewportHeight: innerHeight,
@@ -104,6 +123,8 @@ function check(condition, label, detail = "") {
                 promoTop: promo ? Math.round(rect(promo).top) : null,
                 heroHeight: hero ? Math.round(rect(hero).height) : null,
                 railHeight: rail ? Math.round(rect(rail).height) : null,
+                titles,
+                clipped,
                 targets
             };
         }, TARGETS);
@@ -136,6 +157,15 @@ function check(condition, label, detail = "") {
                 tooSmall.map(target => `${target.label || target.selector}:${target.height}`).join(", ")
             );
         }
+
+        // Judul seksi harus satu tingkat: satu warna, satu perlakuan huruf.
+        const titleColours = [...new Set(metrics.titles.map(title => title.colour))];
+        const titleTransforms = [...new Set(metrics.titles.map(title => title.transform))];
+        check(titleColours.length === 1, `${testCase.name}: judul seksi satu warna`, titleColours.join(" / "));
+        check(titleTransforms.length === 1, `${testCase.name}: judul seksi satu perlakuan huruf`, titleTransforms.join(" / "));
+
+        // Tidak boleh ada teks yang dipotong.
+        check(metrics.clipped.length === 0, `${testCase.name}: tidak ada teks terpotong`, metrics.clipped.join(", "));
 
         if (testCase.name === "mobile-375") {
             check(metrics.heroHeight !== null && metrics.heroHeight <= 340, "mobile-375: hero tidak mendominasi", `${metrics.heroHeight}px`);

@@ -300,9 +300,12 @@ body {
     margin: 0;
     color: var(--nx-ink-now);
     font-family: var(--nx-font-display);
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     font-weight: 800;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
+    /* Tema dasar menulis judul ini KAPITAL; dua judul seksi lain tidak.
+       Ketiganya satu tingkat, jadi pakai satu perlakuan yang sama. */
+    text-transform: none;
 }
 
 /* Tema dasar menata judul panel ini lewat .mkt-quick-panel-head h2 (0,2,1),
@@ -310,8 +313,10 @@ body {
    Samakan supaya ketiga judul seksi memakai satu sumber warna. */
 .mkt-quick-panel-head h2.mkt-panel-kicker {
     color: var(--nx-ink-now);
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: none;
 }
 
 .mkt-quick-panel-head > div > p {
@@ -783,20 +788,15 @@ body {
     .market-card { min-height: 4.75rem; }
 }
 
-/* Ponsel paling sempit (320-360px): hero dan panel cepat masih memakan
+/* Ponsel paling sempit (<=320px): hero dan panel cepat masih memakan
    ~890px sebelum kategori, jadi katalog baru muncul di layar ketiga.
    Ringkas hero dan susun kartu layanan 2 kolom — subteks layanan tetap
-   tampil, jadi tidak ada informasi yang dibuang. */
-@media (max-width: 25rem) {
+   tampil, jadi tidak ada informasi yang dibuang. Pada 375px ke atas
+   paragraf hero dibiarkan utuh. */
+@media (max-width: 20rem) {
     .mkt-hero { padding: var(--nx-space-md); gap: var(--nx-space-sm); }
     .mkt-hero h1 { font-size: 1.5rem; }
-    .mkt-hero p {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        font-size: 0.8125rem;
-    }
+    .mkt-hero p { font-size: 0.8125rem; }
     .mkt-quick-panel-head p { display: none; }
     .mkt-banking-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mkt-banking-action { min-height: 4rem; padding: var(--nx-space-sm); gap: var(--nx-space-2xs); }
