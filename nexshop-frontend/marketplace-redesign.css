@@ -458,9 +458,15 @@ body {
     margin-top: var(--nx-space-sm);
 }
 
-/* Baris ini berdiri sendiri setelah panel layanan, bukan di dalamnya. */
+/* Baris ini berdiri sendiri setelah panel layanan, bukan di dalamnya.
+   Dua baris tipis (alat transaksi + keunggulan) lebih baik disatukan supaya
+   tidak mengulang jarak yang sama dua kali sebelum katalog. */
 .mkt-quick-panel + .mkt-utility-links {
     margin-top: var(--nx-space-md);
+}
+
+.mkt-utility-links + .mkt-trust-panel {
+    margin-top: var(--nx-space-sm);
 }
 
 .mkt-utility-links a,
