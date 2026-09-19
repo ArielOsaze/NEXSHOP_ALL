@@ -1,28 +1,52 @@
-/* NexShop Marketplace task-first tokens.
- * Shared by marketplace-redesign.css; values are declared once, then consumed by name. */
+/* NexShop Marketplace tokens.
+ * Shared by marketplace-redesign.css; every colour is declared once here and
+ * consumed by name.
+ *
+ * PALET INI DIUKUR DARI GAMBAR REFERENSI, BUKAN DIPILIH SELERA.
+ * Referensi (1333x942) tersusun dari 97% piksel gelap dan hanya 6% piksel
+ * berwarna. Nilai yang diambil:
+ *   halaman   #08121F   oklch(18.0% 0.031 255)
+ *   panel     #121729   oklch(20.9% 0.037 271)
+ *   permukaan #191D26   oklch(23.1% 0.019 266)
+ *   hero      #101B2B   oklch(22.0% 0.035 258)
+ *   aksen     #4AC2E9   oklch(76.3% 0.119 223)   <- cyan, bukan biru
+ *
+ * Jadi aksennya cyan ~223deg, bukan biru 246deg seperti sebelumnya. Di tema
+ * gelap aksen itu terang dan labelnya gelap (kontras 8.7:1); di tema terang
+ * hue yang sama digelapkan supaya tetap terbaca di atas kertas terang.
+ */
 :root {
-    --nx-paper: oklch(97% 0.008 245);
-    --nx-paper-raised: oklch(99% 0.004 245);
-    --nx-paper-tint: oklch(94% 0.021 245);
+    /* Permukaan terang */
+    --nx-paper: oklch(96.5% 0.008 235);
+    --nx-paper-raised: oklch(99% 0.004 235);
+    --nx-paper-tint: oklch(93% 0.024 225);
     --nx-ink: oklch(20% 0.026 255);
-    --nx-ink-soft: oklch(39% 0.022 255);
+    --nx-ink-soft: oklch(40% 0.022 255);
     --nx-muted: oklch(52% 0.017 255);
-    --nx-rule: oklch(87% 0.012 250);
-    --nx-rule-strong: oklch(76% 0.026 250);
-    --nx-accent: oklch(57% 0.168 246);
-    --nx-accent-deep: oklch(45% 0.147 248);
-    --nx-accent-tint: oklch(92% 0.036 246);
+    --nx-rule: oklch(87% 0.012 240);
+    --nx-rule-strong: oklch(76% 0.026 240);
+
+    /* Aksen: hue cyan dari referensi. Terang = untuk permukaan terang. */
+    --nx-accent: oklch(48% 0.11 223);
+    --nx-accent-deep: oklch(40% 0.10 223);
+    --nx-accent-tint: oklch(93% 0.03 223);
     --nx-accent-ink: oklch(100% 0.001 250);
-    --nx-focus: oklch(48% 0.16 247);
+    --nx-focus: oklch(45% 0.11 223);
+    /* Cahaya latar: satu nilai, dipakai bertingkat. */
+    --nx-glow-strong: oklch(76.3% 0.119 223 / 0.14);
+    --nx-glow: oklch(76.3% 0.119 223 / 0.09);
+    --nx-glow-soft: oklch(76.3% 0.119 223 / 0.06);
     --nx-success: oklch(45% 0.105 160);
     --nx-error: oklch(52% 0.18 25);
-    --nx-panel: oklch(19% 0.021 250);
-    --nx-panel-2: oklch(23% 0.026 250);
-    --nx-panel-3: oklch(28% 0.027 250);
-    --nx-panel-text: oklch(95% 0.008 250);
-    --nx-panel-muted: oklch(76% 0.016 250);
+
+    /* Permukaan gelap */
+    --nx-panel: oklch(18% 0.031 255);
+    --nx-panel-2: oklch(20.9% 0.037 271);
+    --nx-panel-3: oklch(23.1% 0.019 266);
+    --nx-panel-text: oklch(96% 0.008 250);
+    --nx-panel-muted: oklch(76% 0.02 250);
     --nx-panel-rule: oklch(35% 0.031 250);
-    --nx-panel-tint: oklch(25% 0.057 245);
+    --nx-panel-tint: oklch(28% 0.055 223);
 
     --nx-font-display: var(--mkt-font-display, "Plus Jakarta Sans", sans-serif);
     --nx-font-body: var(--mkt-font, "Plus Jakarta Sans", sans-serif);
@@ -42,8 +66,18 @@
     --nx-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
+/* Tema gelap memakai aksen cyan terang seperti referensi, dengan label gelap
+   di atasnya. Ini yang membuat halaman terasa sama dengan gambar acuan. */
 :root[data-theme="dark"],
 :root:not([data-theme="light"]) {
+    --nx-accent: oklch(76.3% 0.119 223);
+    --nx-accent-deep: oklch(68% 0.13 223);
+    --nx-accent-tint: oklch(28% 0.055 223);
+    --nx-accent-ink: oklch(20% 0.035 255);
+    --nx-focus: oklch(80% 0.12 220);
+    --nx-success: oklch(78% 0.13 160);
+    --nx-error: oklch(72% 0.15 25);
+
     --nx-page-now: var(--nx-panel);
     --nx-raised-now: var(--nx-panel-2);
     --nx-raised-2-now: var(--nx-panel-3);

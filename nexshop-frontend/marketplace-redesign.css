@@ -1,35 +1,16 @@
 /* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4
- * Hallmark · macrostructure: Ecosystem Index · tone: friendly utilitarian · anchor hue: NexShop blue
+ * Hallmark · macrostructure: Ecosystem Index · tone: friendly utilitarian
+ * anchor hue: cyan 223deg (diukur dari gambar referensi, bukan biru)
  * genre: playful · enrichment: none · nav: N12 (compact task bar) · footer: Ft5 (existing footer retained)
  * F6 Product Grid knobs: ratio=4/3 landscape · density=4-up · micro-action=View →
  *
  * Marketplace is a task surface: search → common need → category → provider → offer.
  * All product names, categories, prices, provider logos and promotions stay data-driven.
+ *
+ * Token permukaan + aksen tinggal di marketplace-tokens.css supaya hanya ada
+ * satu sumber warna. Sebelumnya file ini mendefinisikan ulang alias :root-nya
+ * sendiri, dan itu membuat nilai aksen mudah menyimpang dari tema situs.
  */
-
-
-:root[data-theme="dark"],
-:root:not([data-theme="light"]) {
-    --nx-page-now: var(--nx-panel);
-    --nx-raised-now: var(--nx-panel-2);
-    --nx-raised-2-now: var(--nx-panel-3);
-    --nx-ink-now: var(--nx-panel-text);
-    --nx-ink-soft-now: var(--nx-panel-muted);
-    --nx-muted-now: var(--nx-panel-muted);
-    --nx-rule-now: var(--nx-panel-rule);
-    --nx-tint-now: var(--nx-panel-tint);
-}
-
-:root[data-theme="light"] {
-    --nx-page-now: var(--nx-paper);
-    --nx-raised-now: var(--nx-paper-raised);
-    --nx-raised-2-now: var(--nx-paper-tint);
-    --nx-ink-now: var(--nx-ink);
-    --nx-ink-soft-now: var(--nx-ink-soft);
-    --nx-muted-now: var(--nx-muted);
-    --nx-rule-now: var(--nx-rule);
-    --nx-tint-now: var(--nx-accent-tint);
-}
 
 html,
 body {
@@ -49,14 +30,38 @@ body {
 
 /* Decorative rain and the old loading spectacle make a purchase page feel busy.
    They are intentionally removed from the rendered task surface, not from source. */
-.mkt-bg-layer,
+/* Lapisan hujan dekoratif dan aset ambient lama tetap dimatikan; yang
+   dipertahankan hanya cahaya cyan lembut di latar gelap, karena itu bagian
+   dari kesan permukaan pada gambar referensi. */
+.mkt-bg-layer {
+    display: none;
+}
+
 .ambient-assets {
     display: none;
+}
+
+/* Cahaya cyan lembut pada permukaan gelap. Di tema terang dimatikan supaya
+   kertas tetap bersih. */
+:root[data-theme="dark"] body::before,
+:root:not([data-theme="light"]) body::before {
+    background-color: var(--nx-page-now);
+    background-image:
+        radial-gradient(ellipse 90% 55% at 50% -12%, var(--nx-glow-strong), transparent 68%),
+        radial-gradient(ellipse 58% 38% at 100% 48%, var(--nx-glow), transparent 74%),
+        radial-gradient(ellipse 54% 34% at 0% 88%, var(--nx-glow-soft), transparent 74%);
+}
+
+:root[data-theme="light"] body::before {
+    background-color: var(--nx-page-now);
+    background-image: none;
 }
 
 /* N12-inspired task bar: one real navigation row, no duplicate search field. */
 .mkt-nav {
     height: 4rem;
+    background: color-mix(in oklab, var(--nx-page-now) 88%, transparent);
+    border-bottom: 1px solid var(--nx-rule-now);
     padding-inline: clamp(var(--nx-space-md), 4vw, var(--nx-space-2xl));
     background: var(--nx-raised-now);
     border-bottom: 1px solid var(--nx-rule-now);
