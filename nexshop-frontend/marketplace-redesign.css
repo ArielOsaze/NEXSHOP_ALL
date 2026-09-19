@@ -828,6 +828,14 @@ body::before {
 /* Offers are useful after the user has reached inventory, not before it. */
 .mkt-secondary {
     margin-top: var(--nx-space-2xl);
+    /* marketplace-theme.css menaruh promo dan kartu bantuan dalam satu baris
+       grid 3fr:2fr. Akibatnya di layar lebar bagian promo hanya kebagian
+       ~697px dari 1176px yang tersedia, jadi tiga kartu promo tidak muat
+       sebaris: dua di atas, satu jadi yatim di bawah -- padahal di 1024px
+       (yang justru lebih sempit) ketiganya muat rapi. Grid-nya dibuat satu
+       kolom supaya promo memakai lebar penuh dan ketiga kartu selalu sebaris,
+       lalu kartu bantuan turun ke barisnya sendiri. */
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .mkt-promo-section {
