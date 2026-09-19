@@ -765,10 +765,13 @@ body::before {
     white-space: nowrap;
 }
 
+/* Jumlah produk: 11.2px weight 400 terbaca lemah (5.02:1). Bobot dinaikkan
+   supaya angkanya tegas seperti label lain di kartu yang sama. */
 .mkt-count {
     margin-top: var(--nx-space-2xs);
     color: var(--nx-muted-now);
     font-size: 0.7rem;
+    font-weight: 600;
 }
 
 .market-card-foot {

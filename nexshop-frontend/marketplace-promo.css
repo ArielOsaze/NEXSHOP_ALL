@@ -39,18 +39,27 @@
        yang dipilih lewat atribut tema; sekarang marketplace terang saja, jadi
        hanya set ini yang ada dan tidak ada selector tema yang bisa gagal
        cocok seperti `prefers-color-scheme` dulu. */
-    --mktp-primary-a: #0E7490;  --mktp-primary-b: #0C6478;
-    --mktp-amber-a:   #A85A08;  --mktp-amber-b:   #8A4A06;
-    --mktp-emerald-a: #047857;  --mktp-emerald-b: #056348;
-    --mktp-rose-a:    #BE123C;  --mktp-rose-b:    #A11034;
-    --mktp-indigo-a:  #4338CA;  --mktp-indigo-b:  #3A31AC;
+    /* Warna kartu promo.
+       KENAPA primary BERUBAH: nilainya dulu #0E7490, yaitu hue 217deg OKLCH --
+       cyan yang sama dengan identitas topup, padahal marketplace sekarang
+       beridentitas BIRU (hue 251). Kartu promo beraksen "primary" jadi terlihat
+       seperti milik halaman topup. Sekarang #0B4F91 = hue 253deg, terpisah
+       34deg dari cyan topup, jadi keluarga birunya menyatu dengan aksen
+       marketplace. Hue lain (amber/emerald/rose/indigo) dibiarkan beragam
+       supaya tiap promo tetap bisa dibedakan, hanya digelapkan sedikit.
+       Semua nilai diukur lulus AA untuk teks putih: 6.38:1 sampai 11.34:1. */
+    --mktp-primary-a: #0B4F91;  --mktp-primary-b: #083C70;
+    --mktp-amber-a:   #8A5208;  --mktp-amber-b:   #6E4106;
+    --mktp-emerald-a: #0A6B4F;  --mktp-emerald-b: #07543E;
+    --mktp-rose-a:    #A8123A;  --mktp-rose-b:    #87102F;
+    --mktp-indigo-a:  #3A3AA8;  --mktp-indigo-b:  #2E2E86;
 
     /* warna teks DI DALAM badge putih — versi gelap dari hue yang sama */
-    --mktp-primary-ink: #0E7490;
-    --mktp-amber-ink:   #8A5A00;
-    --mktp-emerald-ink: #0B6B4A;
-    --mktp-rose-ink:    #B3244A;
-    --mktp-indigo-ink:  #4338CA;
+    --mktp-primary-ink: #0B4F91;
+    --mktp-amber-ink:   #8A5208;
+    --mktp-emerald-ink: #0A6B4F;
+    --mktp-rose-ink:    #A8123A;
+    --mktp-indigo-ink:  #3A3AA8;
 }
 
 
