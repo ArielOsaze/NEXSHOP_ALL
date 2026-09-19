@@ -208,8 +208,11 @@ body {
     overflow-wrap: anywhere;
 }
 
+/* Referensi mewarnai sebagian judulnya dengan aksen. Ini juga penyumbang
+   area warna terbesar di layar pertama, jadi aksennya terasa jadi identitas
+   halaman, bukan sekadar tombol. */
 .mkt-hero-accent {
-    color: inherit;
+    color: var(--nx-accent);
 }
 
 .mkt-hero-copy > p:last-child {
