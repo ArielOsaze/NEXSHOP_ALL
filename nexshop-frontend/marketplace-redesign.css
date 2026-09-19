@@ -157,9 +157,43 @@ body {
     padding: calc(4rem + var(--nx-space-lg)) clamp(var(--nx-space-md), 4vw, var(--nx-space-xl)) var(--nx-space-2xl);
 }
 
-.mkt-reseller-banner,
-.mkt-trust-panel {
+.mkt-reseller-banner {
     display: none;
+}
+
+/* Strip keunggulan dikembalikan: isinya nyata (proses 24 jam, legalitas,
+   metode bayar) dan di gambar referensi baris ini memang tampil dengan ikon
+   beraksen. Sebelumnya saya sembunyikan, dan itu ikut membuat layar pertama
+   kekurangan warna sekaligus menghilangkan informasi asli. */
+.mkt-trust-panel {
+    margin: var(--nx-space-md) 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.mkt-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nx-space-sm) var(--nx-space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mkt-trust-strip li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nx-space-xs);
+    color: var(--nx-ink-soft-now);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.mkt-trust-strip i[class*='fa-'] {
+    color: var(--nx-accent);
+    font-size: 0.9375rem;
 }
 
 .mkt-hero {
