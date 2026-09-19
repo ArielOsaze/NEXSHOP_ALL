@@ -790,13 +790,8 @@
                 el.classList.toggle("hidden", launcher);
             });
 
-            // Di launcher, kotak pencarian jadi cara kedua (bukan utama).
-            const search = document.getElementById("mktSearchInput");
-            if (search) {
-                search.placeholder = launcher
-                    ? "Cari layanan atau provider..."
-                    : "Cari layanan...";
-            }
+            // Placeholder dibiarkan pendek: teks yang lebih panjang terpotong
+            // di ponsel 320-390px (terukur 212px teks vs 128-182px ruang).
         }
 
         // Slug layanan dipetakan ke nama kategori dari faset server, supaya
