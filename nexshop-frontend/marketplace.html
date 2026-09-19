@@ -61,6 +61,10 @@
     <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-even-cards-1">
     <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-contrast-2">
     <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-promo-row-1">
+    <!-- Token + permukaan storefront. Dimuat SETELAH tema/redesign supaya
+         bisa menimpa permukaannya, dan SEBELUM inline-styles.css. -->
+    <link rel="stylesheet" href="/marketplace-storefront-tokens.css?v=20260919-storefront-1">
+    <link rel="stylesheet" href="/marketplace-storefront.css?v=20260919-storefront-1">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -140,6 +144,20 @@
         </span>
     </div>
 
+        <!-- Banner pengumuman harga reseller.
+             Muncul HANYA kalau katalog yang diterima benar-benar berisi harga
+             reseller (lihat tandaiHargaReseller). Kalau tidak, barisnya tetap
+             tersembunyi: banner yang selalu tampil tanpa isi nyata adalah
+             hiasan, bukan informasi. -->
+        <div class="mkt-announce hidden" id="mktResellerBanner">
+            <span class="mkt-announce__icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
+            <span class="mkt-announce__text">
+                <strong>Harga reseller aktif.</strong>
+                Semua harga di halaman ini sudah termasuk potongan reseller kamu.
+            </span>
+            <a class="mkt-announce__link" href="/reseller">Detail program</a>
+        </div>
+
     <!-- Navigation -->
     <nav class="mkt-nav" role="navigation" aria-label="Navigasi NexShop Marketplace">
         <a href="/marketplace" class="mkt-nav-brand" aria-label="NexShop Marketplace - Halaman Utama">
@@ -191,21 +209,15 @@
 
     <!-- Main content -->
     <main class="mkt-main" id="main-content">
-        <!-- Muncul otomatis kalau katalog yang diterima berisi harga reseller -->
-        <div class="mkt-reseller-banner hidden" id="mktResellerBanner">
-            <i class="fa-solid fa-award" aria-hidden="true"></i>
-            <div>
-                <strong>Harga reseller aktif</strong>
-                <p>Semua harga di halaman ini sudah termasuk potongan reseller kamu.</p>
-            </div>
-                                <a href="/reseller">Detail program</a>
-        </div>
 
+        <!-- ===========================================================
+             HERO — judul, pencarian, chip saran, baris kepercayaan
+             =========================================================== -->
         <section class="mkt-hero" aria-labelledby="mktHeroTitle">
             <div class="mkt-hero-copy">
                 <p class="mkt-hero-kicker">Marketplace NexShop</p>
                 <h1 id="mktHeroTitle">Cari layanan, <span class="mkt-hero-accent">pilih provider, selesai.</span></h1>
-                <p>Harga dan produk diambil langsung dari katalog NexShop.</p>
+                <p class="mkt-hero-lede">Harga dan produk diambil langsung dari katalog NexShop.</p>
             </div>
 
             <!-- Pencarian utama. Tombol "Cari" sengaja tetap ada walau
@@ -221,49 +233,130 @@
                 </button>
                 <button type="submit" class="mkt-search-btn">Cari</button>
             </form>
+
+            <!-- Chip saran. Mengisi input pencarian di atas (satu sumber
+                 kebenaran), bukan pencarian kedua. -->
+            <ul class="mkt-hero-chips" aria-label="Saran pencarian">
+                <li><button type="button" data-mkt-suggest="Dana"><i class="fa-solid fa-bolt" aria-hidden="true"></i>Dana</button></li>
+                <li><button type="button" data-mkt-suggest="Pulsa"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>Pulsa</button></li>
+                <li><button type="button" data-mkt-suggest="Token PLN"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Token PLN</button></li>
+                <li><button type="button" data-mkt-suggest="Voucher Game"><i class="fa-solid fa-ticket" aria-hidden="true"></i>Voucher Game</button></li>
+            </ul>
         </section>
 
-        <!-- Alat transaksi. Sebelumnya baris ini ada DI DALAM kartu "Yang
-             sering dibeli", jadi terbaca seperti bagian dari daftar produk.
-             Sekarang jadi baris tersendiri setelah panel layanan: tetap dekat
-             atas halaman, tapi jelas bukan katalog. -->
-        <div class="mkt-utility-links" aria-label="Alat transaksi">
-                <button type="button" data-mkt-track-trigger><i class="fa-solid fa-receipt" aria-hidden="true"></i> Cek transaksi</button>
-                <button type="button" data-wallet-trigger aria-haspopup="dialog"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Wallet</button>
-                <a href="/reseller"><i class="fa-solid fa-store" aria-hidden="true"></i> Program reseller</a>
-            </div>
-
+        <!-- Baris kepercayaan. Isinya klaim yang memang sudah berlaku di
+             situs ini, bukan angka baru. -->
         <section class="mkt-trust-panel" aria-label="Keunggulan layanan NexShop">
             <ul class="mkt-trust-strip">
                 <li><i class="fa-solid fa-clock" aria-hidden="true"></i> Proses otomatis 24 jam</li>
-                <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Legal &amp; berbadan
-                    usaha</li>
-                <li><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> QRIS, VA &amp; E-Wallet
-                </li>
+                <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Legal &amp; berbadan usaha</li>
+                <li><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> QRIS, VA &amp; E-Wallet</li>
             </ul>
         </section>
 
         <section class="mkt-route-status hidden" id="mktRouteStatus" aria-live="polite"></section>
 
         <!-- ===========================================================
-             PROMO MARKETPLACE
+             BELI CEPAT — Narrative Workflow
+             Langkah 1..3 memilih produk; langkah 4 adalah ringkasan yang
+             menempel saat menggulir. Nomor langkahnya sah di sini karena
+             urutannya memang wajib, bukan hiasan.
+             =========================================================== -->
+        <section class="mkt-buy" id="mktBuy" aria-labelledby="mktBuyTitle">
+            <div class="mkt-buy__main">
+                <div class="mkt-buy__panel">
+                    <div class="mkt-buy__head">
+                        <div>
+                            <h2 class="mkt-buy__title" id="mktBuyTitle">Beli cepat produk digital</h2>
+                            <p class="mkt-buy__sub">Pilih layanan, masukkan tujuan, pilih nominal, lalu lanjut ke pembayaran.</p>
+                        </div>
+                        <span class="mkt-buy__status">
+                            <span class="mkt-buy__status-dot" aria-hidden="true"></span>
+                            <span id="mktBuyStatus">Menghubungkan katalog…</span>
+                        </span>
+                    </div>
 
-             DITARUH DI SINI, SEBELUM KATALOG, DENGAN SENGAJA.
+                    <!-- Tab layanan. Isinya dari faset katalog nyata. -->
+                    <div class="mkt-buy__tabs" id="mktBuyTabs" role="tablist" aria-label="Pilih layanan"></div>
 
-             Sebelumnya bagian ini ada di bawah katalog dan terukur 2,4 layar
-             ke bawah di desktop (4,8 layar di ponsel) — praktis tidak pernah
-             terlihat. Promo yang tidak terlihat sama dengan tidak ada.
+                    <!-- Langkah 1: nomor tujuan -->
+                    <div class="mkt-step">
+                        <span class="mkt-step__num" aria-hidden="true">1</span>
+                        <div class="mkt-step__body">
+                            <label class="mkt-step__label" for="mktBuyTarget">Nomor handphone / akun tujuan</label>
+                            <div class="mkt-field" id="mktBuyTargetField">
+                                <input type="text" id="mktBuyTarget" inputmode="numeric" autocomplete="tel"
+                                    placeholder="0812xxxxxxx" aria-describedby="mktBuyTargetHint">
+                                <span class="mkt-field__status fa-solid fa-circle-info" id="mktBuyTargetStatus" aria-hidden="true"></span>
+                            </div>
+                            <p class="mkt-step__hint" id="mktBuyTargetHint">Nomor tujuan dipakai untuk mengirim produk. Pastikan benar sebelum membayar.</p>
+                        </div>
+                    </div>
 
-             Di gambar referensi, promo duduk SEBELAH alur transaksi supaya
-             orang sudah dalam suasana berbelanja saat membacanya. Letaknya
-             tidak bisa persis di samping form di sini, jadi letak terdekat
-             yang masuk akal adalah tepat setelah baris kepercayaan dan
-             sebelum katalog: masih di layar pertama, dan tetap terbaca
-             sebelum orang memilih produk.
+                    <!-- Langkah 2: operator -->
+                    <div class="mkt-step">
+                        <span class="mkt-step__num" aria-hidden="true">2</span>
+                        <div class="mkt-step__body">
+                            <span class="mkt-step__label">Pilih operator</span>
+                            <div class="mkt-choices" id="mktBuyOperators" aria-live="polite"></div>
+                            <p class="mkt-step__hint" id="mktBuyOperatorsNote"></p>
+                        </div>
+                    </div>
 
-             Isinya dari database (/api/marketplace-promos). Kalau tidak ada
-             promo aktif, wadah ini tidak menampilkan apa-apa — bukan kotak
-             "tidak ada data" yang terlihat seperti error.
+                    <!-- Langkah 3: nominal -->
+                    <div class="mkt-step">
+                        <span class="mkt-step__num" aria-hidden="true">3</span>
+                        <div class="mkt-step__body">
+                            <span class="mkt-step__label">Pilih nominal</span>
+                            <div class="mkt-denoms" id="mktBuyDenoms" aria-live="polite"></div>
+                            <p class="mkt-step__hint" id="mktBuyDenomsNote"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Langkah 4: ringkasan. Hanya memuat angka yang sudah pasti
+                 (nama produk + harganya). Biaya admin, kode unik, dan diskon
+                 voucher baru sah setelah server menghitungnya, jadi baris itu
+                 tidak ditebak di sini. -->
+            <aside class="mkt-buy__aside">
+                <div class="mkt-summary" aria-labelledby="mktBuySumTitle">
+                    <h3 class="mkt-summary__title" id="mktBuySumTitle">Ringkasan</h3>
+                    <dl class="mkt-summary__rows">
+                        <div class="mkt-summary__row">
+                            <dt>Operator</dt>
+                            <dd id="mktBuySumOperator">—</dd>
+                        </div>
+                        <div class="mkt-summary__row">
+                            <dt>Produk</dt>
+                            <dd id="mktBuySumProduct">—</dd>
+                        </div>
+                        <div class="mkt-summary__row">
+                            <dt>Tujuan</dt>
+                            <dd id="mktBuySumTarget">—</dd>
+                        </div>
+                    </dl>
+                    <div class="mkt-summary__total">
+                        <dt>Harga produk</dt>
+                        <dd id="mktBuySumPrice">—</dd>
+                    </div>
+                    <button type="button" class="mkt-summary__cta" id="mktBuyCta" disabled>
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        Lanjut ke pembayaran
+                    </button>
+                    <p class="mkt-summary__note" id="mktBuyCtaNote">Pilih operator dulu.</p>
+                    <p class="mkt-summary__note">Biaya admin dan potongan voucher dihitung di halaman pembayaran.</p>
+                </div>
+            </aside>
+        </section>
+
+        <!-- ===========================================================
+             KATALOG & PRODUK
+
+             Blok ini TIDAK diubah strukturnya: kelas .mkt-columns,
+             .mkt-col-rail, .mkt-col-main, #marketGrid, #mktActiveFilter,
+             #mktLoadMoreZone semuanya dipakai logika katalog yang sudah ada.
+             Yang berubah hanya permukaan lewat marketplace-storefront.css.
              =========================================================== -->
         <div class="mkt-columns">
             <!-- Rail kiri: kategori layanan -->
@@ -314,27 +407,14 @@
                      halaman detail operator kebuka (lihat
                      openMarketplaceDetail) supaya layar detail bersih. -->
                 <div id="mktSecondarySections" class="mkt-secondary">
-        <section class="mkt-promo-section" id="mktPromoSection" hidden aria-labelledby="mktPromoHeading">
-            <div class="mkt-promo-head">
-                <div>
-                    <h2 class="mkt-promo-heading" id="mktPromoHeading">Promo untukmu</h2>
-                    <p class="mkt-promo-sub">Kode bisa disalin langsung, pakai saat checkout.</p>
-                </div>
-            </div>
-            <div class="mktp-list" id="mktPromoList" aria-live="polite"></div>
-        </section>
-
-
-                    <section class="mkt-support-card">
-                        <span class="mkt-support-icon">
-                            <i class="fa-solid fa-headset" aria-hidden="true"></i>
-                        </span>
-                        <div class="mkt-support-text">
-                            <h4>Butuh bantuan?</h4>
-                            <p>Transaksi nyangkut atau salah nomor tujuan? Tanya NexBot dulu, dia bisa cek status
-                                pesanan kamu.</p>
+                    <section class="mkt-promo-section" id="mktPromoSection" hidden aria-labelledby="mktPromoHeading">
+                        <div class="mkt-promo-head">
+                            <div>
+                                <h2 class="mkt-promo-heading" id="mktPromoHeading">Promo untukmu</h2>
+                                <p class="mkt-promo-sub">Kode bisa disalin langsung, pakai saat checkout.</p>
+                            </div>
                         </div>
-                        <button type="button" class="mkt-support-btn" id="mktSupportBtn">Tanya NexBot</button>
+                        <div class="mktp-list" id="mktPromoList" aria-live="polite"></div>
                     </section>
                 </div>
 
@@ -363,6 +443,53 @@
                 </section>
             </div>
         </div>
+
+        <!-- ===========================================================
+             ALAT TRANSAKSI + CEK STATUS + BANTUAN
+             Ketiganya di bawah katalog karena berguna SETELAH pembeli tahu
+             apa yang mau dibeli. Semua tombol di sini memicu modal yang sudah
+             ada (data-mkt-track-trigger, data-wallet-trigger, #mktSupportBtn)
+             — tidak ada modal kedua yang dibangun ulang.
+             =========================================================== -->
+        <div class="mkt-utility-links" aria-label="Alat transaksi">
+            <button type="button" data-mkt-track-trigger><i class="fa-solid fa-receipt" aria-hidden="true"></i> Cek transaksi</button>
+            <button type="button" data-wallet-trigger aria-haspopup="dialog"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Wallet</button>
+            <a href="/reseller"><i class="fa-solid fa-store" aria-hidden="true"></i> Program reseller</a>
+        </div>
+
+        <section class="mkt-track" aria-labelledby="mktTrackSectionTitle">
+            <div>
+                <h2 class="mkt-track__title" id="mktTrackSectionTitle">Cek status transaksi</h2>
+                <p class="mkt-track__sub">Masukkan Order ID dari invoice kamu. Statusnya diambil langsung dari sistem NexShop, jadi yang tampil adalah keadaan terbaru.</p>
+            </div>
+            <form class="mkt-track__form" id="mktTrackQuickForm" novalidate>
+                <span class="mkt-track__field">
+                    <span class="mkt-track__prefix" aria-hidden="true">#</span>
+                    <input type="text" id="mktTrackQuickInput" placeholder="Order ID, contoh TP1234567890"
+                        aria-label="Order ID untuk cek status" autocomplete="off" spellcheck="false">
+                </span>
+                <button type="submit" class="mkt-track__submit">
+                    Cek status
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+        </section>
+
+        <section class="mkt-help" aria-labelledby="mktHelpTitle">
+            <span class="mkt-help__icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+            <div class="mkt-help__text">
+                <h2 class="mkt-help__title" id="mktHelpTitle">Butuh bantuan transaksi?</h2>
+                <p class="mkt-help__sub">Transaksi nyangkut atau salah nomor tujuan? Tanya NexBot dulu — dia bisa cek status pesanan kamu. Kalau perlu orang, CS kami siap lewat WhatsApp.</p>
+            </div>
+            <div class="mkt-help__actions">
+                <button type="button" class="mkt-help__btn" id="mktSupportBtn">
+                    <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Tanya NexBot
+                </button>
+                <a class="mkt-help__btn" href="/kontak">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Hubungi CS
+                </a>
+            </div>
+        </section>
 
     </main>
 
@@ -3592,6 +3719,25 @@
         document.addEventListener("DOMContentLoaded", initMarketplacePage);
         document.addEventListener("DOMContentLoaded", loadMktStoreSettings);
         document.addEventListener("DOMContentLoaded", initMarketplaceWalletUI);
+
+        // Form "Cek status" ringkas di storefront: meneruskan Order ID ke modal
+        // cek transaksi yang sudah ada, bukan membuat alur pelacakan kedua.
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("mktTrackQuickForm");
+            const input = document.getElementById("mktTrackQuickInput");
+            if (!form || !input) return;
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const orderId = input.value.trim();
+                if (!orderId) { input.focus(); return; }
+                openMktTrackModal("byid");
+                const field = document.getElementById("mktTrackOrderId");
+                if (field) {
+                    field.value = orderId;
+                    field.dispatchEvent(new Event("input", { bubbles: true }));
+                }
+            });
+        });
     </script>
 
     <!-- NexShop Wallet Modal -->
@@ -3841,6 +3987,10 @@
 
     <!-- Asisten NexBot, modul yang sama dengan halaman utama -->
     <script src="/nexbot.js?v=20260904-customer-care-scope-1"></script>
+    <!-- Storefront client: memilih produk lalu menyerahkan ke checkout yang
+         sudah ada. Dimuat setelah logika utama karena memanggil
+         openMarketplaceCheckout() miliknya. -->
+    <script src="/marketplace-storefront.js?v=20260919-storefront-1" defer></script>
 </body>
 
 </html>

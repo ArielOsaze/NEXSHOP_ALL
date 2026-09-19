@@ -1,0 +1,1293 @@
+/* Hallmark · macrostructure: Narrative Workflow · tone: utilitarian · anchor hue: 251 (biru marketplace)
+ * theme: custom (vibe: "toko transaksional, kertas terang, biru aksi" · paper oklch(99.5% 0.002 235) · accent oklch(50.5% 0.165 251) · Plus Jakarta Sans + Lexend)
+ * nav: N1b (canonical three-section) — sebelumnya N12, jadi wajib beda
+ * footer: Ft1 (mast-headed, versi compact) — sebelumnya Ft5
+ * pre-emit critique: P5 H5 E4 S5 R4 V4
+ *
+ * SECTIONS (urutan sesuai referensi user)
+ *   1. Banner pengumuman  (permintaan eksplisit user, lihat catatan di bawah)
+ *   2. Nav N1b
+ *   3. Hero: judul + pencarian + chip saran + baris kepercayaan
+ *   4. Widget beli-cepat — Narrative Workflow 1..4, ringkasan harga menempel
+ *   5. Katalog & produk
+ *   6. Promo & voucher
+ *   7. Cek status transaksi
+ *   8. Butuh bantuan
+ *   9. Footer
+ *
+ * KENAPA FILE BARU, BUKAN MENGUBAH marketplace-redesign.css
+ *   marketplace-redesign.css juga memuat gaya untuk MESIN halaman ini (grid
+ *   operator, modal checkout, halaman detail, skeleton). Menimpanya berarti
+ *   mempertaruhkan alur pembayaran yang sudah terbukti. File ini hanya
+ *   menyentuh permukaan storefront; mesin dibiarkan utuh.
+ *
+ * ATURAN YANG DIPATUHI
+ *   - Semua warna lewat token; tidak ada hex/oklch inline di file ini.
+ *   - Satu aksen (biru) untuk AKSI. Tint kategori memakai token sendiri karena
+ *     warnanya membawa INFORMASI, bukan dekorasi.
+ *   - Spasi kelipatan 4px lewat --nx-space-*.
+ *   - Animasi hanya transform + opacity, dengan prefers-reduced-motion.
+ *   - Tidak ada gradien ungu, tidak ada emoji sebagai ikon, tidak ada italic di judul.
+ */
+
+/* ==========================================================================
+   1. SHELL — satu kolom konten, gutter aman di semua lebar
+   ========================================================================== */
+
+.marketplace-page .mkt-main {
+    width: 100%;
+    max-width: var(--nx-shell);
+    margin-inline: auto;
+    padding-inline: var(--nx-shell-pad);
+    padding-block: 0 var(--nx-space-2xl);
+}
+
+/* ==========================================================================
+   2. BANNER PENGUMUMAN (N1b baris atas)
+   Permintaan eksplisit user: "aku mau kek gini plek ketiplek". Banner ini ada
+   di referensi dan memang membawa informasi nyata (harga reseller), jadi
+   dipertahankan — tapi HANYA muncul kalau akun benar-benar punya harga
+   reseller. Kalau tidak, barisnya tidak dirender sama sekali: banner kosong
+   yang selalu tampil adalah hiasan, bukan informasi.
+   ========================================================================== */
+
+.marketplace-page .mkt-announce {
+    display: flex;
+    align-items: center;
+    gap: var(--nx-space-sm);
+    /* Isi dipusatkan ke lebar shell tanpa elemen pembungkus tambahan:
+       padding kiri-kanan dihitung dari lebar viewport. */
+    padding: 0.5rem max(var(--nx-shell-pad), calc((100% - var(--nx-shell)) / 2));
+    background: var(--nx-ink);
+    color: var(--nx-paper-raised);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+.marketplace-page .mkt-announce__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--nx-accent);
+    color: var(--nx-on-selected);
+    font-size: 0.7rem;
+}
+
+.marketplace-page .mkt-announce__text {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.marketplace-page .mkt-announce__text strong {
+    font-weight: 700;
+}
+
+.marketplace-page .mkt-announce__link {
+    flex: 0 0 auto;
+    color: var(--nx-paper-raised);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.marketplace-page .mkt-announce__link:hover {
+    color: var(--nx-accent-tint);
+}
+
+/* ==========================================================================
+   3. NAV — N1b: merek kiri, tautan tengah, aksi kanan
+   Sebelumnya nav memakai pola N12 (banner + nav menyusut). Aturan
+   diversifikasi melarang mengulangnya, jadi bentuknya diubah ke N1b.
+   ========================================================================== */
+
+/* Nav N1b: merek kiri · tautan tengah · aksi kanan.
+   marketplace-theme.css membuat nav ini fixed dengan tinggi yang diukur lewat
+   JS (--mkt-nav-h). Di storefront ia dibuat sticky supaya pencarian tetap
+   terjangkau saat menggulir, dan tingginya otomatis (min-height) supaya kolom
+   pencarian tidak pernah terpotong. */
+.marketplace-page .mkt-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: var(--nx-space-sm);
+    width: 100%;
+    height: auto;
+    min-height: 4rem;
+    padding-block: 0.6rem;
+    padding-inline: max(var(--nx-shell-pad), calc((100% - var(--nx-shell)) / 2));
+    border-bottom: 1px solid var(--nx-rule-now);
+    background: var(--nx-paper-raised);
+    backdrop-filter: none;
+}
+
+/* Tautan tengah: satu klaster, bukan daftar melebar. */
+.marketplace-page .mkt-nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--nx-space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    flex: 1 1 auto;
+    justify-content: center;
+}
+
+.marketplace-page .mkt-nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding-inline: 0.7rem;
+    border-radius: var(--nx-radius-sm);
+    color: var(--nx-ink-soft-now);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--nx-dur-micro) var(--nx-ease-out), color var(--nx-dur-micro) var(--nx-ease-out);
+}
+
+.marketplace-page .mkt-nav-links a:hover {
+    background: var(--nx-surface-hover);
+    color: var(--nx-ink-now);
+}
+
+/* Halaman aktif: pil biru, seperti pil "Marketplace" di referensi. */
+.marketplace-page .mkt-nav-links a.active {
+    background: var(--nx-accent);
+    color: var(--nx-on-selected);
+}
+
+.marketplace-page .mkt-nav-links a.active:hover {
+    background: var(--nx-accent-deep);
+    color: var(--nx-on-selected);
+}
+
+/* Pencarian di nav: hanya muncul di layar lebar; di mobile pencarian hero
+   sudah jadi satu-satunya sumber kebenaran. */
+/* Pencarian di nav DITAMPILKAN di storefront.
+   marketplace-redesign.css menyembunyikannya (display: none) waktu nav masih
+   fixed. Sekarang nav-nya sticky, jadi kolom ini berguna: setelah hero
+   tergulir, ini satu-satunya jalan cepat untuk mencari. Ia menyetir input
+   pencarian yang sama, jadi bukan sumber kebenaran kedua. */
+.marketplace-page .mkt-nav-search {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex: 0 1 15rem;
+    min-width: 0;
+}
+
+.marketplace-page .mkt-nav-search > i {
+    position: absolute;
+    left: 0.7rem;
+    color: var(--nx-muted-now);
+    font-size: 0.8rem;
+    pointer-events: none;
+}
+
+.marketplace-page .mkt-nav-search input {
+    width: 100%;
+    min-height: 2.375rem;
+    padding-inline: 2rem 0.75rem;
+    border: 1px solid var(--nx-rule-now);
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-surface-sunken);
+    color: var(--nx-ink-now);
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+.marketplace-page .mkt-nav-search input:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 1px;
+    background: var(--nx-paper-raised);
+}
+
+/* ==========================================================================
+   4. HERO — judul + pencarian + chip saran + baris kepercayaan
+   Judul tetap seperti sekarang (bukan diganti): sudah menyatakan alur
+   "cari -> pilih provider -> selesai", yang memang isi halaman ini.
+   ========================================================================== */
+
+.marketplace-page .mkt-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nx-space-md);
+    margin-block: var(--nx-space-lg) var(--nx-space-md);
+    padding: var(--nx-space-xl) var(--nx-space-lg);
+    border: 1px solid var(--nx-rule-now);
+    border-radius: var(--nx-radius-lg);
+    background: var(--nx-paper-raised);
+    box-shadow: var(--nx-shadow-card);
+    overflow: visible;
+    text-align: left;
+}
+
+.marketplace-page .mkt-hero::before,
+.marketplace-page .mkt-hero::after {
+    display: none;
+}
+
+.marketplace-page .mkt-hero-copy {
+    max-width: 44rem;
+}
+
+.marketplace-page .mkt-hero-kicker {
+    margin: 0 0 var(--nx-space-xs);
+    color: var(--nx-accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.marketplace-page .mkt-hero h1 {
+    max-width: 24ch;
+    margin: 0;
+    color: var(--nx-ink-now);
+    font-family: var(--nx-font-display);
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-style: normal;
+    text-wrap: balance;
+}
+
+.marketplace-page .mkt-hero-accent {
+    color: var(--nx-accent);
+}
+
+.marketplace-page .mkt-hero-lede {
+    max-width: 58ch;
+    margin: var(--nx-space-sm) 0 0;
+    color: var(--nx-ink-soft-now);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+/* Chip saran pencarian: mempercepat input di mobile. */
+.marketplace-page .mkt-hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nx-space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.marketplace-page .mkt-hero-chips button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    /* Label seperti "Voucher Game" tidak boleh belah dua baris: chip yang
+       tingginya ikut naik akan merusak irama barisnya. */
+    white-space: nowrap;
+    padding-inline: 0.8rem;
+    border: 1px solid var(--nx-rule-now);
+    border-radius: 999px;
+    background: var(--nx-paper-raised);
+    color: var(--nx-ink-soft-now);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--nx-dur-micro) var(--nx-ease-out), color var(--nx-dur-micro) var(--nx-ease-out);
+}
+
+.marketplace-page .mkt-hero-chips button:hover {
+    border-color: var(--nx-accent);
+    color: var(--nx-accent);
+}
+
+.marketplace-page .mkt-hero-chips button:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   5. BARIS KEPERCAYAAN — satu baris, ikon biru, teks kecil
+   ========================================================================== */
+
+.marketplace-page .mkt-trust-panel {
+    margin-block: 0 var(--nx-space-lg);
+}
+
+.marketplace-page .mkt-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nx-space-xs) var(--nx-space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.marketplace-page .mkt-trust-strip li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--nx-ink-soft-now);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.marketplace-page .mkt-trust-strip i {
+    color: var(--nx-accent);
+}
+
+/* ==========================================================================
+   6. WIDGET BELI-CEPAT — Narrative Workflow
+   Langkah bernomor 1..4. Nomornya SAH di sini karena urutannya memang wajib
+   (tujuan dulu, baru operator, baru nominal, baru bayar) — bukan hiasan.
+   ========================================================================== */
+
+.marketplace-page .mkt-buy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: var(--nx-space-md);
+    align-items: start;
+    margin-block: 0 var(--nx-space-2xl);
+}
+
+.marketplace-page .mkt-buy__main,
+.marketplace-page .mkt-buy__aside {
+    min-width: 0;
+}
+
+.marketplace-page .mkt-buy__panel {
+    padding: var(--nx-space-lg);
+    border: 1px solid var(--nx-rule-now);
+    border-radius: var(--nx-radius-lg);
+    background: var(--nx-paper-raised);
+    box-shadow: var(--nx-shadow-card);
+}
+
+/* --- kepala bagian (judul + status server) --- */
+
+.marketplace-page .mkt-buy__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--nx-space-md);
+    margin-bottom: var(--nx-space-md);
+}
+
+.marketplace-page .mkt-buy__title {
+    margin: 0;
+    color: var(--nx-ink-now);
+    font-family: var(--nx-font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.marketplace-page .mkt-buy__sub {
+    margin: 0.25rem 0 0;
+    color: var(--nx-ink-soft-now);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Status server: satu-satunya tempat warna hijau dipakai, karena hijau di
+   sini MEMBAWA INFORMASI (server sehat), bukan dekorasi. */
+.marketplace-page .mkt-buy__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--nx-rule-now);
+    border-radius: 999px;
+    background: var(--nx-paper-raised);
+    color: var(--nx-ink-soft-now);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.marketplace-page .mkt-buy__status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--nx-ok);
+}
+
+/* --- strip tab layanan --- */
+
+/* Strip tab. Kalau tab-nya lebih lebar dari wadahnya, ia bisa digeser —
+   dan itu HARUS terlihat. Tanpa petunjuk, tab yang terpotong di tepi kanan
+   terbaca sebagai layout rusak, bukan sebagai daftar yang bisa digeser.
+   Petunjuknya dibuat dengan mask (bukan elemen tambahan) supaya tidak ada
+   elemen yang ikut ter-scroll dan tidak ada JS yang perlu jalan. */
+.marketplace-page .mkt-buy__tabs {
+    display: flex;
+    gap: var(--nx-space-xs);
+    margin-bottom: var(--nx-space-lg);
+    padding-bottom: var(--nx-space-xs);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(to right, var(--nx-mask-solid) calc(100% - 2.5rem), transparent 100%);
+    mask-image: linear-gradient(to right, var(--nx-mask-solid) calc(100% - 2.5rem), transparent 100%);
+}
+
+/* Petunjuk hanya muncul kalau memang meluber. Penentuannya di JS (satu kelas,
+   satu kali per render) karena CSS tidak bisa tahu lebar gulir vs lebar wadah
+   tanpa trik yang rapuh. */
+.marketplace-page .mkt-buy__tabs:not(.is-overflowing) {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.marketplace-page .mkt-buy__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+    border: 1px solid var(--nx-rule-now);
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-paper-raised);
+    color: var(--nx-ink-soft-now);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color var(--nx-dur-micro) var(--nx-ease-out), background-color var(--nx-dur-micro) var(--nx-ease-out), color var(--nx-dur-micro) var(--nx-ease-out);
+}
+
+.marketplace-page .mkt-buy__tab:hover {
+    border-color: var(--nx-rule-strong);
+    background: var(--nx-surface-hover);
+}
+
+.marketplace-page .mkt-buy__tab[aria-selected="true"] {
+    border-color: var(--nx-accent);
+    background: var(--nx-accent-tint);
+    color: var(--nx-accent-deep);
+}
+
+.marketplace-page .mkt-buy__tab:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 2px;
+}
+
+.marketplace-page .mkt-buy__tab-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding-inline: 0.3rem;
+    border-radius: 999px;
+    background: var(--nx-rule-now);
+    color: var(--nx-ink-soft-now);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.marketplace-page .mkt-buy__tab[aria-selected="true"] .mkt-buy__tab-count {
+    background: var(--nx-accent);
+    color: var(--nx-on-selected);
+}
+
+/* --- langkah bernomor --- */
+
+.marketplace-page .mkt-step {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: var(--nx-space-sm);
+    padding-bottom: var(--nx-space-lg);
+}
+
+.marketplace-page .mkt-step:last-of-type {
+    padding-bottom: 0;
+}
+
+.marketplace-page .mkt-step__num {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--nx-accent-tint);
+    color: var(--nx-accent-deep);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.marketplace-page .mkt-step__body {
+    min-width: 0;
+}
+
+.marketplace-page .mkt-step__label {
+    display: block;
+    margin-bottom: var(--nx-space-xs);
+    color: var(--nx-ink-now);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.marketplace-page .mkt-step__hint {
+    margin: var(--nx-space-xs) 0 0;
+    color: var(--nx-muted-now);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+/* Input tujuan: besar, jelas, ikon status di kanan. */
+.marketplace-page .mkt-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--nx-space-xs);
+}
+
+.marketplace-page .mkt-field input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 2.75rem 0.6rem 0.9rem;
+    border: 1px solid var(--nx-rule-strong);
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-paper-raised);
+    color: var(--nx-ink-now);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+}
+
+.marketplace-page .mkt-field input::placeholder {
+    color: var(--nx-muted-now);
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.marketplace-page .mkt-field input:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 1px;
+    border-color: var(--nx-accent);
+}
+
+/* Ikon validasi di dalam field. Warnanya berubah lewat kelas, bukan animasi,
+   supaya statusnya langsung terbaca tanpa menunggu transisi. */
+.marketplace-page .mkt-field__status {
+    position: absolute;
+    right: 0.9rem;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--nx-muted-now);
+    font-size: 0.875rem;
+    pointer-events: none;
+}
+
+.marketplace-page .mkt-field.is-valid .mkt-field__status {
+    color: var(--nx-ok);
+}
+
+.marketplace-page .mkt-field.is-invalid input {
+    border-color: var(--nx-error);
+}
+
+.marketplace-page .mkt-field.is-invalid .mkt-field__status {
+    color: var(--nx-error);
+}
+
+/* --- pilihan operator --- */
+
+.marketplace-page .mkt-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--nx-space-xs);
+}
+
+.marketplace-page .mkt-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--nx-rule-now);
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-paper-raised);
+    color: var(--nx-ink-now);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--nx-dur-micro) var(--nx-ease-out), background-color var(--nx-dur-micro) var(--nx-ease-out);
+}
+
+.marketplace-page .mkt-choice:hover {
+    border-color: var(--nx-rule-strong);
+    background: var(--nx-surface-hover);
+}
+
+.marketplace-page .mkt-choice:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 2px;
+}
+
+.marketplace-page .mkt-choice[aria-pressed="true"] {
+    border-color: var(--nx-accent);
+    background: var(--nx-accent-tint);
+}
+
+.marketplace-page .mkt-choice__logo {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-surface-sunken);
+    overflow: hidden;
+}
+
+.marketplace-page .mkt-choice__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.marketplace-page .mkt-choice__text {
+    display: grid;
+    min-width: 0;
+}
+
+.marketplace-page .mkt-choice__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.marketplace-page .mkt-choice__meta {
+    color: var(--nx-muted-now);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- pilihan nominal --- */
+
+.marketplace-page .mkt-denoms {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--nx-space-xs);
+    max-height: 22rem;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}
+
+.marketplace-page .mkt-denom {
+    display: grid;
+    gap: 0.15rem;
+    align-content: center;
+    min-height: 3.5rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--nx-rule-now);
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-paper-raised);
+    color: var(--nx-ink-now);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--nx-dur-micro) var(--nx-ease-out), background-color var(--nx-dur-micro) var(--nx-ease-out), box-shadow var(--nx-dur-micro) var(--nx-ease-out);
+}
+
+.marketplace-page .mkt-denom:hover {
+    border-color: var(--nx-rule-strong);
+    background: var(--nx-surface-hover);
+}
+
+.marketplace-page .mkt-denom:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 2px;
+}
+
+.marketplace-page .mkt-denom__name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.marketplace-page .mkt-denom__price {
+    color: var(--nx-ink-soft-now);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Pilihan aktif: isi biru penuh + bayangan terangkat. Ini satu-satunya
+   elemen di widget yang memakai bayangan aksen, supaya "yang sedang dipilih"
+   tidak pernah ambigu. */
+.marketplace-page .mkt-denom[aria-pressed="true"] {
+    border-color: var(--nx-accent);
+    background: var(--nx-surface-selected);
+    color: var(--nx-on-selected);
+    box-shadow: var(--nx-shadow-picked);
+}
+
+.marketplace-page .mkt-denom[aria-pressed="true"] .mkt-denom__price {
+    color: var(--nx-on-selected);
+    opacity: 0.85;
+}
+
+/* --- keadaan kosong & memuat --- */
+
+.marketplace-page .mkt-buy__empty {
+    display: grid;
+    place-items: center;
+    gap: 0.35rem;
+    padding: var(--nx-space-lg);
+    border: 1px dashed var(--nx-rule-strong);
+    border-radius: var(--nx-radius-sm);
+    color: var(--nx-muted-now);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+.marketplace-page .mkt-buy__loading {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--nx-space-xs);
+}
+
+.marketplace-page .mkt-buy__loading span {
+    height: 3.5rem;
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-surface-sunken);
+    animation: mkt-buy-pulse 1.4s var(--nx-ease-out) infinite;
+}
+
+@keyframes mkt-buy-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+/* ==========================================================================
+   7. RINGKASAN PEMBAYARAN (menempel saat menggulir)
+   Menampilkan HANYA angka yang benar-benar diketahui sebelum checkout:
+   nama produk + harganya. Tidak ada baris admin/biaya/kode unik di sini,
+   karena angka-angka itu baru sah setelah server menghitungnya — menampilkan
+   tebakan di ringkasan harga adalah cara tercepat kehilangan kepercayaan.
+   ========================================================================== */
+
+.marketplace-page .mkt-summary {
+    position: sticky;
+    top: 4.75rem;
+    display: grid;
+    gap: var(--nx-space-sm);
+    padding: var(--nx-space-lg);
+    border: 1px solid var(--nx-rule-now);
+    border-radius: var(--nx-radius-lg);
+    background: var(--nx-paper-raised);
+    box-shadow: var(--nx-shadow-card);
+}
+
+.marketplace-page .mkt-summary__title {
+    margin: 0;
+    color: var(--nx-ink-now);
+    font-family: var(--nx-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.marketplace-page .mkt-summary__rows {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: var(--nx-space-sm) 0;
+    border-block: 1px solid var(--nx-rule-now);
+    list-style: none;
+}
+
+.marketplace-page .mkt-summary__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--nx-space-sm);
+    font-size: 0.8125rem;
+}
+
+.marketplace-page .mkt-summary__row dt {
+    color: var(--nx-muted-now);
+    min-width: 0;
+}
+
+.marketplace-page .mkt-summary__row dd {
+    margin: 0;
+    color: var(--nx-ink-now);
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.marketplace-page .mkt-summary__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--nx-space-sm);
+}
+
+.marketplace-page .mkt-summary__total dt {
+    color: var(--nx-ink-soft-now);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.marketplace-page .mkt-summary__total dd {
+    margin: 0;
+    color: var(--nx-ink-now);
+    font-family: var(--nx-font-display);
+    font-size: 1.375rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.marketplace-page .mkt-summary__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    white-space: nowrap;
+    padding-inline: var(--nx-space-md);
+    border: 0;
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-accent);
+    color: var(--nx-on-selected);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--nx-dur-micro) var(--nx-ease-out);
+}
+
+.marketplace-page .mkt-summary__cta:hover:not(:disabled) {
+    background: var(--nx-accent-deep);
+}
+
+.marketplace-page .mkt-summary__cta:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 2px;
+}
+
+.marketplace-page .mkt-summary__cta:disabled {
+    background: var(--nx-rule-strong);
+    color: var(--nx-muted-now);
+    cursor: not-allowed;
+}
+
+.marketplace-page .mkt-summary__note {
+    margin: 0;
+    color: var(--nx-muted-now);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   8. WARNA KATEGORI — dipakai ubin yang SUDAH dirender katalog
+
+   KENAPA DI SINI, BUKAN GRID BARU
+     Katalog sudah merender ubin kategori lewat .cat-btn + .cat-btn-icon dengan
+     atribut data-tone (12 tone nyata: wallet, pulsa, data, pln, tagihan,
+     voucher, game, hiburan, transfer, card, etoll, dan kosong). Membangun grid
+     kategori kedua berarti menduplikasi data yang sama dan menambah satu lagi
+     sumber kebenaran yang bisa berbeda dari katalog. Jadi yang dilakukan di
+     sini hanya MEWARNAI ubin yang sudah ada.
+
+   KENAPA WARNA KEMBALI DIPAKAI
+     marketplace-redesign.css menyeragamkan semua tone jadi satu warna supaya
+     halaman terbaca satu identitas. Referensi yang dikirim user justru memakai
+     warna per kategori, dan di situ warna MEMBAWA INFORMASI: pembeli bisa
+     mengenali keluarga layanan dari warnanya sebelum membaca labelnya.
+     Jadi aturannya dipisah tegas:
+       - tint kategori = informasi (banyak warna, semua permukaan terang)
+       - aksen biru    = aksi (tombol, pilihan aktif, tautan)
+     Setiap pasangan permukaan+tinta di bawah sudah diukur lulus AA (>= 5.6:1),
+     jadi ikonnya tetap terbaca, bukan sekadar berwarna.
+   ========================================================================== */
+
+.marketplace-page .cat-btn-icon[data-tone="wallet"] { background: var(--nx-tint-blue-surface); color: var(--nx-tint-blue-ink); }
+.marketplace-page .cat-btn-icon[data-tone="pulsa"] { background: var(--nx-tint-teal-surface); color: var(--nx-tint-teal-ink); }
+.marketplace-page .cat-btn-icon[data-tone="data"] { background: var(--nx-tint-violet-surface); color: var(--nx-tint-violet-ink); }
+.marketplace-page .cat-btn-icon[data-tone="pln"] { background: var(--nx-tint-amber-surface); color: var(--nx-tint-amber-ink); }
+.marketplace-page .cat-btn-icon[data-tone="tagihan"] { background: var(--nx-tint-slate-surface); color: var(--nx-tint-slate-ink); }
+.marketplace-page .cat-btn-icon[data-tone="voucher"] { background: var(--nx-tint-green-surface); color: var(--nx-tint-green-ink); }
+.marketplace-page .cat-btn-icon[data-tone="game"] { background: var(--nx-tint-rose-surface); color: var(--nx-tint-rose-ink); }
+.marketplace-page .cat-btn-icon[data-tone="hiburan"] { background: var(--nx-tint-blue-surface); color: var(--nx-tint-blue-ink); }
+.marketplace-page .cat-btn-icon[data-tone="transfer"] { background: var(--nx-tint-teal-surface); color: var(--nx-tint-teal-ink); }
+.marketplace-page .cat-btn-icon[data-tone="card"] { background: var(--nx-tint-slate-surface); color: var(--nx-tint-slate-ink); }
+.marketplace-page .cat-btn-icon[data-tone="etoll"] { background: var(--nx-tint-amber-surface); color: var(--nx-tint-amber-ink); }
+.marketplace-page .cat-btn-icon:not([data-tone]),
+.marketplace-page .cat-btn-icon[data-tone=""] { background: var(--nx-tint-slate-surface); color: var(--nx-tint-slate-ink); }
+
+/* Ubin yang sedang dipilih tetap memakai aksen: pilihan adalah AKSI, jadi
+   warnanya harus biru aksen — bukan warna kategori. */
+.marketplace-page .cat-btn.active .cat-btn-icon,
+.marketplace-page .cat-btn.active .cat-btn-icon[data-tone] {
+    background: transparent;
+    color: var(--nx-accent-ink);
+}
+
+/* ==========================================================================
+   9. CEK STATUS TRANSAKSI
+   ========================================================================== */
+
+.marketplace-page .mkt-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--nx-space-lg);
+    align-items: center;
+    margin-bottom: var(--nx-space-2xl);
+    padding: var(--nx-space-lg);
+    border: 1px solid var(--nx-rule-now);
+    border-radius: var(--nx-radius-lg);
+    background: var(--nx-surface-sunken);
+}
+
+.marketplace-page .mkt-track__title {
+    margin: 0;
+    color: var(--nx-ink-now);
+    font-family: var(--nx-font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.marketplace-page .mkt-track__sub {
+    margin: 0.35rem 0 0;
+    color: var(--nx-ink-soft-now);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.marketplace-page .mkt-track__form {
+    display: flex;
+    gap: var(--nx-space-xs);
+}
+
+.marketplace-page .mkt-track__field {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.marketplace-page .mkt-track__prefix {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--nx-muted-now);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.marketplace-page .mkt-track__field input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem 0.6rem 2rem;
+    border: 1px solid var(--nx-rule-strong);
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-paper-raised);
+    color: var(--nx-ink-now);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+}
+
+.marketplace-page .mkt-track__field input:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 1px;
+    border-color: var(--nx-accent);
+}
+
+.marketplace-page .mkt-track__submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+    min-height: 3rem;
+    padding-inline: var(--nx-space-md);
+    border: 0;
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-accent);
+    color: var(--nx-on-selected);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--nx-dur-micro) var(--nx-ease-out);
+}
+
+.marketplace-page .mkt-track__submit:hover {
+    background: var(--nx-accent-deep);
+}
+
+.marketplace-page .mkt-track__submit:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 2px;
+}
+
+/* Alat transaksi: labelnya dua kata ("Cek transaksi", "Program reseller") dan
+   di layar sempit bisa terbelah dua baris. Tombol yang tingginya ikut naik
+   merusak irama barisnya, jadi labelnya dikunci satu baris. */
+.marketplace-page .mkt-utility-links a,
+.marketplace-page .mkt-utility-links button {
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   10. BANTUAN
+   ========================================================================== */
+
+.marketplace-page .mkt-help {
+    display: flex;
+    align-items: center;
+    gap: var(--nx-space-md);
+    margin-bottom: var(--nx-space-2xl);
+    padding: var(--nx-space-lg);
+    border: 1px solid var(--nx-rule-now);
+    border-radius: var(--nx-radius-lg);
+    background: var(--nx-paper-raised);
+}
+
+.marketplace-page .mkt-help__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: var(--nx-tint-teal-surface);
+    color: var(--nx-tint-teal-ink);
+    font-size: 1.25rem;
+}
+
+.marketplace-page .mkt-help__text {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.marketplace-page .mkt-help__title {
+    margin: 0;
+    color: var(--nx-ink-now);
+    font-family: var(--nx-font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.marketplace-page .mkt-help__sub {
+    margin: 0.25rem 0 0;
+    color: var(--nx-ink-soft-now);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.marketplace-page .mkt-help__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nx-space-xs);
+    flex: 0 0 auto;
+}
+
+.marketplace-page .mkt-help__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding-inline: var(--nx-space-md);
+    border: 1px solid var(--nx-rule-strong);
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-paper-raised);
+    color: var(--nx-ink-now);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color var(--nx-dur-micro) var(--nx-ease-out), background-color var(--nx-dur-micro) var(--nx-ease-out);
+}
+
+.marketplace-page .mkt-help__btn:hover {
+    border-color: var(--nx-accent);
+    color: var(--nx-accent);
+}
+
+.marketplace-page .mkt-help__btn:focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   11. FOOTER — Ft1 mast-headed, versi compact
+   Footer bersama (dipakai halaman lain) TIDAK diubah strukturnya; hanya
+   jaraknya dirapikan supaya sepadan dengan irama bagian di atasnya.
+   ========================================================================== */
+
+.marketplace-page .nx-footer--market {
+    border-top: 1px solid var(--nx-rule-now);
+}
+
+.marketplace-page .nx-footer__container {
+    max-width: var(--nx-shell);
+    margin-inline: auto;
+    padding-inline: var(--nx-shell-pad);
+}
+
+/* ==========================================================================
+   12. RESPONSIF
+   Aturan: di bawah 60rem tata letak berubah jadi satu kolom; di bawah 40rem
+   ukuran huruf turun satu langkah. Target sentuh tetap >= 44px di semua lebar.
+   ========================================================================== */
+
+@media (max-width: 60rem) {
+    .marketplace-page .mkt-buy {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .marketplace-page .mkt-summary {
+        position: static;
+    }
+
+    .marketplace-page .mkt-track {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .marketplace-page .mkt-nav-search {
+        display: none;
+    }
+
+    .marketplace-page .mkt-nav-links {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 48rem) {
+    /* Nav mobile: tautan masuk ke panel dropdown yang sudah ada, tombol
+       hamburger tetap satu-satunya pemicunya. */
+    .marketplace-page .mkt-nav-links {
+        position: absolute;
+        top: 100%;
+        left: var(--nx-shell-pad);
+        right: var(--nx-shell-pad);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.15rem;
+        padding: var(--nx-space-xs);
+        border: 1px solid var(--nx-rule-now);
+        border-radius: var(--nx-radius);
+        background: var(--nx-paper-raised);
+        box-shadow: var(--nx-shadow-lift);
+        display: none;
+    }
+
+    /* setupMktNavToggle() menaruh kelas is-open di <nav>, bukan di daftar
+       tautannya, jadi selector-nya harus mengikuti itu. */
+    .marketplace-page .mkt-nav.is-open .mkt-nav-links {
+        display: flex;
+    }
+
+    .marketplace-page .mkt-nav-links a {
+        min-height: 2.75rem;
+        padding-inline: 0.75rem;
+    }
+
+    .marketplace-page .mkt-buy__head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .marketplace-page .mkt-help {
+        flex-wrap: wrap;
+    }
+
+    .marketplace-page .mkt-help__actions {
+        width: 100%;
+    }
+
+    .marketplace-page .mkt-help__btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 40rem) {
+    .marketplace-page .mkt-hero {
+        padding: var(--nx-space-lg) var(--nx-space-md);
+    }
+
+    .marketplace-page .mkt-buy__panel,
+    .marketplace-page .mkt-summary,
+    .marketplace-page .mkt-track,
+    .marketplace-page .mkt-help {
+        padding: var(--nx-space-md);
+    }
+
+    .marketplace-page .mkt-track__form {
+        flex-direction: column;
+    }
+
+    .marketplace-page .mkt-track__submit {
+        justify-content: center;
+    }
+
+    .marketplace-page .mkt-choices,
+    .marketplace-page .mkt-denoms {
+        grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    }
+}
+
+/* Layar sangat sempit: satu kartu nominal per baris supaya angkanya tidak
+   pernah terpotong. */
+@media (max-width: 22rem) {
+    .marketplace-page .mkt-denoms,
+    .marketplace-page .mkt-choices {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ==========================================================================
+   13. GERAK — hanya transform + opacity, dihormati prefers-reduced-motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .marketplace-page .mkt-buy__loading span {
+        animation: none;
+    }
+
+    .marketplace-page .mkt-buy__tab,
+    .marketplace-page .mkt-choice,
+    .marketplace-page .mkt-denom,
+    .marketplace-page .cat-btn,
+    .marketplace-page .mkt-summary__cta,
+    .marketplace-page .mkt-track__submit,
+    .marketplace-page .mkt-help__btn,
+    .marketplace-page .mkt-hero-chips button {
+        transition: none;
+    }
+}

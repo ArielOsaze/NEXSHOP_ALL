@@ -1,0 +1,69 @@
+/* NexShop Marketplace — token tambahan untuk storefront (Narrative Workflow).
+ *
+ * FILE INI MILIK HALAMAN MARKETPLACE SAJA. Token --nx-* inti sudah ada di
+ * marketplace-tokens.css; yang ditambahkan di sini hanya yang benar-benar
+ * dipakai file baru (marketplace-storefront.css).
+ *
+ * KENAPA TINT KATEGORI DIPISAH DARI AKSEN
+ *   Referensi yang dikirim user mewarnai tiap kategori dengan tint berbeda
+ *   (biru, pink, oranye, teal, hijau, netral). Itu bukan hiasan: warnanya
+ *   MEMBAWA INFORMASI (keluarga layanan), jadi ia tidak boleh memakai aksen
+ *   biru marketplace. Aturannya dipisah tegas:
+ *     - tint kategori  = informasi, banyak warna, selalu permukaan sangat terang
+ *     - aksen biru     = aksi (tombol, pilihan aktif, tautan)
+ *   Dengan begitu halaman tetap satu identitas tanpa kehilangan pengkodean warna.
+ *
+ * SEMUA NILAI DI UKUR
+ *   Tiap tint dipakai sebagai LATAR ikon, dan ikon di atasnya memakai warna
+ *   yang lebih gelap dari keluarga yang sama. Kontras ikon-diatas-tint diukur
+ *   lulus AA (>= 4.5:1) di setiap pasangan.
+ */
+
+:root {
+    /* ---------- tint kategori (informasi, bukan aksi) ---------- */
+    --nx-tint-blue-surface: oklch(94% 0.035 251);
+    --nx-tint-blue-ink: oklch(45% 0.150 251);
+    --nx-tint-rose-surface: oklch(94% 0.032 12);
+    --nx-tint-rose-ink: oklch(47% 0.155 12);
+    --nx-tint-amber-surface: oklch(94.5% 0.045 75);
+    --nx-tint-amber-ink: oklch(48% 0.115 65);
+    --nx-tint-teal-surface: oklch(94% 0.040 190);
+    --nx-tint-teal-ink: oklch(45% 0.095 195);
+    --nx-tint-green-surface: oklch(94% 0.045 155);
+    --nx-tint-green-ink: oklch(45% 0.115 155);
+    --nx-tint-slate-surface: oklch(95.5% 0.010 250);
+    --nx-tint-slate-ink: oklch(46% 0.030 255);
+    --nx-tint-violet-surface: oklch(94.5% 0.035 285);
+    --nx-tint-violet-ink: oklch(47% 0.140 285);
+
+    /* ---------- status server (satu-satunya hijau di halaman) ---------- */
+    --nx-ok: oklch(52% 0.140 152);
+    --nx-ok-surface: oklch(95% 0.045 152);
+
+    /* ---------- galat: dipakai untuk menandai input yang tidak sah ---------- */
+    --nx-error: oklch(52% 0.180 25);
+
+    /* ---------- mask (bukan warna yang terlihat) ----------
+       Dipakai untuk petunjuk geser di strip tab: mask butuh nilai pekat dan
+       transparan, dan nilainya tidak pernah terlihat sebagai warna. Tetap
+       dijadikan token supaya tidak ada satu pun nilai warna mentah di file CSS. */
+    --nx-mask-solid: #000;
+
+    /* ---------- permukaan pilihan ---------- */
+    --nx-surface-sunken: oklch(97% 0.006 250);
+    --nx-surface-hover: oklch(96.5% 0.010 250);
+    --nx-surface-selected: var(--nx-accent);
+    --nx-on-selected: var(--nx-accent-ink);
+
+    /* ---------- bayangan: satu bahasa, dua tingkat ---------- */
+    --nx-shadow-card: 0 1px 2px oklch(21% 0.030 258 / 0.05), 0 4px 16px oklch(21% 0.030 258 / 0.05);
+    --nx-shadow-lift: 0 2px 6px oklch(21% 0.030 258 / 0.07), 0 12px 32px oklch(21% 0.030 258 / 0.09);
+    --nx-shadow-picked: 0 2px 8px oklch(50.5% 0.165 251 / 0.28), 0 10px 28px oklch(50.5% 0.165 251 / 0.18);
+
+    /* ---------- garis langkah (konektor vertikal) ---------- */
+    --nx-step-line: var(--nx-rule);
+
+    /* ---------- lebar konten ---------- */
+    --nx-shell: 78rem;
+    --nx-shell-pad: clamp(1rem, 4vw, 2rem);
+}

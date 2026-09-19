@@ -1,0 +1,483 @@
+/* NexShop Marketplace — storefront client (widget beli-cepat).
+ *
+ * KENAPA FILE TERPISAH
+ *   Logika marketplace yang sudah ada ada di <script> inline di marketplace.html
+ *   dan memuat seluruh alur (katalog, detail, checkout, pembayaran, modal).
+ *   Menambah widget baru di dalam blok itu berarti menyentuh file yang sama
+ *   dengan alur pembayaran yang sudah terbukti — risiko tinggi tanpa manfaat.
+ *   Modul ini hanya memegang permukaan storefront: memilih produk, lalu
+ *   MENYERAHKAN ke checkout yang sudah ada.
+ *
+ * KENAPA TIDAK MENGHITUNG HARGA SENDIRI
+ *   Ringkasan di sini hanya menampilkan harga produk yang benar-benar
+ *   dikembalikan server. Biaya admin, kode unik, dan diskon voucher baru sah
+ *   setelah server menghitungnya, jadi baris-baris itu sengaja TIDAK ditebak
+ *   di sini — angka tebakan di ringkasan harga adalah cara tercepat kehilangan
+ *   kepercayaan pembeli.
+ *
+ * KONTAK
+ *   Semua permintaan ke API memakai endpoint yang sudah dipakai halaman ini.
+ *   Tidak ada endpoint baru, tidak ada perubahan backend.
+ */
+
+(function () {
+    "use strict";
+
+    var root = document.querySelector(".marketplace-page");
+    if (!root) return;
+
+    var buy = document.getElementById("mktBuy");
+    if (!buy) return;
+
+    // Endpoint yang sama dengan yang dipakai katalog halaman ini.
+    var API = (function () {
+        var host = window.location.hostname;
+        if (host === "nexshop.cloud" || host === "www.nexshop.cloud") return "https://nexshop.cloud/api";
+        return "http://localhost:3000/api";
+    })();
+
+    var els = {
+        tabs: document.getElementById("mktBuyTabs"),
+        stepOperator: document.getElementById("mktBuyStepOperator"),
+        operators: document.getElementById("mktBuyOperators"),
+        operatorsNote: document.getElementById("mktBuyOperatorsNote"),
+        stepDenom: document.getElementById("mktBuyStepDenom"),
+        denoms: document.getElementById("mktBuyDenoms"),
+        denomsNote: document.getElementById("mktBuyDenomsNote"),
+        target: document.getElementById("mktBuyTarget"),
+        targetField: document.getElementById("mktBuyTargetField"),
+        targetStatus: document.getElementById("mktBuyTargetStatus"),
+        targetHint: document.getElementById("mktBuyTargetHint"),
+        summary: document.getElementById("mktBuySummary"),
+        sumOperator: document.getElementById("mktBuySumOperator"),
+        sumProduct: document.getElementById("mktBuySumProduct"),
+        sumPrice: document.getElementById("mktBuySumPrice"),
+        sumTarget: document.getElementById("mktBuySumTarget"),
+        cta: document.getElementById("mktBuyCta"),
+        ctaNote: document.getElementById("mktBuyCtaNote"),
+        status: document.getElementById("mktBuyStatus")
+    };
+
+    // State widget. Semua nilai berasal dari respons server; tidak ada harga
+    // yang dihitung atau disimpan di sisi klien.
+    var state = {
+        categories: [],
+        activeCategory: "",
+        operators: [],
+        activeOperator: null,
+        products: [],
+        activeProduct: null,
+        loading: false,
+        requestToken: 0
+    };
+
+    // ---------------------------------------------------------------------
+    // Bantuan kecil
+    // ---------------------------------------------------------------------
+
+    function esc(value) {
+        return String(value === null || value === undefined ? "" : value)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function rupiah(value) {
+        var n = Number(value);
+        if (!isFinite(n)) return "—";
+        return "Rp" + n.toLocaleString("id-ID");
+    }
+
+    function safeUrl(url) {
+        var raw = String(url || "").trim();
+        if (/^https?:\/\//i.test(raw)) return raw;
+        return "";
+    }
+
+    // Nomor tujuan: hanya digit dan pemisah umum; server tetap memvalidasi.
+    function cleanTarget(value) {
+        return String(value || "").replace(/[^\d+]/g, "");
+    }
+
+    // ---------------------------------------------------------------------
+    // 1. Tab layanan (kategori) — dari faset katalog nyata
+    // ---------------------------------------------------------------------
+
+    // Strip tab yang meluber tanpa petunjuk terbaca sebagai layout rusak.
+    // Satu kelas, dihitung sekali per render.
+    function syncTabsOverflow() {
+        if (!els.tabs) return;
+        var overflowing = els.tabs.scrollWidth > els.tabs.clientWidth + 2;
+        els.tabs.classList.toggle("is-overflowing", overflowing);
+    }
+
+    function renderTabs() {
+        if (!els.tabs) return;
+        var items = state.categories.slice(0, 6);
+        if (!items.length) {
+            els.tabs.innerHTML = "";
+            return;
+        }
+        els.tabs.innerHTML = items.map(function (cat, index) {
+            var active = state.activeCategory
+                ? cat.name === state.activeCategory
+                : index === 0;
+            return '<button type="button" class="mkt-buy__tab" role="tab" data-cat="' + esc(cat.name) + '"'
+                + ' aria-selected="' + (active ? "true" : "false") + '">'
+                + esc(cat.name)
+                + '<span class="mkt-buy__tab-count">' + esc(cat.count) + "</span>"
+                + "</button>";
+        }).join("");
+
+        if (!state.activeCategory && items.length) state.activeCategory = items[0].name;
+
+        // Tandai kalau strip tab benar-benar meluber, supaya petunjuk geser
+        // (mask di CSS) hanya muncul saat memang ada yang bisa digeser.
+        syncTabsOverflow();
+
+        els.tabs.querySelectorAll(".mkt-buy__tab").forEach(function (tab) {
+            tab.addEventListener("click", function () {
+                var name = tab.dataset.cat || "";
+                if (name === state.activeCategory) return;
+                state.activeCategory = name;
+                state.activeOperator = null;
+                state.activeProduct = null;
+                state.products = [];
+                renderTabs();
+                syncSummary();
+                loadOperators();
+            });
+        });
+    }
+
+    // ---------------------------------------------------------------------
+    // 2. Operator — dari katalog nyata, lengkap dengan logo dan jumlah produk
+    // ---------------------------------------------------------------------
+
+    function renderOperators() {
+        if (!els.operators) return;
+        if (state.loading) {
+            els.operators.innerHTML = '<div class="mkt-buy__loading">'
+                + Array(4).fill("<span></span>").join("")
+                + "</div>";
+            if (els.operatorsNote) els.operatorsNote.textContent = "Memuat operator…";
+            return;
+        }
+        if (!state.operators.length) {
+            els.operators.innerHTML = '<div class="mkt-buy__empty">'
+                + "<span>Belum ada operator aktif di layanan ini.</span>"
+                + "<span>Coba pilih layanan lain.</span></div>";
+            if (els.operatorsNote) els.operatorsNote.textContent = "";
+            return;
+        }
+
+        els.operators.innerHTML = state.operators.map(function (op) {
+            var picked = state.activeOperator && String(state.activeOperator.id) === String(op.id);
+            var logo = safeUrl(op.logo);
+            var count = Number(op.product_count) || 0;
+            var meta = count ? count + " produk" : "Lihat produk";
+            return '<button type="button" class="mkt-choice" data-op="' + esc(op.id) + '"'
+                + ' aria-pressed="' + (picked ? "true" : "false") + '">'
+                + '<span class="mkt-choice__logo">'
+                + (logo ? '<img src="' + esc(logo) + '" alt="" loading="lazy" width="32" height="32">' : "")
+                + "</span>"
+                + '<span class="mkt-choice__text">'
+                + '<span class="mkt-choice__name">' + esc(op.name) + "</span>"
+                + '<span class="mkt-choice__meta">' + esc(meta) + "</span>"
+                + "</span></button>";
+        }).join("");
+
+        if (els.operatorsNote) {
+            els.operatorsNote.textContent = state.operators.length + " operator tersedia di "
+                + state.activeCategory + ".";
+        }
+
+        els.operators.querySelectorAll(".mkt-choice").forEach(function (button) {
+            button.addEventListener("click", function () {
+                var id = button.dataset.op;
+                var op = state.operators.find(function (item) { return String(item.id) === String(id); });
+                if (!op) return;
+                if (state.activeOperator && String(state.activeOperator.id) === String(id)) return;
+                state.activeOperator = op;
+                state.activeProduct = null;
+                state.products = [];
+                renderOperators();
+                syncSummary();
+                loadProducts();
+            });
+        });
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. Nominal — daftar produk operator terpilih
+    // ---------------------------------------------------------------------
+
+    function renderDenoms() {
+        if (!els.denoms) return;
+        if (!state.activeOperator) {
+            els.denoms.innerHTML = '<div class="mkt-buy__empty">'
+                + "<span>Pilih operator dulu.</span>"
+                + "<span>Nominal dan harga muncul setelah itu.</span></div>";
+            if (els.denomsNote) els.denomsNote.textContent = "";
+            return;
+        }
+        if (state.loading) {
+            els.denoms.innerHTML = '<div class="mkt-buy__loading">'
+                + Array(6).fill("<span></span>").join("")
+                + "</div>";
+            if (els.denomsNote) els.denomsNote.textContent = "Memuat nominal…";
+            return;
+        }
+        if (!state.products.length) {
+            els.denoms.innerHTML = '<div class="mkt-buy__empty">'
+                + "<span>Operator ini belum punya produk aktif.</span>"
+                + "<span>Pilih operator lain.</span></div>";
+            if (els.denomsNote) els.denomsNote.textContent = "";
+            return;
+        }
+
+        // Produk tanpa harga_jual tidak bisa dibeli, jadi tidak ditawarkan.
+        var sellable = state.products.filter(function (p) {
+            return p.harga_jual !== null && p.harga_jual !== undefined;
+        });
+
+        els.denoms.innerHTML = sellable.map(function (p) {
+            var picked = state.activeProduct && String(state.activeProduct.id) === String(p.id);
+            return '<button type="button" class="mkt-denom" data-product="' + esc(p.id) + '"'
+                + ' aria-pressed="' + (picked ? "true" : "false") + '">'
+                + '<span class="mkt-denom__name">' + esc(p.nama) + "</span>"
+                + '<span class="mkt-denom__price">' + esc(rupiah(p.harga_jual)) + "</span>"
+                + "</button>";
+        }).join("");
+
+        if (els.denomsNote) {
+            els.denomsNote.textContent = sellable.length + " nominal dari " + state.activeOperator.name + ".";
+        }
+
+        els.denoms.querySelectorAll(".mkt-denom").forEach(function (button) {
+            button.addEventListener("click", function () {
+                var id = button.dataset.product;
+                var product = sellable.find(function (p) { return String(p.id) === String(id); });
+                if (!product) return;
+                state.activeProduct = product;
+                renderDenoms();
+                syncSummary();
+                // Fokus ke nomor tujuan: itu langkah berikutnya yang wajar.
+                els.target?.focus();
+            });
+        });
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. Ringkasan — hanya menampilkan yang sudah pasti
+    // ---------------------------------------------------------------------
+
+    function syncSummary() {
+        var op = state.activeOperator;
+        var product = state.activeProduct;
+        var target = cleanTarget(els.target ? els.target.value : "");
+
+        if (els.sumOperator) els.sumOperator.textContent = op ? op.name : "—";
+        if (els.sumProduct) els.sumProduct.textContent = product ? product.nama : "—";
+        if (els.sumPrice) els.sumPrice.textContent = product ? rupiah(product.harga_jual) : "—";
+        if (els.sumTarget) els.sumTarget.textContent = target || "—";
+
+        var ready = Boolean(op && product && target.length >= 6);
+        if (els.cta) els.cta.disabled = !ready;
+
+        if (els.ctaNote) {
+            if (!op) els.ctaNote.textContent = "Pilih operator dulu.";
+            else if (!product) els.ctaNote.textContent = "Pilih nominal dulu.";
+            else if (target.length < 6) els.ctaNote.textContent = "Isi nomor tujuan dulu.";
+            else els.ctaNote.textContent = "Kamu akan diarahkan ke halaman pembayaran NexShop untuk menyelesaikan transaksi.";
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // Validasi nomor tujuan
+    // ---------------------------------------------------------------------
+
+    function syncTargetState() {
+        if (!els.target) return;
+        var raw = els.target.value;
+        var clean = cleanTarget(raw);
+        var field = els.targetField;
+
+        if (!field) return;
+        field.classList.remove("is-valid", "is-invalid");
+        if (!clean) {
+            if (els.targetStatus) els.targetStatus.className = "mkt-field__status fa-solid fa-circle-info";
+            if (els.targetHint) els.targetHint.textContent = "Nomor tujuan dipakai untuk mengirim produk. Pastikan benar sebelum membayar.";
+            return;
+        }
+        // Panjang wajar nomor Indonesia: 9-15 digit. Server tetap memvalidasi.
+        var ok = clean.length >= 9 && clean.length <= 15;
+        field.classList.add(ok ? "is-valid" : "is-invalid");
+        if (els.targetStatus) {
+            els.targetStatus.className = "mkt-field__status "
+                + (ok ? "fa-solid fa-circle-check" : "fa-solid fa-circle-exclamation");
+        }
+        if (els.targetHint) {
+            els.targetHint.textContent = ok
+                ? "Format nomor terlihat benar."
+                : "Nomor terlihat kurang tepat — periksa lagi jumlah angkanya.";
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // Pengambilan data
+    // ---------------------------------------------------------------------
+
+    function loadOperators() {
+        if (!state.activeCategory) return;
+        state.loading = true;
+        var token = ++state.requestToken;
+        renderOperators();
+
+        var url = API + "/topup/catalog/operators?page=1&limit=24&category="
+            + encodeURIComponent(state.activeCategory);
+
+        fetch(url, { headers: { Accept: "application/json" } })
+            .then(function (res) {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+            })
+            .then(function (data) {
+                if (token !== state.requestToken) return;
+                state.operators = Array.isArray(data.items) ? data.items : [];
+                state.loading = false;
+                renderOperators();
+                renderDenoms();
+            })
+            .catch(function () {
+                if (token !== state.requestToken) return;
+                state.loading = false;
+                state.operators = [];
+                renderOperators();
+                if (els.operatorsNote) els.operatorsNote.textContent = "Gagal memuat operator. Coba lagi.";
+            });
+    }
+
+    function loadProducts() {
+        if (!state.activeOperator) return;
+        state.loading = true;
+        var token = ++state.requestToken;
+        renderDenoms();
+
+        var url = API + "/topup/catalog/group/operator/"
+            + encodeURIComponent(state.activeOperator.id) + "/products";
+
+        fetch(url, { headers: { Accept: "application/json" } })
+            .then(function (res) {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+            })
+            .then(function (data) {
+                if (token !== state.requestToken) return;
+                state.products = Array.isArray(data.products) ? data.products : [];
+                state.loading = false;
+                renderDenoms();
+            })
+            .catch(function () {
+                if (token !== state.requestToken) return;
+                state.loading = false;
+                state.products = [];
+                renderDenoms();
+                if (els.denomsNote) els.denomsNote.textContent = "Gagal memuat nominal. Coba lagi.";
+            });
+    }
+
+    function loadCategories() {
+        // limit=1 cukup: yang dibutuhkan hanya daftar faset kategori dan
+        // totalnya, bukan payload operator.
+        fetch(API + "/topup/catalog/operators?page=1&limit=1", { headers: { Accept: "application/json" } })
+            .then(function (res) {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+            })
+            .then(function (data) {
+                state.categories = Array.isArray(data.categories) ? data.categories : [];
+                if (els.status) {
+                    var total = Number(data.total_operators) || 0;
+                    els.status.textContent = total
+                        ? "Katalog siap · " + total + " operator aktif"
+                        : "Katalog siap";
+                }
+                renderTabs();
+                loadOperators();
+            })
+            .catch(function () {
+                if (els.status) els.status.textContent = "Katalog sedang tidak bisa dihubungi";
+                if (els.tabs) els.tabs.innerHTML = "";
+            });
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. Serahkan ke checkout yang sudah ada
+    //
+    // Nilai tujuan ikut dikirim supaya pembeli tidak mengetik ulang. Fungsi
+    // openMarketplaceCheckout() milik halaman ini yang mengosongkan inputnya,
+    // jadi nilainya diisi lagi setelah itu — lewat rAF supaya perubahan itu
+    // terjadi setelah fungsi tersebut selesai berjalan.
+    // ---------------------------------------------------------------------
+
+    function handOffToCheckout() {
+        var product = state.activeProduct;
+        var op = state.activeOperator;
+        var target = cleanTarget(els.target ? els.target.value : "");
+        if (!product || !op || target.length < 6) return;
+
+        if (typeof window.openMarketplaceCheckout !== "function") {
+            if (els.ctaNote) els.ctaNote.textContent = "Halaman pembayaran belum siap. Muat ulang halaman ini.";
+            return;
+        }
+
+        window.openMarketplaceCheckout(Object.assign({}, product, {
+            kategori: op.category || state.activeCategory,
+            operator: op.name
+        }));
+
+        window.requestAnimationFrame(function () {
+            var field = document.getElementById("mktCheckoutTarget");
+            if (field && !field.value) {
+                field.value = target;
+                field.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+        });
+    }
+
+    // ---------------------------------------------------------------------
+    // Pemicu
+    // ---------------------------------------------------------------------
+
+    els.target?.addEventListener("input", function () {
+        syncTargetState();
+        syncSummary();
+    });
+
+    els.cta?.addEventListener("click", handOffToCheckout);
+
+    // Chip saran pencarian: mengisi input pencarian halaman, bukan pencarian
+    // kedua. Satu sumber kebenaran untuk kata kunci.
+    document.querySelectorAll("[data-mkt-suggest]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+            var term = chip.dataset.mktSuggest || "";
+            var input = document.getElementById("mktSearchInput");
+            if (!input) return;
+            input.value = term;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            input.focus();
+        });
+    });
+
+    // Lebar berubah -> jumlah tab yang muat berubah, jadi petunjuknya dihitung ulang.
+    var tabsResizeTimer = null;
+    window.addEventListener("resize", function () {
+        window.clearTimeout(tabsResizeTimer);
+        tabsResizeTimer = window.setTimeout(syncTabsOverflow, 150);
+    });
+
+    // Mulai hanya kalau wadahnya benar-benar ada di halaman.
+    syncTargetState();
+    syncSummary();
+    loadCategories();
+})();
