@@ -60,7 +60,7 @@
     <link rel="stylesheet" href="/marketplace-theme.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-cyan-1">
-    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-launcher-1">
+    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-launcher-2">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -1141,6 +1141,42 @@
         // Dipertahankan supaya pemanggil lama (mis. tombol coba lagi) tetap jalan.
         function loadCatalog() {
             return loadCatalogPage(true);
+        }
+
+        // Launcher hanya butuh FASET layanan (nama + jumlah), bukan daftar
+        // provider. Sebelumnya halaman depan tetap mengunduh 24 provider lalu
+        // menyembunyikannya lewat CSS -- itu pemborosan yang bikin terasa berat.
+        // Endpoint mengirim `categories` hanya di halaman pertama, jadi satu
+        // permintaan kecil sudah cukup.
+        async function loadLauncherFacets() {
+            const grid = document.getElementById("marketGrid");
+            if (grid) grid.innerHTML = "";
+            try {
+                const res = await fetch(`${API_BASE}/topup/catalog/operators?page=1&limit=1`, {
+                    headers: mktAuthHeaders()
+                });
+                if (!res.ok) throw new Error("Gagal mengambil daftar layanan.");
+                const data = await res.json();
+                if (Array.isArray(data.categories)) kategoriFaset = data.categories;
+                totalOperatorSemua = Number(data.total_operators) || 0;
+                renderCategoryChips();
+                renderDiscoveryContext();
+                syncLauncherState();
+            } catch (error) {
+                console.error("loadLauncherFacets:", error);
+                if (grid) {
+                    grid.innerHTML = `
+                        <div class="mkt-empty">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <h3>Gagal memuat daftar layanan</h3>
+                            <p>Periksa koneksi internet kamu, lalu coba lagi.</p>
+                            <button type="button" class="mkt-rail-reset" id="mktLauncherRetry">Coba lagi</button>
+                        </div>`;
+                    document.getElementById("mktLauncherRetry")?.addEventListener("click", () => loadLauncherFacets());
+                }
+            } finally {
+                hideAppLoader();
+            }
         }
 
         // Ikon + "tone" warna per kategori. Kategorinya datang dari mapping
@@ -3456,8 +3492,7 @@
         async function initMarketplacePage() {
             const slug = getMarketplaceRouteSlug();
             if (!slug) {
-                await loadCatalog();
-                syncLauncherState();
+                await loadLauncherFacets();
                 return;
             }
             // Satu slug bisa berarti layanan (kategori) atau provider. Layanan
