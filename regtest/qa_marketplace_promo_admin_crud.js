@@ -21,10 +21,15 @@
 "use strict";
 
 const path = require("path");
-require("dotenv").config({ path: path.join(__dirname, ".env") });
+// Modul backend di-resolve lewat path relatif, sama seperti kontrak lain yang
+// bisa dijalankan di VPS. Sebelumnya file ini memakai require bare dan membaca
+// regtest/.env yang tidak ada, jadi ia GAGAL DIJALANKAN dan hasil "PASS" lama
+// tidak sah.
+const BACKEND = path.join(__dirname, "..", "nexshop-backend");
+require(path.join(BACKEND, "node_modules", "dotenv")).config({ path: path.join(BACKEND, ".env") });
 
-const jwt = require("jsonwebtoken");
-const { createClient } = require("@supabase/supabase-js");
+const jwt = require(path.join(BACKEND, "node_modules", "jsonwebtoken"));
+const { createClient } = require(path.join(BACKEND, "node_modules", "@supabase", "supabase-js"));
 
 const BASE = "http://127.0.0.1:3000/api/marketplace-promos";
 const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);

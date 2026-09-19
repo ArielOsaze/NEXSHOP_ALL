@@ -176,7 +176,14 @@ function check(condition, label, detail = "") {
                 pageRgb,
                 pageLum: lumOf(pageRgb),
                 navRaw,
-                bodyBeforeBg: getComputedStyle(document.body, "::before").backgroundColor
+                bodyBeforeBg: getComputedStyle(document.body, "::before").backgroundColor,
+                // background-color bisa transparan; yang menentukan adalah
+                // warna yang benar-benar tergambar, jadi dibaca sebagai piksel.
+                bodyBeforeLum: (() => {
+                    const bg = getComputedStyle(document.body, "::before").backgroundColor;
+                    if (!bg || bg === "rgba(0, 0, 0, 0)" || bg === "transparent") return null;
+                    return lumOf(pixelOf(bg));
+                })()
             };
         });
 
@@ -232,11 +239,14 @@ function check(condition, label, detail = "") {
 
         check(data.pageLum > 200, "light: kertas terang tetap terang", `luminance ${data.pageLum} rgb(${data.pageRgb})`);
 
-        // Sisa lapisan gelap dari tema lama tidak boleh menutupi kertas terang.
+        // Lapisan latar (body::before) harus TERANG di tema terang. Kalau ia
+        // masih memakai warna gelap, halaman akan tertutup lapisan gelap walau
+        // .marketplace-page sendiri sudah putih -- persis yang pernah terjadi.
+        const layerLum = data.bodyBeforeLum;
         check(
-            data.bodyBeforeBg === "rgba(0, 0, 0, 0)" || data.bodyBeforeBg === "transparent",
-            "light: tidak ada lapisan gelap sisa menutupi halaman",
-            data.bodyBeforeBg
+            layerLum === null || layerLum > 200,
+            "light: lapisan latar juga terang, bukan sisa gelap",
+            `luminance ${layerLum} ${data.bodyBeforeBg}`
         );
 
         console.log(`      accent rgb(${data.accentRgb}) hue=${data.accentHue} chip rgb(${data.activeChipRgb}) sat=${(data.activeChipSat*100).toFixed(0)}% page=rgb(${data.pageRgb})`);

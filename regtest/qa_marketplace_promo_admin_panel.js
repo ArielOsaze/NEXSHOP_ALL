@@ -21,11 +21,14 @@
 
 const fs = require("fs");
 const path = require("path");
-const puppeteer = require("puppeteer-core");
-require("dotenv").config({ path: path.join(__dirname, ".env") });
+// Lihat catatan di qa_marketplace_promo_admin_crud.js: modul backend harus
+// di-resolve lewat path, bukan nama bare, supaya bisa jalan di VPS.
+const BACKEND = path.join(__dirname, "..", "nexshop-backend");
+require(path.join(BACKEND, "node_modules", "dotenv")).config({ path: path.join(BACKEND, ".env") });
 
-const jwt = require("jsonwebtoken");
-const { createClient } = require("@supabase/supabase-js");
+const puppeteer = require(path.join(BACKEND, "node_modules", "puppeteer-core"));
+const jwt = require(path.join(BACKEND, "node_modules", "jsonwebtoken"));
+const { createClient } = require(path.join(BACKEND, "node_modules", "@supabase", "supabase-js"));
 
 const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
 
