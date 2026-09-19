@@ -679,6 +679,108 @@ body {
 .cat-btn:hover .cat-btn-icon { transform: none; }
 .cat-btn-count { display: none; }
 
+/* ==========================================================================
+   LAUNCHER MODE  (html.mkt-launcher)
+
+   Di halaman utama, marketplace adalah LAUNCHER layanan: user memilih satu
+   layanan, baru masuk ke halaman layanan itu (slug) dan melihat provider.
+   Grid provider tidak ditampilkan di sini -- itulah yang membuat halaman
+   depan terasa penuh dan berat. Provider muncul setelah layanan dipilih atau
+   setelah user mengetik pencarian.
+   ========================================================================== */
+
+/* Grid provider + kontrol pemuatannya disembunyikan selama di launcher. */
+.mkt-launcher #mktServicesSection,
+.mkt-launcher #mktLoadMoreZone,
+.mkt-launcher .mkt-grid-header,
+.mkt-launcher .mkt-active-filter {
+    display: none;
+}
+
+/* Rail kategori berubah peran jadi ubin layanan: target besar, mudah dipilih. */
+.mkt-launcher .mkt-columns {
+    margin-top: var(--nx-space-md);
+}
+
+.mkt-launcher .mkt-col-main {
+    margin-top: 0;
+}
+
+.mkt-launcher .mkt-rail-head p {
+    display: none;
+}
+
+.mkt-launcher .cat-filter-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: var(--nx-space-sm);
+    overflow: visible;
+    padding: 0;
+}
+
+.mkt-launcher .cat-btn {
+    width: 100%;
+    min-height: 4.5rem;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--nx-space-sm);
+    padding: var(--nx-space-sm) var(--nx-space-md);
+    border-radius: var(--nx-radius);
+    background: var(--nx-raised-now);
+    text-align: left;
+    white-space: normal;
+}
+
+.mkt-launcher .cat-btn-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--nx-radius-sm);
+    font-size: 1rem;
+}
+
+.mkt-launcher .cat-btn-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* Jumlah provider tetap ditampilkan: itu informasi nyata dari katalog. */
+.mkt-launcher .cat-btn-count {
+    display: inline-flex;
+    margin-left: auto;
+    padding: 0 var(--nx-space-xs);
+    border-radius: var(--nx-radius-sm);
+    background: var(--nx-tint-now);
+    color: var(--nx-accent);
+    font-size: 0.6875rem;
+    font-weight: 700;
+}
+
+.mkt-launcher .cat-btn:hover {
+    border-color: var(--nx-accent);
+    background: var(--nx-tint-now);
+}
+
+@media (max-width: 39.99rem) {
+    .mkt-launcher .cat-filter-wrap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mkt-launcher .cat-btn {
+        min-height: 4.25rem;
+        padding: var(--nx-space-sm);
+    }
+
+    .mkt-launcher .cat-btn-count { display: none; }
+}
+
+@media (max-width: 20rem) {
+    .mkt-launcher .cat-filter-wrap {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
 .mkt-col-main {
     margin-top: var(--nx-space-md);
 }

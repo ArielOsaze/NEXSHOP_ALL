@@ -60,7 +60,7 @@
     <link rel="stylesheet" href="/marketplace-theme.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-cyan-1">
-    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-cyan-10">
+    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-launcher-1">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -797,6 +797,78 @@
             window.history.replaceState({ marketplace: true }, "", `${url.pathname}${url.search}${url.hash}`);
         }
 
+        // Halaman utama = LAUNCHER layanan, bukan daftar seluruh provider.
+        // Provider baru muncul setelah user memilih satu layanan (masuk slug)
+        // atau mengetik pencarian.
+        function isLauncherMode() {
+            if (getMarketplaceRouteSlug()) return false;
+            if (searchQuery.trim()) return false;
+            if (activeCategory) return false;
+            return true;
+        }
+
+        function syncLauncherState() {
+            const launcher = isLauncherMode();
+            const root = document.documentElement;
+            root.classList.toggle("mkt-launcher", launcher);
+
+            // Judul etalase menyesuaikan konteks yang sedang dibuka.
+            const title = document.getElementById("mktServicesTitle");
+            if (title && !launcher) {
+                title.textContent = activeCategory || "Penyedia & Produk";
+            }
+
+            // Rail kategori di launcher tampil sebagai ubin layanan, jadi
+            // tombol geser dan "Tampilkan semua" tidak diperlukan di sana.
+            document.querySelectorAll(".mkt-category-scroll-actions").forEach((el) => {
+                el.classList.toggle("hidden", launcher);
+            });
+
+            // Di launcher, kotak pencarian jadi cara kedua (bukan utama).
+            const search = document.getElementById("mktSearchInput");
+            if (search) {
+                search.placeholder = launcher
+                    ? "Cari layanan atau provider..."
+                    : "Cari layanan...";
+            }
+        }
+
+        // Slug layanan dipetakan ke nama kategori dari faset server, supaya
+        // /marketplace/pulsa dan /marketplace/e-wallet bisa dibuka langsung.
+        async function resolveCategorySlug(slug) {
+            const res = await fetch(`${API_BASE}/topup/catalog/operators?page=1&limit=1`, {
+                headers: mktAuthHeaders()
+            });
+            if (!res.ok) return null;
+            const data = await res.json();
+            const list = Array.isArray(data.categories) ? data.categories : [];
+            return list.find((c) => slugifyMarketplaceName(c.name) === slug) || null;
+        }
+
+        async function initMarketplaceCategoryRoute(slug) {
+            document.documentElement.dataset.nexshopRoute = "marketplace-category";
+            document.body.classList.add("nexshop-marketplace-route");
+            document.querySelector(".mkt-hero")?.classList.add("route-home-hidden");
+            document.querySelector(".mkt-quick-panel")?.classList.add("route-home-hidden");
+            document.querySelector(".mkt-trust-panel")?.classList.add("route-home-hidden");
+            setMarketplaceRouteStatus("loading");
+            try {
+                const category = await resolveCategorySlug(slug);
+                if (!category) throw new Error("Layanan tidak ditemukan.");
+                activeCategory = category.name;
+                setMarketplaceRouteStatus("ready");
+                renderCategoryChips();
+                renderDiscoveryContext();
+                syncLauncherState();
+                await loadCatalogPage(true);
+                hideAppLoader();
+            } catch (error) {
+                console.error("initMarketplaceCategoryRoute:", error);
+                setMarketplaceRouteStatus("error", error.message);
+                hideAppLoader();
+            }
+        }
+
         function slugifyMarketplaceName(name) {
             return String(name || "")
                 .normalize("NFKD")
@@ -1125,14 +1197,28 @@
 
             wrap.querySelectorAll(".cat-btn").forEach((btn) => {
                 btn.addEventListener("click", () => {
-                    activeCategory = btn.dataset.cat;
-                    renderCategoryChips();
-                    renderDiscoveryContext();
-                    // Ganti kategori = query baru ke server, mulai dari
-                    // halaman 1. Bukan sekadar menyembunyikan kartu yang
-                    // sudah dimuat -- kategori ini bisa punya operator yang
-                    // belum pernah terkirim ke browser.
-                    loadCatalogPage(true);
+                    const value = btn.dataset.cat || "";
+                    const currentSlug = getMarketplaceRouteSlug();
+
+                    // "Semua Layanan" = kembali ke launcher di /marketplace.
+                    if (!value) {
+                        if (currentSlug) {
+                            window.location.assign("/marketplace");
+                            return;
+                        }
+                        activeCategory = "";
+                        renderCategoryChips();
+                        renderDiscoveryContext();
+                        syncLauncherState();
+                        loadCatalogPage(true);
+                        return;
+                    }
+
+                    // Satu layanan = satu halaman yang bisa dibagikan/di-bookmark,
+                    // bukan filter di tempat. Karena itu pindah ke slug-nya.
+                    const slug = slugifyMarketplaceName(value);
+                    if (currentSlug === slug) return;
+                    navigateToMarketplaceSlug(value);
                 });
             });
         }
@@ -2456,12 +2542,18 @@
         }
 
         function resetMarketplaceDiscovery() {
+            // Dari halaman layanan, "tampilkan semua" berarti kembali ke launcher.
+            if (getMarketplaceRouteSlug()) {
+                window.location.assign("/marketplace");
+                return;
+            }
             activeCategory = "";
             searchQuery = "";
             if (mktSearchInput) mktSearchInput.value = "";
             if (mktNavSearchInput) mktNavSearchInput.value = "";
             renderCategoryChips();
             renderDiscoveryContext();
+            syncLauncherState();
             loadCatalogPage(true);
             mktSearchInput?.focus();
         }
@@ -2479,6 +2571,7 @@
             if (sumber !== mktSearchInput && mktSearchInput) mktSearchInput.value = value;
             if (sumber !== mktNavSearchInput && mktNavSearchInput) mktNavSearchInput.value = value;
             renderDiscoveryContext();
+            syncLauncherState();
 
             // Debounce: tanpa ini setiap ketukan huruf memicu satu request.
             clearTimeout(searchDebounce);
@@ -2491,6 +2584,7 @@
             searchQuery = value;
             if (sumber !== mktSearchInput && mktSearchInput) mktSearchInput.value = value;
             if (sumber !== mktNavSearchInput && mktNavSearchInput) mktNavSearchInput.value = value;
+            syncLauncherState();
             loadCatalogPage(true);
         }
 
@@ -3363,6 +3457,15 @@
             const slug = getMarketplaceRouteSlug();
             if (!slug) {
                 await loadCatalog();
+                syncLauncherState();
+                return;
+            }
+            // Satu slug bisa berarti layanan (kategori) atau provider. Layanan
+            // dicek lebih dulu karena launcher mengarah ke sana; kalau tidak
+            // cocok, baru diperlakukan sebagai provider.
+            const category = await resolveCategorySlug(slug).catch(() => null);
+            if (category) {
+                await initMarketplaceCategoryRoute(slug);
                 return;
             }
             await initMarketplaceOperatorRoute(slug);
