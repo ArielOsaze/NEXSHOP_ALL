@@ -237,7 +237,7 @@ body {
 }
 
 .mkt-hero-copy {
-    max-width: 52rem;
+    max-width: 60rem;
 }
 
 .mkt-hero-kicker {
@@ -250,11 +250,13 @@ body {
 }
 
 .mkt-hero h1 {
-    max-width: 24ch;
+    max-width: 26ch;
     margin: 0;
     color: var(--nx-ink-now);
     font-family: var(--nx-font-display);
-    font-size: clamp(1.75rem, 3.4vw, 3rem);
+    /* Referensi memakai judul sebagai elemen display terbesar di halaman;
+       ukuran itu juga sumber area aksen terbesar. */
+    font-size: clamp(1.75rem, 4.6vw, 3.75rem);
     font-style: normal;
     font-weight: 800;
     letter-spacing: -0.045em;
