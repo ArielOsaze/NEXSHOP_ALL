@@ -177,11 +177,13 @@ function check(condition, label, detail = "") {
             );
         }
 
-        // Judul seksi harus satu tingkat: satu warna, satu perlakuan huruf.
+        // Judul seksi harus satu tingkat: satu warna, satu ukuran, satu perlakuan huruf.
         const titleColours = [...new Set(metrics.titles.map(title => title.colour))];
         const titleTransforms = [...new Set(metrics.titles.map(title => title.transform))];
+        const titleSizes = [...new Set(metrics.titles.map(title => title.size))];
         check(titleColours.length === 1, `${testCase.name}: judul seksi satu warna`, titleColours.join(" / "));
         check(titleTransforms.length === 1, `${testCase.name}: judul seksi satu perlakuan huruf`, titleTransforms.join(" / "));
+        check(titleSizes.length === 1, `${testCase.name}: judul seksi satu ukuran`, titleSizes.join(" / "));
 
         // Tidak boleh ada teks yang dipotong.
         check(metrics.clipped.length === 0, `${testCase.name}: tidak ada teks terpotong`, metrics.clipped.join(", "));
