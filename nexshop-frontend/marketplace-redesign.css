@@ -626,8 +626,10 @@ body {
     margin-left: auto;
     padding: 0 var(--nx-space-xs);
     border-radius: var(--nx-radius-sm);
-    background: var(--nx-tint-now);
-    color: var(--nx-accent);
+    /* Diukur 3.2:1 saat memakai tint+accent; angka kecil perlu >=4.5:1,
+       jadi badge ini memakai pasangan teks-yang-sama-dengan-tema-dasar. */
+    background: var(--nx-raised-2-now);
+    color: var(--nx-ink-soft-now);
     font-size: 0.6875rem;
     font-weight: 700;
 }

@@ -60,7 +60,7 @@
     <link rel="stylesheet" href="/marketplace-theme.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-blue-1">
-    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-blue-1">
+    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-light-1">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -3632,8 +3632,10 @@
                 //   Memuat ulang membuat tema diterapkan SEBELUM halaman
                 //   dirender (theme-init.js berjalan di head), jadi hasilnya
                 //   benar dan tanpa kedipan.
-                try { localStorage.setItem("nexshop-public-theme", next); } catch (error) { /* diabaikan */ }
-                try { document.cookie = "nexshop_user_theme=" + next + "; path=/; max-age=31536000; SameSite=Lax"; } catch (error) { /* diabaikan */ }
+                // Kunci marketplace sendiri. Cookie situs TIDAK ditulis dari
+                // sini: itu milik halaman topup, dan menulisnya membuat tema
+                // marketplace bocor ke halaman lain (dan sebaliknya).
+                try { localStorage.setItem("nexshop-marketplace-theme", next); } catch (error) { /* diabaikan */ }
 
                 // Umpan balik langsung: ikon berubah sebelum halaman berganti.
                 applyMarketplaceTheme(next);
