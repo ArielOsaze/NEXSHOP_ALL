@@ -3567,10 +3567,11 @@
         // ===========================================================
         // GANTI TEMA
         //
-        // Kunci penyimpanannya SAMA dengan yang dipakai theme-init.js
-        // ("nexshop-public-theme"), supaya pilihan di sini ikut terbawa ke
-        // halaman publik lain dan sebaliknya. Memakai kunci sendiri akan
-        // membuat marketplace punya tema yang berbeda dari sisa situs.
+        // Kunci penyimpanannya SENDIRI ("nexshop-marketplace-theme"), berbeda
+        // dari sisa situs. Sebelumnya kuncinya sama, dan karena seluruh situs
+        // default-nya gelap, hampir semua pengunjung membawa preferensi gelap
+        // dari halaman topup -- marketplace jadi selalu tampil gelap dan tema
+        // terangnya tidak pernah terlihat.
         //
         // Kelas `dark` pada <html> ikut diperbarui karena theme-init.js
         // menambahkannya untuk mode gelap; kalau tidak disamakan, komponen
@@ -3605,7 +3606,9 @@
             // default-nya terang, dan pilihan user tetap dihormati.
             let stored = "light";
             try {
-                stored = localStorage.getItem("nexshop-public-theme")
+                // theme-init.js sudah menerapkan tema sebelum halaman dirender
+                // (atribut data-theme di <html>), jadi itu yang jadi acuan.
+                stored = localStorage.getItem("nexshop-marketplace-theme")
                     || document.documentElement.getAttribute("data-theme")
                     || "light";
             } catch (error) {
