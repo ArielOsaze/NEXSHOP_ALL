@@ -24,21 +24,20 @@
     try {
         const path = (location && location.pathname) ? location.pathname : "";
         const isAdmin = path.includes("/admin/") || path.startsWith("/admin");
-        // Marketplace punya identitas TERANG sendiri (kertas terang + biru),
-        // berbeda dari halaman lain yang gelap. Karena itu ia memakai KUNCI
-        // SENDIRI: kalau ikut kunci situs, hampir semua pengunjung membawa
-        // preferensi gelap dari halaman topup dan marketplace selalu tampil
-        // gelap -- persis yang membuat tema terangnya tidak pernah terlihat.
+        // Marketplace memakai tema TERANG SAJA dan tidak punya pilihan tema.
+        // Jadi ia tidak membaca preferensi apa pun: tidak dari kunci situs
+        // (halaman lain default-nya gelap, dan itu pernah memaksa marketplace
+        // ikut gelap) dan tidak dari kunci sendiri (pilihannya sudah dihapus).
         const isMarketplace = path.startsWith("/marketplace");
-        const key = isAdmin ? "nexshop-admin-theme"
-            : isMarketplace ? "nexshop-marketplace-theme"
-            : "nexshop-public-theme";
+        if (isMarketplace) {
+            apply("light", false);
+            return;
+        }
+
+        const key = isAdmin ? "nexshop-admin-theme" : "nexshop-public-theme";
         const storedTheme = localStorage.getItem(key);
-        const cookieTheme = (!isAdmin && !isMarketplace) ? readCookie("nexshop_user_theme") : null;
-        const fallback = isMarketplace ? "light" : "dark";
-        const theme = (storedTheme || cookieTheme) === "dark" ? "dark"
-            : (storedTheme || cookieTheme) === "light" ? "light"
-            : fallback;
+        const cookieTheme = !isAdmin ? readCookie("nexshop_user_theme") : null;
+        const theme = (storedTheme || cookieTheme) === "light" ? "light" : "dark";
         apply(theme, isAdmin);
     } catch {
         apply("dark", true);

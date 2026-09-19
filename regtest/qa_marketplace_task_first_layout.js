@@ -25,7 +25,7 @@ const CASES = [
 ];
 
 const TARGETS = [
-    ".mkt-nav-back", ".mkt-theme-toggle", ".mkt-nav-toggle", ".mkt-search-btn",
+    ".mkt-nav-back", ".mkt-nav-toggle", ".mkt-search-btn",
     ".mkt-utility-links a", ".mkt-utility-links button",
     ".cat-btn", ".market-card", ".mkt-support-btn", ".mkt-rail-reset"
 ];

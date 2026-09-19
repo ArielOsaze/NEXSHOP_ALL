@@ -45,41 +45,43 @@ const lumOf = async page => page.evaluate(() => {
         await page.close();
     }
 
-    // 2. Choosing dark inside the marketplace must be remembered.
+    // 2. There is no theme choice at all: nothing can make it dark.
     {
         const page = await browser.newPage();
         await page.setViewport({ width: 1440, height: 1000 });
         await page.evaluateOnNewDocument(() => {
-            try { localStorage.setItem("nexshop-marketplace-theme", "dark"); } catch { /* ignore */ }
+            // Every key a user might carry, plus the old marketplace key.
+            document.cookie = "nexshop_user_theme=dark; Path=/; Max-Age=2592000";
+            try {
+                localStorage.setItem("nexshop-public-theme", "dark");
+                localStorage.setItem("nexshop-marketplace-theme", "dark");
+                localStorage.setItem("theme", "dark");
+            } catch { /* ignore */ }
         });
         await page.goto(BASE, { waitUntil: "networkidle2", timeout: 90000 });
         await page.waitForSelector(".cat-btn", { timeout: 30000 });
         await new Promise(r => setTimeout(r, 900));
         const d = await lumOf(page);
-        check(d.theme === "dark" && d.lum < 90, "pilihan gelap pengguna dihormati", `theme=${d.theme} luminance ${d.lum}`);
+        check(d.theme === "light" && d.lum > 200, "tanpa pilihan tema: tetap terang walau semua kunci berisi dark",
+            `theme=${d.theme} luminance ${d.lum}`);
+        const hasToggle = await page.evaluate(() => Boolean(document.querySelector("#mktThemeToggle")));
+        check(!hasToggle, "tombol ganti tema sudah tidak ada di halaman", `mktThemeToggle=${hasToggle}`);
         await page.close();
     }
 
-    // 3. The marketplace must not write the site-wide theme key.
+    // 3. The marketplace must not write any site-wide theme key.
     {
         const page = await browser.newPage();
         await page.setViewport({ width: 1440, height: 1000 });
         await page.goto(BASE, { waitUntil: "networkidle2", timeout: 90000 });
         await page.waitForSelector(".cat-btn", { timeout: 30000 });
         await new Promise(r => setTimeout(r, 900));
-        const before = await page.evaluate(() => {
-            try { return localStorage.getItem("nexshop-public-theme"); } catch { return "blocked"; }
-        });
-        // Toggle the theme the way a user would, then read the keys back.
-        await page.click("#mktThemeToggle");
-        await page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
-        await new Promise(r => setTimeout(r, 1200));
-        const after = await page.evaluate(() => ({
+        const keys = await page.evaluate(() => ({
             site: (() => { try { return localStorage.getItem("nexshop-public-theme"); } catch { return "blocked"; } })(),
             market: (() => { try { return localStorage.getItem("nexshop-marketplace-theme"); } catch { return "blocked"; } })()
         }));
-        check(after.site === before, "marketplace tidak menulis kunci tema situs", `sebelum=${before} sesudah=${after.site}`);
-        check(after.market === "dark" || after.market === "light", "marketplace menulis kunci temanya sendiri", String(after.market));
+        check(keys.site === null && keys.market === null,
+            "marketplace tidak menyimpan preferensi tema apa pun", `site=${keys.site} market=${keys.market}`);
         await page.close();
     }
 

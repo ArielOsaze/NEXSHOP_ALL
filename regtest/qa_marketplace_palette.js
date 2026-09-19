@@ -8,7 +8,8 @@
  * marketplace must NOT look like topup, so this contract fails if:
  *   - the marketplace accent leaves the blue band (hue 235-275), or
  *   - the marketplace accent hue comes within 25deg of the topup accent, or
- *   - the default marketplace surface is dark.
+ *   - the marketplace surface is ever dark (it is light-only by design), or
+ *   - a stored dark preference from the rest of the site can darken it.
  *
  * Colour reading note: Chrome returns computed colours in their authored
  * notation (oklch here), so every colour is painted into a canvas and read
@@ -74,18 +75,21 @@ function check(condition, label, detail = "") {
         await page.close();
     }
 
-    for (const theme of ["dark", "light"]) {
-        // "dark" di sini berarti tema gelap dipilih eksplisit, bukan default.
+    // Marketplace sekarang TERANG SAJA: tidak ada pilihan tema, jadi hanya ada
+    // satu permukaan yang perlu diperiksa. Semua kunci tema yang mungkin
+    // dibawa pengunjung diisi "dark" -- kalau ada satu saja yang bocor masuk,
+    // halaman ini akan tampil gelap dan kontrak di bawah gagal.
+    {
+        const theme = "light";
         const page = await browser.newPage();
         await page.setViewport({ width: 1440, height: 1000 });
-        await page.evaluateOnNewDocument(value => {
+        await page.evaluateOnNewDocument(() => {
             try {
-                localStorage.setItem("nexshop-marketplace-theme", value);
-                // Kunci situs sengaja diisi NILAI BERLAWANAN: marketplace harus
-                // mengabaikannya, dan itu yang membuktikan identitasnya terpisah.
-                localStorage.setItem("nexshop-public-theme", value === "dark" ? "light" : "dark");
+                localStorage.setItem("nexshop-public-theme", "dark");
+                localStorage.setItem("nexshop-marketplace-theme", "dark");
+                document.cookie = "nexshop_user_theme=dark; Path=/; Max-Age=2592000";
             } catch { /* ignore */ }
-        }, theme);
+        });
         await page.goto(BASE_URL, { waitUntil: "networkidle2", timeout: 90000 });
         await new Promise(resolve => setTimeout(resolve, 700));
 
@@ -176,7 +180,7 @@ function check(condition, label, detail = "") {
             };
         });
 
-        check(data.theme === theme, `${theme}: tema aktif`, data.theme);
+        check(data.theme === "light", "light: tema terang aktif walau tersimpan preferensi gelap", data.theme);
 
         check(
             data.accentHue !== null && data.accentHue >= BLUE_MIN && data.accentHue <= BLUE_MAX,
@@ -226,16 +230,14 @@ function check(condition, label, detail = "") {
             `hue ${data.activeChipHue}deg (selisih ${chipHueGap}deg dari aksen), sat ${(data.activeChipSat * 100).toFixed(0)}% rgb(${data.activeChipRgb})`
         );
 
-        if (theme === "dark") {
-            check(data.pageLum < 70, "dark: permukaan gelap tetap benar saat dipilih", `luminance ${data.pageLum} rgb(${data.pageRgb})`);
-            check(
-                data.bodyBeforeBg !== "rgba(0, 0, 0, 0)" && data.bodyBeforeBg !== "transparent",
-                "dark: cahaya cyan latar aktif",
-                data.bodyBeforeBg
-            );
-        } else {
-            check(data.pageLum > 200, "light: kertas terang tetap terang", `luminance ${data.pageLum} rgb(${data.pageRgb})`);
-        }
+        check(data.pageLum > 200, "light: kertas terang tetap terang", `luminance ${data.pageLum} rgb(${data.pageRgb})`);
+
+        // Sisa lapisan gelap dari tema lama tidak boleh menutupi kertas terang.
+        check(
+            data.bodyBeforeBg === "rgba(0, 0, 0, 0)" || data.bodyBeforeBg === "transparent",
+            "light: tidak ada lapisan gelap sisa menutupi halaman",
+            data.bodyBeforeBg
+        );
 
         console.log(`      accent rgb(${data.accentRgb}) hue=${data.accentHue} chip rgb(${data.activeChipRgb}) sat=${(data.activeChipSat*100).toFixed(0)}% page=rgb(${data.pageRgb})`);
         await page.close();

@@ -59,8 +59,8 @@
     <link rel="stylesheet" href="/style.css?v=20260903-responsive-nav-account-avatar-6">
     <link rel="stylesheet" href="/marketplace-theme.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-promo-top-1">
-    <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-blue-1">
-    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-light-1">
+    <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-lightonly-1">
+    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-lightonly-1">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -180,15 +180,6 @@
                 <span>Harga Reseller</span>
             </span>
 
-            <!-- Tombol ganti tema terang/gelap.
-                 SEBELUMNYA TIDAK ADA. Akibatnya marketplace selalu tampil
-                 gelap walau tema terangnya sudah lama ada di CSS dan bisa
-                 dipilih di halaman lain — jadi pengguna tidak punya cara
-                 apa pun untuk melihatnya. -->
-            <button type="button" class="mkt-theme-toggle" id="mktThemeToggle"
-                aria-label="Ganti tema terang atau gelap" title="Ganti tema">
-                <i class="fa-solid fa-sun" aria-hidden="true"></i>
-            </button>
 
             <a href="/" class="mkt-nav-back" aria-label="Kembali ke toko NexShop">
                 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -3565,88 +3556,37 @@
         }
 
         // ===========================================================
-        // GANTI TEMA
-        //
-        // Kunci penyimpanannya SENDIRI ("nexshop-marketplace-theme"), berbeda
-        // dari sisa situs. Sebelumnya kuncinya sama, dan karena seluruh situs
-        // default-nya gelap, hampir semua pengunjung membawa preferensi gelap
-        // dari halaman topup -- marketplace jadi selalu tampil gelap dan tema
-        // terangnya tidak pernah terlihat.
-        //
-        // Kelas `dark` pada <html> ikut diperbarui karena theme-init.js
-        // menambahkannya untuk mode gelap; kalau tidak disamakan, komponen
-        // yang bergantung pada kelas itu akan tertinggal di tema lama.
         // ===========================================================
-        function applyMarketplaceTheme(theme) {
+        // TEMA MARKETPLACE: TERANG SAJA
+        //
+        // Marketplace memakai tema terang sebagai identitasnya dan tidak
+        // menyediakan pilihan gelap. Sebelumnya ada tombol terang/gelap, tapi
+        // itu bertabrakan dengan tema situs: halaman lain default-nya gelap,
+        // jadi preferensi pengguna dari halaman topup bisa memaksa marketplace
+        // ikut gelap walau niatnya terang.
+        //
+        // Karena tidak ada pilihan lagi, tidak ada yang perlu disimpan dan
+        // tidak ada tombol yang perlu diperbarui. Yang dilakukan di sini hanya
+        // memastikan atribut tema benar walau theme-init.js atau sisa kode lain
+        // sempat menetapkan nilai lain.
+        // ===========================================================
+        function lockMarketplaceTheme() {
             const root = document.documentElement;
-            const isDark = theme !== "light";
+            root.setAttribute("data-theme", "light");
+            root.dataset.theme = "light";
+            root.classList.remove("dark");
 
-            root.setAttribute("data-theme", isDark ? "dark" : "light");
-            root.dataset.theme = isDark ? "dark" : "light";
-            root.classList.toggle("dark", isDark);
-
-            // Ikon menunjukkan tema yang akan DIPILIH saat diklik, bukan tema
-            // yang sedang aktif — itu yang diharapkan orang dari tombol.
-            const icon = document.querySelector("#mktThemeToggle i");
-            if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
-
-            const button = document.getElementById("mktThemeToggle");
-            if (button) {
-                button.setAttribute("aria-pressed", isDark ? "false" : "true");
-                button.title = isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap";
-            }
-        }
-
-        function initMarketplaceTheme() {
-            const button = document.getElementById("mktThemeToggle");
-            if (!button) return;
-
-            // Marketplace punya identitas TERANG sendiri (kertas terang +
-            // biru), berbeda dari halaman topup yang gelap + cyan. Karena itu
-            // default-nya terang, dan pilihan user tetap dihormati.
-            let stored = "light";
+            // Sisa preferensi dari versi yang punya tombol tema dibersihkan
+            // supaya tidak ada nilai lama yang tertinggal dan membingungkan.
             try {
-                // theme-init.js sudah menerapkan tema sebelum halaman dirender
-                // (atribut data-theme di <html>), jadi itu yang jadi acuan.
-                stored = localStorage.getItem("nexshop-marketplace-theme")
-                    || document.documentElement.getAttribute("data-theme")
-                    || "light";
+                localStorage.removeItem("nexshop-marketplace-theme");
             } catch (error) {
-                stored = document.documentElement.getAttribute("data-theme") || "light";
+                // Storage bisa diblokir; tema sudah dipaksa terang di atas.
             }
-            applyMarketplaceTheme(stored);
-
-            button.addEventListener("click", () => {
-                const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-
-                // Pilihan disimpan DULU, baru halaman dimuat ulang.
-                //
-                // KENAPA DIMUAT ULANG, BUKAN DIGANTI LANGSUNG
-                //   Menukar atribut tema pada halaman yang sudah jalan TIDAK
-                //   mengubah warna latar. Sudah dibuktikan di browser:
-                //     dimuat langsung dengan tema terang -> body #F8FAFC (benar)
-                //     ditukar saat halaman jalan ......... -> body tetap #090B0F
-                //   Penyebabnya `body::before` di style.css: lapisan dekoratif
-                //   position:fixed dengan z-index -1 yang menutupi seluruh
-                //   halaman. Token --bg-void-nya berubah benar, tapi lapisan itu
-                //   tidak dihitung ulang saat atribut berubah di elemen yang
-                //   sama, sehingga warna lamanya tertinggal menutupi latar baru.
-                //
-                //   Memuat ulang membuat tema diterapkan SEBELUM halaman
-                //   dirender (theme-init.js berjalan di head), jadi hasilnya
-                //   benar dan tanpa kedipan.
-                // Kunci marketplace sendiri. Cookie situs TIDAK ditulis dari
-                // sini: itu milik halaman topup, dan menulisnya membuat tema
-                // marketplace bocor ke halaman lain (dan sebaliknya).
-                try { localStorage.setItem("nexshop-marketplace-theme", next); } catch (error) { /* diabaikan */ }
-
-                // Umpan balik langsung: ikon berubah sebelum halaman berganti.
-                applyMarketplaceTheme(next);
-                window.location.reload();
-            });
         }
 
-        document.addEventListener("DOMContentLoaded", initMarketplaceTheme);
+        lockMarketplaceTheme();
+        document.addEventListener("DOMContentLoaded", lockMarketplaceTheme);
         document.addEventListener("DOMContentLoaded", loadMarketplacePromos);
         document.addEventListener("DOMContentLoaded", loadMarketplaceCurrentUser);
         document.addEventListener("DOMContentLoaded", initMarketplacePage);
