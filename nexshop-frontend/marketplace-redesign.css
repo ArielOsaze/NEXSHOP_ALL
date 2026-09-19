@@ -305,6 +305,15 @@ body {
     letter-spacing: -0.025em;
 }
 
+/* Tema dasar menata judul panel ini lewat .mkt-quick-panel-head h2 (0,2,1),
+   jadi warnanya tidak ikut token dan berbeda tipis dari judul seksi lain.
+   Samakan supaya ketiga judul seksi memakai satu sumber warna. */
+.mkt-quick-panel-head h2.mkt-panel-kicker {
+    color: var(--nx-ink-now);
+    font-size: 1.125rem;
+    font-weight: 800;
+}
+
 .mkt-quick-panel-head > div > p {
     margin: var(--nx-space-2xs) 0 0;
     color: var(--nx-muted-now);

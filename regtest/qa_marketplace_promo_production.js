@@ -24,6 +24,9 @@ const puppeteer = require(path.join(__dirname, "..", "nexshop-backend", "node_mo
 const chrome = [
     "C:/Program Files/Google/Chrome/Application/chrome.exe",
     "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
 ].find(fs.existsSync);
 
 let passed = 0, failed = 0;
