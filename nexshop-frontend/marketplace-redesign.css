@@ -41,21 +41,16 @@ body {
     display: none;
 }
 
-/* Cahaya cyan lembut pada permukaan gelap. Di tema terang dimatikan supaya
-   kertas tetap bersih. */
-:root[data-theme="dark"] body::before,
-:root:not([data-theme="light"]) body::before {
-    background-color: var(--nx-page-now);
-    background-image:
-        radial-gradient(ellipse 90% 55% at 50% -12%, var(--nx-glow-strong), transparent 68%),
-        radial-gradient(ellipse 58% 38% at 100% 48%, var(--nx-glow), transparent 74%),
-        radial-gradient(ellipse 54% 34% at 0% 88%, var(--nx-glow-soft), transparent 74%);
-}
-
-:root[data-theme="light"] body::before {
+/* Kertas bersih tanpa cahaya latar.
+   Dulu ada aturan tema gelap plus fallback `:not([data-theme="light"])` yang
+   bernilai gelap. Fallback itu berbahaya: kalau atribut tema belum terpasang,
+   halaman justru tertutup lapisan gelap. Sekarang hanya ada satu aturan, dan
+   nilainya terang, jadi hasilnya benar dalam semua keadaan. */
+body::before {
     background-color: var(--nx-page-now);
     background-image: none;
 }
+
 
 /* N12-inspired task bar: one real navigation row, no duplicate search field. */
 .mkt-nav {

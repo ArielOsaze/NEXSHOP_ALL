@@ -1,4 +1,4 @@
-/* NexShop Marketplace tokens — IDENTITAS SENDIRI, BERBEDA DARI TOPUP.
+/* NexShop Marketplace tokens — IDENTITAS SENDIRI, TERANG SAJA.
  *
  * KENAPA FILE INI ADA
  *   Sebelumnya marketplace memakai cyan yang sama dengan halaman topup
@@ -13,11 +13,18 @@
  *   Jadi marketplace = terang + biru. Topup = gelap + cyan. Dua identitas
  *   yang berbeda, bukan variasi satu sama lain.
  *
+ * TERANG SAJA
+ *   Marketplace tidak punya pilihan tema lagi, jadi TIDAK ADA satu pun
+ *   selector tema gelap di file ini. Dulu ada blok `[data-theme="dark"]`
+ *   dan fallback `:not([data-theme="light"])` yang bernilai gelap; fallback
+ *   itu berbahaya karena kalau atribut tema belum sempat dipasang, halaman
+ *   justru tampil gelap. Sekarang nilai dasarnya sendiri sudah terang,
+ *   sehingga hasilnya benar walau atribut tema tidak pernah dipasang.
+ *
  * ATURAN KONTRA
  *   Satu hue (251) dipakai untuk semua biru; yang berubah hanya terangnya.
- *   - isi tombol  oklch(50.5% ...)  -> label putih 5.8:1
- *   - teks di kertas terang  sama nilainya, jadi aman untuk teks juga
- *   - tema gelap memakai biru terang oklch(72% ...) dengan label gelap
+ *   - isi tombol  oklch(50.5% ...) -> label putih 5.8:1
+ *   - teks di kertas terang sama nilainya, jadi aman untuk teks juga
  */
 
 :root {
@@ -37,22 +44,23 @@
     --nx-accent-tint: oklch(95.5% 0.030 251);
     --nx-accent-ink: oklch(100% 0.001 250);
     --nx-focus: oklch(47% 0.165 251);
-    --nx-success: oklch(45% 0.105 160);
-    --nx-error: oklch(52% 0.18 25);
-
-    /* ---------- permukaan gelap (biru-tint, bukan netral seperti topup) ---------- */
-    --nx-panel: oklch(17.5% 0.030 258);
-    --nx-panel-2: oklch(20.5% 0.036 258);
-    --nx-panel-3: oklch(23.5% 0.032 258);
-    --nx-panel-text: oklch(96.5% 0.008 250);
-    --nx-panel-muted: oklch(76% 0.020 250);
-    --nx-panel-rule: oklch(34% 0.030 255);
-    --nx-panel-tint: oklch(28.5% 0.055 251);
 
     /* cahaya latar, satu nilai dipakai bertingkat */
     --nx-glow-strong: oklch(61.3% 0.177 251 / 0.16);
     --nx-glow: oklch(61.3% 0.177 251 / 0.10);
     --nx-glow-soft: oklch(61.3% 0.177 251 / 0.06);
+
+    /* ---------- alias tema aktif ----------
+       Dipakai luas oleh marketplace-redesign.css. Karena hanya ada satu tema,
+       nilainya langsung menunjuk permukaan terang. */
+    --nx-page-now: var(--nx-paper);
+    --nx-raised-now: var(--nx-paper-raised);
+    --nx-raised-2-now: var(--nx-paper-tint);
+    --nx-ink-now: var(--nx-ink);
+    --nx-ink-soft-now: var(--nx-ink-soft);
+    --nx-muted-now: var(--nx-muted);
+    --nx-rule-now: var(--nx-rule);
+    --nx-tint-now: var(--nx-accent-tint);
 
     --nx-font-display: var(--mkt-font-display, "Plus Jakarta Sans", sans-serif);
     --nx-font-body: var(--mkt-font, "Plus Jakarta Sans", sans-serif);
@@ -69,7 +77,6 @@
     --nx-dur-micro: 120ms;
     --nx-dur-short: 220ms;
     --nx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --nx-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
 /* ==========================================================================
@@ -77,10 +84,13 @@
    marketplace-theme.css memakai token --mkt-* ini di 55+ tempat; menimpanya
    di sini membuat SELURUH halaman marketplace berpindah identitas tanpa
    menyentuh file topup atau file tema dasar itu sendiri.
+
+   CATATAN: marketplace-theme.css juga dipakai halaman reseller, jadi file itu
+   sendiri tidak boleh diubah — penimpaan lewat token inilah yang membuat
+   marketplace berbeda tanpa mengubah halaman reseller.
    ========================================================================== */
 
-/* Tema terang: kertas terang + biru. */
-:root[data-theme="light"] {
+:root {
     --mkt-primary: #0065BE;
     --mkt-primary-soft: #4A9DEB;
     --mkt-primary-strong: #0052A1;
@@ -89,47 +99,4 @@
     --mkt-glow-soft: rgba(0, 101, 190, 0.12);
     --mkt-primary-tint: rgba(0, 101, 190, 0.10);
     --mkt-secondary-tint: rgba(30, 127, 214, 0.10);
-}
-
-/* Tema gelap: tetap identitas biru, tapi tidak sama dengan cyan topup. */
-:root[data-theme="dark"],
-:root:not([data-theme="light"]) {
-    --mkt-primary: #55A9FF;
-    --mkt-primary-soft: #8CC6FF;
-    --mkt-primary-strong: #2E86E0;
-    --mkt-secondary: #6FB4FF;
-    --mkt-glow: rgba(85, 169, 255, 0.28);
-    --mkt-glow-soft: rgba(85, 169, 255, 0.14);
-    --mkt-primary-tint: rgba(85, 169, 255, 0.12);
-    --mkt-secondary-tint: rgba(111, 180, 255, 0.12);
-}
-
-/* Alias tema aktif. */
-:root[data-theme="dark"],
-:root:not([data-theme="light"]) {
-    --nx-accent: oklch(72% 0.150 251);
-    --nx-accent-deep: oklch(64% 0.155 251);
-    --nx-accent-tint: oklch(28.5% 0.055 251);
-    --nx-accent-ink: oklch(17.5% 0.030 258);
-    --nx-focus: oklch(76% 0.145 251);
-
-    --nx-page-now: var(--nx-panel);
-    --nx-raised-now: var(--nx-panel-2);
-    --nx-raised-2-now: var(--nx-panel-3);
-    --nx-ink-now: var(--nx-panel-text);
-    --nx-ink-soft-now: var(--nx-panel-muted);
-    --nx-muted-now: var(--nx-panel-muted);
-    --nx-rule-now: var(--nx-panel-rule);
-    --nx-tint-now: var(--nx-panel-tint);
-}
-
-:root[data-theme="light"] {
-    --nx-page-now: var(--nx-paper);
-    --nx-raised-now: var(--nx-paper-raised);
-    --nx-raised-2-now: var(--nx-paper-tint);
-    --nx-ink-now: var(--nx-ink);
-    --nx-ink-soft-now: var(--nx-ink-soft);
-    --nx-muted-now: var(--nx-muted);
-    --nx-rule-now: var(--nx-rule);
-    --nx-tint-now: var(--nx-accent-tint);
 }

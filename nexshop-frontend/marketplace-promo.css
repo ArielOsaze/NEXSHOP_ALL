@@ -34,12 +34,16 @@
    jadi teks putih selalu bertemu warna paling terang lebih dulu — itulah
    yang diukur di atas. */
 .mktp-list {
-    /* mode gelap = bawaan marketplace */
-    --mktp-primary-a: #0E7490;  --mktp-primary-b: #155E75;
-    --mktp-amber-a:   #B45309;  --mktp-amber-b:   #92400E;
-    --mktp-emerald-a: #047857;  --mktp-emerald-b: #065F46;
-    --mktp-rose-a:    #BE123C;  --mktp-rose-b:    #9F1239;
-    --mktp-indigo-a:  #4338CA;  --mktp-indigo-b:  #3730A3;
+    /* Nilai gelap dari hue yang sama, dipilih supaya teks putih di atasnya
+       tetap lulus AA di kertas terang (diukur ~5.4:1). Dulu ada dua set nilai
+       yang dipilih lewat atribut tema; sekarang marketplace terang saja, jadi
+       hanya set ini yang ada dan tidak ada selector tema yang bisa gagal
+       cocok seperti `prefers-color-scheme` dulu. */
+    --mktp-primary-a: #0E7490;  --mktp-primary-b: #0C6478;
+    --mktp-amber-a:   #A85A08;  --mktp-amber-b:   #8A4A06;
+    --mktp-emerald-a: #047857;  --mktp-emerald-b: #056348;
+    --mktp-rose-a:    #BE123C;  --mktp-rose-b:    #A11034;
+    --mktp-indigo-a:  #4338CA;  --mktp-indigo-b:  #3A31AC;
 
     /* warna teks DI DALAM badge putih — versi gelap dari hue yang sama */
     --mktp-primary-ink: #0E7490;
@@ -49,21 +53,7 @@
     --mktp-indigo-ink:  #4338CA;
 }
 
-/* Tema terang.
-   CATATAN PENTING: sebelumnya blok ini memakai
-   `@media (prefers-color-scheme: light)`, dan itu TIDAK PERNAH aktif —
-   marketplace memilih tema lewat atribut `data-theme` di <html> (tombol
-   tema sendiri), bukan lewat preferensi sistem. Akibatnya di tema terang
-   kartu promo tetap memakai gradien gelap versi lama, dan teks putih di
-   atas kertas putih terbaca 1.01:1 alias praktis tidak terlihat.
-   Sekarang selectornya mengikuti tema halaman yang sebenarnya. */
-:root[data-theme="light"] .mktp-list {
-    --mktp-primary-a: #0E7490;  --mktp-primary-b: #0C6478;
-    --mktp-amber-a:   #A85A08;  --mktp-amber-b:   #8A4A06;
-    --mktp-emerald-a: #047857;  --mktp-emerald-b: #056348;
-    --mktp-rose-a:    #BE123C;  --mktp-rose-b:    #A11034;
-    --mktp-indigo-a:  #4338CA;  --mktp-indigo-b:  #3A31AC;
-}
+
 
 /* Tiga kolom berjajar. Bertumpuk, kartu ketiga jatuh di bawah lipatan layar. */
 .mktp-list {
