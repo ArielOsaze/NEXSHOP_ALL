@@ -392,6 +392,12 @@ body::before {
     border-radius: 0;
     background: transparent;
     box-shadow: none;
+    /* Blur kaca dimatikan karena latarnya sudah transparan: blur tanpa isi
+       tidak menghasilkan efek apa pun, tapi memaksa browser membuat lapisan
+       komposit terpisah -- kerja sia-sia yang bisa membuat tepi teks terlihat
+       lebih lembut. Marketplace bergaya kertas rata, bukan kaca. */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 .mkt-rail-head {
