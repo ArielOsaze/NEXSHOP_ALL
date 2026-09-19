@@ -550,6 +550,59 @@ body {
     transition: none;
 }
 
+/* Satu keluarga warna, seperti referensi: hanya cyan.
+   Tema dasar memberi tiap kategori "tone" sendiri (indigo, pink, amber,
+   hijau, ...), dan itu membuat halaman terbaca berwarna-warni alih-alih
+   satu aksen yang tegas. Semua tone dikunci ke aksen cyan. */
+.cat-btn-icon[data-tone],
+.cat-btn-icon[data-tone="wallet"],
+.cat-btn-icon[data-tone="etoll"],
+.cat-btn-icon[data-tone="pulsa"],
+.cat-btn-icon[data-tone="data"],
+.cat-btn-icon[data-tone="pln"],
+.cat-btn-icon[data-tone="tagihan"],
+.cat-btn-icon[data-tone="voucher"],
+.cat-btn-icon[data-tone="game"],
+.cat-btn-icon[data-tone="hiburan"],
+.cat-btn-icon[data-tone="transfer"],
+.cat-btn-icon[data-tone="card"] {
+    background: transparent;
+    color: var(--nx-accent);
+    animation: none;
+}
+
+/* Ikon di dalam kartu layanan populer ikut satu keluarga warna juga;
+   tema dasar mewarnainya hijau/cyan bergantian lewat :nth-child. */
+.mkt-banking-action-icon,
+.mkt-banking-action:nth-child(2) .mkt-banking-action-icon,
+.mkt-banking-action:nth-child(3) .mkt-banking-action-icon,
+.mkt-banking-action:nth-child(4) .mkt-banking-action-icon {
+    background: var(--nx-tint-now);
+    color: var(--nx-accent);
+}
+
+/* Chip aktif: diisi penuh aksen, bukan hanya bergaris tepi. */
+.cat-btn.active {
+    border-color: var(--nx-accent);
+    background: var(--nx-accent);
+    color: var(--nx-accent-ink);
+}
+
+.cat-btn.active .cat-btn-icon,
+.cat-btn.active .cat-btn-icon[data-tone] {
+    color: var(--nx-accent-ink);
+}
+
+.cat-btn:hover {
+    border-color: var(--nx-accent);
+    color: var(--nx-accent);
+}
+
+.cat-btn:hover .cat-btn-icon,
+.cat-btn:hover .cat-btn-icon[data-tone] {
+    color: var(--nx-accent);
+}
+
 .cat-btn:hover .cat-btn-icon { transform: none; }
 .cat-btn-count { display: none; }
 
