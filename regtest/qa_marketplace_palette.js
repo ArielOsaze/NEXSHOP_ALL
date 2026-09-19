@@ -7,6 +7,11 @@
  *
  * A "blue" accent (hue ~246deg) is what made the page look unlike the
  * reference, so this test fails if the accent hue leaves the cyan band.
+ *
+ * Colour reading note: Chrome returns computed colours in their authored
+ * notation (here oklch), so parsing strings is unreliable. Every colour is
+ * therefore painted into a 1x1 canvas and read back as true sRGB pixels.
+ *
  * Usage on VPS: node regtest/qa_marketplace_palette.js
  */
 const fs = require("fs");
@@ -44,91 +49,107 @@ function check(condition, label, detail = "") {
         await new Promise(resolve => setTimeout(resolve, 700));
 
         const data = await page.evaluate(() => {
-            const toRgb = value => {
-                const canvas = document.createElement("canvas");
-                const ctx = canvas.getContext("2d");
-                ctx.fillStyle = "#000000";
+            const canvas = document.createElement("canvas");
+            canvas.width = 1;
+            canvas.height = 1;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+            // Paint the colour and read the real pixel back.
+            const pixelOf = value => {
+                ctx.clearRect(0, 0, 1, 1);
                 ctx.fillStyle = value;
-                const hex = ctx.fillStyle;
-                return [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16));
+                ctx.fillRect(0, 0, 1, 1);
+                const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+                return [r, g, b];
             };
             const hueOf = rgb => {
                 const [r, g, b] = rgb.map(v => v / 255);
                 const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-                if (d === 0) return 0;
+                if (d === 0) return null;
                 let h;
                 if (max === r) h = ((g - b) / d) % 6;
                 else if (max === g) h = (b - r) / d + 2;
                 else h = (r - g) / d + 4;
-                return (h * 60 + 360) % 360;
+                return Math.round((h * 60 + 360) % 360);
             };
-            const root = getComputedStyle(document.documentElement);
-            const accent = root.getPropertyValue("--nx-accent").trim();
-            const accentRgb = toRgb(accent);
+            const lumOf = rgb => {
+                const chan = rgb.map(v => {
+                    const c = v / 255;
+                    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+                });
+                // Skala 0-255 supaya ambang di bawah bisa dibaca langsung.
+                return Math.round((0.2126 * chan[0] + 0.7152 * chan[1] + 0.0722 * chan[2]) * 255);
+            };
 
-            // Real elements, not just tokens: the search button and active chip.
+            const root = getComputedStyle(document.documentElement);
+            const accentRaw = root.getPropertyValue("--nx-accent").trim();
+            const accentRgb = pixelOf(accentRaw);
+
             const searchBtn = document.querySelector(".mkt-search-btn");
+            const searchBtnRaw = searchBtn ? getComputedStyle(searchBtn).backgroundColor : null;
+            const searchBtnRgb = searchBtnRaw ? pixelOf(searchBtnRaw) : null;
+
             const activeChip = document.querySelector(".cat-btn.active");
-            const pageBg = getComputedStyle(document.querySelector(".marketplace-page")).backgroundColor;
-            const panel = document.querySelector(".mkt-hero");
-            const bodyBefore = getComputedStyle(document.body, "::before");
+            const activeChipRaw = activeChip ? getComputedStyle(activeChip).color : null;
+            const activeChipRgb = activeChipRaw ? pixelOf(activeChipRaw) : null;
+
+            const pageRaw = getComputedStyle(document.querySelector(".marketplace-page")).backgroundColor;
+            const pageRgb = pixelOf(pageRaw);
+
+            const nav = document.querySelector(".mkt-nav");
+            const navRaw = nav ? getComputedStyle(nav).backgroundColor : null;
 
             return {
                 theme: document.documentElement.dataset.theme,
-                accentToken: accent,
+                accentRaw,
                 accentRgb,
-                accentHue: Math.round(hueOf(accentRgb)),
-                searchBtnBg: searchBtn ? getComputedStyle(searchBtn).backgroundColor : null,
-                searchBtnBgRgb: searchBtn ? toRgb(getComputedStyle(searchBtn).backgroundColor) : null,
-                searchBtnInk: searchBtn ? getComputedStyle(searchBtn).color : null,
-                activeChipColor: activeChip ? getComputedStyle(activeChip).color : null,
-                pageBg,
-                pageBgRgb: toRgb(pageBg),
-                heroBg: panel ? getComputedStyle(panel).backgroundColor : null,
-                bodyBeforeBg: bodyBefore.backgroundColor
+                accentHue: hueOf(accentRgb),
+                searchBtnRaw,
+                searchBtnRgb,
+                searchBtnHue: searchBtnRgb ? hueOf(searchBtnRgb) : null,
+                activeChipRaw,
+                activeChipRgb,
+                activeChipHue: activeChipRgb ? hueOf(activeChipRgb) : null,
+                pageRaw,
+                pageRgb,
+                pageLum: lumOf(pageRgb),
+                navRaw,
+                bodyBeforeBg: getComputedStyle(document.body, "::before").backgroundColor
             };
         });
 
         check(data.theme === theme, `${theme}: tema aktif`, data.theme);
 
-        const accentHue = data.accentHue;
         check(
-            accentHue >= CYAN_MIN && accentHue <= CYAN_MAX,
-            `${theme}: aksen berada di rentang cyan referensi`,
-            `hue ${accentHue}deg (${CYAN_MIN}-${CYAN_MAX}), ${data.accentToken}`
+            data.accentHue !== null && data.accentHue >= CYAN_MIN && data.accentHue <= CYAN_MAX,
+            `${theme}: aksen di rentang cyan referensi`,
+            `hue ${data.accentHue}deg (${CYAN_MIN}-${CYAN_MAX}) rgb(${data.accentRgb}) dari ${data.accentRaw}`
         );
 
-        if (data.searchBtnBgRgb) {
-            const btnHue = Math.round((() => {
-                const [r, g, b] = data.searchBtnBgRgb.map(v => v / 255);
-                const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-                if (d === 0) return 0;
-                let h;
-                if (max === r) h = ((g - b) / d) % 6;
-                else if (max === g) h = (b - r) / d + 2;
-                else h = (r - g) / d + 4;
-                return (h * 60 + 360) % 360;
-            })());
-            check(
-                btnHue >= CYAN_MIN && btnHue <= CYAN_MAX,
-                `${theme}: tombol Cari memakai cyan referensi`,
-                `hue ${btnHue}deg`
-            );
-        }
+        check(
+            data.searchBtnHue !== null && data.searchBtnHue >= CYAN_MIN && data.searchBtnHue <= CYAN_MAX,
+            `${theme}: tombol Cari memakai cyan referensi`,
+            `hue ${data.searchBtnHue}deg rgb(${data.searchBtnRgb})`
+        );
+
+        check(
+            data.activeChipHue !== null && data.activeChipHue >= CYAN_MIN && data.activeChipHue <= CYAN_MAX,
+            `${theme}: chip kategori aktif memakai cyan referensi`,
+            `hue ${data.activeChipHue}deg rgb(${data.activeChipRgb})`
+        );
 
         if (theme === "dark") {
-            const [r, g, b] = data.pageBgRgb;
-            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-            check(lum < 70, "dark: permukaan gelap seperti referensi", `luminance ${lum.toFixed(0)} (${data.pageBg})`);
-            // The reference carries a soft cyan glow rather than a flat panel.
+            check(data.pageLum < 70, "dark: permukaan gelap seperti referensi", `luminance ${data.pageLum} rgb(${data.pageRgb})`);
             check(
                 data.bodyBeforeBg !== "rgba(0, 0, 0, 0)" && data.bodyBeforeBg !== "transparent",
                 "dark: cahaya cyan latar aktif",
                 data.bodyBeforeBg
             );
+        } else {
+            check(data.pageLum > 200, "light: kertas terang tetap terang", `luminance ${data.pageLum} rgb(${data.pageRgb})`);
         }
 
-        console.log(`      accent=${data.accentToken} hue=${accentHue} btn=${data.searchBtnBg} page=${data.pageBg}`);
+        console.log(`      accent rgb(${data.accentRgb}) hue=${data.accentHue} page=rgb(${data.pageRgb}) nav=${data.navRaw}`);
         await page.close();
     }
 
