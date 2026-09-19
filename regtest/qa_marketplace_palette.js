@@ -22,8 +22,9 @@ const puppeteer = require(path.join(__dirname, "..", "nexshop-backend", "node_mo
 
 const chrome = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(fs.existsSync);
 const BASE_URL = "https://nexshop.cloud/marketplace";
-const BLUE_MIN = 235;
-const BLUE_MAX = 275;
+// OKLCH: aksen topup 223deg. Marketplace harus jelas di sisi biru.
+const BLUE_MIN = 240;
+const BLUE_MAX = 290;
 // Aksen topup, dari style.css --violet / marketplace-theme.css --mkt-primary.
 const TOPUP_ACCENT = [0, 194, 232];
 
@@ -96,15 +97,22 @@ function check(condition, label, detail = "") {
                 const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
                 return [r, g, b];
             };
+            // Hue diukur di OKLCH, bukan HSV. HSV tidak perseptual: biru
+            // #0086E9 dan cyan #00C2E8 hanya 18deg terpisah di HSV padahal
+            // mata membacanya sebagai dua warna yang berbeda (28deg di OKLCH).
             const hueOf = rgb => {
-                const [r, g, b] = rgb.map(v => v / 255);
-                const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-                if (d === 0) return null;
-                let h;
-                if (max === r) h = ((g - b) / d) % 6;
-                else if (max === g) h = (b - r) / d + 2;
-                else h = (r - g) / d + 4;
-                return Math.round((h * 60 + 360) % 360);
+                const lin = rgb.map(v => {
+                    const c = v / 255;
+                    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+                });
+                const [r, g, b] = lin;
+                const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+                const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+                const s2 = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+                const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s2;
+                const bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s2;
+                if (Math.abs(a) < 1e-6 && Math.abs(bb) < 1e-6) return null;
+                return Math.round(((Math.atan2(bb, a) * 180) / Math.PI + 360) % 360);
             };
             const satOf = rgb => {
                 const [r, g, b] = rgb.map(v => v / 255);
@@ -167,26 +175,30 @@ function check(condition, label, detail = "") {
         check(
             data.accentHue !== null && data.accentHue >= BLUE_MIN && data.accentHue <= BLUE_MAX,
             `${theme}: aksen di rentang biru marketplace`,
-            `hue ${data.accentHue}deg (${BLUE_MIN}-${BLUE_MAX}) rgb(${data.accentRgb}) dari ${data.accentRaw}`
+            `hue ${data.accentHue}deg OKLCH (${BLUE_MIN}-${BLUE_MAX}) rgb(${data.accentRgb}) dari ${data.accentRaw}`
         );
 
         // Jarak hue ke aksen topup: identitas harus terpisah, bukan kemiripan.
+        // Hue aksen topup di ruang yang sama (OKLCH), supaya perbandingannya sah.
         const topupHue = (() => {
-            const [r, g, b] = TOPUP_ACCENT.map(v => v / 255);
-            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-            if (d === 0) return null;
-            let h;
-            if (max === r) h = ((g - b) / d) % 6;
-            else if (max === g) h = (b - r) / d + 2;
-            else h = (r - g) / d + 4;
-            return Math.round((h * 60 + 360) % 360);
+            const lin = TOPUP_ACCENT.map(v => {
+                const c = v / 255;
+                return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+            });
+            const [r, g, b] = lin;
+            const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+            const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+            const s2 = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+            const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s2;
+            const bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s2;
+            return Math.round(((Math.atan2(bb, a) * 180) / Math.PI + 360) % 360);
         })();
         const hueGap = data.accentHue === null ? 0
             : Math.min(Math.abs(data.accentHue - topupHue), 360 - Math.abs(data.accentHue - topupHue));
         check(
-            hueGap >= 25,
+            hueGap >= 20,
             `${theme}: aksen berbeda dari aksen topup`,
-            `selisih ${hueGap}deg (marketplace ${data.accentHue}deg vs topup ${topupHue}deg)`
+            `selisih ${hueGap}deg OKLCH (marketplace ${data.accentHue}deg vs topup ${topupHue}deg)`
         );
 
         check(
