@@ -762,6 +762,29 @@ body {
     .market-card { min-height: 4.75rem; }
 }
 
+/* Ponsel paling sempit (320-360px): hero dan panel cepat masih memakan
+   ~890px sebelum kategori, jadi katalog baru muncul di layar ketiga.
+   Ringkas hero dan susun kartu layanan 2 kolom — subteks layanan tetap
+   tampil, jadi tidak ada informasi yang dibuang. */
+@media (max-width: 25rem) {
+    .mkt-hero { padding: var(--nx-space-md); gap: var(--nx-space-sm); }
+    .mkt-hero h1 { font-size: 1.5rem; }
+    .mkt-hero p {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.8125rem;
+    }
+    .mkt-quick-panel-head p { display: none; }
+    .mkt-banking-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mkt-banking-action { min-height: 4rem; padding: var(--nx-space-sm); gap: var(--nx-space-2xs); }
+    .mkt-banking-action strong { font-size: 0.8125rem; }
+    .mkt-banking-action span:not(.mkt-banking-action-icon) { font-size: 0.6875rem; line-height: 1.3; }
+    .mkt-utility-links a,
+    .mkt-utility-links button { min-height: 2.75rem; }
+}
+
 @media (hover: hover) and (pointer: fine) {
     .mkt-banking-action:hover,
     .market-card:hover,
