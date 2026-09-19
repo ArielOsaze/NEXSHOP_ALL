@@ -59,7 +59,8 @@
     <link rel="stylesheet" href="/style.css?v=20260903-responsive-nav-account-avatar-6">
     <link rel="stylesheet" href="/marketplace-theme.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-promo-top-1">
-    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-redesign-1">
+    <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-task-first-1">
+    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-task-first-2">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -209,10 +210,12 @@
                                 <a href="/reseller">Detail program</a>
         </div>
 
-        <section class="mkt-hero">
-            <h1>Satu Platform, <span class="mkt-hero-accent">Ribuan Solusi Digital</span></h1>
-            <p>Isi ulang E-Wallet, beli pulsa &amp; paket data, bayar PLN &amp; tagihan lainnya &mdash; diproses instan,
-                aman, dan terpercaya lewat NexShop.</p>
+        <section class="mkt-hero" aria-labelledby="mktHeroTitle">
+            <div class="mkt-hero-copy">
+                <p class="mkt-hero-kicker">Marketplace NexShop</p>
+                <h1 id="mktHeroTitle">Cari layanan, pilih provider, selesai.</h1>
+                <p>Harga dan produk diambil langsung dari katalog NexShop. Ketik nama layanan atau provider yang kamu butuhkan.</p>
+            </div>
 
             <!-- Pencarian utama. Tombol "Cari" sengaja tetap ada walau
                  filternya jalan sambil ngetik: di mobile, tombol itu yang
@@ -227,40 +230,45 @@
                 </button>
                 <button type="submit" class="mkt-search-btn">Cari</button>
             </form>
-
+            </div>
         </section>
 
-        <!-- Akses cepat hanya memuat tindakan yang benar-benar tersedia di
+        <!-- Jalur beli cepat memakai kategori katalog NexShop yang benar. -->
              NexShop. Kategori layanan tetap dirender dari faset API katalog
              di bawah, sehingga tidak ada layanan atau riwayat buatan. -->
-        <section class="mkt-quick-panel" aria-label="Akses cepat NexShop">
+        <section class="mkt-quick-panel" aria-labelledby="mktQuickTitle">
             <div class="mkt-quick-panel-head">
                 <div>
-                    <p class="mkt-panel-kicker">Marketplace NexShop</p>
+                    <h2 class="mkt-panel-kicker" id="mktQuickTitle">Yang sering dibeli</h2>
+                    <p>Pilih kebutuhanmu, lalu pilih provider.</p>
                 </div>
-                <p>Pilih transaksi yang ingin kamu lakukan.</p>
             </div>
-            <div class="mkt-banking-actions">
-                <button type="button" class="mkt-banking-action" data-wallet-trigger aria-haspopup="dialog">
+            <div class="mkt-banking-actions" aria-label="Layanan populer">
+                <a href="/marketplace?kategori=E-Wallet" class="mkt-banking-action">
                     <span class="mkt-banking-action-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
-                    <strong>Wallet</strong>
-                    <span class="headerWalletBalanceVal">Rp 0</span>
-                </button>
-                <button type="button" class="mkt-banking-action" data-mkt-track-trigger>
-                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
-                    <strong>Cek Transaksi</strong>
-                    <span>Lacak pesanan</span>
-                </button>
-                <a href="/marketplace?q=game" class="mkt-banking-action">
-                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span>
-                    <strong>Top Up Game</strong>
-                    <span>Diamond &amp; pass</span>
+                    <strong>E-Wallet</strong>
+                    <span>DANA, GoPay, OVO</span>
                 </a>
-                <a href="/reseller" class="mkt-banking-action">
-                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
-                    <strong>Reseller</strong>
-                    <span>Harga khusus</span>
+                <a href="/marketplace?kategori=Pulsa" class="mkt-banking-action">
+                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+                    <strong>Pulsa</strong>
+                    <span>Semua operator</span>
                 </a>
+                <a href="/marketplace?kategori=Paket%20Data" class="mkt-banking-action">
+                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span>
+                    <strong>Paket Data</strong>
+                    <span>Internet &amp; kuota</span>
+                </a>
+                <a href="/marketplace?kategori=PLN" class="mkt-banking-action">
+                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                    <strong>PLN &amp; Tagihan</strong>
+                    <span>Token dan pembayaran</span>
+                </a>
+            </div>
+            <div class="mkt-utility-links" aria-label="Alat transaksi">
+                <button type="button" data-mkt-track-trigger><i class="fa-solid fa-receipt" aria-hidden="true"></i> Cek transaksi</button>
+                <button type="button" data-wallet-trigger aria-haspopup="dialog"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Wallet</button>
+                <a href="/reseller"><i class="fa-solid fa-store" aria-hidden="true"></i> Program reseller</a>
             </div>
         </section>
 
@@ -296,16 +304,6 @@
              promo aktif, wadah ini tidak menampilkan apa-apa — bukan kotak
              "tidak ada data" yang terlihat seperti error.
              =========================================================== -->
-        <section class="mkt-promo-section" id="mktPromoSection" hidden aria-labelledby="mktPromoHeading">
-            <div class="mkt-promo-head">
-                <div>
-                    <h2 class="mkt-promo-heading" id="mktPromoHeading">Promo untukmu</h2>
-                    <p class="mkt-promo-sub">Kode bisa disalin langsung, pakai saat checkout.</p>
-                </div>
-            </div>
-            <div class="mktp-list" id="mktPromoList" aria-live="polite"></div>
-        </section>
-
         <div class="mkt-columns">
             <!-- Rail kiri: kategori layanan -->
             <aside class="mkt-col-rail" id="mktRail">
@@ -355,18 +353,16 @@
                      halaman detail operator kebuka (lihat
                      openMarketplaceDetail) supaya layar detail bersih. -->
                 <div id="mktSecondarySections" class="mkt-secondary">
-                    <section class="mkt-promo-banner">
-                        <div class="mkt-promo-content">
-                            <span class="mkt-promo-badge">Program Reseller</span>
-                            <h3>Harga khusus untuk yang jualan lagi</h3>
-                            <p>Reseller NexShop yang sudah disetujui otomatis dapat potongan di setiap produk pada
-                                halaman ini &mdash; tanpa kode promo, tanpa minimum transaksi.</p>
-                    <a href="/reseller" class="mkt-promo-link">
-                                Lihat tingkatan &amp; syaratnya
-                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </section>
+        <section class="mkt-promo-section" id="mktPromoSection" hidden aria-labelledby="mktPromoHeading">
+            <div class="mkt-promo-head">
+                <div>
+                    <h2 class="mkt-promo-heading" id="mktPromoHeading">Promo untukmu</h2>
+                    <p class="mkt-promo-sub">Kode bisa disalin langsung, pakai saat checkout.</p>
+                </div>
+            </div>
+            <div class="mktp-list" id="mktPromoList" aria-live="polite"></div>
+        </section>
+
 
                     <section class="mkt-support-card">
                         <span class="mkt-support-icon">

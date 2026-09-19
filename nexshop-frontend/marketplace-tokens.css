@@ -1,0 +1,43 @@
+/* NexShop Marketplace task-first tokens.
+ * Shared by marketplace-redesign.css; values are declared once, then consumed by name. */
+:root {
+    --nx-paper: oklch(97% 0.008 245);
+    --nx-paper-raised: oklch(99% 0.004 245);
+    --nx-paper-tint: oklch(94% 0.021 245);
+    --nx-ink: oklch(20% 0.026 255);
+    --nx-ink-soft: oklch(39% 0.022 255);
+    --nx-muted: oklch(52% 0.017 255);
+    --nx-rule: oklch(87% 0.012 250);
+    --nx-rule-strong: oklch(76% 0.026 250);
+    --nx-accent: oklch(57% 0.168 246);
+    --nx-accent-deep: oklch(45% 0.147 248);
+    --nx-accent-tint: oklch(92% 0.036 246);
+    --nx-accent-ink: oklch(100% 0.001 250);
+    --nx-focus: oklch(48% 0.16 247);
+    --nx-success: oklch(45% 0.105 160);
+    --nx-error: oklch(52% 0.18 25);
+    --nx-panel: oklch(19% 0.021 250);
+    --nx-panel-2: oklch(23% 0.026 250);
+    --nx-panel-3: oklch(28% 0.027 250);
+    --nx-panel-text: oklch(95% 0.008 250);
+    --nx-panel-muted: oklch(76% 0.016 250);
+    --nx-panel-rule: oklch(35% 0.031 250);
+    --nx-panel-tint: oklch(25% 0.057 245);
+
+    --nx-font-display: var(--mkt-font-display, "Plus Jakarta Sans", sans-serif);
+    --nx-font-body: var(--mkt-font, "Plus Jakarta Sans", sans-serif);
+    --nx-space-2xs: 0.25rem;
+    --nx-space-xs: 0.5rem;
+    --nx-space-sm: 0.75rem;
+    --nx-space-md: 1rem;
+    --nx-space-lg: 1.5rem;
+    --nx-space-xl: 2.25rem;
+    --nx-space-2xl: 3.5rem;
+    --nx-radius-sm: 0.75rem;
+    --nx-radius: 1rem;
+    --nx-radius-lg: 1.5rem;
+    --nx-dur-micro: 120ms;
+    --nx-dur-short: 220ms;
+    --nx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --nx-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+}
