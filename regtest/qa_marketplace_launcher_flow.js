@@ -34,7 +34,11 @@ const check = (ok, label, detail = "") => {
             const section = document.querySelector("#mktServicesSection");
             const gridVisible = grid ? getComputedStyle(grid).display !== "none" && grid.getBoundingClientRect().height > 0 : false;
             const sectionVisible = section ? getComputedStyle(section).display !== "none" : false;
-            const chips = [...document.querySelectorAll(".cat-btn")].map(b => ({
+            const visible = el => {
+                const s = getComputedStyle(el);
+                return s.display !== "none" && s.visibility !== "hidden" && el.getBoundingClientRect().height > 0;
+            };
+            const chips = [...document.querySelectorAll(".cat-btn")].filter(visible).map(b => ({
                 label: b.querySelector(".cat-btn-label")?.textContent.trim() || "",
                 value: b.dataset.cat || "",
                 height: Math.round(b.getBoundingClientRect().height)
@@ -46,7 +50,10 @@ const check = (ok, label, detail = "") => {
                 providerCards: document.querySelectorAll(".market-card").length,
                 chips,
                 hasCount: !!document.querySelector(".cat-btn-count"),
-                activeChips: document.querySelectorAll(".cat-btn.active").length
+                activeChips: [...document.querySelectorAll(".cat-btn.active")].filter(el => {
+                    const s = getComputedStyle(el);
+                    return s.display !== "none" && s.visibility !== "hidden" && el.getBoundingClientRect().height > 0;
+                }).length
             };
         });
 
@@ -56,9 +63,9 @@ const check = (ok, label, detail = "") => {
         check(home.chips.length >= 5, "beranda: ubin layanan tampil", `${home.chips.length} ubin`);
 
         // Di launcher tidak boleh ada ubin yang terlihat "sudah dipilih".
-        check(home.activeChips === 0, "beranda: tidak ada ubin yang terlihat terpilih", String(home.activeChips));
+        check(home.activeChips === 0, "beranda: tidak ada ubin terlihat yang tampak terpilih", String(home.activeChips));
         // "Semua Layanan" tidak berguna di launcher dan disembunyikan.
-        check(!home.chips.some(c => c.value === ""), "beranda: ubin 'Semua Layanan' disembunyikan", home.chips.map(c => c.label).join(", "));
+        check(!home.chips.some(c => c.value === ""), "beranda: ubin 'Semua Layanan' tidak terlihat", home.chips.map(c => c.label).join(", "));
 
         const smallest = home.chips.reduce((min, c) => Math.min(min, c.height), Infinity);
         check(smallest >= 44, "beranda: ubin layanan >= 44px", `${smallest}px`);
