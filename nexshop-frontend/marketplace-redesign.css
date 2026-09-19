@@ -196,6 +196,26 @@ body {
     font-size: 0.9375rem;
 }
 
+/* Di ponsel strip ini membungkus jadi 3 baris (84px) dan mendorong katalog
+   turun. Tetap satu baris yang bisa digeser, seperti baris chip kategori —
+   isinya tidak dikurangi, cuma tidak lagi memakan tinggi. */
+@media (max-width: 39.99rem) {
+    .mkt-trust-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: var(--nx-space-md);
+        padding-bottom: var(--nx-space-2xs);
+        scrollbar-width: none;
+    }
+
+    .mkt-trust-strip::-webkit-scrollbar { display: none; }
+
+    .mkt-trust-strip li {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
+
 .mkt-hero {
     position: relative;
     display: grid;
