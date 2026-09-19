@@ -21,10 +21,18 @@ const fs = require("fs");
 const path = require("path");
 const puppeteer = require(path.join(__dirname, "..", "nexshop-backend", "node_modules", "puppeteer-core"));
 
+// Path Chrome dicari lintas platform. Sebelumnya hanya path Windows yang
+// didaftarkan, jadi di VPS `chrome` bernilai undefined dan kontrak ini GAGAL
+// DIJALANKAN -- artinya hasil "sehat" yang lama tidak pernah terbukti.
 const chrome = [
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
     "C:/Program Files/Google/Chrome/Application/chrome.exe",
     "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-].find(fs.existsSync);
+    process.env.CHROME_PATH,
+].filter(Boolean).find(fs.existsSync);
+if (!chrome) { console.error("Chrome/Chromium tidak ditemukan."); process.exit(1); }
 
 (async () => {
     const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
