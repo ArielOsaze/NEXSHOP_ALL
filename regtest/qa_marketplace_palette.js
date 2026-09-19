@@ -72,6 +72,11 @@ function check(condition, label, detail = "") {
                 else h = (r - g) / d + 4;
                 return Math.round((h * 60 + 360) % 360);
             };
+            const satOf = rgb => {
+                const [r, g, b] = rgb.map(v => v / 255);
+                const max = Math.max(r, g, b), min = Math.min(r, g, b);
+                return max === 0 ? 0 : (max - min) / max;
+            };
             const lumOf = rgb => {
                 const chan = rgb.map(v => {
                     const c = v / 255;
@@ -89,8 +94,11 @@ function check(condition, label, detail = "") {
             const searchBtnRaw = searchBtn ? getComputedStyle(searchBtn).backgroundColor : null;
             const searchBtnRgb = searchBtnRaw ? pixelOf(searchBtnRaw) : null;
 
+            // Yang menandai chip aktif adalah ISI latarnya, bukan warna
+            // labelnya. Mengukur label membuat navy/putih bisa lolos sebagai
+            // "cyan" hanya karena aritmetika hue pada warna nyaris netral.
             const activeChip = document.querySelector(".cat-btn.active");
-            const activeChipRaw = activeChip ? getComputedStyle(activeChip).color : null;
+            const activeChipRaw = activeChip ? getComputedStyle(activeChip).backgroundColor : null;
             const activeChipRgb = activeChipRaw ? pixelOf(activeChipRaw) : null;
 
             const pageRaw = getComputedStyle(document.querySelector(".marketplace-page")).backgroundColor;
@@ -107,9 +115,11 @@ function check(condition, label, detail = "") {
                 searchBtnRaw,
                 searchBtnRgb,
                 searchBtnHue: searchBtnRgb ? hueOf(searchBtnRgb) : null,
+                searchBtnSat: searchBtnRgb ? satOf(searchBtnRgb) : null,
                 activeChipRaw,
                 activeChipRgb,
                 activeChipHue: activeChipRgb ? hueOf(activeChipRgb) : null,
+                activeChipSat: activeChipRgb ? satOf(activeChipRgb) : null,
                 pageRaw,
                 pageRgb,
                 pageLum: lumOf(pageRgb),
@@ -127,15 +137,17 @@ function check(condition, label, detail = "") {
         );
 
         check(
-            data.searchBtnHue !== null && data.searchBtnHue >= CYAN_MIN && data.searchBtnHue <= CYAN_MAX,
+            data.searchBtnHue !== null && data.searchBtnHue >= CYAN_MIN && data.searchBtnHue <= CYAN_MAX
+                && data.searchBtnSat >= 0.25,
             `${theme}: tombol Cari memakai cyan referensi`,
-            `hue ${data.searchBtnHue}deg rgb(${data.searchBtnRgb})`
+            `hue ${data.searchBtnHue}deg sat ${(data.searchBtnSat * 100).toFixed(0)}% rgb(${data.searchBtnRgb})`
         );
 
         check(
-            data.activeChipHue !== null && data.activeChipHue >= CYAN_MIN && data.activeChipHue <= CYAN_MAX,
-            `${theme}: chip kategori aktif memakai cyan referensi`,
-            `hue ${data.activeChipHue}deg rgb(${data.activeChipRgb})`
+            data.activeChipHue !== null && data.activeChipHue >= CYAN_MIN && data.activeChipHue <= CYAN_MAX
+                && data.activeChipSat >= 0.25,
+            `${theme}: chip kategori aktif diisi cyan referensi`,
+            `hue ${data.activeChipHue}deg sat ${(data.activeChipSat * 100).toFixed(0)}% rgb(${data.activeChipRgb})`
         );
 
         if (theme === "dark") {
@@ -149,7 +161,7 @@ function check(condition, label, detail = "") {
             check(data.pageLum > 200, "light: kertas terang tetap terang", `luminance ${data.pageLum} rgb(${data.pageRgb})`);
         }
 
-        console.log(`      accent rgb(${data.accentRgb}) hue=${data.accentHue} page=rgb(${data.pageRgb}) nav=${data.navRaw}`);
+        console.log(`      accent rgb(${data.accentRgb}) hue=${data.accentHue} chip rgb(${data.activeChipRgb}) sat=${(data.activeChipSat*100).toFixed(0)}% page=rgb(${data.pageRgb})`);
         await page.close();
     }
 
