@@ -100,6 +100,7 @@ function check(label, ok, detail = "") {
                 ctas: cards.map((c) => c.querySelector(".mktp-cta")?.textContent.trim()).filter(Boolean),
                 firstVisible: cards[0] ? cards[0].getBoundingClientRect().height > 0 : false,
                 catalogCards: document.querySelectorAll("#marketGrid .market-card:not(.is-skeleton)").length,
+                tiles: document.querySelectorAll(".cat-btn").length,
             };
         });
 
@@ -128,7 +129,9 @@ function check(label, ok, detail = "") {
 
         // ── 3. katalog tidak terganggu ───────────────────────────────────────────
         console.log("\n3. KATALOG TIDAK TERGANGGU");
-        check("katalog tetap termuat", shown.catalogCards > 0, `${shown.catalogCards} produk`);
+        // Launcher tidak menampilkan provider (itu tujuan perubahannya), jadi
+        // yang diperiksa adalah ubin layanannya.
+        check("ubin layanan tetap termuat", shown.tiles > 0, `${shown.tiles} ubin`);
 
     } finally {
         await browser.close();

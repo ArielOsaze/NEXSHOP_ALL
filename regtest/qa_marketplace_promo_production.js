@@ -9,7 +9,7 @@
  *   memeriksa apakah script-nya benar-benar jalan.
  *
  * YANG DIPERIKSA
- *   1. Marketplace: katalog termuat, tidak ada error CSP di console.
+ *   1. Marketplace: ubin layanan termuat di launcher, tidak ada error CSP.
  *   2. Bagian promo: tersembunyi (karena tabel belum dimigrasi) TANPA error.
  *   3. Dashboard admin: memuat, tidak ada error CSP.
  *   4. CSS promo baru tersedia.
@@ -57,6 +57,7 @@ async function main() {
 
         const mkt = await page.evaluate(() => ({
             cards: document.querySelectorAll("#marketGrid .market-card:not(.is-skeleton)").length,
+            tiles: document.querySelectorAll(".cat-btn").length,
             scriptRan: typeof window.loadCatalog === "function",
             promoSectionExists: Boolean(document.getElementById("mktPromoSection")),
             promoSectionHidden: document.getElementById("mktPromoSection")?.hidden ?? null,
@@ -64,7 +65,11 @@ async function main() {
             cssLoaded: [...document.styleSheets].some((s) => (s.href || "").includes("marketplace-promo.css")),
         }));
 
-        check("katalog termuat (kartu nyata ada)", mkt.cards > 0, `${mkt.cards} kartu`);
+        // Halaman depan marketplace sekarang LAUNCHER layanan, jadi yang harus
+        // termuat di sana adalah ubin layanan. Katalog provider diperiksa di
+        // halaman layanan, tempat ia memang tampil.
+        check("ubin layanan termuat di launcher", mkt.tiles > 0, `${mkt.tiles} ubin`);
+        check("marketplace tidak memuat katalog provider di launcher", mkt.cards === 0, `${mkt.cards} kartu`);
         check("script inline jalan (CSP tidak memblokir)", mkt.scriptRan === true);
         check("CSS promo baru dimuat", mkt.cssLoaded === true);
         check("wadah promo ada di DOM", mkt.promoSectionExists === true);
