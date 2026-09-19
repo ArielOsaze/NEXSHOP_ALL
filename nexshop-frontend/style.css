@@ -7153,7 +7153,11 @@ input::placeholder {
     border: 1px solid rgba(34, 211, 238, 0.42);
     border-radius: 18px 18px 5px 18px;
     background: rgba(7, 15, 26, 0.94);
-    color: var(--text);
+    /* Latar bubble ini SELALU gelap, jadi warnanya harus tetap terang.
+       Dulu `var(--text)`: di tema terang nilainya jadi #0F172A, yaitu teks
+       gelap di atas latar gelap -- terukur 1.05:1 dan 0 dari 1836 piksel teks
+       terlihat, sehingga sapaan NexBot praktis hilang di marketplace. */
+    color: #F4F7FA;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), 0 0 18px rgba(34, 211, 238, 0.12);
     font: 700 12px/1.45 'Inter', sans-serif;
     text-align: left;
