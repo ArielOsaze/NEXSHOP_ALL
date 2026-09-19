@@ -143,11 +143,16 @@ function check(condition, label, detail = "") {
             `hue ${data.searchBtnHue}deg sat ${(data.searchBtnSat * 100).toFixed(0)}% rgb(${data.searchBtnRgb})`
         );
 
+        // Dibandingkan dengan hue aksen yang benar-benar terukur, bukan rentang
+        // lebar: panel navy (hue 227) sempat lolos sebagai "cyan" karena
+        // kebetulan masuk rentang, padahal jelas bukan aksen.
+        const chipHueGap = data.activeChipHue === null || data.accentHue === null
+            ? 999
+            : Math.min(Math.abs(data.activeChipHue - data.accentHue), 360 - Math.abs(data.activeChipHue - data.accentHue));
         check(
-            data.activeChipHue !== null && data.activeChipHue >= CYAN_MIN && data.activeChipHue <= CYAN_MAX
-                && data.activeChipSat >= 0.25,
+            chipHueGap <= 20 && data.activeChipSat >= 0.35,
             `${theme}: chip kategori aktif diisi cyan referensi`,
-            `hue ${data.activeChipHue}deg sat ${(data.activeChipSat * 100).toFixed(0)}% rgb(${data.activeChipRgb})`
+            `hue ${data.activeChipHue}deg (selisih ${chipHueGap}deg dari aksen), sat ${(data.activeChipSat * 100).toFixed(0)}% rgb(${data.activeChipRgb})`
         );
 
         if (theme === "dark") {

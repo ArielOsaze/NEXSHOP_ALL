@@ -637,6 +637,28 @@ body {
     background: var(--nx-tint-now);
 }
 
+/* Ubin yang sedang dipilih tetap harus terbaca sebagai terpilih. Tanpa ini
+   latar launcher menimpa gaya .active, jadi semua ubin terlihat sama. */
+.mkt-launcher .cat-btn.active {
+    border-color: var(--nx-accent);
+    background: var(--nx-accent);
+    color: var(--nx-accent-ink);
+}
+
+.mkt-launcher .cat-btn.active .cat-btn-label {
+    color: var(--nx-accent-ink);
+}
+
+.mkt-launcher .cat-btn.active .cat-btn-icon {
+    background: transparent;
+    color: var(--nx-accent-ink);
+}
+
+.mkt-launcher .cat-btn.active .cat-btn-count {
+    background: transparent;
+    color: var(--nx-accent-ink);
+}
+
 @media (max-width: 39.99rem) {
     .mkt-launcher .cat-filter-wrap {
         grid-template-columns: repeat(2, minmax(0, 1fr));
