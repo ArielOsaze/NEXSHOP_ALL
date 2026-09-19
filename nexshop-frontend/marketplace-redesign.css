@@ -604,14 +604,20 @@ body {
     transform: none;
 }
 
+/* Referensi menaruh ikon kategori di ubin bertint aksen, bukan glyph
+   telanjang. Latar ini juga penyumbang area warna yang nyata di layar
+   pertama, jadi ikonnya kembali punya ubin. */
 .cat-btn-icon {
-    width: auto;
-    height: auto;
-    border-radius: 0;
-    background: transparent;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: 0 0 auto;
+    border-radius: var(--nx-space-2xs);
+    background: var(--nx-tint-now);
     box-shadow: none;
-    color: currentColor;
-    font-size: 0.9rem;
+    color: var(--nx-accent);
+    font-size: 0.75rem;
     transition: none;
 }
 
@@ -631,7 +637,6 @@ body {
 .cat-btn-icon[data-tone="hiburan"],
 .cat-btn-icon[data-tone="transfer"],
 .cat-btn-icon[data-tone="card"] {
-    background: transparent;
     color: var(--nx-accent);
     animation: none;
 }
@@ -655,6 +660,7 @@ body {
 
 .cat-btn.active .cat-btn-icon,
 .cat-btn.active .cat-btn-icon[data-tone] {
+    background: transparent;
     color: var(--nx-accent-ink);
 }
 
