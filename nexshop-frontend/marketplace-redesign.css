@@ -637,6 +637,14 @@ body {
     background: var(--nx-tint-now);
 }
 
+/* Di launcher, "Semua Layanan" tidak berarti apa-apa: semua layanan memang
+   sudah tampil di situ, dan kalau dibiarkan ia terlihat seperti pilihan yang
+   sudah aktif padahal user belum memilih apa pun. Chip ini tetap ada di
+   halaman layanan, karena di sana fungsinya kembali ke daftar penuh. */
+.mkt-launcher .cat-btn[data-cat=""] {
+    display: none;
+}
+
 /* Ubin yang sedang dipilih tetap harus terbaca sebagai terpilih. Tanpa ini
    latar launcher menimpa gaya .active, jadi semua ubin terlihat sama. */
 .mkt-launcher .cat-btn.active {

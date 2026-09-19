@@ -45,7 +45,8 @@ const check = (ok, label, detail = "") => {
                 sectionVisible,
                 providerCards: document.querySelectorAll(".market-card").length,
                 chips,
-                hasCount: !!document.querySelector(".cat-btn-count")
+                hasCount: !!document.querySelector(".cat-btn-count"),
+                activeChips: document.querySelectorAll(".cat-btn.active").length
             };
         });
 
@@ -53,6 +54,11 @@ const check = (ok, label, detail = "") => {
         check(!home.gridVisible, "beranda: grid provider tidak ditampilkan", `section=${home.sectionVisible}`);
         check(home.providerCards === 0, "beranda: nol kartu provider di DOM tampil", String(home.providerCards));
         check(home.chips.length >= 5, "beranda: ubin layanan tampil", `${home.chips.length} ubin`);
+
+        // Di launcher tidak boleh ada ubin yang terlihat "sudah dipilih".
+        check(home.activeChips === 0, "beranda: tidak ada ubin yang terlihat terpilih", String(home.activeChips));
+        // "Semua Layanan" tidak berguna di launcher dan disembunyikan.
+        check(!home.chips.some(c => c.value === ""), "beranda: ubin 'Semua Layanan' disembunyikan", home.chips.map(c => c.label).join(", "));
 
         const smallest = home.chips.reduce((min, c) => Math.min(min, c.height), Infinity);
         check(smallest >= 44, "beranda: ubin layanan >= 44px", `${smallest}px`);
