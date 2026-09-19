@@ -39,27 +39,31 @@
        yang dipilih lewat atribut tema; sekarang marketplace terang saja, jadi
        hanya set ini yang ada dan tidak ada selector tema yang bisa gagal
        cocok seperti `prefers-color-scheme` dulu. */
-    /* Warna kartu promo.
-       KENAPA primary BERUBAH: nilainya dulu #0E7490, yaitu hue 217deg OKLCH --
-       cyan yang sama dengan identitas topup, padahal marketplace sekarang
-       beridentitas BIRU (hue 251). Kartu promo beraksen "primary" jadi terlihat
-       seperti milik halaman topup. Sekarang #0B4F91 = hue 253deg, terpisah
-       34deg dari cyan topup, jadi keluarga birunya menyatu dengan aksen
-       marketplace. Hue lain (amber/emerald/rose/indigo) dibiarkan beragam
-       supaya tiap promo tetap bisa dibedakan, hanya digelapkan sedikit.
-       Semua nilai diukur lulus AA untuk teks putih: 6.38:1 sampai 11.34:1. */
+    /* Warna kartu promo: SATU keluarga biru, dibedakan lewat kedalaman.
+       KENAPA: nilai lamanya #0E7490 = hue 217deg, yaitu cyan identitas topup,
+       sedangkan marketplace beridentitas BIRU (hue 251) -- kartu promo jadi
+       terlihat seperti milik halaman lain. Kartu hijau/amber juga membuat
+       promo terbaca seperti iklan pihak ketiga, bukan bagian dari halaman.
+
+       Jadi kelima aksen sekarang langkah tonal dari hue yang sama (249-254deg)
+       sehingga tetap bisa dibedakan tanpa keluar dari identitas:
+         primary #0B4F91 (paling gelap)   emerald #1A6FB8
+         rose    #0E5FA6                  amber   #226BB0
+         indigo  #154F8F
+       Semua diukur lulus AA untuk teks putih (5.24:1 - 11.11:1) DAN untuk teks
+       badge di atas badge putih (5.24:1 - 8.26:1). */
     --mktp-primary-a: #0B4F91;  --mktp-primary-b: #083C70;
-    --mktp-amber-a:   #8A5208;  --mktp-amber-b:   #6E4106;
-    --mktp-emerald-a: #0A6B4F;  --mktp-emerald-b: #07543E;
-    --mktp-rose-a:    #A8123A;  --mktp-rose-b:    #87102F;
-    --mktp-indigo-a:  #3A3AA8;  --mktp-indigo-b:  #2E2E86;
+    --mktp-amber-a:   #226BB0;  --mktp-amber-b:   #1A5690;
+    --mktp-emerald-a: #1A6FB8;  --mktp-emerald-b: #14589A;
+    --mktp-rose-a:    #0E5FA6;  --mktp-rose-b:    #0B4A82;
+    --mktp-indigo-a:  #154F8F;  --mktp-indigo-b:  #103E71;
 
     /* warna teks DI DALAM badge putih — versi gelap dari hue yang sama */
     --mktp-primary-ink: #0B4F91;
-    --mktp-amber-ink:   #8A5208;
-    --mktp-emerald-ink: #0A6B4F;
-    --mktp-rose-ink:    #A8123A;
-    --mktp-indigo-ink:  #3A3AA8;
+    --mktp-amber-ink:   #226BB0;
+    --mktp-emerald-ink: #1A6FB8;
+    --mktp-rose-ink:    #0E5FA6;
+    --mktp-indigo-ink:  #154F8F;
 }
 
 
