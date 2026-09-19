@@ -476,7 +476,13 @@ body {
 }
 
 .cat-btn {
+    /* Tema dasar menetapkan width:100% untuk rail dua kolom lama. Di baris
+       linier ini setiap chip harus selebar isinya, bukan selebar halaman —
+       kalau tidak, 10 kategori menumpuk jadi ~556px dan mendorong katalog
+       keluar dari layar pertama. */
     flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
     display: inline-flex;
     flex-direction: row;
     align-items: center;
@@ -490,6 +496,7 @@ body {
     font-size: 0.8125rem;
     font-weight: 700;
     text-align: left;
+    white-space: nowrap;
     transition: border-color var(--nx-dur-short) var(--nx-ease-out), background-color var(--nx-dur-short) var(--nx-ease-out);
 }
 
