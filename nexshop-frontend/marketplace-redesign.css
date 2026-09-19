@@ -382,6 +382,11 @@ body {
     margin-top: var(--nx-space-sm);
 }
 
+/* Baris ini berdiri sendiri setelah panel layanan, bukan di dalamnya. */
+.mkt-quick-panel + .mkt-utility-links {
+    margin-top: var(--nx-space-md);
+}
+
 .mkt-utility-links a,
 .mkt-utility-links button {
     display: inline-flex;
@@ -448,6 +453,13 @@ body {
     font-size: 1.25rem;
     font-weight: 800;
     letter-spacing: -0.03em;
+}
+
+/* Tema dasar mewarnai judul rail jadi primary lewat .mkt-rail-head
+   .mkt-section-title (0,2,0), jadi satu-satunya judul seksi yang berwarna
+   berbeda dari yang lain. Samakan bobotnya supaya semua judul konsisten. */
+.mkt-rail-head .mkt-section-title {
+    color: var(--nx-ink-now);
 }
 
 .mkt-rail-head p,

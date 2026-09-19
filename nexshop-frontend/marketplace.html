@@ -60,7 +60,7 @@
     <link rel="stylesheet" href="/marketplace-theme.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-task-first-1">
-    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-task-first-7">
+    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-task-first-8">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -222,7 +222,7 @@
                  nutup keyboard dan bawa layar ke hasil. -->
             <form class="mkt-search-wrap" id="mktSearchForm" role="search" autocomplete="off">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input type="search" id="mktSearchInput" placeholder="Cari DANA, OVO, PLN, pulsa, tagihan..."
+                <input type="search" id="mktSearchInput" placeholder="Cari layanan atau provider..."
                     aria-label="Cari layanan digital" enterkeyhint="search" aria-controls="marketGrid">
                 <button type="button" class="mkt-search-clear hidden" id="mktSearchClearBtn"
                     aria-label="Hapus pencarian">
@@ -264,12 +264,17 @@
                     <span>Token dan pembayaran</span>
                 </a>
             </div>
-            <div class="mkt-utility-links" aria-label="Alat transaksi">
+        </section>
+
+        <!-- Alat transaksi. Sebelumnya baris ini ada DI DALAM kartu "Yang
+             sering dibeli", jadi terbaca seperti bagian dari daftar produk.
+             Sekarang jadi baris tersendiri setelah panel layanan: tetap dekat
+             atas halaman, tapi jelas bukan katalog. -->
+        <div class="mkt-utility-links" aria-label="Alat transaksi">
                 <button type="button" data-mkt-track-trigger><i class="fa-solid fa-receipt" aria-hidden="true"></i> Cek transaksi</button>
                 <button type="button" data-wallet-trigger aria-haspopup="dialog"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Wallet</button>
                 <a href="/reseller"><i class="fa-solid fa-store" aria-hidden="true"></i> Program reseller</a>
             </div>
-        </section>
 
         <section class="mkt-trust-panel" aria-label="Keunggulan layanan NexShop">
             <ul class="mkt-trust-strip">
