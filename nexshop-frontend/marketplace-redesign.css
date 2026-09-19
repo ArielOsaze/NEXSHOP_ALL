@@ -490,7 +490,9 @@ body {
 /* Category and catalogue are one linear shopping surface. */
 .mkt-columns {
     display: block;
-    margin-top: var(--nx-space-xl);
+    /* Jarak ini menumpuk dengan margin kolom utama dan gap header katalog,
+       jadi totalnya sempat ~100px ruang kosong sebelum katalog. */
+    margin-top: var(--nx-space-lg);
 }
 
 .mkt-col-rail,
@@ -664,7 +666,7 @@ body {
 .cat-btn-count { display: none; }
 
 .mkt-col-main {
-    margin-top: var(--nx-space-lg);
+    margin-top: var(--nx-space-md);
 }
 
 #mktServicesSection {
