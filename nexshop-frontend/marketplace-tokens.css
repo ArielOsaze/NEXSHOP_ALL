@@ -91,12 +91,18 @@
    ========================================================================== */
 
 :root {
-    --mkt-primary: #0065BE;
+    /* Nilai diukur supaya lulus AA di atas kertas terang (#FCFEFF) DAN di atas
+       latar footer yang sedikit bertint (#F2F6FA):
+         --mkt-primary  #0056A8 -> 6.50:1 di kertas, 5.90:1 di tint footer
+         --mkt-secondary #1B5FAF -> 5.93:1 di kertas, 5.38:1 di tint footer
+       Sebelumnya --mkt-secondary masih #0E9BB5 (teal sisa identitas topup) dan
+       hanya mencapai 3.39:1; "Hapus filter" di rail kategori memakainya. */
+    --mkt-primary: #0056A8;
     --mkt-primary-soft: #4A9DEB;
-    --mkt-primary-strong: #0052A1;
-    --mkt-secondary: #1E7FD6;
-    --mkt-glow: rgba(0, 101, 190, 0.24);
-    --mkt-glow-soft: rgba(0, 101, 190, 0.12);
-    --mkt-primary-tint: rgba(0, 101, 190, 0.10);
-    --mkt-secondary-tint: rgba(30, 127, 214, 0.10);
+    --mkt-primary-strong: #00488C;
+    --mkt-secondary: #1B5FAF;
+    --mkt-glow: rgba(0, 86, 168, 0.24);
+    --mkt-glow-soft: rgba(0, 86, 168, 0.12);
+    --mkt-primary-tint: rgba(0, 86, 168, 0.10);
+    --mkt-secondary-tint: rgba(27, 95, 175, 0.10);
 }
