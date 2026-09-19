@@ -27,7 +27,13 @@
         const key = isAdmin ? "nexshop-admin-theme" : "nexshop-public-theme";
         const storedTheme = localStorage.getItem(key);
         const cookieTheme = !isAdmin ? readCookie("nexshop_user_theme") : null;
-        const theme = (storedTheme || cookieTheme) === "light" ? "light" : "dark";
+        // Marketplace tampil terang secara default (identitasnya sendiri);
+        // halaman lain tetap gelap. Pilihan user selalu menang.
+        const isMarketplace = path.startsWith("/marketplace");
+        const fallback = isMarketplace ? "light" : "dark";
+        const theme = storedTheme || cookieTheme
+            ? ((storedTheme || cookieTheme) === "light" ? "light" : "dark")
+            : fallback;
         apply(theme, isAdmin);
     } catch {
         apply("dark", true);

@@ -59,8 +59,8 @@
     <link rel="stylesheet" href="/style.css?v=20260903-responsive-nav-account-avatar-6">
     <link rel="stylesheet" href="/marketplace-theme.css?v=20260919-promo-top-1">
     <link rel="stylesheet" href="/marketplace-promo.css?v=20260919-promo-top-1">
-    <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-cyan-1">
-    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-launcher-5">
+    <link rel="stylesheet" href="/marketplace-tokens.css?v=20260919-blue-1">
+    <link rel="stylesheet" href="/marketplace-redesign.css?v=20260919-blue-1">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
@@ -3600,14 +3600,16 @@
             const button = document.getElementById("mktThemeToggle");
             if (!button) return;
 
-            let stored = "dark";
+            // Marketplace punya identitas TERANG sendiri (kertas terang +
+            // biru), berbeda dari halaman topup yang gelap + cyan. Karena itu
+            // default-nya terang, dan pilihan user tetap dihormati.
+            let stored = "light";
             try {
                 stored = localStorage.getItem("nexshop-public-theme")
                     || document.documentElement.getAttribute("data-theme")
-                    || "dark";
+                    || "light";
             } catch (error) {
-                // localStorage bisa diblokir; pakai tema yang sedang berlaku.
-                stored = document.documentElement.getAttribute("data-theme") || "dark";
+                stored = document.documentElement.getAttribute("data-theme") || "light";
             }
             applyMarketplaceTheme(stored);
 

@@ -1,16 +1,18 @@
-/* Palette contract: the marketplace accent must stay the cyan measured from
- * the user's reference image, not drift back to a generic blue.
+/* Palette contract: the marketplace must keep its OWN identity.
  *
- * Reference measurements (1333x942, 97% dark pixels):
- *   page  #08121F   panel #121729   raised #191D26
- *   accent #4AC2E9 -> hue 223deg, cyan
+ * Measured from the user's marketplace reference (image_719cf1.png):
+ *   light surface (78% light pixels, #FFFFFF / #F4F8FC)
+ *   blue accent #0086E9 = oklch(61.3% 0.177 251)
  *
- * A "blue" accent (hue ~246deg) is what made the page look unlike the
- * reference, so this test fails if the accent hue leaves the cyan band.
+ * The topup pages use a dark surface with a CYAN accent (#00C2E8). The
+ * marketplace must NOT look like topup, so this contract fails if:
+ *   - the marketplace accent leaves the blue band (hue 235-275), or
+ *   - the marketplace accent hue comes within 25deg of the topup accent, or
+ *   - the default marketplace surface is dark.
  *
  * Colour reading note: Chrome returns computed colours in their authored
- * notation (here oklch), so parsing strings is unreliable. Every colour is
- * therefore painted into a 1x1 canvas and read back as true sRGB pixels.
+ * notation (oklch here), so every colour is painted into a canvas and read
+ * back as a real sRGB pixel.
  *
  * Usage on VPS: node regtest/qa_marketplace_palette.js
  */
@@ -20,8 +22,10 @@ const puppeteer = require(path.join(__dirname, "..", "nexshop-backend", "node_mo
 
 const chrome = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(fs.existsSync);
 const BASE_URL = "https://nexshop.cloud/marketplace";
-const CYAN_MIN = 180;
-const CYAN_MAX = 235;
+const BLUE_MIN = 235;
+const BLUE_MAX = 275;
+// Aksen topup, dari style.css --violet / marketplace-theme.css --mkt-primary.
+const TOPUP_ACCENT = [0, 194, 232];
 
 let passed = 0;
 let failed = 0;
@@ -39,7 +43,37 @@ function check(condition, label, detail = "") {
         args: ["--no-sandbox", "--disable-dev-shm-usage"]
     });
 
+    // Kunjungan pertama: TIDAK ada tema tersimpan. Marketplace harus muncul
+    // terang, karena itulah identitasnya dan itu yang membedakannya dari
+    // halaman topup yang gelap.
+    {
+        const page = await browser.newPage();
+        await page.setViewport({ width: 1440, height: 1000 });
+        await page.evaluateOnNewDocument(() => {
+            try {
+                localStorage.removeItem("nexshop-public-theme");
+                document.cookie = "nexshop_user_theme=; Path=/; Max-Age=0";
+            } catch { /* ignore */ }
+        });
+        await page.goto(BASE_URL, { waitUntil: "networkidle2", timeout: 90000 });
+        await page.waitForSelector(".cat-btn", { timeout: 30000 });
+        await new Promise(resolve => setTimeout(resolve, 700));
+        const first = await page.evaluate(() => {
+            const canvas = document.createElement("canvas");
+            canvas.width = canvas.height = 1;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            const pixel = v => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = v; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+            const lum = rgb => { const c = rgb.map(x => { const v = x / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return Math.round((0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) * 255); };
+            const bg = pixel(getComputedStyle(document.querySelector(".marketplace-page")).backgroundColor);
+            return { theme: document.documentElement.dataset.theme, lum: lum(bg), bg };
+        });
+        check(first.theme === "light", "kunjungan pertama: tema default terang", first.theme);
+        check(first.lum > 200, "kunjungan pertama: permukaan terang, bukan gelap seperti topup", `luminance ${first.lum} rgb(${first.bg})`);
+        await page.close();
+    }
+
     for (const theme of ["dark", "light"]) {
+        // "dark" di sini berarti tema gelap dipilih eksplisit, bukan default.
         const page = await browser.newPage();
         await page.setViewport({ width: 1440, height: 1000 });
         await page.evaluateOnNewDocument(value => {
@@ -131,15 +165,34 @@ function check(condition, label, detail = "") {
         check(data.theme === theme, `${theme}: tema aktif`, data.theme);
 
         check(
-            data.accentHue !== null && data.accentHue >= CYAN_MIN && data.accentHue <= CYAN_MAX,
-            `${theme}: aksen di rentang cyan referensi`,
-            `hue ${data.accentHue}deg (${CYAN_MIN}-${CYAN_MAX}) rgb(${data.accentRgb}) dari ${data.accentRaw}`
+            data.accentHue !== null && data.accentHue >= BLUE_MIN && data.accentHue <= BLUE_MAX,
+            `${theme}: aksen di rentang biru marketplace`,
+            `hue ${data.accentHue}deg (${BLUE_MIN}-${BLUE_MAX}) rgb(${data.accentRgb}) dari ${data.accentRaw}`
+        );
+
+        // Jarak hue ke aksen topup: identitas harus terpisah, bukan kemiripan.
+        const topupHue = (() => {
+            const [r, g, b] = TOPUP_ACCENT.map(v => v / 255);
+            const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+            if (d === 0) return null;
+            let h;
+            if (max === r) h = ((g - b) / d) % 6;
+            else if (max === g) h = (b - r) / d + 2;
+            else h = (r - g) / d + 4;
+            return Math.round((h * 60 + 360) % 360);
+        })();
+        const hueGap = data.accentHue === null ? 0
+            : Math.min(Math.abs(data.accentHue - topupHue), 360 - Math.abs(data.accentHue - topupHue));
+        check(
+            hueGap >= 25,
+            `${theme}: aksen berbeda dari aksen topup`,
+            `selisih ${hueGap}deg (marketplace ${data.accentHue}deg vs topup ${topupHue}deg)`
         );
 
         check(
-            data.searchBtnHue !== null && data.searchBtnHue >= CYAN_MIN && data.searchBtnHue <= CYAN_MAX
+            data.searchBtnHue !== null && data.searchBtnHue >= BLUE_MIN && data.searchBtnHue <= BLUE_MAX
                 && data.searchBtnSat >= 0.25,
-            `${theme}: tombol Cari memakai cyan referensi`,
+            `${theme}: tombol Cari memakai biru marketplace`,
             `hue ${data.searchBtnHue}deg sat ${(data.searchBtnSat * 100).toFixed(0)}% rgb(${data.searchBtnRgb})`
         );
 
@@ -151,12 +204,12 @@ function check(condition, label, detail = "") {
             : Math.min(Math.abs(data.activeChipHue - data.accentHue), 360 - Math.abs(data.activeChipHue - data.accentHue));
         check(
             chipHueGap <= 20 && data.activeChipSat >= 0.35,
-            `${theme}: chip kategori aktif diisi cyan referensi`,
+            `${theme}: chip kategori aktif diisi biru marketplace`,
             `hue ${data.activeChipHue}deg (selisih ${chipHueGap}deg dari aksen), sat ${(data.activeChipSat * 100).toFixed(0)}% rgb(${data.activeChipRgb})`
         );
 
         if (theme === "dark") {
-            check(data.pageLum < 70, "dark: permukaan gelap seperti referensi", `luminance ${data.pageLum} rgb(${data.pageRgb})`);
+            check(data.pageLum < 70, "dark: permukaan gelap tetap benar saat dipilih", `luminance ${data.pageLum} rgb(${data.pageRgb})`);
             check(
                 data.bodyBeforeBg !== "rgba(0, 0, 0, 0)" && data.bodyBeforeBg !== "transparent",
                 "dark: cahaya cyan latar aktif",
