@@ -86,8 +86,10 @@ const check = (ok, label, detail = "") => {
         await page.waitForSelector("#mktSearchInput", { timeout: 30000 });
         await page.click("#mktSearchInput");
         await page.keyboard.type("DANA");
+        // Tunggu judul provider yang NYATA, bukan kartu skeleton: skeleton
+        // juga berupa .market-card tanpa h4, jadi "ada kartu" saja tidak cukup.
         await page.waitForFunction(
-            () => document.querySelectorAll(".market-card").length > 0,
+            () => document.querySelectorAll(".market-card h4").length > 0,
             { timeout: 30000 }
         );
         const searched = await page.evaluate(() => ({
