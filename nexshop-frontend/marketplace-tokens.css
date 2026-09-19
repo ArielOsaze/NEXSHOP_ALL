@@ -90,11 +90,25 @@
    marketplace berbeda tanpa mengubah halaman reseller.
    ========================================================================== */
 
-:root {
+/* ==========================================================================
+   PENTING — KENAPA SELECTORNYA `:root:root:root[data-theme="light"]`
+
+   marketplace-theme.css mendefinisikan --mkt-primary dan --mkt-secondary di
+   dalam `:root[data-theme="light"]`, yaitu spesifisitas (0,2,0). Deklarasi
+   `:root` biasa hanya (0,1,0), jadi nilai milik marketplace-theme.css SELALU
+   menang dan identitas biru di bawah ini tidak pernah terpakai: halaman
+   marketplace masih memakai --mkt-primary #0891B2 (cyan sisa identitas topup).
+
+   marketplace-theme.css juga dipakai halaman reseller, jadi file itu TIDAK
+   boleh diubah. Mengulang `:root` menaikkan spesifisitas menjadi (0,3,0) tanpa
+   mengubah selector mana pun di file lain, sehingga penimpaan ini berlaku
+   khusus di halaman marketplace.
+   ========================================================================== */
+:root:root:root[data-theme="light"] {
     /* Nilai diukur supaya lulus AA di atas kertas terang (#FCFEFF) DAN di atas
        latar footer yang sedikit bertint (#F2F6FA):
-         --mkt-primary  #0056A8 -> 6.50:1 di kertas, 5.90:1 di tint footer
-         --mkt-secondary #1B5FAF -> 5.93:1 di kertas, 5.38:1 di tint footer
+         --mkt-primary  #0056A8 -> 7.17:1 di kertas, 6.68:1 di tint footer
+         --mkt-secondary #1B5FAF -> 6.29:1 di kertas, 5.86:1 di tint footer
        Sebelumnya --mkt-secondary masih #0E9BB5 (teal sisa identitas topup) dan
        hanya mencapai 3.39:1; "Hapus filter" di rail kategori memakainya. */
     --mkt-primary: #0056A8;
@@ -105,4 +119,7 @@
     --mkt-glow-soft: rgba(0, 86, 168, 0.12);
     --mkt-primary-tint: rgba(0, 86, 168, 0.10);
     --mkt-secondary-tint: rgba(27, 95, 175, 0.10);
+    /* Garis ini juga masih bertint cyan (rgba(8,145,178,...)) dari identitas
+       topup, jadi disamakan ke keluarga biru marketplace. */
+    --mkt-line-strong: rgba(0, 86, 168, 0.28);
 }
