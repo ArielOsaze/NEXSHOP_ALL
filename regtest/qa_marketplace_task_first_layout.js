@@ -112,6 +112,24 @@ function check(condition, label, detail = "") {
                     clipped.push((element.textContent || "").trim().replace(/\s+/g, " ").slice(0, 24));
                 }
             }
+            // Placeholder <input> tidak terdeteksi scrollWidth: ukur lebarnya.
+            const searchInput = document.querySelector("#mktSearchInput");
+            let placeholder = null;
+            if (searchInput) {
+                const inputStyle = getComputedStyle(searchInput);
+                const measure = document.createElement("canvas").getContext("2d");
+                measure.font = `${inputStyle.fontWeight} ${inputStyle.fontSize} ${inputStyle.fontFamily}`;
+                const inner = searchInput.clientWidth
+                    - parseFloat(inputStyle.paddingLeft || 0)
+                    - parseFloat(inputStyle.paddingRight || 0);
+                const textWidth = measure.measureText(searchInput.placeholder || "").width;
+                placeholder = {
+                    text: searchInput.placeholder,
+                    textWidth: Math.ceil(textWidth),
+                    innerWidth: Math.round(inner),
+                    fits: textWidth <= inner
+                };
+            }
             return {
                 innerWidth: innerWidth,
                 viewportHeight: innerHeight,
@@ -125,6 +143,7 @@ function check(condition, label, detail = "") {
                 railHeight: rail ? Math.round(rect(rail).height) : null,
                 titles,
                 clipped,
+                placeholder,
                 targets
             };
         }, TARGETS);
@@ -166,6 +185,15 @@ function check(condition, label, detail = "") {
 
         // Tidak boleh ada teks yang dipotong.
         check(metrics.clipped.length === 0, `${testCase.name}: tidak ada teks terpotong`, metrics.clipped.join(", "));
+
+        // Placeholder pencarian harus terbaca utuh, bukan terpotong di tengah kata.
+        if (metrics.placeholder) {
+            check(
+                metrics.placeholder.fits,
+                `${testCase.name}: placeholder pencarian utuh`,
+                `"${metrics.placeholder.text}" ${metrics.placeholder.textWidth}px / ruang ${metrics.placeholder.innerWidth}px`
+            );
+        }
 
         if (testCase.name === "mobile-375") {
             check(metrics.heroHeight !== null && metrics.heroHeight <= 340, "mobile-375: hero tidak mendominasi", `${metrics.heroHeight}px`);
