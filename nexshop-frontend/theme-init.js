@@ -34,6 +34,17 @@
             return;
         }
 
+        // Portal berita (daftar /berita dan artikel /berita/:slug) juga TERANG
+        // SAJA, dengan alasan yang sama seperti marketplace: tidak ada tombol
+        // tema di halaman itu, jadi tidak ada preferensi yang bisa dihormati.
+        // Nilai aksen tema gelap (#22D3EE) hanya mencapai 1,8:1 di atas kertas
+        // putih — teksnya tidak terbaca. Dan pembaca yang berpindah dari daftar
+        // berita terang ke artikel gelap akan merasa pindah situs.
+        if (path === "/berita" || path.startsWith("/berita/")) {
+            apply("light", false);
+            return;
+        }
+
         const key = isAdmin ? "nexshop-admin-theme" : "nexshop-public-theme";
         const storedTheme = localStorage.getItem(key);
         const cookieTheme = !isAdmin ? readCookie("nexshop_user_theme") : null;

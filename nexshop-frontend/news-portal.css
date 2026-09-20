@@ -1,0 +1,1612 @@
+/* Hallmark · genre: editorial · macrostructure: Catalogue · tone: utilitarian
+ * theme: light-only (vibe: "koran terang, bar gelap, cyan berita, label merah")
+ * nav: N6 (masthead + baris kategori) · footer: Ft1 (nx-footer bersama)
+ * enrichment: none — tipografi + data nyata, tanpa ornamen
+ * pre-emit critique: P5 H5 E4 S5 R4 V4
+ *
+ * ── KENAPA GAYA INI DI BERKAS TERPISAH ──────────────────────────────────
+ *   Dulu seluruh gaya portal ada di blok <style> inline sepanjang 17 KB.
+ *   Blok inline tidak bisa di-cache dan setiap perubahannya menuntut hash
+ *   CSP baru di nginx DAN _headers. Berkas eksternal dilayani
+ *   `style-src-elem 'self'` yang sudah diizinkan, di-cache 30 hari oleh
+ *   nginx, dan tidak menambah beban hash sama sekali. Halaman marketplace
+ *   di repo ini sudah memakai pola yang sama untuk delapan berkas CSS.
+ *
+ * ── ATURAN CSP YANG MENGIKAT SELURUH BERKAS INI ─────────────────────────
+ *   CSP produksi memuat `style-src-attr 'none'`. Artinya atribut
+ *   style="..." DIBLOKIR TOTAL. Sudah diuji langsung dengan Chrome:
+ *   atribut diblokir, sedangkan CSSOM (el.style.height = "40%") berjalan
+ *   normal. Karena itu tinggi batang grafik di portal ini diatur lewat
+ *   CSSOM dari JavaScript, bukan lewat atribut style.
+ *   JANGAN pernah menambahkan style="..." ke markup yang dihasilkan JS.
+ *
+ * ── KELAS YANG DIJAGA KONTRAK PRODUKSI (jangan ganti namanya) ───────────
+ *   regtest/qa_news_pagination_production.js menguji:
+ *     .article-card, .article-card .card-title, .page-btn,
+ *     .page-btn.active, .page-btn[aria-label='Halaman berikutnya'],
+ *     #paginationWrap tanpa onclick.
+ *   regtest/sim16_pending_checkout_docs.js menguji:
+ *     #catFilterWrap ada, dan #catNavLinks tidak memuat data-cat.
+ *   regtest/sim17_clean_urls_news_brand.js menguji:
+ *     badge kategori memakai `color: var(--cyan);`.
+ *   regtest/sim15_seo_thumbnail_cookies.js menunggu selector `.news-nav`.
+ *   Semua nama kelas itu dipertahankan apa adanya.
+ *
+ * ── DUA WARNA, DUA TUGAS ───────────────────────────────────────────────
+ *   CYAN (var(--cyan)) = identitas NexShop News, dipakai untuk tautan,
+ *     aksi, badge kategori, dan angka data. Satu warna untuk semua yang
+ *     bisa diklik, sehingga pembaca tahu apa yang bisa ditekan.
+ *   MERAH (--nws-red) = label editorial: "Terkini" pada ticker dan kicker
+ *     bagian data. Di portal berita merah MEMBAWA MAKNA (mendesak,
+ *     terkini), jadi ia dipakai hemat dan tidak pernah untuk tautan.
+ *   Karena tugasnya beda, keduanya tidak boleh saling menggantikan:
+ *   tautan tidak pernah merah, label urgensi tidak pernah cyan.
+ *
+ * ── TEMA ───────────────────────────────────────────────────────────────
+ *   Halaman ini TERANG SAJA, seperti koran dan seperti marketplace. Nilai
+ *   --cyan pada tema terang (#0E7490) mencapai 5,36:1 di atas kertas
+ *   putih; nilai tema gelap (#22D3EE) hanya 1,81:1 dan tidak terbaca.
+ *   Itu sebabnya tema terang dipaksa di theme-init.js, bukan diwarisi.
+ */
+
+/* ==========================================================================
+   1. TOKEN
+   Dideklarasikan di :root, bukan di .news-page, supaya tautan lompat yang
+   berada di luar pembungkus halaman tetap mendapat nilainya.
+   Semua warna di berkas ini HANYA boleh lewat token di bawah.
+   ========================================================================== */
+
+:root {
+    /* permukaan kertas */
+    --nws-paper: #FFFFFF;
+    --nws-paper-2: #F7F9FC;
+    --nws-band: #EEF3FA;
+
+    /* tinta */
+    --nws-ink: #0F172A;
+    --nws-ink-soft: #475569;
+    --nws-muted: #64748B;
+
+    /* garis */
+    --nws-rule: #E2E8F0;
+    --nws-rule-strong: #CBD5E1;
+
+    /* bar gelap */
+    --nws-bar: #0B1220;
+    --nws-on-bar: #F1F5F9;
+    --nws-on-bar-soft: #A8B6C8;
+
+    /* label editorial */
+    --nws-red: #C21B1B;
+    --nws-red-tint: #FDF0F0;
+    --nws-on-accent: #FFFFFF;
+
+    /* Cyan untuk permukaan GELAP. Nilai --cyan tema terang (#0E7490) hanya
+       3,6:1 di atas bar gelap; nilai ini 10,9:1. Satu hue, dua terang —
+       pelajaran yang sama seperti di halaman marketplace. */
+    --nws-cyan-bright: #22D3EE;
+
+    /* arah pasar */
+    --nws-up: #15803D;
+    --nws-down: #B91C1C;
+
+    /* bayangan */
+    --nws-shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 6px 18px rgb(15 23 42 / 0.05);
+
+    /* tipografi */
+    --nws-font-display: "Lexend", "Plus Jakarta Sans", system-ui, sans-serif;
+    --nws-font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+
+    /* spasi 4pt */
+    --nws-space-2xs: 0.25rem;
+    --nws-space-xs: 0.5rem;
+    --nws-space-sm: 0.75rem;
+    --nws-space-md: 1rem;
+    --nws-space-lg: 1.5rem;
+    --nws-space-xl: 2.25rem;
+    --nws-space-2xl: 3rem;
+
+    /* sudut: koran itu kertas, jadi sudutnya kecil dan konsisten */
+    --nws-radius-sm: 0.25rem;
+    --nws-radius: 0.5rem;
+
+    --nws-dur-short: 200ms;
+    --nws-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --nws-shell: 76rem;
+    --nws-pad: clamp(1rem, 4vw, 2rem);
+}
+
+/* ==========================================================================
+   2. DASAR
+   ========================================================================== */
+
+.news-page {
+    background: var(--nws-paper);
+    color: var(--nws-ink);
+    font-family: var(--nws-font-body);
+}
+
+.nws-shell {
+    width: 100%;
+    max-width: var(--nws-shell);
+    margin-inline: auto;
+    padding-inline: var(--nws-pad);
+}
+
+.news-page :focus-visible,
+.nws-skip:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+/* `hidden` di markup harus menang atas display apa pun dari CSS.
+   Tanpa aturan ini, `hidden` pada bagian ber-`display:grid` tidak bekerja
+   dan pembaca melihat kotak kosong. */
+.news-page [hidden],
+.nws-skip[hidden] {
+    display: none !important;
+}
+
+/* Hanya untuk pembaca layar. */
+.nws-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Tautan lompat: hanya tampil saat difokus keyboard. */
+.nws-skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: var(--nws-space-sm) var(--nws-space-md);
+    background: var(--nws-bar);
+    color: var(--nws-on-bar);
+    font-family: var(--nws-font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nws-skip:focus {
+    left: var(--nws-space-md);
+    top: var(--nws-space-md);
+}
+
+/* ==========================================================================
+   3. BAR ATAS — tipis, gelap, memuat navigasi situs dan tanggal
+   ========================================================================== */
+
+.nws-utility {
+    background: var(--nws-bar);
+    color: var(--nws-on-bar-soft);
+    font-size: 0.75rem;
+}
+
+.nws-utility__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nws-space-md);
+    min-height: 2.25rem;
+}
+
+.nws-utility__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nws-space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nws-utility__links a {
+    color: var(--nws-on-bar-soft);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nws-utility__links a:hover {
+    color: var(--nws-on-bar);
+}
+
+.nws-utility__date {
+    color: var(--nws-on-bar-soft);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. MASTHEAD (N6) — logo + wordmark, garis ganda di bawah
+   ========================================================================== */
+
+.nws-masthead {
+    background: var(--nws-paper);
+    border-bottom: 3px double var(--nws-ink);
+}
+
+.nws-masthead__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--nws-space-md);
+    padding-block: var(--nws-space-lg);
+}
+
+.nws-masthead__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: clamp(1.5rem, 3.4vw, 2.125rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+/* Logo NexShop dipakai apa adanya: tidak dipotong, tidak diwarnai ulang. */
+.nws-masthead__brand img {
+    width: 2.25rem;
+    height: 2.25rem;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.nws-masthead__brand em {
+    color: var(--cyan);
+    font-style: normal;
+}
+
+.nws-masthead__suffix {
+    color: var(--nws-ink-soft);
+    font-weight: 600;
+}
+
+.nws-masthead__tag {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--nws-muted);
+    font-size: 0.75rem;
+}
+
+.nws-masthead__aside {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-sm);
+}
+
+.nws-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nws-search__input {
+    width: 15rem;
+    max-width: 42vw;
+    min-height: 2.5rem;
+    padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+    border: 1px solid var(--nws-rule-strong);
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-paper-2);
+    color: var(--nws-ink);
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+.nws-search__input::placeholder {
+    color: var(--nws-muted);
+}
+
+.nws-search__btn {
+    position: absolute;
+    right: 0.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: var(--nws-radius-sm);
+    background: none;
+    color: var(--nws-ink-soft);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.nws-search__btn:hover {
+    color: var(--cyan);
+}
+
+/* ==========================================================================
+   5. NAV KATEGORI
+   Kelas `news-nav` dipertahankan: seoThumbnailService menunggu selector ini
+   sebelum memotret halaman untuk thumbnail SEO.
+   ========================================================================== */
+
+.news-page .news-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--nws-paper);
+    border-bottom: 1px solid var(--nws-rule);
+}
+
+.nws-nav__scroll {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-2xs);
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+
+.nws-nav__scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.news-page .cat-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.7rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--nws-ink-soft);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.news-page .cat-btn:hover {
+    color: var(--nws-ink);
+}
+
+.news-page .cat-btn.active {
+    border-bottom-color: var(--cyan);
+    color: var(--cyan);
+}
+
+/* ==========================================================================
+   6. TICKER TERKINI
+   ========================================================================== */
+
+.nws-ticker {
+    border-bottom: 1px solid var(--nws-rule);
+    background: var(--nws-paper);
+}
+
+.nws-ticker__inner {
+    display: flex;
+    align-items: stretch;
+}
+
+.nws-ticker__label {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding-inline: var(--nws-space-md);
+    background: var(--nws-red);
+    color: var(--nws-on-accent);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.nws-ticker__track {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-md);
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-block: 0.55rem;
+    padding-inline: var(--nws-space-md);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.nws-ticker__track::-webkit-scrollbar {
+    display: none;
+}
+
+.nws-ticker__item {
+    color: var(--nws-ink-soft);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nws-ticker__item:hover {
+    color: var(--cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nws-ticker__sep {
+    flex: 0 0 auto;
+    color: var(--nws-rule-strong);
+    font-size: 0.6875rem;
+}
+
+/* ==========================================================================
+   7. PAKET UTAMA — satu berita besar + daftar pendamping
+   ========================================================================== */
+
+.nws-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: var(--nws-space-lg);
+    padding-block: var(--nws-space-xl);
+}
+
+.nws-lead__side {
+    display: grid;
+    gap: var(--nws-space-md);
+    align-content: start;
+    padding-left: var(--nws-space-lg);
+    border-left: 1px solid var(--nws-rule);
+}
+
+.nws-side__head {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-xs);
+    margin: 0;
+    color: var(--nws-muted);
+    font-family: var(--nws-font-display);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.nws-side__head::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--nws-red);
+}
+
+/* ── berita utama ── */
+
+.news-page .hero-article {
+    display: grid;
+    gap: var(--nws-space-sm);
+    text-decoration: none;
+    color: inherit;
+}
+
+.hero-media {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-band);
+}
+
+.hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-media__empty {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--nws-rule-strong);
+    font-size: 2rem;
+}
+
+.news-page .article-cat-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: var(--cyan);
+    color: var(--nws-on-accent);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Badge di dalam hero menempel di sudut gambar; di kartu grid ia mengalir
+   biasa karena kartu sudah punya judul di bawah gambar. */
+.news-page .hero-media .article-cat-badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.news-page .hero-title {
+    margin: 0;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.news-page .hero-article:hover .hero-title {
+    color: var(--cyan);
+}
+
+.news-page .hero-excerpt {
+    margin: 0;
+    color: var(--nws-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.news-page .article-meta-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--nws-space-xs);
+    color: var(--nws-muted);
+    font-size: 0.75rem;
+}
+
+.news-page .article-meta-line .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--nws-rule-strong);
+}
+
+/* ── pendamping: gambar kecil di kiri, judul di kanan ── */
+
+.nws-side-item {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--nws-space-sm);
+    padding-bottom: var(--nws-space-md);
+    border-bottom: 1px solid var(--nws-rule);
+    text-decoration: none;
+    color: inherit;
+}
+
+.nws-side-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.nws-side-item__media {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-band);
+}
+
+.nws-side-item__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.nws-side-item__title {
+    display: block;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+}
+
+.nws-side-item:hover .nws-side-item__title {
+    color: var(--cyan);
+}
+
+.nws-side-item__meta {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--nws-muted);
+    font-size: 0.6875rem;
+}
+
+/* ==========================================================================
+   8. STRIP INDEKS PASAR
+   ========================================================================== */
+
+.nws-market {
+    border-block: 1px solid var(--nws-rule);
+    background: var(--nws-paper-2);
+}
+
+.nws-market__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-md);
+    min-height: 3.25rem;
+}
+
+.nws-market__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: 0 0 auto;
+    color: var(--nws-muted);
+    font-family: var(--nws-font-display);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.nws-market__label::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--nws-red);
+}
+
+.nws-market__list {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+
+.nws-market__list::-webkit-scrollbar {
+    display: none;
+}
+
+.nws-market__item {
+    display: grid;
+    gap: 0.1rem;
+    flex: 0 0 auto;
+}
+
+.nws-market__name {
+    color: var(--nws-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.nws-market__value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.nws-market__number {
+    color: var(--nws-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.nws-market__change {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.nws-market__change.is-up {
+    color: var(--nws-up);
+}
+
+.nws-market__change.is-down {
+    color: var(--nws-down);
+}
+
+/* ==========================================================================
+   9. BAGIAN UMUM
+   ========================================================================== */
+
+.nws-section {
+    padding-block: var(--nws-space-2xl);
+}
+
+.nws-section__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--nws-space-md);
+    margin-bottom: var(--nws-space-lg);
+    padding-bottom: var(--nws-space-sm);
+    border-bottom: 2px solid var(--nws-ink);
+}
+
+.nws-section__title {
+    margin: 0;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.nws-section__count {
+    flex: 0 0 auto;
+    color: var(--nws-muted);
+    font-size: 0.8125rem;
+}
+
+/* ==========================================================================
+   10. SOROTAN: grid artikel + rel terpopuler
+   ========================================================================== */
+
+.nws-spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: var(--nws-space-xl);
+    padding-block: var(--nws-space-2xl);
+}
+
+.nws-spotlight__rail {
+    display: grid;
+    gap: var(--nws-space-md);
+    align-content: start;
+    padding-left: var(--nws-space-lg);
+    border-left: 1px solid var(--nws-rule);
+    /* WAJIB: `align-self: start`. Sebagai item grid, rel secara bawaan
+       direntangkan setinggi baris grid — terukur 1982px, setinggi kolom
+       artikel di sebelahnya. Elemen yang sudah setinggi wadahnya tidak punya
+       ruang bergerak, jadi `position: sticky` di bawah ini TIDAK akan
+       terlihat bekerja sama sekali. Dengan `align-self: start`, tingginya
+       kembali 458px dan sticky benar-benar menempel.
+       Catatan: `align-content: start` di atas mengatur anak-anak rel, BUKAN
+       rel sebagai item grid — keduanya dibutuhkan dan bukan duplikat. */
+    align-self: start;
+    /* Grid artikel jauh lebih tinggi daripada rel (terukur ~2078px vs
+       ~458px). Tanpa sticky, separuh kanan halaman menjadi ruang kosong
+       panjang. Dengan sticky, rel mengikuti pembaca saat menggulir — pola
+       yang dipakai portal berita besar, dan mengisi ruang itu dengan sesuatu
+       yang berguna, bukan dengan menambah konten karangan.
+       `top` memberi ruang untuk nav kategori yang juga sticky (2.75rem)
+       supaya rel tidak menempel tepat di bawahnya. */
+    position: sticky;
+    top: calc(2.75rem + var(--nws-space-md));
+}
+
+/* Rel hanya masuk akal sebagai sticky di layar lebar. Di layar sempit ia
+   pindah ke bawah grid dan harus mengalir normal. */
+@media (max-width: 62rem) {
+    .nws-spotlight__rail {
+        position: static;
+        top: auto;
+    }
+}
+
+/* Kalau seluruh artikel sudah tampil di paket utama, kolom grid dikosongkan
+   dan rel terpopuler mengambil seluruh lebar. Tanpa ini, halaman menyisakan
+   satu kolom sempit di kanan dengan ruang kosong besar di kiri. */
+.nws-spotlight--rail-only {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.nws-spotlight--rail-only .nws-spotlight__rail {
+    padding-left: 0;
+    border-left: 0;
+}
+
+/* ── kartu artikel: `.article-card` dan `.card-title` kontrak produksi ── */
+
+.news-page .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--nws-space-lg);
+}
+
+.news-page .article-card {
+    display: grid;
+    gap: var(--nws-space-sm);
+    align-content: start;
+    text-decoration: none;
+    color: inherit;
+}
+
+.article-card__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-band);
+}
+
+.article-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.article-card__media--empty {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--nws-rule-strong);
+    font-size: 1.5rem;
+}
+
+.news-page .card-title {
+    margin: 0;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+.news-page .article-card:hover .card-title {
+    color: var(--cyan);
+}
+
+.news-page .card-excerpt {
+    margin: 0;
+    color: var(--nws-ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.news-page .card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--nws-space-xs);
+    color: var(--nws-muted);
+    font-size: 0.75rem;
+}
+
+.news-page .card-meta .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--nws-rule-strong);
+}
+
+/* ── terpopuler: daftar bernomor ── */
+
+.nws-popular {
+    display: grid;
+    gap: var(--nws-space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nws-popular__item {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--nws-space-sm);
+    padding-bottom: var(--nws-space-md);
+    border-bottom: 1px solid var(--nws-rule);
+}
+
+.nws-popular__item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.nws-popular__rank {
+    color: var(--nws-rule-strong);
+    font-family: var(--nws-font-display);
+    font-size: 1.375rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.nws-popular__title {
+    display: block;
+    color: var(--nws-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.nws-popular__item:hover .nws-popular__title {
+    color: var(--cyan);
+}
+
+.nws-popular__meta {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--nws-muted);
+    font-size: 0.6875rem;
+}
+
+/* ==========================================================================
+   11. PAGINASI — `.page-btn`, `.page-btn.active`, dan #paginationWrap
+   adalah kontrak produksi; jangan ganti nama kelasnya.
+   ========================================================================== */
+
+.news-page .pagination-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nws-space-xs);
+    margin-top: var(--nws-space-xl);
+}
+
+.news-page .page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.7rem;
+    border: 1px solid var(--nws-rule-strong);
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-paper);
+    color: var(--nws-ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.news-page .page-btn:hover:not(:disabled) {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.news-page .page-btn.active {
+    border-color: var(--cyan);
+    background: var(--cyan);
+    color: var(--nws-on-accent);
+}
+
+.news-page .page-btn:disabled {
+    color: var(--nws-rule-strong);
+    cursor: not-allowed;
+}
+
+.nws-page-gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    color: var(--nws-muted);
+}
+
+/* ==========================================================================
+   12. BAND DATA & RISET
+   ========================================================================== */
+
+.nws-report {
+    background: var(--nws-band);
+    border-block: 1px solid var(--nws-rule);
+    padding-block: var(--nws-space-2xl);
+}
+
+.nws-report__head {
+    max-width: 52rem;
+    margin-bottom: var(--nws-space-lg);
+}
+
+.nws-report__kicker {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-xs);
+    margin: 0 0 var(--nws-space-xs);
+    color: var(--nws-red);
+    font-family: var(--nws-font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.nws-report__title {
+    margin: 0;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: clamp(1.375rem, 3vw, 1.875rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.nws-report__body {
+    margin: var(--nws-space-sm) 0 0;
+    color: var(--nws-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.nws-report__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--nws-space-lg);
+    padding: var(--nws-space-lg);
+    border: 1px solid var(--nws-rule);
+    border-radius: var(--nws-radius);
+    background: var(--nws-paper);
+    box-shadow: var(--nws-shadow-card);
+}
+
+.nws-chart__title {
+    margin: 0 0 var(--nws-space-md);
+    color: var(--nws-ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.nws-chart__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--nws-space-sm);
+    height: 12rem;
+    padding-top: var(--nws-space-sm);
+    border-bottom: 1px solid var(--nws-rule-strong);
+}
+
+.nws-chart__bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.3rem;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+}
+
+/* Tinggi diisi lewat CSSOM dari data (atribut style diblokir CSP).
+   Nilai awalnya 0 supaya batang tidak pernah muncul salah tinggi sebelum
+   datanya siap. */
+.nws-chart__fill {
+    width: 100%;
+    height: 0;
+    min-height: 0.25rem;
+    border-radius: var(--nws-radius-sm) var(--nws-radius-sm) 0 0;
+    background: var(--cyan);
+    opacity: 0.32;
+    transition: height var(--nws-dur-short) var(--nws-ease-out);
+}
+
+/* Batang terakhir = periode terkini, jadi dibuat penuh supaya mata langsung
+   tahu mana yang terbaru tanpa perlu membaca labelnya. */
+.nws-chart__bar:last-child .nws-chart__fill {
+    opacity: 1;
+}
+
+.nws-chart__label {
+    color: var(--nws-muted);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.nws-report__stats {
+    display: grid;
+    gap: var(--nws-space-md);
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nws-stat {
+    display: grid;
+    gap: 0.15rem;
+    padding: var(--nws-space-md);
+    border: 1px solid var(--nws-rule);
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-paper-2);
+}
+
+.nws-stat__value {
+    color: var(--cyan);
+    font-family: var(--nws-font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.nws-stat__label {
+    color: var(--nws-ink-soft);
+    font-size: 0.8125rem;
+}
+
+/* Penanda "contoh": pembaca tidak boleh mengira ini data pasar sungguhan.
+   Tanda ini hilang sendiri begitu nilainya diganti di news-sample-data.js. */
+.nws-sample-flag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--nws-rule-strong);
+    border-radius: var(--nws-radius-sm);
+    color: var(--nws-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   13. KOLOM OPINI
+   ========================================================================== */
+
+.nws-opinion {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--nws-space-lg);
+}
+
+.nws-opinion__item {
+    display: grid;
+    gap: var(--nws-space-sm);
+    align-content: start;
+    padding-top: var(--nws-space-md);
+    border-top: 3px solid var(--nws-ink);
+}
+
+.nws-opinion__quote {
+    color: var(--nws-rule-strong);
+    font-family: var(--nws-font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 0.6;
+}
+
+.nws-opinion__title {
+    margin: 0;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+}
+
+.nws-opinion__excerpt {
+    margin: 0;
+    color: var(--nws-ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.nws-opinion__author {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-sm);
+    padding-top: var(--nws-space-xs);
+}
+
+.nws-opinion__avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--nws-band);
+    color: var(--nws-ink-soft);
+    font-family: var(--nws-font-display);
+    font-size: 0.875rem;
+    font-weight: 800;
+    overflow: hidden;
+}
+
+.nws-opinion__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nws-opinion__name {
+    display: block;
+    color: var(--nws-ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.nws-opinion__role {
+    display: block;
+    color: var(--nws-muted);
+    font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   14. WEBINAR — kartu gelap
+   ========================================================================== */
+
+.nws-webinar {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    align-items: center;
+    gap: var(--nws-space-lg);
+    padding: var(--nws-space-xl);
+    border-radius: var(--nws-radius);
+    background: var(--nws-bar);
+    color: var(--nws-on-bar);
+}
+
+.nws-webinar__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nws-space-xs);
+    margin-bottom: var(--nws-space-sm);
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-red);
+    color: var(--nws-on-accent);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.nws-webinar__title {
+    margin: 0;
+    font-family: var(--nws-font-display);
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+}
+
+.nws-webinar__body {
+    margin: var(--nws-space-sm) 0 0;
+    color: var(--nws-on-bar-soft);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.nws-webinar__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: var(--nws-space-sm);
+    color: var(--nws-cyan-bright);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.nws-webinar__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: var(--nws-space-lg);
+    border: 0;
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-paper);
+    color: var(--nws-bar);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.nws-webinar__cta:hover {
+    background: var(--nws-cyan-bright);
+}
+
+/* ==========================================================================
+   15. LANGGANAN
+   ========================================================================== */
+
+.nws-subscribe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: var(--nws-space-xl);
+    align-items: start;
+    padding-block: var(--nws-space-2xl);
+}
+
+.nws-subscribe__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: var(--nws-space-sm);
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-red-tint);
+    color: var(--nws-red);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.nws-subscribe__title {
+    margin: 0;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: clamp(1.375rem, 3vw, 1.875rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.nws-subscribe__body {
+    margin: var(--nws-space-sm) 0 0;
+    max-width: 46ch;
+    color: var(--nws-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.nws-form {
+    display: grid;
+    gap: var(--nws-space-sm);
+    padding: var(--nws-space-lg);
+    border: 1px solid var(--nws-rule);
+    border-radius: var(--nws-radius);
+    background: var(--nws-paper);
+    box-shadow: var(--nws-shadow-card);
+}
+
+.nws-form__label {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--nws-ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.nws-form__label input,
+.nws-form__label select {
+    min-height: 2.75rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--nws-rule-strong);
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-paper);
+    color: var(--nws-ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.nws-form__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    border: 0;
+    border-radius: var(--nws-radius-sm);
+    background: var(--cyan);
+    color: var(--nws-on-accent);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nws-form__submit:hover {
+    background: var(--cyan-2);
+}
+
+.nws-form__note {
+    margin: 0;
+    color: var(--nws-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.nws-form__status {
+    margin: 0;
+    color: var(--nws-ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   16. KEADAAN: memuat, kosong, galat
+   `.state-block` dipertahankan dari portal lama supaya gaya keadaan tetap
+   sama dengan halaman lain.
+   ========================================================================== */
+
+.nws-skeleton {
+    display: grid;
+    gap: var(--nws-space-sm);
+}
+
+.nws-skeleton__media {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-band);
+    animation: nws-pulse 1.4s var(--nws-ease-out) infinite;
+}
+
+.nws-skeleton__line {
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--nws-band);
+    animation: nws-pulse 1.4s var(--nws-ease-out) infinite;
+}
+
+.nws-skeleton__line--short {
+    width: 55%;
+}
+
+@keyframes nws-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+.news-page .state-block {
+    display: grid;
+    place-items: center;
+    gap: var(--nws-space-xs);
+    grid-column: 1 / -1;
+    padding: var(--nws-space-2xl) var(--nws-space-md);
+    border: 1px dashed var(--nws-rule-strong);
+    border-radius: var(--nws-radius);
+    text-align: center;
+}
+
+.news-page .state-block .state-icon {
+    color: var(--nws-rule-strong);
+    font-size: 1.75rem;
+}
+
+.news-page .state-block h4 {
+    margin: 0;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.news-page .state-block p {
+    margin: 0;
+    max-width: 42ch;
+    color: var(--nws-muted);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.news-page .state-block .cat-btn {
+    margin-top: var(--nws-space-xs);
+    border: 1px solid var(--nws-rule-strong);
+    border-radius: var(--nws-radius-sm);
+    padding-inline: var(--nws-space-md);
+}
+
+/* ==========================================================================
+   17. FOOTER BERSAMA
+   `.nx-footer` berasal dari style.css dan dipakai semua halaman publik.
+   Di sini hanya dirapikan agar tidak menabrak band langganan di atasnya.
+   ========================================================================== */
+
+.news-page .nx-footer {
+    margin-top: 0;
+}
+
+/* ==========================================================================
+   18. RESPONSIF
+   Di bawah 62rem jadi satu kolom; di bawah 40rem ukuran huruf turun satu
+   langkah. Target sentuh tetap >= 44px.
+   ========================================================================== */
+
+@media (max-width: 62rem) {
+    .nws-lead {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nws-lead__side {
+        padding-left: 0;
+        padding-top: var(--nws-space-lg);
+        border-left: 0;
+        border-top: 1px solid var(--nws-rule);
+    }
+
+    .nws-spotlight {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--nws-space-lg);
+    }
+
+    .nws-spotlight__rail {
+        padding-left: 0;
+        padding-top: var(--nws-space-lg);
+        border-left: 0;
+        border-top: 1px solid var(--nws-rule);
+    }
+
+    .nws-report__panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nws-subscribe {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nws-webinar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 40rem) {
+    .nws-masthead__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--nws-space-sm);
+    }
+
+    .nws-masthead__aside,
+    .nws-search {
+        width: 100%;
+    }
+
+    .nws-search__input {
+        width: 100%;
+        max-width: none;
+    }
+
+    .nws-section__head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--nws-space-xs);
+    }
+
+    .news-page .articles-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nws-webinar {
+        padding: var(--nws-space-lg);
+    }
+
+    .nws-chart__bars {
+        height: 9rem;
+    }
+}
+
+@media (max-width: 22rem) {
+    .nws-side-item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ==========================================================================
+   19. GERAK
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .nws-skeleton__media,
+    .nws-skeleton__line {
+        animation: none;
+    }
+
+    .nws-chart__fill {
+        transition: none;
+    }
+}

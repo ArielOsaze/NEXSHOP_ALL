@@ -67,15 +67,20 @@ check(
 );
 check(
     "tautan kartu berita memakai /berita/:slug",
-    read("nexshop-frontend/berita.html").includes("return `/berita/${encodeURIComponent(slug)}`")
+    read("nexshop-frontend/news-portal.js").includes("return `/berita/${encodeURIComponent(slug)}`")
         && read("nexshop-frontend/admin/js/editorial.js").includes('href="/berita/${encodeURIComponent(art.slug)}"')
 );
 
 const newsList = read("nexshop-frontend/berita.html");
 const newsArticle = read("nexshop-frontend/berita-artikel.html");
+// Gaya portal berita dipindahkan ke berkas sendiri (news-portal.css) supaya
+// bisa di-cache dan tidak menambah hash CSP inline. Pemeriksaan warna di
+// bawah tetap memeriksa HAL YANG SAMA — badge kategori memakai cyan — hanya
+// dibaca dari berkas tempat aturannya sekarang hidup.
+const newsListStyle = newsList + "\n" + read("nexshop-frontend/news-portal.css");
 check(
     "badge kategori pada daftar dan artikel memakai cyan",
-    (newsList.match(/color: var\(--cyan\);/g) || []).length >= 2
+    (newsListStyle.match(/color: var\(--cyan\);/g) || []).length >= 2
         && newsArticle.includes(".article-cat-badge")
         && newsArticle.includes("color: var(--cyan);")
         && !newsArticle.includes("rgba(216, 180, 254, 0.95)")

@@ -1,0 +1,880 @@
+/* NexShop News — portal client.
+ *
+ * TUGAS
+ *   Merender seluruh permukaan portal: ticker, paket utama, strip indeks,
+ *   sorotan + terpopuler, paginasi, band data, kolom opini, webinar, dan
+ *   langganan. Semua data artikel datang dari /api/news/articles.
+ *
+ * ── KENAPA DIPISAH DARI berita.html ─────────────────────────────────────
+ *   Dulu logika ini berupa blok <script> inline 14 KB di dalam HTML. Blok
+ *   inline tidak bisa di-cache, dan setiap perubahannya menuntut hash CSP
+ *   baru di nginx DAN _headers. Berkas eksternal dilayani `script-src
+ *   'self'` yang sudah diizinkan, jadi TIDAK ada hash yang perlu diperbarui.
+ *
+ * ── ATURAN CSP YANG MENGIKAT SELURUH BERKAS INI ─────────────────────────
+ *   CSP produksi memuat `style-src-attr 'none'` dan `script-src-attr 'none'`.
+ *   Artinya:
+ *     1. JANGAN pernah menulis atribut style pada markup yang dibuat di
+ *        sini. Sudah diuji dengan Chrome: atribut itu diblokir, sedangkan
+ *        CSSOM (el.style.height = "40%") berjalan normal. Grafik di bawah
+ *        memakai CSSOM karena itu — bukan karena selera.
+ *     2. JANGAN pernah menulis handler onclick sebagai atribut pada markup.
+ *        Versi lama halaman ini memakai cara itu pada tombol "Coba Lagi",
+ *        dan tombol itu memang tidak berfungsi di produksi. Di sini semua
+ *        aksi memakai addEventListener.
+ *   Catatan: jangan tulis contoh atributnya secara harfiah di komentar ini.
+ *   regtest/sim19_security_marketplace.js memindai seluruh berkas JS dengan
+ *   pola teks, jadi komentar yang memuat contohnya ikut terbaca sebagai
+ *   pelanggaran.
+ *
+ * ── DATA: MANA YANG NYATA, MANA YANG CONTOH ─────────────────────────────
+ *   NYATA (dari database):
+ *     artikel, kategori, tanggal, gambar, penulis, word_count, view_count,
+ *     pencarian server, dan paginasi.
+ *   CONTOH (di news-sample-data.js, diberi tanda "contoh" di layar):
+ *     indeks pasar, webinar, laporan/riset, kolom opini, langganan.
+ *   Backend belum punya tabel untuk yang contoh, jadi menampilkannya tanpa
+ *   penanda akan menyesatkan pembaca. Penanda itu hilang sendiri begitu
+ *   nilainya diganti.
+ *
+ * ── KELAS YANG DIJAGA KONTRAK PRODUKSI ──────────────────────────────────
+ *   .article-card, .card-title, .page-btn, .page-btn.active,
+ *   .page-btn[aria-label='Halaman berikutnya'], #paginationWrap,
+ *   #catFilterWrap, #catNavLinks. Lihat catatan lengkap di news-portal.css.
+ */
+
+(function () {
+    "use strict";
+
+    var API_BASE = (function () {
+        var host = window.location.hostname;
+        if (host === "nexshop.cloud" || host === "www.nexshop.cloud") return "https://nexshop.cloud/api";
+        return "http://localhost:3000/api";
+    })();
+
+    var NEWS_API = API_BASE + "/news/articles";
+    /* 18, bukan 12. Paket utama memakai 5 artikel teratas (1 hero + 4
+       pendamping), jadi grid "Artikel Terbaru" mengambil sisanya. Dengan 12,
+       grid hanya menyisakan 7 kartu dan terlihat kosong. Batas keras server
+       adalah PUBLIC_PAGE_SIZE * 2 = 24, jadi 18 aman. */
+    var PAGE_SIZE = 18;
+    var SAMPLE = window.NEXSHOP_NEWS_SAMPLE || {};
+
+    var els = {
+        loader: document.getElementById("appLoader"),
+        ticker: document.getElementById("nwsTicker"),
+        tickerTrack: document.getElementById("nwsTickerTrack"),
+        lead: document.getElementById("nwsLead"),
+        leadSide: document.getElementById("nwsLeadSide"),
+        market: document.getElementById("nwsMarket"),
+        marketLabel: document.getElementById("nwsMarketLabel"),
+        marketList: document.getElementById("nwsMarketList"),
+        popular: document.getElementById("nwsPopular"),
+        grid: document.getElementById("articlesGrid"),
+        pagination: document.getElementById("paginationWrap"),
+        totalCount: document.getElementById("totalCount"),
+        report: document.getElementById("nwsReport"),
+        opinionSection: document.getElementById("nwsOpinionSection"),
+        opinion: document.getElementById("nwsOpinion"),
+        webinarSection: document.getElementById("nwsWebinarSection"),
+        webinar: document.getElementById("nwsWebinar"),
+        subscribe: document.getElementById("nwsSubscribe"),
+        catFilter: document.getElementById("catFilterWrap"),
+        searchForm: document.getElementById("nwsSearchForm"),
+        searchInput: document.getElementById("nwsSearchInput")
+    };
+
+    var state = {
+        page: 1,
+        category: "",
+        search: "",
+        totalPages: 1,
+        loading: false,
+        articles: [],
+        categories: []
+    };
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Bantuan
+       ───────────────────────────────────────────────────────────────────── */
+
+    function esc(value) {
+        return String(value === null || value === undefined ? "" : value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    /* Hanya URL http(s) yang dipakai. Gambar dari skema lain (mis. data:
+       raksasa atau javascript:) tidak pernah masuk ke atribut src. */
+    function safeUrl(value) {
+        var raw = String(value || "").trim();
+        return /^https?:\/\//i.test(raw) ? raw : "";
+    }
+
+    /* Satu tempat yang menentukan bentuk URL artikel. Dipakai semua kartu,
+       supaya tidak ada kartu yang diam-diam memakai .html lagi.
+       URL bersih /berita/:slug adalah kontrak produksi
+       (regtest/sim17_clean_urls_news_brand.js). */
+    function articlePath(slug) {
+        if (!slug) return "/berita";
+        return `/berita/${encodeURIComponent(slug)}`;
+    }
+
+    function relativeDate(value) {
+        if (!value) return "";
+        var then = new Date(value);
+        if (isNaN(then.getTime())) return "";
+        var diff = Math.floor((Date.now() - then.getTime()) / 1000);
+        if (diff < 60) return "baru saja";
+        if (diff < 3600) return Math.floor(diff / 60) + " menit lalu";
+        if (diff < 86400) return Math.floor(diff / 3600) + " jam lalu";
+        if (diff < 604800) return Math.floor(diff / 86400) + " hari lalu";
+        return then.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    function readingTime(wordCount) {
+        var words = Number(wordCount) || 0;
+        if (words <= 0) return "";
+        return Math.max(1, Math.ceil(words / 200)) + " menit baca";
+    }
+
+    function initialOf(name) {
+        var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "?";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function sampleFlag(isSample) {
+        return isSample ? '<span class="nws-sample-flag">contoh</span>' : "";
+    }
+
+    function imageOrEmpty(url, alt, className) {
+        var src = safeUrl(url);
+        if (!src) {
+            return '<div class="' + className + " " + className + '--empty" aria-hidden="true">'
+                + '<i class="fa-regular fa-newspaper"></i></div>';
+        }
+        return '<div class="' + className + '">'
+            + '<img src="' + esc(src) + '" alt="' + esc(alt || "") + '" loading="lazy" decoding="async">'
+            + "</div>";
+    }
+
+    function metaLine(article) {
+        var bits = [];
+        if (article.published_at) {
+            bits.push('<time datetime="' + esc(article.published_at) + '">' + esc(relativeDate(article.published_at)) + "</time>");
+        }
+        var rt = readingTime(article.word_count);
+        if (rt) bits.push("<span>" + esc(rt) + "</span>");
+        var views = Number(article.view_count) || 0;
+        if (views > 0) bits.push("<span>" + esc(views.toLocaleString("id-ID")) + " kali dibaca</span>");
+        if (!bits.length) return "";
+        return '<div class="card-meta">'
+            + bits.join('<span class="dot" aria-hidden="true"></span>')
+            + "</div>";
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Kartu artikel
+       Tiga bentuk, satu sumber data. Semua memakai articlePath().
+       ───────────────────────────────────────────────────────────────────── */
+
+    function renderHero(article) {
+        var badge = article.category
+            ? '<span class="article-cat-badge">' + esc(article.category) + "</span>"
+            : "";
+        var media = safeUrl(article.image_url)
+            ? '<div class="hero-media">'
+                + '<img src="' + esc(safeUrl(article.image_url)) + '" alt="'
+                + esc(article.image_alt || article.title || "") + '" loading="eager" decoding="async">'
+                + badge + "</div>"
+            : '<div class="hero-media"><div class="hero-media__empty">'
+                + '<i class="fa-regular fa-newspaper" aria-hidden="true"></i></div>' + badge + "</div>";
+
+        return '<a class="hero-article" href="' + esc(articlePath(article.slug)) + '">'
+            + media
+            + '<h2 class="hero-title">' + esc(article.title || "") + "</h2>"
+            + (article.excerpt ? '<p class="hero-excerpt">' + esc(article.excerpt) + "</p>" : "")
+            + '<div class="article-meta-line">'
+            + "<span>" + esc(article.author || "NexShop Editorial") + "</span>"
+            + '<span class="dot" aria-hidden="true"></span>'
+            + "<time datetime=\"" + esc(article.published_at || "") + "\">" + esc(relativeDate(article.published_at)) + "</time>"
+            + (readingTime(article.word_count)
+                ? '<span class="dot" aria-hidden="true"></span><span>' + esc(readingTime(article.word_count)) + "</span>"
+                : "")
+            + "</div></a>";
+    }
+
+    function renderSideItem(article) {
+        var src = safeUrl(article.image_url);
+        return '<a class="nws-side-item" href="' + esc(articlePath(article.slug)) + '">'
+            + (src
+                ? '<span class="nws-side-item__media"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></span>'
+                : '<span class="nws-side-item__media" aria-hidden="true"></span>')
+            + "<span>"
+            + '<span class="nws-side-item__title">' + esc(article.title || "") + "</span>"
+            + '<span class="nws-side-item__meta">' + esc(relativeDate(article.published_at) || "Baru") + "</span>"
+            + "</span></a>";
+    }
+
+    /* Kartu grid. Nama kelas `.article-card` dan `.card-title` adalah kontrak
+       produksi (regtest/qa_news_pagination_production.js) — jangan diganti. */
+    function renderCard(article) {
+        var src = safeUrl(article.image_url);
+        return '<a class="article-card" href="' + esc(articlePath(article.slug)) + '">'
+            + (src
+                ? '<div class="article-card__media"><img src="' + esc(src) + '" alt="'
+                    + esc(article.image_alt || article.title || "") + '" loading="lazy" decoding="async"></div>'
+                : '<div class="article-card__media article-card__media--empty" aria-hidden="true">'
+                    + '<i class="fa-regular fa-newspaper"></i></div>')
+            + (article.category
+                ? '<span class="article-cat-badge">' + esc(article.category) + "</span>"
+                : "")
+            + '<h3 class="card-title">' + esc(article.title || "") + "</h3>"
+            + (article.excerpt ? '<p class="card-excerpt">' + esc(article.excerpt) + "</p>" : "")
+            + metaLine(article)
+            + "</a>";
+    }
+
+    function renderSkeleton(count) {
+        var one = '<div class="nws-skeleton" aria-hidden="true">'
+            + '<div class="nws-skeleton__media"></div>'
+            + '<div class="nws-skeleton__line"></div>'
+            + '<div class="nws-skeleton__line nws-skeleton__line--short"></div>'
+            + "</div>";
+        var out = "";
+        for (var i = 0; i < count; i += 1) out += one;
+        return out;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Bagian yang memakai data contoh
+       ───────────────────────────────────────────────────────────────────── */
+
+    function renderMarket() {
+        var cfg = SAMPLE.market;
+        if (!els.market) return;
+        if (!cfg || !cfg.enabled || !(cfg.items || []).length) {
+            els.market.hidden = true;
+            return;
+        }
+        els.market.hidden = false;
+        els.marketLabel.textContent = cfg.label || "Indeks terkini";
+        if (cfg.sample) {
+            els.marketLabel.insertAdjacentHTML("afterend", sampleFlag(true));
+        }
+        els.marketList.innerHTML = cfg.items.map(function (item) {
+            var trend = item.trend === "down" ? "is-down" : "is-up";
+            return '<li class="nws-market__item">'
+                + '<span class="nws-market__name">' + esc(item.name) + "</span>"
+                + '<span class="nws-market__value">'
+                + '<span class="nws-market__number">' + esc(item.value) + "</span>"
+                + '<span class="nws-market__change ' + trend + '">' + esc(item.change) + "</span>"
+                + "</span></li>";
+        }).join("");
+    }
+
+    function renderReport() {
+        var cfg = SAMPLE.report;
+        if (!els.report) return;
+        if (!cfg || !cfg.enabled) {
+            els.report.hidden = true;
+            return;
+        }
+        els.report.hidden = false;
+
+        var bars = cfg.bars || [];
+        var values = bars.map(function (b) { return Number(b.value) || 0; });
+        var max = Math.max.apply(null, values.concat([1]));
+
+        var barsHtml = bars.map(function (bar) {
+            return '<div class="nws-chart__bar">'
+                + '<div class="nws-chart__fill" data-value="' + esc(String(Number(bar.value) || 0)) + '"></div>'
+                + '<span class="nws-chart__label">' + esc(bar.label) + "</span>"
+                + "</div>";
+        }).join("");
+
+        var statsHtml = (cfg.stats || []).map(function (stat) {
+            return '<li class="nws-stat">'
+                + '<span class="nws-stat__value">' + esc(stat.value) + "</span>"
+                + '<span class="nws-stat__label">' + esc(stat.label) + "</span>"
+                + sampleFlag(cfg.sample)
+                + "</li>";
+        }).join("");
+
+        els.report.innerHTML = '<div class="nws-shell">'
+            + '<div class="nws-report__head">'
+            + '<p class="nws-report__kicker">' + esc(cfg.kicker || "Data & riset")
+            + (cfg.sample ? " " + sampleFlag(true) : "") + "</p>"
+            + '<h2 class="nws-report__title">' + esc(cfg.title || "") + "</h2>"
+            + (cfg.body ? '<p class="nws-report__body">' + esc(cfg.body) + "</p>" : "")
+            + "</div>"
+            + '<div class="nws-report__panel">'
+            + "<div>"
+            + '<p class="nws-chart__title">' + esc(cfg.chartTitle || "") + "</p>"
+            + '<div class="nws-chart__bars">' + barsHtml + "</div>"
+            + "</div>"
+            + '<ul class="nws-report__stats">' + statsHtml + "</ul>"
+            + "</div></div>";
+
+        /* Tinggi batang lewat CSSOM, BUKAN atribut style: CSP produksi
+           memuat `style-src-attr 'none'` yang memblokir atribut style. */
+        var fills = els.report.querySelectorAll(".nws-chart__fill");
+        for (var i = 0; i < fills.length; i += 1) {
+            var value = Number(fills[i].getAttribute("data-value")) || 0;
+            fills[i].style.height = Math.max(2, Math.round((value / max) * 100)) + "%";
+        }
+    }
+
+    function renderOpinion() {
+        var cfg = SAMPLE.opinion;
+        if (!els.opinion) return;
+        if (!cfg || !cfg.enabled || !(cfg.items || []).length) {
+            if (els.opinionSection) els.opinionSection.hidden = true;
+            return;
+        }
+        if (els.opinionSection) els.opinionSection.hidden = false;
+        els.opinion.innerHTML = cfg.items.map(function (item) {
+            var photo = safeUrl(item.photo);
+            return '<article class="nws-opinion__item">'
+                + '<span class="nws-opinion__quote" aria-hidden="true">&ldquo;</span>'
+                + '<h3 class="nws-opinion__title">' + esc(item.title) + "</h3>"
+                + (item.excerpt ? '<p class="nws-opinion__excerpt">' + esc(item.excerpt) + "</p>" : "")
+                + '<div class="nws-opinion__author">'
+                + '<span class="nws-opinion__avatar">'
+                + (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy">' : esc(initialOf(item.author)))
+                + "</span><span>"
+                + '<span class="nws-opinion__name">' + esc(item.author) + "</span>"
+                + '<span class="nws-opinion__role">' + esc(item.role) + "</span>"
+                + "</span></div></article>";
+        }).join("");
+    }
+
+    function renderWebinar() {
+        var cfg = SAMPLE.webinar;
+        if (!els.webinar) return;
+        if (!cfg || !cfg.enabled) {
+            if (els.webinarSection) els.webinarSection.hidden = true;
+            return;
+        }
+        if (els.webinarSection) els.webinarSection.hidden = false;
+        els.webinar.innerHTML = '<div class="nws-shell"><div class="nws-webinar">'
+            + "<div>"
+            + '<span class="nws-webinar__badge">'
+            + '<i class="fa-regular fa-calendar" aria-hidden="true"></i>' + esc(cfg.badge || "Webinar")
+            + (cfg.sample ? " &middot; " + sampleFlag(true) : "")
+            + "</span>"
+            + '<h2 class="nws-webinar__title">' + esc(cfg.title || "") + "</h2>"
+            + (cfg.body ? '<p class="nws-webinar__body">' + esc(cfg.body) + "</p>" : "")
+            + (cfg.dateLabel
+                ? '<span class="nws-webinar__date"><i class="fa-regular fa-clock" aria-hidden="true"></i>'
+                    + esc(cfg.dateLabel) + "</span>"
+                : "")
+            + "</div>"
+            + '<a class="nws-webinar__cta" href="' + esc(safeUrl(cfg.ctaUrl) || "#") + '">'
+            + esc(cfg.ctaLabel || "Daftar") + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>'
+            + "</div></div>";
+    }
+
+    function renderSubscribe() {
+        var cfg = SAMPLE.subscribe;
+        if (!els.subscribe) return;
+        if (!cfg || !cfg.enabled) {
+            els.subscribe.hidden = true;
+            return;
+        }
+        els.subscribe.hidden = false;
+
+        var fields = cfg.fields || {};
+        var form = "";
+        if (fields.name) {
+            form += '<label class="nws-form__label">Nama'
+                + '<input type="text" name="name" autocomplete="name" required></label>';
+        }
+        if (fields.email) {
+            form += '<label class="nws-form__label">Email'
+                + '<input type="email" name="email" autocomplete="email" required></label>';
+        }
+        if (fields.category) {
+            form += '<label class="nws-form__label">Kategori favorit'
+                + '<select name="category"><option value="">Semua kategori</option></select></label>';
+        }
+        form += '<button type="submit" class="nws-form__submit">' + esc(cfg.ctaLabel || "Berlangganan") + "</button>";
+        form += '<p class="nws-form__status" role="status" hidden></p>';
+        if (cfg.note) form += '<p class="nws-form__note">' + esc(cfg.note) + "</p>";
+
+        els.subscribe.innerHTML = '<div class="nws-shell"><div class="nws-subscribe">'
+            + "<div>"
+            + (cfg.badge ? '<span class="nws-subscribe__badge">' + esc(cfg.badge) + "</span>" : "")
+            + '<h2 class="nws-subscribe__title">' + esc(cfg.title || "") + "</h2>"
+            + (cfg.body ? '<p class="nws-subscribe__body">' + esc(cfg.body) + "</p>" : "")
+            + "</div>"
+            + '<form class="nws-form" id="nwsSubscribeForm" novalidate>' + form + "</form>"
+            + "</div></div>";
+
+        var formEl = document.getElementById("nwsSubscribeForm");
+        if (!formEl) return;
+        formEl.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var status = formEl.querySelector(".nws-form__status");
+            if (!status) return;
+            status.hidden = false;
+
+            /* Tanpa endpoint, katakan apa adanya. Berpura-pura sukses akan
+               membuat pengunjung menunggu email yang tidak pernah datang. */
+            if (!cfg.endpoint) {
+                status.textContent = "Form ini belum tersambung ke sistem langganan, jadi data kamu belum terkirim.";
+                return;
+            }
+
+            var payload = {
+                name: (formEl.querySelector('input[name="name"]') || {}).value || "",
+                email: (formEl.querySelector('input[name="email"]') || {}).value || "",
+                category: (formEl.querySelector('select[name="category"]') || {}).value || ""
+            };
+
+            status.textContent = "Mengirim…";
+            fetch(cfg.endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).then(function (response) {
+                status.textContent = response.ok
+                    ? "Terdaftar. Ringkasan pagi dikirim mulai besok."
+                    : "Gagal mendaftar. Coba lagi sebentar lagi.";
+            }).catch(function () {
+                status.textContent = "Gagal mendaftar. Periksa koneksi lalu coba lagi.";
+            });
+        });
+    }
+
+    /* Mengisi pilihan kategori pada form langganan TANPA menggambar ulang
+       formnya. Menggambar ulang akan menghapus apa yang sudah diketik
+       pengunjung, dan itu terjadi setiap kali daftar kategori ditemukan. */
+    function fillSubscribeCategories(categories) {
+        var select = document.querySelector("#nwsSubscribeForm select[name='category']");
+        if (!select || select.options.length > 1) return;
+        categories.forEach(function (name) {
+            var option = document.createElement("option");
+            option.value = name;
+            option.textContent = name;
+            select.appendChild(option);
+        });
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Ticker
+       ───────────────────────────────────────────────────────────────────── */
+
+    function renderTicker(articles) {
+        var cfg = SAMPLE.ticker;
+        if (!els.ticker) return;
+        if (!cfg || !cfg.enabled) {
+            els.ticker.hidden = true;
+            return;
+        }
+
+        /* Kalau judul diisi manual, pakai itu. Kalau tidak, pakai artikel
+           terbaru dari database — ticker tetap berisi berita sungguhan. */
+        var items = cfg.headline
+            ? [{ title: cfg.headline, url: cfg.url || "#" }]
+            : articles.slice(0, 5).map(function (article) {
+                return { title: article.title, url: articlePath(article.slug) };
+            });
+
+        if (!items.length) {
+            els.ticker.hidden = true;
+            return;
+        }
+
+        els.ticker.hidden = false;
+        els.tickerTrack.innerHTML = items.map(function (item, index) {
+            var link = '<a class="nws-ticker__item" href="' + esc(item.url) + '">' + esc(item.title) + "</a>";
+            return index === 0
+                ? link
+                : '<span class="nws-ticker__sep" aria-hidden="true">&bull;</span>' + link;
+        }).join("");
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Paket utama
+       ───────────────────────────────────────────────────────────────────── */
+
+    /* Memilih berita utama: utamakan yang disematkan, lalu yang ditandai
+       unggulan, lalu yang terbaru. Urutan ini sama dengan urutan dari API.
+       Mengembalikan daftar artikel yang sudah dipakai paket utama, supaya
+       grid di bawahnya tidak menampilkan berita yang sama dua kali. */
+    function pickLead(articles) {
+        var lead = null;
+        for (var i = 0; i < articles.length; i += 1) {
+            if (articles[i].is_pinned) { lead = articles[i]; break; }
+        }
+        if (!lead) {
+            for (var j = 0; j < articles.length; j += 1) {
+                if (articles[j].is_featured) { lead = articles[j]; break; }
+            }
+        }
+        return lead || articles[0];
+    }
+
+    /* Paket utama adalah perlakuan "halaman depan": satu berita besar dengan
+       pendamping. Ia hanya masuk akal di tampilan muka.
+
+       Saat pembaca memfilter kategori, mencari, atau membuka halaman 2+, yang
+       ia mau adalah DAFTAR hasil — bukan satu berita yang diperbesar. Kalau
+       paket utama tetap dipakai di situ, seluruh hasil filter tersedot ke
+       paket utama dan kolom daftar jadi kosong: pembaca melihat 3 artikel
+       dilaporkan di penghitung tapi tidak ada satu pun kartu di daftar.
+       Karena itu paket utama dimatikan begitu ada filter, pencarian, atau
+       halaman > 1. */
+    function isFrontPage() {
+        return state.page === 1 && !state.category && !state.search;
+    }
+
+    function renderLead(articles) {
+        if (!els.lead) return [];
+
+        if (!isFrontPage()) {
+            els.lead.innerHTML = "";
+            els.leadSide.innerHTML = "";
+            var leadSection = els.lead.closest(".nws-lead");
+            if (leadSection) leadSection.hidden = true;
+            return [];
+        }
+
+        var leadSectionEl = els.lead.closest(".nws-lead");
+        if (leadSectionEl) leadSectionEl.hidden = false;
+
+        if (!articles.length) {
+            els.lead.innerHTML = emptyBlock(
+                "fa-regular fa-newspaper",
+                "Belum ada artikel",
+                "Redaksi belum menerbitkan tulisan."
+            );
+            els.leadSide.innerHTML = "";
+            return [];
+        }
+
+        var lead = pickLead(articles);
+        els.lead.innerHTML = renderHero(lead);
+
+        var rest = articles.filter(function (article) { return article !== lead; }).slice(0, 4);
+        els.leadSide.innerHTML = rest.length
+            ? '<h2 class="nws-side__head">Terkini lainnya</h2>' + rest.map(renderSideItem).join("")
+            : "";
+
+        return [lead].concat(rest);
+    }
+
+    function renderPopular(articles) {
+        if (!els.popular) return;
+
+        var ranked = articles.slice().sort(function (a, b) {
+            return (Number(b.view_count) || 0) - (Number(a.view_count) || 0);
+        }).slice(0, 5);
+
+        /* Kalau semua view_count masih 0, urutan "terpopuler" tidak bermakna.
+           Lebih jujur memakai urutan terbaru daripada memasang peringkat
+           yang tidak berdasar. */
+        var hasViews = ranked.some(function (article) { return (Number(article.view_count) || 0) > 0; });
+        if (!hasViews) ranked = articles.slice(0, 5);
+
+        if (!ranked.length) {
+            els.popular.innerHTML = "";
+            return;
+        }
+
+        els.popular.innerHTML = ranked.map(function (article, index) {
+            var label = hasViews
+                ? (Number(article.view_count) || 0).toLocaleString("id-ID") + " kali dibaca"
+                : relativeDate(article.published_at);
+            return '<li class="nws-popular__item">'
+                + '<span class="nws-popular__rank">' + String(index + 1).padStart(2, "0") + "</span>"
+                + "<span>"
+                + '<a class="nws-popular__title" href="' + esc(articlePath(article.slug)) + '">'
+                + esc(article.title || "") + "</a>"
+                + '<span class="nws-popular__meta">' + esc(label) + "</span>"
+                + "</span></li>";
+        }).join("");
+    }
+
+    function emptyBlock(icon, title, message) {
+        return '<div class="state-block" role="status">'
+            + '<div class="state-icon"><i class="' + esc(icon) + '" aria-hidden="true"></i></div>'
+            + "<h4>" + esc(title) + "</h4>"
+            + "<p>" + esc(message) + "</p>"
+            + "</div>";
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Paginasi
+       Kontrak produksi: `.page-btn`, `.page-btn.active`,
+       `.page-btn[aria-label='Halaman berikutnya']`, tanpa onclick.
+       ───────────────────────────────────────────────────────────────────── */
+
+    function renderPagination(meta) {
+        if (!els.pagination) return;
+        var totalPages = Number(meta.total_pages) || 1;
+        if (totalPages <= 1) {
+            els.pagination.innerHTML = "";
+            return;
+        }
+
+        var page = Number(meta.page) || 1;
+        var html = '<button class="page-btn" data-news-page="' + (page - 1) + '"'
+            + (page <= 1 ? " disabled" : "")
+            + ' aria-label="Halaman sebelumnya">'
+            + '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>';
+
+        for (var i = 1; i <= totalPages; i += 1) {
+            var near = Math.abs(i - page) <= 1;
+            if (i === 1 || i === totalPages || near) {
+                html += '<button class="page-btn' + (i === page ? " active" : "") + '"'
+                    + ' data-news-page="' + i + '" aria-label="Halaman ' + i + '"'
+                    + (i === page ? ' aria-current="page"' : "") + ">" + i + "</button>";
+            } else if (Math.abs(i - page) === 2) {
+                html += '<span class="nws-page-gap" aria-hidden="true">&hellip;</span>';
+            }
+        }
+
+        html += '<button class="page-btn" data-news-page="' + (page + 1) + '"'
+            + (page >= totalPages ? " disabled" : "")
+            + ' aria-label="Halaman berikutnya">'
+            + '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+
+        els.pagination.innerHTML = html;
+    }
+
+    function renderGrid(articles) {
+        if (!els.grid) return;
+        if (!articles.length) {
+            els.grid.innerHTML = emptyBlock(
+                "fa-solid fa-magnifying-glass",
+                state.search ? "Tidak ada hasil" : "Belum ada artikel",
+                state.search
+                    ? 'Tidak ada artikel yang cocok dengan "' + state.search + '". Coba kata kunci lain.'
+                    : "Redaksi belum menerbitkan tulisan di kategori ini."
+            );
+            return;
+        }
+        els.grid.innerHTML = articles.map(renderCard).join("");
+    }
+
+    /* Kalau seluruh artikel halaman ini sudah tampil di paket utama, kolom
+       grid tidak punya isi. Daripada menyisakan judul bagian dengan ruang
+       kosong di bawahnya, judul dan gridnya disembunyikan dan rel
+       terpopuler mengambil lebar penuh. */
+    function setGridVisibility(hasItems) {
+        var head = els.grid ? els.grid.previousElementSibling : null;
+        var spotlight = document.querySelector(".nws-spotlight");
+        if (head) head.hidden = !hasItems;
+        if (els.grid) els.grid.hidden = !hasItems;
+        if (spotlight) spotlight.classList.toggle("nws-spotlight--rail-only", !hasItems);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Filter kategori
+       #catFilterWrap adalah kontrak produksi (sim16).
+       ───────────────────────────────────────────────────────────────────── */
+
+    function renderCategoryFilter(categories) {
+        if (!els.catFilter) return;
+        var items = [{ label: "Semua", value: "" }].concat(
+            categories.map(function (name) { return { label: name, value: name }; })
+        );
+        els.catFilter.innerHTML = items.map(function (item) {
+            var active = state.category === item.value;
+            return '<button type="button" class="cat-btn' + (active ? " active" : "") + '"'
+                + ' data-cat="' + esc(item.value) + '"'
+                + ' aria-pressed="' + (active ? "true" : "false") + '">'
+                + esc(item.label) + "</button>";
+        }).join("");
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Muat data
+       ───────────────────────────────────────────────────────────────────── */
+
+    function hideLoader() {
+        if (!els.loader) return;
+        els.loader.classList.remove("is-visible");
+        els.loader.setAttribute("aria-busy", "false");
+    }
+
+    function load(page) {
+        if (state.loading) return;
+        state.loading = true;
+        state.page = page;
+
+        if (els.grid) els.grid.innerHTML = renderSkeleton(6);
+        if (els.pagination) els.pagination.innerHTML = "";
+        if (els.totalCount) els.totalCount.textContent = "Memuat…";
+
+        var params = new URLSearchParams();
+        params.set("page", String(page));
+        params.set("limit", String(PAGE_SIZE));
+        if (state.category) params.set("category", state.category);
+        /* Pencarian dijalankan di SERVER, bukan atas artikel yang sudah
+           termuat. Menyaring di browser hanya akan menelusuri satu halaman
+           dan artikel lain mustahil ditemukan. */
+        if (state.search) params.set("search", state.search);
+
+        fetch(NEWS_API + "?" + params.toString(), { headers: { Accept: "application/json" } })
+            .then(function (response) {
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                return response.json();
+            })
+            .then(function (json) {
+                var articles = (json && json.data) || [];
+                var meta = (json && json.meta) || { page: 1, total: 0, total_pages: 1 };
+
+                state.articles = articles;
+                state.totalPages = Number(meta.total_pages) || 1;
+
+                /* Daftar kategori diturunkan dari artikel yang benar-benar
+                   ada, bukan daftar tetap. Kalau redaksi menambah kategori
+                   baru, filternya ikut sendiri. */
+                if (!state.categories.length) {
+                    var seen = [];
+                    articles.forEach(function (article) {
+                        if (article.category && seen.indexOf(article.category) === -1) {
+                            seen.push(article.category);
+                        }
+                    });
+                    if (seen.length) {
+                        state.categories = seen;
+                        renderCategoryFilter(seen);
+                        fillSubscribeCategories(seen);
+                    }
+                }
+
+                renderTicker(articles);
+                var usedInLead = renderLead(articles);
+                renderPopular(articles);
+                /* Grid menampilkan artikel yang BELUM dipakai paket utama.
+                   Menampilkan judul yang sama dua kali di satu layar membuat
+                   halaman terasa mengulang, bukan menambah. Saat paket utama
+                   dimatikan (filter/pencarian/halaman 2+), daftarnya kosong
+                   sehingga seluruh artikel masuk ke grid. */
+                var gridArticles = articles.filter(function (article) {
+                    return usedInLead.indexOf(article) === -1;
+                });
+                renderGrid(gridArticles);
+                /* Sembunyikan kolom grid HANYA kalau artikelnya ada tapi
+                   semuanya sudah tampil di paket utama. Kalau memang tidak
+                   ada artikel sama sekali, grid harus tetap terlihat supaya
+                   pesan "belum ada artikel" / "tidak ada hasil" terbaca. */
+                setGridVisibility(!(articles.length > 0 && gridArticles.length === 0));
+                renderPagination(meta);
+
+                if (els.totalCount) {
+                    var total = Number(meta.total) || 0;
+                    if (state.search) {
+                        els.totalCount.textContent = total + ' hasil untuk "' + state.search + '"';
+                    } else if (state.category) {
+                        els.totalCount.textContent = total + " artikel · " + state.category;
+                    } else {
+                        els.totalCount.textContent = total + " artikel";
+                    }
+                }
+            })
+            .catch(function () {
+                if (els.grid) {
+                    els.grid.innerHTML = emptyBlock(
+                        "fa-solid fa-triangle-exclamation",
+                        "Gagal memuat berita",
+                        "Server berita sedang tidak bisa dihubungi. Coba muat ulang halaman."
+                    );
+                }
+                if (els.totalCount) els.totalCount.textContent = "";
+            })
+            .then(function () {
+                state.loading = false;
+                hideLoader();
+            });
+    }
+
+    function goToPage(page) {
+        if (!Number.isInteger(page) || page < 1 || page > state.totalPages || page === state.page) return;
+        load(page);
+        var target = document.getElementById("articlesGrid");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Kejadian
+       Semua lewat addEventListener. CSP produksi memuat
+       `script-src-attr 'none'`, sehingga handler yang ditulis sebagai
+       atribut di markup tidak akan pernah berjalan.
+       ───────────────────────────────────────────────────────────────────── */
+
+    if (els.pagination) {
+        els.pagination.addEventListener("click", function (event) {
+            var button = event.target.closest("button[data-news-page]");
+            if (!button || button.disabled) return;
+            goToPage(Number(button.getAttribute("data-news-page")));
+        });
+    }
+
+    if (els.catFilter) {
+        els.catFilter.addEventListener("click", function (event) {
+            var button = event.target.closest("button[data-cat]");
+            if (!button) return;
+            var category = button.getAttribute("data-cat") || "";
+            if (category === state.category) return;
+            state.category = category;
+
+            var siblings = els.catFilter.querySelectorAll("button[data-cat]");
+            for (var i = 0; i < siblings.length; i += 1) {
+                var isActive = (siblings[i].getAttribute("data-cat") || "") === category;
+                siblings[i].classList.toggle("active", isActive);
+                siblings[i].setAttribute("aria-pressed", isActive ? "true" : "false");
+            }
+            load(1);
+        });
+    }
+
+    if (els.searchForm) {
+        els.searchForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var next = els.searchInput ? els.searchInput.value.trim() : "";
+            if (next === state.search) return;
+            state.search = next;
+            load(1);
+        });
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Pemicu
+       ───────────────────────────────────────────────────────────────────── */
+
+    renderMarket();
+    renderReport();
+    renderOpinion();
+    renderWebinar();
+    renderSubscribe();
+
+    /* Tanggal hari ini di bar atas. Ditulis dari perangkat pembaca, jadi
+       selalu benar tanpa perlu endpoint. */
+    var todayEl = document.getElementById("nwsToday");
+    if (todayEl) {
+        todayEl.textContent = new Date().toLocaleDateString("id-ID", {
+            weekday: "long", day: "numeric", month: "long", year: "numeric"
+        });
+    }
+
+    /* Kategori dari URL (?cat=) supaya tautan lama tetap bekerja. */
+    var qsCategory = new URLSearchParams(window.location.search).get("cat");
+    if (qsCategory) state.category = qsCategory;
+
+    /* Jaring pengaman: kalau fetch macet, loader tetap hilang supaya tidak
+       menutupi seluruh portal. seoThumbnailService menunggu loader ini
+       benar-benar tidak terlihat sebelum memotret halaman. */
+    window.setTimeout(hideLoader, 5000);
+
+    load(1);
+})();
