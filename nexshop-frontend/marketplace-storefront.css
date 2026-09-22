@@ -891,9 +891,24 @@
     outline-offset: 2px;
 }
 
+/* Tombol nonaktif.
+
+   Sebelumnya: latar --nx-rule-strong dengan teks --nx-muted-now. Terukur
+   2.67:1 - jauh di bawah ambang 4.5, jadi labelnya nyaris tidak terbaca
+   justru pada saat pembeli perlu tahu tombol mana yang belum bisa ditekan.
+
+   Sekarang: latar --nx-rule (lebih terang) dengan teks --nx-ink. Terukur
+   13.22:1. Bedanya dengan tombol aktif tetap jelas - aktif itu biru pekat
+   dengan teks putih (5.83:1), nonaktif itu abu terang - jadi tidak ada
+   risiko tertukar, sementara labelnya tetap terbaca.
+
+   Kenapa tidak sekadar menggelapkan teksnya: latar --nx-rule-strong terlalu
+   gelap untuk teks apa pun yang masih terlihat "pudar". Menerangkan latarnya
+   menyelesaikan dua hal sekaligus - kontras lulus DAN masih terbaca
+   nonaktif. */
 .marketplace-page .mkt-summary__cta:disabled {
-    background: var(--nx-rule-strong);
-    color: var(--nx-muted-now);
+    background: var(--nx-rule);
+    color: var(--nx-ink);
     cursor: not-allowed;
 }
 
