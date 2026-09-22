@@ -435,6 +435,24 @@
     overflow-x: auto;
     scrollbar-width: thin;
     overscroll-behavior-x: contain;
+
+    /* WAJIB: `overflow-x: auto` saja membuat overflow-y menjadi `auto` juga
+       (CSS tidak mengizinkan satu sumbu terlihat sementara sumbu lain tidak).
+       Akibatnya tab yang tersembunyi di luar area gulir TIDAK terpotong, dan
+       karena bar tab dan panel ringkasan berada di kolom grid yang
+       bersebelahan, tab itu menimpa teks panel di sebelahnya.
+
+       Terukur di produksi pada 1024px: bar tab 518px berisi 703px konten,
+       dan tab "PLN" serta "Pulsa" menumpuk 14x20px dan 18x20px di atas label
+       "Tujuan" milik panel ringkasan. Pada 1280px masih ada sisa 1px.
+
+       `clip` menutup luberan itu tanpa membuat wadah gulir baru, sehingga
+       tab yang tersembunyi benar-benar tidak terlihat sampai digulir. */
+    overflow-y: clip;
+
+    /* Isyarat tepi: gradient memudar di sisi kanan, supaya pengguna tahu
+       masih ada tab lain di luar layar. `mask-image` dipakai karena tidak
+       menambah elemen dan tidak menutupi klik. */
     -webkit-mask-image: linear-gradient(to right, var(--nx-mask-solid) calc(100% - 2.5rem), transparent 100%);
     mask-image: linear-gradient(to right, var(--nx-mask-solid) calc(100% - 2.5rem), transparent 100%);
 }
