@@ -33,6 +33,22 @@ if (!token) {
 let products = [];
 let editingId = null;
 let currentImage = "";
+
+/* View yang sedang aktif.
+ *
+ * WAJIB dideklarasikan. Sebelumnya nama ini dipakai di tiga tempat lain
+ * (penjadwalan auto-refresh pesanan Topup dan saat tab kembali aktif) tapi
+ * tidak pernah dideklarasikan di sini. Karena berkas ini TIDAK memakai
+ * "use strict", `currentView = view` di dalam switchView sempat membuat
+ * variabel global secara implisit — jadi bug-nya tidak terlihat selama
+ * switchView sudah pernah dipanggil lebih dulu.
+ *
+ * Akibat nyatanya: kalau salah satu jalur menyentuh currentView SEBELUM
+ * switchView dipanggil, muncul ReferenceError dan auto-refresh pesanan Topup
+ * mati. Terbukti muncul di konsol saat verifikasi ("currentView is not
+ * defined"). Sekarang nilainya punya deklarasi, jadi tidak bergantung pada
+ * urutan pemanggilan. */
+let currentView = "dashboard";
 let ordersLoaded = false;
 let ordersData = [];
 let orderSearchQuery = "";
@@ -714,6 +730,35 @@ document.querySelectorAll("#sidebarNav .nav-link").forEach(link => {
     });
 });
 
+/* Perbarui penanda konteks halaman di topbar.
+ *
+ * Membaca dari tautan nav yang sudah aktif, bukan dari daftar nama terpisah.
+ * Alasannya: daftar terpisah selalu jadi basi begitu ada menu baru, dan itu
+ * jenis bug yang paling sulit terlihat karena tidak error — hanya salah.
+ * Kalau tautannya tidak ditemukan (mis. view yang tidak ada di menu), label
+ * dibiarkan seperti sebelumnya daripada menampilkan teks kosong. */
+function updateTopbarContext(view) {
+    const label = document.getElementById("topbarContextLabel");
+    const icon = document.getElementById("topbarContextIcon");
+    if (!label) return;
+
+    const link = [...document.querySelectorAll("#sidebarNav .nav-link")].find((a) => a.dataset.view === view);
+    if (!link) return;
+
+    /* Ambil teksnya saja; ikon di dalam tautan punya <i> sendiri. */
+    const span = link.querySelector("span");
+    const text = (span ? span.textContent : link.textContent) || "";
+    const clean = text.replace(/\s+/g, " ").trim();
+    if (clean) label.textContent = clean;
+
+    const linkIcon = link.querySelector("i");
+    if (icon && linkIcon) {
+        // Ganti kelas ikonnya saja; kelas tata letak tidak disentuh.
+        const glyph = [...linkIcon.classList].filter((c) => c !== "me-2" && c !== "me-1");
+        if (glyph.length) icon.className = glyph.join(" ");
+    }
+}
+
 function switchView(view) {
     if (isStaffBlockedView(view)) {
         showToast("Akses ditolak. Fitur ini hanya untuk Admin.", true);
@@ -729,6 +774,14 @@ function switchView(view) {
     if (target) target.classList.remove("d-none");
 
     currentView = view; // Ensure currentView is synced (if it wasn't already)
+
+    /* Perbarui konteks halaman di topbar.
+     *
+     * Sumbernya tautan nav yang BARU SAJA diberi kelas `active` di atas, bukan
+     * daftar nama kedua. Kalau daftar nama ditulis terpisah, ia akan jadi basi
+     * begitu ada menu baru — persis kelas bug yang sedang dibereskan di sini. */
+    updateTopbarContext(view);
+
     if (view !== "topup" && typeof topupAutoRefreshTimer !== "undefined") clearTimeout(topupAutoRefreshTimer);
 
     if (view === "orders" && !ordersLoaded) loadOrders();
@@ -4492,7 +4545,33 @@ async function loadSystemHealth() {
         if (!res.ok) return;
         const data = await res.json();
 
-        document.getElementById("sysStatusBadge").textContent = data.status === "online" ? "Online" : "Warning";
+        /* Badge status harus berganti WARNA, bukan hanya teks.
+         *
+         * Sebelumnya badge selalu memakai kelas `bg-success` (hijau) sementara
+         * teksnya diubah menjadi "Warning" saat status bukan online. Hasilnya
+         * badge hijau bertuliskan "Warning" — dua sinyal yang saling
+         * bertentangan di satu elemen, dan hijau justru berarti "aman".
+         * Warna status yang salah lebih buruk daripada tanpa warna: operator
+         * membaca hijau dan melewatkan masalahnya.
+         *
+         * Sekarang ketiga keadaan punya warnanya sendiri, dan server yang
+         * menentukan statusnya. */
+        const badge = document.getElementById("sysStatusBadge");
+        if (badge) {
+            const status = String(data.status || "").toLowerCase();
+            let label = "Online";
+            let cls = "bg-success";
+            if (status !== "online" && status !== "ok") {
+                // "degraded" = masih jalan tapi lambat; selain itu dianggap gagal.
+                const degraded = status === "degraded" || status === "warning";
+                label = degraded ? "Melambat" : "Gangguan";
+                cls = degraded ? "bg-warning" : "bg-danger";
+            }
+            badge.textContent = label;
+            badge.classList.remove("bg-success", "bg-warning", "bg-danger", "bg-secondary");
+            badge.classList.add(cls);
+        }
+
         document.getElementById("sysRamHeap").textContent = (data.memory?.heap_used_mb || 0) + " MB";
         document.getElementById("sysNodeVer").textContent = data.node_version || "-";
 
@@ -4507,6 +4586,7 @@ async function loadSystemHealth() {
 async function loadAiInsights() {
     const box = document.getElementById("aiInsightsBox");
     if (!box) return;
+    box.classList.remove("has-content");
     box.innerHTML = `<span class="spinner-border spinner-border-sm text-primary me-2"></span>Menghubungi Google Gemini AI...`;
 
     try {
@@ -4515,9 +4595,13 @@ async function loadAiInsights() {
         if (!res.ok) throw new Error(data.message || "Gagal mendapatkan AI Insights");
 
         box.innerHTML = escapeHtml(data.advice || "Tidak ada masukan yang dihasilkan saat ini.");
+        /* Tandai sudah berisi, supaya gayanya berubah dari "menunggu diisi"
+           (bingkai putus-putus, teks terpusat) ke "ini isinya". */
+        box.classList.add("has-content");
     } catch (err) {
         if (err.message === "unauthorized") return;
         box.innerHTML = `<span class="text-danger">${escapeHtml(err.message)}</span>`;
+        box.classList.add("has-content");
     }
 }
 

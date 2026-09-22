@@ -235,13 +235,45 @@
             </form>
 
             <!-- Chip saran. Mengisi input pencarian di atas (satu sumber
-                 kebenaran), bukan pencarian kedua. -->
+                 kebenaran), bukan pencarian kedua.
+                 Ikonnya harus menjelaskan layanannya: "Dana" memakai ikon
+                 dompet, bukan petir. Petir tidak berarti apa-apa di sini dan
+                 terbaca sebagai ornamen template. -->
             <ul class="mkt-hero-chips" aria-label="Saran pencarian">
-                <li><button type="button" data-mkt-suggest="Dana"><i class="fa-solid fa-bolt" aria-hidden="true"></i>Dana</button></li>
+                <li><button type="button" data-mkt-suggest="Dana"><i class="fa-solid fa-wallet" aria-hidden="true"></i>Dana</button></li>
                 <li><button type="button" data-mkt-suggest="Pulsa"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>Pulsa</button></li>
                 <li><button type="button" data-mkt-suggest="Token PLN"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Token PLN</button></li>
                 <li><button type="button" data-mkt-suggest="Voucher Game"><i class="fa-solid fa-ticket" aria-hidden="true"></i>Voucher Game</button></li>
             </ul>
+
+            <!-- Pintasan ke bagian yang paling sering dicari orang.
+                 Semuanya TAUTAN ke URL yang sudah didukung marketplace
+                 (`?q=` adalah pencarian yang sudah ada), jadi tidak ada mesin
+                 pencarian kedua dan tidak ada keadaan yang perlu disinkronkan.
+                 Gaya `.mkt-banking-actions` sudah ada di marketplace-theme.css
+                 dan memang untuk baris pintasan seperti ini. -->
+            <nav class="mkt-banking-actions" aria-label="Pintasan populer">
+                <a href="/marketplace?q=game" class="mkt-banking-action">
+                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span>
+                    <strong>Top Up Game</strong>
+                    <span>Voucher &amp; diamond</span>
+                </a>
+                <a href="/marketplace?q=pulsa" class="mkt-banking-action">
+                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+                    <strong>Pulsa &amp; Data</strong>
+                    <span>Semua operator</span>
+                </a>
+                <a href="/marketplace?q=pln" class="mkt-banking-action">
+                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                    <strong>Token PLN</strong>
+                    <span>Listrik prabayar</span>
+                </a>
+                <a href="/marketplace?q=e-wallet" class="mkt-banking-action">
+                    <span class="mkt-banking-action-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
+                    <strong>E-Wallet</strong>
+                    <span>Dana, OVO, GoPay</span>
+                </a>
+            </nav>
         </section>
 
         <!-- Baris kepercayaan. Isinya klaim yang memang sudah berlaku di
