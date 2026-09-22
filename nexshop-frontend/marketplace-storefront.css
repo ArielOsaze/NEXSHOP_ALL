@@ -1271,7 +1271,66 @@
 
 @media (max-width: 40rem) {
     .marketplace-page .mkt-hero {
-        padding: var(--nx-space-lg) var(--nx-space-md);
+        padding: var(--nx-space-sm) var(--nx-space-md);
+        gap: var(--nx-space-sm);
+    }
+
+    /* Hero di ponsel harus tetap jadi pembuka, bukan seluruh halaman.
+       Terukur sebelum dipadatkan: 487px, dengan rincian
+         judul+lede 150 | pencarian 54 | chip 80 | pintasan 105 | padding+gap 96
+       Batas yang dipakai kontrak layout adalah 340px, jadi kelebihannya
+       dipangkas dari yang paling tidak penting dulu:
+         - chip saran: isinya mengulang pintasan di bawahnya (Dana/Pulsa/
+           Token PLN/Voucher Game vs Top Up Game/Pulsa/Token PLN/E-Wallet),
+           jadi di ponsel chip disembunyikan dan pintasan yang tampil;
+         - pintasan jadi dua kolom dengan tinggi lebih pendek;
+         - padding hero dan jarak antar-blok dirapatkan. */
+    .marketplace-page .mkt-hero-chips {
+        display: none;
+    }
+
+    /* Empat kolom, bukan dua. Dua kolom sempat dicoba dan malah lebih tinggi
+       (205px vs 105px) karena tiap ubin jadi lebih lebar dan isinya turun ke
+       baris berikutnya. Empat kolom sempit tetap satu baris, jadi tingginya
+       paling kecil. */
+    .marketplace-page .mkt-banking-actions {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.4rem;
+    }
+
+    .marketplace-page .mkt-banking-action {
+        min-height: 4.2rem;
+        padding: 0.5rem 0.35rem;
+        gap: 0.1rem;
+        align-items: center;
+        text-align: center;
+    }
+
+    .marketplace-page .mkt-banking-action-icon {
+        width: 1.75rem;
+        height: 1.75rem;
+        margin-bottom: 0.1rem;
+    }
+
+    .marketplace-page .mkt-banking-action-icon i {
+        font-size: 0.85rem;
+    }
+
+    .marketplace-page .mkt-banking-action strong {
+        font-size: 0.68rem;
+        line-height: 1.2;
+    }
+
+    /* Keterangan pendukung disembunyikan di ponsel: pada lebar ini ia jadi
+       dua baris kecil yang sulit dibaca dan tingginya melebihi manfaatnya.
+       Nama pintasannya sudah menjelaskan tujuan. */
+    .marketplace-page .mkt-banking-action > span:last-child {
+        display: none;
+    }
+
+    .marketplace-page .mkt-hero-lede {
+        font-size: 0.875rem;
+        line-height: 1.5;
     }
 
     .marketplace-page .mkt-buy__panel,
