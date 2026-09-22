@@ -106,34 +106,72 @@ const collectText = () => {
         if (clippedAway(element)) continue;
         if (element.closest(".nexshop-cookie-banner")) continue;
         const box = element.getBoundingClientRect();
-        if (box.width < 2 || box.height < 2) continue;
-        const text = (element.textContent || "").trim().replace(/\s+/g, " ").slice(0, 34);
-        if (!text) continue;
-        const cls = typeof element.className === "string"
-            ? element.className.split(/\s+/).filter(Boolean).slice(0, 2).join(".")
-            : "";
-        // Ancestor ids: an inline child (e.g. <span> inside a <p>) shares ink
-        // with its parent, and that is normal text flow, not a collision. The
-        // id lives on the DOM node so nesting can be checked later by identity.
-        const id = index += 1;
-        element.dataset.nxAuditId = String(id);
-        const ancestors = [];
-        let parent = element.parentElement;
-        while (parent) {
-            if (parent.dataset.nxAuditId) ancestors.push(Number(parent.dataset.nxAuditId));
-            parent = parent.parentElement;
-        }
-        out.push({
-            id,
-            ancestors,
-            label: `${element.tagName.toLowerCase()}${cls ? "." + cls : ""} "${text}"`,
-            fixed: inFixedOverlay(element),
-            x: box.left + window.scrollX,
-            y: box.top + window.scrollY,
-            w: box.width,
-            h: box.height
-        });
-    }
+                if (box.width < 2 || box.height < 2) continue;
+
+                /* Kotak yang benar-benar terlihat.
+                 *
+                 * Kenapa perlu dipotong: getBoundingClientRect() melaporkan kotak
+                 * penuh walau sebagian elemen tersembunyi di dalam wadah bergulir.
+                 * Kotak penuh itu membuat tab yang separuh tersembunyi dilaporkan
+                 * bertumpuk dengan teks panel di sebelahnya - padahal bagian yang
+                 * terlihat tidak menyentuh teks itu sama sekali.
+                 *
+                 * Terukur di /marketplace/e-wallet @1024: tab "PLN" dilaporkan
+                 * bertumpuk 9x10px dengan label "Tujuan", sementara pada 1280px
+                 * tidak ada laporan apa pun tanpa perubahan CSS. Bagian tab yang
+                 * benar-benar terlihat berhenti di tepi bar tab, sedangkan kotak
+                 * penuhnya menjulur 81px ke area panel.
+                 *
+                 * Yang dipakai adalah irisan kotak elemen dengan setiap leluhur yang
+                 * memotong. Kalau irisannya kosong, elemennya dilewati. */
+                let visible = { left: box.left, top: box.top, right: box.right, bottom: box.bottom };
+                let p2 = element.parentElement;
+                while (p2 && p2 !== document.documentElement) {
+                    const st = getComputedStyle(p2);
+                    const potongX = ["auto", "scroll", "hidden", "clip"].includes(st.overflowX);
+                    const potongY = ["auto", "scroll", "hidden", "clip"].includes(st.overflowY);
+                    if (potongX || potongY) {
+                        const pb = p2.getBoundingClientRect();
+                        if (potongX) {
+                            visible.left = Math.max(visible.left, pb.left);
+                            visible.right = Math.min(visible.right, pb.right);
+                        }
+                        if (potongY) {
+                            visible.top = Math.max(visible.top, pb.top);
+                            visible.bottom = Math.min(visible.bottom, pb.bottom);
+                        }
+                    }
+                    p2 = p2.parentElement;
+                }
+                if (visible.right - visible.left < 2 || visible.bottom - visible.top < 2) continue;
+
+                const text = (element.textContent || "").trim().replace(/\s+/g, " ").slice(0, 34);
+                if (!text) continue;
+                const cls = typeof element.className === "string"
+                    ? element.className.split(/\s+/).filter(Boolean).slice(0, 2).join(".")
+                    : "";
+                // Ancestor ids: an inline child (e.g. <span> inside a <p>) shares ink
+                // with its parent, and that is normal text flow, not a collision. The
+                // id lives on the DOM node so nesting can be checked later by identity.
+                const id = index += 1;
+                element.dataset.nxAuditId = String(id);
+                const ancestors = [];
+                let parent = element.parentElement;
+                while (parent) {
+                    if (parent.dataset.nxAuditId) ancestors.push(Number(parent.dataset.nxAuditId));
+                    parent = parent.parentElement;
+                }
+                out.push({
+                    id,
+                    ancestors,
+                    label: `${element.tagName.toLowerCase()}${cls ? "." + cls : ""} "${text}"`,
+                    fixed: inFixedOverlay(element),
+                    x: visible.left + window.scrollX,
+                    y: visible.top + window.scrollY,
+                    w: visible.right - visible.left,
+                    h: visible.bottom - visible.top
+                });
+            }
     return { elements: out, pageHeight: document.documentElement.scrollHeight, pageWidth: document.documentElement.scrollWidth };
 };
 
