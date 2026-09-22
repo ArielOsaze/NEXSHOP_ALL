@@ -42,16 +42,47 @@ const WIDTHS = [1440, 1280, 1024, 768, 414, 375, 320];
  * they are inside a fixed-position overlay. */
 const collectText = () => {
     const hiddenByAncestor = element => {
-        let node = element;
-        while (node && node !== document.documentElement) {
-            const style = getComputedStyle(node);
-            if (style.display === "none" || style.visibility === "hidden") return true;
-            if (parseFloat(style.opacity) < 0.08) return true;
-            if (node.hasAttribute("hidden") || node.getAttribute("aria-hidden") === "true") return true;
-            node = node.parentElement;
-        }
-        return false;
-    };
+            let node = element;
+            while (node && node !== document.documentElement) {
+                const style = getComputedStyle(node);
+                if (style.display === "none" || style.visibility === "hidden") return true;
+                if (parseFloat(style.opacity) < 0.08) return true;
+                if (node.hasAttribute("hidden") || node.getAttribute("aria-hidden") === "true") return true;
+                node = node.parentElement;
+            }
+            return false;
+        };
+
+        /* Terpotong wadah bergulir?
+         *
+         * Kenapa perlu: elemen di dalam wadah `overflow: auto|hidden|clip` tetap
+         * melaporkan kotak penuhnya lewat getBoundingClientRect(), padahal
+         * glyph-nya tidak digambar di luar area wadah. Tanpa pemeriksaan ini,
+         * tab yang tersembunyi di bar tab bergulir dilaporkan "bertumpuk" dengan
+         * teks panel di sebelahnya - padahal di layar tidak ada apa-apa di sana.
+         * Terukur: tab "PLN"/"Pulsa" di /marketplace/e-wallet @1024 melaporkan
+         * tumpang tindih 14x20px, sementara elementFromPoint() di titik yang sama
+         * mengembalikan panel, dan screenshot area itu bersih tanpa teks ganda.
+         *
+         * Elemen dianggap terpotong hanya kalau kotaknya SELURUHNYA di luar area
+         * wadah. Elemen yang sebagian terlihat tetap diperiksa seperti biasa. */
+        const clippedAway = element => {
+            let node = element.parentElement;
+            while (node && node !== document.documentElement) {
+                const style = getComputedStyle(node);
+                const ox = style.overflowX, oy = style.overflowY;
+                const memotong = (v) => v === "auto" || v === "scroll" || v === "hidden" || v === "clip";
+                if (memotong(ox) || memotong(oy)) {
+                    const box = node.getBoundingClientRect();
+                    const r = element.getBoundingClientRect();
+                    const luarX = memotong(ox) && (r.right <= box.left + 1 || r.left >= box.right - 1);
+                    const luarY = memotong(oy) && (r.bottom <= box.top + 1 || r.top >= box.bottom - 1);
+                    if (luarX || luarY) return true;
+                }
+                node = node.parentElement;
+            }
+            return false;
+        };
     const inFixedOverlay = element => {
         let node = element;
         while (node && node !== document.documentElement) {
@@ -72,6 +103,7 @@ const collectText = () => {
     for (const element of document.querySelectorAll("body *")) {
         if (!hasOwnText(element)) continue;
         if (hiddenByAncestor(element)) continue;
+        if (clippedAway(element)) continue;
         if (element.closest(".nexshop-cookie-banner")) continue;
         const box = element.getBoundingClientRect();
         if (box.width < 2 || box.height < 2) continue;
