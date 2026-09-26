@@ -81,7 +81,15 @@ async function loadCurrentUser() {
                 });
                 document.querySelectorAll('.nav-link[data-view="users"]').forEach(el => el.closest('.nav-item')?.classList.add("d-none"));
                 document.getElementById("tvBalanceBadge")?.classList.add("d-none");
-                document.querySelector('button[data-csp-onclick="hb10d6602cce09c"]')?.classList.add("d-none");
+                /* Tombol deposit saldo disembunyikan dari staff: endpoint
+                   /topup/admin/deposit memakai superAdminMiddleware, jadi
+                   staff yang mengkliknya selalu gagal 403. Diambil lewat ID,
+                   bukan hash handler - hash itu milik tombol lain, sehingga
+                   tombol "Buat Tiket Deposit" di dalam modal tidak pernah
+                   ikut tersembunyi dan staff tetap bisa mengirim permintaan
+                   yang pasti ditolak. */
+                document.getElementById("tvDepositBtn")?.classList.add("d-none");
+                document.getElementById("tvDepositSubmit")?.classList.add("d-none");
                 document.getElementById("staffSettingsApprovalNotice")?.classList.remove("d-none");
                 const logoInput = document.getElementById("storeLogoInput");
                 if (logoInput) logoInput.disabled = true;
@@ -789,7 +797,21 @@ function switchView(view) {
     if (view === "promo" && !promoLoaded) loadPromo();
     if (view === "promocodes" && !promoCodesLoaded) loadPromoCodes();
     if (view === "marketplacepromo" && !mktPromoLoaded) loadMktPromos();
-    if (view === "topup") { window.initTopupCatalog?.(); loadTvBalance(); }
+    /* Penjaga staff WAJIB ada di sini juga.
+     *
+     * Ada dua jalur perpindahan view: listener tautan sidebar, dan fungsi ini
+     * (dipakai Cmd+K serta pintasan). Hanya listener yang menjaga staff, jadi
+     * staff yang memakai Cmd+K memanggil /topup/admin/balance - endpoint yang
+     * memakai adminMiddleware - dan menerima 403 setiap kali. Terukur: jalur
+     * sidebar 0 panggilan, jalur ini 1 panggilan.
+     *
+     * Saldo supplier juga bukan informasi untuk staff: badge-nya sudah
+     * disembunyikan di jalur sidebar, jadi memuatnya di sini hanya membuang
+     * permintaan dan mengotori konsol dengan 403. */
+    if (view === "topup") {
+        window.initTopupCatalog?.();
+        if (currentUser?.role !== "staff") loadTvBalance();
+    }
     if (view === "ratings" && !ratingsLoaded) { loadAdminRatings(1); loadAdminRatingSummary(); loadCustomTestimonials(); ratingsLoaded = true; }
     if (view === "settings" && !settingsLoaded) loadSettings();
     if (view === "waApi" && !waApiManagerLoaded) loadWaApiManager();
@@ -5608,15 +5630,40 @@ async function loadAdminRatings(page = 1) {
 
     try {
         const res = await apiFetch(`/ratings/admin?${query.toString()}`);
-        if (!res.ok) throw new Error("Gagal mengambil data rating");
-        const json = await res.json();
+
+        /* Body dibaca SEBELUM memeriksa res.ok.
+         *
+         * Alasannya: endpoint ini menjawab 503 dengan
+         * `code: "RATING_NOT_SETUP"` selama migration 002 belum dijalankan,
+         * dan jawaban itu tidak punya `data` maupun `meta`. Kalau res.ok
+         * diperiksa lebih dulu, kita kehilangan kodenya dan hanya bisa
+         * menampilkan "Gagal mengambil data rating" - pesan yang tidak
+         * memberi tahu admin apa yang harus dilakukan.
+         *
+         * Terukur sebelum perbaikan ini: panel menampilkan
+         * "Error: Cannot read properties of undefined (reading 'total')". */
+        const json = await res.json().catch(() => ({}));
+
+        if (json?.code === "RATING_NOT_SETUP") {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">Fitur ulasan belum di-setup. Jalankan migration <code>002_create_topup_ratings.sql</code> di Supabase SQL Editor.</td></tr>`;
+            const info = document.getElementById("ratingPageInfo");
+            if (info) info.textContent = "Belum ada data";
+            /* Tombol halaman dimatikan: tidak ada halaman lain untuk dibuka. */
+            document.getElementById("btnRatingPrev")?.setAttribute("disabled", "");
+            document.getElementById("btnRatingNext")?.setAttribute("disabled", "");
+            return;
+        }
+
+        if (!res.ok) throw new Error(json?.message || "Gagal mengambil data rating");
 
         tbody.innerHTML = "";
 
-        if (json.data.length === 0) {
+        const rows = Array.isArray(json?.data) ? json.data : [];
+
+        if (rows.length === 0) {
             tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted">Tidak ada ulasan ditemukan.</td></tr>`;
         } else {
-            json.data.forEach(r => {
+            rows.forEach(r => {
                 const tr = document.createElement("tr");
                 const dt = new Date(r.created_at).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
 
@@ -5641,10 +5688,16 @@ async function loadAdminRatings(page = 1) {
             });
         }
 
-        document.getElementById("ratingPageInfo").textContent = `Halaman ${json.meta.page} dari ${json.meta.totalPages || 1} (${json.meta.total} ulasan)`;
+        /* `meta` bisa tidak ada (jawaban error/503). Dibaca dengan nilai
+           cadangan supaya baris ini tidak pernah melempar error. */
+        const meta = json?.meta || {};
+        const pageNow = Number(meta.page) || 1;
+        const totalPages = Number(meta.totalPages) || 1;
+        const total = Number(meta.total) || rows.length;
+        document.getElementById("ratingPageInfo").textContent = `Halaman ${pageNow} dari ${totalPages} (${total} ulasan)`;
 
-        document.getElementById("btnRatingPrev").disabled = json.meta.page <= 1;
-        document.getElementById("btnRatingNext").disabled = json.meta.page >= json.meta.totalPages;
+        document.getElementById("btnRatingPrev").disabled = pageNow <= 1;
+        document.getElementById("btnRatingNext").disabled = pageNow >= totalPages;
 
     } catch (e) {
         tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger">Error: ${escapeHtml(e.message)}</td></tr>`;

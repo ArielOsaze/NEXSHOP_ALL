@@ -153,10 +153,18 @@ async function loadCatalogSummary() {
             if (node) node.textContent = value;
         };
 
-        setText("statCatTotal", formatNumber(data.current.total));
-        setText("statCatActive", formatNumber(data.current.active));
-        setText("statCatInactive", formatNumber(data.current.inactive));
-        setText("statCatForeign", formatNumber(data.current.foreign));
+        /* `current` bisa tidak ada kalau jawaban server berbentuk lain
+           (mis. error yang tetap 200, atau proxy yang mengembalikan HTML).
+           Tanpa penjaga ini, satu jawaban tak terduga melempar
+           "Cannot read properties of undefined (reading 'total')" dan
+           SELURUH sisa fungsi terlewat - termasuk daftar kategori dan
+           operator, sehingga dua dropdown di panel itu kosong tanpa
+           penjelasan. */
+        const current = data?.current || {};
+        setText("statCatTotal", formatNumber(current.total || 0));
+        setText("statCatActive", formatNumber(current.active || 0));
+        setText("statCatInactive", formatNumber(current.inactive || 0));
+        setText("statCatForeign", formatNumber(current.foreign || 0));
 
         if (data.sync) {
             setText("statSyncTime", data.sync.completed_at
