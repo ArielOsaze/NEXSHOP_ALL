@@ -1,0 +1,42 @@
+/* Buyer-first hierarchy; existing NexShop palette and logo stay unchanged. */
+.buyer-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.buyer-shortcuts a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    min-height: 76px;
+    border: 1px solid var(--border, #d1d5db);
+    border-radius: 16px;
+    background: var(--bg-card, #fff);
+    color: var(--text-primary, #111827);
+    font-weight: 700;
+}
+.buyer-shortcuts a > i { color: var(--accent, #0891b2); font-size: 20px; }
+.buyer-shortcuts a > span:last-child { margin-left: auto; }
+.buyer-shortcuts small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; }
+.dark .buyer-shortcuts a { background: #10151b; border-color: #293440; color: #f3f4f6; }
+.buyer-shortcuts a:focus-visible { outline: 2px solid #06b6d4; outline-offset: 4px; }
+body:has(#topupDetail:not(.hidden)) .buyer-shortcuts,
+body:has(#topupRouteStatus:not(.hidden)) .buyer-shortcuts { display: none; }
+#topup, #games { scroll-margin-top: 110px; }
+#topup .catalog-search-wrap, #games .catalog-search-wrap { min-width: 0; }
+#topup .search-clear-btn, #games .search-clear-btn { width: 44px; height: 44px; right: 2px; }
+#topupSearchInput, #searchProductInput { padding-right: 48px; }
+@media (max-width: 639px) {
+    #top { padding-top: 112px; padding-bottom: 72px; }
+    #top .buyer-hero-grid { grid-template-columns: minmax(0, 1fr); }
+    #top .buyer-hero-copy h1 { padding-right: 112px; font-size: clamp(28px, 8vw, 42px); min-height: 100px; }
+    #top #musicPlayerWrapper { position: absolute; top: 0; right: 0; width: 100px; }
+    #top .buyer-hero-copy > p { max-width: none; font-size: 14px; margin-top: 20px; }
+    #top .buyer-hero-actions { flex-direction: row; gap: 10px; padding-top: 0; margin-top: 20px; }
+    #top .buyer-hero-actions > * { flex: 1 1 0; min-width: 0; padding: 14px 10px; font-size: 14px; min-height: 48px; }
+    .buyer-shortcuts { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .buyer-shortcuts a { min-height: 66px; padding: 12px 16px; }
+    main:has(> .buyer-shortcuts) { padding-top: 24px; }
+    main > .buyer-shortcuts ~ section { margin-top: 40px; }
+}

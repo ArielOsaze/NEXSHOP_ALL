@@ -80,6 +80,7 @@
 <script defer src="/product-description.js?v=20260827-speed-seo"></script>
 <link rel="stylesheet" href="/style.css?v=20260916-account-security-1">
 <link rel="stylesheet" href="/tailwind.css?v=20260824-cyan-brand">
+<link rel="stylesheet" href="/buyer-experience.css?v=20260927-buyer-1">
 
 <style>
     /* Subtle Film Grain */
@@ -305,19 +306,19 @@
 
 <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-[clamp(12px,3vw,32px)] overflow-hidden" id="top">
 <div class="max-w-7xl mx-auto">
-<div class="grid grid-cols-[1.3fr_1fr] lg:grid-cols-12 gap-3 sm:gap-8 lg:gap-12 items-start lg:items-center relative">
-<div class="lg:col-span-7 z-10 space-y-6 sm:space-y-8 reveal-up">
+<div class="buyer-hero-grid grid grid-cols-[1.3fr_1fr] lg:grid-cols-12 gap-3 sm:gap-8 lg:gap-12 items-start lg:items-center relative">
+<div class="buyer-hero-copy lg:col-span-7 z-10 space-y-6 sm:space-y-8 reveal-up">
 <h1 class="text-[clamp(1.8rem,5.5vw,5rem)] font-black text-gray-900 dark:text-white tracking-tighter leading-[1.05]">
 <span class="sr-only">NexShop — </span>PLAY <span class="text-brand-indigo">MORE</span>,<br/>
 PAY <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">LESS.</span>
 </h1>
 <p class="text-[clamp(0.85rem,1.8vw,1.15rem)] text-gray-600 dark:text-gray-400 max-w-lg font-medium leading-relaxed border-l-2 border-brand-cyan pl-4 sm:pl-6 tracking-tight">
-Webstore game terlengkap. Dari diskon harian sampai topup instan, aman, cepat, dan terpercaya.
+Top up game, beli voucher dan game pass, atau isi pulsa. Pilih layanan yang kamu butuhkan.
 </p>
-<div class="flex flex-col sm:flex-row gap-5 pt-4">
+<div class="buyer-hero-actions flex flex-col sm:flex-row gap-5 pt-4">
 <a href="#topup" class="btn-magnetic group relative px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-extrabold rounded-2xl overflow-hidden shadow-xl shadow-gray-900/20 dark:shadow-white/10 tracking-tight flex items-center justify-center">
 <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-indigo to-brand-cyan opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-<span class="relative z-10 flex items-center gap-2">Belanja Sekarang <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true"></i></span>
+<span class="relative z-10 flex items-center gap-2">Pilih Game <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true"></i></span>
 </a>
 <button type="button" id="heroTrackBtn" class="btn-magnetic px-8 py-4 glass-panel text-gray-900 dark:text-white font-bold rounded-2xl hover:bg-gray-100 dark:hover:bg-white/5 transition-colors tracking-tight">
 Cek Transaksi
@@ -367,6 +368,12 @@ Cek Transaksi
 
 <main class="max-w-7xl mx-auto px-[clamp(10px,3vw,32px)] py-12 sm:py-20 space-y-24 sm:space-y-32">
 
+<nav class="buyer-shortcuts" aria-label="Pilih layanan">
+    <a href="#topup"><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span>Top Up Game<small>Diamond &amp; item game</small></span><span aria-hidden="true">&rarr;</span></a>
+    <a href="#games"><i class="fa-solid fa-ticket" aria-hidden="true"></i><span>Game &amp; Voucher<small>Game pass &amp; produk digital</small></span><span aria-hidden="true">&rarr;</span></a>
+    <a href="/marketplace"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><span>Pulsa &amp; Tagihan<small>Paket data, e-wallet &amp; lainnya</small></span><span aria-hidden="true">&rarr;</span></a>
+</nav>
+
 <!-- Promo Banner Carousel -->
 <section class="pt-2 pb-4 hidden" id="promoCarouselSection">
     <div class="promo-carousel-container relative rounded-3xl overflow-hidden bg-gray-900 shadow-2xl group border border-white/10">
@@ -389,23 +396,6 @@ Cek Transaksi
     </div>
 </section>
 
-<!-- Leaderboard Section (NEW) -->
-<section class="reveal-up delay-100 mb-16" id="leaderboardSection">
-    <div class="flex flex-col items-center justify-center mb-12 text-center">
-        <div class="flex items-center gap-2 mb-3">
-            <span class="w-8 h-[2px] bg-brand-indigo"></span>
-            <span class="text-brand-indigo font-bold uppercase tracking-widest text-sm">Community Leaderboard</span>
-            <span class="w-8 h-[2px] bg-brand-indigo"></span>
-        </div>
-        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter">Hall of <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">Fame</span></h2>
-        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-lg mx-auto">Customer terbaik kami dengan total spending tertinggi.</p>
-    </div>
-    
-    <div id="leaderboardContent" class="max-w-5xl mx-auto">
-        <!-- JS akan populate ini (Podium + List) -->
-    </div>
-</section>
-
 <!-- Top-Up Section -->
 <section class="reveal-up delay-200" id="topup">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
@@ -421,8 +411,8 @@ Cek Transaksi
         <div class="flex gap-4 catalog-controls">
             <div class="relative catalog-search-wrap">
                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true"></i>
-                <input type="text" id="topupSearchInput" placeholder="Cari game atau produk topup..." class="w-full md:w-64 pl-12 pr-4 py-3 bg-white dark:bg-[#0a0a0c] border border-gray-200 dark:border-white/10 rounded-xl focus:border-brand-indigo dark:focus:border-brand-cyan outline-none transition-colors text-gray-900 dark:text-white font-medium" />
-                <button type="button" id="topupSearchClearBtn" class="search-clear-btn hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900 dark:hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                <input type="text" id="topupSearchInput" aria-label="Cari game atau produk topup" placeholder="Cari game atau produk topup..." class="w-full md:w-64 pl-12 pr-4 py-3 bg-white dark:bg-[#0a0a0c] border border-gray-200 dark:border-white/10 rounded-xl focus:border-brand-indigo dark:focus:border-brand-cyan outline-none transition-colors text-gray-900 dark:text-white font-medium" />
+                <button type="button" id="topupSearchClearBtn" aria-label="Hapus pencarian game" class="search-clear-btn hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900 dark:hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="search-meta hidden" id="topupSearchMeta">
                 <span class="search-count-badge" id="topupSearchCountBadge">0 Game</span>
@@ -450,8 +440,8 @@ Cek Transaksi
         <div class="flex gap-4 catalog-controls">
             <div class="relative catalog-search-wrap">
                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true"></i>
-                <input type="text" id="searchProductInput" placeholder="Cari game..." class="w-full md:w-64 pl-12 pr-4 py-3 bg-white dark:bg-[#0a0a0c] border border-gray-200 dark:border-white/10 rounded-xl focus:border-brand-indigo dark:focus:border-brand-cyan outline-none transition-colors text-gray-900 dark:text-white font-medium" />
-                <button type="button" id="searchClearBtn" class="search-clear-btn hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900 dark:hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                <input type="text" id="searchProductInput" aria-label="Cari produk game dan game pass" placeholder="Cari game..." class="w-full md:w-64 pl-12 pr-4 py-3 bg-white dark:bg-[#0a0a0c] border border-gray-200 dark:border-white/10 rounded-xl focus:border-brand-indigo dark:focus:border-brand-cyan outline-none transition-colors text-gray-900 dark:text-white font-medium" />
+                <button type="button" id="searchClearBtn" aria-label="Hapus pencarian produk" class="search-clear-btn hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900 dark:hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="search-meta hidden" id="searchMeta">
                 <span class="search-count-badge" id="searchCountBadge">0 Produk</span>
@@ -530,7 +520,7 @@ Cek Transaksi
                         <span class="tw-account-header-icon" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></span>
                         <div>
                             <h4>Informasi Akun Game</h4>
-                            <p>Masukkan ID akun game &amp; email kamu untuk verifikasi Nickname otomatis</p>
+                            <p>Isi tujuan top up, lalu pilih nominal. Email dan WhatsApp digunakan untuk bukti transaksi.</p>
                         </div>
                     </div>
                     <div class="tw-form-grid">
@@ -591,6 +581,7 @@ Cek Transaksi
             <!-- STEP 3 — Ringkasan -->
             <div class="tw-panel hidden" data-panel="3">
                 <h4>Ringkasan Pesanan</h4>
+                <p class="tw-panel-sub">Periksa ID akun, nominal, dan metode pembayaran sebelum melanjutkan.</p>
                 <div class="promo-code-row">
                     <input type="text" id="twPromoCodeInput" placeholder="Punya kode promo?">
                     <button type="button" id="twApplyPromoBtn">Terapkan</button>
@@ -607,8 +598,25 @@ Cek Transaksi
 
         <div class="tw-nav">
             <button type="button" class="btn-ghost hidden" id="twPrevBtn">Kembali</button>
-            <button type="button" class="btn-primary btn-cyan tw-next" id="twNextBtn">Lanjut</button>
+            <button type="button" class="btn-primary btn-cyan tw-next" id="twNextBtn">Pilih Pembayaran</button>
         </div>
+    </div>
+</section>
+
+<!-- Leaderboard Section (NEW) -->
+<section class="reveal-up delay-100 mb-16" id="leaderboardSection">
+    <div class="flex flex-col items-center justify-center mb-12 text-center">
+        <div class="flex items-center gap-2 mb-3">
+            <span class="w-8 h-[2px] bg-brand-indigo"></span>
+            <span class="text-brand-indigo font-bold uppercase tracking-widest text-sm">Community Leaderboard</span>
+            <span class="w-8 h-[2px] bg-brand-indigo"></span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter">Hall of <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">Fame</span></h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-lg mx-auto">Customer terbaik kami dengan total spending tertinggi.</p>
+    </div>
+
+    <div id="leaderboardContent" class="max-w-5xl mx-auto">
+        <!-- JS akan populate ini (Podium + List) -->
     </div>
 </section>
 
@@ -1571,6 +1579,6 @@ Cek Transaksi
 <script defer src="/nexbot.js?v=20260904-customer-care-scope-1"></script>
 <script defer src="/auth-security.js?v=20260908-auth-resilience-1"></script>
 <script defer src="/checkout-identity.js?v=20260903-guest-identity-3"></script>
-<script defer src="/script.js?v=20260926-pin-bertahan"></script>
+<script defer src="/script.js?v=20260927-buyer-1"></script>
 </body>
 </html>

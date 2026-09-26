@@ -4123,7 +4123,7 @@ function closeGameDetail() {
 }
 document.getElementById("twBackBtn").addEventListener("click", closeGameDetail);
 
-const TW_STEP_LABELS = { 1: "Lanjut", 2: "Lanjut", 3: "Bayar Sekarang" };
+const TW_STEP_LABELS = { 1: "Pilih Pembayaran", 2: "Periksa Pesanan", 3: "Bayar Sekarang" };
 
 function goToTwStep(step) {
     twState.step = step;
