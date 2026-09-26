@@ -4160,7 +4160,7 @@ function goToTwStep(step) {
         document.getElementById("twPromoCodeInput").value = "";
         document.getElementById("twPromoCodeMsg").textContent = "";
         document.getElementById("twPromoCodeMsg").className = "promo-code-msg";
-        renderTwSummary();
+        renderTwSummary({ resetKonfirmasi: true });
     }
     // Scroll ke atas wizard supaya user langsung lihat step baru
     const detail = document.getElementById("topupDetail");
@@ -4370,19 +4370,6 @@ function renderTopupPaymentGrid() {
             </span>
             <span class="tw-payment-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
         </button>
-        ${method.id === "tokovoucher_deposit" && twState.payment === "tokovoucher_deposit" ? `
-            <div class="mt-1 mb-3 p-3 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/60 dark:bg-amber-500/10">
-                <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2" for="checkoutDirectTvPin">
-                    Security PIN Admin
-                </label>
-                <input type="password" id="checkoutDirectTvPin" inputmode="numeric" autocomplete="one-time-code"
-                    maxlength="12" placeholder="Masukkan Security PIN"
-                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-white/5 text-gray-900 dark:text-white">
-                <p class="mt-2 text-xs text-gray-600 dark:text-gray-400">
-                    Pembelian ini memakai saldo deposit supplier dan langsung diproses tanpa pembayaran.
-                </p>
-            </div>
-        ` : ''}
         ${method.id === "wallet" && twState.payment === "wallet" ? `
             <div class="mt-1 mb-3 p-3 rounded-xl border border-brand-indigo/30 bg-brand-indigo/10 text-xs">
                 <div class="flex items-center justify-between font-bold mb-1">
@@ -4480,9 +4467,28 @@ document.getElementById("twApplyPromoBtn").addEventListener("click", async () =>
 });
 
 /* ---- Ringkasan Pesanan ---- */
-function renderTwSummary() {
+/* Ringkasan pesanan (langkah 3).
+ *
+ * OPSI resetKonfirmasi
+ *   Fungsi ini mengganti seluruh isi #twSummary, dan field Security PIN ikut
+ *   di dalamnya. Tanpa penjagaan, setiap render ulang MENGHAPUS PIN yang
+ *   sedang diketik - dan fungsi ini dipanggil bukan hanya saat masuk langkah 3,
+ *   tapi juga setiap kali saldo wallet selesai dimuat (fetchUserWallet) dan
+ *   setiap kali kode promo diterapkan. Akibatnya pembeli mengisi PIN, saldo
+ *   selesai dimuat, PIN-nya hilang, lalu tombol Bayar menolak dengan
+ *   "Security PIN Admin wajib diisi" - padahal baru saja diisi.
+ *
+ *   Karena itu: nilai PIN disimpan sebelum render dan dikembalikan sesudahnya.
+ *   Centang konfirmasi hanya direset saat benar-benar masuk langkah 3
+ *   (resetKonfirmasi: true), bukan pada render ulang yang tidak diminta
+ *   pengguna. */
+function renderTwSummary({ resetKonfirmasi = false } = {}) {
     const el = document.getElementById("twSummary");
     const p = twState.product;
+
+    /* Simpan PIN yang sudah diketik supaya tidak hilang oleh render ulang. */
+    const pinSebelumnya = document.getElementById("checkoutDirectTvPin")?.value || "";
+    const fokusDiPin = document.activeElement?.id === "checkoutDirectTvPin";
     const paymentLabel = (PAYMENT_METHODS.find((method) => method.id === twState.payment) || {}).label || "-";
     const transferNominal = twState.needsNominal ? (twState.nominal || 0) : 0;
     const subtotal = p ? p.harga_jual + transferNominal : 0;
@@ -4490,6 +4496,7 @@ function renderTwSummary() {
     const total = Math.max(subtotal - discount, 0);
 
     const isWallet = twState.payment === "wallet";
+    const isDirectTvDeposit = twState.payment === "tokovoucher_deposit";
     const userBal = window.currentUserWallet ? window.currentUserWallet.balance : 0;
     const hasSufficientBalance = isWallet && window.currentUserWallet && userBal >= total;
     const shortage = total - userBal;
@@ -4541,8 +4548,39 @@ function renderTwSummary() {
         <div class="tw-summary-row"><span>Metode Pembayaran</span><strong>${escapeHtml(paymentLabel)}</strong></div>
         ${walletExtraSummary}
         <div class="tw-summary-row"><span>Total Bayar</span><strong>${rupiah(total)}</strong></div>
+        ${isDirectTvDeposit ? `
+            <div class="mt-3 p-3 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/60 dark:bg-amber-500/10">
+                <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2" for="checkoutDirectTvPin">
+                    Security PIN Admin
+                </label>
+                <input type="password" id="checkoutDirectTvPin" inputmode="numeric" autocomplete="one-time-code"
+                    maxlength="12" placeholder="Masukkan Security PIN"
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-white/5 text-gray-900 dark:text-white">
+                <p class="mt-2 text-xs text-gray-600 dark:text-gray-400">
+                    Pembelian ini memakai saldo deposit supplier dan langsung diproses tanpa pembayaran.
+                </p>
+            </div>
+        ` : ""}
     `;
-    document.getElementById("twConfirmCheck").checked = false;
+
+    /* Kembalikan PIN yang tadi diketik, termasuk posisi kursor kalau pembeli
+       sedang mengetik di kolom itu. */
+    const pinEl = document.getElementById("checkoutDirectTvPin");
+    if (pinEl && pinSebelumnya) {
+        pinEl.value = pinSebelumnya;
+        if (fokusDiPin) {
+            pinEl.focus();
+            try { pinEl.setSelectionRange(pinEl.value.length, pinEl.value.length); } catch { /* bukan tipe yang mendukung */ }
+        }
+    }
+
+    /* Centang konfirmasi hanya direset saat pengguna BARU masuk langkah 3.
+       Pada render ulang lain (saldo wallet selesai dimuat, promo diterapkan),
+       centang yang sudah dipasang dibiarkan - pembeli tidak melakukan apa pun
+       yang seharusnya membatalkannya. */
+    if (resetKonfirmasi) {
+        document.getElementById("twConfirmCheck").checked = false;
+    }
     document.getElementById("twStep3Error").textContent = "";
 
     const nextBtn = document.getElementById("twNextBtn");
