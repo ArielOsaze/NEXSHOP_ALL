@@ -70,6 +70,40 @@ const PAYMENT_METHODS = [
     { id: "card", label: "Kartu Kredit/Debit", desc: "Visa dan Mastercard", icon: "fa-credit-card" }
 ];
 
+/* Metode "Saldo Deposit Tokcer" — khusus akun pemilik.
+ *
+ * Hanya akun ini yang boleh memakai saldo deposit supplier untuk membeli.
+ * Penjaga sebenarnya ada di BACKEND (requireDirectTokoVoucherBuyer +
+ * Security PIN); yang di sini hanya menyembunyikan pilihannya supaya pembeli
+ * biasa tidak melihat metode yang pasti ditolak. Kalau penjaga frontend ini
+ * dilewati (mis. dengan mengubah DOM), backend tetap menolak.
+ *
+ * Pemeriksaannya sama persis dengan marketplace.html supaya tidak ada dua
+ * definisi "siapa pemilik" yang bisa berbeda. */
+const DIRECT_TOKOVOUCHER_METHOD = {
+    id: "tokovoucher_deposit",
+    label: "Saldo Deposit Tokcer",
+    desc: "Khusus admin - bayar dari saldo deposit supplier",
+    icon: "fa-vault"
+};
+
+function canUseDirectTokoVoucherDeposit(user) {
+    return Boolean(
+        user &&
+        Number(user.id) === 1 &&
+        String(user.role || "").toLowerCase() === "admin" &&
+        String(user.fullname || user.name || "").trim().toLowerCase() === "ariel budi" &&
+        String(user.email || "").trim().toLowerCase() === "nexshop.my.id@gmail.com"
+    );
+}
+
+/* Daftar metode yang boleh tampil untuk pengguna saat ini. */
+function paymentMethodsFor(user) {
+    return canUseDirectTokoVoucherDeposit(user)
+        ? [...PAYMENT_METHODS, DIRECT_TOKOVOUCHER_METHOD]
+        : PAYMENT_METHODS;
+}
+
 const appLoader = document.getElementById("appLoader");
 const appLoaderMessage = document.getElementById("appLoaderMessage");
 let activeRequests = 0;
@@ -1082,6 +1116,20 @@ async function refreshCurrentUserProfile() {
             currentUserProfileReady = true;
             saveUser();
             refreshAccountUI();
+
+            /* Daftar metode pembayaran bergantung pada siapa yang login, jadi
+             * harus dirender ulang begitu profil lengkapnya tiba. Tanpa ini,
+             * pemilik yang membuka wizard sebelum profilnya termuat tidak
+             * akan pernah melihat metode "Saldo Deposit Tokcer" - daftarnya
+             * sudah terlanjur digambar dengan data seadanya dan tidak ada
+             * yang menggambarnya kembali. */
+            if (typeof renderTopupPaymentGrid === "function" && document.getElementById("twPaymentGrid")) {
+                renderTopupPaymentGrid();
+            }
+            if (typeof renderCheckoutPaymentMethods === "function" && document.getElementById("checkoutPaymentGrid")) {
+                renderCheckoutPaymentMethods();
+            }
+
             return currentUser;
         } catch (_) {
             return null;
@@ -1932,7 +1980,7 @@ function renderCheckoutPaymentMethods() {
     const grid = document.getElementById("checkoutPaymentGrid");
     if (!grid) return;
 
-    grid.innerHTML = PAYMENT_METHODS.map((method) => `
+    grid.innerHTML = paymentMethodsFor(currentUser).map((method) => `
         <button type="button" class="checkout-payment-card ${selectedPaymentMethod === method.id ? "selected" : ""}" data-payment-method="${method.id}">
             <span class="checkout-payment-icon checkout-payment-icon--${method.id}" aria-hidden="true"><i class="fa-solid ${method.icon}"></i></span>
             <span class="checkout-payment-copy">
@@ -1941,6 +1989,19 @@ function renderCheckoutPaymentMethods() {
             </span>
             <span class="checkout-payment-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
         </button>
+        ${method.id === "tokovoucher_deposit" && selectedPaymentMethod === "tokovoucher_deposit" ? `
+            <div class="mt-1 mb-4 p-4 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/60 dark:bg-amber-500/10">
+                <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2" for="checkoutDirectTvPin">
+                    Security PIN Admin
+                </label>
+                <input type="password" id="checkoutDirectTvPin" inputmode="numeric" autocomplete="one-time-code"
+                    maxlength="12" placeholder="Masukkan Security PIN"
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-white/5 text-gray-900 dark:text-white">
+                <p class="mt-2 text-xs text-gray-600 dark:text-gray-400">
+                    Pembelian ini memakai saldo deposit supplier dan langsung diproses tanpa pembayaran.
+                </p>
+            </div>
+        ` : ''}
         ${method.id === "va" && selectedPaymentMethod === "va" ? `
             <div class="mt-1 mb-4 p-4 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/50 dark:bg-white/5">
                 <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">Pilih Bank</label>
@@ -4078,6 +4139,22 @@ function goToTwStep(step) {
     const nextBtn = document.getElementById("twNextBtn");
     nextBtn.disabled = false;
     nextBtn.textContent = TW_STEP_LABELS[step];
+
+    /* Render ulang daftar metode pembayaran setiap kali langkah berpindah.
+     *
+     * Kenapa perlu: daftar metode bergantung pada SIAPA yang sedang login
+     * (metode "Saldo Deposit Tokcer" hanya untuk akun pemilik). Grid-nya
+     * pertama kali dirender saat halaman dibuka, dan saat itu profil
+     * pengguna sering belum selesai dimuat - jadi currentUser masih sebatas
+     * {id} tanpa nama/email, dan metode khusus itu tidak muncul walaupun
+     * yang login memang pemilik. Sebelum perbaikan ini, pemilik tidak akan
+     * pernah melihat metodenya kecuali kebetulan memuat ulang halaman.
+     *
+     * Hanya merender ulang elemen grid; tidak ada permintaan jaringan. */
+    if (typeof renderTopupPaymentGrid === "function" && document.getElementById("twPaymentGrid")) {
+        renderTopupPaymentGrid();
+    }
+
     if (step === 3) {
         twState.promo = null;
         document.getElementById("twPromoCodeInput").value = "";
@@ -4284,7 +4361,7 @@ function renderTopupPaymentGrid() {
     const grid = document.getElementById("twPaymentGrid");
     if (!grid) return;
 
-    grid.innerHTML = PAYMENT_METHODS.map((method) => `
+    grid.innerHTML = paymentMethodsFor(currentUser).map((method) => `
         <button type="button" class="tw-payment-card ${twState.payment === method.id ? "selected" : ""}" data-payment-method="${method.id}">
             <span class="tw-payment-icon tw-payment-icon--${method.id}" aria-hidden="true"><i class="fa-solid ${method.icon}"></i></span>
             <span>
@@ -4293,6 +4370,19 @@ function renderTopupPaymentGrid() {
             </span>
             <span class="tw-payment-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
         </button>
+        ${method.id === "tokovoucher_deposit" && twState.payment === "tokovoucher_deposit" ? `
+            <div class="mt-1 mb-3 p-3 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/60 dark:bg-amber-500/10">
+                <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2" for="checkoutDirectTvPin">
+                    Security PIN Admin
+                </label>
+                <input type="password" id="checkoutDirectTvPin" inputmode="numeric" autocomplete="one-time-code"
+                    maxlength="12" placeholder="Masukkan Security PIN"
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-white/5 text-gray-900 dark:text-white">
+                <p class="mt-2 text-xs text-gray-600 dark:text-gray-400">
+                    Pembelian ini memakai saldo deposit supplier dan langsung diproses tanpa pembayaran.
+                </p>
+            </div>
+        ` : ''}
         ${method.id === "wallet" && twState.payment === "wallet" ? `
             <div class="mt-1 mb-3 p-3 rounded-xl border border-brand-indigo/30 bg-brand-indigo/10 text-xs">
                 <div class="flex items-center justify-between font-bold mb-1">
@@ -4524,7 +4614,32 @@ async function submitTopupOrder() {
                 recipient_email: twState.email,
                 recipient_phone: twState.phone
             };
-        const res = await fetch(`${API_BASE}/topup`, {
+        /* Saldo Deposit Tokcer: khusus pemilik, wajib PIN, endpoint berbeda.
+         *
+         * Endpoint /topup/direct-tokovoucher memakai rantai penjaga sendiri di
+         * backend (sesi JWT + identitas pemilik dibaca ulang dari DB + rate
+         * limit + Security PIN enam digit) dan langsung memotong saldo deposit
+         * supplier tanpa pembayaran. Karena itu permintaannya TIDAK boleh
+         * lewat /topup biasa. */
+        const isDirectTvDeposit = twState.payment === "tokovoucher_deposit";
+        let directTvPin = "";
+        if (isDirectTvDeposit) {
+            if (!canUseDirectTokoVoucherDeposit(currentUser)) {
+                errorEl.textContent = "Metode Saldo Deposit Tokcer tidak tersedia untuk akun ini.";
+                btn.disabled = false;
+                btn.textContent = "Bayar Sekarang";
+                return;
+            }
+            directTvPin = String(document.getElementById("checkoutDirectTvPin")?.value || "").trim();
+            if (!directTvPin) {
+                errorEl.textContent = "Security PIN Admin wajib diisi untuk memakai saldo deposit Tokcer.";
+                btn.disabled = false;
+                btn.textContent = "Bayar Sekarang";
+                return;
+            }
+        }
+
+        const res = await fetch(isDirectTvDeposit ? `${API_BASE}/topup/direct-tokovoucher` : `${API_BASE}/topup`, {
             method: "POST",
             headers,
             body: JSON.stringify({
@@ -4535,7 +4650,8 @@ async function submitTopupOrder() {
                 ...identityPayload,
                 promo_code: twState.promo ? twState.promo.code : undefined,
                 payment_method: twState.payment,
-                payment_channel: twState.vaBank
+                payment_channel: twState.vaBank,
+                security_pin: isDirectTvDeposit ? directTvPin : undefined
             })
         });
 
@@ -4567,8 +4683,35 @@ async function submitTopupOrder() {
             return;
         }
 
+        /* Saldo Deposit Tokcer: tidak ada langkah pembayaran sama sekali.
+         * Pesanannya sudah langsung dikirim ke supplier, jadi popup iPaymu
+         * tidak boleh dibuka - kalau dibuka, pembeli akan menunggu pembayaran
+         * untuk pesanan yang sudah dibayar. */
+        if (isDirectTvDeposit || data.payment_method === "tokovoucher_deposit") {
+            /* closeGameDetail() - BUKAN closeModal("topupWizardModal").
+             * Wizard topup adalah halaman penuh (section#topupDetail), bukan
+             * modal, dan fungsi closeModal tidak pernah ada di berkas ini
+             * maupun di index.html. Pemanggilan lama selalu melempar
+             * ReferenceError, sehingga pesanan yang SUDAH berhasil dibuat
+             * tetap menampilkan "Gagal terhubung ke server" - pembeli melihat
+             * kegagalan padahal pesanannya jalan, dan berisiko memesan dua kali. */
+            closeGameDetail();
+            if (typeof showToast === "function") {
+                showToast("Pesanan Diproses", "Pesanan dibuat memakai saldo deposit Tokcer dan sedang diproses.");
+            }
+            openTrackModal(data.order_id || data.orderId);
+            return;
+        }
+
         if (twState.payment === "wallet" || data.payment_method === "wallet") {
-            closeModal("topupWizardModal");
+            /* closeGameDetail() - BUKAN closeModal("topupWizardModal").
+             * Wizard topup adalah halaman penuh (section#topupDetail), bukan
+             * modal, dan fungsi closeModal tidak pernah ada di berkas ini
+             * maupun di index.html. Pemanggilan lama selalu melempar
+             * ReferenceError, sehingga pesanan yang SUDAH berhasil dibuat
+             * tetap menampilkan "Gagal terhubung ke server" - pembeli melihat
+             * kegagalan padahal pesanannya jalan, dan berisiko memesan dua kali. */
+            closeGameDetail();
             if (typeof fetchUserWallet === "function") fetchUserWallet();
             if (typeof showToast === "function") {
                 showToast("Pembayaran Berhasil", "Pesanan berhasil dibayar menggunakan Saldo NexShop Wallet!");
