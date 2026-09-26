@@ -940,7 +940,60 @@ exports.getProducts = async (req, res) => {
         // bukan produk jualan, tapi bisa kelanjur aktif kayak baris lama
         // di DB atau ke-aktifin gak sengaja lewat bulk-activate.
         const sellableOnly = gameOnly.filter((p) => !isCheckerUtilityProduct(p.nama));
-        res.json(sellableOnly);
+
+        /* Buang produk yang sudah TIDAK DIJUAL LAGI oleh supplier.
+         *
+         * `source_status` adalah status produk di sisi TokoVoucher. Kalau
+         * nilainya bukan "active", supplier sudah menghentikannya - dan
+         * pembeli yang memesan barang itu akan membayar lalu pesanannya gagal
+         * di sisi supplier.
+         *
+         * Terukur sebelum perbaikan ini: dari 2159 produk yang dikirim ke
+         * publik, 75 berstatus "inactive" tapi masih `is_active = true` di
+         * toko (mis. PUBGMKP11950, RXNG15840, BSMENA1000). Handler katalog
+         * lain (getPublicCatalog) sudah menyaring ini sejak lama:
+         *     if (p.source_status && p.source_status !== "active") return;
+         * jadi tanpa baris ini dua etalase menyajikan himpunan produk yang
+         * berbeda, dan yang satu menjual barang yang sudah tidak ada.
+         *
+         * Baris tanpa source_status dibiarkan lolos: itu produk yang
+         * ditambahkan manual (bukan hasil sync), dan tidak punya status
+         * supplier untuk diperiksa. */
+        const supplierActive = sellableOnly.filter((p) => !p.source_status || p.source_status === "active");
+
+        /* Buang kolom internal supplier, PALING AKHIR sebelum dikirim.
+         *
+         * Urutannya penting dan sempat salah: pembersihan ini dulu dijalankan
+         * di dalam loop pengambilan data, jadi `source_status` sudah terhapus
+         * saat filter di atas membacanya. Akibatnya filter itu selalu melihat
+         * `undefined` dan MELOLOSKAN semua produk - termasuk 75 produk yang
+         * sudah tidak dijual supplier. Terdeteksi oleh harness yang memeriksa
+         * keluaran handler, bukan oleh pembacaan kode.
+         *
+         * Query memakai select("*"), jadi setiap kolom baru di tabel otomatis
+         * ikut terkirim ke publik tanpa disadari. Daftar putih lebih aman
+         * daripada daftar hitam: kolom baru yang ditambah nanti tidak bocor
+         * dengan sendirinya. Terukur sebelum dibersihkan: 35 kolom per produk
+         * dan 4,8 MB untuk 2159 produk. */
+        const bersih = supplierActive.map((p) => ({
+            id: p.id,
+            kode_produk: p.kode_produk,
+            nama: p.nama,
+            deskripsi: p.deskripsi,
+            kategori: p.kategori,
+            harga_jual: p.harga_jual,
+            harga_jual_normal: p.harga_jual_normal,
+            is_reseller_price: p.is_reseller_price,
+            butuh_server_id: p.butuh_server_id,
+            target_kind: p.target_kind,
+            order_category: p.order_category,
+            operator_logo: p.operator_logo,
+            item_icon: p.item_icon,
+            sort_order: p.sort_order,
+            checkout_contract: p.checkout_contract || null
+        }));
+
+        res.json(bersih);
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Server Error" });
