@@ -674,7 +674,7 @@ function setNavGroupState(group, open) {
 }
 
 function setupSidebarGroups() {
-    document.querySelectorAll("#sidebarNav .sidebar-nav-group").forEach(group => setNavGroupState(group, true));
+    document.querySelectorAll("#sidebarNav .sidebar-nav-group").forEach(group => setNavGroupState(group, false));
     document.querySelectorAll("#sidebarNav .sidebar-section-toggle").forEach((toggle) => {
         toggle.addEventListener("click", () => {
             const group = toggle.closest(".sidebar-nav-group");

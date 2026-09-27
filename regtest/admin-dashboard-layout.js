@@ -23,6 +23,17 @@ const fixture = startFixtureServer({role:'admin'});
       });
       assert.equal(x.feedCount,1); assert(x.overflow<=1,`overflow ${width}: ${x.overflow}`);
       assert(x.navOverflow<=1 && !x.navClipped,`sidebar clips ${width}: ${x.navOverflow}`);
+      assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-bs-theme')),'light','admin should open with the new light canvas');
+      if (width<992) await page.click('#mobileMenuToggle');
+      const groups=await page.$$eval('#sidebarNav .sidebar-nav-group', els=>els.map(el=>el.classList.contains('is-open')));
+      assert(groups.every(open=>!open),'menu groups should be collapsed initially');
+      await page.$eval('[data-nav-group="catalog-sales"]', el=>el.click());
+      assert.equal(await page.$eval('[data-nav-group="catalog-sales"]',el=>el.getAttribute('aria-expanded')),'true','category can be expanded');
+      const expanded=await page.evaluate(() => {const nav=document.querySelector('#sidebarNav');return {overflow:nav.scrollWidth-nav.clientWidth,scrollable:nav.scrollHeight>nav.clientHeight,hidden:getComputedStyle(nav).scrollbarWidth==='none'};});
+      assert(expanded.overflow<=1,`expanded sidebar clips ${width}`);
+      assert(expanded.hidden,'sidebar scrollbar should be visually hidden');
+      await page.$eval('[data-nav-group="catalog-sales"]', el=>el.click());
+      if (width<992) await page.$eval('#sidebarCloseBtn',el=>el.click());
       assert(x.activity.y < x.metrics.y && x.tasks.y < x.metrics.y,'operations must precede catalogue stats');
       if (width===1440) {
         assert(Math.abs(x.activity.y-x.tasks.y)<2,'desktop operations should share a row');

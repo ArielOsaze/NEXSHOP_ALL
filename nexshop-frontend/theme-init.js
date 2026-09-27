@@ -46,6 +46,11 @@
         }
 
         const key = isAdmin ? "nexshop-admin-theme" : "nexshop-public-theme";
+        // One-time switch to the new admin canvas; subsequent theme choices persist.
+        if (isAdmin && !localStorage.getItem("nexshop-admin-workspace-v2")) {
+            localStorage.setItem(key, "light");
+            localStorage.setItem("nexshop-admin-workspace-v2", "1");
+        }
         const storedTheme = localStorage.getItem(key);
         const cookieTheme = !isAdmin ? readCookie("nexshop_user_theme") : null;
         const theme = (storedTheme || cookieTheme) === "light" ? "light" : "dark";

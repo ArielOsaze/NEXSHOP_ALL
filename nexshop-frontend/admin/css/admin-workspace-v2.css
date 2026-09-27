@@ -1,0 +1,88 @@
+/* NexShop admin workbench — independent visual language; logo unchanged. */
+:root, :root[data-theme="dark"], :root[data-theme="light"] {
+  --bg-void:#f3f5f7; --bg-void-2:#eef1f4; --bg-panel:#fff;
+  --bg-panel-2:#f3f6f8; --bg-panel-3:#e9eff2; --line:#dbe3e8;
+  --text:#182633; --text-muted:#536574; --text-dim:#667789;
+  --accent:#176d78; --accent-solid:#115a65; --on-accent:#fff;
+  --violet:#176d78; --violet-2:#115a65; --cyan:#176d78;
+  --cyan-2:#115a65; --magenta:#176d78; --text-violet:#176d78; --text-cyan:#176d78;
+  --success:#167349; --danger:#b43e3e; --warning:#986018;
+  --ad-shadow-sm:0 1px 3px rgb(24 38 51 / .04);
+  --ad-shadow:0 8px 24px rgb(24 38 51 / .05);
+  color-scheme:light;
+}
+html[data-theme="dark"], html[data-theme="light"] { background:#f3f5f7; }
+body { background:#f3f5f7; color:var(--text); }
+.sidebar { width:248px; background:#172c38; border:0; color:#dce8eb; padding:20px 14px !important; overflow:hidden; box-shadow:2px 0 18px rgb(15 31 40 / .08); }
+.sidebar > .d-flex:first-child { margin-bottom:18px !important; padding:0 6px 15px; border-bottom:1px solid #36505d; }
+.sidebar .admin-sidebar-brand { border:0; padding:0; }
+.sidebar .nx-brand-name, .sidebar h3 { color:#fff; font-size:21px; }
+.sidebar .nx-brand-name .accent { color:#77d5df; }
+.sidebar .admin-sidebar-brand img { box-shadow:none; border:0; }
+.sidebar .admin-nav-search { background:#223b48; border:1px solid #48616e; border-radius:9px; margin:0 4px 12px; color:#b9d5db; }
+.sidebar .admin-nav-search input { color:#fff; }
+.sidebar .admin-nav-search input::placeholder { color:#bfd0d5; }
+.sidebar .admin-nav-search-status { color:#d5e2e5; }
+#sidebarNav { margin:0; padding:0 4px 20px; scrollbar-width:none; overflow-y:auto; overflow-x:hidden; }
+#sidebarNav::-webkit-scrollbar, .sidebar::-webkit-scrollbar { display:none; }
+.sidebar { scrollbar-width:none; }
+#sidebarNav .sidebar-dashboard-link, #sidebarNav .nav-link, .sidebar .nav-link { color:#d2e0e4 !important; border:0; border-radius:8px; margin:2px 0; min-height:40px; padding:9px 11px; font-size:13px; transform:none; box-shadow:none; }
+#sidebarNav .nav-link i { flex:0 0 18px; }
+#sidebarNav .nav-link:hover, #sidebarNav .nav-link:focus-visible { background:#294653; color:#fff !important; }
+#sidebarNav .nav-link.active, .sidebar .nav-link.active { background:#d7f0ed !important; color:#133946 !important; font-weight:700; }
+.sidebar-section-toggle { color:#d2e0e4; font-size:13px; font-weight:600; letter-spacing:0; text-transform:none; min-height:42px; padding:9px 11px; border-radius:8px; }
+.sidebar-section-toggle:hover, .sidebar-nav-group.is-open > .sidebar-section-toggle { background:#294653; color:#fff; }
+.sidebar-section-toggle .bi-chevron-down, .sidebar-nav-group.is-open > .sidebar-section-toggle .bi-chevron-down { color:#bfd0d5; }
+#sidebarNav .sidebar-section-items { border-color:#48616e; margin-left:19px; width:calc(100% - 19px); padding-left:9px; }
+#sidebarNav .sidebar-section-items .nav-link { padding:8px 9px; font-size:12.5px; }
+.sidebar > .btn-danger { width:auto !important; margin:10px 4px 2px !important; border:1px solid #48616e; color:#e3edf0; background:#223b48; }
+.sidebar > .btn-danger:hover { color:#fff; background:#744045; }
+.app-shell > main { margin-left:248px; width:calc(100% - 248px); padding:24px 32px 56px !important; background:var(--bg-void); }
+.app-container { max-width:1480px; margin:0 auto; }
+.admin-topbar { top:0; margin:-24px -32px 30px; padding:13px 32px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:#fff; box-shadow:none; }
+.topbar-context { font-weight:700; color:#243641; }
+.dashboard-heading { margin-bottom:20px !important; }
+.dashboard-heading h2, .settings-heading h2, .view-section > h2 { color:#1b303b; letter-spacing:-.035em; font-size:28px; }
+.dashboard-heading p { color:var(--text-muted) !important; }
+#view-dashboard .dashboard-quick-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+#view-dashboard .dashboard-quick-actions .btn { background:#fff; border:1px solid var(--line); color:#284452; border-radius:8px; padding:8px 12px; }
+#view-dashboard .dashboard-quick-actions .btn:hover { background:#e5f2f1; border-color:#8abbbd; }
+#view-dashboard .dashboard-operations { gap:18px; grid-template-columns:minmax(0,1.45fr) minmax(285px,.8fr); }
+#view-dashboard .dashboard-activity, #view-dashboard .admin-workbench { border:1px solid var(--line); border-radius:12px; background:#fff; box-shadow:var(--ad-shadow); }
+#view-dashboard .dashboard-activity .card-header { background:#fff; border-bottom:1px solid var(--line); }
+#view-dashboard .dashboard-activity #activityFeed { max-height:none; overflow:visible; }
+#view-dashboard .admin-workbench { padding:18px 20px; }
+#view-dashboard .admin-task-links button { color:var(--text); }
+#view-dashboard .admin-task-links button:hover { background:#eff6f5; }
+#view-dashboard .dashboard-metrics-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+#view-dashboard .dashboard-metrics-grid > .card, #view-dashboard .dashboard-metrics-grid > .card:nth-child(n+4) { grid-column:span 1; }
+#view-dashboard .dashboard-metric-card h2 { font-size:23px; color:#17313c; overflow-wrap:anywhere; }
+#view-dashboard .dashboard-metrics-grid .card { background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:none !important; }
+.admin-eyebrow { color:#567580; }
+.view-section .card, .settings-rail, #view-topup .setup-step { border-color:var(--line); box-shadow:none; }
+.view-section .form-control, .view-section .form-select { background:#fff; color:var(--text); border-color:#b9c9d1; border-radius:8px; }
+.view-section .form-control:focus, .view-section .form-select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgb(23 109 120 / .14); }
+.view-section .btn-primary, .view-section .btn-success { background:#176d78; border-color:#176d78; color:#fff; }
+.view-section .btn-primary:hover, .view-section .btn-success:hover { background:#115a65; border-color:#115a65; }
+.view-section .table-responsive { scrollbar-width:none; }
+.view-section .table-responsive::-webkit-scrollbar { display:none; }
+.settings-rail { background:#fff; box-shadow:none; }
+#settingsTabs .nav-link.active { color:#115a65; background:#e5f2f1; }
+#view-topup .catalog-filter-bar, #view-products > .d-flex:first-child { background:#fff; }
+/* Optional dark mode retains functional theme control without changing the new layout. */
+:root[data-theme="dark"] { --bg-void:#101a21; --bg-void-2:#15232c; --bg-panel:#1b2b35; --bg-panel-2:#263945; --bg-panel-3:#304653; --line:#45606d; --text:#f0f5f6; --text-muted:#c3d1d6; --text-dim:#aabdc5; --accent:#74cdd5; --accent-solid:#176d78; --violet:#74cdd5; --violet-2:#176d78; --cyan:#74cdd5; --cyan-2:#176d78; --magenta:#74cdd5; --text-violet:#74cdd5; --text-cyan:#74cdd5; color-scheme:dark; }
+html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] .app-shell > main { background:#101a21; }
+html[data-theme="dark"] .admin-topbar, html[data-theme="dark"] #view-dashboard .dashboard-activity, html[data-theme="dark"] #view-dashboard .admin-workbench, html[data-theme="dark"] #view-dashboard .dashboard-activity .card-header, html[data-theme="dark"] #view-dashboard .dashboard-metrics-grid .card, html[data-theme="dark"] .settings-rail, html[data-theme="dark"] #view-topup .catalog-filter-bar, html[data-theme="dark"] #view-products > .d-flex:first-child { background:var(--bg-panel); }
+html[data-theme="dark"] .dashboard-heading h2, html[data-theme="dark"] .settings-heading h2, html[data-theme="dark"] .view-section > h2, html[data-theme="dark"] .topbar-context, html[data-theme="dark"] #view-dashboard .dashboard-metric-card h2 { color:var(--text); }
+html[data-theme="dark"] #view-dashboard .dashboard-quick-actions .btn, html[data-theme="dark"] .view-section .form-control, html[data-theme="dark"] .view-section .form-select { background:var(--bg-panel); color:var(--text); border-color:var(--line); }
+html[data-theme="dark"] #view-dashboard .dashboard-quick-actions .btn:hover, html[data-theme="dark"] #view-dashboard .admin-task-links button:hover { background:var(--bg-panel-2); }
+html[data-theme="dark"] #settingsTabs .nav-link.active { color:#ddf6f8; background:#254952; }
+@media(max-width:1250px) { #view-dashboard .dashboard-metrics-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:991px) {
+  .sidebar { width:min(310px,88vw); }
+  .app-shell > main { margin-left:0; width:100%; padding:18px !important; }
+  .admin-topbar { margin:-18px -18px 24px; padding:12px 18px; }
+  #view-dashboard .dashboard-operations { grid-template-columns:minmax(0,1fr); }
+  #view-dashboard .dashboard-metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:599px) { #view-dashboard .dashboard-metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #view-dashboard .dashboard-metrics-grid > .card:last-child { grid-column:1/-1; } .dashboard-heading h2 { font-size:24px; } }
