@@ -1600,6 +1600,9 @@ body {
 #settingsTabs .nav-link.active { color:var(--accent); background:var(--bg-panel-2); font-weight:700; }
 .settings-rail-label { color:var(--text-muted); font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; padding:16px 12px 6px; }
 .settings-rail-label:first-child { padding-top:4px; }
+/* Staff RBAC hides sensitive links; hide their now-empty category labels too. */
+.settings-rail-label:has(+ .nav-item.d-none + .nav-item.d-none + .settings-rail-label),
+.settings-rail-label:has(+ .nav-item.d-none + .nav-item.d-none:last-child) { display:none; }
 .settings-content { min-width:0; }
 .settings-content-heading { margin:0 0 14px; }
 .settings-content-heading h3 { font-size:20px; margin:4px 0; }
