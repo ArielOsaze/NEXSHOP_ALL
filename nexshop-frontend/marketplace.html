@@ -66,6 +66,7 @@
     <link rel="stylesheet" href="/marketplace-storefront-tokens.css?v=20260919-storefront-1">
     <link rel="stylesheet" href="/marketplace-storefront.css?v=20260922-disabled-cta-contrast">
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
+    <link rel="stylesheet" href="/marketplace-service-switcher.css?v=20260927-mobile-switch-1">
 <script defer src="/csp-legacy-handlers.js?v=20260829-visual-regression-1"></script>
 </head>
 
@@ -206,6 +207,24 @@
         </div>
     </nav>
     <div class="mkt-nav-scrim" id="mktNavScrim" aria-hidden="true"></div>
+
+    <!-- Tetap terjangkau saat menggulir daftar produk di layar kecil. -->
+    <button type="button" class="mkt-service-switcher" id="mktServiceSwitcher" disabled
+        aria-haspopup="dialog" aria-controls="mktServiceDialog">
+        <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i> Pilih layanan
+    </button>
+    <dialog class="mkt-service-dialog" id="mktServiceDialog" aria-labelledby="mktServiceDialogTitle">
+        <div class="mkt-service-dialog__head">
+            <div>
+                <h2 id="mktServiceDialogTitle">Pilih layanan</h2>
+                <p>Berpindah tanpa kembali ke atas halaman.</p>
+            </div>
+            <button type="button" class="mkt-service-dialog__close" aria-label="Tutup pilihan layanan">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="mkt-service-options" id="mktServiceOptions"></div>
+    </dialog>
 
     <!-- Main content -->
     <main class="mkt-main" id="main-content">
@@ -4023,6 +4042,7 @@
          sudah ada. Dimuat setelah logika utama karena memanggil
          openMarketplaceCheckout() miliknya. -->
     <script src="/marketplace-storefront.js?v=20260919-storefront-1" defer></script>
+    <script src="/marketplace-service-switcher.js?v=20260927-mobile-switch-1" defer></script>
 </body>
 
 </html>
