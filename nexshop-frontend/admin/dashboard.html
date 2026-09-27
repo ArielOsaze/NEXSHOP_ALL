@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
 <link rel="stylesheet" href="/fonts/google-fonts.css">
 <link rel="stylesheet" href="css/style.css?v=20260919-marketplace-promo-2">
-<link rel="stylesheet" href="css/admin-redesign.css?v=20260927-settings-rail-1">
+<link rel="stylesheet" href="css/admin-redesign.css?v=20260927-operations-desktop-1">
 <script src="../theme-init.js?v=20260822-catalog"></script>
 <script defer src="/clean-url.js?v=20260828-admin-loop-1"></script>
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
@@ -184,7 +184,7 @@
 <!-- ===== Dashboard / Products view ===== -->
 <section id="view-dashboard" class="view-section">
 
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div class="dashboard-heading d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
         <div>
             <h2>Ringkasan operasional</h2>
             <p class="text-muted mb-0">Kelola pesanan, periksa katalog, dan tindak lanjuti persetujuan.</p>
@@ -197,15 +197,21 @@
         </div>
     </div>
 
+    <div class="dashboard-operations">
+        <div class="card shadow-sm dashboard-activity">
+            <div class="card-header d-flex justify-content-between align-items-center"><div><span class="admin-eyebrow">TRANSAKSI &amp; PERUBAHAN</span><h3 class="mb-0">Aktivitas terbaru</h3></div><button data-csp-onclick="h418593bacad755" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-clockwise"></i> Refresh</button></div>
+            <div class="card-body" id="activityFeed"><div class="text-muted text-center py-3 small">Memuat...</div></div>
+        </div>
     <div class="admin-workbench" aria-label="Tugas operasional">
-        <div class="admin-workbench-intro"><span class="admin-eyebrow">RUANG KERJA</span><h3>Apa yang perlu dikerjakan?</h3><p>Pilih tugas untuk membuka data dan tindakan terkait.</p></div>
+        <div class="admin-workbench-intro"><span class="admin-eyebrow">AKSES CEPAT</span><h3>Kerjakan sekarang</h3><p>Buka pekerjaan yang ingin ditangani.</p></div>
         <div class="admin-task-links">
             <button type="button" data-admin-task="orders"><i class="bi bi-receipt" aria-hidden="true"></i><span>Periksa pesanan<small>Status, detail, dan riwayat transaksi</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
             <button type="button" data-admin-task="topup"><i class="bi bi-gem" aria-hidden="true"></i><span>Kelola katalog topup<small>Produk, harga, sinkronisasi, dan pesanan topup</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
             <button type="button" data-admin-task="approvals"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Tinjau approval<small>Pengajuan perubahan dari staff</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
         </div>
     </div>
-    <div class="admin-section-caption"><h3>Snapshot katalog toko</h3><p>Produk toko yang dimuat saat ini, bukan laporan omzet. Buka Statistik Penjualan untuk laporan transaksi.</p></div>
+    </div>
+    <div class="admin-section-caption"><h3>Snapshot katalog toko</h3><p>Produk toko saat ini. Untuk omzet dan transaksi, buka Statistik Penjualan.</p></div>
     <div class="dashboard-metrics-grid mb-4">
         <div class="card shadow-sm accent-card accent-violet">
             <div class="card-body dashboard-metric-card">
@@ -230,7 +236,7 @@
 
         <div class="card shadow-sm accent-card accent-magenta">
             <div class="card-body dashboard-metric-card">
-                <small>Jumlah Harga Produk</small>
+                <small>Total Harga Katalog</small>
                 <h2 id="totalHarga">Rp 0</h2>
             </div>
         </div>
@@ -243,15 +249,6 @@
         </div>
     </div>
 
-    <div class="card shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Aktivitas Terbaru</h5>
-            <button data-csp-onclick="h418593bacad755" class="btn btn-primary btn-sm"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
-        </div>
-        <div class="card-body" id="activityFeed">
-            <div class="text-muted text-center py-3 small">Memuat...</div>
-        </div>
-    </div>
 
     <div class="dashboard-utilities-heading"><span class="admin-eyebrow">ALAT BANTU</span><h3>Analisis &amp; kesehatan sistem</h3><p>Gunakan saat perlu investigasi; pekerjaan harian tetap di atas.</p></div>
     <!-- Gemini AI Sales Advisor & System Health -->

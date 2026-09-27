@@ -1,0 +1,38 @@
+"use strict";
+// Fixture-only dashboard layout. No production auth or writes.
+const assert = require('assert');
+const puppeteer = require('../nexshop-backend/node_modules/puppeteer-core');
+const {startFixtureServer} = require('./admin-redesign-fixture');
+const path = require('path');
+const fixture = startFixtureServer({role:'admin'});
+(async () => {
+  const f = await fixture;
+  const browser = await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--no-sandbox']});
+  try {
+    const page = await browser.newPage();
+    await page.evaluateOnNewDocument(() => { sessionStorage.setItem('nexshop-admin-token','fixture-only'); sessionStorage.setItem('nexshop_admin_pin_trusted','1'); });
+    for (const width of [1440, 390]) {
+      await page.setViewport({width,height:900,deviceScaleFactor:1});
+      await page.goto(f.base+'/admin/dashboard.html',{waitUntil:'networkidle2'});
+      await page.waitForFunction(() => document.querySelector('#adminGateOverlay')?.classList.contains('is-open'));
+      const x = await page.evaluate(() => {
+        const a=document.querySelector('.dashboard-activity').getBoundingClientRect(), t=document.querySelector('.admin-workbench').getBoundingClientRect(), m=document.querySelector('.dashboard-metrics-grid').getBoundingClientRect();
+        const cards=[...document.querySelectorAll('.dashboard-metrics-grid > .card')].map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width}});
+        return {activity:{x:a.x,y:a.y,right:a.right},tasks:{x:t.x,y:t.y},metrics:{y:m.y,right:m.right},cards,overflow:document.documentElement.scrollWidth-innerWidth,feedCount:document.querySelectorAll('#activityFeed').length};
+      });
+      assert.equal(x.feedCount,1); assert(x.overflow<=1,`overflow ${width}: ${x.overflow}`);
+      assert(x.activity.y < x.metrics.y && x.tasks.y < x.metrics.y,'operations must precede catalogue stats');
+      if (width===1440) {
+        assert(Math.abs(x.activity.y-x.tasks.y)<2,'desktop operations should share a row');
+        assert(x.activity.right<x.tasks.x,'desktop activity and tasks should not overlap');
+        assert(Math.abs(x.cards[3].width-x.cards[4].width)<2,'last metric row should fill evenly');
+        assert(x.cards[4].right <= x.metrics.right+2,'last metric should fit grid');
+      } else {
+        assert(x.activity.y<x.tasks.y,'mobile operations should stack');
+      }
+      await page.screenshot({path:path.join(__dirname,'admin-redesign-artifacts',`dashboard-reworked-${width}.png`)});
+      console.log(`PASS admin-dashboard-layout ${width}px`,JSON.stringify({overflow:x.overflow,activityY:x.activity.y,tasksY:x.tasks.y,metricsY:x.metrics.y}));
+    }
+    assert(f.requests.every(r=>r.method==='GET'),'fixture received a mutation');
+  } finally { await browser.close(); await new Promise(resolve=>f.server.close(resolve)); }
+})().catch(e=>{console.error(e);process.exitCode=1});

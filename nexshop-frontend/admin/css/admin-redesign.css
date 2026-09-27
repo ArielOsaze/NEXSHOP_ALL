@@ -1622,6 +1622,28 @@ body {
 
 #view-dashboard > .row:last-child { margin-top:24px; }
 .dashboard-metric-card small { display:block; min-height:36px; }
+/* Dashboard: actual activity first, compact task rail, catalogue data second. */
+#view-dashboard .dashboard-operations { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(300px,.85fr); gap:16px; align-items:stretch; margin:0 0 24px; }
+#view-dashboard .dashboard-activity { min-width:0; margin:0; }
+#view-dashboard .dashboard-activity .card-header { min-height:76px; padding:16px 20px; gap:12px; }
+#view-dashboard .dashboard-activity h3 { font-size:19px; margin:3px 0 0; }
+#view-dashboard .dashboard-activity .card-body { padding:12px 20px; }
+#view-dashboard .dashboard-activity #activityFeed { max-height:310px; overflow-y:auto; }
+#view-dashboard .admin-workbench { display:flex; flex-direction:column; gap:0; padding:18px 20px; margin:0; }
+#view-dashboard .admin-workbench-intro { padding-bottom:12px; border-bottom:1px solid var(--line); }
+#view-dashboard .admin-workbench h3 { font-size:19px; margin:3px 0 5px; }
+#view-dashboard .admin-task-links button { min-height:68px; padding:11px 4px; }
+#view-dashboard .dashboard-metrics-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+#view-dashboard .dashboard-metrics-grid > .card { grid-column:span 2; }
+#view-dashboard .dashboard-metrics-grid > .card:nth-child(n+4) { grid-column:span 3; }
+#view-dashboard .dashboard-metric-card small { min-height:0; line-height:1.35; }
+#view-dashboard .dashboard-metric-card h2 { font-size:25px; line-height:1.2; margin:10px 0 0; }
+#view-dashboard .dashboard-heading { display:block !important; }
+#view-dashboard .dashboard-quick-actions { max-width:none; margin-top:16px; gap:8px; }
+#view-dashboard .dashboard-quick-actions .btn { min-height:38px; }
+@media(max-width:1199px) { #view-dashboard .dashboard-operations { grid-template-columns:minmax(0,1fr); } #view-dashboard .dashboard-activity #activityFeed { max-height:360px; } }
+@media(max-width:699px) { #view-dashboard .dashboard-metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #view-dashboard .dashboard-metrics-grid > .card, #view-dashboard .dashboard-metrics-grid > .card:nth-child(n+4) { grid-column:span 1; } #view-dashboard .dashboard-metrics-grid > .card:last-child { grid-column:1 / -1; } #view-dashboard .dashboard-activity .card-header { flex-wrap:wrap; } }
+@media(max-width:399px) { #view-dashboard .dashboard-metrics-grid { grid-template-columns:minmax(0,1fr); } }
 .sidebar-section-toggle > span { white-space:normal; text-align:left; }
 .sidebar-section-toggle > .bi-chevron-down { flex:0 0 auto; }
 @media(max-width:639px) {
