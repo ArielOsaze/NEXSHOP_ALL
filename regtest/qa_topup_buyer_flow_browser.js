@@ -189,6 +189,15 @@ async function runFlow(page) {
     }));
     check(firstTopUp.separate && firstTopUp.regular, 'First Top Up mixed into regular diamonds');
     check(/belum pernah|sekali/i.test(firstTopUp.explanation), 'First Top Up eligibility is unexplained');
+    const tileLayout = await page.$eval('[data-kode="ML86"]', card => ({
+        width: card.getBoundingClientRect().width,
+        height: card.getBoundingClientRect().height,
+        labelHeight: card.querySelector('h5').getBoundingClientRect().height,
+        gridColumns: getComputedStyle(card.parentElement).gridTemplateColumns.split(' ').length,
+        overflows: card.scrollWidth > card.clientWidth + 1
+    }));
+    check(tileLayout.gridColumns === 2 && tileLayout.height < tileLayout.width && !tileLayout.overflows && tileLayout.labelHeight > 0,
+        `Mobile diamond tile is elongated or clipped: ${JSON.stringify(tileLayout)}`);
 
     await page.click('[data-kode="ML86"]');
     const selected = await page.$eval('[data-kode="ML86"]', node => ({

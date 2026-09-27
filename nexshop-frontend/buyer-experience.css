@@ -42,9 +42,14 @@ body:has(#topupRouteStatus:not(.hidden)) .buyer-shortcuts { display: none; }
 }
 
 /* Four-stage checkout: full package labels, then destination, payment, review. */
-#topupDetail .tw-product-card h5 { display:block; -webkit-line-clamp:none; overflow:visible; white-space:normal; overflow-wrap:anywhere; font-size:15px; line-height:1.5; }
-#topupDetail .tw-product-card { min-height:140px; padding:18px; text-align:left; align-items:flex-start; }
-#topupDetail .tw-product-price { font-size:18px; font-weight:750; font-variant-numeric:tabular-nums; margin-top:12px; }
+/* Compact diamond tiles: readable labels without the tall, pill-like cards. */
+#topupDetail .tw-product-group-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+#topupDetail .tw-product-card { display:grid; grid-template-columns:26px minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; column-gap:8px; row-gap:8px; min-width:0; min-height:98px; padding:12px; text-align:left; align-items:start; border-radius:12px; }
+#topupDetail .tw-product-card .tw-product-icon,
+#topupDetail .tw-product-card .diamond-icon { grid-column:1; grid-row:1; width:24px; height:24px; margin:0; }
+#topupDetail .tw-product-card h5 { grid-column:2; grid-row:1; display:block; min-height:0; margin:0; -webkit-line-clamp:none; overflow:visible; white-space:normal; overflow-wrap:break-word; font-size:13px; line-height:1.35; }
+#topupDetail .tw-product-price { grid-column:1 / -1; grid-row:2; font-size:15px; line-height:1.25; font-weight:750; font-variant-numeric:tabular-nums; margin:0; }
+#topupDetail .tw-unavailable { grid-column:1 / -1; margin:0; }
 #topupDetail .tw-product-card:disabled { opacity:.65; cursor:not-allowed; }
 #topupDetail .tw-product-group--first { border:1px solid var(--border, #334155); border-radius:16px; padding:16px; background:var(--bg-card, #10151b); }
 #topupDetail .tw-first-topup-note { max-width:72ch; margin:6px 0 16px; color:var(--text-secondary, #cbd5e1); font-size:14px; line-height:1.6; }
@@ -61,9 +66,11 @@ body:has(#topupDetail:not(.hidden)) #games,
 body:has(#topupDetail:not(.hidden)) #leaderboardSection { display:none; }
 @media(max-width:639px) {
  #topupDetail .tw-product-group-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
- #topupDetail .tw-product-card { min-width:0; padding:12px; }
- #topupDetail .tw-product-card h5 { font-size:14px; }
- #topupDetail .tw-product-price { font-size:16px; }
+ #topupDetail .tw-product-card { grid-template-columns:22px minmax(0,1fr); column-gap:6px; min-height:102px; padding:10px; }
+ #topupDetail .tw-product-card .tw-product-icon,
+ #topupDetail .tw-product-card .diamond-icon { width:20px; height:20px; }
+ #topupDetail .tw-product-card h5 { font-size:12px; line-height:1.3; }
+ #topupDetail .tw-product-price { font-size:14px; }
  #topupDetail .tw-step-line { display:none; }
  #topupDetail .tw-stepper { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
  #topupDetail .tw-step-dot { display:flex; flex-direction:column; gap:8px; font-size:11px; }
