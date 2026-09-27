@@ -4330,7 +4330,7 @@ document.getElementById("twCheckBtn").addEventListener("click", async () => {
 // halaman game (bukan kategori/kartu game terpisah) — WDP & Twilight Pass
 // ditaruh sebagai section sendiri di atas, baru produk diamond biasa di bawah.
 const TW_PRODUCT_GROUPS = [
-    { key: "regular", label: "Diamond reguler", match: /diamonds?|\bdm\b/i },
+    { key: "regular", label: "Diamond reguler", match: /diamonds?|\bdm\b|diadmons?/i },
     { key: "first", label: "First Top Up", match: /first\s*top\s*up|first\s*recharge/i },
     { key: "wdp", label: "Weekly Diamond Pass", match: /weekly\s*diamond\s*pass|\bwdp\b/i },
     { key: "twilight", label: "Twilight Pass", match: /twilight\s*pass/i },
@@ -4347,6 +4347,23 @@ function groupTwProducts(products) {
             .find((g) => g.match.test(name));
         buckets[found ? found.key : isMl ? "other" : "regular"].push(p);
     });
+    if (/mobile\s*legends?|mlbb/i.test(twState.gameName || "")) {
+        // Beberapa supplier menjual bonus pertama 50+50 sebagai 100 Diamond.
+        // Tampilkan satu opsi termurah per nominal DASAR, bukan 4 SKU identik.
+        const perNominal = new Map();
+        buckets.first.forEach((p) => {
+            const name = String(p.nama || "");
+            const bonus = name.match(/\(\s*(\d+)\s*\+\s*\1\s*\)/);
+            const base = bonus ? Number(bonus[1]) : Number(name.match(/first\s*top\s*up\D*(\d+)/i)?.[1]);
+            const key = base || p.kode_produk;
+            const current = perNominal.get(key);
+            if (!current || (isTwProductAvailable(p) && !isTwProductAvailable(current))
+                || (isTwProductAvailable(p) === isTwProductAvailable(current) && Number(p.harga_jual) < Number(current.harga_jual))) {
+                perNominal.set(key, p);
+            }
+        });
+        buckets.first = [...perNominal.values()].sort((a, b) => Number(a.harga_jual) - Number(b.harga_jual));
+    }
     return buckets;
 }
 
