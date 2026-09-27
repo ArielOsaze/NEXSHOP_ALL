@@ -51,6 +51,12 @@ body:has(#topupRouteStatus:not(.hidden)) .buyer-shortcuts { display: none; }
 #topupDetail .tw-product-price { grid-column:1 / -1; grid-row:2; font-size:15px; line-height:1.25; font-weight:750; font-variant-numeric:tabular-nums; margin:0; }
 #topupDetail .tw-unavailable { grid-column:1 / -1; margin:0; }
 #topupDetail .tw-product-card:disabled { opacity:.65; cursor:not-allowed; }
+#topupDetail .tw-panel[data-panel="1"] .tw-account-card { padding:18px; margin-bottom:20px; border-radius:14px; box-shadow:none; }
+#topupDetail .tw-panel[data-panel="1"] .tw-account-header { margin-bottom:14px; padding-bottom:12px; }
+#topupDetail .tw-panel[data-panel="1"] .tw-nominal-heading { margin-top:0; padding-top:18px; margin-bottom:16px; }
+#topupDetail .tw-panel[data-panel="1"] .tw-form-grid { gap:12px; margin-bottom:12px; }
+#topupDetail .tw-panel[data-panel="1"] .tw-check-btn { background:var(--bg-panel-2); border:1px solid var(--line); color:var(--text-cyan); box-shadow:none; }
+#topupDetail .tw-panel[data-panel="1"] .tw-check-btn:hover:not(:disabled) { border-color:var(--cyan); }
 #topupDetail .tw-product-group--first { border:1px solid var(--border, #334155); border-radius:16px; padding:16px; background:var(--bg-card, #10151b); }
 #topupDetail .tw-first-topup-note { max-width:72ch; margin:6px 0 16px; color:var(--text-secondary, #cbd5e1); font-size:14px; line-height:1.6; }
 #topupDetail .tw-product-group--first .tw-product-group-heading { color:var(--accent, #06b6d4); }

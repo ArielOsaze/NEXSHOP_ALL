@@ -243,6 +243,17 @@
         </div>
     </div>
 
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Aktivitas Terbaru</h5>
+            <button data-csp-onclick="h418593bacad755" class="btn btn-primary btn-sm"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+        </div>
+        <div class="card-body" id="activityFeed">
+            <div class="text-muted text-center py-3 small">Memuat...</div>
+        </div>
+    </div>
+
+    <div class="dashboard-utilities-heading"><span class="admin-eyebrow">ALAT BANTU</span><h3>Analisis &amp; kesehatan sistem</h3><p>Gunakan saat perlu investigasi; pekerjaan harian tetap di atas.</p></div>
     <!-- Gemini AI Sales Advisor & System Health -->
     <div class="row g-3 mb-4">
         <div class="col-12 col-lg-8">
@@ -294,15 +305,7 @@
         </div>
     </div>
 
-    <div class="card shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Aktivitas Terbaru</h5>
-            <button data-csp-onclick="h418593bacad755" class="btn btn-primary btn-sm"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
-        </div>
-        <div class="card-body" id="activityFeed">
-            <div class="text-muted text-center py-3 small">Memuat...</div>
-        </div>
-    </div>
+
 </section>
 
 <!-- ===== Produk toko biasa view ===== -->
@@ -1844,22 +1847,27 @@
 </div>
 
 <section id="view-settings" class="view-section d-none">
-    <div class="mb-4">
-        <h2>Settings</h2>
-        <p class="text-muted mb-0">Pengaturan akun, toko, dan integrasi API</p>
-    </div>
-
-    <ul class="nav nav-tabs mb-3" id="settingsTabs">
-        <li class="nav-item"><button class="nav-link active" data-settings-tab="profile">Profil Admin</button></li>
-        <li class="nav-item"><button class="nav-link" data-settings-tab="store">Pengaturan Toko</button></li>
-        <li class="nav-item"><button class="nav-link" data-settings-tab="content">FAQ / Syarat / Refund</button></li>
-        <li class="nav-item"><button class="nav-link" data-settings-tab="apikeys">API Keys</button></li>
-        <li class="nav-item"><button class="nav-link" data-settings-tab="authconfig">Login &amp; Captcha</button></li>
-        <li class="nav-item"><button class="nav-link" data-settings-tab="security">Keamanan</button></li>
-        <li class="nav-item"><button class="nav-link" data-settings-tab="mascot">Event Mascot</button></li>
-        <li class="nav-item"><button class="nav-link" data-settings-tab="webhooks">Webhook Relay</button></li>
-    </ul>
-
+    <header class="settings-heading">
+        <div><span class="admin-eyebrow">ADMINISTRASI</span><h2>Pengaturan</h2><p class="text-muted mb-0">Pilih area kerja, lalu ubah hanya bagian yang diperlukan.</p></div>
+    </header>
+    <div class="settings-workspace">
+        <nav class="settings-rail" aria-label="Kategori pengaturan">
+            <ul class="nav" id="settingsTabs">
+                <li class="settings-rail-label" role="presentation">Akun &amp; toko</li>
+                <li class="nav-item"><button type="button" class="nav-link active" data-settings-tab="profile"><i class="bi bi-person" aria-hidden="true"></i><span>Profil Admin</span></button></li>
+                <li class="nav-item"><button type="button" class="nav-link" data-settings-tab="store"><i class="bi bi-shop" aria-hidden="true"></i><span>Pengaturan Toko</span></button></li>
+                <li class="nav-item"><button type="button" class="nav-link" data-settings-tab="content"><i class="bi bi-file-text" aria-hidden="true"></i><span>FAQ / Syarat / Refund</span></button></li>
+                <li class="nav-item"><button type="button" class="nav-link" data-settings-tab="mascot"><i class="bi bi-image" aria-hidden="true"></i><span>Event Mascot</span></button></li>
+                <li class="settings-rail-label" role="presentation">Integrasi</li>
+                <li class="nav-item"><button type="button" class="nav-link" data-settings-tab="webhooks"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Webhook Relay</span></button></li>
+                <li class="nav-item"><button type="button" class="nav-link" data-settings-tab="apikeys"><i class="bi bi-key" aria-hidden="true"></i><span>API Keys</span></button></li>
+                <li class="settings-rail-label" role="presentation">Akses &amp; keamanan</li>
+                <li class="nav-item"><button type="button" class="nav-link" data-settings-tab="authconfig"><i class="bi bi-person-lock" aria-hidden="true"></i><span>Login &amp; Captcha</span></button></li>
+                <li class="nav-item"><button type="button" class="nav-link" data-settings-tab="security"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>Keamanan</span></button></li>
+            </ul>
+        </nav>
+        <div class="settings-content">
+            <div class="settings-content-heading"><span class="admin-eyebrow">AREA PENGATURAN</span><h3 id="settingsCurrentTitle">Profil Admin</h3><p id="settingsCurrentDescription">Perbarui identitas akun atau password Anda.</p></div>
     <!-- Profil Admin -->
     <div id="settingsTabProfile" class="card shadow-sm">
         <div class="card-body">
@@ -2501,6 +2509,8 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
             </form>
         </div>
     </div>
+        </div><!-- settings-content -->
+    </div><!-- settings-workspace -->
 </section>
 <section id="view-waApi" class="view-section d-none">
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">

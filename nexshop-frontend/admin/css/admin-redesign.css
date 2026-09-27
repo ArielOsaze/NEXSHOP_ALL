@@ -1586,6 +1586,37 @@ body {
  .admin-topbar .cmd-k-badge { display:none; }
 }
 
+/* Settings: one category rail, one active form. Brand colour comes from --accent. */
+.settings-heading { margin:0 0 20px; }
+.settings-heading h2 { font-size:26px; margin:4px 0 6px; }
+.settings-workspace { display:grid; grid-template-columns:220px minmax(0,1fr); gap:24px; align-items:start; }
+.settings-rail { background:var(--bg-panel); border:1px solid var(--line); border-radius:12px; padding:16px 8px; position:sticky; top:88px; }
+#settingsTabs { display:flex; flex-direction:column; gap:2px; }
+#settingsTabs .nav-item { width:100%; }
+#settingsTabs .nav-link { display:flex; align-items:center; gap:10px; text-align:left; width:100%; min-height:42px; padding:9px 12px; border:0; border-radius:7px; color:var(--text-muted); font-size:13px; }
+#settingsTabs .nav-link i { flex:0 0 18px; text-align:center; }
+#settingsTabs .nav-link:hover { color:var(--text); background:var(--bg-panel-2); }
+#settingsTabs .nav-link:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#settingsTabs .nav-link.active { color:var(--accent); background:var(--bg-panel-2); font-weight:700; }
+.settings-rail-label { color:var(--text-muted); font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; padding:16px 12px 6px; }
+.settings-rail-label:first-child { padding-top:4px; }
+.settings-content { min-width:0; }
+.settings-content-heading { margin:0 0 14px; }
+.settings-content-heading h3 { font-size:20px; margin:4px 0; }
+.settings-content-heading p,.dashboard-utilities-heading p { margin:0; font-size:13px; color:var(--text-muted); }
+#view-settings .settings-content > .card { margin:0; }
+.dashboard-utilities-heading { margin:28px 0 12px; }
+.dashboard-utilities-heading h3 { font-size:16px; margin:4px 0; }
+#view-dashboard .dashboard-metrics-grid { margin-bottom:20px !important; }
+@media(max-width:991px) {
+ .settings-workspace { grid-template-columns:minmax(0,1fr); gap:16px; }
+ .settings-rail { position:static; padding:12px; }
+ #settingsTabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+ .settings-rail-label { grid-column:1 / -1; padding:12px 8px 4px; }
+ #settingsTabs .nav-link { min-height:44px; padding:8px; font-size:12px; }
+}
+@media(max-width:380px) { #settingsTabs { grid-template-columns:minmax(0,1fr); } }
+
 #view-dashboard > .row:last-child { margin-top:24px; }
 .dashboard-metric-card small { display:block; min-height:36px; }
 .sidebar-section-toggle > span { white-space:normal; text-align:left; }

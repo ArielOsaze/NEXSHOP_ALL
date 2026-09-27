@@ -2127,6 +2127,20 @@ const SETTINGS_TAB_PANES = {
 
 function activateSettingsTab(tab, button) {
     document.querySelectorAll("#settingsTabs .nav-link").forEach(b => b.classList.toggle("active", b === button));
+    const title = document.getElementById("settingsCurrentTitle");
+    const description = document.getElementById("settingsCurrentDescription");
+    if (title) title.textContent = button.textContent.trim();
+    const descriptions = {
+        profile: "Perbarui identitas akun atau password Anda.",
+        store: "Atur identitas, kontak, dan tampilan toko.",
+        content: "Kelola informasi yang dibaca pelanggan.",
+        mascot: "Atur aset dan jadwal event tanpa mengganti logo toko.",
+        webhooks: "Kelola penerusan callback TokoVoucher ke toko lain.",
+        apikeys: "Kelola kunci untuk integrasi API.",
+        authconfig: "Atur login dan verifikasi pengunjung.",
+        security: "Kelola Security PIN dan pembatasan login."
+    };
+    if (description) description.textContent = descriptions[tab] || "";
     Object.entries(SETTINGS_TAB_PANES).forEach(([name, elementId]) => {
         document.getElementById(elementId)?.classList.toggle("d-none", tab !== name);
     });

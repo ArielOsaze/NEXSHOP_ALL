@@ -177,8 +177,10 @@ async function runFlow(page) {
     const check = (condition, message) => { if (!condition) failures.push(message); };
 
     const initial = await collectAcceptance(page);
-    check(initial.steps.length === 4, `Expected 4 stages, got ${JSON.stringify(initial.steps)}`);
-    check(initial.steps.join(" ").match(/Nominal.*Tujuan.*Pembayaran.*Review/i), `Stage order is unclear: ${initial.steps.join(" | ")}`);
+    check(initial.steps.length === 3, `Expected 3 stages, got ${JSON.stringify(initial.steps)}`);
+    check(initial.steps.join(" ").match(/Akun.*Nominal.*Pembayaran.*Review/i), `Stage order is unclear: ${initial.steps.join(" | ")}`);
+    check(await page.$eval('#twUserId', node => node.getBoundingClientRect().height > 0), 'User ID is hidden until after product selection');
+    check(await page.$eval('#twServerWrap', node => !node.classList.contains('hidden')), 'ML Zone ID is hidden before selection despite supplier SKU metadata');
     check(initial.unavailableProductDisabled, "Unavailable product remains selectable");
     check(/tidak tersedia|gangguan/i.test(initial.unavailableProductCopy), "Unavailable product has no actionable status copy");
     check(initial.searchStatusLive, "Catalog search result count is not an announced status");
@@ -200,6 +202,7 @@ async function runFlow(page) {
         `Mobile diamond tile is elongated or clipped: ${JSON.stringify(tileLayout)}`);
 
     await page.click('[data-kode="ML86"]');
+    check(await page.$eval('#twServerWrap', node => !node.classList.contains('hidden')), 'Server ID did not appear for selected ML product');
     const selected = await page.$eval('[data-kode="ML86"]', node => ({
         pressed: node.getAttribute("aria-pressed"),
         fullNameVisible: getComputedStyle(node.querySelector("h5")).webkitLineClamp === "none"
@@ -208,16 +211,13 @@ async function runFlow(page) {
     check(selected.fullNameVisible, "Mobile nominal label is still line-clamped");
 
     await page.click("#twNextBtn");
-    check((await page.$eval(".tw-step-dot.active", node => node.dataset.step)) === "2", "Product selection did not advance to destination");
-
-    await page.click("#twNextBtn");
     const invalid = await page.evaluate(() => ({
         step: document.querySelector(".tw-step-dot.active")?.dataset.step,
         error: document.getElementById("twStep1Error")?.textContent || document.querySelector('[role="alert"]')?.textContent || "",
         invalid: document.getElementById("twUserId")?.getAttribute("aria-invalid"),
         focused: document.activeElement?.id
     }));
-    check(invalid.step === "2", "Invalid destination advanced to payment");
+    check(invalid.step === "1", "Invalid destination advanced to payment");
     check(/user id/i.test(invalid.error), `Destination error is not actionable: ${invalid.error}`);
     check(invalid.invalid === "true" && invalid.focused === "twUserId", "Invalid destination is not focused and identified");
 
@@ -226,7 +226,7 @@ async function runFlow(page) {
     await page.type("#twEmail", "buyer@example.test");
     await page.type("#twPhone", "081234567890");
     await page.click("#twNextBtn");
-    check((await page.$eval(".tw-step-dot.active", node => node.dataset.step)) === "3", "Valid destination did not advance to payment");
+    check((await page.$eval(".tw-step-dot.active", node => node.dataset.step)) === "2", "Valid destination did not advance to payment");
 
     await page.click('[data-payment-method="qris"]');
     await page.click("#twPrevBtn");
@@ -236,7 +236,7 @@ async function runFlow(page) {
         serverId: document.getElementById("twServerId").value,
         productPressed: document.querySelector('[data-kode="ML86"]')?.getAttribute("aria-pressed")
     }));
-    check(preserved.step === "2" && preserved.userId === "123456789" && preserved.serverId === "1234", "Back did not preserve destination fields");
+    check(preserved.step === "1" && preserved.userId === "123456789" && preserved.serverId === "1234", "Back did not preserve destination fields");
     check(preserved.productPressed === "true", "Back did not preserve nominal selection");
 
     await page.click("#twNextBtn");
@@ -253,7 +253,7 @@ async function runFlow(page) {
         step: document.querySelector(".tw-step-dot.active")?.dataset.step,
         error: document.getElementById("twPaymentError")?.textContent || ""
     }));
-    check(unavailablePayment.step === "3", "Unavailable payment advanced to review");
+    check(unavailablePayment.step === "2", "Unavailable payment advanced to review");
     check(/tidak tersedia/i.test(unavailablePayment.error), `Unavailable payment lacks recovery copy: ${unavailablePayment.error}`);
 
     await page.evaluate(() => {
@@ -268,7 +268,7 @@ async function runFlow(page) {
         summary: document.getElementById("twSummary").innerText,
         total: [...document.querySelectorAll("#twSummary .tw-summary-row")].find(row => /Total Bayar/i.test(row.textContent))?.querySelector("strong")?.textContent
     }));
-    check(review.step === "4", "Payment did not advance to review");
+    check(review.step === "3", "Payment did not advance to review");
     check(review.total === "Rp20.000", `Review total is incorrect: ${review.total}`);
     check(/123456789 \(1234\)/.test(review.summary), "Review does not show the retained destination");
     check(mutations.length === 0, `Fixture received forbidden mutation(s): ${mutations.join(", ")}`);
@@ -320,7 +320,7 @@ if (!executablePath) {
 
         assert.deepStrictEqual(runtimeErrors, [], `Runtime errors: ${runtimeErrors.join(" | ")}`);
         assert.deepStrictEqual(failures, [], `Top-up acceptance failures:\n- ${failures.join("\n- ")}`);
-        console.log(`PASS qa_topup_buyer_flow_browser (${phase}): four stages, retention, validation, availability, total, zero mutations`);
+        console.log(`PASS qa_topup_buyer_flow_browser (${phase}): three stages, account + nominal, retention, validation, availability, total, zero mutations`);
     } finally {
         await browser.close();
         await new Promise(resolve => server.close(resolve));

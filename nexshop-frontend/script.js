@@ -4067,9 +4067,7 @@ async function openGameDetail(kategori, overrideGame = null, returnView = 'grid'
     if (nominalInput) nominalInput.value = "";
     toggleCheckoutIdentityFields();
 
-    document.getElementById("twServerWrap").classList.toggle("hidden", !twState.needsServerId);
-    const nominalWrap = document.getElementById("twNominalWrap");
-    if (nominalWrap) nominalWrap.classList.toggle("hidden", !twState.needsNominal);
+    updateTwDestinationFields();
 
     document.getElementById("twAccountResult").className = "tw-account-result hidden";
     document.getElementById("twAccountResult").innerHTML = "";
@@ -4124,7 +4122,7 @@ function closeGameDetail() {
 }
 document.getElementById("twBackBtn").addEventListener("click", closeGameDetail);
 
-const TW_STEP_LABELS = { 1: "Isi Tujuan", 2: "Pilih Pembayaran", 3: "Periksa Pesanan", 4: "Bayar Sekarang" };
+const TW_STEP_LABELS = { 1: "Pilih Pembayaran", 2: "Periksa Pesanan", 3: "Bayar Sekarang" };
 
 function goToTwStep(step) {
     twState.step = step;
@@ -4142,7 +4140,7 @@ function goToTwStep(step) {
     const nextBtn = document.getElementById("twNextBtn");
     nextBtn.disabled = false;
     nextBtn.textContent = TW_STEP_LABELS[step];
-    document.getElementById("twProgress").textContent = `Langkah ${step} dari 4 · ${["", "Pilih nominal", "Isi tujuan", "Pilih pembayaran", "Periksa dan bayar"][step]}`;
+    document.getElementById("twProgress").textContent = `Langkah ${step} dari 3 · ${["", "Isi akun dan pilih nominal", "Pilih pembayaran", "Periksa dan bayar"][step]}`;
 
     /* Render ulang daftar metode pembayaran setiap kali langkah berpindah.
      *
@@ -4159,7 +4157,7 @@ function goToTwStep(step) {
         renderTopupPaymentGrid();
     }
 
-    if (step === 4) {
+    if (step === 3) {
         twState.promo = null;
         document.getElementById("twPromoCodeInput").value = "";
         document.getElementById("twPromoCodeMsg").textContent = "";
@@ -4185,10 +4183,6 @@ document.getElementById("twNextBtn").addEventListener("click", async () => {
             error.textContent = "Pilih nominal yang tersedia untuk melanjutkan.";
             return;
         }
-        goToTwStep(2);
-        return;
-    }
-    if (twState.step === 2) {
         if (localStorage.getItem(PUBLIC_TOKEN_STORAGE_KEY) && currentUser && !currentUserProfileReady) {
             await refreshCurrentUserProfile();
         }
@@ -4240,19 +4234,19 @@ document.getElementById("twNextBtn").addEventListener("click", async () => {
         twState.nominal = twState.needsNominal ? nominal : 0;
         twState.email = normalizedEmail;
         twState.phone = phone;
-        goToTwStep(3);
+        goToTwStep(2);
         return;
     }
-    if (twState.step === 3) {
+    if (twState.step === 2) {
         document.getElementById("twPaymentError").textContent = "";
         if (!twState.payment || !paymentMethodsFor(currentUser).some(method => method.id === twState.payment && method.available !== false)) {
             document.getElementById("twPaymentError").textContent = "Metode belum dipilih atau tidak tersedia. Pilih metode pembayaran lain.";
             return;
         }
-        goToTwStep(4);
+        goToTwStep(3);
         return;
     }
-    if (twState.step === 4) {
+    if (twState.step === 3) {
         await submitTopupOrder();
     }
 });
@@ -4371,6 +4365,16 @@ function isTwProductAvailable(product) {
     return product.is_active !== false && !["inactive", "nonaktif", "empty", "gangguan"].includes(String(product.source_status || "").toLowerCase());
 }
 
+function updateTwDestinationFields() {
+    // SKU ML berbeda jalur supplier, tetapi semua tujuan ML memakai User ID + Zone ID.
+    twState.needsServerId = Boolean(twState.product?.butuh_server_id) || /mobile\s*legends|\bmlbb\b/i.test(twState.gameName || twState.kategori || "");
+    twState.needsNominal = twState.product?.kode_produk === "TFBANK";
+    document.getElementById("twServerWrap").classList.toggle("hidden", !twState.needsServerId);
+    document.getElementById("twNominalWrap").classList.toggle("hidden", !twState.needsNominal);
+    document.getElementById("twAccountResult").classList.add("hidden");
+    twState.nickname = null;
+}
+
 function renderTwProductCard(p) {
     return `
         <button type="button" class="tw-product-card ${twState.product && twState.product.kode_produk === p.kode_produk ? "selected" : ""}" data-kode="${escapeHtml(p.kode_produk)}" aria-pressed="${Boolean(twState.product && twState.product.kode_produk === p.kode_produk)}" ${isTwProductAvailable(p) ? "" : "disabled"} aria-label="Pilih ${escapeHtml(p.nama)} seharga ${escapeHtml(rupiah(p.harga_jual))}" title="${escapeHtml(p.nama)}">
@@ -4406,6 +4410,7 @@ function renderTopupProductGrid() {
     grid.querySelectorAll(".tw-product-card").forEach(card => {
         card.addEventListener("click", () => {
             twState.product = twState.products.find(x => x.kode_produk === card.dataset.kode);
+            updateTwDestinationFields();
             renderTopupProductGrid();
         });
     });
