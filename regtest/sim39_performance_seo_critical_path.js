@@ -8,7 +8,16 @@ const script = fs.readFileSync(path.join(root, "nexshop-frontend/script.js"), "u
 const nginx = fs.readFileSync(path.join(root, "nginx-nexshop.conf"), "utf8").replace(/\r\n/g, "\n");
 
 // SEO homepage must sell the product, not expose contact/address as the primary snippet.
-assert.match(html, /<title>NexShop \| Top Up Game Murah, Cepat &amp; Aman/);
+assert.match(html, /<title>Top Up Game Murah &amp; Aman/);
+// Judul yang lebih panjang dari sekitar 60 huruf dipotong Google dengan
+// tanda elipsis, sehingga kata kuncinya bisa hilang dari hasil pencarian.
+const judul = html.match(/<title>([^<]*)<\/title>/)[1]
+  .replace(/&amp;/g, "&").replace(/&mdash;/g, "-");
+assert.ok(
+  judul.length <= 60,
+  `Judul beranda ${judul.length} huruf, sebaiknya paling banyak 60: ${judul}`
+);
+
 assert.match(html, /<meta name="description" content="Top up game murah dan instan di NexShop/);
 assert.match(html, /"alternateName": \["NexShop Gaming Marketplace", "NexShop Top Up Game"\]/);
 assert.match(html, /"potentialAction":/);
