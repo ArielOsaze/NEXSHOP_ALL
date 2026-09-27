@@ -34,13 +34,13 @@ const expected = ["profile", "store", "content", "mascot", "webhooks", "apikeys"
                 const tabs = [...document.querySelectorAll("#settingsTabs [data-settings-tab]")];
                 const rail = document.querySelector(".settings-rail").getBoundingClientRect();
                 const content = document.querySelector(".settings-content").getBoundingClientRect();
-                return { width: innerWidth, overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth), tabs: tabs.map(t => t.dataset.settingsTab), active: tabs.filter(t => t.classList.contains("active")).map(t => t.dataset.settingsTab), rail: { x: rail.x, y: rail.y, width: rail.width, height: rail.height }, content: { x: content.x, y: content.y, width: content.width }, logo: document.querySelector(".admin-sidebar-brand img")?.getAttribute("src"), dashboardOrder: [...document.querySelector("#view-dashboard").children].map(e => e.className?.toString().slice(0, 50)) };
+                return { width: innerWidth, overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth), tabs: tabs.map(t => t.dataset.settingsTab), active: tabs.filter(t => t.classList.contains("active")).map(t => t.dataset.settingsTab), rail: { x: rail.x, y: rail.y, width: rail.width, height: rail.height }, content: { x: content.x, y: content.y, width: content.width }, formWidth: document.querySelector('#profileForm').getBoundingClientRect().width, logo: document.querySelector(".admin-sidebar-brand img")?.getAttribute("src"), dashboardOrder: [...document.querySelector("#view-dashboard").children].map(e => e.className?.toString().slice(0, 50)) };
             });
             assert.deepEqual(state.tabs, expected);
             assert.deepEqual(state.active, ["profile"]);
             assert.equal(state.overflow, 0);
             assert.equal(state.logo, "../images/nexshop-logo.webp");
-            if (width === 1440) assert(state.content.x > state.rail.x + state.rail.width, "desktop rail must precede form horizontally");
+            if (width === 1440) { assert(state.content.x > state.rail.x + state.rail.width, "desktop rail must precede form horizontally"); assert(state.formWidth > state.content.width * .9, "profile form should fill desktop settings column"); }
             else assert(state.content.y >= state.rail.y + state.rail.height - 1, `mobile form must follow categories vertically: ${JSON.stringify(state)}`);
             await page.screenshot({ path: path.join(out, `workspace-settings-${width}.png`), fullPage: true });
             // Content is non-sensitive; Store requires a real Security PIN and must stay gated.

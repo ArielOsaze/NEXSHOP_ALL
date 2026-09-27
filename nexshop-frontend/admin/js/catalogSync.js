@@ -319,7 +319,7 @@ function renderProductTable() {
         const hasFilter = catalogFilter.category || catalogFilter.operator || catalogFilter.q || catalogFilter.status;
         tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-5">
             <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
-            ${hasFilter ? "Tidak ada produk yang cocok dengan filter ini." : "Belum ada produk. Klik <b>Sync Katalog</b> di langkah 1."}
+            ${hasFilter ? "Tidak ada produk yang cocok dengan filter ini." : "Belum ada produk. Gunakan <b>Sinkronisasi supplier</b> di bagian atas halaman."}
         </td></tr>`;
         updateTopupSelectedCount();
         return;

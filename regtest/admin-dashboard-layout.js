@@ -16,11 +16,13 @@ const fixture = startFixtureServer({role:'admin'});
       await page.goto(f.base+'/admin/dashboard.html',{waitUntil:'networkidle2'});
       await page.waitForFunction(() => document.querySelector('#adminGateOverlay')?.classList.contains('is-open'));
       const x = await page.evaluate(() => {
+        const nav=document.querySelector('#sidebarNav');
         const a=document.querySelector('.dashboard-activity').getBoundingClientRect(), t=document.querySelector('.admin-workbench').getBoundingClientRect(), m=document.querySelector('.dashboard-metrics-grid').getBoundingClientRect();
         const cards=[...document.querySelectorAll('.dashboard-metrics-grid > .card')].map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width}});
-        return {activity:{x:a.x,y:a.y,right:a.right},tasks:{x:t.x,y:t.y},metrics:{y:m.y,right:m.right},cards,overflow:document.documentElement.scrollWidth-innerWidth,feedCount:document.querySelectorAll('#activityFeed').length};
+        return {activity:{x:a.x,y:a.y,right:a.right},tasks:{x:t.x,y:t.y},metrics:{y:m.y,right:m.right},cards,navOverflow:nav.scrollWidth-nav.clientWidth,navClipped:[...nav.querySelectorAll(':scope > li')].some(e=>e.getBoundingClientRect().right>nav.getBoundingClientRect().right+1),overflow:document.documentElement.scrollWidth-innerWidth,feedCount:document.querySelectorAll('#activityFeed').length};
       });
       assert.equal(x.feedCount,1); assert(x.overflow<=1,`overflow ${width}: ${x.overflow}`);
+      assert(x.navOverflow<=1 && !x.navClipped,`sidebar clips ${width}: ${x.navOverflow}`);
       assert(x.activity.y < x.metrics.y && x.tasks.y < x.metrics.y,'operations must precede catalogue stats');
       if (width===1440) {
         assert(Math.abs(x.activity.y-x.tasks.y)<2,'desktop operations should share a row');
