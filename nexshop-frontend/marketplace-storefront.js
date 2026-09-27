@@ -333,7 +333,7 @@
         var token = ++state.requestToken;
         renderOperators();
 
-        var url = API + "/topup/catalog/operators?page=1&limit=24&category="
+        var url = API + "/topup/catalog/operators?page=1&limit=24&kategori="
             + encodeURIComponent(state.activeCategory);
 
         fetch(url, { headers: { Accept: "application/json" } })

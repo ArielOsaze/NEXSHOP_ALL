@@ -47,6 +47,12 @@ const server = http.createServer(async (req, res) => {
                 const consent = document.querySelector("[data-cookie-choice='essential']");
                 if (consent && consent.getBoundingClientRect().height) consent.click();
             });
+            if (mobile) {
+                await page.waitForFunction(() => document.querySelector("#mktBuyOperators .mkt-choice__name")?.textContent === "AstraPay", { timeout: 45000 });
+                await page.evaluate(() => [...document.querySelectorAll("#mktBuyTabs .mkt-buy__tab")].find(button => button.dataset.cat === "Pulsa").click());
+                await page.waitForFunction(() => document.querySelector("#mktBuyTabs [aria-selected='true']")?.dataset.cat === "Pulsa" && document.querySelector("#mktBuyOperators .mkt-choice__name")?.textContent === "AXIS", { timeout: 10000 });
+                assert.equal(await page.evaluate(() => document.querySelector("#mktBuyOperators .mkt-choice__name")?.textContent), "AXIS", "widget must show Pulsa operators, not stale all-category cards");
+            }
             await page.evaluate(() => window.scrollTo({ top: document.querySelector("#mktRail").offsetTop, behavior: "instant" }));
             await page.waitForFunction(() => window.scrollY > 500);
             const state = await page.evaluate(() => ({
