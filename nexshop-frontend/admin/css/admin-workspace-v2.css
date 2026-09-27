@@ -69,6 +69,13 @@ body { background:#f3f5f7; color:var(--text); }
 .settings-rail { background:#fff; box-shadow:none; }
 #settingsTabs .nav-link.active { color:#115a65; background:#e5f2f1; }
 #view-topup .catalog-filter-bar, #view-products > .d-flex:first-child { background:#fff; }
+/* Readable supporting type across the dashboard, settings and catalogue. */
+#view-dashboard .dashboard-metric-card small { font-size:12.5px; line-height:1.45; font-weight:600; letter-spacing:.01em; text-transform:none; color:var(--text-muted); }
+#view-dashboard .admin-task-links small, #view-dashboard .activity-feed-item small { font-size:13px; line-height:1.45; color:var(--text-muted); }
+.admin-eyebrow, .settings-rail-label { font-size:12px; letter-spacing:.055em; color:var(--text-muted); }
+.admin-topbar .cmd-k-badge { font-size:12px; color:var(--text-muted); }
+#view-dashboard .dashboard-quick-actions .btn, #view-dashboard .admin-task-links button { font-weight:600; }
+.sidebar .nav-link i, .sidebar-section-toggle i { color:inherit; opacity:1; }
 /* Optional dark mode retains functional theme control without changing the new layout. */
 :root[data-theme="dark"] { --bg-void:#101a21; --bg-void-2:#15232c; --bg-panel:#1b2b35; --bg-panel-2:#263945; --bg-panel-3:#304653; --line:#45606d; --text:#f0f5f6; --text-muted:#c3d1d6; --text-dim:#aabdc5; --accent:#74cdd5; --accent-solid:#176d78; --violet:#74cdd5; --violet-2:#176d78; --cyan:#74cdd5; --cyan-2:#176d78; --magenta:#74cdd5; --text-violet:#74cdd5; --text-cyan:#74cdd5; color-scheme:dark; }
 html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] .app-shell > main { background:#101a21; }
@@ -77,6 +84,14 @@ html[data-theme="dark"] .dashboard-heading h2, html[data-theme="dark"] .settings
 html[data-theme="dark"] #view-dashboard .dashboard-quick-actions .btn, html[data-theme="dark"] .view-section .form-control, html[data-theme="dark"] .view-section .form-select { background:var(--bg-panel); color:var(--text); border-color:var(--line); }
 html[data-theme="dark"] #view-dashboard .dashboard-quick-actions .btn:hover, html[data-theme="dark"] #view-dashboard .admin-task-links button:hover { background:var(--bg-panel-2); }
 html[data-theme="dark"] #settingsTabs .nav-link.active { color:#ddf6f8; background:#254952; }
+/* Preserve a dark selection and legible semantic status text on dark panels. */
+html[data-theme="dark"] #sidebarNav .nav-link.active, html[data-theme="dark"] .sidebar .nav-link.active { background:#254952 !important; color:#e9fcfd !important; }
+html[data-theme="dark"] .admin-eyebrow, html[data-theme="dark"] .settings-rail-label { color:var(--text-muted); }
+html[data-theme="dark"] .view-section .text-success { color:#83d9af !important; }
+html[data-theme="dark"] .view-section .text-danger { color:#ffa6a6 !important; }
+html[data-theme="dark"] .view-section .text-warning { color:#f2c579 !important; }
+html[data-theme="dark"] .view-section .text-muted, html[data-theme="dark"] .view-section .text-secondary { color:var(--text-muted) !important; }
+html[data-theme="dark"] .view-section .card, html[data-theme="dark"] .view-section .card-header { color:var(--text); }
 @media(max-width:1250px) { #view-dashboard .dashboard-metrics-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:991px) {
   .sidebar { width:min(310px,88vw); }
