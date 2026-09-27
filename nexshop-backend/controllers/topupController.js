@@ -226,7 +226,9 @@ function extractMcashAmount(nama) {
 function classifyProduct(nama) {
     const special = SPECIAL_TYPE_KEYWORDS.find((k) => k.test.test(String(nama || "")));
     if (special) {
-        const value = special.type === "first_topup" ? (extractDiamondAmount(nama) || Number(String(nama).match(/(?:first\s*top\s*up|first\s*recharge)\D*(\d+)/i)?.[1]) || null)
+        const value = special.type === "first_topup" ? (extractDiamondAmount(nama)
+            || Number(String(nama).match(/(?:first\s*top\s*up|first\s*recharge)\D*(\d+)/i)?.[1])
+            || Number(String(nama).match(/(\d+)\s*\(\s*\d+\s*\+\s*\d+\s*\)\s*diamonds?/i)?.[1]) || null)
             : special.type === "mcash" ? extractMcashAmount(nama) : extractSpecialTier(nama);
         // Amount-based (mcash) yang gagal ketemu angkanya -> anggap gak
         // kebaca (null) drpd asal nge-grup jadi 1 padahal nominalnya beda-beda
