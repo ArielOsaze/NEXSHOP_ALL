@@ -40,3 +40,29 @@ body:has(#topupRouteStatus:not(.hidden)) .buyer-shortcuts { display: none; }
     main:has(> .buyer-shortcuts) { padding-top: 24px; }
     main > .buyer-shortcuts ~ section { margin-top: 40px; }
 }
+
+/* Four-stage checkout: full package labels, then destination, payment, review. */
+#topupDetail .tw-product-card h5 { display:block; -webkit-line-clamp:none; overflow:visible; white-space:normal; overflow-wrap:anywhere; font-size:15px; line-height:1.5; }
+#topupDetail .tw-product-card { min-height:140px; padding:18px; text-align:left; align-items:flex-start; }
+#topupDetail .tw-product-price { font-size:18px; font-weight:750; font-variant-numeric:tabular-nums; margin-top:12px; }
+#topupDetail .tw-product-card:disabled { opacity:.65; cursor:not-allowed; }
+.tw-unavailable { display:block; font-size:12px; margin:8px 0; }
+.tw-progress { margin:12px 0 20px; font-size:14px; font-weight:600; }
+#topupDetail .tw-stepper { gap:8px; }
+#topupDetail .tw-step-dot { font-size:13px; text-transform:none; letter-spacing:0; }
+#topupDetail .tw-nav { position:relative; bottom:auto; padding:16px; background:var(--bg-card, #10151b); border-top:1px solid var(--border, #334155); z-index:20; gap:12px; }
+#topupDetail .tw-nav button { min-height:48px; }
+#topupDetail [aria-invalid="true"] { border:2px solid #dc2626; }
+body:has(#topupDetail:not(.hidden)) #top,
+body:has(#topupDetail:not(.hidden)) #games,
+body:has(#topupDetail:not(.hidden)) #leaderboardSection { display:none; }
+@media(max-width:639px) {
+ #topupDetail .tw-product-group-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+ #topupDetail .tw-product-card { min-width:0; padding:12px; }
+ #topupDetail .tw-product-card h5 { font-size:14px; }
+ #topupDetail .tw-product-price { font-size:16px; }
+ #topupDetail .tw-step-line { display:none; }
+ #topupDetail .tw-stepper { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+ #topupDetail .tw-step-dot { display:flex; flex-direction:column; gap:8px; font-size:11px; }
+ #topupDetail .tw-banner { min-height:110px; }
+}

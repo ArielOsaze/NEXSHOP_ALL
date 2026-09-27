@@ -674,13 +674,11 @@ function setNavGroupState(group, open) {
 }
 
 function setupSidebarGroups() {
+    document.querySelectorAll("#sidebarNav .sidebar-nav-group").forEach(group => setNavGroupState(group, true));
     document.querySelectorAll("#sidebarNav .sidebar-section-toggle").forEach((toggle) => {
         toggle.addEventListener("click", () => {
             const group = toggle.closest(".sidebar-nav-group");
             const shouldOpen = !group.classList.contains("is-open");
-            document.querySelectorAll("#sidebarNav .sidebar-nav-group.is-open").forEach((other) => {
-                if (other !== group) setNavGroupState(other, false);
-            });
             setNavGroupState(group, shouldOpen);
         });
     });
@@ -703,38 +701,8 @@ setupSidebarGroups();
 document.querySelectorAll("#sidebarNav .nav-link").forEach(link => {
     link.addEventListener("click", (e) => {
         e.preventDefault();
-        document.querySelectorAll("#sidebarNav .nav-link").forEach(l => l.classList.remove("active"));
-        link.classList.add("active");
         closeMobileSidebar();
-
-        const view = link.dataset.view;
-        if (isStaffBlockedView(view)) {
-            showToast("Akses ditolak. Fitur ini hanya untuk Admin.", true);
-            return;
-        }
-        openNavGroupForView(view);
-        document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("d-none"));
-        document.getElementById(`view-${view}`).classList.remove("d-none");
-
-        if (view === "orders" && !ordersLoaded) loadOrders();
-        if (view === "users") openUsersSecurely();
-        if (view === "promo" && !promoLoaded) loadPromo();
-        if (view === "promocodes" && !promoCodesLoaded) loadPromoCodes();
-    if (view === "marketplacepromo" && !mktPromoLoaded) loadMktPromos();
-        if (view === "marketplacepromo" && !mktPromoLoaded) loadMktPromos();
-        if (view === "topup") {
-            window.initTopupCatalog?.();
-            if (currentUser?.role !== "staff") loadTvBalance();
-        }
-        if (view === "ratings" && !ratingsLoaded) { loadAdminRatings(1); loadAdminRatingSummary(); loadCustomTestimonials(); ratingsLoaded = true; }
-        if (view === "settings" && !settingsLoaded) loadSettings();
-        if (view === "waApi" && !waApiManagerLoaded) loadWaApiManager();
-        if (view === "stats" && !statsLoaded) loadStats();
-        if (view === "musicplayer" && !musicPlayerLoaded) { loadMusicList(); musicPlayerLoaded = true; }
-        if (view === "topSpenders") loadAdminTopSpenders();
-        if (view === "reseller" && !resellerLoaded) loadResellerAll();
-        if (view === "approvals") loadApprovals();
-        if (view === "loginActivity" && !loginActivityLoaded) { loginActivityLoaded = true; loadLoginActivity(); }
+        switchView(link.dataset.view);
     });
 });
 
@@ -754,8 +722,9 @@ function updateTopbarContext(view) {
     if (!link) return;
 
     /* Ambil teksnya saja; ikon di dalam tautan punya <i> sendiri. */
-    const span = link.querySelector("span");
-    const text = (span ? span.textContent : link.textContent) || "";
+    const labelCopy = link.cloneNode(true);
+    labelCopy.querySelectorAll(".badge, i").forEach(node => node.remove());
+    const text = labelCopy.textContent || "";
     const clean = text.replace(/\s+/g, " ").trim();
     if (clean) label.textContent = clean;
 
@@ -781,7 +750,11 @@ function switchView(view) {
     const target = document.getElementById(`view-${view}`);
     if (target) target.classList.remove("d-none");
 
-    currentView = view; // Ensure currentView is synced (if it wasn't already)
+    currentView = view; // Keep sidebar, task links, and command palette on the same route.
+    document.querySelectorAll("#sidebarNav .nav-link").forEach(link => {
+        if (link.dataset.view === view) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+    });
 
     /* Perbarui konteks halaman di topbar.
      *
@@ -6325,3 +6298,33 @@ document.addEventListener("DOMContentLoaded", () => {
     refreshWaQr();
     waQrRefreshTimer = setInterval(refreshWaQr, 15000);
 });
+
+// Workspace navigation filters only menu labels. Never override role-based hiding.
+const adminNavSearch = document.getElementById("adminNavSearch");
+adminNavSearch?.addEventListener("input", () => {
+    const query = adminNavSearch.value.trim().toLocaleLowerCase("id");
+    let matches = 0;
+    document.querySelectorAll("#sidebarNav .nav-link").forEach(link => {
+        const item = link.closest(".nav-item");
+        const permitted = !isStaffBlockedView(link.dataset.view) && !item.classList.contains("d-none") && item.style.display !== "none";
+        const match = permitted && (!query || link.textContent.toLocaleLowerCase("id").includes(query));
+        item.classList.toggle("admin-search-hidden", !match);
+        if (match) matches++;
+    });
+    document.querySelectorAll("#sidebarNav .sidebar-nav-group").forEach(group => {
+        const found = [...group.querySelectorAll(".nav-item")].some(item => !item.classList.contains("admin-search-hidden"));
+        group.classList.toggle("admin-search-hidden", !found);
+        if (query && found) setNavGroupState(group, true);
+    });
+    document.getElementById("adminNavSearchStatus").textContent = query ? (matches ? `${matches} menu ditemukan` : "Tidak ada menu. Coba kata lain.") : "";
+});
+adminNavSearch?.addEventListener("keydown", event => {
+    if (event.key === "Escape") { adminNavSearch.value = ""; adminNavSearch.dispatchEvent(new Event("input")); }
+});
+document.querySelectorAll("[data-admin-task]").forEach(button => button.addEventListener("click", () => {
+    // Use existing navigation so independently loaded view modules still initialize.
+    document.querySelector(`#sidebarNav [data-view="${button.dataset.adminTask}"]`)?.click();
+}));
+// Recent activity is operational; optional AI/technical panels stay available below it.
+const advisorRow = document.querySelector(".ai-advisor-card")?.closest(".row");
+if (advisorRow?.parentElement.id === "view-dashboard") advisorRow.parentElement.append(advisorRow);

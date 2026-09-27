@@ -1981,7 +1981,7 @@ function renderCheckoutPaymentMethods() {
     if (!grid) return;
 
     grid.innerHTML = paymentMethodsFor(currentUser).map((method) => `
-        <button type="button" class="checkout-payment-card ${selectedPaymentMethod === method.id ? "selected" : ""}" data-payment-method="${method.id}">
+        <button type="button" class="checkout-payment-card ${selectedPaymentMethod === method.id ? "selected" : ""}" data-payment-method="${method.id}" aria-pressed="${twState.payment === method.id}" ${method.available === false ? "disabled" : ""}>
             <span class="checkout-payment-icon checkout-payment-icon--${method.id}" aria-hidden="true"><i class="fa-solid ${method.icon}"></i></span>
             <span class="checkout-payment-copy">
                 <strong>${method.label}</strong>
@@ -4123,7 +4123,7 @@ function closeGameDetail() {
 }
 document.getElementById("twBackBtn").addEventListener("click", closeGameDetail);
 
-const TW_STEP_LABELS = { 1: "Pilih Pembayaran", 2: "Periksa Pesanan", 3: "Bayar Sekarang" };
+const TW_STEP_LABELS = { 1: "Isi Tujuan", 2: "Pilih Pembayaran", 3: "Periksa Pesanan", 4: "Bayar Sekarang" };
 
 function goToTwStep(step) {
     twState.step = step;
@@ -4134,11 +4134,14 @@ function goToTwStep(step) {
         const s = Number(dot.dataset.step);
         dot.classList.toggle("active", s === step);
         dot.classList.toggle("done", s < step);
+        if (s === step) dot.setAttribute("aria-current", "step");
+        else dot.removeAttribute("aria-current");
     });
     document.getElementById("twPrevBtn").classList.toggle("hidden", step === 1);
     const nextBtn = document.getElementById("twNextBtn");
     nextBtn.disabled = false;
     nextBtn.textContent = TW_STEP_LABELS[step];
+    document.getElementById("twProgress").textContent = `Langkah ${step} dari 4 · ${["", "Pilih nominal", "Isi tujuan", "Pilih pembayaran", "Periksa dan bayar"][step]}`;
 
     /* Render ulang daftar metode pembayaran setiap kali langkah berpindah.
      *
@@ -4155,7 +4158,7 @@ function goToTwStep(step) {
         renderTopupPaymentGrid();
     }
 
-    if (step === 3) {
+    if (step === 4) {
         twState.promo = null;
         document.getElementById("twPromoCodeInput").value = "";
         document.getElementById("twPromoCodeMsg").textContent = "";
@@ -4175,6 +4178,16 @@ document.getElementById("twPrevBtn").addEventListener("click", () => {
 
 document.getElementById("twNextBtn").addEventListener("click", async () => {
     if (twState.step === 1) {
+        const error = document.getElementById("twProductError");
+        error.textContent = "";
+        if (!twState.product || !isTwProductAvailable(twState.product)) {
+            error.textContent = "Pilih nominal yang tersedia untuk melanjutkan.";
+            return;
+        }
+        goToTwStep(2);
+        return;
+    }
+    if (twState.step === 2) {
         if (localStorage.getItem(PUBLIC_TOKEN_STORAGE_KEY) && currentUser && !currentUserProfileReady) {
             await refreshCurrentUserProfile();
         }
@@ -4199,9 +4212,19 @@ document.getElementById("twNextBtn").addEventListener("click", async () => {
         const errorEl = document.getElementById("twStep1Error");
         errorEl.textContent = "";
 
+        for (const id of ["twUserId", "twServerId", "twEmail", "twPhone", "twNominal"]) document.getElementById(id)?.removeAttribute("aria-invalid");
+        const invalidField = (id, message) => {
+            errorEl.textContent = message;
+            const input = document.getElementById(id);
+            input.setAttribute("aria-invalid", "true");
+            input.setAttribute("aria-describedby", "twStep1Error");
+            input.focus();
+        };
+        if (!userId) { invalidField("twUserId", "User ID wajib diisi"); return; }
+        if (twState.needsServerId && !serverId) { invalidField("twServerId", "Server ID wajib diisi untuk game ini"); return; }
         const emailInput = document.getElementById("twEmail");
         const emailResult = validateCheckoutEmail(emailInput?.value || email);
-        if (!emailResult.valid) { errorEl.textContent = emailResult.message; return; }
+        if (!emailResult.valid) { invalidField("twEmail", emailResult.message); return; }
         const normalizedEmail = emailResult.value;
         const nominalInput = document.getElementById("twNominal");
         const nominal = nominalInput ? Number(nominalInput.value) : 0;
@@ -4216,18 +4239,19 @@ document.getElementById("twNextBtn").addEventListener("click", async () => {
         twState.nominal = twState.needsNominal ? nominal : 0;
         twState.email = normalizedEmail;
         twState.phone = phone;
-        goToTwStep(2);
-        return;
-    }
-    if (twState.step === 2) {
-        if (!twState.payment) {
-            toast("Pilih metode pembayaran dulu ya.", "error");
-            return;
-        }
         goToTwStep(3);
         return;
     }
     if (twState.step === 3) {
+        document.getElementById("twPaymentError").textContent = "";
+        if (!twState.payment || !paymentMethodsFor(currentUser).some(method => method.id === twState.payment && method.available !== false)) {
+            document.getElementById("twPaymentError").textContent = "Metode belum dipilih atau tidak tersedia. Pilih metode pembayaran lain.";
+            return;
+        }
+        goToTwStep(4);
+        return;
+    }
+    if (twState.step === 4) {
         await submitTopupOrder();
     }
 });
@@ -4319,11 +4343,16 @@ function groupTwProducts(products) {
     return buckets;
 }
 
+function isTwProductAvailable(product) {
+    return product.is_active !== false && !["inactive", "nonaktif", "empty", "gangguan"].includes(String(product.source_status || "").toLowerCase());
+}
+
 function renderTwProductCard(p) {
     return `
-        <button type="button" class="tw-product-card ${twState.product && twState.product.kode_produk === p.kode_produk ? "selected" : ""}" data-kode="${escapeHtml(p.kode_produk)}" aria-label="Pilih ${escapeHtml(p.nama)} seharga ${escapeHtml(rupiah(p.harga_jual))}" title="${escapeHtml(p.nama)}">
+        <button type="button" class="tw-product-card ${twState.product && twState.product.kode_produk === p.kode_produk ? "selected" : ""}" data-kode="${escapeHtml(p.kode_produk)}" aria-pressed="${Boolean(twState.product && twState.product.kode_produk === p.kode_produk)}" ${isTwProductAvailable(p) ? "" : "disabled"} aria-label="Pilih ${escapeHtml(p.nama)} seharga ${escapeHtml(rupiah(p.harga_jual))}" title="${escapeHtml(p.nama)}">
             ${p.item_icon ? `<img class="tw-product-icon" src="${escapeHtml(safeUrl(p.item_icon))}" alt="${escapeHtml(p.nama)}" loading="lazy">` : `<span class="diamond-icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>`}
             <h5>${escapeHtml(p.nama)}</h5>
+            ${isTwProductAvailable(p) ? "" : '<span class="tw-unavailable">Sedang tidak tersedia</span>'}
             <div class="tw-product-price">${rupiah(p.harga_jual)}${hargaResellerHtml(p)}</div>
             <span class="tw-product-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
         </button>
@@ -4362,7 +4391,7 @@ function renderTopupPaymentGrid() {
     if (!grid) return;
 
     grid.innerHTML = paymentMethodsFor(currentUser).map((method) => `
-        <button type="button" class="tw-payment-card ${twState.payment === method.id ? "selected" : ""}" data-payment-method="${method.id}">
+        <button type="button" class="tw-payment-card ${twState.payment === method.id ? "selected" : ""}" data-payment-method="${method.id}" aria-pressed="${twState.payment === method.id}" ${method.available === false ? "disabled" : ""}>
             <span class="tw-payment-icon tw-payment-icon--${method.id}" aria-hidden="true"><i class="fa-solid ${method.icon}"></i></span>
             <span>
                 <h5>${method.label}</h5>

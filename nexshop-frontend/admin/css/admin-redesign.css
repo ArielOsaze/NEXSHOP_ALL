@@ -1541,3 +1541,55 @@ body {
         transition: none;
     }
 }
+
+/* Operational workspace: task-first structure, existing NexShop teal tokens. */
+.sidebar { display:flex; flex-direction:column; }
+.sidebar > .btn-danger { margin-top:auto !important; flex-shrink:0; }
+#sidebarNav { flex:1 1 auto; overflow-y:auto; min-height:0; padding-bottom:20px; }
+.admin-nav-search { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; margin-bottom:8px; background:var(--bg-panel); }
+.admin-nav-search input { width:100%; min-width:0; border:0; outline:none; background:transparent; color:var(--text); font-size:13px; min-height:24px; }
+.admin-nav-search:focus-within { outline:2px solid var(--accent); }
+.admin-nav-search-status { font-size:12px; color:var(--text-muted); margin:0 0 8px; }
+.admin-search-hidden { display:none !important; }
+.sidebar-section-toggle { font-size:11px; letter-spacing:.04em; text-transform:uppercase; }
+#sidebarNav .nav-link { font-size:13px; padding:9px 12px; min-height:38px; }
+.admin-workbench { display:grid; grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr); gap:32px; padding:24px; margin-bottom:28px; border:1px solid var(--line); border-radius:12px; background:var(--bg-panel); }
+.admin-eyebrow { color:var(--text-muted); font-size:11px; font-weight:700; letter-spacing:.12em; }
+.admin-workbench h3 { font-size:24px; line-height:1.3; margin:12px 0; }
+.admin-workbench p,.admin-section-caption p { color:var(--text-muted); font-size:13px; line-height:1.6; margin:0; }
+.admin-task-links { display:flex; flex-direction:column; }
+.admin-task-links button { display:flex; align-items:center; gap:16px; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; color:var(--text); padding:16px 8px; }
+.admin-task-links button:last-child { border-bottom:0; }
+.admin-task-links button:hover { background:var(--bg-panel-2); }
+.admin-task-links button:active { background:var(--bg-panel-3); }
+.admin-task-links button > i:last-child { margin-left:auto; }
+.admin-task-links small { display:block; color:var(--text-muted); font-size:12px; margin-top:4px; }
+.admin-section-caption { margin:24px 0 12px; }
+.admin-section-caption h3 { font-size:16px; margin-bottom:6px; }
+.view-section,.card,.card-body,.table-responsive { min-width:0; max-width:100%; }
+.table-responsive { overflow-x:auto; }
+.view-section table { font-variant-numeric:tabular-nums; }
+.view-section table th { white-space:nowrap; font-size:12px; }
+.view-section table td { padding-top:14px; padding-bottom:14px; vertical-align:middle; }
+.view-section .form-label { font-weight:600; margin-bottom:8px; }
+.view-section .form-control,.view-section .form-select { min-height:42px; }
+.view-section .text-danger { overflow-wrap:anywhere; }
+.dashboard-metric-card h2 { font-variant-numeric:tabular-nums; }
+.admin-topbar { position:sticky; top:12px; z-index:101; background:var(--bg-panel); }
+@media(max-width:991px) {
+ .admin-workbench { grid-template-columns:minmax(0,1fr); gap:12px; padding:20px; }
+ .admin-topbar { top:0; }
+ #sidebarNav .nav-link { min-height:44px; }
+ .view-section .btn { min-height:40px; }
+ .topbar-context { min-width:0; flex:1 1 auto; }
+ #topbarContextLabel { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+ .admin-topbar .cmd-k-badge { display:none; }
+}
+
+#view-dashboard > .row:last-child { margin-top:24px; }
+.dashboard-metric-card small { display:block; min-height:36px; }
+.sidebar-section-toggle > span { white-space:normal; text-align:left; }
+.sidebar-section-toggle > .bi-chevron-down { flex:0 0 auto; }
+@media(max-width:639px) {
+ #view-aimgmt > .d-flex, #view-aimgmt .d-flex.gap-2 { flex-wrap:wrap; }
+}

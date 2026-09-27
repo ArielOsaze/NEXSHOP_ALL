@@ -1,0 +1,11 @@
+"use strict";
+const fs=require('fs'),path=require('path'),{spawnSync}=require('child_process');
+const root=path.join(__dirname,'..');
+const prefixes=['sim14_','sim31_','sim32_','sim33_','sim34_','sim35_','sim40_','sim48_','sim52_','sim76_staff','sim82_','sim92_','sim93_','sim98_','sim109_'];
+const files=fs.readdirSync(__dirname).filter(n=>prefixes.some(p=>n.startsWith(p))).sort();
+if(files.length!==15)throw Error(`Expected 15 contracts, got ${files.length}`);
+const results=files.map(file=>{const r=spawnSync(process.execPath,[path.join(__dirname,file)],{cwd:root,encoding:'utf8',timeout:60000});return {file,status:r.status===0?'pass':'fail',exit:r.status,output:r.stdout+r.stderr,error:r.error?.message};});
+fs.mkdirSync(path.join(__dirname,'admin-redesign-artifacts'),{recursive:true});
+fs.writeFileSync(path.join(__dirname,'admin-redesign-artifacts','regressions.json'),JSON.stringify(results,null,2));
+console.log(JSON.stringify(results.map(({file,status,output})=>({file,status,...(status==='fail'?{output}: {})})),null,2));
+process.exitCode=results.some(r=>r.status==='fail')?1:0;

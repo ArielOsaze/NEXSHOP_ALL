@@ -80,7 +80,7 @@
 <script defer src="/product-description.js?v=20260827-speed-seo"></script>
 <link rel="stylesheet" href="/style.css?v=20260916-account-security-1">
 <link rel="stylesheet" href="/tailwind.css?v=20260824-cyan-brand">
-<link rel="stylesheet" href="/buyer-experience.css?v=20260927-buyer-1">
+<link rel="stylesheet" href="/buyer-experience.css?v=20260927-topup-2">
 
 <style>
     /* Subtle Film Grain */
@@ -414,7 +414,7 @@ Cek Transaksi
                 <input type="text" id="topupSearchInput" aria-label="Cari game atau produk topup" placeholder="Cari game atau produk topup..." class="w-full md:w-64 pl-12 pr-4 py-3 bg-white dark:bg-[#0a0a0c] border border-gray-200 dark:border-white/10 rounded-xl focus:border-brand-indigo dark:focus:border-brand-cyan outline-none transition-colors text-gray-900 dark:text-white font-medium" />
                 <button type="button" id="topupSearchClearBtn" aria-label="Hapus pencarian game" class="search-clear-btn hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900 dark:hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="search-meta hidden" id="topupSearchMeta">
+            <div class="search-meta hidden" id="topupSearchMeta" role="status" aria-live="polite">
                 <span class="search-count-badge" id="topupSearchCountBadge">0 Game</span>
             </div>
         </div>
@@ -503,24 +503,31 @@ Cek Transaksi
             </div>
         </div>
 
-        <div class="tw-stepper" id="twStepper">
-            <div class="tw-step-dot active" data-step="1"><span class="tw-dot-num">1</span>Akun &amp; Nominal</div>
+        <div class="tw-stepper" id="twStepper" aria-label="Langkah top up">
+            <div class="tw-step-dot active" data-step="1"><span class="tw-dot-num">1</span>Nominal</div>
             <div class="tw-step-line"></div>
-            <div class="tw-step-dot" data-step="2"><span class="tw-dot-num">2</span>Pembayaran</div>
+            <div class="tw-step-dot" data-step="2"><span class="tw-dot-num">2</span>Tujuan</div>
             <div class="tw-step-line"></div>
-            <div class="tw-step-dot" data-step="3"><span class="tw-dot-num">3</span>Ringkasan</div>
+            <div class="tw-step-dot" data-step="3"><span class="tw-dot-num">3</span>Pembayaran</div>
+            <div class="tw-step-line"></div>
+            <div class="tw-step-dot" data-step="4"><span class="tw-dot-num">4</span>Review</div>
         </div>
+        <p id="twProgress" class="tw-progress" role="status" aria-live="polite"></p>
 
         <div class="tw-panels">
-            <!-- STEP 1 — Akun & Nominal digabung, biar diamond langsung bisa dipilih
-                 begitu User ID/Server ID diisi — gak perlu klik "Lanjut" dulu. -->
             <div class="tw-panel" data-panel="1">
+                <h4 class="tw-nominal-heading">Pilih nominal top up</h4>
+                <p class="tw-panel-sub">Lihat isi paket dan harga, lalu lanjutkan untuk mengisi tujuan.</p>
+                <div class="tw-product-grid" id="twProductGrid"></div>
+                <p class="auth-error" id="twProductError" role="alert"></p>
+            </div>
+            <div class="tw-panel hidden" data-panel="2">
                 <div class="tw-account-card">
                     <div class="tw-account-header">
                         <span class="tw-account-header-icon" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></span>
                         <div>
                             <h4>Informasi Akun Game</h4>
-                            <p>Isi tujuan top up, lalu pilih nominal. Email dan WhatsApp digunakan untuk bukti transaksi.</p>
+                            <p>Nominal sudah dipilih. Isi tujuan dengan teliti; email dan WhatsApp digunakan untuk bukti transaksi.</p>
                         </div>
                     </div>
                     <div class="tw-form-grid">
@@ -564,22 +571,21 @@ Cek Transaksi
                         <button type="button" class="tw-check-btn" id="twCheckBtn"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Cek Nickname Akun</button>
                     </div>
                     <div class="tw-account-result hidden" id="twAccountResult"></div>
-                    <p class="auth-error" id="twStep1Error"></p>
+                    <p class="auth-error" id="twStep1Error" role="alert"></p>
                 </div>
 
-                <h4 class="tw-nominal-heading">Pilih Nominal</h4>
-                <div class="tw-product-grid" id="twProductGrid"></div>
             </div>
 
-            <!-- STEP 2 — Pilih metode pembayaran -->
-            <div class="tw-panel hidden" data-panel="2">
+            <!-- Pilih metode pembayaran -->
+            <div class="tw-panel hidden" data-panel="3">
                 <h4>Pilih Metode Pembayaran</h4>
                 <p class="tw-panel-sub">Pilih metode di NexShop. Setelah itu kamu akan diarahkan ke halaman pembayaran iPaymu sesuai pilihanmu.</p>
                 <div class="tw-payment-grid" id="twPaymentGrid"></div>
+                <p class="auth-error" id="twPaymentError" role="alert"></p>
             </div>
 
-            <!-- STEP 3 — Ringkasan -->
-            <div class="tw-panel hidden" data-panel="3">
+            <!-- Review sebelum membuat pesanan -->
+            <div class="tw-panel hidden" data-panel="4">
                 <h4>Ringkasan Pesanan</h4>
                 <p class="tw-panel-sub">Periksa ID akun, nominal, dan metode pembayaran sebelum melanjutkan.</p>
                 <div class="promo-code-row">
@@ -598,7 +604,7 @@ Cek Transaksi
 
         <div class="tw-nav">
             <button type="button" class="btn-ghost hidden" id="twPrevBtn">Kembali</button>
-            <button type="button" class="btn-primary btn-cyan tw-next" id="twNextBtn">Pilih Pembayaran</button>
+            <button type="button" class="btn-primary btn-cyan tw-next" id="twNextBtn">Isi Tujuan</button>
         </div>
     </div>
 </section>
@@ -1579,6 +1585,6 @@ Cek Transaksi
 <script defer src="/nexbot.js?v=20260904-customer-care-scope-1"></script>
 <script defer src="/auth-security.js?v=20260908-auth-resilience-1"></script>
 <script defer src="/checkout-identity.js?v=20260903-guest-identity-3"></script>
-<script defer src="/script.js?v=20260927-buyer-1"></script>
+<script defer src="/script.js?v=20260927-topup-2"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
 <link rel="stylesheet" href="/fonts/google-fonts.css">
 <link rel="stylesheet" href="css/style.css?v=20260919-marketplace-promo-2">
-<link rel="stylesheet" href="css/admin-redesign.css?v=20260922-admin-redesign-2">
+<link rel="stylesheet" href="css/admin-redesign.css?v=20260927-workspace-1">
 <script src="../theme-init.js?v=20260822-catalog"></script>
 <script defer src="/clean-url.js?v=20260828-admin-loop-1"></script>
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
@@ -66,28 +66,30 @@
         <button class="btn-close d-lg-none" id="sidebarCloseBtn" aria-label="Tutup menu"></button>
     </div>
 
-    <ul class="nav flex-column" id="sidebarNav">
+    <label class="admin-nav-search" for="adminNavSearch"><i class="bi bi-search" aria-hidden="true"></i><input id="adminNavSearch" type="search" placeholder="Cari menu atau tugas…" autocomplete="off"></label>
+    <p id="adminNavSearchStatus" class="admin-nav-search-status" role="status" aria-live="polite"></p>
+    <ul class="nav flex-column" id="sidebarNav" aria-label="Menu administrasi">
         <li class="nav-item sidebar-dashboard-item">
             <a class="nav-link sidebar-dashboard-link active" href="#" data-view="dashboard"><i class="bi bi-grid-1x2-fill me-2"></i><span>Dashboard</span></a>
         </li>
 
         <li class="sidebar-nav-group" data-nav-group-wrap="overview">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="overview" aria-expanded="false"><span><i class="bi bi-bar-chart-line me-2"></i>Overview</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="overview" aria-expanded="false"><span><i class="bi bi-bar-chart-line me-2"></i>Laporan</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="overview">
                 <div class="nav-item"><a class="nav-link" href="#" data-view="stats"><i class="bi bi-graph-up me-2"></i>Statistik Penjualan</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="topSpenders"><i class="bi bi-trophy me-2"></i>Top Spenders (HoF)</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="topSpenders"><i class="bi bi-trophy me-2"></i>Pelanggan Teratas</a></div>
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="orders">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="orders" aria-expanded="false"><span><i class="bi bi-cart me-2"></i>Orders</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="orders" aria-expanded="false"><span><i class="bi bi-cart me-2"></i>Pesanan</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="orders">
-                <div class="nav-item"><a class="nav-link" href="#" data-view="orders"><i class="bi bi-cart me-2"></i>Semua Orders</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="topup"><i class="bi bi-gem me-2"></i>Produk Topup</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="orders"><i class="bi bi-cart me-2"></i>Semua Pesanan</a></div>
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="catalog-sales">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="catalog-sales" aria-expanded="false"><span><i class="bi bi-box-seam me-2"></i>Catalog &amp; Sales</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="catalog-sales" aria-expanded="false"><span><i class="bi bi-box-seam me-2"></i>Katalog &amp; Penjualan</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="catalog-sales">
+                <div class="nav-item"><a class="nav-link" href="#" data-view="topup"><i class="bi bi-gem me-2"></i>Produk Topup</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="products"><i class="bi bi-box-seam me-2"></i>Produk Toko</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="promo"><i class="bi bi-megaphone me-2"></i>Promo &amp; Banner</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="promocodes"><i class="bi bi-ticket-perforated me-2"></i>Kode Promo</a></div>
@@ -96,14 +98,14 @@
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="customers-partners">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="customers-partners" aria-expanded="false"><span><i class="bi bi-people me-2"></i>Customers &amp; Partners</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="customers-partners" aria-expanded="false"><span><i class="bi bi-people me-2"></i>Pelanggan &amp; Mitra</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="customers-partners">
-                <div class="nav-item"><a class="nav-link" href="#" data-view="users"><i class="bi bi-people me-2"></i>Users</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="users"><i class="bi bi-people me-2"></i>Pengguna</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="reseller"><i class="bi bi-people-fill me-2"></i>Reseller</a></div>
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="content-automation">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="content-automation" aria-expanded="false"><span><i class="bi bi-pen-fill me-2"></i>Content &amp; Automation</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="content-automation" aria-expanded="false"><span><i class="bi bi-pen-fill me-2"></i>Konten &amp; Otomasi</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="content-automation">
                 <div class="nav-item"><a class="nav-link" href="#" data-view="editorial"><i class="bi bi-pen-fill me-2"></i>NexShop News</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="aimgmt"><i class="bi bi-robot me-2"></i>AI Management</a></div>
@@ -111,10 +113,10 @@
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="settings-approval">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="settings-approval" aria-expanded="false"><span><i class="bi bi-gear me-2"></i>Settings &amp; Approval</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="settings-approval" aria-expanded="false"><span><i class="bi bi-gear me-2"></i>Pengaturan &amp; Akses</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="settings-approval">
-                <div class="nav-item"><a class="nav-link" href="#" data-view="settings"><i class="bi bi-gear me-2"></i>Settings Toko</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="loginActivity"><i class="bi bi-shield-lock me-2"></i>Login Activity</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="settings"><i class="bi bi-gear me-2"></i>Pengaturan Toko</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="loginActivity"><i class="bi bi-shield-lock me-2"></i>Aktivitas Login</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="waApi"><i class="bi bi-whatsapp me-2"></i>WhatsApp API</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="approvals"><i class="bi bi-shield-check me-2"></i>Approval Staff <span class="badge rounded-pill text-bg-danger ms-auto d-none" id="approvalNavCount">0</span></a></div>
             </div>
@@ -155,7 +157,7 @@
             <span class="theme-toggle-icon" aria-hidden="true"><i class="fa-solid fa-moon"></i></span>
         </button>
         <div class="notif-bell-wrap">
-            <button class="notif-bell" id="notifBell">
+            <button class="notif-bell" id="notifBell" aria-label="Buka notifikasi">
                 <i class="bi bi-bell"></i>
                 <span class="notif-count d-none" id="notifCount">0</span>
             </button>
@@ -184,8 +186,8 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
         <div>
-            <h2>Dashboard</h2>
-            <p class="text-muted mb-0">Selamat datang di Admin NexShop</p>
+            <h2>Ringkasan operasional</h2>
+            <p class="text-muted mb-0">Kelola pesanan, periksa katalog, dan tindak lanjuti persetujuan.</p>
         </div>
         <div class="dashboard-quick-actions">
             <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h2490f33302f64f"><i class="bi bi-plus-circle me-1"></i> Tambah Produk</button>
@@ -195,6 +197,15 @@
         </div>
     </div>
 
+    <div class="admin-workbench" aria-label="Tugas operasional">
+        <div class="admin-workbench-intro"><span class="admin-eyebrow">RUANG KERJA</span><h3>Apa yang perlu dikerjakan?</h3><p>Pilih tugas untuk membuka data dan tindakan terkait.</p></div>
+        <div class="admin-task-links">
+            <button type="button" data-admin-task="orders"><i class="bi bi-receipt" aria-hidden="true"></i><span>Periksa pesanan<small>Status, detail, dan riwayat transaksi</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <button type="button" data-admin-task="topup"><i class="bi bi-gem" aria-hidden="true"></i><span>Kelola katalog topup<small>Produk, harga, sinkronisasi, dan pesanan topup</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <button type="button" data-admin-task="approvals"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Tinjau approval<small>Pengajuan perubahan dari staff</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </div>
+    </div>
+    <div class="admin-section-caption"><h3>Snapshot katalog toko</h3><p>Produk toko yang dimuat saat ini, bukan laporan omzet. Buka Statistik Penjualan untuk laporan transaksi.</p></div>
     <div class="dashboard-metrics-grid mb-4">
         <div class="card shadow-sm accent-card accent-violet">
             <div class="card-body dashboard-metric-card">
@@ -212,14 +223,14 @@
 
         <div class="card shadow-sm accent-card accent-cyan">
             <div class="card-body dashboard-metric-card">
-                <small>Total Sold</small>
+                <small>Unit Terjual · Produk Toko</small>
                 <h2 id="totalSold">0</h2>
             </div>
         </div>
 
         <div class="card shadow-sm accent-card accent-magenta">
             <div class="card-body dashboard-metric-card">
-                <small>Total Nilai</small>
+                <small>Jumlah Harga Produk</small>
                 <h2 id="totalHarga">Rp 0</h2>
             </div>
         </div>
@@ -425,7 +436,7 @@
 <section id="view-orders" class="view-section d-none">
     <div class="mb-4 d-flex flex-column flex-md-row align-items-start justify-content-between gap-3">
         <div>
-            <h2>Orders</h2>
+            <h2>Pesanan</h2>
             <p class="text-muted mb-0">Daftar pesanan dari pelanggan</p>
         </div>
         <div class="text-muted small">Fitur filter dan ekspor CSV tersedia di sini.</div>
@@ -479,7 +490,7 @@
 
     <ul class="nav nav-tabs mb-3" id="topupTabs">
         <li class="nav-item"><button class="nav-link active" data-topup-tab="products">Produk Topup</button></li>
-        <li class="nav-item"><button class="nav-link" data-topup-tab="orders">Orders</button></li>
+        <li class="nav-item"><button class="nav-link" data-topup-tab="orders">Pesanan</button></li>
     </ul>
 
     <!-- Produk tab (Katalog) -->
@@ -916,7 +927,7 @@
 <!-- ===== Users view ===== -->
 <section id="view-users" class="view-section d-none">
     <div class="mb-4">
-        <h2>Users</h2>
+        <h2>Pengguna</h2>
         <p class="text-muted mb-0">Daftar pengguna terdaftar</p>
     </div>
 
@@ -3239,7 +3250,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 <section id="view-loginActivity" class="view-section d-none">
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
         <div>
-            <h2><i class="bi bi-shield-lock text-warning me-2"></i>Login Activity</h2>
+            <h2><i class="bi bi-shield-lock text-warning me-2"></i>Aktivitas Login</h2>
             <p class="text-muted mb-0">Riwayat login lengkap untuk audit internal. Notifikasi WhatsApp hanya memuat versi ringkas; semua metadata teknis ada di sini.</p>
         </div>
         <div class="d-flex gap-2">
@@ -3940,7 +3951,7 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25" integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2" crossorigin="anonymous"></script>
-<script src="js/dashboard.js?v=20260926-tokcer-guards"></script>
+<script src="js/dashboard.js?v=20260927-workspace-1"></script>
 <script src="js/editorial.js?v=20260830-news-image-upload-2"></script>
 <script src="js/catalogSync.js?v=20260926-tokcer-guards"></script>
 <script src="js/reseller.js?v=20260829-visual-regression-1"></script>
