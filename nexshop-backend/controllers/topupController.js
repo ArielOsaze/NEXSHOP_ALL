@@ -167,6 +167,7 @@ function extractDiamondAmount(nama) {
 // yang belum kebaca (keliatan dari jumlah "skipped" di response), tinggal
 // tambahin 1 baris kamus baru di sini -- gak perlu ubah logic lain.
 const SPECIAL_TYPE_KEYWORDS = [
+    { type: "first_topup", test: /first\s*top\s*up|\bfirst\s*recharge\b/i },
     { type: "weekly_pass", test: /\bwdp\b/i },
     { type: "weekly_pass", test: /weekly[^a-z]*diamond|diamond[^a-z]*weekly/i },
     { type: "twilight_pass", test: /twilight/i },
@@ -188,7 +189,7 @@ const SPECIAL_TYPE_KEYWORDS = [
 // Cash" bakal ketuker sama "100 M Cash" dan salah satunya kematiin padahal
 // keduanya nominal beda yang harus tetap aktif masing-masing. Tipe di luar
 // set ini (weekly_pass, twilight_pass, dst) dianggap tier-based ("Nx").
-const AMOUNT_BASED_TYPES = new Set(["diamond", "mcash"]);
+const AMOUNT_BASED_TYPES = new Set(["diamond", "mcash", "first_topup"]);
 
 // Ambil tier "Nx" dari nama produk pass/membership (1 = default kalau gak
 // ada penanda "Nx"). Beda sama versi lama: TIDAK mensyaratkan kata "pass"
@@ -225,7 +226,8 @@ function extractMcashAmount(nama) {
 function classifyProduct(nama) {
     const special = SPECIAL_TYPE_KEYWORDS.find((k) => k.test.test(String(nama || "")));
     if (special) {
-        const value = AMOUNT_BASED_TYPES.has(special.type) ? extractMcashAmount(nama) : extractSpecialTier(nama);
+        const value = special.type === "first_topup" ? (extractDiamondAmount(nama) || Number(String(nama).match(/(?:first\s*top\s*up|first\s*recharge)\D*(\d+)/i)?.[1]) || null)
+            : special.type === "mcash" ? extractMcashAmount(nama) : extractSpecialTier(nama);
         // Amount-based (mcash) yang gagal ketemu angkanya -> anggap gak
         // kebaca (null) drpd asal nge-grup jadi 1 padahal nominalnya beda-beda
         if (value === null) return { groupType: null, groupValue: null };
@@ -511,18 +513,19 @@ exports.smartActivateProducts = async (req, res) => {
                 return { ...g, winner, totalSales };
             });
 
+            // Promo pertama kali bukan diamond reguler: jangan buang hanya karena
+            // histori pesanan diamond biasa sudah ada, atau memakannya dari cap.
+            const firstTopup = scored.filter((g) => g.type === "first_topup");
             const gamePunyaHistori = scored.some((g) => g.totalSales > 0);
+            const regular = scored.filter((g) => g.type !== "first_topup");
             if (gamePunyaHistori) {
                 filterPopularitasDipakai = true;
-                scored = scored.filter((g) => g.totalSales > 0).sort((a, b) => b.totalSales - a.totalSales).slice(0, cap);
+                scored = regular.filter((g) => g.totalSales > 0).sort((a, b) => b.totalSales - a.totalSales).slice(0, cap);
             } else {
-                // belum ada data order sama sekali -> jangan asal ambil N pertama,
-                // sebar berdasarkan nominal (lihat catatan di pilihSebaranLog)
-                scored = pilihSebaranLog(
-                    [...scored].sort((a, b) => a.rep - b.rep),
-                    cap
-                );
+                // belum ada data order sama sekali -> sebar nominal reguler.
+                scored = pilihSebaranLog([...regular].sort((a, b) => a.rep - b.rep), cap);
             }
+            scored.push(...firstTopup);
 
             const winnerIds = new Set(scored.map((g) => g.winner.id));
             items.forEach((p) => target.set(p.id, winnerIds.has(p.id)));
@@ -1807,7 +1810,7 @@ exports.create = async (req, res) => {
             .eq("is_active", true)
             .maybeSingle();
 
-        if (prodErr || !product) {
+        if (prodErr || !product || isForeignProduct(product.kategori, product.kode_produk, product.nama)) {
             return res.status(404).json({ message: "Produk topup tidak ditemukan atau tidak aktif" });
         }
 
@@ -2168,7 +2171,7 @@ exports.createDirectTokoVoucher = async (req, res) => {
             .eq("kode_produk", kodeProduk)
             .eq("is_active", true)
             .maybeSingle();
-        if (productError || !product) {
+        if (productError || !product || isForeignProduct(product.kategori, product.kode_produk, product.nama)) {
             return res.status(404).json({ message: "Produk topup tidak ditemukan atau tidak aktif." });
         }
 

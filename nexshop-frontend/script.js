@@ -4026,6 +4026,7 @@ async function openGameDetail(kategori, overrideGame = null, returnView = 'grid'
     const checkoutUser = getAuthenticatedCheckoutUser();
     twState = {
         kategori: game.kategori,
+        gameName: game.name || game.kategori,
         step: 1,
         products: game.products,
         needsServerId: game.products.some(p => p.butuh_server_id),
@@ -4329,16 +4330,22 @@ document.getElementById("twCheckBtn").addEventListener("click", async () => {
 // halaman game (bukan kategori/kartu game terpisah) — WDP & Twilight Pass
 // ditaruh sebagai section sendiri di atas, baru produk diamond biasa di bawah.
 const TW_PRODUCT_GROUPS = [
+    { key: "regular", label: "Diamond reguler", match: /diamonds?|\bdm\b/i },
+    { key: "first", label: "First Top Up", match: /first\s*top\s*up|first\s*recharge/i },
     { key: "wdp", label: "Weekly Diamond Pass", match: /weekly\s*diamond\s*pass|\bwdp\b/i },
     { key: "twilight", label: "Twilight Pass", match: /twilight\s*pass/i },
-    { key: "regular", label: "Diamond", match: null } // fallback, semua yang gak cocok pattern di atas
+    { key: "other", label: "Paket lainnya", match: null }
 ];
 
 function groupTwProducts(products) {
-    const buckets = { wdp: [], twilight: [], regular: [] };
+    const buckets = { wdp: [], twilight: [], first: [], regular: [], other: [] };
     products.forEach((p) => {
-        const found = TW_PRODUCT_GROUPS.find((g) => g.match && g.match.test(p.nama || ""));
-        buckets[found ? found.key : "regular"].push(p);
+        const name = String(p.nama || "");
+        const isMl = /mobile\s*legends?|mlbb/i.test(twState.gameName || "");
+        const found = ["first", "wdp", "twilight", "regular"]
+            .map((key) => TW_PRODUCT_GROUPS.find((g) => g.key === key))
+            .find((g) => g.match.test(name));
+        buckets[found ? found.key : isMl ? "other" : "regular"].push(p);
     });
     return buckets;
 }
@@ -4374,8 +4381,9 @@ function renderTopupProductGrid() {
     grid.innerHTML = TW_PRODUCT_GROUPS.map((g) => {
         const items = buckets[g.key];
         if (!items.length) return "";
-        const heading = activeGroupCount > 1 ? `<h5 class="tw-product-group-heading">${escapeHtml(g.label)}</h5>` : "";
-        return `<div class="tw-product-group">${heading}<div class="tw-product-group-grid">${items.map(renderTwProductCard).join("")}</div></div>`;
+        const heading = activeGroupCount > 1 || g.key === "first" ? `<h5 class="tw-product-group-heading">${escapeHtml(g.label)}</h5>` : "";
+        const explanation = g.key === "first" ? `<p class="tw-first-topup-note">Bonus First Top Up Mobile Legends hanya berlaku jika nominal promo ini belum pernah dipakai oleh akun ML kamu. Bonus ditentukan oleh game; NexShop tidak bisa memeriksa kelayakannya sebelum pembayaran. Jika ragu, pilih Diamond reguler.</p>` : "";
+        return `<div class="tw-product-group tw-product-group--${g.key}">${heading}${explanation}<div class="tw-product-group-grid">${items.map(renderTwProductCard).join("")}</div></div>`;
     }).join("");
 
     grid.querySelectorAll(".tw-product-card").forEach(card => {

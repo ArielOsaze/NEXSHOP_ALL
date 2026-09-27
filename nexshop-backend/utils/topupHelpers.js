@@ -52,6 +52,9 @@ const FOREIGN_REGION_CODE_PATTERNS = [
     // MLBB (Mobile Legends): base "MLBB1163"/"KPMLBB1163" = Indonesia.
     // "MLBBPH...", "MLBBPHK...", "MLBBGLO...", "MLBBND...", "MLBBBR..." = luar.
     /^(KP)?MLBB(PHK|PH|GLO|ND|BR)\d*[A-Z0-9]*$/i,
+    // Varian ML yang saat ini muncul di grup Indonesia tetapi berkode BR/TH
+    // tidak boleh ditawarkan sebagai produk Indonesia.
+    /^ML(?:BR|TH)[A-Z0-9]*$/i,
     // Valorant: base "VALO1000" = Indonesia. "VALOPH...", "VALOMY...",
     // "VALOTH...", "VALOSG..." = luar.
     /^VALO(PH|MY|TH|SG)\d+$/i

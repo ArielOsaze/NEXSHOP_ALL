@@ -34,6 +34,17 @@ const fixtureProducts = [
         item_icon: null
     },
     {
+        id: "fixture-first",
+        kode_produk: "MLFTP50",
+        nama: "First Top Up 50+Bonus Diamonds",
+        kategori: "Gaming",
+        source_status: "active",
+        is_active: true,
+        harga_jual: 15150,
+        butuh_server_id: true,
+        item_icon: null
+    },
+    {
         id: "fixture-offline",
         kode_produk: "MLOFF",
         nama: "Weekly Diamond Pass — sedang gangguan",
@@ -171,6 +182,13 @@ async function runFlow(page) {
     check(initial.unavailableProductDisabled, "Unavailable product remains selectable");
     check(/tidak tersedia|gangguan/i.test(initial.unavailableProductCopy), "Unavailable product has no actionable status copy");
     check(initial.searchStatusLive, "Catalog search result count is not an announced status");
+    const firstTopUp = await page.evaluate(() => ({
+        separate: !!document.querySelector('.tw-product-group--first [data-kode="MLFTP50"]'),
+        regular: !!document.querySelector('.tw-product-group--regular [data-kode="ML86"]'),
+        explanation: document.querySelector('.tw-first-topup-note')?.textContent || ''
+    }));
+    check(firstTopUp.separate && firstTopUp.regular, 'First Top Up mixed into regular diamonds');
+    check(/belum pernah|sekali/i.test(firstTopUp.explanation), 'First Top Up eligibility is unexplained');
 
     await page.click('[data-kode="ML86"]');
     const selected = await page.$eval('[data-kode="ML86"]', node => ({

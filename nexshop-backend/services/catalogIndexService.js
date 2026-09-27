@@ -194,7 +194,7 @@ async function bangunIndeks() {
         // SKU utilitas "Cek Nama/ID/Nickname" bukan produk jualan.
         if (isCheckerUtilityProduct(p.nama)) continue;
         // Pertahanan berlapis: baris lama region luar Indonesia.
-        if (isForeignProduct(p.kategori, p.kode_produk)) continue;
+        if (isForeignProduct(p.kategori, p.kode_produk, p.nama)) continue;
 
         // Harga jual 0 -> hitung dari harga modal memakai aturan markup resmi.
         if (!p.harga_jual || Number(p.harga_jual) === 0) {
