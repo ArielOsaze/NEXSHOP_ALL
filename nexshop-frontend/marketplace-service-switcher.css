@@ -1,4 +1,6 @@
 /* Marketplace mobile switcher: existing brand tokens, existing catalogue routes. */
+.marketplace-page .mkt-buy__category-label,
+.marketplace-page .mkt-buy__category-select { display: none; }
 .marketplace-page .mkt-service-switcher { display: none; }
 .marketplace-page .mkt-service-dialog { display: none; }
 .marketplace-page .mkt-service-dialog[open] {
@@ -68,29 +70,28 @@
     outline-offset: 2px;
 }
 @media (max-width: 48rem) {
-    .marketplace-page .mkt-service-switcher {
-        position: fixed;
-        z-index: 39;
-        right: max(1rem, env(safe-area-inset-right));
-        bottom: max(1rem, env(safe-area-inset-bottom));
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: .6rem;
-        min-height: 3.25rem;
-        padding: .65rem 1.1rem;
-        border: 1px solid var(--nx-accent);
-        border-radius: 999px;
-        background: var(--nx-accent);
-        color: var(--nx-on-selected);
-        box-shadow: var(--nx-shadow-lift);
+    /* Katalog sudah punya kategori lengkap; jangan ulangi menu di atas dan bawah. */
+    .marketplace-page .mkt-banking-actions,
+    .marketplace-page .mkt-service-switcher { display: none; }
+    /* Pilihan beli cepat ringkas; grid katalog di bawah tetap kategori utama. */
+    .marketplace-page .mkt-buy__tabs { display: none; }
+    .marketplace-page .mkt-buy__category-label { display: block; margin-bottom: .4rem; font-weight: 700; }
+    .marketplace-page .mkt-buy__category-select {
+        display: block;
+        width: 100%;
+        min-height: 2.75rem;
+        margin-bottom: var(--nx-space-lg);
+        padding: .55rem .75rem;
+        border: 1px solid var(--nx-rule-now);
+        border-radius: var(--nx-radius-sm);
+        background: var(--nx-paper-raised);
+        color: var(--nx-ink-now);
         font: inherit;
-        font-weight: 700;
-        white-space: nowrap;
-        cursor: pointer;
     }
-    .marketplace-page .mkt-service-switcher:disabled { display: none; }
-    .marketplace-page .mkt-main { padding-bottom: 5rem; }
+    .marketplace-page .mkt-buy__category-select:focus-visible {
+        outline: 3px solid var(--nx-accent);
+        outline-offset: 2px;
+    }
 }
 @media (max-width: 22rem) {
     .marketplace-page .mkt-service-options { grid-template-columns: minmax(0, 1fr); }

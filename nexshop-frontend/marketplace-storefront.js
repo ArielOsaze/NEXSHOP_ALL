@@ -38,6 +38,7 @@
 
     var els = {
         tabs: document.getElementById("mktBuyTabs"),
+        categorySelect: document.getElementById("mktBuyCategory"),
         stepOperator: document.getElementById("mktBuyStepOperator"),
         operators: document.getElementById("mktBuyOperators"),
         operatorsNote: document.getElementById("mktBuyOperatorsNote"),
@@ -129,6 +130,15 @@
         }).join("");
 
         if (!state.activeCategory && items.length) state.activeCategory = items[0].name;
+        if (els.categorySelect) {
+            els.categorySelect.replaceChildren(...items.map(function (cat) {
+                var option = document.createElement("option");
+                option.value = cat.name;
+                option.textContent = cat.name;
+                return option;
+            }));
+            els.categorySelect.value = state.activeCategory;
+        }
 
         // Tandai kalau strip tab benar-benar meluber, supaya petunjuk geser
         // (mask di CSS) hanya muncul saat memang ada yang bisa digeser.
@@ -152,6 +162,12 @@
     // ---------------------------------------------------------------------
     // 2. Operator — dari katalog nyata, lengkap dengan logo dan jumlah produk
     // ---------------------------------------------------------------------
+
+    if (els.categorySelect) els.categorySelect.addEventListener("change", function () {
+        var tab = Array.from(els.tabs.querySelectorAll(".mkt-buy__tab"))
+            .find(function (item) { return item.dataset.cat === els.categorySelect.value; });
+        if (tab) tab.click(); // Handler tab tetap menjadi satu sumber state checkout.
+    });
 
     function renderOperators() {
         if (!els.operators) return;
@@ -414,13 +430,11 @@
     // ---------------------------------------------------------------------
     // 4. Serahkan ke checkout yang sudah ada
     //
-    // Nilai tujuan ikut dikirim supaya pembeli tidak mengetik ulang. Fungsi
-    // openMarketplaceCheckout() milik halaman ini yang mengosongkan inputnya,
-    // jadi nilainya diisi lagi setelah itu — lewat rAF supaya perubahan itu
-    // terjadi setelah fungsi tersebut selesai berjalan.
+    // Nilai tujuan diisi setelah checkout selesai memuat pengguna dan
+    // mengatur ulang formulir, supaya lookup profil async tidak menghapusnya.
     // ---------------------------------------------------------------------
 
-    function handOffToCheckout() {
+    async function handOffToCheckout() {
         var product = state.activeProduct;
         var op = state.activeOperator;
         var target = cleanTarget(els.target ? els.target.value : "");
@@ -431,18 +445,16 @@
             return;
         }
 
-        window.openMarketplaceCheckout(Object.assign({}, product, {
+        await window.openMarketplaceCheckout(Object.assign({}, product, {
             kategori: op.category || state.activeCategory,
             operator: op.name
         }));
 
-        window.requestAnimationFrame(function () {
-            var field = document.getElementById("mktCheckoutTarget");
-            if (field && !field.value) {
-                field.value = target;
-                field.dispatchEvent(new Event("input", { bubbles: true }));
-            }
-        });
+        var field = document.getElementById("mktCheckoutTarget");
+        if (field && !field.value) {
+            field.value = target;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+        }
     }
 
     // ---------------------------------------------------------------------
