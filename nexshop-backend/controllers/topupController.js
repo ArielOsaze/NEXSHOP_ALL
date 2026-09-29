@@ -2203,20 +2203,26 @@ exports.createDirectTokoVoucher = async (req, res) => {
         }
 
         const orderId = "TP" + crypto.randomBytes(12).toString("hex").toUpperCase();
-        const order = buildDirectTokoVoucherOrder({
-            orderId,
-            user: {
-                id: buyer.id,
-                email: checkoutProfile.identity.email,
-                phone_normalized: checkoutProfile.identity.phone
-            },
-            product,
-            target: {
-                tujuan: supplierInput.tujuan,
-                server_id: supplierInput.server_id || null,
-                target_kind: productContract.target.kind
-            }
-        });
+        let order;
+        try {
+            order = buildDirectTokoVoucherOrder({
+                orderId,
+                nominal: req.body?.nominal,
+                user: {
+                    id: buyer.id,
+                    email: checkoutProfile.identity.email,
+                    phone_normalized: checkoutProfile.identity.phone
+                },
+                product,
+                target: {
+                    tujuan: supplierInput.tujuan,
+                    server_id: supplierInput.server_id || null,
+                    target_kind: productContract.target.kind
+                }
+            });
+        } catch (inputError) {
+            return res.status(400).json({ code: "PRODUCT_INPUT_INVALID", message: inputError.message });
+        }
 
         const { error: insertError } = await supabase.from("topup_orders").insert([order]);
         if (insertError) {
