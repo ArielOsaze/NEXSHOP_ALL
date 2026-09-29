@@ -46,6 +46,7 @@
         denoms: document.getElementById("mktBuyDenoms"),
         denomsNote: document.getElementById("mktBuyDenomsNote"),
         target: document.getElementById("mktBuyTarget"),
+        targetLabel: document.getElementById("mktBuyTargetLabel"),
         targetField: document.getElementById("mktBuyTargetField"),
         targetStatus: document.getElementById("mktBuyTargetStatus"),
         targetHint: document.getElementById("mktBuyTargetHint"),
@@ -94,9 +95,41 @@
         return "";
     }
 
-    // Nomor tujuan: hanya digit dan pemisah umum; server tetap memvalidasi.
+    function targetMeta() {
+        var product = state.activeProduct || {};
+        var contract = product.checkout_contract && product.checkout_contract.target;
+        if (contract && contract.label && contract.placeholder) return contract;
+        var category = String(state.activeCategory || "").toLowerCase();
+        var bank = /tfbank|transfer bank|transfer dana/i.test([product.kode_produk, product.nama, state.activeOperator && state.activeOperator.name].join(" "));
+        if (bank) return { kind: "bank_account", label: "Nomor Rekening", placeholder: "Masukkan Nomor Rekening Tujuan" };
+        if (category === "pln") return { kind: "customer_id", label: "ID Pelanggan PLN", placeholder: "Masukkan ID Pelanggan PLN" };
+        if (category === "gaming" || category === "topup game") return { kind: "player_id", label: "Player ID / User ID", placeholder: "Masukkan Player ID" };
+        if (category === "e-wallet" || category === "e-money") return { kind: "phone", label: "Nomor HP / Akun E-Wallet Tujuan", placeholder: "08xxxxxxxxxx" };
+        if (category === "pulsa" || category === "paket data") return { kind: "phone", label: "Nomor HP Tujuan", placeholder: "08xxxxxxxxxx" };
+        if (category === "tagihan") return { kind: "customer_id", label: "ID Pelanggan / Nomor Tujuan", placeholder: "Masukkan ID Pelanggan" };
+        return { kind: "custom", label: "Data Tujuan Produk", placeholder: "Masukkan data tujuan sesuai instruksi produk" };
+    }
+
     function cleanTarget(value) {
-        return String(value || "").replace(/[^\d+]/g, "");
+        return String(value || "").trim().replace(/\s+/g, "");
+    }
+
+    function targetReady(target) {
+        var meta = targetMeta();
+        if (meta.visible === false) return true;
+        if (meta.kind === "phone" || meta.kind === "recipient_phone") return /^\+?\d{9,15}$/.test(target);
+        return target.length >= 6;
+    }
+
+    function syncTargetMeta() {
+        if (!els.target) return;
+        var meta = targetMeta();
+        if (els.targetLabel) els.targetLabel.textContent = meta.label;
+        els.target.placeholder = meta.placeholder;
+        els.target.inputMode = meta.kind === "player_id" || meta.kind === "custom" ? "text" : "numeric";
+        els.target.autocomplete = meta.kind === "phone" ? "tel" : "off";
+        els.target.closest(".mkt-step").hidden = meta.visible === false;
+        syncTargetState();
     }
 
     // ---------------------------------------------------------------------
@@ -113,7 +146,7 @@
 
     function renderTabs() {
         if (!els.tabs) return;
-        var items = state.categories.slice(0, 6);
+        var items = state.categories;
         if (!items.length) {
             els.tabs.innerHTML = "";
             return;
@@ -129,9 +162,19 @@
                 + "</button>";
         }).join("");
 
-        if (!state.activeCategory && items.length) state.activeCategory = items[0].name;
+        if (!state.activeCategory && items.length) {
+            var route = window.location.pathname.match(/^\/marketplace\/([^/]+)\/?$/);
+            var fromRoute = route && items.find(function (cat) {
+                return cat.name.toLowerCase().replace(/&/g, "and")
+                    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") === route[1];
+            });
+            state.activeCategory = (fromRoute || items[0]).name;
+        }
         if (els.categorySelect) {
-            els.categorySelect.replaceChildren(...items.map(function (cat) {
+            var prompt = document.createElement("option");
+            prompt.value = "";
+            prompt.textContent = "Pilih layanan";
+            els.categorySelect.replaceChildren(prompt, ...items.map(function (cat) {
                 var option = document.createElement("option");
                 option.value = cat.name;
                 option.textContent = cat.name;
@@ -147,14 +190,21 @@
         els.tabs.querySelectorAll(".mkt-buy__tab").forEach(function (tab) {
             tab.addEventListener("click", function () {
                 var name = tab.dataset.cat || "";
-                if (name === state.activeCategory) return;
+                if (name === state.activeCategory && window.location.pathname !== "/marketplace") return;
                 state.activeCategory = name;
+                if (els.target) els.target.value = "";
                 state.activeOperator = null;
                 state.activeProduct = null;
                 state.products = [];
                 renderTabs();
+                syncTargetMeta();
                 syncSummary();
                 loadOperators();
+                var slug = name.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+                    .replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+                if (slug && window.location.pathname !== "/marketplace/" + slug) {
+                    window.location.assign("/marketplace/" + slug);
+                }
             });
         });
     }
@@ -217,6 +267,7 @@
                 state.activeProduct = null;
                 state.products = [];
                 renderOperators();
+                syncTargetMeta();
                 syncSummary();
                 loadProducts();
             });
@@ -276,9 +327,9 @@
                 if (!product) return;
                 state.activeProduct = product;
                 renderDenoms();
+                syncTargetMeta();
                 syncSummary();
-                // Fokus ke nomor tujuan: itu langkah berikutnya yang wajar.
-                els.target?.focus();
+                if (targetMeta().visible !== false) els.target?.focus();
             });
         });
     }
@@ -297,13 +348,13 @@
         if (els.sumPrice) els.sumPrice.textContent = product ? rupiah(product.harga_jual) : "—";
         if (els.sumTarget) els.sumTarget.textContent = target || "—";
 
-        var ready = Boolean(op && product && target.length >= 6);
+        var ready = Boolean(op && product && targetReady(target));
         if (els.cta) els.cta.disabled = !ready;
 
         if (els.ctaNote) {
             if (!op) els.ctaNote.textContent = "Pilih operator dulu.";
             else if (!product) els.ctaNote.textContent = "Pilih nominal dulu.";
-            else if (target.length < 6) els.ctaNote.textContent = "Isi nomor tujuan dulu.";
+            else if (!targetReady(target)) els.ctaNote.textContent = "Isi " + targetMeta().label + " dulu.";
             else els.ctaNote.textContent = "Kamu akan diarahkan ke halaman pembayaran NexShop untuk menyelesaikan transaksi.";
         }
     }
@@ -319,14 +370,16 @@
         var field = els.targetField;
 
         if (!field) return;
+        var meta = targetMeta();
         field.classList.remove("is-valid", "is-invalid");
         if (!clean) {
             if (els.targetStatus) els.targetStatus.className = "mkt-field__status fa-solid fa-circle-info";
-            if (els.targetHint) els.targetHint.textContent = "Nomor tujuan dipakai untuk mengirim produk. Pastikan benar sebelum membayar.";
+            if (els.targetHint) els.targetHint.textContent = "Pastikan " + meta.label + " benar sebelum membayar.";
             return;
         }
-        // Panjang wajar nomor Indonesia: 9-15 digit. Server tetap memvalidasi.
-        var ok = clean.length >= 9 && clean.length <= 15;
+        // Indikator format ringan saja; backend tetap memvalidasi tujuan.
+        var phone = meta.kind === "phone" || meta.kind === "recipient_phone";
+        var ok = phone ? /^\+?\d{9,15}$/.test(clean) : targetReady(clean);
         field.classList.add(ok ? "is-valid" : "is-invalid");
         if (els.targetStatus) {
             els.targetStatus.className = "mkt-field__status "
@@ -334,8 +387,8 @@
         }
         if (els.targetHint) {
             els.targetHint.textContent = ok
-                ? "Format nomor terlihat benar."
-                : "Nomor terlihat kurang tepat — periksa lagi jumlah angkanya.";
+                ? "Format " + meta.label + " terlihat benar."
+                : "Periksa lagi " + meta.label + ".";
         }
     }
 
@@ -438,7 +491,7 @@
         var product = state.activeProduct;
         var op = state.activeOperator;
         var target = cleanTarget(els.target ? els.target.value : "");
-        if (!product || !op || target.length < 6) return;
+        if (!product || !op || !targetReady(target)) return;
 
         if (typeof window.openMarketplaceCheckout !== "function") {
             if (els.ctaNote) els.ctaNote.textContent = "Halaman pembayaran belum siap. Muat ulang halaman ini.";
