@@ -472,6 +472,7 @@
                         : "Katalog siap";
                 }
                 renderTabs();
+                syncTargetMeta();
                 loadOperators();
             })
             .catch(function () {

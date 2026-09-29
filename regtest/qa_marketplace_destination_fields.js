@@ -55,6 +55,12 @@ const server = http.createServer((req, res) => {
             console.log('CASE ' + c.category);
             await page.evaluate(cat => document.querySelector('.mkt-buy__tab[data-cat="' + cat + '"]').click(), c.category);
             await page.waitForFunction(name => document.querySelector('.mkt-choice__name')?.textContent === name, {}, c.operator);
+            if (c.category === 'PLN') {
+                await page.reload({ waitUntil: 'domcontentloaded' });
+                await page.waitForFunction(() => document.querySelector('#mktBuyCategory')?.value === 'PLN');
+                assert.strictEqual(await page.$eval('#mktBuyTargetLabel', el => el.textContent.trim()), 'ID Pelanggan PLN', 'PLN label remains specific after route reload');
+                await page.waitForFunction(name => document.querySelector('.mkt-choice__name')?.textContent === name, {}, c.operator);
+            }
             await page.click('.mkt-choice');
             await page.waitForSelector('.mkt-denom');
             await page.click('.mkt-denom');
