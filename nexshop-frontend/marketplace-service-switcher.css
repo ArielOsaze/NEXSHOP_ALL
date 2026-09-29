@@ -1,6 +1,50 @@
 /* Marketplace mobile switcher: existing brand tokens, existing catalogue routes. */
+/* Hallmark · component: layanan picker · genre: editorial · theme: NexShop
+ * states: default · hover · focus · active · disabled · loading · error · success
+ * contrast: existing NexShop tokens
+ */
 .marketplace-page .mkt-buy__tabs,
 .marketplace-page #mktRail { display: none; }
+/* Category pages buy through the top form; search and operator-detail pages keep their results. */
+html[data-nexshop-route="marketplace-category"]:not(.mkt-category-search) #mktServicesSection { display: none; }
+html[data-nexshop-route="marketplace-category"] .mkt-columns:has(#marketplaceDetail.hidden) #mktSecondarySections { margin-top: 0; }
+html[data-nexshop-route="marketplace-category"] .mkt-columns:has(#marketplaceDetail.hidden) { margin-top: 0; }
+.marketplace-page .mkt-buy__category-select.is-enhanced { display: none; }
+.marketplace-page .mkt-service-picker { position: relative; margin-bottom: var(--nx-space-lg); }
+.marketplace-page .mkt-service-picker__trigger {
+    width: 100%; min-height: 3rem; padding: .7rem .85rem; display: flex; align-items: center;
+    justify-content: space-between; gap: .75rem; cursor: pointer; text-align: left;
+    border: 1px solid var(--nx-rule-now); border-radius: var(--nx-radius-sm);
+    background: var(--nx-paper-raised); color: var(--nx-ink-now); font: inherit; font-weight: 700;
+}
+.marketplace-page .mkt-service-picker__trigger::after {
+    content: ""; width: .55rem; height: .55rem; flex: none;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); margin: -.3rem .2rem 0 0;
+}
+.marketplace-page .mkt-service-picker__trigger[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: .3rem; }
+.marketplace-page .mkt-service-picker__trigger:hover,
+.marketplace-page .mkt-service-picker__trigger[aria-expanded="true"] { border-color: var(--nx-accent); }
+.marketplace-page .mkt-service-picker__trigger:active { transform: translateY(1px); }
+.marketplace-page .mkt-service-picker__trigger:focus-visible,
+.marketplace-page .mkt-service-picker__option:focus-visible { outline: 3px solid var(--nx-accent); outline-offset: 2px; }
+.marketplace-page .mkt-service-picker__menu:not([hidden]) {
+    position: absolute; z-index: 50; top: calc(100% + .35rem); left: 0; right: 0;
+    max-height: min(21rem, 55vh); overflow-y: auto; padding: .4rem;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem;
+    border: 1px solid var(--nx-rule-now); border-radius: var(--nx-radius-sm);
+    background: var(--nx-paper-raised); box-shadow: 0 .7rem 1.5rem var(--nx-rule-now);
+}
+.marketplace-page .mkt-service-picker__option {
+    min-width: 0; min-height: 2.75rem; padding: .55rem .65rem; cursor: pointer;
+    text-align: left; border: 1px solid var(--nx-rule-now); border-radius: var(--nx-radius-sm);
+    background: var(--nx-paper-raised); color: var(--nx-ink-now); font: inherit;
+}
+.marketplace-page .mkt-service-picker__option:hover { border-color: var(--nx-accent); color: var(--nx-ink-now); background: var(--nx-tint-now); }
+.marketplace-page .mkt-service-picker__option[aria-current="true"] { border-color: var(--nx-accent); background: var(--nx-accent); color: var(--nx-accent-ink); }
+@media (max-width: 22rem) {
+    .marketplace-page .mkt-service-picker__menu:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}
 .marketplace-page .mkt-buy__category-label { display: block; margin-bottom: .4rem; font-weight: 700; }
 .marketplace-page .mkt-buy__category-select {
     display: block;

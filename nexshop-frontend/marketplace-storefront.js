@@ -144,6 +144,52 @@
         els.tabs.classList.toggle("is-overflowing", overflowing);
     }
 
+    function syncServicePicker() {
+        if (!els.categorySelect) return;
+        var picker = document.getElementById("mktServicePicker");
+        if (!picker) {
+            picker = document.createElement("div");
+            picker.id = "mktServicePicker";
+            picker.className = "mkt-service-picker";
+            picker.innerHTML = '<button type="button" id="mktServiceTrigger" class="mkt-service-picker__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mktServiceChoices"></button>'
+                + '<div id="mktServiceChoices" class="mkt-service-picker__menu" hidden></div>';
+            els.categorySelect.after(picker);
+            els.categorySelect.classList.add("is-enhanced");
+            var trigger = picker.querySelector("#mktServiceTrigger");
+            var menu = picker.querySelector("#mktServiceChoices");
+            function close() { menu.hidden = true; trigger.setAttribute("aria-expanded", "false"); }
+            trigger.addEventListener("click", function () {
+                menu.hidden = !menu.hidden;
+                trigger.setAttribute("aria-expanded", String(!menu.hidden));
+                if (!menu.hidden) menu.querySelector('[aria-current="true"]')?.focus();
+            });
+            menu.addEventListener("click", function (event) {
+                var option = event.target.closest("button[data-cat]");
+                if (!option) return;
+                els.categorySelect.value = option.dataset.cat;
+                els.categorySelect.dispatchEvent(new Event("change", { bubbles: true }));
+                close();
+                trigger.focus();
+            });
+            picker.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && !menu.hidden) { event.preventDefault(); close(); trigger.focus(); }
+            });
+            document.addEventListener("click", function (event) { if (!picker.contains(event.target)) close(); });
+        }
+        var trigger = picker.querySelector("#mktServiceTrigger");
+        trigger.textContent = state.activeCategory || "Pilih layanan";
+        var menu = picker.querySelector("#mktServiceChoices");
+        menu.replaceChildren(...state.categories.map(function (cat) {
+            var option = document.createElement("button");
+            option.type = "button";
+            option.className = "mkt-service-picker__option";
+            option.dataset.cat = cat.name;
+            option.textContent = cat.name;
+            option.setAttribute("aria-current", String(cat.name === state.activeCategory));
+            return option;
+        }));
+    }
+
     function renderTabs() {
         if (!els.tabs) return;
         var items = state.categories;
@@ -181,6 +227,7 @@
                 return option;
             }));
             els.categorySelect.value = state.activeCategory;
+            syncServicePicker();
         }
 
         // Tandai kalau strip tab benar-benar meluber, supaya petunjuk geser

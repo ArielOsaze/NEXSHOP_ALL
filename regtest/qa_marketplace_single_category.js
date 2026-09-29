@@ -46,14 +46,16 @@ const server = http.createServer((req, res) => {
                 request.continue();
             });
             await page.goto('http://localhost:3000/marketplace', { waitUntil: 'domcontentloaded' });
-            await page.waitForFunction(() => document.querySelectorAll('#mktBuyCategory option').length >= 9, { timeout: 10000 }).catch(async error => { console.log('LOAD DIAGNOSTIC', await page.evaluate(() => ({ title: document.title, status: document.querySelector('#mktBuyStatus')?.textContent, options: document.querySelectorAll('#mktBuyCategory option').length, scripts: [...document.scripts].map(s => s.src).filter(Boolean).slice(-5) })), errors, hits.slice(-10)); throw error; });
+            await page.waitForFunction(() => document.querySelectorAll('#mktBuyCategory option').length >= 9 && document.documentElement.classList.contains('mkt-launcher'), { timeout: 10000 }).catch(async error => { console.log('LOAD DIAGNOSTIC', await page.evaluate(() => ({ title: document.title, status: document.querySelector('#mktBuyStatus')?.textContent, options: document.querySelectorAll('#mktBuyCategory option').length, scripts: [...document.scripts].map(s => s.src).filter(Boolean).slice(-5) })), errors, hits.slice(-10)); throw error; });
             await page.evaluate(() => document.querySelector("[data-cookie-choice='essential']")?.click());
             const initial = await page.evaluate(() => {
                 const visible = el => !!el && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0;
                 return {
                     width: innerWidth,
+                    route: document.documentElement.dataset.nexshopRoute,
+                    launcher: document.documentElement.className,
                     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-                    chooser: visible(document.querySelector('#mktBuyCategory')),
+                    chooser: visible(document.querySelector('#mktServiceTrigger')),
                     rail: visible(document.querySelector('#mktRail')),
                     tabs: visible(document.querySelector('#mktBuyTabs')),
                     options: [...document.querySelectorAll('#mktBuyCategory option')].map(el => el.value),
@@ -67,12 +69,23 @@ const server = http.createServer((req, res) => {
             assert.equal(initial.chooser, true, 'top category chooser visible');
             assert.equal(initial.rail, false, 'bottom Layanan grid removed');
             assert.equal(initial.tabs, false, 'no duplicate/horizontal tabs');
+            assert.equal(await page.$eval('#mktServicesSection', el => getComputedStyle(el).display), 'none', 'duplicate bottom provider catalog hidden on default page');
+            assert.equal(await page.$eval('#mktBuyCategory', el => getComputedStyle(el).display), 'none', 'native select visually replaced');
+            assert.equal(await page.$eval('#mktServiceTrigger', el => getComputedStyle(el).display), 'flex', 'branded category trigger visible');
+            await page.click('#mktServiceTrigger');
+            assert.equal(await page.$eval('#mktServiceChoices', el => el.hidden), false, 'custom menu opens');
+            assert.equal(await page.$$eval('#mktServiceChoices button', nodes => nodes.length), categories.length, 'all categories available in custom menu');
+            await page.screenshot({ path: path.join(artifacts, `menu-open-${width}.png`), fullPage: false });
+            await page.keyboard.press('Escape');
+            assert.equal(await page.$eval('#mktServiceChoices', el => el.hidden), true, 'Escape closes menu');
             for (const name of categories) assert.ok(initial.options.includes(name), `${name} reachable`);
             for (const name of categories) {
                 await page.goto('http://localhost:3000/marketplace', { waitUntil: 'domcontentloaded' });
                 await page.waitForFunction(() => document.querySelectorAll('#mktBuyCategory option').length >= 9);
-                await page.select('#mktBuyCategory', name);
+                await page.click('#mktServiceTrigger');
+                await page.evaluate(category => [...document.querySelectorAll('#mktServiceChoices button')].find(el => el.dataset.cat === category).click(), name);
                 await page.waitForFunction(expected => location.pathname === '/marketplace/' + expected.toLowerCase().replace(/[^a-z0-9]+/g, '-') && document.querySelector('#marketGrid')?.textContent.includes(`${expected} Provider`) && document.querySelector('#mktBuyCategory')?.value === expected, { timeout: 15000 }, name).catch(async error => { console.log('CATEGORY DIAGNOSTIC', name, await page.evaluate(() => ({ path: location.pathname, select: document.querySelector('#mktBuyCategory')?.value, grid: document.querySelector('#marketGrid')?.textContent.slice(0, 300) })), hits.slice(-10), errors); throw error; });
+                assert.equal(await page.$eval('#mktServicesSection', el => getComputedStyle(el).display), 'none', `${name} duplicate catalog hidden`);
                 assert.ok(hits.some(hit => hit.path.endsWith('/catalog/operators') && hit.category === name), `${name} catalog API filtered`);
                 const state = await page.evaluate(() => ({ category: document.querySelector('#mktBuyCategory').value, grid: document.querySelector('#marketGrid').textContent, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
                 assert.ok(state.grid.includes(`${name} Provider`), `${name} correct provider`);
@@ -80,6 +93,10 @@ const server = http.createServer((req, res) => {
                 assert.ok(state.overflow <= 0, `${name} no horizontal overflow`);
                 console.log(width, name, state.category, state.grid.trim().slice(0, 100));
             }
+            await page.goto('http://localhost:3000/marketplace/pln', { waitUntil: 'domcontentloaded' });
+            await page.waitForFunction(() => document.documentElement.dataset.nexshopRoute === 'marketplace-category' && document.querySelector('#marketGrid')?.textContent.includes('PLN Provider'));
+            await page.$eval('#mktSearchInput', el => { el.value = 'PLN'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+            await page.waitForFunction(() => getComputedStyle(document.querySelector('#mktServicesSection')).display !== 'none', { timeout: 3000 });
             assert.deepEqual(errors, [], 'no browser errors');
             await page.screenshot({ path: path.join(artifacts, `after-${width}.png`), fullPage: true });
             await page.close();

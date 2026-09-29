@@ -948,6 +948,7 @@
             const launcher = isLauncherMode();
             const root = document.documentElement;
             root.classList.toggle("mkt-launcher", launcher);
+            root.classList.toggle("mkt-category-search", Boolean(searchQuery.trim()));
 
             // Judul etalase menyesuaikan konteks yang sedang dibuka.
             const title = document.getElementById("mktServicesTitle");
