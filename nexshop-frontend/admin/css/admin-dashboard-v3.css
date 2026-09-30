@@ -1,0 +1,79 @@
+/* Hallmark · macrostructure: Workbench · tone: utilitarian · anchor hue: NexShop teal
+ * Pre-emit critique: P4 H4 E4 S4 R4 V4. Existing palette and brand logo preserved.
+ * Scope: overview only. Existing views, controls, IDs and access rules untouched.
+ */
+#view-dashboard {
+  --dash-paper: var(--bg-panel);
+  --dash-ink: var(--text);
+  --dash-muted: var(--text-muted);
+  --dash-edge: var(--line);
+  --dash-accent: var(--accent);
+  --dash-tint: var(--bg-panel-2);
+  --dash-gap: 18px;
+}
+#view-dashboard .dashboard-heading { display:grid !important; grid-template-columns:minmax(0,1fr) auto; align-items:end !important; gap:20px; margin-bottom:24px !important; padding:8px 0 20px; border-bottom:1px solid var(--dash-edge); }
+#view-dashboard .dashboard-heading h2 { font-size:clamp(26px,2.5vw,36px); font-weight:750; line-height:1.12; letter-spacing:-.04em; margin:0 0 8px; }
+#view-dashboard .dashboard-heading p { max-width:50ch; font-size:14px; line-height:1.5; }
+#view-dashboard .dashboard-quick-actions { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:8px; margin:0; }
+#view-dashboard .dashboard-quick-actions .btn { min-height:42px; padding:9px 12px; white-space:nowrap; }
+#view-dashboard .dashboard-command { margin-bottom:var(--dash-gap); }
+#view-dashboard .admin-workbench { margin:0; padding:0; display:grid; grid-template-columns:minmax(210px,.38fr) minmax(0,1fr); gap:0; background:var(--dash-paper); border:1px solid var(--dash-edge); border-radius:14px; overflow:hidden; box-shadow:var(--ad-shadow); }
+#view-dashboard .admin-workbench-intro { padding:26px; background:var(--dash-tint); border-right:1px solid var(--dash-edge); border-bottom:0; }
+#view-dashboard .admin-workbench-intro .admin-eyebrow { display:block; font-size:11px; letter-spacing:.09em; }
+#view-dashboard .admin-workbench h3 { font-size:clamp(24px,2vw,29px); line-height:1.12; letter-spacing:-.035em; margin:16px 0 12px; }
+#view-dashboard .admin-workbench-intro p { font-size:14px; }
+#view-dashboard .admin-task-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; }
+#view-dashboard .admin-task-links button { min-width:0; min-height:174px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; text-align:left; gap:16px; padding:24px 20px; border:0; border-right:1px solid var(--dash-edge); color:var(--dash-ink); background:transparent; cursor:pointer; transition:background 140ms ease-out,transform 140ms ease-out; }
+#view-dashboard .admin-task-links button:last-child { border-right:0; }
+#view-dashboard .admin-task-links button:hover { background:var(--dash-tint); }
+#view-dashboard .admin-task-links button:active { transform:translateY(1px); }
+#view-dashboard .admin-task-links button:focus-visible { outline:3px solid var(--dash-accent); outline-offset:-4px; }
+#view-dashboard .admin-task-links button > i:first-child { font-size:22px; color:var(--dash-accent); }
+#view-dashboard .admin-task-links button span { font-size:15px; font-weight:700; line-height:1.35; }
+#view-dashboard .admin-task-links button small { display:block; font-size:12.5px; line-height:1.5; font-weight:400; color:var(--dash-muted); margin-top:7px; }
+#view-dashboard .admin-task-links button > i:last-child { margin-top:auto; margin-left:0; color:var(--dash-accent); }
+#view-dashboard .dashboard-information { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,.88fr); gap:var(--dash-gap); align-items:stretch; }
+#view-dashboard .dashboard-activity,#view-dashboard .dashboard-snapshot { min-width:0; margin:0; background:var(--dash-paper); border:1px solid var(--dash-edge); border-radius:12px; box-shadow:none !important; overflow:hidden; }
+#view-dashboard .dashboard-activity .card-header { min-height:72px; padding:17px 20px; background:var(--dash-paper); border-bottom:1px solid var(--dash-edge); }
+#view-dashboard .dashboard-activity .card-header h3,#view-dashboard .dashboard-snapshot h3 { font-size:18px; font-weight:700; margin:4px 0 0; }
+#view-dashboard .dashboard-activity .card-header .btn { min-height:38px; white-space:nowrap; }
+#view-dashboard .dashboard-activity .card-body { padding:8px 20px; }
+#view-dashboard .dashboard-activity #activityFeed { max-height:410px; overflow-y:auto; }
+#view-dashboard .dashboard-snapshot { padding:16px 18px 18px; }
+#view-dashboard .admin-section-caption { margin:0 0 14px; }
+#view-dashboard .admin-section-caption p { margin-top:5px; line-height:1.4; }
+#view-dashboard .dashboard-metrics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:0 !important; }
+#view-dashboard .dashboard-metrics-grid > .card,#view-dashboard .dashboard-metrics-grid > .card:nth-child(n+4) { grid-column:auto; min-width:0; margin:0; background:var(--dash-tint); border:1px solid var(--dash-edge); border-radius:8px; box-shadow:none !important; }
+#view-dashboard .dashboard-metrics-grid > .card:first-child { grid-column:1/-1; background:var(--dash-paper); border-left:3px solid var(--dash-accent); }
+#view-dashboard .dashboard-metric-card { min-height:79px; padding:12px 14px; }
+#view-dashboard .dashboard-metric-card small { min-height:0; font-size:12px; line-height:1.35; font-weight:600; color:var(--dash-muted); }
+#view-dashboard .dashboard-metric-card h2 { font-size:24px; line-height:1.2; margin:6px 0 0; font-variant-numeric:tabular-nums; color:var(--dash-ink); }
+#view-dashboard .dashboard-metrics-grid > .card:first-child h2 { font-size:34px; }
+#view-dashboard .dashboard-utilities-heading { margin:30px 0 14px; padding-top:20px; border-top:1px solid var(--dash-edge); }
+#view-dashboard .dashboard-utilities-heading h3 { font-size:19px; }
+@media(max-width:1200px) {
+ #view-dashboard .dashboard-heading { grid-template-columns:minmax(0,1fr); }
+ #view-dashboard .dashboard-quick-actions { justify-content:flex-start; }
+ #view-dashboard .admin-workbench { grid-template-columns:minmax(0,1fr); }
+ #view-dashboard .admin-workbench-intro { border-right:0; border-bottom:1px solid var(--dash-edge); padding:18px 22px; }
+ #view-dashboard .admin-workbench h3 { margin:6px 0; }
+}
+@media(max-width:900px) { #view-dashboard .dashboard-information { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:600px) {
+ #view-dashboard .dashboard-heading { gap:14px; padding-top:0; }
+ #view-dashboard .dashboard-quick-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ #view-dashboard .dashboard-quick-actions .btn { width:100%; min-width:0; font-size:11px; padding:8px 6px; white-space:nowrap; text-align:left; }
+ #view-dashboard .admin-workbench-intro { padding:18px; }
+ #view-dashboard .admin-task-links { grid-template-columns:minmax(0,1fr); }
+ #view-dashboard .admin-task-links button { min-height:0; display:grid; grid-template-columns:28px minmax(0,1fr) 16px; align-items:center; gap:11px; padding:14px 17px; border-right:0; border-bottom:1px solid var(--dash-edge); }
+ #view-dashboard .admin-task-links button > i:last-child { margin:0; }
+ #view-dashboard .admin-task-links button small { margin-top:3px; }
+ #view-dashboard .dashboard-activity .card-header { flex-wrap:wrap; gap:8px; }
+}
+@media(max-width:359px) {
+ #view-dashboard .dashboard-quick-actions { grid-template-columns:minmax(0,1fr); }
+ #view-dashboard .dashboard-quick-actions .btn { font-size:12px; padding:8px 12px; }
+ #view-dashboard .ai-advisor-card .card-body > .d-flex { flex-wrap:wrap; gap:10px; }
+ #view-dashboard .ai-advisor-card .card-body > .d-flex > .btn { max-width:100%; white-space:normal; }
+}
+@media(prefers-reduced-motion:reduce) { #view-dashboard .admin-task-links button { transition:none; } }

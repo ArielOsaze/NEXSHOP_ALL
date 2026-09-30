@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/style.css?v=20260919-marketplace-promo-2">
 <link rel="stylesheet" href="css/admin-redesign.css?v=20260927-sidebar-products-1">
 <link rel="stylesheet" href="css/admin-workspace-v2.css?v=20260927-contrast-type-3">
+<link rel="stylesheet" href="css/admin-dashboard-v3.css?v=20260930-command-1">
 <script src="../theme-init.js?v=20260927-admin-workbench-2"></script>
 <script defer src="/clean-url.js?v=20260828-admin-loop-1"></script>
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
@@ -198,11 +199,7 @@
         </div>
     </div>
 
-    <div class="dashboard-operations">
-        <div class="card shadow-sm dashboard-activity">
-            <div class="card-header d-flex justify-content-between align-items-center"><div><span class="admin-eyebrow">TRANSAKSI &amp; PERUBAHAN</span><h3 class="mb-0">Aktivitas terbaru</h3></div><button data-csp-onclick="h418593bacad755" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-clockwise"></i> Refresh</button></div>
-            <div class="card-body" id="activityFeed"><div class="text-muted text-center py-3 small">Memuat...</div></div>
-        </div>
+    <div class="dashboard-command">
     <div class="admin-workbench" aria-label="Tugas operasional">
         <div class="admin-workbench-intro"><span class="admin-eyebrow">AKSES CEPAT</span><h3>Kerjakan sekarang</h3><p>Buka pekerjaan yang ingin ditangani.</p></div>
         <div class="admin-task-links">
@@ -212,6 +209,12 @@
         </div>
     </div>
     </div>
+    <div class="dashboard-information">
+    <div class="card shadow-sm dashboard-activity">
+        <div class="card-header d-flex justify-content-between align-items-center"><div><span class="admin-eyebrow">TRANSAKSI &amp; PERUBAHAN</span><h3 class="mb-0">Aktivitas terbaru</h3></div><button data-csp-onclick="h418593bacad755" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-clockwise"></i> Muat ulang</button></div>
+        <div class="card-body" id="activityFeed"><div class="text-muted text-center py-3 small">Memuat...</div></div>
+    </div>
+    <div class="dashboard-snapshot">
     <div class="admin-section-caption"><h3>Snapshot katalog toko</h3><p>Produk toko saat ini. Untuk omzet dan transaksi, buka Statistik Penjualan.</p></div>
     <div class="dashboard-metrics-grid mb-4">
         <div class="card shadow-sm accent-card accent-violet">
@@ -251,6 +254,8 @@
     </div>
 
 
+    </div>
+    </div>
     <div class="dashboard-utilities-heading"><span class="admin-eyebrow">ALAT BANTU</span><h3>Analisis &amp; kesehatan sistem</h3><p>Gunakan saat perlu investigasi; pekerjaan harian tetap di atas.</p></div>
     <!-- Gemini AI Sales Advisor & System Health -->
     <div class="row g-3 mb-4">

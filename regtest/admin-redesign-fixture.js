@@ -32,6 +32,10 @@ function fixtureFor(url, method, role) {
         return { status: 409, body: { success: false, code: "FIXTURE_MUTATION_BLOCKED", message: `Fixture mencatat tetapi tidak menjalankan ${method} ${pathname}` } };
     }
     // Response contracts: musicController, ratingController, topupController and newsArticleController.
+    if (pathname === "/promo") return { status: 200, body: [] };
+    if (pathname === "/topup/catalog/games") return { status: 200, body: { groups: [], total: 0, page: 1, totalPages: 0 } };
+    if (pathname === "/ratings/public/testimonials") return { status: 200, body: [] };
+    if (pathname === "/music/public") return { status: 200, body: { enabled: false, tracks: [] } };
     if (pathname === "/music/admin") return { status: 200, body: { musicList: [], enabled: false } };
     if (pathname === "/topup/admin/products/history-status") return { status: 200, body: { canUndo: false, canRedo: false } };
     if (pathname === "/settings/me") return { status: 200, body: role === "staff" ? sample.staff : sample.admin };

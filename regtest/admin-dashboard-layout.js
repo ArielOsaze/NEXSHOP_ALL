@@ -17,9 +17,9 @@ const fixture = startFixtureServer({role:'admin'});
       await page.waitForFunction(() => document.querySelector('#adminGateOverlay')?.classList.contains('is-open'));
       const x = await page.evaluate(() => {
         const nav=document.querySelector('#sidebarNav');
-        const a=document.querySelector('.dashboard-activity').getBoundingClientRect(), t=document.querySelector('.admin-workbench').getBoundingClientRect(), m=document.querySelector('.dashboard-metrics-grid').getBoundingClientRect();
+        const a=document.querySelector('.dashboard-activity').getBoundingClientRect(), t=document.querySelector('.admin-workbench').getBoundingClientRect(), m=document.querySelector('.dashboard-metrics-grid').getBoundingClientRect(), s=document.querySelector('.dashboard-snapshot').getBoundingClientRect();
         const cards=[...document.querySelectorAll('.dashboard-metrics-grid > .card')].map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width}});
-        return {activity:{x:a.x,y:a.y,right:a.right},tasks:{x:t.x,y:t.y},metrics:{y:m.y,right:m.right},cards,navOverflow:nav.scrollWidth-nav.clientWidth,navClipped:[...nav.querySelectorAll(':scope > li')].some(e=>e.getBoundingClientRect().right>nav.getBoundingClientRect().right+1),overflow:document.documentElement.scrollWidth-innerWidth,feedCount:document.querySelectorAll('#activityFeed').length};
+        return {activity:{x:a.x,y:a.y,right:a.right},tasks:{x:t.x,y:t.y},metrics:{y:m.y,right:m.right},snapshot:{x:s.x,y:s.y,right:s.right},cards,navOverflow:nav.scrollWidth-nav.clientWidth,navClipped:[...nav.querySelectorAll(':scope > li')].some(e=>e.getBoundingClientRect().right>nav.getBoundingClientRect().right+1),overflow:document.documentElement.scrollWidth-innerWidth,feedCount:document.querySelectorAll('#activityFeed').length};
       });
       assert.equal(x.feedCount,1); assert(x.overflow<=1,`overflow ${width}: ${x.overflow}`);
       assert(x.navOverflow<=1 && !x.navClipped,`sidebar clips ${width}: ${x.navOverflow}`);
@@ -34,14 +34,13 @@ const fixture = startFixtureServer({role:'admin'});
       assert(expanded.hidden,'sidebar scrollbar should be visually hidden');
       await page.$eval('[data-nav-group="catalog-sales"]', el=>el.click());
       if (width<992) await page.$eval('#sidebarCloseBtn',el=>el.click());
-      assert(x.activity.y < x.metrics.y && x.tasks.y < x.metrics.y,'operations must precede catalogue stats');
+      assert(x.tasks.y < x.activity.y,'operator tasks must precede activity');
       if (width===1440) {
-        assert(Math.abs(x.activity.y-x.tasks.y)<2,'desktop operations should share a row');
-        assert(x.activity.right<x.tasks.x,'desktop activity and tasks should not overlap');
-        assert(Math.abs(x.cards[3].width-x.cards[4].width)<2,'last metric row should fill evenly');
+        assert(Math.abs(x.activity.y-x.snapshot.y)<2,'activity and snapshot should share a row');
+        assert(x.activity.right<x.snapshot.x,'desktop activity and snapshot should not overlap');
         assert(x.cards[4].right <= x.metrics.right+2,'last metric should fit grid');
       } else {
-        assert(x.activity.y<x.tasks.y,'mobile operations should stack');
+        assert(x.activity.y<x.metrics.y,'mobile activity should precede catalogue stats');
       }
       await page.screenshot({path:path.join(__dirname,'admin-redesign-artifacts',`dashboard-reworked-${width}.png`)});
       console.log(`PASS admin-dashboard-layout ${width}px`,JSON.stringify({overflow:x.overflow,activityY:x.activity.y,tasksY:x.tasks.y,metricsY:x.metrics.y}));
