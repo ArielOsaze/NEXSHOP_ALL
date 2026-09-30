@@ -77,3 +77,84 @@
  #view-dashboard .ai-advisor-card .card-body > .d-flex > .btn { max-width:100%; white-space:normal; }
 }
 @media(prefers-reduced-motion:reduce) { #view-dashboard .admin-task-links button { transition:none; } }
+
+/* Operator console · sources: Shopify Polaris Page / IndexTable and Atlassian color roles.
+   NexShop teal stays the sole action hue; red/amber/green are reserved for status.
+   Light layers and firm dividers replace decorative dark chrome and repeated tiles. */
+:root, :root[data-theme="light"] {
+  --admin-canvas:#f5f7f8;
+  --admin-rail:#ffffff;
+  --admin-rail-hover:#edf3f4;
+  --admin-rail-selected:#e4f1f1;
+  --admin-ink:#182b35;
+  --admin-subtle:#4b626b;
+  --admin-rule:#d4e0e4;
+  --admin-action:#126a76;
+  --admin-action-strong:#0c5662;
+}
+html[data-theme="dark"] {
+  --admin-canvas:#101a21;
+  --admin-rail:#1b2b35;
+  --admin-rail-hover:#263945;
+  --admin-rail-selected:#254952;
+  --admin-ink:#f0f5f6;
+  --admin-subtle:#c3d1d6;
+  --admin-rule:#45606d;
+  --admin-action:#74cdd5;
+  --admin-action-strong:#a4e1e5;
+}
+html[data-theme="light"] .app-shell > main, html[data-theme="light"] body { background:var(--admin-canvas); }
+html[data-theme="light"] .sidebar { background:var(--admin-rail); color:var(--admin-ink); border-right:1px solid var(--admin-rule); box-shadow:none; }
+html[data-theme="light"] .sidebar > .d-flex:first-child { border-color:var(--admin-rule); }
+html[data-theme="light"] .sidebar .nx-brand-name, html[data-theme="light"] .sidebar h3 { color:var(--admin-ink); }
+html[data-theme="light"] .sidebar .nx-brand-name .accent { color:var(--admin-action); }
+html[data-theme="light"] .sidebar .admin-nav-search { background:var(--admin-canvas); border-color:var(--admin-rule); color:var(--admin-subtle); }
+html[data-theme="light"] .sidebar .admin-nav-search input { color:var(--admin-ink); }
+html[data-theme="light"] .sidebar .admin-nav-search input::placeholder { color:var(--admin-subtle); }
+html[data-theme="light"] .sidebar .admin-nav-search-status { color:var(--admin-subtle); }
+html[data-theme="light"] #sidebarNav .nav-link, html[data-theme="light"] .sidebar .nav-link, html[data-theme="light"] .sidebar-section-toggle { color:var(--admin-subtle) !important; }
+html[data-theme="light"] #sidebarNav .nav-link:hover, html[data-theme="light"] #sidebarNav .nav-link:focus-visible, html[data-theme="light"] .sidebar-section-toggle:hover, html[data-theme="light"] .sidebar-nav-group.is-open > .sidebar-section-toggle { background:var(--admin-rail-hover); color:var(--admin-ink) !important; }
+html[data-theme="light"] #sidebarNav .nav-link.active, html[data-theme="light"] .sidebar .nav-link.active { background:var(--admin-rail-selected) !important; color:var(--admin-action-strong) !important; box-shadow:inset 3px 0 var(--admin-action); }
+html[data-theme="light"] #sidebarNav .sidebar-section-items { border-color:var(--admin-rule); }
+html[data-theme="light"] .sidebar-section-toggle .bi-chevron-down { color:var(--admin-subtle); }
+html[data-theme="light"] .sidebar > .btn-danger { color:var(--admin-ink); background:var(--admin-canvas); border-color:var(--admin-rule); }
+html[data-theme="light"] .sidebar > .btn-danger:hover { color:var(--admin-ink); background:var(--admin-rail-hover); }
+html[data-theme="light"] .admin-topbar { border-color:var(--admin-rule); box-shadow:none; }
+#view-dashboard .dashboard-heading { grid-template-columns:minmax(0,1fr); align-items:start !important; gap:15px; padding:0 0 18px; margin-bottom:18px !important; }
+#view-dashboard .dashboard-heading h2 { font-size:clamp(25px,2vw,31px); font-weight:700; }
+#view-dashboard .dashboard-quick-actions { justify-content:flex-start; margin:0; gap:8px; }
+#view-dashboard .dashboard-command { margin-bottom:16px; }
+#view-dashboard .admin-workbench { display:grid; grid-template-columns:minmax(0,1fr); border-radius:9px; box-shadow:none; }
+#view-dashboard .admin-workbench-intro { padding:16px 20px 8px; background:var(--dash-paper); border:0; }
+#view-dashboard .admin-workbench-intro .admin-eyebrow { display:none; }
+#view-dashboard .admin-workbench h3 { font-size:17px; margin:0; letter-spacing:-.015em; }
+#view-dashboard .admin-workbench-intro p { display:none; }
+#view-dashboard .admin-task-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:0 12px 14px; }
+#view-dashboard .admin-task-links button { display:grid; grid-template-columns:24px minmax(0,1fr) 16px; align-items:center; min-height:74px; gap:10px; padding:11px 12px; border-right:1px solid var(--dash-edge); border-bottom:0; }
+#view-dashboard .admin-task-links button:last-child { border-right:0; }
+#view-dashboard .admin-task-links button > i:first-child { font-size:18px; }
+#view-dashboard .admin-task-links button span { font-size:13px; }
+#view-dashboard .admin-task-links button small { font-size:11.5px; margin-top:3px; }
+#view-dashboard .admin-task-links button > i:last-child { margin:0; }
+#view-dashboard .dashboard-information { grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr); gap:16px; }
+#view-dashboard .dashboard-activity, #view-dashboard .dashboard-snapshot { border-radius:9px; }
+#view-dashboard .dashboard-metrics-grid > .card, #view-dashboard .dashboard-metrics-grid > .card:nth-child(n+4) { background:var(--dash-paper); border:0; border-top:1px solid var(--dash-edge); border-radius:0; }
+#view-dashboard .dashboard-metrics-grid > .card:first-child { grid-column:1/-1; background:var(--dash-paper); border-left:0; border-top:2px solid var(--dash-accent); }
+#view-dashboard .dashboard-metric-card { min-height:68px; padding:10px 7px; }
+#view-dashboard .dashboard-metric-card h2 { font-size:22px; }
+#view-dashboard .dashboard-metrics-grid > .card:first-child h2 { font-size:30px; }
+#view-dashboard .dashboard-utilities-heading { margin:25px 0 12px; }
+@media(max-width:900px) { #view-dashboard .dashboard-information { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:700px) {
+ #view-dashboard .admin-task-links { grid-template-columns:minmax(0,1fr); padding:0 12px 10px; }
+ #view-dashboard .admin-task-links button { border-right:0; border-bottom:1px solid var(--dash-edge); min-height:63px; }
+ #view-dashboard .admin-task-links button:last-child { border-bottom:0; }
+}
+@media(max-width:600px) {
+ #view-dashboard .dashboard-quick-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #view-dashboard .dashboard-quick-actions .btn { width:100%; min-width:0; font-size:11px; padding:8px 6px; white-space:nowrap; }
+}
+@media(max-width:359px) {
+ #view-dashboard .dashboard-quick-actions { grid-template-columns:minmax(0,1fr); }
+ #view-dashboard .dashboard-quick-actions .btn { font-size:12px; padding:8px 12px; }
+}
