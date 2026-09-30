@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/style.css?v=20260919-marketplace-promo-2">
 <link rel="stylesheet" href="css/admin-redesign.css?v=20260927-sidebar-products-1">
 <link rel="stylesheet" href="css/admin-workspace-v2.css?v=20260927-contrast-type-3">
-<link rel="stylesheet" href="css/admin-dashboard-v3.css?v=20260930-operator-2">
+<link rel="stylesheet" href="css/admin-dashboard-v4.css?v=20260930-workbench-1">
 <script src="../theme-init.js?v=20260927-admin-workbench-2"></script>
 <script defer src="/clean-url.js?v=20260828-admin-loop-1"></script>
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
@@ -191,21 +191,15 @@
             <h2>Ringkasan operasional</h2>
             <p class="text-muted mb-0">Kelola pesanan, periksa katalog, dan tindak lanjuti persetujuan.</p>
         </div>
-        <div class="dashboard-quick-actions">
-            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h2490f33302f64f"><i class="bi bi-plus-circle me-1"></i> Tambah Produk</button>
-            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h73a13c16e768e2"><i class="bi bi-gem me-1"></i> Topup TokoVoucher</button>
-            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h5ca2054967bf19"><i class="bi bi-megaphone me-1"></i> Buat Slide</button>
-            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="hdb0850b6f1f4c1"><i class="bi bi-ticket-perforated me-1"></i> Buat Kode Promo</button>
-        </div>
     </div>
 
     <div class="dashboard-command">
     <div class="admin-workbench" aria-label="Tugas operasional">
-        <div class="admin-workbench-intro"><span class="admin-eyebrow">AKSES CEPAT</span><h3>Kerjakan sekarang</h3><p>Buka pekerjaan yang ingin ditangani.</p></div>
+        <div class="admin-workbench-intro"><h3>Area kerja</h3><p>Pilih antrean untuk ditangani</p></div>
         <div class="admin-task-links">
-            <button type="button" data-admin-task="orders"><i class="bi bi-receipt" aria-hidden="true"></i><span>Periksa pesanan<small>Status, detail, dan riwayat transaksi</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-            <button type="button" data-admin-task="topup"><i class="bi bi-gem" aria-hidden="true"></i><span>Kelola katalog topup<small>Produk, harga, sinkronisasi, dan pesanan topup</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-            <button type="button" data-admin-task="approvals"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Tinjau approval<small>Pengajuan perubahan dari staff</small></span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <button type="button" data-admin-task="orders"><span class="task-index">01</span><span>Pesanan<small>Periksa status dan detail transaksi</small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+            <button type="button" data-admin-task="approvals"><span class="task-index">02</span><span>Persetujuan<small>Tinjau pengajuan perubahan staff</small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+            <button type="button" data-admin-task="topup"><span class="task-index">03</span><span>Katalog topup<small>Produk, harga, dan sinkronisasi</small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
         </div>
     </div>
     </div>
@@ -215,7 +209,7 @@
         <div class="card-body" id="activityFeed"><div class="text-muted text-center py-3 small">Memuat...</div></div>
     </div>
     <div class="dashboard-snapshot">
-    <div class="admin-section-caption"><h3>Snapshot katalog toko</h3><p>Produk toko saat ini. Untuk omzet dan transaksi, buka Statistik Penjualan.</p></div>
+    <div class="admin-section-caption"><h3>Katalog toko</h3><p>Stok tampilan produk toko. Nilai katalog bukan omzet.</p></div>
     <div class="dashboard-metrics-grid mb-4">
         <div class="card shadow-sm accent-card accent-violet">
             <div class="card-body dashboard-metric-card">
@@ -245,16 +239,19 @@
             </div>
         </div>
 
-        <div class="card shadow-sm accent-card accent-violet">
-            <div class="card-body dashboard-metric-card">
-                <small>Notifikasi Belum Dibaca</small>
-                <h2 id="dashboardUnreadNotif">0</h2>
-            </div>
-        </div>
+
     </div>
 
 
     </div>
+    <div class="dashboard-secondary">
+        <div class="dashboard-notice"><span>Notifikasi belum dibaca</span><strong id="dashboardUnreadNotif">0</strong></div>
+        <div class="dashboard-create"><h3>Buat baru</h3><div class="dashboard-quick-actions">
+            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h2490f33302f64f"><i class="bi bi-plus-circle me-1"></i> Tambah Produk</button>
+            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h73a13c16e768e2"><i class="bi bi-gem me-1"></i> Topup TokoVoucher</button>
+            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h5ca2054967bf19"><i class="bi bi-megaphone me-1"></i> Buat Slide</button>
+            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="hdb0850b6f1f4c1"><i class="bi bi-ticket-perforated me-1"></i> Buat Kode Promo</button>
+        </div></div>
     </div>
     <div class="dashboard-utilities-heading"><span class="admin-eyebrow">ALAT BANTU</span><h3>Analisis &amp; kesehatan sistem</h3><p>Gunakan saat perlu investigasi; pekerjaan harian tetap di atas.</p></div>
     <!-- Gemini AI Sales Advisor & System Health -->
