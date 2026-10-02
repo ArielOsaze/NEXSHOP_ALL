@@ -10,9 +10,29 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
 <link rel="stylesheet" href="/fonts/google-fonts.css">
 <link rel="stylesheet" href="css/style.css?v=20260919-marketplace-promo-2">
-<link rel="stylesheet" href="css/admin-redesign.css?v=20260927-sidebar-products-1">
-<link rel="stylesheet" href="css/admin-workspace-v2.css?v=20260927-contrast-type-3">
-<link rel="stylesheet" href="css/admin-dashboard-v4.css?v=20260930-workbench-1">
+<!-- ───────────────────────────────────────────────────────────────────
+     SATU LAPIS DESAIN UNTUK DASHBOARD ADMIN.
+
+     Sebelumnya di baris ini ada TIGA berkas yang saling menimpa
+     (admin-redesign.css, admin-workspace-v2.css, admin-dashboard-v4.css)
+     plus admin/css/style.css di atasnya — empat skala warna, radius, dan
+     lebar sidebar yang berbeda-beda, bertumpuk jadi satu halaman.
+
+     Yang benar-benar dirender sebelum perbaikan (diukur dengan
+     getComputedStyle, bukan dikira): sidebar 248px padahal <main> diberi
+     offset 260px, --accent #74cdd5 sementara --accent-solid #176d78,
+     radius kartu 0px / panel 6px / tombol 8px, dan empat kartu metrik
+     yang border-left-nya identik walau kelasnya berbeda warna.
+
+     admin-cockpit.css menetapkan SATU skala untuk semua itu. Ia di-load
+     terakhir supaya menang, dan tetap memakai nama token lama
+     (--bg-void, --accent, dst.) sehingga berkas lain dan dashboard.js
+     tidak perlu diubah.
+
+     Berkas lama sengaja TIDAK dihapus: qa-workspace-live.js memverifikasi
+     admin-redesign.css terhadap produksi. Kalau nanti berkas itu dihapus,
+     update test tersebut dulu. ─────────────────────────────────────── -->
+<link rel="stylesheet" href="css/admin-cockpit.css?v=20261001-cockpit-1">
 <script src="../theme-init.js?v=20260927-admin-workbench-2"></script>
 <script defer src="/clean-url.js?v=20260828-admin-loop-1"></script>
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
@@ -72,61 +92,61 @@
     <p id="adminNavSearchStatus" class="admin-nav-search-status" role="status" aria-live="polite"></p>
     <ul class="nav flex-column" id="sidebarNav" aria-label="Menu administrasi">
         <li class="nav-item sidebar-dashboard-item">
-            <a class="nav-link sidebar-dashboard-link active" href="#" data-view="dashboard"><i class="bi bi-grid-1x2-fill me-2"></i><span>Dashboard</span></a>
+            <a class="nav-link sidebar-dashboard-link active" href="#" data-view="dashboard"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 3h5.5v5.5H3zM11.5 3H17v5.5h-5.5zM3 11.5h5.5V17H3zM11.5 11.5H17V17h-5.5z"/></svg><span>Dashboard</span></a>
         </li>
 
         <li class="sidebar-nav-group" data-nav-group-wrap="overview">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="overview" aria-expanded="false"><span><i class="bi bi-bar-chart-line me-2"></i>Laporan</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="overview" aria-expanded="false"><span><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 16h2.5V9H3zM8.75 16h2.5V4h-2.5zM14.5 16H17v-5h-2.5z"/></svg>Laporan</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="overview">
-                <div class="nav-item"><a class="nav-link" href="#" data-view="stats"><i class="bi bi-graph-up me-2"></i>Statistik Penjualan</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="topSpenders"><i class="bi bi-trophy me-2"></i>Pelanggan Teratas</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="stats"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 15.5 8 9l3.5 3.5L17.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Statistik Penjualan</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="topSpenders"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.25 3h7.5v3.75a3.75 3.75 0 0 1-7.5 0z"/><path d="M6.25 4.25h-2.5v1.5a2.5 2.5 0 0 0 2.5 2.5M13.75 4.25h2.5v1.5a2.5 2.5 0 0 1-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.25 10.5h1.5v3h-1.5z"/><path d="M5.5 17.5h9l-.9-4h-7.2z"/></svg>Pelanggan Teratas</a></div>
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="orders">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="orders" aria-expanded="false"><span><i class="bi bi-cart me-2"></i>Pesanan</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="orders" aria-expanded="false"><span><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 3.5h2l2.2 9.2h8.1l2-6.7H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="16" r="1.4"/><circle cx="14.5" cy="16" r="1.4"/></svg>Pesanan</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="orders">
-                <div class="nav-item"><a class="nav-link" href="#" data-view="orders"><i class="bi bi-cart me-2"></i>Semua Pesanan</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="orders"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 2.5h10v15l-2.5-1.6L10 17.5l-2.5-1.6L5 17.5z"/><path d="M7.75 7.25h4.5M7.75 10.5h4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Semua Pesanan</a></div>
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="catalog-sales">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="catalog-sales" aria-expanded="false"><span><i class="bi bi-box-seam me-2"></i>Katalog &amp; Penjualan</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="catalog-sales" aria-expanded="false"><span><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 17 6.25v7.5L10 17.5 3 13.75v-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 6.25 10 10l7-3.75M10 10v7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Katalog &amp; Penjualan</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="catalog-sales">
-                <div class="nav-item"><a class="nav-link" href="#" data-view="topup"><i class="bi bi-gem me-2"></i>Produk Topup</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="products"><i class="bi bi-box-seam me-2"></i>Produk Toko</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="promo"><i class="bi bi-megaphone me-2"></i>Promo &amp; Banner</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="promocodes"><i class="bi bi-ticket-perforated me-2"></i>Kode Promo</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="marketplacepromo"><i class="bi bi-tags me-2"></i>Promo Marketplace</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="ratings"><i class="bi bi-star me-2"></i>Rating &amp; Testimoni</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="topup"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2 12.4 7.6 18 10l-5.6 2.4L10 18 7.6 12.4 2 10l5.6-2.4z"/></svg>Produk Topup</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="products"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 8.25v5.5M13.5 8.25v5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Produk Toko</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="promo"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 8.5v3l2 .75V16h2.5v-3.4l3 .9 6.5-2.5v-6L10.5 7.5 3 8.5z"/></svg>Promo &amp; Banner</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="promocodes"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 7.5V5h15v2.5a2.5 2.5 0 0 0 0 5V15h-15v-2.5a2.5 2.5 0 0 0 0-5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 5v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg>Kode Promo</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="marketplacepromo"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5H17v7.5l-7 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="13.75" cy="6.25" r="1.25"/></svg>Promo Marketplace</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="ratings"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 2.5 2.35 4.9 5.15.7-3.75 3.6.95 5.3L10 14.5l-4.7 2.5.95-5.3L2.5 8.1l5.15-.7z"/></svg>Rating &amp; Testimoni</a></div>
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="customers-partners">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="customers-partners" aria-expanded="false"><span><i class="bi bi-people me-2"></i>Pelanggan &amp; Mitra</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="customers-partners" aria-expanded="false"><span><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="7.5" cy="7" r="3"/><path d="M2.5 17c0-2.8 2.25-5 5-5s5 2.2 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13.5 4.5a3 3 0 0 1 0 5.6M14.5 12.4c1.9.5 3.25 2.2 3.25 4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Pelanggan &amp; Mitra</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="customers-partners">
-                <div class="nav-item"><a class="nav-link" href="#" data-view="users"><i class="bi bi-people me-2"></i>Pengguna</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="reseller"><i class="bi bi-people-fill me-2"></i>Reseller</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="users"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="6.5" r="3.25"/><path d="M3.5 17.5c0-3.4 2.9-6 6.5-6s6.5 2.6 6.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Pengguna</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="reseller"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 6.5h15v10h-15z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 9.5h15M6 6.5V4.25A1.75 1.75 0 0 1 7.75 2.5h4.5A1.75 1.75 0 0 1 14 4.25V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Reseller</a></div>
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="content-automation">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="content-automation" aria-expanded="false"><span><i class="bi bi-pen-fill me-2"></i>Konten &amp; Otomasi</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="content-automation" aria-expanded="false"><span><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 2.5h8l4 4v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2.5v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 11h6M7 14h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Konten &amp; Otomasi</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="content-automation">
-                <div class="nav-item"><a class="nav-link" href="#" data-view="editorial"><i class="bi bi-pen-fill me-2"></i>NexShop News</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="aimgmt"><i class="bi bi-robot me-2"></i>AI Management</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="musicplayer"><i class="bi bi-music-note-beamed me-2"></i>Music Player</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="editorial"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M13.5 2.5 17.5 6.5 7 17H3v-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 4.5 15.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>NexShop News</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="aimgmt"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="13" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.75" cy="10" r="1.35"/><circle cx="12.25" cy="10" r="1.35"/><path d="M10 2.5v3M8 17.5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>AI Management</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="musicplayer"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 14.5V4.75L16 3v9.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="5.5" cy="15" r="2.25"/><circle cx="14" cy="13.25" r="2.25"/></svg>Music Player</a></div>
             </div>
         </li>
         <li class="sidebar-nav-group" data-nav-group-wrap="settings-approval">
-            <button type="button" class="sidebar-section-toggle" data-nav-group="settings-approval" aria-expanded="false"><span><i class="bi bi-gear me-2"></i>Pengaturan &amp; Akses</span><i class="bi bi-chevron-down"></i></button>
+            <button type="button" class="sidebar-section-toggle" data-nav-group="settings-approval" aria-expanded="false"><span><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.75" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Pengaturan &amp; Akses</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="settings-approval">
-                <div class="nav-item"><a class="nav-link" href="#" data-view="settings"><i class="bi bi-gear me-2"></i>Pengaturan Toko</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="loginActivity"><i class="bi bi-shield-lock me-2"></i>Aktivitas Login</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="waApi"><i class="bi bi-whatsapp me-2"></i>WhatsApp API</a></div>
-                <div class="nav-item"><a class="nav-link" href="#" data-view="approvals"><i class="bi bi-shield-check me-2"></i>Approval Staff <span class="badge rounded-pill text-bg-danger ms-auto d-none" id="approvalNavCount">0</span></a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="settings"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="7" cy="5.5" r="1.9"/><circle cx="13" cy="10" r="1.9"/><circle cx="8.5" cy="14.5" r="1.9"/></svg>Pengaturan Toko</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="loginActivity"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 16.5 5v5c0 3.6-2.7 6.6-6.5 7.5C6.2 16.6 3.5 13.6 3.5 10V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 10 9.4 12l3.3-3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Aktivitas Login</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="waApi"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5a7.5 7.5 0 0 0-6.4 11.4L2.5 17.5l3.7-1.05A7.5 7.5 0 1 0 10 2.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.4 7.1c.3-.6 1.1-.5 1.3 0l.5 1.2c.1.3 0 .5-.2.7l-.5.5c.5 1 1.3 1.8 2.3 2.3l.5-.5c.2-.2.4-.3.7-.2l1.2.5c.5.2.6 1 0 1.3-.7.4-1.6.5-2.5.1a7.2 7.2 0 0 1-3.2-3.2c-.4-.9-.3-1.8.1-2.5z"/></svg>WhatsApp API</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="approvals"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 16.5 5v5c0 3.6-2.7 6.6-6.5 7.5C6.2 16.6 3.5 13.6 3.5 10V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.4 9.8 9.3 11.7l3.5-3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Approval Staff <span class="badge rounded-pill text-bg-danger ms-auto d-none" id="approvalNavCount">0</span></a></div>
             </div>
         </li>
     </ul>
 
     <button data-csp-onclick="h14271c1308e277" class="btn btn-danger w-100 mt-5">
-        <i class="bi bi-box-arrow-right me-2"></i>Logout
+        <svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 6.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v12A1.5 1.5 0 0 0 4 17.5h7a1.5 1.5 0 0 0 1.5-1.5v-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 10h9.5M14 7l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Logout
     </button>
 </aside>
 
@@ -150,9 +170,14 @@
     </div>
 
     <div class="d-flex align-items-center gap-2 ms-auto">
-        <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2" data-csp-onclick="h9d976891a466d3" title="Cari & Pintasan Pintar">
-            <i class="bi bi-search"></i>
+        <button class="btn btn-sm btn-outline-secondary ad-cmdk-trigger" data-csp-onclick="h9d976891a466d3" title="Cari & Pintasan Pintar" aria-label="Cari dan pintasan pintar">
+            <i class="bi bi-search" aria-hidden="true"></i>
             <span class="d-none d-sm-inline">Cari Pintas</span>
+            <!-- Badge pintasan hanya relevan kalau ada papan tombol fisik.
+                 Di ponsel/tablet sentuh badge ini menyesatkan: pengguna
+                 mencari tombol Ctrl yang tidak ada. Disembunyikan di layar
+                 sentuh lewat media (hover: none), bukan lewat lebar layar —
+                 tablet 768px tetap sentuh walau layarnya lebar. -->
             <span class="cmd-k-badge">Ctrl + K</span>
         </button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema" aria-pressed="false">
@@ -186,56 +211,80 @@
 <!-- ===== Dashboard / Products view ===== -->
 <section id="view-dashboard" class="view-section">
 
-    <div class="dashboard-heading d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-        <div>
-            <h2>Ringkasan operasional</h2>
-            <p class="text-muted mb-0">Kelola pesanan, periksa katalog, dan tindak lanjuti persetujuan.</p>
-        </div>
+    <div class="dashboard-heading">
+        <h2>Ringkasan operasional</h2>
+        <p>Kelola pesanan, periksa katalog, dan tindak lanjuti persetujuan.</p>
     </div>
 
     <div class="dashboard-command">
     <div class="admin-workbench" aria-label="Tugas operasional">
         <div class="admin-workbench-intro"><h3>Area kerja</h3><p>Pilih antrean untuk ditangani</p></div>
         <div class="admin-task-links">
-            <button type="button" data-admin-task="orders"><span class="task-index">01</span><span>Pesanan<small>Periksa status dan detail transaksi</small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
-            <button type="button" data-admin-task="approvals"><span class="task-index">02</span><span>Persetujuan<small>Tinjau pengajuan perubahan staff</small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
-            <button type="button" data-admin-task="topup"><span class="task-index">03</span><span>Katalog topup<small>Produk, harga, dan sinkronisasi</small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+            <button type="button" data-admin-task="orders">
+                <span class="task-ico" aria-hidden="true"><svg class="nx-ico" viewBox="0 0 20 20" focusable="false"><path d="M2.5 3.5h2l2.2 9.2h8.1l2-6.7H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="16" r="1.4"/><circle cx="14.5" cy="16" r="1.4"/></svg></span>
+                <span class="task-body"><strong>Pesanan<small>Periksa status dan detail transaksi</small></strong></span>
+                <span class="task-index" aria-hidden="true">01</span>
+                <i class="bi bi-arrow-up-right task-go" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-admin-task="approvals">
+                <span class="task-ico" aria-hidden="true"><svg class="nx-ico" viewBox="0 0 20 20" focusable="false"><path d="M10 2.5 16.5 5v5c0 3.6-2.7 6.6-6.5 7.5C6.2 16.6 3.5 13.6 3.5 10V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.4 9.8 9.3 11.7l3.5-3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="task-body"><strong>Persetujuan<small>Tinjau pengajuan perubahan staff</small></strong></span>
+                <span class="task-index" aria-hidden="true">02</span>
+                <i class="bi bi-arrow-up-right task-go" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-admin-task="topup">
+                <span class="task-ico" aria-hidden="true"><svg class="nx-ico" viewBox="0 0 20 20" focusable="false"><path d="M10 2 12.4 7.6 18 10l-5.6 2.4L10 18 7.6 12.4 2 10l5.6-2.4z"/></svg></span>
+                <span class="task-body"><strong>Katalog topup<small>Produk, harga, dan sinkronisasi</small></strong></span>
+                <span class="task-index" aria-hidden="true">03</span>
+                <i class="bi bi-arrow-up-right task-go" aria-hidden="true"></i>
+            </button>
         </div>
     </div>
     </div>
     <div class="dashboard-information">
-    <div class="card shadow-sm dashboard-activity">
-        <div class="card-header d-flex justify-content-between align-items-center"><div><span class="admin-eyebrow">TRANSAKSI &amp; PERUBAHAN</span><h3 class="mb-0">Aktivitas terbaru</h3></div><button data-csp-onclick="h418593bacad755" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-clockwise"></i> Muat ulang</button></div>
-        <div class="card-body" id="activityFeed"><div class="text-muted text-center py-3 small">Memuat...</div></div>
+    <div class="card dashboard-activity">
+        <div class="card-header"><div><span class="admin-eyebrow">TRANSAKSI &amp; PERUBAHAN</span><h3> Aktivitas terbaru</h3></div><button data-csp-onclick="h418593bacad755" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Muat ulang</button></div>
+        <div class="card-body" id="activityFeed"><div class="ad-state-loading"><span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Memuat aktivitas…</div></div>
     </div>
     <div class="dashboard-snapshot">
     <div class="admin-section-caption"><h3>Katalog toko</h3><p>Stok tampilan produk toko. Nilai katalog bukan omzet.</p></div>
     <div class="dashboard-metrics-grid mb-4">
-        <div class="card shadow-sm accent-card accent-violet">
+        <div class="card accent-card accent-violet">
             <div class="card-body dashboard-metric-card">
                 <small>Total Produk</small>
                 <h2 id="totalProduk">0</h2>
+                <!-- Meter memakai data NYATA: jumlah produk aktif dari total.
+                     Bukan tren, bukan angka karangan — hanya komposisi yang
+                     memang ada di respons /api/products. -->
+                <div class="metric-meter" aria-hidden="true"><span class="metric-meter-fill" id="meterProdukAktif"></span></div>
+                <span class="metric-note" id="noteProdukAktif">—</span>
             </div>
         </div>
 
-        <div class="card shadow-sm accent-card accent-cyan">
+        <div class="card accent-card accent-cyan">
             <div class="card-body dashboard-metric-card">
                 <small>Produk Flash Sale</small>
                 <h2 id="totalFlashSale">0</h2>
+                <div class="metric-meter" aria-hidden="true"><span class="metric-meter-fill" id="meterFlash"></span></div>
+                <span class="metric-note" id="noteFlash">—</span>
             </div>
         </div>
 
-        <div class="card shadow-sm accent-card accent-cyan">
+        <div class="card accent-card accent-cyan">
             <div class="card-body dashboard-metric-card">
                 <small>Unit Terjual · Produk Toko</small>
                 <h2 id="totalSold">0</h2>
+                <div class="metric-meter" aria-hidden="true"><span class="metric-meter-fill" id="meterTerjual"></span></div>
+                <span class="metric-note" id="noteTerjual">—</span>
             </div>
         </div>
 
-        <div class="card shadow-sm accent-card accent-magenta">
+        <div class="card accent-card accent-magenta">
             <div class="card-body dashboard-metric-card">
                 <small>Total Harga Katalog</small>
                 <h2 id="totalHarga">Rp 0</h2>
+                <div class="metric-meter" aria-hidden="true"><span class="metric-meter-fill" id="meterHarga"></span></div>
+                <span class="metric-note" id="noteHarga">—</span>
             </div>
         </div>
 
@@ -247,25 +296,25 @@
     <div class="dashboard-secondary">
         <div class="dashboard-notice"><span>Notifikasi belum dibaca</span><strong id="dashboardUnreadNotif">0</strong></div>
         <div class="dashboard-create"><h3>Buat baru</h3><div class="dashboard-quick-actions">
-            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h2490f33302f64f"><i class="bi bi-plus-circle me-1"></i> Tambah Produk</button>
-            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h73a13c16e768e2"><i class="bi bi-gem me-1"></i> Topup TokoVoucher</button>
-            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h5ca2054967bf19"><i class="bi bi-megaphone me-1"></i> Buat Slide</button>
-            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="hdb0850b6f1f4c1"><i class="bi bi-ticket-perforated me-1"></i> Buat Kode Promo</button>
+            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h2490f33302f64f"><i class="bi bi-plus-circle" aria-hidden="true"></i> Tambah Produk</button>
+            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h73a13c16e768e2"><i class="bi bi-gem" aria-hidden="true"></i> Topup TokoVoucher</button>
+            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="h5ca2054967bf19"><i class="bi bi-megaphone" aria-hidden="true"></i> Buat Slide</button>
+            <button class="btn btn-outline-secondary btn-sm" data-csp-onclick="hdb0850b6f1f4c1"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> Buat Kode Promo</button>
         </div></div>
     </div>
     <div class="dashboard-utilities-heading"><span class="admin-eyebrow">ALAT BANTU</span><h3>Analisis &amp; kesehatan sistem</h3><p>Gunakan saat perlu investigasi; pekerjaan harian tetap di atas.</p></div>
     <!-- Gemini AI Sales Advisor & System Health -->
     <div class="row g-3 mb-4">
         <div class="col-12 col-lg-8">
-            <div class="card shadow-sm ai-advisor-card h-100">
+            <div class="card ai-advisor-card h-100">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-primary"><i class="bi bi-stars"></i> Gemini AI</span>
+                            <span class="badge bg-primary"><i class="bi bi-stars" aria-hidden="true"></i> Gemini AI</span>
                             <h6 class="mb-0 fw-bold">AI Sales Growth Advisor</h6>
                         </div>
                         <button class="btn btn-outline-primary btn-sm" data-csp-onclick="h6dd0b0864eb093">
-                            <i class="bi bi-arrow-clockwise"></i> Generate Insight
+                            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Generate Insight
                         </button>
                     </div>
                     <div id="aiInsightsBox" class="small text-muted" data-csp-style="s03fd3ef4d6db97">
@@ -276,10 +325,10 @@
         </div>
 
         <div class="col-12 col-lg-4">
-            <div class="card shadow-sm h-100">
+            <div class="card h-100">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h6 class="mb-0 fw-bold"><i class="bi bi-cpu me-1"></i> System Health</h6>
+                        <h6 class="mb-0 fw-bold"><i class="bi bi-cpu me-1" aria-hidden="true"></i> System Health</h6>
                         <span class="badge bg-success" id="sysStatusBadge">Online</span>
                     </div>
                     <div class="d-flex flex-column gap-2 small">
@@ -468,6 +517,36 @@
                 </div>
             </div>
             <div id="ordersContainer"></div>
+        </div>
+    </div>
+
+    <!-- ===== Test Order (khusus pemilik toko) =====
+         Panel ini hanya ditampilkan oleh dashboard.js kalau role = admin DAN
+         email login terdaftar di NEXSHOP_OWNER_EMAILS pada backend. Daftar
+         test order sengaja terpisah dari daftar pesanan operasional, dan
+         setiap aksi di sini bergerbang Security PIN + tercatat di hash-chain. -->
+    <div class="card shadow-sm mt-4 d-none" id="testOrderCard">
+        <div class="card-body">
+            <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+                <div>
+                    <h5 class="mb-1"><i class="bi bi-shield-check me-1" aria-hidden="true"></i> Test Order (Pemilik)</h5>
+                    <p class="text-muted small mb-0">
+                        Pesanan uji tanpa payment gateway &amp; tanpa notifikasi. Tidak masuk laporan,
+                        statistik, leaderboard, atau riwayat publik — tetapi setiap aksinya
+                        tercatat permanen di jejak audit.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-outline-light btn-sm" type="button" data-csp-onclick="loadTestOrders()">
+                        <i class="bi bi-arrow-clockwise"></i> Muat ulang
+                    </button>
+                    <button class="btn btn-outline-light btn-sm" type="button" data-csp-onclick="verifyTestOrderAudit()">
+                        <i class="bi bi-fingerprint"></i> Verifikasi jejak audit
+                    </button>
+                </div>
+            </div>
+            <div id="testOrderAuditResult" class="small mb-3 d-none"></div>
+            <div id="testOrderContainer" class="small text-muted">Buka panel untuk memuat test order.</div>
         </div>
     </div>
 </section>

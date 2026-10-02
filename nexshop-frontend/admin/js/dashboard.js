@@ -439,6 +439,9 @@ function unlockAdminDashboard() {
     if (overlay) overlay.classList.add("is-open");
     markAdminActivity();
     openAdminGate();
+    // Panel Test Order hanya relevan setelah gerbang terbuka; izinnya
+    // ditanyakan ke server, bukan ditebak dari token.
+    loadTestOrderAccess();
 }
 
 // ── Sesi idle ────────────────────────────────────────────────────────────
@@ -887,11 +890,17 @@ function updateStats(data) {
     let totalHarga = 0;
     let totalSold = 0;
     let totalFlashSale = 0;
+    let aktif = 0;
+    let hargaAktif = 0;
 
     data.forEach(item => {
         totalHarga += Number(item.price || 0);
         totalSold += Number(item.sold || 0);
         if (item.is_flash_sale) totalFlashSale += 1;
+        // `is_active !== false` supaya produk lama yang belum punya field itu
+        // tetap dihitung aktif — sama seperti aturan di tabel produk
+        // (renderProducts memakai perbandingan yang sama).
+        if (item.is_active !== false) { aktif += 1; hargaAktif += Number(item.price || 0); }
     });
 
     document.getElementById("totalProduk").innerText = data.length;
@@ -899,6 +908,46 @@ function updateStats(data) {
     document.getElementById("totalHarga").innerText = "Rp " + totalHarga.toLocaleString("id-ID");
     const flashEl = document.getElementById("totalFlashSale");
     if (flashEl) flashEl.innerText = totalFlashSale;
+
+    // ── Encoding visual kartu metrik ──
+    // Semua angka di bawah DIHITUNG dari data yang sama dengan angka besarnya,
+    // jadi tidak ada metrik karangan. Kalau daftar produk kosong, meter
+    // disembunyikan dengan catatan yang jelas — bukan "0 dari 0" yang
+    // terbaca seperti kegagalan muat.
+    const setMeter = (fillId, noteId, rasio, catatan) => {
+        const fill = document.getElementById(fillId);
+        const note = document.getElementById(noteId);
+        if (!fill || !note) return;
+        fill.style.width = Math.max(0, Math.min(100, Math.round(rasio * 100))) + "%";
+        note.textContent = catatan;
+    };
+
+    if (!data.length) {
+        ["meterProdukAktif", "meterFlash", "meterTerjual", "meterHarga"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.width = "0%";
+        });
+        ["noteProdukAktif", "noteFlash", "noteTerjual", "noteHarga"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = "Belum ada produk";
+        });
+        return;
+    }
+
+    const terlaris = data.reduce((a, b) => (Number(b.sold || 0) > Number(a.sold || 0) ? b : a), data[0]);
+    const maxSold = Number(terlaris.sold || 0);
+    const rataHarga = totalHarga / data.length;
+
+    setMeter("meterProdukAktif", "noteProdukAktif", aktif / data.length,
+        `${aktif} aktif dari ${data.length}`);
+    setMeter("meterFlash", "noteFlash", totalFlashSale / data.length,
+        `${totalFlashSale} promo dari ${data.length}`);
+    // Unit terjual dibanding penjualan produk TERLARIS — pembanding yang nyata
+    // dan sudah dikenal operator, bukan target yang dikarang.
+    setMeter("meterTerjual", "noteTerjual", maxSold > 0 ? totalSold / (maxSold * data.length) : 0,
+        `terlaris ${terlaris.name} · ${maxSold} unit`);
+    setMeter("meterHarga", "noteHarga", totalHarga > 0 ? hargaAktif / totalHarga : 0,
+        `rata-rata Rp ${Math.round(rataHarga).toLocaleString("id-ID")}`);
 }
 
 // ================================
@@ -6342,3 +6391,156 @@ document.querySelectorAll("[data-admin-task]").forEach(button => button.addEvent
 // Recent activity is operational; optional AI/technical panels stay available below it.
 const advisorRow = document.querySelector(".ai-advisor-card")?.closest(".row");
 if (advisorRow?.parentElement.id === "view-dashboard") advisorRow.parentElement.append(advisorRow);
+
+// ===========================================================
+// TEST ORDER — KHUSUS PEMILIK TOKO
+//
+// Panel ini hanya muncul kalau backend mengizinkan: role admin DAN email
+// login terdaftar di NEXSHOP_OWNER_EMAILS. Izinnya ditanyakan ke server
+// lewat GET /orders/test/access (bukan ditebak dari email di token), dan
+// setiap aksi tetap bergerbang Security PIN.
+//
+// Test order sendiri dibuat dari halaman checkout storefront (centang
+// "Mode test" yang hanya muncul untuk pemilik), bukan dari dashboard.
+// ===========================================================
+
+let testOrderAccess = null;
+
+async function loadTestOrderAccess() {
+    try {
+        const res = await apiFetch("/orders/test/access", { bypassGate: true });
+        if (!res.ok) return;
+        const data = await res.json().catch(() => ({}));
+        testOrderAccess = data;
+        const card = document.getElementById("testOrderCard");
+        if (card && data.allowed) card.classList.remove("d-none");
+    } catch (err) {
+        // Akses test order bukan fitur wajib: kegagalan di sini tidak boleh
+        // mengganggu dashboard operasional.
+        console.error("Gagal memeriksa akses test order:", err);
+    }
+}
+
+function formatTestOrderStatus(status) {
+    const map = { pending: "Pending", paid: "Lunas (uji)", cancelled: "Dibatalkan", failed: "Gagal", expired: "Kedaluwarsa" };
+    return map[String(status || "").toLowerCase()] || status || "-";
+}
+
+function renderTestOrders(orders) {
+    const container = document.getElementById("testOrderContainer");
+    if (!container) return;
+
+    if (!orders.length) {
+        container.innerHTML = `<p class="text-muted mb-0">Belum ada test order. Buat dari halaman checkout storefront sambil login sebagai pemilik, lalu centang "Mode test".</p>`;
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Dibuat</th>
+                        <th>Item</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th class="text-end">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${orders.map(order => {
+                        const items = Array.isArray(order.items) ? order.items : [];
+                        const itemText = items.map(i => `${escapeHtml(i.name || i.id || "Item")} ×${escapeHtml(String(i.qty || i.quantity || 1))}`).join(", ") || "-";
+                        const status = String(order.status || "pending").toLowerCase();
+                        const canMarkPaid = ["pending", "failed", "expired"].includes(status);
+                        const canCancel = !["cancelled", "paid"].includes(status);
+                        return `
+                            <tr>
+                                <td><code>${escapeHtml(order.id)}</code></td>
+                                <td>${order.created_at ? escapeHtml(new Date(order.created_at).toLocaleString("id-ID")) : "-"}</td>
+                                <td>${itemText}</td>
+                                <td>Rp${Number(order.total || 0).toLocaleString("id-ID")}</td>
+                                <td><span class="badge ${status === "paid" ? "bg-success" : status === "cancelled" ? "bg-secondary" : "bg-warning text-dark"}">${escapeHtml(formatTestOrderStatus(status))}</span></td>
+                                <td class="text-end">
+                                    ${canMarkPaid ? `<button class="btn btn-sm btn-outline-success me-1" type="button" data-csp-onclick="testOrderAction('${escapeHtml(order.id)}', 'mark_paid')">Tandai lunas</button>` : ""}
+                                    ${canCancel ? `<button class="btn btn-sm btn-outline-danger" type="button" data-csp-onclick="testOrderAction('${escapeHtml(order.id)}', 'cancel')">Batalkan</button>` : ""}
+                                </td>
+                            </tr>
+                        `;
+                    }).join("")}
+                </tbody>
+            </table>
+        </div>
+        <p class="text-muted mt-2 mb-0">Riwayat lengkap tiap aksi ada di jejak audit (tombol "Verifikasi jejak audit").</p>
+    `;
+}
+
+async function loadTestOrders() {
+    const container = document.getElementById("testOrderContainer");
+    if (!container) return;
+    container.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Memuat test order...`;
+    try {
+        await withAdminPin(async (security_pin) => {
+            const res = await apiFetch("/orders/admin/test", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ security_pin })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.message || "Gagal memuat test order");
+            renderTestOrders(data.orders || []);
+        }, "melihat test order");
+    } catch (err) {
+        container.innerHTML = `<span class="text-danger">${escapeHtml(err.message)}</span>`;
+    }
+}
+
+async function testOrderAction(orderId, action) {
+    const label = action === "mark_paid" ? "menandai test order ini lunas" : "membatalkan test order ini";
+    try {
+        await withAdminPin(async (security_pin) => {
+            const res = await apiFetch(`/orders/admin/test/${encodeURIComponent(orderId)}/action`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action, security_pin })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.message || "Aksi test order gagal");
+            showToast(data.audit_written === false
+                ? "Aksi berhasil, TAPI jejak audit gagal ditulis — periksa log server."
+                : (data.message || "Aksi test order berhasil"));
+            await loadTestOrders();
+        }, label);
+    } catch (err) {
+        showToast(err.message, true);
+    }
+}
+
+async function verifyTestOrderAudit() {
+    const result = document.getElementById("testOrderAuditResult");
+    if (!result) return;
+    result.className = "small mb-3";
+    result.textContent = "Memverifikasi jejak audit...";
+    try {
+        await withAdminPin(async (security_pin) => {
+            const res = await apiFetch("/orders/admin/test/audit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ security_pin, limit: 200 })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.message || "Gagal memverifikasi jejak audit");
+
+            const statusText = data.valid
+                ? `✅ Rantai utuh — ${data.checked} entri diperiksa, tidak ada yang diubah.`
+                : `⚠️ Rantai TIDAK valid — ${data.issues.length} masalah pada ${data.checked} entri yang diperiksa.`;
+            const issueList = (data.issues || []).slice(0, 5).map(i => `entri #${i.id}: ${i.code}`).join("; ");
+            result.className = data.valid ? "small mb-3 text-success" : "small mb-3 text-danger";
+            result.textContent = issueList ? `${statusText} (${issueList})` : statusText;
+        }, "memverifikasi jejak audit test order");
+    } catch (err) {
+        result.className = "small mb-3 text-danger";
+        result.textContent = err.message;
+    }
+}

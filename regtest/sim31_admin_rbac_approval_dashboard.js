@@ -17,8 +17,25 @@ const dashboardJs = read("nexshop-frontend/admin/js/dashboard.js");
 const approvalController = read("nexshop-backend/controllers/adminApprovalController.js");
 const approvalService = require("../nexshop-backend/services/adminApprovalService");
 
-assert.match(notification, /Peringatan Login Dashboard Admin NexShop/);
-assert.match(notification, /Email:\s*`?\$\{safeEmail\}/i, "notif admin harus mencantumkan email admin");
+// Notifikasi login admin/staff harus dipisah dari notifikasi login user biasa.
+//
+// Assertion lama mencari teks persis "Peringatan Login Dashboard Admin NexShop"
+// dan baris "Email: ...". Keduanya sudah tidak ada: commit be72373 memecah
+// template per audiens (buildAdminLoginMessage / buildUserLoginMessage) dan
+// sengaja BERHENTI mencantumkan email di dalam pesan, supaya detail teknis
+// hanya hidup di tabel login_events untuk audit.
+//
+// Karena itu yang diperiksa sekarang adalah sifat yang memang dikontrakkan —
+// ada template khusus admin, dan template user tidak dipakai untuk admin —
+// bukan kalimat yang kebetulan dipilih saat itu.
+assert.match(notification, /function buildAdminLoginMessage/, "template notifikasi admin harus ada");
+assert.match(notification, /function buildUserLoginMessage/, "template notifikasi user harus ada");
+assert.match(notification, /loginContext === "admin"[\s\S]{0,200}buildAdminLoginMessage/, "loginContext admin harus memilih template admin");
+assert.match(notification, /buildUserLoginMessage\(\{ user, timestamp, location, userAgent, securityActionUrl \}\)/, "loginContext non-admin harus memilih template user");
+// Label scope ikut peran: staff tidak boleh menerima pesan "Dashboard Admin".
+assert.match(notification, /role === "staff" \? "Dashboard Staff" : "Dashboard Admin"/, "label scope harus mengikuti peran");
+// Email tidak boleh dipantulkan kembali ke pesan (dulu dicantumkan).
+assert.doesNotMatch(notification, /Email:\s*`?\$\{safeEmail\}/i, "email tidak boleh dicantumkan di pesan notifikasi login");
 assert.match(auth, /login_context/);
 assert.match(auth, /requestedLoginContext/);
 assert.match(auth, /referer/);

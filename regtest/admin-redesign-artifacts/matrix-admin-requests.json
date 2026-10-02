@@ -1,0 +1,246 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/settings/me",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/security-pin",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/me",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/stats/system-health",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/wa-api/status",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/approvals",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/stats/overview",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/admin/leaderboard",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/topup/admin/sync-status",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/topup/admin/catalog-summary?order_category=orders",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/topup/admin/balance",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/topup/admin/products?order_category=orders&limit=200&offset=0",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/topup/admin/products/history-status",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/promo/all",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/promo-codes",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/marketplace-promos/all",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ratings/admin?page=1&limit=10",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ratings/admin/summary",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ratings/admin/custom",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/security-pin",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/wa-api/status",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/reseller/admin/tiers",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/reseller/admin/applications?status=pending",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/reseller/admin/resellers",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?page=1&limit=20",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?limit=1",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?limit=1&status=published",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?limit=1&status=draft",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?limit=1&status=scheduled",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?page=1&limit=20",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?limit=1",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?limit=1&status=published",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?limit=1&status=draft",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/articles?limit=1&status=scheduled",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/knowledge",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/ai/status",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/ai/logs?provider=all&status=all&date=&limit=100",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/music/admin",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/me",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/store",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/admin/login-activity?limit=100&role=dashboard",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/wa-api/status",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/wa-marketing/campaigns",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/wa-marketing/contacts",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/approvals",
+      "body": ""
+    }
+  ],
+  "unknown": [],
+  "errors": []
+}

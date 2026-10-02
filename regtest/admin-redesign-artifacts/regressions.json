@@ -1,0 +1,92 @@
+[
+  {
+    "file": "sim109_topup_mobile_single_column.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim109_topup_mobile_four_columns: PASS\n"
+  },
+  {
+    "file": "sim14_catalog_lazy_search.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "◇ injected env (0) from .env // tip: ⌘ override existing { override: true }\n❌ SUPABASE_URL atau SUPABASE_SERVICE_KEY belum diisi di .env\n===============================================================================\n  NEXSHOP REGTEST 14: KATALOG BERTAHAP & PENCARIAN SISI SERVER\n===============================================================================\n\nA. Paginasi kartu\n\n  [PASS] halaman pertama mengembalikan tepat `limit` kartu\n  [PASS] halaman terakhir menandai has_more = false\n  [PASS] menyusuri semua halaman memberi tiap kartu TEPAT sekali\n  [PASS] halaman di luar jangkauan mengembalikan daftar kosong, bukan error\n  [PASS] limit dibatasi ke rentang aman\n\nB. Pencarian menjangkau seluruh katalog\n\n  [PASS] mencari nama grup\n  [PASS] mencari NAMA PRODUK di dalam grup (bukan nama grupnya)\n  [PASS] mencari KODE SKU\n  [PASS] pencocokan multi-kata bersifat AND, bukan OR\n  [PASS] pencarian tidak peduli huruf besar/kecil & spasi berlebih\n  [PASS] hasil pencarian ikut terpaginasi dengan benar\n  [PASS] kata kunci tanpa hasil mengembalikan kosong, bukan seluruh katalog\n\nC. Filter kategori\n\n  [PASS] filter kategori menyaring dengan benar\n  [PASS] kategori \"all\" / kosong tidak menyaring apa pun\n  [PASS] kategori dan pencarian berlaku bersamaan\n\nD. Urutan game populer\n\n  [PASS] game populer muncul di halaman pertama sesuai urutan yang ditetapkan\n  [PASS] pengurutan populer dilakukan SEBELUM paginasi\n  [PASS] pencarian mengabaikan ranking populer dan mendahulukan nama game yang cocok\n\nE. Isi ringkasan kartu\n\n  [PASS] ringkasan memuat jumlah produk & harga termurah, TANPA daftar produk\n  [PASS] ringkasan tidak pernah membocorkan harga modal\n\nF. Kontrak render ringan di frontend\n\n  [PASS] Topup merender batch awal tepat 20 kartu\n  [PASS] Topup tidak auto-render sisanya lewat IntersectionObserver\n  [PASS] Tampilkan Semua mengambil batch server lalu merender sekali setelah lengkap\n  [PASS] kartu populer langsung disingkirkan saat pengguna mulai mencari\n  [PASS] Marketplace menyediakan pencarian produk di dalam operator\n  [PASS] filter detail menemukan produk yang berada jauh setelah 20 item pertama\n\n===============================================================================\n  RINGKASAN: 26/26 pengujian lolos.\n===============================================================================\n"
+  },
+  {
+    "file": "sim31_admin_rbac_approval_dashboard.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n❌ SUPABASE_URL atau SUPABASE_SERVICE_KEY belum diisi di .env\nsim31_admin_rbac_approval_dashboard: passed\n"
+  },
+  {
+    "file": "sim32_dashboard_nav_accordion.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim32_dashboard_nav_accordion: passed\n"
+  },
+  {
+    "file": "sim33_approval_layout_no_sidebar_overlap.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim33_approval_layout_no_sidebar_overlap: passed\n"
+  },
+  {
+    "file": "sim34_logout_confirmation.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim34_logout_confirmation: passed\n"
+  },
+  {
+    "file": "sim35_admin_public_login_and_toast_guard.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim35_admin_public_login_and_toast_guard: passed\n"
+  },
+  {
+    "file": "sim40_tokovoucher_product_contract_and_admin_actions.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim40_tokovoucher_product_contract_and_admin_actions: passed\n"
+  },
+  {
+    "file": "sim48_approval_layout_desktop_reserves_sidebar.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "PASS sim48: desktop Approval Staff layout reserves sidebar and mobile releases it\n"
+  },
+  {
+    "file": "sim52_tokovoucher_deposit_admin_contract.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "PASS sim52: TokoVoucher deposit is server-side Admin+PIN gated and dashboard layout cache is versioned\n"
+  },
+  {
+    "file": "sim76_staff_dashboard_rbac.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim76_staff_dashboard_rbac: passed\n"
+  },
+  {
+    "file": "sim82_checkout_identity_qris_download.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "PASS sim82: logged-in checkout identity, mandatory guest contacts, and full QRIS downloads\n"
+  },
+  {
+    "file": "sim92_checkout_email_whatsapp_portal_a11y.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim92_checkout_email_whatsapp_portal_a11y: passed\n"
+  },
+  {
+    "file": "sim93_guest_identity_preservation.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim93_guest_identity_preservation: passed\n"
+  },
+  {
+    "file": "sim98_csp_hash_consistency.js",
+    "status": "pass",
+    "exit": 0,
+    "output": "sim98_csp_hash_consistency: passed\n"
+  }
+]

@@ -1,0 +1,2574 @@
+{
+  "scope": "Fixture UI only; no live authenticated actions; chart/external API correctness not asserted",
+  "counts": {
+    "pass": 86
+  },
+  "views": 19,
+  "results": [
+    {
+      "role": "admin",
+      "view": "dashboard",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-dashboard",
+        "current": "dashboard",
+        "context": "Dashboard",
+        "overflow": 0,
+        "text": "Ringkasan operasional\n\nKelola pesanan, periksa katalog, dan tindak lanjuti persetujuan.\n\nArea kerja\n\nPilih antrean untuk ditangani\n\nPesanan\nPeriksa status dan detail transaksi\n01\nPersetujuan\nTinjau pengajuan perubahan staff\n02\nKatalog topup\nProduk, h"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "dashboard",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "stats",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-stats",
+        "current": "stats",
+        "context": "Statistik Penjualan",
+        "overflow": 0,
+        "text": "Statistik Penjualan\n\nOmzet & performa penjualan — produk biasa + topup TokoVoucher\n\nRefresh\nTOTAL OMZET (SUKSES)\nRp 18.450.000\nOMZET PRODUK BIASA\nRp 6.250.000\nOMZET TOPUP TOKOVOUCHER\nRp 12.200.000\nTOTAL ORDER (SUKSES / SEMUA)\n219 / 231\nTren Omzet 30 "
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "stats",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "topSpenders",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-topSpenders",
+        "current": "topSpenders",
+        "context": "Pelanggan Teratas",
+        "overflow": 0,
+        "text": "Top Spenders\n\nKelola Leaderboard / Hall of Fame\n\nTambah Entry\nRANK\tUSER\tTOTAL SPENDING\tBADGE\tSTATUS\tAKSI\nBelum ada Top Spender manual"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "topSpenders",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "orders",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-orders",
+        "current": "orders",
+        "context": "Semua Pesanan",
+        "overflow": 0,
+        "text": "Pesanan\n\nDaftar pesanan dari pelanggan\n\nFitur filter dan ekspor CSV tersedia di sini.\nSemua status\nPending\nPaid\nProcessing\nSukses\nGagal\nFailed\nEkspor CSV\n1 dari 1 pesanan ditampilkan\nID\tPELANGGAN\tTOTAL\tSTATUS\tTANGGAL\nNSX-2409\t-\tRp 125.000\tpaid\t27/9/2"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "orders",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "topup",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-topup",
+        "current": "topup",
+        "context": "Produk Topup",
+        "overflow": 0,
+        "text": "Katalog Topup\n\nCari dan atur produk TokoVoucher. Pesanan tersedia di tab sebelah.\n\nSaldo TokoVoucher: Rp 750.000\nSinkronisasi supplier\nDeposit Saldo\nProduk Topup\nPesanan\nSinkronisasi supplier\n\nPerbarui daftar produk dan harga dari TokoVoucher. Produk"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "topup",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "products",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-products",
+        "current": "products",
+        "context": "Produk Toko",
+        "overflow": 0,
+        "text": "Produk Toko\n\nKelola produk toko biasa (bukan katalog TokoVoucher)\n\nSemua Kategori\nDigital\nGift Card\nVoucher Game\nSemua Status\nFlash Sale\nBiasa\nTambah Produk\nDaftar Produk\nRefresh\nNO.\tGAMBAR\tNAMA\tHARGA\tBADGE\tKATEGORI\tSTATUS\tAKSI\n1\n#1 · urutan: -\n\t-\tVo"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "products",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "promo",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-promo",
+        "current": "promo",
+        "context": "Promo & Banner",
+        "overflow": 0,
+        "text": "Promo / Iklan / Berita\n\nSlide-slide ini tampil bergantian (geser otomatis) di halaman utama toko\n\nTambah Slide\nURUTAN\tGAMBAR\tTIPE\tJUDUL\tSTATUS\tAKSI\nBelum ada slide. Klik \"Tambah Slide\" buat mulai."
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "promo",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "promocodes",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-promocodes",
+        "current": "promocodes",
+        "context": "Kode Promo",
+        "overflow": 0,
+        "text": "Kode Promo\n\nRedeem code buat diskon checkout produk toko\n\nBuat Kode Promo\nKODE\tDISKON\tMIN. BELANJA\tPEMAKAIAN\tKEDALUWARSA\tSTATUS\tAKSI\nBelum ada kode promo. Klik \"Buat Kode Promo\" buat mulai."
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "promocodes",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "marketplacepromo",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-marketplacepromo",
+        "current": "marketplacepromo",
+        "context": "Promo Marketplace",
+        "overflow": 0,
+        "text": "Promo Marketplace\n\nKartu promo di sidebar halaman Marketplace. Berbeda dari banner topup — yang ini punya badge, kode promo, dan masa tayang.\n\nTambah Promo\nURUTAN\tPROMO\tMASA TAYANG\tKUOTA\tSTATUS\tAKSI\nBelum ada promo marketplace. Klik \"Tambah Promo\" un"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "marketplacepromo",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "ratings",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-ratings",
+        "current": "ratings",
+        "context": "Rating & Testimoni",
+        "overflow": 0,
+        "text": "Ulasan Pengalaman Belanja\n0\nRata-rata Rating\n0\nTotal Penilaian\n0%\n% Positif (4 & 5 Bintang)\n0\nUlasan Hari Ini\nCari\nScore\nSemua Score\n5 Bintang\n4 Bintang\n3 Bintang\n2 Bintang\n1 Bintang\nTipe Pembeli\nSemua\nLogin\nGuest\nDari Tanggal\nSampai Tanggal\nFilter\nW"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "ratings",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "users",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-users",
+        "current": "users",
+        "context": "Pengguna",
+        "overflow": 0,
+        "text": "Pengguna\n\nDaftar pengguna terdaftar\n\nKode OTP Aktif\nAkun yang belum verifikasi email & masih punya kode OTP berlaku. Antisipasi kalau email OTP gagal terkirim (mis. Brevo belum/salah diatur).\nRefresh\nSecurity PIN diperlukan untuk memuat OTP.\nSecurity"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "users",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "reseller",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-reseller",
+        "current": "reseller",
+        "context": "Reseller",
+        "overflow": 0,
+        "text": "Program Reseller\n\nTinjau pengajuan, atur tingkatan, dan kelola reseller aktif.\n\nMuat ulang\nMENUNGGU TINJAUAN\n0\nRESELLER AKTIF\n0\nDIBEKUKAN\n0\nDISKON TERTINGGI\n2,5%\nTingkatan & Potongan Harga\n\nPersen ini dipakai server buat menghitung harga reseller dar"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "reseller",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "editorial",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-editorial",
+        "current": "editorial",
+        "context": "NexShop News",
+        "overflow": 0,
+        "text": "NexShop News\n\nKelola artikel editorial original NexShop — tulis, jadwalkan, dan publikasikan.\n\nPreview Publik\nTulis Artikel\n0\nTotal Artikel\n0\nDipublikasikan\n0\nDraft\n0\nTerjadwal\nCari Artikel\nStatus\nSemua\nDipublikasikan\nDraft\nTerjadwal\nKategori\nSemua\nE"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "editorial",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "aimgmt",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-aimgmt",
+        "current": "aimgmt",
+        "context": "AI Management",
+        "overflow": 0,
+        "text": "AI Management & Knowledge Base\n\nKelola konfigurasi NexBot AI, RAG Knowledge Base, dan performa model AI\n\nAutomatic Failover Multi-AI Engine\nPriority Chain: 1. Google Gemini ➔ 2. Groq AI ➔ 3. OpenRouter (Retries automatically if primary provider fails"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "aimgmt",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "musicplayer",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-musicplayer",
+        "current": "musicplayer",
+        "context": "Music Player",
+        "overflow": 0,
+        "text": "Music Player\n\nKelola musik untuk Hero Homepage (Fitur CD/DJ Record)\n\nMaster Toggle (Nyala/Mati)\nTambah Lagu\nCOVER\tJUDUL LAGU\tAUDIO FILE\tSTATUS\tAKSI\nBelum ada lagu."
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "musicplayer",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "settings",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-settings",
+        "current": "settings",
+        "context": "Pengaturan Toko",
+        "overflow": 0,
+        "text": "ADMINISTRASI\nPengaturan\n\nPilih area kerja, lalu ubah hanya bagian yang diperlukan.\n\nAKUN & TOKO\nProfil Admin\nPengaturan Toko\nFAQ / Syarat / Refund\nEvent Mascot\nINTEGRASI\nWebhook Relay\nAPI Keys\nAKSES & KEAMANAN\nLogin & Captcha\nKeamanan\nAREA PENGATURAN"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "settings",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "loginActivity",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-loginActivity",
+        "current": "loginActivity",
+        "context": "Aktivitas Login",
+        "overflow": 0,
+        "text": "Aktivitas Login\n\nRiwayat login lengkap untuk audit internal. Notifikasi WhatsApp hanya memuat versi ringkas; semua metadata teknis ada di sini.\n\nDashboard (Admin & Staff)\nAdmin saja\nStaff saja\nCustomer\nSemua\nRefresh\n0\nTotal Event\n0\nLogin Dashboard\n0\n"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "loginActivity",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "waApi",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-waApi",
+        "current": "waApi",
+        "context": "WhatsApp API",
+        "overflow": 0,
+        "text": "WhatsApp API\n\nKelola gateway Baileys, QR login, test chat, follow-up checkout, campaign promo, voucher, dan kontak masuk.\n\nRefresh\nKoneksi Gateway\nBelum terhubung\nGateway belum terhubung atau sedang menunggu QR.\nRefresh QR/Status\nReset & Scan Ulang\nK"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "waApi",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "view": "approvals",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-approvals",
+        "current": "approvals",
+        "context": "Approval Staff",
+        "overflow": 0,
+        "text": "Approval Staff\n\nTinjau dan proses permintaan perubahan pengaturan dari staff.\n\nRefresh\nHanya\nAdmin\nyang dapat menyetujui atau menolak. Setiap request menampilkan nama dan email pengaju.\nDaftar Pengajuan\n0 pending\nPENGAJU\tPERUBAHAN\tCATATAN\tSTATUS\tWAKT"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "view": "approvals",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
+      "check": "navigation search",
+      "status": "pass",
+      "search": {
+        "visible": [
+          "topup",
+          "products"
+        ],
+        "status": "2 menu ditemukan"
+      }
+    },
+    {
+      "role": "admin",
+      "check": "overview task link",
+      "status": "pass"
+    },
+    {
+      "role": "admin",
+      "check": "product form open",
+      "status": "pass"
+    },
+    {
+      "role": "admin",
+      "check": "product read error state",
+      "status": "pass",
+      "text": "Gagal mengambil data produk"
+    },
+    {
+      "role": "admin",
+      "check": "no financial/order/message mutation",
+      "status": "pass",
+      "mutations": []
+    },
+    {
+      "role": "admin",
+      "check": "fixture routes implemented",
+      "status": "pass",
+      "unknown": []
+    },
+    {
+      "role": "admin",
+      "check": "runtime exceptions",
+      "status": "pass",
+      "errors": []
+    },
+    {
+      "role": "staff",
+      "view": "dashboard",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-dashboard",
+        "current": "dashboard",
+        "context": "Dashboard",
+        "overflow": 0,
+        "text": "Ringkasan operasional\n\nKelola pesanan, periksa katalog, dan tindak lanjuti persetujuan.\n\nArea kerja\n\nPilih antrean untuk ditangani\n\nPesanan\nPeriksa status dan detail transaksi\n01\nPersetujuan\nTinjau pengajuan perubahan staff\n02\nKatalog topup\nProduk, h"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "dashboard",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "stats",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-stats",
+        "current": "stats",
+        "context": "Statistik Penjualan",
+        "overflow": 0,
+        "text": "Statistik Penjualan\n\nOmzet & performa penjualan — produk biasa + topup TokoVoucher\n\nRefresh\nTOTAL OMZET (SUKSES)\nRp 18.450.000\nOMZET PRODUK BIASA\nRp 6.250.000\nOMZET TOPUP TOKOVOUCHER\nRp 12.200.000\nTOTAL ORDER (SUKSES / SEMUA)\n219 / 231\nTren Omzet 30 "
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "stats",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "topSpenders",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-topSpenders",
+        "current": "topSpenders",
+        "context": "Pelanggan Teratas",
+        "overflow": 0,
+        "text": "Top Spenders\n\nKelola Leaderboard / Hall of Fame\n\nTambah Entry\nRANK\tUSER\tTOTAL SPENDING\tBADGE\tSTATUS\tAKSI\nBelum ada Top Spender manual"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "topSpenders",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "orders",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-orders",
+        "current": "orders",
+        "context": "Semua Pesanan",
+        "overflow": 0,
+        "text": "Pesanan\n\nDaftar pesanan dari pelanggan\n\nFitur filter dan ekspor CSV tersedia di sini.\nSemua status\nPending\nPaid\nProcessing\nSukses\nGagal\nFailed\nEkspor CSV\n1 dari 1 pesanan ditampilkan\nID\tPELANGGAN\tTOTAL\tSTATUS\tTANGGAL\nNSX-2409\t-\tRp 125.000\tpaid\t27/9/2"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "orders",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "topup",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-topup",
+        "current": "topup",
+        "context": "Produk Topup",
+        "overflow": 0,
+        "text": "Katalog Topup\n\nCari dan atur produk TokoVoucher. Pesanan tersedia di tab sebelah.\n\nSinkronisasi supplier\nProduk Topup\nPesanan\nSinkronisasi supplier\n\nPerbarui daftar produk dan harga dari TokoVoucher. Produk baru tidak otomatis aktif.\n\nBelum pernah sy"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "topup",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "products",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-products",
+        "current": "products",
+        "context": "Produk Toko",
+        "overflow": 0,
+        "text": "Produk Toko\n\nKelola produk toko biasa (bukan katalog TokoVoucher)\n\nSemua Kategori\nDigital\nGift Card\nVoucher Game\nSemua Status\nFlash Sale\nBiasa\nTambah Produk\nDaftar Produk\nRefresh\nNO.\tGAMBAR\tNAMA\tHARGA\tBADGE\tKATEGORI\tSTATUS\tAKSI\n1\n#1 · urutan: -\n\t-\tVo"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "products",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "promo",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-promo",
+        "current": "promo",
+        "context": "Promo & Banner",
+        "overflow": 0,
+        "text": "Promo / Iklan / Berita\n\nSlide-slide ini tampil bergantian (geser otomatis) di halaman utama toko\n\nTambah Slide\nURUTAN\tGAMBAR\tTIPE\tJUDUL\tSTATUS\tAKSI\nBelum ada slide. Klik \"Tambah Slide\" buat mulai."
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "promo",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "promocodes",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-promocodes",
+        "current": "promocodes",
+        "context": "Kode Promo",
+        "overflow": 0,
+        "text": "Kode Promo\n\nRedeem code buat diskon checkout produk toko\n\nBuat Kode Promo\nKODE\tDISKON\tMIN. BELANJA\tPEMAKAIAN\tKEDALUWARSA\tSTATUS\tAKSI\nBelum ada kode promo. Klik \"Buat Kode Promo\" buat mulai."
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "promocodes",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "marketplacepromo",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-marketplacepromo",
+        "current": "marketplacepromo",
+        "context": "Promo Marketplace",
+        "overflow": 0,
+        "text": "Promo Marketplace\n\nKartu promo di sidebar halaman Marketplace. Berbeda dari banner topup — yang ini punya badge, kode promo, dan masa tayang.\n\nTambah Promo\nURUTAN\tPROMO\tMASA TAYANG\tKUOTA\tSTATUS\tAKSI\nBelum ada promo marketplace. Klik \"Tambah Promo\" un"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "marketplacepromo",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "ratings",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-ratings",
+        "current": "ratings",
+        "context": "Rating & Testimoni",
+        "overflow": 0,
+        "text": "Ulasan Pengalaman Belanja\n0\nRata-rata Rating\n0\nTotal Penilaian\n0%\n% Positif (4 & 5 Bintang)\n0\nUlasan Hari Ini\nCari\nScore\nSemua Score\n5 Bintang\n4 Bintang\n3 Bintang\n2 Bintang\n1 Bintang\nTipe Pembeli\nSemua\nLogin\nGuest\nDari Tanggal\nSampai Tanggal\nFilter\nW"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "ratings",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "users",
+      "check": "role denial",
+      "status": "pass",
+      "state": {
+        "active": "view-ratings",
+        "current": "ratings",
+        "context": "Rating & Testimoni",
+        "overflow": 0,
+        "text": "Ulasan Pengalaman Belanja\n0\nRata-rata Rating\n0\nTotal Penilaian\n0%\n% Positif (4 & 5 Bintang)\n0\nUlasan Hari Ini\nCari\nScore\nSemua Score\n5 Bintang\n4 Bintang\n3 Bintang\n2 Bintang\n1 Bintang\nTipe Pembeli\nSemua\nLogin\nGuest\nDari Tanggal\nSampai Tanggal\nFilter\nW"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "reseller",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-reseller",
+        "current": "reseller",
+        "context": "Reseller",
+        "overflow": 0,
+        "text": "Program Reseller\n\nTinjau pengajuan, atur tingkatan, dan kelola reseller aktif.\n\nMuat ulang\nMENUNGGU TINJAUAN\n0\nRESELLER AKTIF\n0\nDIBEKUKAN\n0\nDISKON TERTINGGI\n2,5%\nTingkatan & Potongan Harga\n\nPersen ini dipakai server buat menghitung harga reseller dar"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "reseller",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "editorial",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-editorial",
+        "current": "editorial",
+        "context": "NexShop News",
+        "overflow": 0,
+        "text": "NexShop News\n\nKelola artikel editorial original NexShop — tulis, jadwalkan, dan publikasikan.\n\nPreview Publik\nTulis Artikel\n0\nTotal Artikel\n0\nDipublikasikan\n0\nDraft\n0\nTerjadwal\nCari Artikel\nStatus\nSemua\nDipublikasikan\nDraft\nTerjadwal\nKategori\nSemua\nE"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "editorial",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "aimgmt",
+      "check": "role denial",
+      "status": "pass",
+      "state": {
+        "active": "view-editorial",
+        "current": "editorial",
+        "context": "NexShop News",
+        "overflow": 0,
+        "text": "NexShop News\n\nKelola artikel editorial original NexShop — tulis, jadwalkan, dan publikasikan.\n\nPreview Publik\nTulis Artikel\n0\nTotal Artikel\n0\nDipublikasikan\n0\nDraft\n0\nTerjadwal\nCari Artikel\nStatus\nSemua\nDipublikasikan\nDraft\nTerjadwal\nKategori\nSemua\nE"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "musicplayer",
+      "check": "role denial",
+      "status": "pass",
+      "state": {
+        "active": "view-editorial",
+        "current": "editorial",
+        "context": "NexShop News",
+        "overflow": 0,
+        "text": "NexShop News\n\nKelola artikel editorial original NexShop — tulis, jadwalkan, dan publikasikan.\n\nPreview Publik\nTulis Artikel\n0\nTotal Artikel\n0\nDipublikasikan\n0\nDraft\n0\nTerjadwal\nCari Artikel\nStatus\nSemua\nDipublikasikan\nDraft\nTerjadwal\nKategori\nSemua\nE"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "settings",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-settings",
+        "current": "settings",
+        "context": "Pengaturan Toko",
+        "overflow": 0,
+        "text": "ADMINISTRASI\nPengaturan\n\nPilih area kerja, lalu ubah hanya bagian yang diperlukan.\n\nAKUN & TOKO\nProfil Admin\nPengaturan Toko\nFAQ / Syarat / Refund\nAREA PENGATURAN\nProfil Admin\n\nPerbarui identitas akun atau password Anda.\n\nNama Lengkap\nEmail\n\nKosongka"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "settings",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "loginActivity",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-loginActivity",
+        "current": "loginActivity",
+        "context": "Aktivitas Login",
+        "overflow": 0,
+        "text": "Aktivitas Login\n\nRiwayat login lengkap untuk audit internal. Notifikasi WhatsApp hanya memuat versi ringkas; semua metadata teknis ada di sini.\n\nDashboard (Admin & Staff)\nAdmin saja\nStaff saja\nCustomer\nSemua\nRefresh\n0\nTotal Event\n0\nLogin Dashboard\n0\n"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "loginActivity",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "view": "waApi",
+      "check": "role denial",
+      "status": "pass",
+      "state": {
+        "active": "view-loginActivity",
+        "current": "loginActivity",
+        "context": "Aktivitas Login",
+        "overflow": 0,
+        "text": "Aktivitas Login\n\nRiwayat login lengkap untuk audit internal. Notifikasi WhatsApp hanya memuat versi ringkas; semua metadata teknis ada di sini.\n\nDashboard (Admin & Staff)\nAdmin saja\nStaff saja\nCustomer\nSemua\nRefresh\n0\nTotal Event\n0\nLogin Dashboard\n0\n"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "approvals",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-approvals",
+        "current": "approvals",
+        "context": "Approval Staff",
+        "overflow": 0,
+        "text": "Approval Staff\n\nTinjau dan proses permintaan perubahan pengaturan dari staff.\n\nRefresh\nHanya\nAdmin\nyang dapat menyetujui atau menolak. Setiap request menampilkan nama dan email pengaju.\nDaftar Pengajuan\n0 pending\nPENGAJU\tPERUBAHAN\tCATATAN\tSTATUS\tWAKT"
+      },
+      "errors": [],
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "view": "approvals",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
+      "check": "navigation search",
+      "status": "pass",
+      "search": {
+        "visible": [
+          "topup",
+          "products"
+        ],
+        "status": "2 menu ditemukan"
+      }
+    },
+    {
+      "role": "staff",
+      "check": "overview task link",
+      "status": "pass"
+    },
+    {
+      "role": "staff",
+      "check": "product form open",
+      "status": "pass"
+    },
+    {
+      "role": "staff",
+      "check": "product read error state",
+      "status": "pass",
+      "text": "Gagal mengambil data produk"
+    },
+    {
+      "role": "staff",
+      "check": "no financial/order/message mutation",
+      "status": "pass",
+      "mutations": []
+    },
+    {
+      "role": "staff",
+      "check": "fixture routes implemented",
+      "status": "pass",
+      "unknown": []
+    },
+    {
+      "role": "staff",
+      "check": "runtime exceptions",
+      "status": "pass",
+      "errors": []
+    }
+  ],
+  "inventory": [
+    {
+      "id": "view-dashboard",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "PesananPeriksa status dan detail transaksi\n                01",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "PersetujuanTinjau pengajuan perubahan staff\n                02",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Katalog topupProduk, harga, dan sinkronisasi\n                03",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Muat ulang",
+          "handler": "h418593bacad755"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tambah Produk",
+          "handler": "h2490f33302f64f"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Topup TokoVoucher",
+          "handler": "h73a13c16e768e2"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Buat Slide",
+          "handler": "h5ca2054967bf19"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Buat Kode Promo",
+          "handler": "hdb0850b6f1f4c1"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Generate Insight",
+          "handler": "h6dd0b0864eb093"
+        }
+      ],
+      "forms": 0,
+      "tables": 0
+    },
+    {
+      "id": "view-products",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "search",
+          "label": "Cari produk...",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "productCategoryFilter",
+          "label": "Semua KategoriDigitalGift CardVoucher Game",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "productFlashFilter",
+          "label": "Semua Status\n                Flash Sale\n                Biasa",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tambah Produk",
+          "handler": "h2490f33302f64f"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh",
+          "handler": "h87f35682d87b64"
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "editProduct(1)"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "deleteProduct(1)"
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "editProduct(2)"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "deleteProduct(2)"
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "editProduct(3)"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "deleteProduct(3)"
+        }
+      ],
+      "forms": 0,
+      "tables": 1
+    },
+    {
+      "id": "view-stats",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh",
+          "handler": "h91204c809b2f45"
+        }
+      ],
+      "forms": 0,
+      "tables": 2
+    },
+    {
+      "id": "view-orders",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "orderSearchInput",
+          "label": "Cari pesanan / nama pelanggan / ID order",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "orderStatusFilter",
+          "label": "Semua status\n                        Pending\n                        Paid\n                        Processing\n                        Sukses\n",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "orderExportBtn",
+          "label": "Ekspor CSV",
+          "handler": null
+        }
+      ],
+      "forms": 0,
+      "tables": 0
+    },
+    {
+      "id": "view-topup",
+      "controls": [
+        {
+          "tag": "A",
+          "id": "",
+          "label": "Sinkronisasi supplier",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "tvDepositBtn",
+          "label": "Deposit Saldo",
+          "handler": "hb10d6602cce09c"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Produk Topup",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Pesanan",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btnSyncFull",
+          "label": "Sync Katalog",
+          "handler": "hba2c2a885092fe"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "hc6160872bb8d8a"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btnSmartActivateAll",
+          "label": "Aktivasi Cerdas Semua",
+          "handler": "h1bbbc75be633df"
+        },
+        {
+          "tag": "SELECT",
+          "id": "catalogOrderCategorySelect",
+          "label": "Orders — Produk Topup\n                                Catalog & Sales — PPOB",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "catalogCategorySelect",
+          "label": "Memuat…",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "catalogOperatorSelect",
+          "label": "Semua operator",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "catalogStatusSelect",
+          "label": "Semua\n                                Aktif\n                                Nonaktif",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "topupSearchInput",
+          "label": "Nama / kode…",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "h4a823296e2ff34"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "topupUndoBtn",
+          "label": "",
+          "handler": "hdf29ce5d4fd4ec"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "topupRedoBtn",
+          "label": "",
+          "handler": "hd315f3540e4b0c"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Aktifkan Semua",
+          "handler": "h16077839f03913"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Nonaktifkan Semua",
+          "handler": "hbfb007ef721d9d"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Hitung Harga Jual Otomatis",
+          "handler": "h9987f116dca7ef"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Butuh Server ID",
+          "handler": "hd65fd754ee2351"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tanpa Server ID",
+          "handler": "hdf827f5c7cf5ce"
+        },
+        {
+          "tag": "INPUT",
+          "id": "topupSelectAll",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "hff9a4c205d8e11"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "h8214c7dba2b8e1"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "h21681cf5786377"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "hc31f5a4165988a"
+        },
+        {
+          "tag": "SELECT",
+          "id": "topupBulkMarkupType",
+          "label": "%\n                                    Rp",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "topupBulkMarkupValue",
+          "label": "Nilai",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "h0b2ac0e2611b54"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "h9d7b111fd7a8e5"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": "hc31100a74cd72c"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "topupPrevPage",
+          "label": "Sebelumnya",
+          "handler": "hd318210572f861"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "topupNextPage",
+          "label": "Berikutnya",
+          "handler": "h5face8aaf28d4d"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tutup",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Batal",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btnSaveProductDrawer",
+          "label": "Simpan Perubahan",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tutup",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mapInputTv",
+          "label": "Kategori TokoVoucher",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mapInputNs",
+          "label": "Kategori NexShop",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Export CSV / Excel",
+          "handler": "h42ec357ab384ee"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh",
+          "handler": "h968940245fccff"
+        }
+      ],
+      "forms": 1,
+      "tables": 3
+    },
+    {
+      "id": "view-users",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh",
+          "handler": "hf23691673e0142"
+        }
+      ],
+      "forms": 0,
+      "tables": 0
+    },
+    {
+      "id": "view-reseller",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Muat ulang",
+          "handler": "h742325cf3d0114"
+        },
+        {
+          "tag": "SELECT",
+          "id": "resellerAppFilter",
+          "label": "Menunggu tinjauan\n                    Disetujui\n                    Ditolak\n                    Semua",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tutup",
+          "handler": null
+        },
+        {
+          "tag": "A",
+          "id": "modalKtpDownload",
+          "label": "Buka Ukuran Asli",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tutup",
+          "handler": null
+        }
+      ],
+      "forms": 0,
+      "tables": 3
+    },
+    {
+      "id": "view-promo",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tambah Slide",
+          "handler": "h5ca2054967bf19"
+        }
+      ],
+      "forms": 0,
+      "tables": 1
+    },
+    {
+      "id": "view-marketplacepromo",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "mktPromoAddBtn",
+          "label": "Tambah Promo",
+          "handler": null
+        }
+      ],
+      "forms": 0,
+      "tables": 1
+    },
+    {
+      "id": "view-editorial",
+      "controls": [
+        {
+          "tag": "A",
+          "id": "",
+          "label": "Preview Publik",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tulis Artikel",
+          "handler": "h8b9c7b5fe9ae50"
+        },
+        {
+          "tag": "INPUT",
+          "id": "editSearchInput",
+          "label": "Judul atau kutipan...",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "editStatusFilter",
+          "label": "Semua\n                        Dipublikasikan\n                        Draft\n                        Terjadwal",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "editCategoryFilter",
+          "label": "Semua\n                        Esports\n                        Gaming\n                        Xbox\n                        PlayStation\n      ",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh",
+          "handler": "h0bb821393f5987"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Publish",
+          "handler": "he139e555d192a8"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Draft",
+          "handler": "he7aefd9973f5a7"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Hapus",
+          "handler": "he31fc1c6af40f3"
+        },
+        {
+          "tag": "INPUT",
+          "id": "editSelectAll",
+          "label": "Pilih semua artikel",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "editPrevBtn",
+          "label": "Prev",
+          "handler": "h8f235f3f967794"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "editNextBtn",
+          "label": "Next",
+          "handler": "h6e92cc64303240"
+        }
+      ],
+      "forms": 0,
+      "tables": 1
+    },
+    {
+      "id": "view-promocodes",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Buat Kode Promo",
+          "handler": "hdb0850b6f1f4c1"
+        }
+      ],
+      "forms": 0,
+      "tables": 1
+    },
+    {
+      "id": "view-ratings",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "searchRating",
+          "label": "Order ID / Nama",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "filterRatingScore",
+          "label": "Semua Score\n                        5 Bintang\n                        4 Bintang\n                        3 Bintang\n                        2 ",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "filterRatingBuyer",
+          "label": "Semua\n                        Login\n                        Guest",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "filterRatingFrom",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "filterRatingTo",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Filter",
+          "handler": "h72d00c95940cba"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btnRatingPrev",
+          "label": "Prev",
+          "handler": "he1669569159197"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btnRatingNext",
+          "label": "Next",
+          "handler": "heab951fe02998c"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tambah Testimoni",
+          "handler": "h6c6f7eea0f4606"
+        }
+      ],
+      "forms": 0,
+      "tables": 2
+    },
+    {
+      "id": "view-settings",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Profil Admin",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Pengaturan Toko",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "FAQ / Syarat / Refund",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Event Mascot",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Webhook Relay",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "API Keys",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Login & Captcha",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Keamanan",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "profileName",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "profileEmail",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "profileCurrentPassword",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "profileNewPassword",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Simpan Profil",
+          "handler": "hbfa606b7630c87"
+        },
+        {
+          "tag": "INPUT",
+          "id": "staffApprovalReason",
+          "label": "Jelaskan kebutuhan perubahan ini",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeName",
+          "label": "NexShop",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeTagline",
+          "label": "Play More. Pay Less.",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeWhatsapp",
+          "label": "6287792634063",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storePhone",
+          "label": "0877-9263-4063",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeEmail",
+          "label": "email1@gmail.com, email2@gmail.com",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeInstagram",
+          "label": "nexshop_id atau https://instagram.com/nexshop_id",
+          "handler": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "storeAddress",
+          "label": "Jl. Siroto, Villa P4A, Pudakpayung, Banyumanik, Semarang",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeLogoInput",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeTrustBar",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeTrustOrdersOffset",
+          "label": "0",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeTrustGamesOffset",
+          "label": "0",
+          "handler": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "storeTickerText",
+          "label": "Transaksi aman dan cepat 24/7|Pembayaran QRIS & e-Wallet didukung|100% Legal & Terpercaya",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "storeTickerSpeed",
+          "label": "30",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Simpan Pengaturan Toko",
+          "handler": "h3b7415eb00ba86"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tambah Pertanyaan",
+          "handler": "h5e0b8c186c73c9"
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "termsContentInput",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "refundContentInput",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Simpan FAQ / Syarat / Refund",
+          "handler": "h0f338aafe14091"
+        },
+        {
+          "tag": "INPUT",
+          "id": "ipaymuVa",
+          "label": "1179xxxxxx",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "ipaymuApiKey",
+          "label": "API Key dari dashboard iPaymu",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "ipaymuIsProduction",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "label": "my.ipaymu.com",
+          "handler": null
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "label": "sandbox.ipaymu.com",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "tvMemberCode",
+          "label": "MEMBER20220801UAXH95",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "tvSecret",
+          "label": "Secret key dari member.tokovoucher.net",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "agMerchantId",
+          "label": "Merchant ID dari dashboard ApiGames",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "agSecretKey",
+          "label": "Tersembunyi jika sudah di-set...",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "agTestBtn",
+          "label": "Cek Konfigurasi",
+          "handler": "h9b8277ca2c40b8"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "label": "apigames.id",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "brevoApiKey",
+          "label": "API Key dari dashboard Brevo",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "brevoSenderEmail",
+          "label": "noreply@nexshop.cloud",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "brevoSenderName",
+          "label": "NexShop",
+          "handler": null
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "label": "app.brevo.com",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "geminiApiKey",
+          "label": "AIza...",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "geminiNewsModel",
+          "label": "gemini-2.5-flash",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "smtpHost",
+          "label": "smtp.example.com",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "smtpPort",
+          "label": "587",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "smtpUser",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "smtpPassword",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "smtpFromEmail",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "smtpFromName",
+          "label": "NexShop",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waapiUrl",
+          "label": "http://127.0.0.1:8080 (WA API server)",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waapiKey",
+          "label": "Klik Generate / Rotasi Key dari Dashboard",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waapiTargetNumber",
+          "label": "62812xxxxxxxx",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "waProvisionBtn",
+          "label": "Generate / Rotasi Key dari Dashboard",
+          "handler": "ha3899dfd608bc6"
+        },
+        {
+          "tag": "INPUT",
+          "id": "fonnteUserEnabled",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "fonnteTemplateOtp",
+          "label": "Kode OTP NexShop kamu adalah: {otp}",
+          "handler": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "fonnteTemplatePending",
+          "label": "Halo {name}, pesanan {order_id} menunggu pembayaran...",
+          "handler": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "fonnteTemplateSuccess",
+          "label": "Halo {name}, pesanan {order_id} berhasil diproses!",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "seoScreenshotBaseUrl",
+          "label": "https://nexshop.cloud",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "chromeExecutablePath",
+          "label": "/usr/bin/google-chrome-stable",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "fonnteTestNumber",
+          "label": "08123xxxxxx",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "fonnteTestMessage",
+          "label": "Test dari WA API NexShop",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "fonnteTestBtn",
+          "label": "Kirim Test",
+          "handler": "h2827069f666bf1"
+        },
+        {
+          "tag": "INPUT",
+          "id": "waapiTestNumber",
+          "label": "62812xxxxxxxx (kosongkan = pakai Nomor Tujuan di atas)",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waapiTestMessage",
+          "label": "Test notifikasi WhatsApp dari NexShop Admin Dashboard ✅",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "waapiTestBtn",
+          "label": "Kirim Test",
+          "handler": "hfa7f2a8bb6ef25"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh QR",
+          "handler": "h6fa11e263cfbbd"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "waRescanBtn",
+          "label": "Reset & Scan Ulang",
+          "handler": "h856a2e450acc39"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tampilkan 15 detik",
+          "handler": "h60e4708a71f0a0"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Salin secret",
+          "handler": "ha152c5410ba9df"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Simpan Konfigurasi",
+          "handler": "hf925e23477acec"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Simpan Login & Captcha",
+          "handler": "he32fa5cc66632f"
+        },
+        {
+          "tag": "INPUT",
+          "id": "mascotEnabled",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mascotEventName",
+          "label": "Spider-Man: Brand New Day",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mascotImageInput",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mascotWebInput",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mascotSpeed",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mascotDelay",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mascotScale",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "mascotPosition",
+          "label": "Tengah logo (fixed)",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mascotStartDate",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "mascotEndDate",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Simpan Event",
+          "handler": "h91dfee8af64336"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Preview Animation",
+          "handler": "hb4744e4d1aa9ef"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "whRefreshBtn",
+          "label": "Muat Ulang",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whInboundUrl",
+          "label": "URL Callback di dashboard TokoVoucher",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "whCopyInboundBtn",
+          "label": "Salin",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whEditingId",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whLabel",
+          "label": "Toko Berkah Cell",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whOwnerUserId",
+          "label": "ID user reseller di NexShop",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whTargetUrl",
+          "label": "https://tokoberkah.id/api/callback/tokovoucher",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whRefPrefix",
+          "label": "TKB-",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whOwnerNote",
+          "label": "PIC: 08xx, kontrak s/d Des 2026",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whForwardAll",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whForwardOriginalSig",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whIsActive",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "whSubmitBtn",
+          "label": "Tambah Endpoint",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "whCancelEditBtn",
+          "label": "Batal",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "whSecretValue",
+          "label": "Secret webhook TokoVoucher",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "whCopySecretBtn",
+          "label": "Salin",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "whCloseSecretBtn",
+          "label": "Tutup",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "whDeliveryEndpointFilter",
+          "label": "Semua endpoint",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "whDeliveryStatusFilter",
+          "label": "Semua status\n                        Antre\n                        Sukses\n                        Gagal\n                        Menyerah",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Ubah Security PIN",
+          "handler": "h39a7b72f8a5ad3"
+        },
+        {
+          "tag": "INPUT",
+          "id": "unlockLoginIp",
+          "label": "contoh: 103.10.xx.xx",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Buka Blokir",
+          "handler": "h821403350e707c"
+        }
+      ],
+      "forms": 7,
+      "tables": 2
+    },
+    {
+      "id": "view-waApi",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh",
+          "handler": "hd8182f238ba67f"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh QR/Status",
+          "handler": "h91294453ca2c3a"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Reset & Scan Ulang",
+          "handler": "h4261a9d3014b12"
+        },
+        {
+          "tag": "INPUT",
+          "id": "waManagerUrl",
+          "label": "http://127.0.0.1:8080",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waManagerTarget",
+          "label": "087792634063",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Generate / Rotasi Key",
+          "handler": "h059a287923a538"
+        },
+        {
+          "tag": "INPUT",
+          "id": "waManagerTestNumber",
+          "label": "087...",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waManagerTestMessage",
+          "label": "Test chat dari Admin NexShop",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waManagerTestMedia",
+          "label": "https://.../promo.jpg",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Kirim Test Chat",
+          "handler": "h2208345317e758"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh",
+          "handler": "hd3bc24ef73d335"
+        },
+        {
+          "tag": "SELECT",
+          "id": "waCampaignKind",
+          "label": "PromoVoucherManual",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waCampaignTitle",
+          "label": "Promo akhir pekan",
+          "handler": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "waCampaignMessage",
+          "label": "Halo {name}, ada promo baru di NexShop...",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waCampaignMedia",
+          "label": "https://.../promo.jpg",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waCampaignCode",
+          "label": "HEMAT10",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "waCampaignSchedule",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Queue Campaign",
+          "handler": "h96e7e4bdbca023"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Jalankan Queue Sekarang",
+          "handler": "hc1e43f1961beb6"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Sinkronkan ke WA API",
+          "handler": "hwaSyncVerifiedContacts"
+        }
+      ],
+      "forms": 0,
+      "tables": 2
+    },
+    {
+      "id": "view-aimgmt",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "toggle_gemini",
+          "label": "Aktifkan penyedia AI Gemini",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Test Connection",
+          "handler": "h89c7bd9e768148"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Kelola Key & Model",
+          "handler": "hd99225f17a9b48"
+        },
+        {
+          "tag": "INPUT",
+          "id": "toggle_groq",
+          "label": "Aktifkan penyedia AI Groq",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Test Connection",
+          "handler": "h2c66eea11f40ff"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Kelola Key & Model",
+          "handler": "h71b64e39019e18"
+        },
+        {
+          "tag": "INPUT",
+          "id": "toggle_openrouter",
+          "label": "Aktifkan penyedia AI OpenRouter",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Test Connection",
+          "handler": "hd0e0acc4842d4d"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Kelola Key & Model",
+          "handler": "h8f36729d8c367b"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Test Seluruh AI Provider",
+          "handler": "h927a153ad98805"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh Health Status",
+          "handler": "he510f479a72e58"
+        },
+        {
+          "tag": "SELECT",
+          "id": "aiLogProviderFilter",
+          "label": "Semua Provider\n                    Google Gemini\n                    Groq AI\n                    OpenRouter",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "aiLogStatusFilter",
+          "label": "Semua Status\n                    Sukses\n                    Gagal",
+          "handler": null
+        },
+        {
+          "tag": "INPUT",
+          "id": "aiLogDateFilter",
+          "label": "Filter tanggal log AI",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh",
+          "handler": "h8a1e561c650096"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btnAutoSeedKnowledge",
+          "label": "Auto-Generate Knowledge",
+          "handler": "reseedKnowledgeBase()"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "btnAutoGenerateFaq",
+          "label": "Auto-Generate FAQ",
+          "handler": "generateProductFaqs()"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tambah Knowledge",
+          "handler": "h49a6af107b4ead"
+        },
+        {
+          "tag": "INPUT",
+          "id": "kbSearchInput",
+          "label": "Cari knowledge base",
+          "handler": null
+        },
+        {
+          "tag": "SELECT",
+          "id": "kbCategoryFilter",
+          "label": "Semua kategori",
+          "handler": null
+        }
+      ],
+      "forms": 0,
+      "tables": 2
+    },
+    {
+      "id": "view-topSpenders",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tambah Entry",
+          "handler": "h9b620934467e68"
+        }
+      ],
+      "forms": 0,
+      "tables": 1
+    },
+    {
+      "id": "view-musicplayer",
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "masterMusicToggle",
+          "label": "",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Tambah Lagu",
+          "handler": "hdc7df47cdf7f85"
+        }
+      ],
+      "forms": 0,
+      "tables": 1
+    },
+    {
+      "id": "view-approvals",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Refresh",
+          "handler": "h59a25f87474c3b"
+        }
+      ],
+      "forms": 0,
+      "tables": 1
+    },
+    {
+      "id": "view-loginActivity",
+      "controls": [
+        {
+          "tag": "SELECT",
+          "id": "loginActivityRoleFilter",
+          "label": "Dashboard (Admin & Staff)\n                Admin saja\n                Staff saja\n                Customer\n                Semua",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "loginActivityRefreshBtn",
+          "label": "Refresh",
+          "handler": null
+        }
+      ],
+      "forms": 0,
+      "tables": 1
+    }
+  ]
+}

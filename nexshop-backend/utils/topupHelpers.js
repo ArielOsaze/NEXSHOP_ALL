@@ -74,6 +74,33 @@ function isForeignProduct(kategori, kodeProduk, namaProduk = "") {
     return isForeignRegion(kategori) || isForeignRegionCode(kodeProduk) || isForeignName;
 }
 
+// Supplier SKU evidence, not storefront names/categories/codes, determines
+// eligibility. The caller must bind a description to the exact supplier SKU.
+// Legacy DB `deskripsi` is not supplier provenance and is intentionally ignored.
+function classifyIndonesiaRegion(product) {
+    if (!product || typeof product !== 'object' ||
+        typeof product.kode_produk !== 'string' || !product.kode_produk.trim() ||
+        typeof product.supplier_sku !== 'string' ||
+        product.supplier_sku !== product.kode_produk) return 'unknown';
+    const text = typeof product.supplier_description === 'string'
+        ? product.supplier_description.normalize('NFKC').toLowerCase() : '';
+    if (!text.trim()) return 'unknown';
+    const region = '(?:region|regional|wilayah|server|khusus|untuk|only|hanya|negara)';
+    // Never interpret `ID` as country: supplier prose also uses it for player IDs.
+    const indo = '(?:indonesia|indonesian)';
+    const foreign = '(?:malaysia|filipina|philippines|vietnam|singapore|singapura|thailand|global|worldwide|internasional|international|brunei|brazil|brasil|india|turki|turkey|myanmar|kamboja|cambodia|laos|taiwan|hong\\s*kong|korea|japan|jepang|china|tiongkok|sea)';
+    const positive = new RegExp(`\\b${region}\\s*[:=\\-]?\\s*${indo}\\b(?!\\s+(?:tujuan|transaksi|akun|player|user))|\\b${indo}\\s+${region}\\b`, 'i').test(text);
+    const negative = new RegExp(`\\b(?:tidak|nggak|ga|gak|bukan|exclude|excluding|except|kecuali|non)\\s+(?:(?:bisa|dapat|untuk|ke|di|melayani|support|mendukung|berlaku|region|regional|wilayah|server)\\s+){0,5}${indo}\\b`, 'i').test(text);
+    const other = new RegExp(`\\b${region}\\s*[:=\\-]?\\s*${foreign}\\b|\\b${foreign}\\s+${region}\\b|\\b${region}\\s*[:=\\-]?\\s*${indo}\\s*(?:dan|atau|&|,|/)\\s*${foreign}\\b`, 'i').test(text);
+    if (negative || (positive && other)) return 'excluded';
+    if (other) return 'foreign';
+    return positive ? 'indonesia' : 'unknown';
+}
+
+function isIndonesiaEligibleProduct(product) {
+    return classifyIndonesiaRegion(product) === 'indonesia';
+}
+
 // ===========================================================
 // MARKUP — hitung harga jual "wajar" dari harga modal
 // ===========================================================
@@ -422,6 +449,8 @@ module.exports = {
     isForeignRegion,
     isForeignRegionCode,
     isForeignProduct,
+    classifyIndonesiaRegion,
+    isIndonesiaEligibleProduct,
     MARKUP_TIERS,
     MARKUP_CAP_ABSOLUT,
     AUTO_MARKUP_ROUND,

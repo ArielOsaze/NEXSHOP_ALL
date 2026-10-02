@@ -4,7 +4,7 @@ const {
     hitungMarkupWajar,
     cleanProductName,
     isCheckerUtilityProduct,
-    isForeignProduct,
+    isIndonesiaEligibleProduct,
     isGameProduct,
     isPascabayarProduct
 } = require("../utils/topupHelpers");
@@ -64,7 +64,7 @@ async function ambilSemuaProdukAktif() {
     const kolom = [
         "id", "nama", "kode_produk", "kategori", "sort_order",
         "source_category_name", "source_operator_id", "source_operator_name", "source_jenis_name",
-        "source_format_form", "source_requires_server_id", "harga_beli", "harga_jual", "butuh_server_id", "source_status",
+        "source_format_form", "source_requires_server_id", "harga_beli", "harga_jual", "butuh_server_id", "source_status", "supplier_sku", "supplier_description",
         "operator_logo", "item_icon", "manual_category_override", "manual_name_override"
     ].join(", ");
 
@@ -190,11 +190,11 @@ async function bangunIndeks() {
 
     for (const p of produk) {
         // Produk yang provider-nya menandai non-aktif tidak pernah tampil.
-        if (p.source_status && p.source_status !== "active") continue;
+        if (p.source_status !== "active") continue;
         // SKU utilitas "Cek Nama/ID/Nickname" bukan produk jualan.
         if (isCheckerUtilityProduct(p.nama)) continue;
         // Pertahanan berlapis: baris lama region luar Indonesia.
-        if (isForeignProduct(p.kategori, p.kode_produk, p.nama)) continue;
+        if (!isIndonesiaEligibleProduct(p)) continue;
 
         // Harga jual 0 -> hitung dari harga modal memakai aturan markup resmi.
         if (!p.harga_jual || Number(p.harga_jual) === 0) {

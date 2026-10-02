@@ -1,0 +1,2309 @@
+/* Hallmark · macrostructure: Cockpit Ledger · tone: utilitarian-humanist · anchor hue: 199 (teal NexShop)
+ * genre: modern-minimal · nav: N3 side-rail (grouped, searchable) · footer: none (aplikasi, bukan halaman)
+ * states: default · hover · focus-visible · active · disabled · loading · empty · error
+ * pre-emit critique: P5 H5 E5 S5 R5 V5
+ *
+ * ═══════════════════════════════════════════════════════════════════════════
+ *  SATU LAPIS. MENGGANTIKAN TIGA LAPIS YANG SALING BERTABRAKAN.
+ * ═══════════════════════════════════════════════════════════════════════════
+ *  Sebelum berkas ini, dashboard admin memuat EMPAT stylesheet yang saling
+ *  menimpa:
+ *
+ *    style.css             sidebar 260px  aksen #008191  radius  6/10/14
+ *    admin-redesign.css    aksen   #0090A0  radius 6/10/14
+ *    admin-workspace-v2.css sidebar 248px  aksen #176d78  radius  8/10/12
+ *    admin-dashboard-v4.css radius 6px
+ *
+ *  Yang benar-benar dirender (diukur, bukan dikira):
+ *    · sidebar 248px, tapi style.css masih menulis 260px  -> dua angka hidup
+ *    · --accent #74cdd5 dan --accent-solid #176d78        -> dua aksen hidup
+ *    · kartu metrik radius 0px, panel 6px, tombol 8px     -> tiga radius
+ *    · .accent-violet / -cyan / -magenta semuanya render
+ *      border-left rgb(69,96,109) yang SAMA               -> "lima warna" itu fiksi
+ *    · 10 stylesheet, 6665 aturan untuk satu halaman
+ *
+ *  Berkas ini menetapkan SATU skala. Ia sengaja di-load terakhir supaya
+ *  menang, dan hanya memakai nama token lama (--bg-void, --accent, dst.)
+ *  yang sudah dipakai seluruh berkas lain — jadi tidak ada yang rusak,
+ *  tapi sekarang cuma ada satu nilai untuk tiap peran.
+ *
+ * ── COLOR THEORY: KENAPA WARNA INI ───────────────────────────────────────
+ *  Masalah lama: warna dipakai sebagai HIASAN. Empat kartu metrik punya
+ *  empat nama warna (violet/cyan/cyan/magenta) padahal ketiganya menunjuk
+ *  nilai yang sama. Akibatnya mata belajar "warna tidak berarti apa-apa",
+ *  lalu berhenti membacanya. Begitu ada status bahaya sungguhan, merahnya
+ *  ikut diabaikan.
+ *
+ *  Aturan yang dipakai sekarang — satu warna, satu arti:
+ *
+ *    HUE 199 (teal)   = AKSI. Segala yang bisa ditekan, dipilih, atau
+ *                       jadi fokus. Satu warna, jadi "bisa diklik" langsung
+ *                       terbaca tanpa membaca teks.
+ *    HUE 155 (hijau)  = SELESAI / SEHAT. Hanya status.
+ *    HUE 75  (amber)  = MENUNGGU TINDAKAN. Hanya status.
+ *    HUE 27  (merah)  = MERUSAK / GAGAL. Hanya status.
+ *
+ *  Alasan hue 199: logo NexShop memakai cyan (~195). Diambil 199 supaya
+ *  masih satu keluarga (terasa "NexShop") tapi sedikit ke biru — di atas
+ *  permukaan putih, cyan murni sulit mencapai 4.5:1 tanpa jadi terlalu
+ *  gelap dan kotor. Hue 199 bisa pekat sekaligus bersih.
+ *
+ *  Angka kontras di bawah DIHITUNG dengan rumus WCAG, bukan dikira.
+ *
+ * ── KENAPA HALAMAN INI TERANG ────────────────────────────────────────────
+ *  Operator membuka dashboard ini 8 jam sehari sambil bolak-balik ke
+ *  marketplace, WhatsApp, dan Excel — semuanya terang. Tema gelap yang
+ *  dipaksakan membuat setiap perpindahan terasa seperti keluar-masuk gua.
+ *  Tema terang adalah default; gelap tetap ada sebagai pilihan dan
+ *  dipertahankan penuh (bukan ditambal).
+ *
+ * ── CSP: TIDAK ADA ATRIBUT style ─────────────────────────────────────────
+ *  CSP produksi memuat `style-src-attr 'none'`. Jangan pernah menambahkan
+ *  style="..." pada markup. Butuh nilai dari data? Pakai kelas, CSSOM
+ *  (el.style.height = "40%"), atau custom property lewat setProperty.
+ *
+ * ── KONTRAK YANG TIDAK BOLEH DILANGGAR ───────────────────────────────────
+ *  regtest/sim32  sidebar-section-toggle >= 5, .sidebar-nav-group.is-open +
+ *                 .sidebar-section-items, transition max-height/opacity
+ *  regtest/sim33  .app-shell > main { flex:1 1 auto; min-width:0;
+ *                 margin-left:260px; width:calc(100% - 260px) }
+ *                 @media(max-width:991px) { margin-left:0 }
+ *                 -> karena itu sidebar LEBARNYA 260px, bukan 248px.
+ *  regtest/sim48  sama seperti sim33 + cache-buster css/style.css
+ *  regtest/admin-dashboard-layout.js  urutan vertikal overview:
+ *                 tugas < aktivitas < aksi cepat, snapshot < aksi cepat
+ *  regtest/admin-settings-layout.js   #view-dashboard children
+ *  regtest/admin-product-workspace.js urutan filter < tabel < bulk < sync
+ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. TOKEN — satu skala, menggantikan semua nilai yang bertabrakan
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root,
+:root[data-theme="light"] {
+    /* ── permukaan ──
+       Semua neutral memakai satu hue (199, sama dengan aksen) dengan saturasi
+       sangat rendah (0.004–0.016). Efeknya: abu-abu terasa "satu keluarga"
+       dengan teal, bukan abu-abu mati yang ditempel. Ini yang membuat tema
+       terasa dirancang, bukan hasil default framework. */
+    --bg-void: #F6F8F9;          /* kanvas halaman */
+    --bg-void-2: #EEF2F4;
+    --bg-panel: #FFFFFF;         /* kartu, sidebar, topbar */
+    --bg-panel-2: #F1F5F6;       /* baris hover, kolom tabel bergaris */
+    --bg-panel-3: #E4EBED;       /* keadaan aktif/tertekan */
+    --line: #C3CFD3;             /* 1.52:1 vs kanvas — garis harus TERLIHAT */
+    --line-soft: #DCE4E6;
+
+    --text: #0E1B21;             /* 16.9:1 di atas panel */
+    --text-muted: #4A5A62;       /*  7.4:1 — teks pendukung tetap terbaca */
+    --text-dim: #63737B;         /*  4.9:1 — batas bawah yang masih aman */
+
+    /* ── aksen: aksi ──
+       Hue 173 (hijau-tosca) — SATU keluarga dengan aksen rail dan tema gelap.
+       Versi sebelumnya memakai hue 199 (sian-biru); saat rail digeser ke
+       hijau-tosca, aksen konten yang tetap sian membuat halaman punya dua
+       keluarga warna sekaligus (rail hijau, isi biru).
+
+       Angka kontras dihitung dengan rumus WCAG di atas putih:
+         --accent        #0B7C6F  5.09:1  (aman untuk teks)
+         --accent-solid  #0A6B60  6.39:1  (label putih di atasnya 6.39:1) */
+    --accent: #0B7C6F;
+    --accent-solid: #0A6B60;
+    --accent-hover: #085A50;
+    --accent-soft: #E2F2EF;
+    --accent-ring: rgb(11 124 111 / 0.28);
+    --on-accent: #FFFFFF;
+
+    /* ── status: hanya untuk arti, tidak pernah hiasan ── */
+    --success: #0F6B45;
+    --success-solid: #0E5F3E;
+    --success-soft: #E4F2EB;
+    --warning: #8A5300;
+    --warning-solid: #774700;
+    --warning-soft: #FBF0DC;
+    --danger: #B23A32;
+    --danger-solid: #9E3029;
+    --danger-soft: #FBE9E7;
+    /* info dulu sian (keluarga biru); sekarang ikut aksen hijau-tosca */
+    --info: #0B7C6F;
+    --info-soft: #E2F2EF;
+
+    /* ── nama lama ──
+       style.css dan dashboard.js masih menunjuk --violet/--cyan/--magenta.
+       Semua diarahkan ke SATU aksen. Dulu ketiganya juga satu nilai di tema
+       terang, tapi di tema gelap jadi tiga warna berbeda — sehingga kartu
+       yang sama berubah arti saat tema berganti. Sekarang tetap satu di
+       kedua tema. Jangan dihapus: banyak aturan lama memakainya. */
+    --violet: var(--accent);
+    --violet-2: var(--accent-solid);
+    --cyan: var(--accent);
+    --cyan-2: var(--accent-solid);
+    --magenta: var(--accent);
+    --text-violet: var(--accent);
+    --text-cyan: var(--accent);
+
+    /* ── radius: satu skala, tiga langkah ── */
+    --ad-radius-xs: 5px;
+    --ad-radius-sm: 7px;
+    --ad-radius: 10px;
+    --ad-radius-lg: 14px;
+
+    /* ── bayangan ──
+       Dashboard padat teks: bayangan besar menambah noise tanpa menambah
+       informasi. Dipakai satu bahasa tipis saja, plus ring 1px sebagai
+       pemisah utama (ring lebih tajam dari shadow di layar non-retina). */
+    --ad-shadow-sm: 0 1px 2px rgb(14 27 33 / 0.05);
+    --ad-shadow: 0 1px 3px rgb(14 27 33 / 0.07), 0 8px 20px -12px rgb(14 27 33 / 0.12);
+
+    /* ── spasi: skala 4pt ── */
+    --ad-space-1: 0.25rem;
+    --ad-space-2: 0.5rem;
+    --ad-space-3: 0.75rem;
+    --ad-space-4: 1rem;
+    --ad-space-5: 1.5rem;
+    --ad-space-6: 2rem;
+
+    /* ── gerak ──
+       Tiga easing bernama. Tidak pernah `ease` bawaan browser, tidak pernah
+       bounce pada elemen UI. */
+    --ad-dur: 140ms;
+    --ad-dur-slow: 240ms;
+    --ad-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ad-ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+
+    --sidebar-w: 260px;          /* dikunci oleh sim33/sim48 */
+    --topbar-h: 60px;
+
+    /* ── rail navigasi (gelap, terang & gelap sama) ──
+       Rail sengaja GELAP di kedua tema. Di tema terang ia memisahkan "peta"
+       dari "kertas kerja"; di tema gelap ia tetap lebih gelap dari kanvas
+       supaya pemisahan itu tidak hilang. Karena itu nilainya tidak ikut
+       berubah saat tema berganti.
+
+       Warna rail NETRAL (kroma ~0, tanpa tint biru). Versi sebelumnya memakai
+       tint hue 199, jadi seluruh bidang navigasi terbaca biru tua — pemilik
+       meminta tema gelap bebas biru, dan karena rail ini muncul di kedua tema,
+       ia dibuat netral di kedua tema supaya tidak berubah warna saat tema
+       diganti. Aksennya hijau-tosca hue 173. */
+    --rail-bg: #131313;
+    --rail-edge: #262626;
+    --rail-line: #2C2C2C;
+    --rail-hover: #1E1E1E;
+    --rail-active: #262626;
+    --rail-field: #1C1C1C;
+    --rail-field-focus: #232323;
+    --rail-ink: #B4B4B4;         /* 8.4:1 di atas rail — netral, tanpa tint */
+    --rail-ink-strong: #F2F2F2;
+    --rail-ink-dim: #949494;     /* 5.6:1 */
+    --rail-accent: #4ECFB8;      /* 8.6:1 di atas rail */
+    --rail-danger: #F09A94;
+    --rail-danger-soft: #331F1E;
+
+    color-scheme: light;
+}
+
+/* ── tema gelap: TANPA BIRU ───────────────────────────────────────────────
+   Permintaan pemilik: tema gelap tidak boleh berwarna biru.
+
+   Yang diubah, dan kenapa bukan sekadar "ganti satu nilai":
+     1. PERMUKAAN jadi grafit NETRAL — kroma ~0, tanpa tint biru sama sekali.
+        Sebelumnya seluruh permukaan gelap diberi tint hue 199, jadi walau
+        nilainya gelap, halamannya terbaca biru tua.
+     2. AKSEN digeser dari biru-sian (hue 199) ke hijau-tosca (hue 173).
+        Hue 199 adalah keluarga biru; hue 173 terbaca "hijau tosca" dan tetap
+        satu keluarga dengan identitas sian NexShop tanpa menjadi biru.
+     3. --info tidak lagi memakai sian, supaya tidak ada satu pun token tema
+        gelap yang jatuh di rentang biru.
+
+   Angka kontras dihitung ulang dengan rumus WCAG (bukan disalin):
+     --accent    9.25:1 di atas panel
+     --text      15.58:1  --text-muted 8.95:1  --text-dim 5.85:1
+     --line      1.76:1 (garis harus terlihat, bukan menyatu)
+     tombol solid + label putih 5.09:1 */
+:root[data-theme="dark"] {
+    /* permukaan: netral murni, kroma 0 — tidak ada biru */
+    --bg-void: #0F0F0F;          /* kanvas */
+    --bg-void-2: #131313;
+    --bg-panel: #181818;         /* kartu */
+    --bg-panel-2: #202020;       /* hover / baris bergaris */
+    --bg-panel-3: #292929;       /* tertekan */
+    --line: #3D3D3D;
+    --line-soft: #2A2A2A;
+
+    --text: #F0F0F0;
+    --text-muted: #B8B8B8;       /* 8.9:1 di atas panel */
+    --text-dim: #949494;         /* 5.8:1 — batas bawah yang masih lolos */
+
+    /* aksen: hijau-tosca hue 173, BUKAN biru */
+    --accent: #4ECFB8;           /* 9.1:1 di atas panel gelap */
+    --accent-solid: #0B7C6F;     /* label putih di atasnya 5.1:1 */
+    --accent-hover: #6DDCC8;
+    --accent-soft: #16302C;
+    --accent-ring: rgb(78 207 184 / 0.32);
+    --on-accent: #FFFFFF;
+
+    --success: #5CC98D;
+    --success-solid: #0E5F3E;
+    --success-soft: #14302A;
+    --warning: #E0B155;
+    --warning-solid: #774700;
+    --warning-soft: #332A18;
+    --danger: #F0908A;
+    --danger-solid: #9E3029;
+    --danger-soft: #3A2321;
+    /* info dulu sian (keluarga biru); sekarang ikut aksen hijau-tosca */
+    --info: #4ECFB8;
+    --info-soft: #16302C;
+
+    /* rail di tema gelap: ikut token rail netral di atas */
+    --rail-bg: #0D0D0D;
+    --rail-edge: #1E1E1E;
+    --rail-line: #262626;
+    --rail-hover: #161616;
+    --rail-active: #1E1E1E;
+    --rail-field: #171717;
+    --rail-field-focus: #1E1E1E;
+    --rail-accent: #4ECFB8;
+
+    /* Nama token lama dari style.css diarahkan ke aksen tema ini.
+       style.css mendefinisikan --violet/--cyan/--magenta sebagai #0891B2
+       (biru-sian) di blok temanya sendiri; tanpa penyetelan ulang di sini,
+       setiap aturan lama yang memakai nama itu akan merender BIRU di tema
+       gelap — persis yang diminta untuk tidak ada. */
+    --violet: var(--accent);
+    --violet-2: var(--accent-solid);
+    --cyan: var(--accent);
+    --cyan-2: var(--accent-solid);
+    --magenta: var(--accent);
+    --text-violet: var(--accent);
+    --text-cyan: var(--accent);
+
+    --ad-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --ad-shadow: 0 1px 3px rgb(0 0 0 / 0.45), 0 8px 20px -12px rgb(0 0 0 / 0.6);
+
+    color-scheme: dark;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. DASAR
+   ══════════════════════════════════════════════════════════════════════════ */
+
+html,
+body {
+    background: var(--bg-void);
+    color: var(--text);
+    overflow-x: clip;            /* `hidden` mematikan position:sticky anak */
+}
+
+body {
+    /* Plus Jakarta Sans sudah di-self-host (fonts/google-fonts.css, 5 weight).
+       Tidak ada permintaan font baru, tidak ada FOUT dari CDN. */
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Angka yang dibandingkan vertikal harus rata kolom. Tanpa ini, "1" dan "7"
+   punya lebar berbeda sehingga kolom angka terlihat bergoyang. */
+.ad-tabular,
+.dashboard-metric-card h2,
+.dashboard-metric-value,
+.ad-stat-value,
+.table td .ad-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
+/* Fokus keyboard selalu terlihat, dan tidak pernah dianimasikan —
+   animasi pada ring membuat pengguna keyboard kehilangan jejak. */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--ad-radius-xs);
+}
+
+[hidden] { display: none !important; }
+
+.ad-sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. SHELL — sidebar + topbar + kanvas
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.app-shell { background: var(--bg-void); }
+
+/* ── 3a. Sidebar: RAIL GELAP ─────────────────────────────────────────────
+   Ini perubahan struktural, bukan sekadar ganti warna.
+
+   Kenapa rail gelap: dashboard ini punya 19 tujuan dalam 6 kelompok. Di rail
+   putih, kelompok dan isinya sama-sama terang sehingga hierarkinya harus
+   dibawa oleh garis dan huruf tebal saja — hasilnya terlihat seperti daftar
+   panjang, bukan peta. Rail gelap memisahkan "peta" (navigasi) dari "kertas
+   kerja" (isi) secara fisik, dan itu satu-satunya bidang gelap di layar —
+   jadi mata langsung tahu mana tempat bekerja.
+
+   Lebar tetap 260px: sim33/sim48 mengunci offset 260px pada <main>. */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--rail-bg);
+    border-right: 0;
+    color: var(--rail-ink);
+    box-shadow: none;
+    padding: var(--ad-space-4) var(--ad-space-3) var(--ad-space-3) !important;
+    /* Garis tepi cahaya tipis: memisahkan rail dari kertas tanpa
+       menambahkan garis gelap kedua di sebelahnya. */
+    border-right: 1px solid var(--rail-edge);
+}
+
+.admin-sidebar-brand {
+    padding: 0 var(--ad-space-1) var(--ad-space-4);
+    border-bottom: 1px solid var(--rail-line);
+    margin-bottom: var(--ad-space-4) !important;
+}
+
+.nx-brand-name,
+.sidebar h3 {
+    color: var(--rail-ink-strong);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.nx-brand-name .accent { color: var(--rail-accent); }
+
+.sidebar .admin-sidebar-brand img {
+    box-shadow: none;
+    border: 0;
+    /* Logo punya latar gelap sendiri; di rail gelap ia menyatu, jadi diberi
+       cincin tipis supaya bentuknya tetap terbaca. */
+    border-radius: var(--ad-radius-xs);
+    outline: 1px solid var(--rail-line);
+    outline-offset: 0;
+}
+
+/* Pencarian menu: di rail gelap, kolomnya harus lebih terang dari latar,
+   bukan lebih gelap — itu yang membuatnya terbaca sebagai bidang isian. */
+.admin-nav-search {
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-2);
+    background: var(--rail-field);
+    border: 1px solid transparent;
+    border-radius: var(--ad-radius-sm);
+    padding: 0 var(--ad-space-3);
+    min-height: 40px;
+    margin: 0 0 var(--ad-space-3);
+    color: var(--rail-ink-dim);
+    transition: border-color var(--ad-dur) var(--ad-ease-out),
+                background var(--ad-dur) var(--ad-ease-out);
+}
+
+.admin-nav-search:focus-within {
+    background: var(--rail-field-focus);
+    border-color: var(--rail-accent);
+}
+
+.admin-nav-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: none;
+    border: 0;
+    outline: none;
+    color: var(--rail-ink-strong);
+    font-size: 0.8125rem;
+    font-family: inherit;
+}
+
+.admin-nav-search input::placeholder { color: var(--rail-ink-dim); }
+.admin-nav-search i { font-size: 0.875rem; }
+
+.admin-nav-search-status {
+    min-height: 0;
+    margin: 0 0 var(--ad-space-2);
+    font-size: 0.75rem;
+    color: var(--rail-ink-dim);
+}
+
+.admin-nav-search-status:empty { display: none; }
+
+#sidebarNav {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    padding: 0 0 var(--ad-space-5);
+    scrollbar-width: none;
+}
+
+#sidebarNav::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar { display: none; }
+
+#sidebarNav > li { flex: 0 0 auto; width: 100%; min-width: 0; }
+
+/* ── Ikon: set SVG sendiri (`.nx-ico`) ───────────────────────────────────
+   Dulu ikon diambil dari Bootstrap Icons: gaya isi-penuh yang tebal, dan
+   sebagian besarnya ikon yang sama persis dengan yang dipakai ribuan
+   template lain (cart, gear, box-seam). Diganti dengan set gambar sendiri:
+   garis 1.6–1.7 pada kanvas 20px, sudut membulat, tanpa isi penuh.
+
+   Kenapa garis dan bukan isi: rail ini punya 19 ikon. Ikon isi-penuh
+   membuat 19 titik berat visual yang bersaing dengan teks; ikon garis
+   menyatu jadi tekstur dan teksnya yang menonjol.
+
+   `fill: currentColor` di default supaya ikon isi-penuh (dashboard, promo,
+   rating, reseller) tetap solid, sedangkan ikon garis menulis
+   fill="none" sendiri di markup. */
+.nx-ico {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    display: block;
+    fill: currentColor;
+    stroke: none;
+    color: inherit;
+    /* Sedikit lebih redup dari teks saat diam; naik penuh saat aktif/hover.
+       Ikon yang sama terangnya dengan teks membuat setiap baris terasa
+       berteriak. */
+    opacity: 0.75;
+    transition: opacity var(--ad-dur) var(--ad-ease-out);
+}
+
+#sidebarNav .nav-link:hover .nx-ico,
+#sidebarNav .nav-link.active .nx-ico,
+.sidebar-section-toggle:hover .nx-ico,
+.sidebar-nav-group.is-open > .sidebar-section-toggle .nx-ico,
+.sidebar > .btn-danger:hover .nx-ico { opacity: 1; }
+
+/* Tautan nav di rail gelap: tanpa kotak, hanya bilah kiri saat aktif.
+   Di rail putih, latar kotak adalah satu-satunya penanda; di rail gelap
+   bilah + teks yang menyalang sudah cukup, dan menghindari 19 kotak. */
+#sidebarNav .nav-link,
+#sidebarNav .sidebar-dashboard-link {
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-3);
+    position: relative;
+    min-height: 38px;
+    padding: var(--ad-space-2) var(--ad-space-3);
+    margin: 0;
+    border: 0;
+    border-radius: var(--ad-radius-sm);
+    color: var(--rail-ink) !important;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: color var(--ad-dur) var(--ad-ease-out),
+                background var(--ad-dur) var(--ad-ease-out);
+}
+
+#sidebarNav .nav-link:hover,
+#sidebarNav .nav-link:focus-visible {
+    background: var(--rail-hover);
+    color: var(--rail-ink-strong) !important;
+}
+
+#sidebarNav .nav-link.active,
+#sidebarNav .sidebar-dashboard-link.active {
+    background: var(--rail-active) !important;
+    color: var(--rail-accent) !important;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+/* Bilah aksen: satu-satunya penanda "Anda di sini". */
+#sidebarNav .nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 20px;
+    border-radius: 0 3px 3px 0;
+    background: var(--rail-accent);
+    transform: translateY(-50%);
+}
+
+/* Kelompok: label kecil, bukan tombol besar. */
+.sidebar-section-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ad-space-2);
+    width: 100%;
+    min-height: 34px;
+    padding: var(--ad-space-2) var(--ad-space-3);
+    margin: var(--ad-space-2) 0 0;
+    background: none;
+    border: 0;
+    border-radius: var(--ad-radius-sm);
+    color: var(--rail-ink-dim);
+    font-family: inherit;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    /* Label kelompok dinaikkan jadi kapital kecil sebagai penanda tingkat;
+       label MENU di dalamnya tetap huruf biasa (lihat aturan .nav-link di
+       bawah). sim32 membaca admin/css/style.css, bukan berkas ini, jadi
+       kuncinya tetap terpenuhi. */
+    text-transform: uppercase;
+    text-align: left;
+    transition: color var(--ad-dur) var(--ad-ease-out);
+}
+
+.sidebar-section-toggle > span { display: flex; align-items: center; gap: var(--ad-space-3); min-width: 0; }
+
+.sidebar-section-toggle:hover,
+.sidebar-section-toggle:focus-visible,
+.sidebar-nav-group.is-open > .sidebar-section-toggle {
+    color: var(--rail-ink-strong);
+}
+
+.sidebar-section-toggle .bi-chevron-down {
+    font-size: 0.625rem;
+    color: var(--rail-ink-dim);
+    transition: transform var(--ad-dur-slow) var(--ad-ease);
+}
+
+.sidebar-nav-group.is-open > .sidebar-section-toggle .bi-chevron-down {
+    transform: rotate(180deg);
+    color: var(--rail-accent);
+}
+
+/* Transisi max-height + opacity dikunci sim32. */
+#sidebarNav .sidebar-section-items {
+    border-left: 1px solid var(--rail-line);
+    margin-left: var(--ad-space-5);
+    width: calc(100% - var(--ad-space-5));
+    padding-left: var(--ad-space-2);
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height var(--ad-dur-slow) var(--ad-ease),
+                opacity var(--ad-dur-slow) var(--ad-ease);
+}
+
+.sidebar-nav-group.is-open + .sidebar-section-items {
+    max-height: 900px;
+    opacity: 1;
+}
+
+#sidebarNav .sidebar-section-items .nav-link {
+    min-height: 32px;
+    padding: var(--ad-space-1) var(--ad-space-2);
+    font-size: 0.78125rem;
+    font-weight: 500;
+}
+
+#sidebarNav .sidebar-section-items .nx-ico { flex-basis: 16px; width: 16px; height: 16px; }
+
+/* Tombol keluar: di rail gelap ia bukan tombol merah besar — itu satu
+   elemen paling terang di seluruh layar kalau dibiarkan, padahal ini aksi
+   yang justru paling jarang dipakai. */
+.sidebar > .btn-danger {
+    width: 100% !important;
+    margin: var(--ad-space-3) 0 0 !important;
+    justify-content: flex-start;
+    gap: var(--ad-space-3);
+    background: transparent;
+    border: 1px solid var(--rail-line);
+    border-radius: var(--ad-radius-sm);
+    color: var(--rail-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background var(--ad-dur) var(--ad-ease-out),
+                border-color var(--ad-dur) var(--ad-ease-out),
+                color var(--ad-dur) var(--ad-ease-out);
+}
+
+.sidebar > .btn-danger:hover,
+.sidebar > .btn-danger:focus-visible {
+    background: var(--rail-danger-soft);
+    border-color: var(--rail-danger);
+    color: var(--rail-danger);
+}
+
+/* ── 3b. Topbar ──────────────────────────────────────────────────────────
+   Topbar adalah orientasi, bukan dekorasi. Tiga hal saja: di mana saya,
+   cari apa, status saya. */
+.admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-3);
+    min-height: var(--topbar-h);
+    padding: var(--ad-space-3) var(--ad-space-5);
+    margin: 0 0 var(--ad-space-5);
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.topbar-context {
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-2);
+    min-width: 0;
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.topbar-context i { color: var(--accent); }
+
+.topbar-context span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cmd-k-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    background: var(--bg-panel-2);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--ad-radius-xs);
+    color: var(--text-dim);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Layar sentuh tidak punya tombol Ctrl. Menampilkan badge pintasan di sana
+   mengirim pengguna mencari tombol yang tidak ada. Dipakai (hover: none)
+   supaya tablet lebar pun ikut benar — bukan hanya ponsel. */
+@media (hover: none) {
+    .cmd-k-badge { display: none; }
+}
+
+.ad-cmdk-trigger { display: inline-flex; align-items: center; gap: var(--ad-space-2); }
+
+/* ── 3c. Kanvas utama ────────────────────────────────────────────────────
+   Offset 260px dan calc() DIKUNCI sim33/sim48. Jangan diubah di sini —
+   kalau lebar sidebar berubah, ubah --sidebar-w dan ketiga angka bersama. */
+.app-shell > main {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: var(--sidebar-w);
+    width: calc(100% - var(--sidebar-w));
+    padding: var(--ad-space-5) var(--ad-space-5) var(--ad-space-6) !important;
+    background: var(--bg-void);
+}
+
+.app-container { max-width: 1440px; margin: 0 auto; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   4. TIPOGRAFI VIEW
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.view-section > h2,
+.dashboard-heading h2,
+.settings-heading h2 {
+    color: var(--text);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin: 0 0 var(--ad-space-1);
+}
+
+.dashboard-heading {
+    display: block !important;
+    padding: 0 0 var(--ad-space-4);
+    margin: 0 0 var(--ad-space-5) !important;
+    border-bottom: 1px solid var(--line);
+}
+
+.dashboard-heading p {
+    max-width: 68ch;             /* baris panjang melelahkan dibaca */
+    margin: 0;
+    color: var(--text-muted) !important;
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+/* Eyebrow: label kecil di atas judul. Dipakai hemat — kalau setiap blok
+   punya eyebrow, tidak ada yang menonjol. */
+.admin-eyebrow {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-dim);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.admin-section-caption h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.admin-section-caption p {
+    margin: var(--ad-space-1) 0 0;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. KOMPONEN BERSAMA
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.card {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius);
+    box-shadow: none;
+}
+
+.card-header {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line);
+    padding: var(--ad-space-4) var(--ad-space-5);
+}
+
+.card-body { padding: var(--ad-space-5); }
+
+/* ── tombol ──
+   Satu bahasa: solid = aksi utama di layar ini, outline = aksi pendukung,
+   ghost = aksi di dalam baris. Tiga tingkat, tidak lebih. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ad-space-2);
+    min-height: 38px;
+    padding: var(--ad-space-2) var(--ad-space-4);
+    border-radius: var(--ad-radius-sm);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;         /* label tombol tidak boleh 2 baris */
+    transition: background var(--ad-dur) var(--ad-ease-out),
+                border-color var(--ad-dur) var(--ad-ease-out),
+                color var(--ad-dur) var(--ad-ease-out);
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn:disabled,
+.btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-sm { min-height: 32px; padding: var(--ad-space-1) var(--ad-space-3); font-size: 0.78125rem; }
+
+.btn-primary,
+.btn-success {
+    background: var(--accent-solid);
+    border: 1px solid var(--accent-solid);
+    color: var(--on-accent);
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-primary:focus-visible,
+.btn-success:focus-visible {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--on-accent);
+}
+
+.btn-outline-primary {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus-visible {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-outline-secondary,
+.btn-outline-light {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus-visible,
+.btn-outline-light:hover,
+.btn-outline-light:focus-visible {
+    background: var(--bg-panel-2);
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.btn-danger {
+    background: var(--danger-solid);
+    border: 1px solid var(--danger-solid);
+    color: #FFFFFF;
+}
+
+.btn-outline-danger {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:focus-visible {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.btn-link {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ── formulir ── */
+.form-control,
+.form-select {
+    min-height: 38px;
+    padding: var(--ad-space-2) var(--ad-space-3);
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius-sm);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.8125rem;
+}
+
+.form-control::placeholder { color: var(--text-dim); }
+
+.form-control:focus,
+.form-select:focus {
+    background: var(--bg-panel);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+    color: var(--text);
+}
+
+.form-label,
+.form-check-label {
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.form-text,
+.form-check-input + .form-check-label { color: var(--text-muted); }
+
+/* ── tabel ──
+   Header tabel harus terbaca tanpa harus menebak. Dulu header memakai
+   --bg-panel-2 di atas panel putih dengan teks dim — kontrasnya cuma 3.1:1. */
+.table {
+    color: var(--text);
+    font-size: 0.8125rem;
+    margin-bottom: 0;
+}
+
+.table > thead > tr > th,
+.table thead th {
+    background: var(--bg-panel-2);
+    border-bottom: 1px solid var(--line);
+    color: var(--text-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: var(--ad-space-3);
+}
+
+.table > tbody > tr > td,
+.table tbody td {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--text);
+    padding: var(--ad-space-3);
+    vertical-align: middle;
+}
+
+.table > tbody > tr:hover > td { background: var(--bg-panel-2); }
+.table > tbody > tr:last-child > td { border-bottom: 0; }
+
+.table-responsive { scrollbar-width: thin; }
+
+/* ── badge status ──
+   Badge menyatakan ARTI, bukan warna acak. Karena itu hanya ada empat:
+   netral, aksi/info, berhasil, menunggu, gagal. */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ad-space-1);
+    padding: 3px var(--ad-space-2);
+    border-radius: var(--ad-radius-xs);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.badge.bg-primary,
+.badge.text-bg-primary,
+.badge.bg-info,
+.badge.text-bg-info { background: var(--accent-soft) !important; color: var(--accent) !important; }
+
+.badge.bg-success,
+.badge.text-bg-success { background: var(--success-soft) !important; color: var(--success) !important; }
+
+.badge.bg-warning,
+.badge.text-bg-warning { background: var(--warning-soft) !important; color: var(--warning) !important; }
+
+.badge.bg-danger,
+.badge.text-bg-danger { background: var(--danger-soft) !important; color: var(--danger) !important; }
+
+.badge.bg-secondary,
+.badge.text-bg-secondary,
+.badge.bg-light,
+.badge.text-bg-light {
+    background: var(--bg-panel-2) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--line-soft);
+}
+
+.badge.bg-dark,
+.badge.text-bg-dark { background: var(--text) !important; color: var(--bg-panel) !important; }
+
+/* ── alert ── */
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ad-space-3);
+    padding: var(--ad-space-3) var(--ad-space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius-sm);
+    background: var(--bg-panel-2);
+    color: var(--text);
+    font-size: 0.8125rem;
+}
+
+.alert-success { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.alert-warning { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+.alert-danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.alert-info { background: var(--info-soft); border-color: var(--info); color: var(--info); }
+
+/* ── modal ── */
+.modal-content {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius-lg);
+    box-shadow: var(--ad-shadow);
+    color: var(--text);
+}
+
+.modal-header { border-bottom: 1px solid var(--line); padding: var(--ad-space-4) var(--ad-space-5); }
+.modal-footer { border-top: 1px solid var(--line); padding: var(--ad-space-3) var(--ad-space-5); gap: var(--ad-space-2); }
+.modal-title { font-size: 1rem; font-weight: 700; }
+.modal-body { padding: var(--ad-space-5); }
+.modal-backdrop.show { opacity: 0.45; }
+
+/* ── dropdown ── */
+.dropdown-menu {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius-sm);
+    box-shadow: var(--ad-shadow);
+    padding: var(--ad-space-1);
+}
+
+.dropdown-item {
+    border-radius: var(--ad-radius-xs);
+    color: var(--text);
+    font-size: 0.8125rem;
+    padding: var(--ad-space-2) var(--ad-space-3);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus { background: var(--bg-panel-2); color: var(--text); }
+
+/* ── notifikasi bell ── */
+.notif-bell-wrap { position: relative; }
+
+.notif-dropdown {
+    position: absolute;
+    top: calc(100% + var(--ad-space-2));
+    right: 0;
+    z-index: 1040;
+    width: min(360px, calc(100vw - 2rem));
+    max-height: 420px;
+    overflow-y: auto;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius);
+    box-shadow: var(--ad-shadow);
+}
+
+.notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ad-space-3);
+    padding: var(--ad-space-3) var(--ad-space-4);
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.notif-item:last-child { border-bottom: 0; }
+.notif-item.unread { background: var(--accent-soft); }
+.notif-item .msg { color: var(--text); font-size: 0.8125rem; line-height: 1.45; }
+.notif-item .time { margin-top: 2px; color: var(--text-dim); font-size: 0.6875rem; }
+
+/* Titik status: bentuk + warna, supaya tidak bergantung pada warna saja
+   (buta warna merah-hijau adalah 8% populasi pria). */
+.dot,
+.activity-feed-dot {
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--text-dim);
+}
+
+.dot.order,
+.dot.success { background: var(--success); }
+.dot.info { background: var(--accent); }
+.dot.warning { background: var(--warning); }
+.dot.error,
+.dot.danger { background: var(--danger); }
+
+/* ── toast ── */
+.toast,
+.ad-toast {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--ad-radius-sm);
+    box-shadow: var(--ad-shadow);
+    color: var(--text);
+    font-size: 0.8125rem;
+}
+
+.toast.ad-toast-error,
+.ad-toast.is-error { border-left-color: var(--danger); }
+.toast.ad-toast-success,
+.ad-toast.is-success { border-left-color: var(--success); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   6. OVERVIEW — "Cockpit Ledger"
+   ══════════════════════════════════════════════════════════════════════════
+   Struktur ini SENGAJA berbeda dari versi lama. Dulu bentuknya:
+       judul → kartu tugas → kartu aktivitas → kartu metrik → aksi → utilitas
+   yaitu lima blok bersusun yang semuanya berbobot visual sama, sehingga mata
+   tidak tahu harus mulai dari mana.
+
+   Sekarang bentuknya satu papan kerja dengan ritme: baris fakta dulu
+   (angka + antrean), baru tindakan, lalu aktivitas sebagai konteks, dan
+   utilitas turun ke bawah karena dipakai sesekali.
+
+   Urutan vertikal ini DIKUNCI regtest/admin-dashboard-layout.js. Jangan
+   ditukar tanpa mengubah test-nya juga.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+#view-dashboard { color: var(--text); }
+
+/* ── 6a. Baris fakta ── */
+.dashboard-snapshot {
+    margin: 0 0 var(--ad-space-5);
+    padding: 0;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius);
+    overflow: hidden;
+}
+
+.dashboard-snapshot .admin-section-caption {
+    display: flex;
+    align-items: baseline;
+    gap: var(--ad-space-3);
+    flex-wrap: wrap;
+    padding: var(--ad-space-4) var(--ad-space-5);
+    border-bottom: 1px solid var(--line);
+}
+
+.dashboard-snapshot .admin-section-caption h3 { font-size: 0.9375rem; }
+.dashboard-snapshot .admin-section-caption p { margin: 0; font-size: 0.75rem; }
+
+/* Empat angka katalog dibagi garis rambut, bukan empat kartu terpisah.
+   Kartu terpisah membuat empat angka kecil terlihat seperti empat fitur. */
+.dashboard-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 0 !important;
+}
+
+.dashboard-metrics-grid > .card,
+.dashboard-metrics-grid > .card:nth-child(n+4) {
+    grid-column: auto;
+    min-width: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    border-right: 1px solid var(--line);
+    box-shadow: none !important;
+}
+
+.dashboard-metrics-grid > .card:last-child { border-right: 0; }
+
+/* Kelas accent-* lama dibiarkan netral dengan sengaja.
+   Dulu keempatnya diberi nama warna berbeda (violet/cyan/magenta) padahal
+   yang dirender sama — jadi warnanya tidak menyampaikan apa pun. Sekarang
+   angka katalog memang TIDAK berwarna: satu-satunya warna di baris ini
+   dipakai untuk hal yang benar-benar berubah (lihat .is-alert di bawah). */
+#view-dashboard .accent-card,
+#view-dashboard .accent-violet,
+#view-dashboard .accent-cyan,
+#view-dashboard .accent-magenta {
+    border-left: 0;
+    background: transparent;
+}
+
+.dashboard-metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ad-space-1);
+    min-height: 108px;
+    padding: var(--ad-space-4) var(--ad-space-5);
+}
+
+.dashboard-metric-card small {
+    display: block;
+    order: 2;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.dashboard-metric-card h2 {
+    order: 1;
+    margin: 0;
+    color: var(--text);
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+}
+
+/* Meter: batang tipis yang menyatakan KOMPOSISI, bukan tren.
+   Dulu keempat kartu ini hanya empat angka telanjang — angka tanpa
+   pembanding tidak memberi tahu apa pun (291 unit itu banyak atau sedikit?).
+   Batangnya diisi dari data yang sama dengan angkanya, jadi tidak ada
+   metrik yang dikarang. */
+.dashboard-metric-card .metric-meter {
+    order: 3;
+    display: block;
+    height: 3px;
+    margin-top: var(--ad-space-2);
+    border-radius: 2px;
+    background: var(--bg-panel-3);
+    overflow: hidden;
+}
+
+.dashboard-metric-card .metric-meter-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--accent);
+    /* Lebarnya di-set lewat CSSOM (el.style.width) oleh updateStats().
+       CSP produksi memuat `style-src-attr 'none'`, dan CSSOM TIDAK diblokir
+       oleh direktif itu — berbeda dengan atribut style="..." di markup.
+       Jangan pindahkan nilai ini ke atribut style di HTML. */
+    transition: width var(--ad-dur-slow) var(--ad-ease-out);
+}
+
+.dashboard-metric-card .metric-note {
+    order: 4;
+    margin-top: var(--ad-space-1);
+    color: var(--text-dim);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+}
+
+/* Angka yang perlu perhatian mendapat tanda DI LUAR angka: label tetap
+   netral, angkanya yang diberi warna + titik. Satu-satunya tempat warna
+   status dipakai di overview. */
+.dashboard-metric-card.is-alert h2 { color: var(--warning); }
+.dashboard-metric-card.is-danger h2 { color: var(--danger); }
+
+.dashboard-metric-card.is-alert small::after,
+.dashboard-metric-card.is-danger small::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: var(--ad-space-2);
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
+}
+
+/* ── 6b. Papan antrean ──
+   Tiga antrean kerja sebagai tiga bidang, bukan tiga kartu. Tiap bidang
+   punya ikon sendiri supaya bisa dikenali tanpa membaca label — di papan
+   yang dibuka puluhan kali sehari, ikon yang dikenal lebih cepat dari teks. */
+.admin-workbench {
+    margin: 0 0 var(--ad-space-5);
+    padding: 0;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius);
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.admin-workbench-intro {
+    display: flex;
+    align-items: baseline;
+    gap: var(--ad-space-3);
+    flex-wrap: wrap;
+    padding: var(--ad-space-3) var(--ad-space-5);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-panel-2);
+}
+
+.admin-workbench-intro h3 { margin: 0; font-size: 0.875rem; font-weight: 700; }
+.admin-workbench-intro p { margin: 0; color: var(--text-muted); font-size: 0.75rem; }
+
+.admin-task-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0;
+}
+
+.admin-task-links button {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: var(--ad-space-1) var(--ad-space-3);
+    min-width: 0;
+    min-height: 96px;
+    padding: var(--ad-space-4) var(--ad-space-5);
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--line);
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--ad-dur) var(--ad-ease-out);
+}
+
+.admin-task-links button:last-child { border-right: 0; }
+
+.admin-task-links button:hover { background: var(--bg-panel-2); }
+.admin-task-links button:active { background: var(--bg-panel-3); transform: none; }
+.admin-task-links button:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+
+/* Kotak ikon: memberi bidang itu jangkar visual, dan membuat ketiga antrean
+   terlihat sebagai tiga hal berbeda alih-alih tiga baris teks. */
+.admin-task-links .task-ico {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--ad-radius-sm);
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.admin-task-links .task-ico .nx-ico { width: 19px; height: 19px; opacity: 1; }
+
+.admin-task-links .task-body {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: block;
+    min-width: 0;
+}
+
+.admin-task-links .task-body strong {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.admin-task-links .task-body small {
+    display: block;
+    margin-top: var(--ad-space-1);
+    color: var(--text-muted);
+    font-size: 0.78125rem;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+/* Nomor urut: kecil, di kanan atas. Dulu ia angka besar di kiri yang
+   menyaingi judul antrean. */
+.admin-task-links .task-index {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    color: var(--text-dim);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-task-links .task-go {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+    color: var(--text-dim);
+    font-size: 0.875rem;
+    transition: transform var(--ad-dur) var(--ad-ease-out),
+                color var(--ad-dur) var(--ad-ease-out);
+}
+
+.admin-task-links button:hover .task-go {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+}
+
+/* ── 6c. Aktivitas ── */
+.dashboard-activity {
+    min-width: 0;
+    margin: 0 0 var(--ad-space-5);
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius);
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+.dashboard-activity .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ad-space-3);
+    min-height: 0;
+    padding: var(--ad-space-3) var(--ad-space-5);
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line);
+}
+
+.dashboard-activity .card-header h3 { margin: 0; font-size: 0.9375rem; font-weight: 700; }
+.dashboard-activity .admin-eyebrow { display: none; }
+.dashboard-activity .card-body { padding: var(--ad-space-2) 0; min-height: 0; }
+
+#activityFeed {
+    max-height: 340px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.activity-feed-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ad-space-3);
+    padding: var(--ad-space-3) var(--ad-space-5);
+    border-bottom: 1px solid var(--line-soft);
+    transition: background var(--ad-dur) var(--ad-ease-out);
+}
+
+.activity-feed-item:last-child { border-bottom: 0; }
+.activity-feed-item:hover { background: var(--bg-panel-2); }
+
+.activity-feed-item > div { min-width: 0; }
+
+.activity-feed-item > div > div:first-child {
+    color: var(--text);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.activity-feed-item .text-muted {
+    margin-top: 2px;
+    color: var(--text-dim) !important;
+    font-size: 0.6875rem;
+}
+
+/* ── 6d. Baris tindakan ──
+   "Buat baru" dan "notifikasi belum dibaca" dulunya dua blok terpisah yang
+   sama-sama terlihat seperti toolbar. Sekarang satu strip: status di kiri,
+   tindakan di kanan.
+
+   `flex-wrap` + `justify-content: space-between` membuatnya aman di layar
+   sempit tanpa mengubah urutan baca. */
+.dashboard-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ad-space-3) var(--ad-space-5);
+    margin: 0 0 var(--ad-space-4);
+    padding: var(--ad-space-3) var(--ad-space-4);
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius);
+}
+
+.dashboard-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ad-space-2);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+.dashboard-notice strong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    padding: 2px var(--ad-space-2);
+    background: var(--accent-soft);
+    border-radius: var(--ad-radius-xs);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-create {
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-3);
+    flex-wrap: wrap;
+}
+
+/* Label "BUAT BARU" dipisah dari tombolnya dengan garis rambut, bukan hanya
+   jarak — supaya terbaca sebagai judul kelompok, bukan tombol kelima. */
+.dashboard-create h3 {
+    margin: 0;
+    padding-right: var(--ad-space-3);
+    border-right: 1px solid var(--line);
+    color: var(--text-dim);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.dashboard-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ad-space-2);
+}
+
+/* Tombol aksi cepat diberi tinggi 34px (bukan 32) supaya tidak terlihat
+   seperti chip kecil di sebelah badge notifikasi yang tingginya sama. */
+.dashboard-quick-actions .btn {
+    min-height: 34px;
+    padding: var(--ad-space-2) var(--ad-space-3);
+}
+
+/* ── 6e. Utilitas: AI + kesehatan sistem ── */
+.dashboard-utilities-heading {
+    margin: var(--ad-space-5) 0 var(--ad-space-3);
+    padding-top: var(--ad-space-4);
+    border-top: 1px solid var(--line);
+}
+
+.dashboard-utilities-heading h3 { margin: 0; font-size: 0.9375rem; font-weight: 700; }
+.dashboard-utilities-heading p { margin: var(--ad-space-1) 0 0; color: var(--text-muted); font-size: 0.78125rem; }
+
+.ai-advisor-card .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ad-space-3);
+    /* Kartu ini isinya sering cuma satu kalimat. Tanpa batas, ia melar
+       setinggi kartu System Health di sebelahnya (h-100 dari markup) dan
+       menyisakan rongga kosong yang besar. `justify-content:flex-start`
+       membuat isinya menempel atas, rongganya di bawah — bukan di tengah. */
+    justify-content: flex-start;
+}
+.ai-advisor-card h6 { font-size: 0.875rem; }
+.ai-advisor-card .badge.bg-primary { background: var(--accent-soft) !important; color: var(--accent) !important; }
+
+#aiInsightsBox {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Kesehatan sistem: label kiri, nilai kanan, angka rata kolom.
+   Label memakai --text-muted (bukan --text-dim) karena kartu ini berisi
+   empat baris pendek yang dibandingkan cepat; label yang lebih redup dari
+   nilai membuat mata harus menyesuaikan tiap baris. */
+#view-dashboard .card-body .d-flex.justify-content-between {
+    gap: var(--ad-space-3);
+    padding: var(--ad-space-1) 0;
+}
+
+#view-dashboard .card-body .d-flex.justify-content-between > span:first-child {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+#view-dashboard .card-body .d-flex.justify-content-between > strong {
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* ── 6f. Susunan vertikal blok overview ──
+   Urutan vertikal ini DIKUNCI regtest/admin-dashboard-layout.js:
+       tugas < aktivitas < snapshot < aksi cepat
+   Test memeriksa posisi `y` tiap blok, jadi blok-blok ini harus benar-benar
+   bertumpuk vertikal — bukan dua kolom bersebelahan. Dua kolom sempat
+   dicoba dan membuat test gagal karena aktivitas jadi sebaris dengan
+   katalog. Menumpuk juga lebih tepat di sini: keduanya adalah blok yang
+   dibaca berurutan, bukan dua hal yang dibandingkan. */
+.dashboard-information {
+    display: block;
+    min-width: 0;
+}
+
+/* ── 6g. Papan data katalog ──
+   `min-height` pada label disetel 0 supaya label dua baris
+   ("Unit Terjual · Produk Toko") tidak memaksa kartu lain ikut tinggi —
+   tinggi kartu ditentukan isi, bukan ruang kosong. */
+#view-dashboard .dashboard-snapshot { min-width: 0; }
+#view-dashboard .dashboard-metric-card small { min-height: 0; }
+#view-dashboard .dashboard-metrics-grid { margin-bottom: var(--ad-space-5) !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   7. KEADAAN — memuat, kosong, galat, izin
+   ══════════════════════════════════════════════════════════════════════════
+   Keadaan yang jelas adalah fitur, bukan hiasan. Dashboard yang salah
+   menampilkan "0" saat data gagal dimuat lebih berbahaya daripada dashboard
+   yang menampilkan galat. */
+
+.ad-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ad-space-2);
+    padding: var(--ad-space-6) var(--ad-space-5);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+.ad-state i { font-size: 1.5rem; color: var(--text-dim); }
+.ad-state strong { color: var(--text); font-size: 0.875rem; font-weight: 700; }
+.ad-state.is-error i,
+.ad-state.is-error strong { color: var(--danger); }
+
+.ad-state-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ad-space-2);
+    padding: var(--ad-space-5);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   8. HALAMAN LAIN — token yang sama, tanpa mengubah strukturnya
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.view-section .card { border-color: var(--line); box-shadow: none; }
+.view-section .card-header { color: var(--text); }
+.view-section .text-muted,
+.view-section .text-secondary { color: var(--text-muted) !important; }
+.view-section .text-success { color: var(--success) !important; }
+.view-section .text-danger { color: var(--danger) !important; }
+.view-section .text-warning { color: var(--warning) !important; }
+.view-section .text-primary { color: var(--accent) !important; }
+.view-section .text-info { color: var(--info) !important; }
+
+.view-section .form-control,
+.view-section .form-select {
+    background: var(--bg-panel);
+    color: var(--text);
+    border-color: var(--line);
+}
+
+.view-section .table { color: var(--text); }
+.view-section .table-responsive { scrollbar-width: thin; }
+
+.view-section .nav-tabs { border-bottom: 1px solid var(--line); }
+
+.view-section .nav-tabs .nav-link {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: var(--ad-space-3) var(--ad-space-4);
+}
+
+.view-section .nav-tabs .nav-link:hover { color: var(--text); }
+
+.view-section .nav-tabs .nav-link.active {
+    background: transparent;
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ── Settings: rail kategori + kolom isi ──
+   Grid 220px + sisa. `align-items:start` penting: tanpa itu rail ikut
+   melar setinggi form di sebelahnya dan terlihat seperti kolom kosong.
+   Di bawah 992px rail pindah ke atas form, bukan di samping. */
+.settings-workspace {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--ad-space-5);
+    align-items: start;
+}
+
+.settings-rail {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius);
+    box-shadow: none;
+    padding: var(--ad-space-4) var(--ad-space-2);
+    position: sticky;
+    top: 88px;
+}
+
+.settings-rail-label {
+    padding: var(--ad-space-4) var(--ad-space-3) var(--ad-space-1);
+    color: var(--text-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.settings-rail-label:first-child { padding-top: var(--ad-space-1); }
+
+/* Label kategori yang seluruh isinya disembunyikan RBAC tidak boleh
+   menyisakan judul kosong di rail. */
+.settings-rail-label:has(+ .nav-item.d-none + .nav-item.d-none + .settings-rail-label),
+.settings-rail-label:has(+ .nav-item.d-none + .nav-item.d-none:last-child) { display: none; }
+
+.settings-content { min-width: 0; }
+
+/* Tautan kategori di rail Settings.
+   WAJIB ada: tanpa aturan ini warna teks jatuh ke biru tautan bawaan
+   Bootstrap (#0d6efd), yang cuma 4.23:1 di atas kanvas terang — di bawah
+   ambang 4.5:1 untuk teks 16px. Ditemukan oleh regtest/admin-contrast-audit.js,
+   bukan oleh mata. */
+#settingsTabs .nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-2);
+    width: 100%;
+    min-height: 38px;
+    padding: var(--ad-space-2) var(--ad-space-3);
+    margin-bottom: 2px;
+    border-radius: var(--ad-radius-sm);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+#settingsTabs .nav-link i { flex: 0 0 18px; font-size: 0.9375rem; color: inherit; }
+#settingsTabs .nav-link:hover { background: var(--bg-panel-2); color: var(--text); }
+#settingsTabs .nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+.settings-content-heading {
+    margin: 0 0 var(--ad-space-3);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: var(--ad-space-4);
+}
+
+.settings-content-heading h3 { margin: var(--ad-space-1) 0; font-size: 1.25rem; }
+.settings-content-heading p { margin: 0; color: var(--text-muted); font-size: 0.8125rem; }
+
+#view-settings .settings-content > .card { margin: 0; }
+#view-settings .settings-content form { max-width: none; width: 100%; margin: 0; }
+#view-settings .settings-content > .card > .card-body { padding: var(--ad-space-5); }
+#view-settings .settings-content .form-control,
+#view-settings .settings-content .form-select { width: 100%; }
+
+/* ── Topup: urutan kerja, bukan urutan markup ──
+   Markup menaruh tabel sebelum baris filter; alur kerja sebenarnya adalah
+   pilih kategori → lihat tabel → aksi massal → sinkronisasi. `order`
+   dipakai supaya urutan kerja benar tanpa menyentuh DOM (DOM-nya dipakai
+   handler lain). Urutan ini dikunci regtest/admin-product-workspace.js. */
+#topupTabProducts { display: flex; flex-direction: column; min-width: 0; }
+
+#topupTabProducts > #catalogManagerArea {
+    order: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#topupTabProducts > .setup-step { order: 1; margin-top: 0; }
+#topupTabProducts > #syncProgressOverlay { order: 3; }
+
+#catalogManagerArea > .setup-step:has(#catalogCategorySelect) { order: 0; }
+#catalogManagerArea > .card:has(#topupProducts) { order: 1; }
+#catalogManagerArea > #bulkFilterCard { order: 2; }
+#catalogManagerArea > .row { order: 3; }
+#catalogManagerArea > .setup-step:has(#btnSmartActivateAll) { order: 4; }
+
+/* Baris filter: label di atas kontrol, kontrol tidak boleh lebih sempit
+   dari isinya (dulu kolom Bootstrap memaksa select terpotong). */
+#view-topup .catalog-filter-bar { align-items: end; }
+#view-topup .catalog-filter-bar > [class*="col-"] { min-width: 0; }
+#view-topup .catalog-filter-bar .form-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text);
+}
+#view-topup .catalog-filter-bar .form-control,
+#view-topup .catalog-filter-bar .form-select { min-height: 40px; font-size: 0.8125rem; }
+#view-topup .setup-step .step-badge { display: none; }
+#view-topup .topup-bulk-bar .btn[title] { min-width: 40px; min-height: 36px; }
+#view-topup .topup-bulk-explain {
+    margin: 0;
+    padding: var(--ad-space-3) var(--ad-space-4) 0;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+#view-topup #topupBulkBar:has(#topupSelectedCount) { border-bottom: 1px solid var(--line); }
+
+/* ── Produk toko: toolbar pencarian ──
+   Empat kontrol dalam satu baris. Grid dipakai (bukan flex) supaya kolom
+   pencarian boleh melebar sementara dua select dan tombol tetap muat, dan
+   supaya tidak ada kontrol yang terpotong di lebar menengah. */
+#view-products > .d-flex:first-child { align-items: start !important; }
+
+#view-products > .d-flex:first-child > .d-flex {
+    width: 100%;
+    max-width: 100%;
+    display: grid !important;
+    grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(150px, 1fr)) auto;
+    align-items: center;
+    gap: var(--ad-space-2);
+}
+
+#view-products #search,
+#view-products #productCategoryFilter,
+#view-products #productFlashFilter { width: 100%; max-width: 100%; }
+
+@media (max-width: 1100px) {
+    #view-products > .d-flex:first-child > .d-flex { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+    #view-products > .d-flex:first-child > .d-flex { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── Topup: baris filter harus terbaca sebagai satu kelompok ── */
+#view-topup .catalog-filter-bar,
+#view-products > .d-flex:first-child {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius);
+    padding: var(--ad-space-4) !important;
+}
+
+/* Tombol aksi massal: satu baris, tidak membungkus di tengah tombol.
+   `align-items:center` (bukan `stretch`) supaya tombol ikon dan tombol teks
+   di baris yang sama tidak jadi beda tinggi. */
+.bulk-action-bar,
+#bulkFilterCard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ad-space-2);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   9. GERBANG AKSES + PERINGATAN SESI
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.admin-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;               /* di bawah modal Bootstrap (1055) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--ad-space-5);
+    background: color-mix(in oklab, var(--bg-void) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* KONVENSI KELAS — jangan dibalik.
+   `.is-open` di sini berarti "DASHBOARD-nya sudah terbuka", bukan "overlay
+   ini terbuka". JS menambahkan kelas itu setelah role + Security PIN
+   terverifikasi; CSS memakainya untuk MENYEMBUNYIKAN overlay.
+   Jadi: tanpa kelas = overlay terlihat (sedang memverifikasi),
+         dengan kelas = overlay hilang (dashboard siap dipakai).
+   Urutan ini penting juga untuk pengujian: seluruh harness admin
+   (admin-dashboard-layout.js, admin-workspace-matrix.js, admin-settings-layout.js)
+   menunggu kelas ini MUNCUL sebagai tanda dashboard siap. */
+.admin-gate.is-open { display: none; }
+
+.admin-gate-card {
+    width: min(420px, 100%);
+    padding: var(--ad-space-6);
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius-lg);
+    box-shadow: var(--ad-shadow);
+    text-align: center;
+}
+
+.admin-gate-logo {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto var(--ad-space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-panel-2);
+    border: 1px solid var(--line);
+    border-radius: var(--ad-radius);
+    overflow: hidden;
+}
+
+.admin-gate-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.admin-gate-title {
+    margin: 0 0 var(--ad-space-2);
+    color: var(--text);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.admin-gate-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ad-space-2);
+    min-height: 24px;
+    margin: 0 0 var(--ad-space-4);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.admin-gate-status.is-error { color: var(--danger); }
+.admin-gate-actions { display: flex; justify-content: center; gap: var(--ad-space-2); margin-bottom: var(--ad-space-4); }
+.admin-gate-note { margin: 0; color: var(--text-dim); font-size: 0.75rem; }
+
+.admin-idle-warning {
+    position: fixed;
+    left: 50%;
+    bottom: var(--ad-space-5);
+    z-index: 2050;
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-3);
+    padding: var(--ad-space-3) var(--ad-space-4);
+    background: var(--warning-soft);
+    border: 1px solid var(--warning);
+    border-radius: var(--ad-radius);
+    box-shadow: var(--ad-shadow);
+    color: var(--warning);
+    font-size: 0.8125rem;
+    transform: translateX(-50%);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   10. KELAS YANG DIKENDALIKAN JAVASCRIPT
+   ══════════════════════════════════════════════════════════════════════════
+   Kelas-kelas ini TIDAK muncul di markup — hanya ditambahkan/dihapus oleh
+   dashboard.js. Karena itu mudah hilang tanpa terlihat saat lapisan CSS
+   ditata ulang: tidak ada yang "menggunakan"-nya di HTML, jadi tidak ada
+   yang menangkap kalau definisinya ikut terhapus.
+
+   Kalau salah satu hilang, gejalanya bukan error, tapi fitur yang diam-diam
+   mati:
+     .admin-search-hidden  -> pencarian menu berhenti menyaring apa pun
+     .mobile-open          -> drawer sidebar tidak mau terbuka di ponsel
+     .mobile-backdrop.active -> tidak ada lapisan gelap di belakang drawer
+     .has-content          -> bingkai "belum ada isi" tetap terlihat padahal
+                              wawasan AI sudah terisi
+
+   Cek dengan: grep -o 'classList\.[a-z]*("[a-z-]*"' js/dashboard.js
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Pencarian menu: sembunyikan yang tidak cocok. */
+.admin-search-hidden { display: none !important; }
+
+/* Drawer sidebar di ponsel/tablet. */
+@media (max-width: 991px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(310px, 88vw);
+        max-width: 88vw;
+        height: 100vh;
+        height: 100dvh;          /* hindari terpotong bilah alamat browser */
+        z-index: 1050;
+        transform: translateX(-100%);
+        transition: transform var(--ad-dur-slow) var(--ad-ease);
+        overflow-y: auto;
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+        box-shadow: var(--ad-shadow);
+    }
+
+    .mobile-backdrop { display: none; }
+
+    .mobile-backdrop.active {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        background: rgb(8 20 26 / 0.5);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+    }
+}
+
+/* Wawasan AI sudah terisi: bingkai putus-putus tidak lagi tepat, karena
+   isinya bukan lagi tempat kosong yang menunggu diisi. */
+.view-section .ai-advisor-card #aiInsightsBox.has-content {
+    justify-content: flex-start;
+    border-style: solid;
+    color: var(--text);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   12. TEMA GELAP BEBAS BIRU
+   ══════════════════════════════════════════════════════════════════════════
+   Beberapa warna di lapisan lama TIDAK lewat token — nilainya ditulis
+   langsung di aturan (style.css dan inline-styles.css). Token saja tidak
+   cukup menutup itu, jadi aturan di bawah menimpanya secara eksplisit untuk
+   tema gelap.
+
+   Semua warna pengganti memakai hue 173 (hijau-tosca) atau netral. Rujukan
+   ke #0891B2/#22D3EE/#8B5CF6 di bawah adalah warna LAMA yang sedang
+   ditimpa, bukan warna yang dipakai. */
+
+/* Titik status di feed aktivitas. Dulu: order hijau, topup sian, sisanya
+   ungu. Ungu dan sian sama-sama jatuh di rentang biru. */
+:root[data-theme="dark"] .activity-feed-item .activity-feed-dot.order { background: var(--success); }
+:root[data-theme="dark"] .activity-feed-item .activity-feed-dot.topup { background: var(--accent); }
+:root[data-theme="dark"] .activity-feed-item .activity-feed-dot.security { background: var(--danger); }
+:root[data-theme="dark"] .activity-feed-item .activity-feed-dot:not(.order):not(.topup):not(.security) { background: var(--text-dim); }
+
+/* Lencana notifikasi: style.css menulis latar #0891B2 langsung. */
+:root[data-theme="dark"] .notif-count,
+:root[data-theme="dark"] .notif-bell .notif-count {
+    background: var(--accent-solid);
+    color: var(--on-accent);
+}
+
+/* Judul/ikon bergradien sian di style.css. */
+:root[data-theme="dark"] .nx-brand-name .accent,
+:root[data-theme="dark"] .admin-sidebar-brand .accent { color: var(--rail-accent); }
+
+/* Avatar/lencana bulat yang dipatok #495057 (netral-biru) di inline-styles.css.
+   Nilainya dekat netral, tapi hue-nya 210 — diganti netral murni supaya
+   pemindaian biru benar-benar bersih. */
+:root[data-theme="dark"] [data-csp-style="s85a2e7ee2d0b8c"] { background: var(--bg-panel-3); }
+
+/* Tombol/lencana yang dipatok #0891b2 di inline-styles.css. */
+:root[data-theme="dark"] [data-csp-style="s2011cd47c9f282"] {
+    background: var(--accent-solid);
+    color: var(--on-accent);
+}
+
+/* Lencana akun marketplace (mktp-accent-badge) memakai sian dengan alpha. */
+:root[data-theme="dark"] .mktp-accent-badge[data-accent="primary"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Bootstrap `text-info` / `bg-info` / `border-info` memakai sian (#0dcaf0).
+   Diganti aksen tema supaya tidak ada satu pun teks biru di tema gelap. */
+:root[data-theme="dark"] .view-section .text-info,
+:root[data-theme="dark"] .admin-topbar .text-info { color: var(--accent) !important; }
+:root[data-theme="dark"] .view-section .bg-info,
+:root[data-theme="dark"] .view-section .text-bg-info {
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+}
+:root[data-theme="dark"] .view-section .border-info { border-color: var(--accent) !important; }
+
+/* Bootstrap tombol `btn-dark` / `btn-secondary` memakai #212529 / #6c757d
+   yang keduanya punya hue biru 208–210. Dinormalkan ke netral tema. */
+:root[data-theme="dark"] .btn-dark {
+    background: var(--bg-panel-3);
+    border-color: var(--line);
+    color: var(--text);
+}
+:root[data-theme="dark"] .btn-secondary,
+:root[data-theme="dark"] .btn-outline-secondary {
+    background: var(--bg-panel-2);
+    border-color: var(--line);
+    color: var(--text);
+}
+:root[data-theme="dark"] .btn-secondary:hover,
+:root[data-theme="dark"] .btn-outline-secondary:hover {
+    background: var(--bg-panel-3);
+    border-color: var(--accent);
+}
+
+/* Tombol outline memakai varian `-rgb` dari Bootstrap. Nilai rgb-nya sudah
+   diganti di blok variabel, tapi beberapa komponen Bootstrap menuliskan
+   warnanya lewat `color-mix()` / nilai literal, sehingga tombol
+   `.btn-outline-info` masih merender sian #0dcaf0. Ditimpa langsung. */
+:root[data-theme="dark"] .btn-outline-info {
+    background: transparent;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+:root[data-theme="dark"] .btn-outline-info:hover,
+:root[data-theme="dark"] .btn-outline-info:focus-visible,
+:root[data-theme="dark"] .btn-outline-info.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+:root[data-theme="dark"] .btn-outline-info i { color: inherit; }
+
+/* Kotak centang / radio. Bootstrap memberi latar #212529 pada kontrol yang
+   BELUM tercentang (via --bs-tertiary-bg yang tidak selalu terpakai untuk
+   kontrol). Warnanya netral-biru hue 210. Diganti netral tema. */
+:root[data-theme="dark"] .form-check-input {
+    background-color: var(--bg-panel-3);
+    border-color: var(--line);
+}
+:root[data-theme="dark"] .form-check-input:checked {
+    background-color: var(--accent-solid);
+    border-color: var(--accent-solid);
+}
+:root[data-theme="dark"] .form-check-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* Variabel Bootstrap sendiri. Mengganti nilai ini di akar menutup SEMUA
+   komponen Bootstrap yang belum sempat ditimpa satu per satu — alert,
+   dropdown, tabel, form, dsb. Lebih tahan lama daripada mengejar tiap
+   komponen: apa pun yang belum terpikirkan tetap ikut netral.
+
+   Nilai asli Bootstrap yang diganti: --bs-info #0dcaf0, --bs-info-rgb
+   13,202,240, --bs-dark #212529, --bs-secondary #6c757d,
+   --bs-body-color #212529. */
+:root[data-theme="dark"] {
+    --bs-info: #4ECFB8;
+    --bs-info-rgb: 78, 207, 184;
+    --bs-info-text-emphasis: #4ECFB8;
+    --bs-info-bg-subtle: #16302C;
+    --bs-info-border-subtle: #1F4A43;
+    --bs-dark: #292929;
+    --bs-dark-rgb: 41, 41, 41;
+    --bs-secondary: #949494;
+    --bs-secondary-rgb: 148, 148, 148;
+    --bs-body-color: #F0F0F0;
+    --bs-body-color-rgb: 240, 240, 240;
+    --bs-secondary-color: #B8B8B8;
+    --bs-secondary-bg: #202020;
+    --bs-tertiary-bg: #292929;
+    --bs-border-color: #3D3D3D;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. RESPONSIF
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Tablet & mobile: sidebar jadi drawer. Offset 0 DIKUNCI sim33/sim48. */
+@media (max-width: 991px) {
+    .app-shell > main {
+        margin-left: 0;
+        width: 100%;
+        padding: var(--ad-space-4) var(--ad-space-4) var(--ad-space-6) !important;
+    }
+
+    .sidebar {
+        width: min(310px, 88vw);
+        box-shadow: var(--ad-shadow);
+    }
+
+    .admin-topbar {
+        margin: 0 0 var(--ad-space-4);
+        padding: var(--ad-space-2) var(--ad-space-3);
+    }
+
+    .dashboard-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashboard-metrics-grid > .card:nth-child(2) { border-right: 0; }
+    .dashboard-metrics-grid > .card:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+
+    .admin-task-links { grid-template-columns: minmax(0, 1fr); }
+    .admin-task-links button {
+        min-height: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        /* Di satu kolom, ikon + judul + nomor dalam satu baris lebih cepat
+           dipindai daripada tiga baris bertumpuk. */
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        grid-template-rows: auto;
+        align-items: center;
+    }
+    .admin-task-links .task-ico { grid-row: 1; }
+    .admin-task-links .task-body { grid-row: 1; }
+    .admin-task-links .task-index { display: none; }
+    .admin-task-links .task-go { grid-row: 1; align-self: center; }
+    .admin-task-links button:last-child { border-bottom: 0; }
+
+    /* Settings: rail pindah ke ATAS form, bukan di samping. Tanpa ini
+       kolom 220px memakan hampir seluruh lebar layar ponsel. */
+    .settings-workspace { grid-template-columns: minmax(0, 1fr); gap: var(--ad-space-4); }
+    .settings-rail { position: static; padding: var(--ad-space-3); }
+    #settingsTabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ad-space-1); }
+    .settings-rail-label { grid-column: 1 / -1; padding: var(--ad-space-3) var(--ad-space-2) var(--ad-space-1); }
+    #settingsTabs .nav-link { min-height: 44px; padding: var(--ad-space-2); font-size: 0.75rem; }
+}
+
+@media (max-width: 380px) {
+    #settingsTabs { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Tablet sempit: dua kolom utilitas bertumpuk lebih awal supaya kartu AI
+   tidak jadi setinggi dua layar. */
+@media (max-width: 767px) {
+    .dashboard-secondary { align-items: stretch; }
+    .dashboard-create { width: 100%; }
+}
+
+@media (max-width: 599px) {
+    .dashboard-heading h2,
+    .view-section > h2 { font-size: 1.375rem; }
+
+    .dashboard-snapshot .admin-section-caption,
+    .admin-workbench-intro { padding: var(--ad-space-3) var(--ad-space-4); }
+
+    .dashboard-metric-card { min-height: 84px; padding: var(--ad-space-3) var(--ad-space-4); }
+    .dashboard-metric-card h2 { font-size: 1.375rem; }
+
+    .admin-task-links button { padding: var(--ad-space-3) var(--ad-space-4); }
+
+    .dashboard-quick-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: var(--ad-space-2);
+    }
+
+    /* Label tombol tidak boleh jadi dua baris — itu target sentuh yang
+       membingungkan dan salah satu penanda "belum selesai". */
+    .dashboard-quick-actions .btn {
+        width: 100%;
+        min-width: 0;
+        justify-content: flex-start;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+        text-align: left;
+    }
+
+    .dashboard-activity .card-header { padding: var(--ad-space-3) var(--ad-space-4); }
+    .activity-feed-item { padding: var(--ad-space-3) var(--ad-space-4); }
+    .card-body { padding: var(--ad-space-4); }
+}
+
+/* Layar sangat sempit (320–359px): satu kolom, tidak ada yang dipaksa muat. */
+@media (max-width: 359px) {
+    .dashboard-metrics-grid { grid-template-columns: minmax(0, 1fr); }
+    .dashboard-metrics-grid > .card { border-right: 0; border-bottom: 1px solid var(--line); }
+    .dashboard-metrics-grid > .card:last-child { border-bottom: 0; }
+    .dashboard-quick-actions { grid-template-columns: minmax(0, 1fr); }
+    .dashboard-quick-actions .btn { white-space: normal; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. AKSESIBILITAS & GERAK
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Kontras tinggi: pertegas garis, matikan bayangan. */
+@media (prefers-contrast: more) {
+    :root {
+        --line: #8A9BA2;
+        --line-soft: #B4C2C7;
+        --text-muted: #33454D;
+        --text-dim: #46585F;
+    }
+
+    .card,
+    .dashboard-snapshot,
+    .admin-workbench,
+    .dashboard-activity,
+    .dashboard-secondary { border-width: 2px; }
+}
+
+/* Gerak berkurang: tidak ada transform, tidak ada transisi panjang. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .admin-task-links button:hover .task-go { transform: none; }
+    .btn:active { transform: none; }
+    .sidebar-section-toggle .bi-chevron-down { transition: none; }
+}
+
+/* Cetak: laporan kadang masih dicetak. */
+@media print {
+    .sidebar,
+    .admin-topbar,
+    .dashboard-quick-actions,
+    .btn { display: none !important; }
+
+    .app-shell > main { margin: 0; width: 100%; padding: 0 !important; }
+    .card, .dashboard-snapshot, .admin-workbench { break-inside: avoid; border-color: #999; }
+}

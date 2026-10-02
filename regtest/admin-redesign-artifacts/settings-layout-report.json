@@ -1,0 +1,87 @@
+{
+  "report": [
+    {
+      "width": 1440,
+      "overflow": 0,
+      "tabs": [
+        "profile",
+        "store",
+        "content",
+        "mascot",
+        "webhooks",
+        "apikeys",
+        "authconfig",
+        "security"
+      ],
+      "active": [
+        "profile"
+      ],
+      "rail": {
+        "x": 304,
+        "y": 218.296875,
+        "width": 220,
+        "height": 455.5
+      },
+      "content": {
+        "x": 548,
+        "y": 218.296875,
+        "width": 848
+      },
+      "formWidth": 798,
+      "logo": "../images/nexshop-logo.webp",
+      "dashboardOrder": [
+        "dashboard-heading",
+        "dashboard-command",
+        "dashboard-information"
+      ],
+      "selected": {
+        "title": "FAQ / Syarat / Refund",
+        "visible": true,
+        "profileHidden": true
+      }
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "tabs": [
+        "profile",
+        "store",
+        "content",
+        "mascot",
+        "webhooks",
+        "apikeys",
+        "authconfig",
+        "security"
+      ],
+      "active": [
+        "profile"
+      ],
+      "rail": {
+        "x": 36,
+        "y": 219.296875,
+        "width": 318,
+        "height": 331.5
+      },
+      "content": {
+        "x": 36,
+        "y": 566.796875,
+        "width": 318
+      },
+      "formWidth": 268,
+      "logo": "../images/nexshop-logo.webp",
+      "dashboardOrder": [
+        "dashboard-heading",
+        "dashboard-command",
+        "dashboard-information"
+      ],
+      "selected": {
+        "title": "FAQ / Syarat / Refund",
+        "visible": true,
+        "profileHidden": true
+      }
+    }
+  ],
+  "errors": [],
+  "unknown": [],
+  "mutations": []
+}

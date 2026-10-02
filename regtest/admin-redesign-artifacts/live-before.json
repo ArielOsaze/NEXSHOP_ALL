@@ -1,0 +1,47 @@
+{
+  "phase": "before",
+  "checks": [
+    {
+      "width": 390,
+      "status": 200,
+      "stepCount": 3,
+      "products": 59,
+      "overflow": 0,
+      "heading": "Mobile Legends",
+      "clamp": "2",
+      "logo": 720,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "status": 200,
+      "stepCount": 3,
+      "products": 59,
+      "overflow": 0,
+      "heading": "Mobile Legends",
+      "clamp": "2",
+      "logo": 720,
+      "errors": []
+    },
+    {
+      "endpoint": "/api/settings/me",
+      "status": 401
+    },
+    {
+      "endpoint": "/api/admin/approvals",
+      "status": 401
+    }
+  ],
+  "errors": [],
+  "violations": [],
+  "blockedWrites": [
+    "POST /cdn-cgi/challenge-platform/h/b/fo/3176289983:1790478027:FNI9kfgF1EsCAfkNp_d6e-fhr4edVxbrtLt3qr_hv8M/a4176bd5a9e989d3/7Kb.YGhFDvwbB9RdhTziabX5sUoWdZWUsK9eEKzY0OQ-1790479737-1.2.1.1-Aepe20GtGG9lf4sfsaWLE1HR4GQ9_S2N1Zv_pBgYnpIF.cAoZ.qKVdV1FwYpTp1m",
+    "POST /cdn-cgi/challenge-platform/h/b/fo/3176289983:1790478027:FNI9kfgF1EsCAfkNp_d6e-fhr4edVxbrtLt3qr_hv8M/a4176bd5a9e989d3/7Kb.YGhFDvwbB9RdhTziabX5sUoWdZWUsK9eEKzY0OQ-1790479737-1.2.1.1-Aepe20GtGG9lf4sfsaWLE1HR4GQ9_S2N1Zv_pBgYnpIF.cAoZ.qKVdV1FwYpTp1m",
+    "POST /cdn-cgi/challenge-platform/h/b/fo/3176289983:1790478027:FNI9kfgF1EsCAfkNp_d6e-fhr4edVxbrtLt3qr_hv8M/a4176bd5a9e989d3/7Kb.YGhFDvwbB9RdhTziabX5sUoWdZWUsK9eEKzY0OQ-1790479737-1.2.1.1-Aepe20GtGG9lf4sfsaWLE1HR4GQ9_S2N1Zv_pBgYnpIF.cAoZ.qKVdV1FwYpTp1m"
+  ],
+  "adminGuest": {
+    "status": 200,
+    "url": "https://nexshop.cloud/admin/login",
+    "loginRedirect": true
+  }
+}

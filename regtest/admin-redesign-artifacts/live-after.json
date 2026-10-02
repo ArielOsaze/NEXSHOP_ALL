@@ -1,0 +1,67 @@
+{
+  "phase": "after",
+  "checks": [
+    {
+      "width": 390,
+      "status": 200,
+      "stepCount": 4,
+      "products": 59,
+      "overflow": 0,
+      "heading": "Mobile Legends",
+      "clamp": "none",
+      "logo": 720,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "status": 200,
+      "stepCount": 4,
+      "products": 59,
+      "overflow": 0,
+      "heading": "Mobile Legends",
+      "clamp": "none",
+      "logo": 720,
+      "errors": []
+    },
+    {
+      "endpoint": "/api/settings/me",
+      "status": 401
+    },
+    {
+      "endpoint": "/api/admin/approvals",
+      "status": 401
+    },
+    {
+      "asset": "script.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "asset": "buyer-experience.css",
+      "status": 200,
+      "match": true
+    },
+    {
+      "asset": "admin/js/dashboard.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "asset": "admin/css/admin-redesign.css",
+      "status": 200,
+      "match": true
+    }
+  ],
+  "errors": [],
+  "violations": [],
+  "blockedWrites": [
+    "POST /cdn-cgi/[challenge]",
+    "POST /cdn-cgi/[challenge]",
+    "POST /cdn-cgi/[challenge]"
+  ],
+  "adminGuest": {
+    "status": 200,
+    "url": "https://nexshop.cloud/admin/login",
+    "loginRedirect": true
+  }
+}

@@ -1,6 +1,6 @@
 const supabase = require("../config/db");
 const tokovoucher = require("../config/tokovoucher");
-const { isForeignProduct } = require("../utils/topupHelpers");
+const { isIndonesiaEligibleProduct } = require("../utils/topupHelpers");
 const { getProductContract } = require("../utils/productContract");
 const crypto = require("crypto");
 
@@ -81,6 +81,9 @@ function normalizeProduct(raw, categoryMap) {
         source_format_form: formatForm,
         source_requires_server_id: contract.server_id.required,
         source_status: status,
+        supplier_sku: kodeProduk,
+        supplier_description: typeof (raw.deskripsi ?? raw.description) === "string" ? (raw.deskripsi ?? raw.description) : null,
+        supplier_region_checked_at: new Date().toISOString(),
         source_last_seen_at: new Date().toISOString(),
         source_raw_hash: crypto.createHash('md5').update(JSON.stringify(raw)).digest('hex'),
         operator_logo: raw.operator_logo || null,
@@ -129,6 +132,33 @@ async function fetchCatalogFull() {
     throw new Error("Full catalog API format unexpected or unavailable.");
 }
 
+// Preflight is deliberately read-only. `/member/produk/full` may omit descriptions;
+// abort the entire hourly sync in that case rather than refreshing stale activation.
+// Do not fall back to `name`, `deskripsi`, or code-family heuristics.
+function prepareSupplierRegionCatalog(rawProducts) {
+    if (!Array.isArray(rawProducts) || rawProducts.length === 0) {
+        throw new Error('Supplier catalog is empty');
+    }
+    const seen = new Set();
+    const eligible = [];
+    const rejected = [];
+    for (const raw of rawProducts) {
+        const sku = raw.code || raw.kode_produk || raw.produk;
+        if (typeof sku !== 'string' || !sku.trim() || seen.has(sku)) {
+            throw new Error('Invalid or duplicate supplier SKU in catalog');
+        }
+        seen.add(sku);
+        const description = raw.description ?? raw.deskripsi;
+        // Supplier omits descriptions for many SKUs. Those remain unknown and
+        // ineligible; rejecting the entire response would block every sync.
+        (isIndonesiaEligibleProduct({ kode_produk: sku, supplier_sku: sku, supplier_description: description })
+            ? eligible : rejected).push(raw);
+    }
+    return { eligible, rejected };
+}
+
+exports.prepareSupplierRegionCatalog = prepareSupplierRegionCatalog;
+
 exports.syncFullCatalog = async (triggerType = 'manual') => {
     if (syncLock) {
         throw new Error("Sync is already running in the background.");
@@ -167,6 +197,10 @@ exports.syncFullCatalog = async (triggerType = 'manual') => {
         if (rawProducts.length < 5000) {
             throw new Error(`Upstream API returned only ${rawProducts.length} products. This is suspiciously small (expected ~11000). Aborting sync to prevent mass deactivations.`);
         }
+        // Verify the entire current response before the first product write. A
+        // description-less API cannot safely refresh or confer eligibility.
+        const regionCatalog = prepareSupplierRegionCatalog(rawProducts);
+        stats.foreign = regionCatalog.rejected.length;
 
         // Fetch existing codes to distinguish add vs update
         // Use pagination since Supabase defaults to a 1000-row limit per select query.
@@ -198,24 +232,21 @@ exports.syncFullCatalog = async (triggerType = 'manual') => {
 
         const existingMap = new Map();
         allExistingData.forEach(p => existingMap.set(p.kode_produk, p));
+        const eligibleCodes = new Set(regionCatalog.eligible.map(raw => raw.code || raw.kode_produk || raw.produk));
+        const unmatchedActive = allExistingData.filter(row => row.is_active === true && !eligibleCodes.has(row.kode_produk));
+        if (unmatchedActive.length) {
+            throw new Error(`Region preflight blocked sync: ${unmatchedActive.length} existing active SKUs lack current Indonesia eligibility. Quarantine explicitly before syncing; no automatic mass deactivation.`);
+        }
 
-        const activeBatchCodes = new Set();
+        const activeBatchCodes = new Set(rawProducts.map(raw => raw.code || raw.kode_produk || raw.produk));
         
         // Process in batches
         const BATCH_SIZE = 200;
         let batch = [];
         
-        for (const raw of rawProducts) {
+        for (const raw of regionCatalog.eligible) {
             const normalized = normalizeProduct(raw, categoryMap);
             if (!normalized.kode_produk) continue;
-            
-            // Region filtering
-            if (isForeignProduct(normalized.source_category_name, normalized.kode_produk, normalized.nama)) {
-                stats.foreign++;
-                continue;
-            }
-
-            activeBatchCodes.add(normalized.kode_produk);
             
             const existing = existingMap.get(normalized.kode_produk);
             
@@ -239,6 +270,9 @@ exports.syncFullCatalog = async (triggerType = 'manual') => {
                         source_format_form: normalized.source_format_form,
                         source_requires_server_id: normalized.source_requires_server_id,
                         source_status: normalized.source_status,
+                        supplier_sku: normalized.supplier_sku,
+                        supplier_description: normalized.supplier_description,
+                        supplier_region_checked_at: now,
                         source_last_seen_at: now,
                         source_last_synced_at: now,
                         source_raw_hash: normalized.source_raw_hash,
@@ -251,15 +285,20 @@ exports.syncFullCatalog = async (triggerType = 'manual') => {
                        updatePayload.operator_logo = normalized.operator_logo;
                    }
                    
-                   await supabase.from("topup_products").update(updatePayload).eq("kode_produk", normalized.kode_produk);
+                   const { error: updateError } = await supabase.from("topup_products").update(updatePayload).eq("kode_produk", normalized.kode_produk);
+                   if (updateError) throw updateError;
                    stats.updated++;
                 } else {
                    // Just update last seen
-                   await supabase.from("topup_products").update({
+                   const { error: seenError } = await supabase.from("topup_products").update({
+                        supplier_sku: normalized.supplier_sku,
+                        supplier_description: normalized.supplier_description,
+                        supplier_region_checked_at: now,
                         source_last_seen_at: now,
                         source_last_synced_at: now,
                         source_missing_count: 0
                    }).eq("kode_produk", normalized.kode_produk);
+                   if (seenError) throw seenError;
                 }
                 
                 continue;
@@ -343,7 +382,7 @@ async function upsertBatch(batch) {
         ignoreDuplicates: false
     });
     if (error) {
-        console.error("[CatalogService] Error in upsertBatch:", error.message);
+        throw new Error("[CatalogService] Error in upsertBatch: " + error.message);
     }
 }
 

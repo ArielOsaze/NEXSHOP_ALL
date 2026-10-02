@@ -11,9 +11,16 @@ const sample = {
     admin: { id: "fixture-admin", fullname: "Alya Operator", email: "alya@nexshop.test", role: "admin" },
     staff: { id: "fixture-staff", fullname: "Raka Staff", email: "raka@nexshop.test", role: "staff" },
     products: [
-        { id: 1, name: "Voucher Game 100", category: "Voucher Game", price: 25000, sold: 184, flash_sale: false, image: "" },
-        { id: 2, name: "Langganan Digital", category: "Digital", price: 49000, sold: 76, flash_sale: true, image: "" },
-        { id: 3, name: "Gift Card Nusantara", category: "Gift Card", price: 100000, sold: 31, flash_sale: false, image: "" }
+        // Nama field harus `is_flash_sale`, bukan `flash_sale`.
+        // Seluruh aplikasi memakai `is_flash_sale`: productController.js
+        // (create + update), statsController.js (select), dashboard.js
+        // (badge tabel, kartu "Produk Flash Sale", filter, form edit) dan
+        // script.js storefront (isFlashSaleActive). Fixture yang memakai
+        // `flash_sale` membuat kartu metrik selalu tampil 0, sehingga test
+        // layout "lulus" sambil menyembunyikan metrik yang rusak.
+        { id: 1, name: "Voucher Game 100", category: "Voucher Game", price: 25000, sold: 184, is_flash_sale: false, image: "" },
+        { id: 2, name: "Langganan Digital", category: "Digital", price: 49000, sold: 76, is_flash_sale: true, image: "" },
+        { id: 3, name: "Gift Card Nusantara", category: "Gift Card", price: 100000, sold: 31, is_flash_sale: false, image: "" }
     ],
     notifications: [
         { id: 1, type: "order", message: "Pesanan NSX-2409 selesai diproses", is_read: false, created_at: "2026-09-27T08:00:00.000Z" },

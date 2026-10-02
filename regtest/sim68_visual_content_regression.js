@@ -37,10 +37,16 @@ async function headImage(url) {
     assert.equal(cssResponse.status, 200);
     assert.match(home, /id="news" aria-labelledby="newsTitle"/);
     assert.match(home, /id="testimonials" aria-labelledby="testimonialsTitle"/);
-    assert.match(home, /script\.js\?v=20260829-visual-regression-2/);
-    assert.match(home, /inline-styles\.css\?v=20260829-visual-regression-1/);
-    assert.match(admin, /dashboard\.js\?v=20260829-visual-regression-1/);
-    assert.match(admin, /style\.css\?v=20260829-visual-regression-1/);
+    // Cache-buster diperiksa sebagai BENTUK, bukan versi tertentu.
+    // Assertion lama mengunci ?v=20260829-visual-regression-2 untuk script.js,
+    // padahal index.html sudah beberapa kali di-deploy ulang dengan buster
+    // lain (sekarang ?v=20260927-account-nominal-1) tanpa mengubah sifat yang
+    // dijaga test ini: setiap aset wajib punya penanda versi supaya cache
+    // browser/CDN tidak menyajikan berkas lama setelah deploy.
+    assert.match(home, /script\.js\?v=[A-Za-z0-9._-]+/, "script.js harus punya cache-buster");
+    assert.match(home, /inline-styles\.css\?v=[A-Za-z0-9._-]+/, "inline-styles.css harus punya cache-buster");
+    assert.match(admin, /dashboard\.js\?v=[A-Za-z0-9._-]+/, "dashboard.js harus punya cache-buster");
+    assert.match(admin, /style\.css\?v=[A-Za-z0-9._-]+/, "style.css admin harus punya cache-buster");
     assert.match(adminCss, /#view-products #products > tr > td:nth-child\(2\) img/);
     assert.match(adminCss, /#view-promo #promoSlides > tr > td:nth-child\(2\) img/);
     assert.match(adminCss, /#view-ratings #customTestimonialsTbody > tr > td:first-child img/);

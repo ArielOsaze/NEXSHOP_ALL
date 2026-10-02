@@ -1,0 +1,82 @@
+{
+  "phase": "ship4",
+  "role": "staff",
+  "desktop": {
+    "active": "view-dashboard",
+    "gateOpen": true,
+    "logo": "../images/nexshop-logo.webp",
+    "bootstrapCss": "inline-flex",
+    "bodyWidth": 1440,
+    "viewportWidth": 1440
+  },
+  "mobile": {
+    "drawerOpen": true,
+    "backdrop": true,
+    "bodyWidth": 390,
+    "viewportWidth": 390
+  },
+  "browserErrors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/promo",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/topup/catalog/games?page=1&limit=20",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/ratings/public/testimonials?limit=20",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/music/public",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/me",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/me",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/stats/system-health",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/wa-api/status",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/approvals",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders",
+      "body": ""
+    }
+  ],
+  "unknownRoutes": []
+}
