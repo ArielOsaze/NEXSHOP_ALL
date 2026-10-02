@@ -19,6 +19,10 @@ const { sendTelegramNotification } = require("../config/telegram");
 const { sendWhatsAppNotification } = require("../config/whatsapp");
 const { validatePromoCode, incrementUsage } = require("./promoCodeController");
 const { buildDiscountedIpaymuItems } = require("../utils/promoDiscountSplit");
+const { parseOrderMode, ORDER_MODES, isTestOrder, canUseTestMode } = require("../utils/orderMode");
+const { getOwnerEmails } = require("../services/ownerService");
+const { isMissingOrderModeColumn, readOrderMode } = require("../services/orderModeService");
+const { recordTestOrderAudit } = require("../services/orderAuditService");
 const {
     isForeignRegion,
     isForeignRegionCode,
@@ -1745,6 +1749,48 @@ exports.create = async (req, res) => {
         return res.status(400).json({ message: "Produk wajib dipilih" });
     }
 
+    // ===========================================================
+    // MODE TEST ORDER (jalur topup)
+    //
+    // Sama seperti jalur `orders`: hanya pemilik toko (role admin + email
+    // terdaftar) yang boleh. Pesanan test TIDAK memanggil gateway, TIDAK
+    // mengirim notifikasi apa pun, TIDAK diteruskan ke supplier, dan TIDAK
+    // masuk laporan. Ini yang mencegah pesanan uji membocorkan notifikasi
+    // Telegram/WhatsApp ke admin — sebelumnya jalur topup tidak punya
+    // penanda apa pun sehingga notif SELALU terkirim.
+    // ===========================================================
+    const orderMode = parseOrderMode(req.body.order_mode);
+    if (orderMode === null) {
+        return res.status(400).json({ code: "ORDER_MODE_INVALID", message: "Nilai order_mode tidak valid." });
+    }
+    const isTestMode = orderMode === ORDER_MODES.TEST;
+
+    if (isTestMode) {
+        if (!userId) {
+            return res.status(401).json({ code: "TEST_MODE_LOGIN_REQUIRED", message: "Mode test order hanya tersedia untuk pemilik toko yang login." });
+        }
+        // Identitas diperiksa ULANG ke database (role + email pemilik),
+        // bukan percaya isi token — sama seperti gerbang jalur orders.
+        try {
+            const { data: liveUser, error: userErr } = await supabase
+                .from("users")
+                .select("role, email")
+                .eq("id", userId)
+                .maybeSingle();
+            if (userErr) throw userErr;
+            const owners = await getOwnerEmails();
+            if (!liveUser || !canUseTestMode({ role: liveUser.role, email: liveUser.email, owners })) {
+                return res.status(403).json({ code: "TEST_MODE_FORBIDDEN", message: "Mode test order hanya untuk pemilik toko." });
+            }
+        } catch (err) {
+            console.error("topup test mode: gagal verifikasi identitas:", err.message || err);
+            return res.status(503).json({ code: "TEST_MODE_AUTH_UNAVAILABLE", message: "Status akun tidak dapat diverifikasi. Coba lagi sebentar." });
+        }
+        // Sentinel internal: tidak menyerempet metode pembayaran nyata dan
+        // jelas di laporan bahwa pesanan ini tidak melewati gateway.
+        payment_method = "test";
+    }
+
     // Wajib diisi & harus nomor asli -- fallback default sebelumnya
     // ("08123456789" di ipaymu.js) dipakai berulang di semua transaksi dan
     // diduga jadi penyebab iPaymu Direct Payment nolak dengan "Suspicious buyer".
@@ -1761,7 +1807,10 @@ exports.create = async (req, res) => {
     const normalizedPaymentMethod = String(payment_method || "").trim().toLowerCase();
     const isWalletPayment = (normalizedPaymentMethod === "wallet" || normalizedPaymentMethod === "saldo");
 
-    if (isWalletPayment) {
+    if (isTestMode) {
+        // Mode test tidak butuh metode pembayaran: tidak ada gateway yang
+        // dipanggil dan saldo tidak pernah dipotong.
+    } else if (isWalletPayment) {
         if (!userId) {
             return res.status(401).json({ message: "Anda harus login untuk menggunakan saldo NexShop Wallet" });
         }
@@ -1908,6 +1957,78 @@ exports.create = async (req, res) => {
         // Endpoint tracking guest bersifat publik, jadi ID harus benar-benar
         // tidak dapat ditebak dari waktu checkout.
         const orderId = "TP" + crypto.randomBytes(12).toString("hex").toUpperCase();
+
+        // ===========================================================
+        // JALUR TEST ORDER (topup) — berhenti di sini.
+        //
+        // Tidak ada debit saldo, tidak ada panggilan iPaymu, tidak ada
+        // penerusan ke TokoVoucher/supplier, dan tidak ada notifikasi apa
+        // pun (Telegram, WhatsApp admin, WhatsApp pembeli, email invoice,
+        // event notifikasi). Satu-satunya tulisan adalah baris pesanan
+        // ber-order_mode 'test' + satu entri JEJAK AUDIT.
+        // ===========================================================
+        if (isTestMode) {
+            const insertRow = {
+                id: orderId,
+                user_id: userId,
+                kode_produk: product.kode_produk,
+                nama_produk: product.nama,
+                tujuan,
+                target_kind: productContract.target.kind,
+                server_id: server_id || null,
+                recipient_email: recipient_email || null,
+                recipient_phone: normalizedPhone,
+                harga: total,
+                subtotal: product.harga_jual,
+                promo_code: appliedPromoCode,
+                discount_amount: discountAmount,
+                payment_method: "test",
+                status: "pending",
+                order_mode: ORDER_MODES.TEST
+            };
+
+            let { error: insertErr } = await supabase.from("topup_orders").insert([insertRow]);
+
+            // Kolom order_mode baru ada setelah migration 036. Kalau belum,
+            // TOLAK — jangan diam-diam menyimpan pesanan uji sebagai pesanan
+            // biasa, karena itu justru yang bikin notifikasi bocor.
+            if (insertErr && isMissingOrderModeColumn(insertErr)) {
+                return res.status(503).json({
+                    code: "ORDER_TEST_MODE_NOT_SETUP",
+                    message: "Mode test order (topup) belum siap. Jalankan migrations/036_topup_order_test_mode.sql di Supabase SQL Editor."
+                });
+            }
+            if (insertErr) {
+                console.log(insertErr);
+                return res.status(500).json({ message: "Gagal membuat pesanan topup" });
+            }
+
+            await recordTestOrderAudit({
+                orderId,
+                action: "test_order_created",
+                actorUserId: userId,
+                actorEmail: req.user?.email || "",
+                detail: {
+                    channel: "topup",
+                    kode_produk: product.kode_produk,
+                    nama_produk: product.nama,
+                    tujuan,
+                    server_id: server_id || null,
+                    subtotal: product.harga_jual,
+                    discount_amount: discountAmount,
+                    promo_code: appliedPromoCode,
+                    total
+                }
+            });
+
+            return res.status(201).json({
+                message: "Test order topup berhasil dibuat",
+                orderId,
+                flow: "test",
+                orderMode: ORDER_MODES.TEST,
+                note: "Test order tidak melewati payment gateway, tidak diteruskan ke supplier, dan tidak mengirim notifikasi. Tidak masuk laporan."
+            });
+        }
 
         // JALUR PEMBAYARAN 1: MENGGUNAKAN SALDO NEXSHOP WALLET
         if (isWalletPayment) {
@@ -2471,7 +2592,11 @@ exports.getAllOrders = async (req, res) => {
 
         if (error) return res.status(500).json({ message: "Database Error" });
 
-        const codes = [...new Set((data || []).map((o) => String(o.kode_produk || "").trim()).filter(Boolean))];
+        // Test order pemilik tidak pernah muncul di daftar operasional,
+        // termasuk untuk staff. Daftar khususnya ada di panel Test Order.
+        const liveOrders = (data || []).filter((o) => String(o.order_mode || "live").toLowerCase() !== "test");
+
+        const codes = [...new Set(liveOrders.map((o) => String(o.kode_produk || "").trim()).filter(Boolean))];
         const productByCode = new Map();
         if (codes.length) {
             const { data: products } = await supabase
@@ -2481,7 +2606,7 @@ exports.getAllOrders = async (req, res) => {
             (products || []).forEach((p) => productByCode.set(String(p.kode_produk), p));
         }
 
-        const enriched = (data || []).map((order) => {
+        const enriched = liveOrders.map((order) => {
             const product = productByCode.get(String(order.kode_produk || ""));
             const contract = getProductContract({
                 ...(product || {}),
@@ -2585,16 +2710,23 @@ async function fulfillOrder(order) {
             }
         }
         if (finalStatus === "sukses") {
-            sendTelegramNotification(
+            // Pertahanan berlapis: jalur test sudah berhenti sebelum ke sini,
+            // tapi cek ulang supaya tidak ada test order yang lolos ke
+            // notifikasi admin lewat jalur lain (mis. reconcile / poller).
+            if ((await readOrderMode(order.id, "topup_orders")) === ORDER_MODES.TEST) {
+                console.log(`Notifikasi topup dilewati: ${order.id} adalah test order.`);
+            } else {
+                sendTelegramNotification(
                 `💎 <b>Pembelian Topup Baru</b>\nOrder ID: ${order.id}\nProduk: ${order.nama_produk}\nTujuan: ${order.tujuan}${order.server_id ? ` (${order.server_id})` : ""}\nTotal: ${rupiahLog(order.harga)}`
-            );
-            sendWhatsAppNotification(
+                );
+                sendWhatsAppNotification(
                 `💎 *Pembelian Topup Baru*\nOrder ID: ${order.id}\nProduk: ${order.nama_produk}\nTujuan: ${order.tujuan}${order.server_id ? ` (${order.server_id})` : ""}\nTotal: ${rupiahLog(order.harga)}`
-            );
-            
-            // Fonnte user WA delivery idempotency
-            const { processNotificationEvent } = require('../services/notificationDeliveryService');
-            processNotificationEvent(order.id, "success").catch(e => console.log("Gagal trigger notif WA Topup:", e));
+                );
+
+                // Fonnte user WA delivery idempotency
+                const { processNotificationEvent } = require('../services/notificationDeliveryService');
+                processNotificationEvent(order.id, "success").catch(e => console.log("Gagal trigger notif WA Topup:", e));
+            }
         }
 
         // Jika order milik reseller Open API, dispatch webhook
@@ -2812,16 +2944,23 @@ async function reconcileTopupOrder(order, result) {
         }
     }
     if (finalStatus === "sukses") {
-        sendTelegramNotification(
+        // Pertahanan berlapis: jalur test sudah berhenti sebelum ke sini,
+        // tapi cek ulang supaya tidak ada test order yang lolos ke
+        // notifikasi admin lewat jalur lain (mis. reconcile / poller).
+        if ((await readOrderMode(order.id, "topup_orders")) === ORDER_MODES.TEST) {
+            console.log(`Notifikasi topup dilewati: ${order.id} adalah test order.`);
+        } else {
+            sendTelegramNotification(
             `💎 <b>Pembelian Topup Baru</b>\nOrder ID: ${order.id}\nProduk: ${order.nama_produk}\nTujuan: ${order.tujuan}${order.server_id ? ` (${order.server_id})` : ""}\nTotal: ${rupiahLog(order.harga)}`
-        );
-        sendWhatsAppNotification(
+            );
+            sendWhatsAppNotification(
             `💎 *Pembelian Topup Baru*\nOrder ID: ${order.id}\nProduk: ${order.nama_produk}\nTujuan: ${order.tujuan}${order.server_id ? ` (${order.server_id})` : ""}\nTotal: ${rupiahLog(order.harga)}`
-        );
-        
-        // Fonnte user WA delivery idempotency
-        const { processNotificationEvent } = require('../services/notificationDeliveryService');
-        processNotificationEvent(order.id, "success").catch(e => console.log("Gagal trigger notif WA Topup:", e));
+            );
+
+            // Fonnte user WA delivery idempotency
+            const { processNotificationEvent } = require('../services/notificationDeliveryService');
+            processNotificationEvent(order.id, "success").catch(e => console.log("Gagal trigger notif WA Topup:", e));
+        }
     }
 
     // Jika order berasal dari Reseller API, kirim webhook ber-tanda tangan HMAC

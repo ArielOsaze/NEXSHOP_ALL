@@ -1093,13 +1093,23 @@ function renderAvatar(target, user, { header = false } = {}) {
 // checkbox lewat devtools tidak memberi akses apa pun.
 // ===========================================================
 function refreshCheckoutTestModeUI() {
+    const allowed = currentUser?.test_order_available === true;
+
+    // Form checkout produk toko
     const row = document.getElementById("checkoutTestModeRow");
     const box = document.getElementById("checkoutTestMode");
-    if (!row || !box) return;
+    if (row && box) {
+        row.classList.toggle("hidden", !allowed);
+        if (!allowed) box.checked = false;
+    }
 
-    const allowed = currentUser?.test_order_available === true;
-    row.classList.toggle("hidden", !allowed);
-    if (!allowed) box.checked = false;
+    // Wizard topup (game/pulsa/e-wallet) — jalur checkout kedua.
+    const twRow = document.getElementById("twTestModeRow");
+    const twBox = document.getElementById("twTestMode");
+    if (twRow && twBox) {
+        twRow.classList.toggle("hidden", !allowed);
+        if (!allowed) twBox.checked = false;
+    }
 }
 
 async function refreshCurrentUserProfile() {
@@ -4111,6 +4121,10 @@ async function openGameDetail(kategori, overrideGame = null, returnView = 'grid'
     document.getElementById("twLogo").alt = game.kategori;
     document.getElementById("twGameName").textContent = game.kategori;
     document.getElementById("twGameDesc").textContent = `Topup ${game.kategori} resmi & instan, diproses otomatis 24 jam.`;
+
+    // Sinkronkan baris "Mode Test" wizard topup dengan status akun terkini
+    // (server yang menentukan, lihat refreshCheckoutTestModeUI).
+    refreshCheckoutTestModeUI();
     const gameLogoUrl = safeUrl(game.logo);
     document.getElementById("twBanner").style.backgroundImage = gameLogoUrl ? `url(${JSON.stringify(gameLogoUrl)})` : "none";
 
@@ -4744,6 +4758,11 @@ async function submitTopupOrder() {
     const btn = document.getElementById("twNextBtn");
     const checkEl = document.getElementById("twConfirmCheck");
 
+    // Mode test order: hanya aktif kalau barisnya terlihat (server yang
+    // menentukan) DAN dicentang. Tidak butuh metode pembayaran.
+    const twTestBox = document.getElementById("twTestMode");
+    const twTestMode = !!(twTestBox && !twTestBox.closest(".hidden") && twTestBox.checked);
+
     if (!checkEl.checked) {
         errorEl.textContent = "Centang dulu konfirmasi kalau seluruh data sudah benar";
         return;
@@ -4799,8 +4818,9 @@ async function submitTopupOrder() {
                 nominal: twState.needsNominal ? twState.nominal : undefined,
                 ...identityPayload,
                 promo_code: twState.promo ? twState.promo.code : undefined,
-                payment_method: twState.payment,
+                payment_method: twTestMode ? "test" : twState.payment,
                 payment_channel: twState.vaBank,
+                order_mode: twTestMode ? "test" : undefined,
                 security_pin: isDirectTvDeposit ? directTvPin : undefined
             })
         });
@@ -4830,6 +4850,21 @@ async function submitTopupOrder() {
             }
             btn.disabled = false;
             btn.textContent = "Bayar Sekarang";
+            return;
+        }
+
+        /* Test order: selesai di sini. Tidak ada popup pembayaran, tidak ada
+         * penerusan ke supplier, dan tidak ada notifikasi yang dikirim. */
+        if (data.orderMode === "test" || data.flow === "test") {
+            if (twTestBox) twTestBox.checked = false;
+            closeGameDetail();
+            if (typeof showToast === "function") {
+                showToast(
+                    "Test Order Dibuat",
+                    `Test order ${data.orderId} dibuat. Tidak ada pembayaran, tidak diteruskan ke supplier, dan tidak ada notifikasi terkirim.`
+                );
+            }
+            openTrackModal(data.orderId);
             return;
         }
 

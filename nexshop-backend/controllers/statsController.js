@@ -37,6 +37,33 @@ async function queryOrdersExcludingTest(run) {
     return { data: [], error: first.error };
 }
 
+// Sama seperti fetchAllLiveOrders, tetapi untuk tabel `topup_orders`
+// (jalur checkout kedua; kolom order_mode-nya dari migration 036).
+async function fetchAllLiveTopupOrders(columns) {
+    const build = (withMode) => (from, to) =>
+        supabase.from("topup_orders")
+            .select(withMode ? `${columns}, order_mode` : columns)
+            .range(from, to);
+
+    try {
+        return stripTestOrders(await fetchAllRows(build(true)));
+    } catch (err) {
+        if (!isMissingOrderModeColumn(err)) throw err;
+        return await fetchAllRows(build(false));
+    }
+}
+
+// Versi non-paginasi untuk query yang sudah punya order/limit sendiri.
+async function queryTopupOrdersExcludingTest(run) {
+    const first = await run(true);
+    if (!first.error) return { data: stripTestOrders(first.data), error: null };
+    if (isMissingOrderModeColumn(first.error)) {
+        const fallback = await run(false);
+        return { data: fallback.data || [], error: fallback.error };
+    }
+    return { data: [], error: first.error };
+}
+
 // Status yang dianggap "sukses/terbayar" di masing-masing tabel — dipakai
 // buat hitung omzet asli (bukan sekadar jumlah order yang dibuat).
 const SUCCESS_ORDER_STATUS = "paid";
@@ -89,9 +116,7 @@ exports.getOverview = async (req, res) => {
         // hampir semua order topup jatuh ke kategori "Lainnya").
         const [orders, topupOrders, topupProducts] = await Promise.all([
             fetchAllLiveOrders("id, total, status, items, created_at"),
-            fetchAllRows((from, to) =>
-                supabase.from("topup_orders").select("id, harga, status, kode_produk, nama_produk, created_at").range(from, to)
-            ),
+            fetchAllLiveTopupOrders("id, harga, status, kode_produk, nama_produk, created_at"),
             fetchAllRows((from, to) =>
                 supabase.from("topup_products").select("kode_produk, kategori").range(from, to)
             )
@@ -198,12 +223,7 @@ exports.exportOrders = async (req, res) => {
         // transaksi nyata.
         const [ordersData, topupData] = await Promise.all([
             fetchAllLiveOrders("id, recipient_name, recipient_email, total, status, items, created_at"),
-            fetchAllRows((from, to) =>
-                supabase.from("topup_orders")
-                    .select("id, recipient_email, harga, status, nama_produk, tujuan, server_id, created_at")
-                    .order("created_at", { ascending: false })
-                    .range(from, to)
-            )
+            fetchAllLiveTopupOrders("id, recipient_email, harga, status, nama_produk, tujuan, server_id, created_at")
         ]);
 
         const rows = [
@@ -301,7 +321,12 @@ exports.getAiInsights = async (req, res) => {
                     .order("created_at", { ascending: false })
                     .limit(100)
             ),
-            supabase.from("topup_orders").select("harga, status, nama_produk, created_at").order("created_at", { ascending: false }).limit(100),
+            queryTopupOrdersExcludingTest((withMode) =>
+                supabase.from("topup_orders")
+                    .select(withMode ? "harga, status, nama_produk, created_at, order_mode" : "harga, status, nama_produk, created_at")
+                    .order("created_at", { ascending: false })
+                    .limit(100)
+            ),
             supabase.from("products").select("name, price, sold, is_flash_sale")
         ]);
 
@@ -370,7 +395,20 @@ exports.getPublicOverview = async (req, res) => {
                     .eq("status", SUCCESS_ORDER_STATUS);
                 return { count: legacy.count || 0, error: legacy.error };
             })(),
-            supabase.from("topup_orders").select("id", { count: "exact", head: true }).eq("status", SUCCESS_TOPUP_STATUS),
+            (async () => {
+                const withMode = await supabase
+                    .from("topup_orders")
+                    .select("id", { count: "exact", head: true })
+                    .eq("status", SUCCESS_TOPUP_STATUS)
+                    .eq("order_mode", "live");
+                if (!withMode.error) return { count: withMode.count || 0, error: null };
+                if (!isMissingOrderModeColumn(withMode.error)) return { count: 0, error: withMode.error };
+                const legacy = await supabase
+                    .from("topup_orders")
+                    .select("id", { count: "exact", head: true })
+                    .eq("status", SUCCESS_TOPUP_STATUS);
+                return { count: legacy.count || 0, error: legacy.error };
+            })(),
             supabase.from("topup_products").select("kategori").eq("is_active", true)
         ]);
 
@@ -407,7 +445,11 @@ exports.getLeaderboard = async (req, res) => {
                     .select(withMode ? "user_id, recipient_email, recipient_name, total, status, order_mode" : "user_id, recipient_email, recipient_name, total, status")
                     .eq("status", SUCCESS_ORDER_STATUS)
             ),
-            supabase.from("topup_orders").select("user_id, recipient_email, harga, status").eq("status", SUCCESS_TOPUP_STATUS),
+            queryTopupOrdersExcludingTest((withMode) =>
+                supabase.from("topup_orders")
+                    .select(withMode ? "user_id, recipient_email, harga, status, order_mode" : "user_id, recipient_email, harga, status")
+                    .eq("status", SUCCESS_TOPUP_STATUS)
+            ),
             supabase.from("top_spenders").select("*").eq("is_active", true)
         ]);
 

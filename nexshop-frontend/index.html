@@ -592,6 +592,19 @@ Cek Transaksi
                 </div>
                 <p class="promo-code-msg" id="twPromoCodeMsg"></p>
                 <div class="tw-summary" id="twSummary"></div>
+
+                <!-- Mode test order — hanya tampil untuk pemilik toko (server
+                     yang menentukan). Pesanan uji tidak memanggil gateway,
+                     tidak diteruskan ke supplier, dan tidak mengirim
+                     notifikasi apa pun. -->
+                <label class="checkout-test-mode hidden" id="twTestModeRow">
+                    <input type="checkbox" id="twTestMode">
+                    <span>
+                        <strong>Mode Test (khusus pemilik)</strong> — buat pesanan uji
+                        tanpa pembayaran, tanpa diteruskan ke supplier, dan tanpa notifikasi.
+                    </span>
+                </label>
+
                 <label class="tw-confirm-check">
                     <input type="checkbox" id="twConfirmCheck">
                     Saya memastikan seluruh data sudah benar.
@@ -1597,6 +1610,6 @@ Cek Transaksi
 <script defer src="/nexbot.js?v=20260904-customer-care-scope-1"></script>
 <script defer src="/auth-security.js?v=20260908-auth-resilience-1"></script>
 <script defer src="/checkout-identity.js?v=20260903-guest-identity-3"></script>
-<script defer src="/script.js?v=20260927-account-nominal-1"></script>
+<script defer src="/script.js?v=20261002-topup-testmode-1"></script>
 </body>
 </html>

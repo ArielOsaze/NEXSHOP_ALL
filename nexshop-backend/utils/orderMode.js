@@ -71,10 +71,16 @@ function isTestOrder(row) {
 
 // Dipakai untuk menyaring baris yang SUDAH terambil dari database.
 // Lebih aman daripada filter di query untuk deployment yang belum
-// menjalankan migration 035: kolom `order_mode` yang belum ada tidak
+// menjalankan migration 035/036: kolom `order_mode` yang belum ada tidak
 // membuat query error, hanya dianggap "live".
 function stripTestOrders(rows) {
     return (Array.isArray(rows) ? rows : []).filter((row) => !isTestOrder(row));
+}
+
+// Sama seperti stripTestOrders, tetapi untuk baris `topup_orders`
+// (jalur checkout kedua; kolom order_mode-nya dari migration 036).
+function stripTestTopupOrders(rows) {
+    return stripTestOrders(rows);
 }
 
 module.exports = {
@@ -85,5 +91,6 @@ module.exports = {
     isOwnerEmail,
     canUseTestMode,
     isTestOrder,
-    stripTestOrders
+    stripTestOrders,
+    stripTestTopupOrders
 };

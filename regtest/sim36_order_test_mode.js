@@ -29,7 +29,8 @@ const {
     isOwnerEmail,
     canUseTestMode,
     isTestOrder,
-    stripTestOrders
+    stripTestOrders,
+    stripTestTopupOrders
 } = require("../nexshop-backend/utils/orderMode");
 
 const {
@@ -183,6 +184,17 @@ test("baris tanpa kolom order_mode dianggap live (kompatibel pra-migrasi)", () =
 test("stripTestOrders aman untuk input bukan array", () => {
     assert.deepStrictEqual(stripTestOrders(null), []);
     assert.deepStrictEqual(stripTestOrders(undefined), []);
+});
+
+test("stripTestTopupOrders menyaring baris topup_orders dengan aturan sama", () => {
+    const rows = [
+        { id: "TP1", order_mode: "live" },
+        { id: "TP2", order_mode: "test" },
+        { id: "TP3" },                       // pra-migrasi 036 => dianggap live
+        { id: "TP4", order_mode: "TEST" }
+    ];
+    assert.deepStrictEqual(stripTestTopupOrders(rows).map(r => r.id), ["TP1", "TP3"]);
+    assert.deepStrictEqual(stripTestTopupOrders(null), []);
 });
 
 // -----------------------------------------------------------------------------

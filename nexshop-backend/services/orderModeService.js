@@ -40,10 +40,13 @@ async function withOrderMode(buildQuery) {
 
 // Baca mode satu order. Gagal baca / kolom belum ada => "live", supaya
 // jalur normal tidak pernah diblokir oleh fitur test order.
-async function readOrderMode(orderId) {
+//
+// `table` bisa "orders" (default) atau "topup_orders" — dua jalur checkout
+// NexShop punya tabel terpisah dan keduanya punya kolom order_mode sendiri.
+async function readOrderMode(orderId, table = "orders") {
     const { data, error } = await withOrderMode((withMode) =>
         supabase
-            .from("orders")
+            .from(table)
             .select(withMode ? "order_mode" : "id")
             .eq("id", orderId)
             .maybeSingle()
