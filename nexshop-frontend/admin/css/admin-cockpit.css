@@ -582,12 +582,19 @@ body {
 
 /* Transisi max-height + opacity dikunci sim32.
  *
- * Selector WAJIB memakai `>` (child), bukan `+` (adjacent sibling):
- * `.sidebar-section-items` adalah ANAK dari `.sidebar-nav-group`, bukan
- * saudaranya — di antara keduanya ada `<button class="sidebar-section-toggle">`.
- * Versi sebelumnya memakai `+`, jadi aturan ini tidak pernah cocok dan
- * sub-menu selamanya terjebak di max-height:0 dari aturan di atas. */
-#sidebarNav .sidebar-section-items {
+ * Dua hal yang WAJIB benar di sini, dan keduanya pernah salah:
+ *
+ * 1. Kombinator harus `>` (child), bukan `+` (adjacent sibling):
+ *    `.sidebar-section-items` adalah ANAK dari `.sidebar-nav-group` —
+ *    di antaranya ada `<button class="sidebar-section-toggle">`.
+ *
+ * 2. Aturan TERTUTUP di bawah memakai ID (`#sidebarNav`) = spesifisitas
+ *    (1,1,0). Aturan TERBUKA hanya class = (0,3,0). ID selalu menang atas
+ *    class, jadi max-height:0 akan menang TERUS walau kombinatornya sudah
+ *    benar. Karena itu aturan tertutup sengaja TIDAK memakai ID —
+ *    cukup `.sidebar-nav-group .sidebar-section-items` = (0,2,0) — supaya
+ *    aturan terbuka (0,3,0) benar-benar bisa menimpanya. */
+.sidebar-nav-group .sidebar-section-items {
     border-left: 1px solid var(--rail-line);
     margin-left: var(--ad-space-5);
     width: calc(100% - var(--ad-space-5));

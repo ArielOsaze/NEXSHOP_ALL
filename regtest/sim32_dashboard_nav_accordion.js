@@ -61,7 +61,18 @@ for (const file of cssFiles) {
 
 // Aturan tertutup (max-height:0) harus ada di cockpit, dan aturan buka harus
 // menimpanya dengan max-height lebih besar.
-assert.match(cockpit, /#sidebarNav\s+\.sidebar-section-items\s*\{[^}]*max-height:\s*0/, "cockpit: sub-menu tertutup default (max-height:0)");
+//
+// SPESIFISITAS: aturan tertutup TIDAK BOLEH memakai ID (#sidebarNav),
+// karena ID (1,1,0) selalu mengalahkan aturan buka berbasis class (0,3,0) —
+// berapa pun jumlah class-nya. Kalau ini dilanggar, sub-menu tertutup
+// permanen walau kombinatornya sudah benar. Ini bug nyata yang pernah lolos.
+const aturanTertutup = cockpit.match(/([^\n{]*)\{[^}]*max-height:\s*0[;\s}]/);
+assert.ok(aturanTertutup, "cockpit: aturan tertutup (max-height:0) harus ada");
+assert.doesNotMatch(
+    aturanTertutup[1],
+    /#sidebarNav/,
+    "cockpit: aturan tertutup TIDAK boleh memakai ID (#sidebarNav) — ID akan selalu mengalahkan aturan buka berbasis class, sehingga sub-menu tidak pernah terbuka"
+);
 assert.match(cockpit, /\.sidebar-nav-group\.is-open\s*>\s*\.sidebar-section-items\s*\{[^}]*max-height:\s*(?!0)/, "cockpit: grup terbuka harus membuka max-height");
 assert.match(cockpit, /transition:[^;]*(max-height|opacity)/, "cockpit: transisi buka/tutup harus ada");
 
