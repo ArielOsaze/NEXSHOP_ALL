@@ -580,7 +580,13 @@ body {
     color: var(--rail-accent);
 }
 
-/* Transisi max-height + opacity dikunci sim32. */
+/* Transisi max-height + opacity dikunci sim32.
+ *
+ * Selector WAJIB memakai `>` (child), bukan `+` (adjacent sibling):
+ * `.sidebar-section-items` adalah ANAK dari `.sidebar-nav-group`, bukan
+ * saudaranya — di antara keduanya ada `<button class="sidebar-section-toggle">`.
+ * Versi sebelumnya memakai `+`, jadi aturan ini tidak pernah cocok dan
+ * sub-menu selamanya terjebak di max-height:0 dari aturan di atas. */
 #sidebarNav .sidebar-section-items {
     border-left: 1px solid var(--rail-line);
     margin-left: var(--ad-space-5);
@@ -593,7 +599,7 @@ body {
                 opacity var(--ad-dur-slow) var(--ad-ease);
 }
 
-.sidebar-nav-group.is-open + .sidebar-section-items {
+.sidebar-nav-group.is-open > .sidebar-section-items {
     max-height: 900px;
     opacity: 1;
 }
