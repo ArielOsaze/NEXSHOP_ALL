@@ -51,6 +51,13 @@ const RUNTIME_CONFIG_FIELDS = Object.freeze({
         type: "url",
         secret: false,
         maxLength: 2048
+    },
+    NEXSHOP_OWNER_EMAILS: {
+        label: "Email Pemilik Toko (Mode Test Order)",
+        description: "Daftar email pemilik, dipisah koma. Hanya akun ber-role admin dengan email di daftar ini yang boleh membuat test order dan melihat panel Test Order. Kosong = fitur test order mati.",
+        type: "text",
+        secret: false,
+        maxLength: 1024
     }
 });
 

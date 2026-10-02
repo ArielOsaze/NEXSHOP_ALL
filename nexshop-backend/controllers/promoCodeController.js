@@ -1,6 +1,19 @@
 const supabase = require("../config/db");
 const { notify } = require("../config/notify");
 const { createCampaign } = require("../services/waMarketingService");
+const { readOrderMode } = require("../services/orderModeService");
+const { ORDER_MODES } = require("../utils/orderMode");
+
+// Test order pemilik tidak boleh menyentuh data promo nyata (kuota &
+// riwayat redemption). readOrderMode aman dipanggil walau migration 035
+// belum dijalankan — hasilnya selalu "live".
+async function isTestOrderId(orderId) {
+    try {
+        return (await readOrderMode(orderId)) === ORDER_MODES.TEST;
+    } catch (_) {
+        return false;
+    }
+}
 
 function computeDiscount(promo, subtotal) {
     let discount = 0;
@@ -304,6 +317,13 @@ exports.validatePromoCode = validatePromoCode;
 exports.incrementUsage = async (code, email = null, orderId = null) => {
     if (!code) return;
     try {
+        // Order test pemilik TIDAK boleh ikut menghabiskan kuota kode promo:
+        // uji coba checkout tidak boleh mengubah stok/pemakaian yang nyata.
+        if (orderId && await isTestOrderId(orderId)) {
+            console.log(`incrementUsage dilewati: order ${orderId} adalah test order.`);
+            return;
+        }
+
         const { data: promo } = await supabase
             .from("promo_codes")
             .select("id")

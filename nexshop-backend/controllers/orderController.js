@@ -14,6 +14,11 @@ const { cariCheckoutProdukPending, responsCheckoutPending } = require("../servic
 const { normalizePhoneNumber } = require("../utils/phoneNumber");
 const { getCheckoutIdentity } = require("../services/userProfileService");
 const { validateEmail } = require("../utils/emailValidation");
+const { parseOrderMode, ORDER_MODES, isTestOrder, canUseTestMode, stripTestOrders } = require("../utils/orderMode");
+const { recordTestOrderAudit, readRecentTestAudit } = require("../services/orderAuditService");
+const { verifyAuditChain } = require("../utils/orderTestAudit");
+const { isMissingOrderModeColumn, readOrderMode, withOrderMode } = require("../services/orderModeService");
+const { getOwnerEmails } = require("../services/ownerService");
 
 const IPAYMU_PAYMENT_METHODS = Object.freeze({
     qris: "qris",
@@ -58,6 +63,35 @@ exports.create = async (req, res) => {
     // req.user bisa null (guest checkout) berkat optionalAuthMiddleware
     const userId = req.user ? req.user.id : null;
 
+    // ===========================================================
+    // MODE PESANAN (live vs test)
+    //
+    // Jalur test HANYA untuk pemilik toko (role `admin` + email di
+    // NEXSHOP_OWNER_EMAILS, diverifikasi ulang ke database oleh
+    // ownerTestModeGate di route). Order test tidak menyentuh iPaymu,
+    // tidak mengirim notifikasi apa pun, tidak muncul di laporan/publik,
+    // dan tetap menulis JEJAK AUDIT (hash chain).
+    // ===========================================================
+    const orderMode = parseOrderMode(req.body.order_mode);
+    if (orderMode === null) {
+        return res.status(400).json({ code: "ORDER_MODE_INVALID", message: "Nilai order_mode tidak valid." });
+    }
+    const isTestMode = orderMode === ORDER_MODES.TEST;
+
+    if (isTestMode) {
+        if (!req.testOrderOwner) {
+            return res.status(403).json({ code: "TEST_MODE_FORBIDDEN", message: "Mode test order hanya untuk pemilik toko." });
+        }
+        if (!userId) {
+            return res.status(401).json({ code: "TEST_MODE_LOGIN_REQUIRED", message: "Mode test order hanya tersedia untuk pemilik toko yang login." });
+        }
+        // iPaymu hanya paham empat metode di atas. Mode test memakai
+        // sentinel internal supaya tidak pernah menyerempet daftar metode
+        // pembayaran nyata (dan supaya jelas di audit log bahwa order ini
+        // tidak melewati payment gateway).
+        payment_method = "test";
+    }
+
     if ((!userId && (!recipient_name || !recipient_email || !recipient_phone)) || !Array.isArray(items) || items.length === 0) {
         return res.status(400).json({ message: "Data pesanan tidak lengkap" });
     }
@@ -76,9 +110,11 @@ exports.create = async (req, res) => {
         return res.status(400).json({ message: "Nomor HP tidak valid (contoh: 08... atau 628...)" });
     }
 
+    // Validasi metode pembayaran dilewati di mode test: tidak ada gateway
+    // yang dipanggil, jadi metode iPaymu tidak relevan.
     const normalizedPaymentMethod = String(payment_method || "").trim().toLowerCase();
     const ipaymuPaymentMethod = IPAYMU_PAYMENT_METHODS[normalizedPaymentMethod];
-    if (!ipaymuPaymentMethod) {
+    if (!isTestMode && !ipaymuPaymentMethod) {
         return res.status(400).json({ message: "Pilih metode pembayaran terlebih dahulu" });
     }
 
@@ -136,7 +172,9 @@ exports.create = async (req, res) => {
         // Akun login tidak boleh membuat invoice baru untuk produk yang sama
         // selama invoice sebelumnya masih berstatus pending. Validasi ada di
         // server supaya tetap berlaku dari tab/perangkat lain.
-        if (userId) {
+        // Mode test dilewati: uji coba checkout justru sering mengulang
+        // produk yang sama, dan order test tidak menahan stok apa pun.
+        if (userId && !isTestMode) {
             const pendingOrder = await cariCheckoutProdukPending(supabase, userId, ids);
             if (pendingOrder) {
                 const namaProduk = item_details
@@ -178,26 +216,77 @@ exports.create = async (req, res) => {
         const ipaymuItems = buildDiscountedIpaymuItems(item_details, discountAmount);
 
         // Simpan order dulu dengan status pending, sebelum minta payment URL ke iPaymu
-        const { error: insertErr } = await supabase
-            .from("orders")
-            .insert([{
-                id: orderId,
-                user_id: userId,
-                recipient_name,
-                recipient_email,
-                recipient_phone: normalizedPhone,
-                payment_method: normalizedPaymentMethod,
-                items,
-                subtotal,
-                discount_amount: discountAmount,
-                promo_code: appliedPromoCode,
-                total,
-                status: "pending"
-            }]);
+        const insertRow = {
+            id: orderId,
+            user_id: userId,
+            recipient_name,
+            recipient_email,
+            recipient_phone: normalizedPhone,
+            payment_method: normalizedPaymentMethod,
+            items,
+            subtotal,
+            discount_amount: discountAmount,
+            promo_code: appliedPromoCode,
+            total,
+            status: "pending",
+            order_mode: orderMode
+        };
+
+        let { error: insertErr } = await supabase.from("orders").insert([insertRow]);
+
+        // Deployment yang belum menjalankan migration 035 tidak punya kolom
+        // order_mode. Order LIVE tetap boleh lanjut dengan perilaku lama,
+        // tetapi order TEST DITOLAK: tanpa kolom penanda, order test akan
+        // terlihat persis seperti transaksi nyata — itu justru keadaan yang
+        // tidak boleh terjadi.
+        if (insertErr && isMissingOrderModeColumn(insertErr)) {
+            if (isTestMode) {
+                return res.status(503).json({
+                    code: "ORDER_TEST_MODE_NOT_SETUP",
+                    message: "Mode test order belum siap. Jalankan migrations/035_create_order_test_mode.sql di Supabase SQL Editor."
+                });
+            }
+            const { order_mode: _omitMode, ...liveRow } = insertRow;
+            const retry = await supabase.from("orders").insert([liveRow]);
+            insertErr = retry.error;
+        }
 
         if (insertErr) {
             console.log(insertErr);
             return res.status(500).json({ message: "Gagal membuat pesanan" });
+        }
+
+        // ===========================================================
+        // JALUR TEST ORDER — berhenti di sini.
+        //
+        // Tidak ada panggilan iPaymu, tidak ada notifikasi (admin, Telegram,
+        // WhatsApp pembeli, maupun event notifikasi), dan tidak ada
+        // perubahan status otomatis. Satu-satunya tulisan tambahan adalah
+        // JEJAK AUDIT ber-hash-chain, supaya aksi ini tetap bisa
+        // dipertanggungjawabkan meski tidak muncul di daftar operasional.
+        // ===========================================================
+        if (isTestMode) {
+            await recordTestOrderAudit({
+                orderId,
+                action: "test_order_created",
+                actorUserId: req.testOrderOwner.id,
+                actorEmail: req.testOrderOwner.email,
+                detail: {
+                    items: item_details.map((item) => ({ id: item.id, qty: item.quantity, price: item.price })),
+                    subtotal,
+                    discount_amount: discountAmount,
+                    promo_code: appliedPromoCode,
+                    total
+                }
+            });
+
+            return res.status(201).json({
+                message: "Test order berhasil dibuat",
+                orderId,
+                flow: "test",
+                orderMode: ORDER_MODES.TEST,
+                note: "Test order tidak melewati payment gateway, tidak mengirim notifikasi, dan tidak masuk laporan. Tandai lunas lewat aksi test order di dashboard."
+            });
         }
 
         // Buat transaksi iPaymu, tentukan apakah Direct atau Redirect flow
@@ -323,6 +412,12 @@ exports.create = async (req, res) => {
 // ===========================
 exports.getPublicStatus = async (req, res) => {
     try {
+        // readOrderMode aman walau kolom order_mode belum ada (migration 035
+        // belum dijalankan): hasilnya "live" dan endpoint tetap jalan.
+        if ((await readOrderMode(req.params.id)) === ORDER_MODES.TEST) {
+            return res.status(404).json({ message: "Order tidak ditemukan" });
+        }
+
         const { data, error } = await supabase
             .from("orders")
             .select("id, status, total, payment_type, created_at, paid_at")
@@ -342,6 +437,11 @@ exports.getPublicStatus = async (req, res) => {
 // orang lain yang cuma nebak-nebak Order ID gak bisa lihat data sensitif.
 exports.getPublicDetail = async (req, res) => {
     try {
+        // Test order tidak pernah bisa dibuka dari tab "Cek Transaksi" publik.
+        if ((await readOrderMode(req.params.id)) === ORDER_MODES.TEST) {
+            return res.status(404).json({ message: "Transaksi tidak ditemukan" });
+        }
+
         const { data: order, error } = await supabase
             .from("orders")
             .select("id, status, total, subtotal, discount_amount, promo_code, payment_type, items, created_at, paid_at")
@@ -405,7 +505,12 @@ exports.getMyOrders = async (req, res) => {
         // `has_rating` di sini (1 query tambahan, bukan N+1 per order) biar
         // frontend bisa nampilin badge "Beri Rating" / "Sudah Dinilai"
         // langsung di daftar riwayat.
-        const paidOrderIds = (data || [])
+        // Riwayat pribadi pemilik TIDAK menampilkan test order: uji coba
+        // checkout bukan pembelian, dan pemilik punya daftar khusus di
+        // dashboard (GET /orders/admin/test).
+        const visibleRows = stripTestOrders(data);
+
+        const paidOrderIds = visibleRows
             .filter(o => o.status === "paid")
             .map(o => o.id);
 
@@ -423,7 +528,7 @@ exports.getMyOrders = async (req, res) => {
             // treat sebagai unknown/tidak tampilkan badge untuk order itu).
         }
 
-        const withRatingFlag = (data || []).map(o => ({
+        const withRatingFlag = visibleRows.map(o => ({
             ...o,
             has_rating: o.status === "paid" ? ratedOrderIds.has(o.id) : null
         }));
@@ -458,7 +563,10 @@ exports.getAllOrders = async (req, res) => {
             return res.status(500).json({ message: "Database Error" });
         }
 
-        const orders = data.map(order => ({
+        // Test order pemilik tidak pernah muncul di daftar operasional —
+        // termasuk untuk staff. Daftar khususnya ada di
+        // GET /orders/admin/test (superadmin + PIN).
+        const orders = stripTestOrders(data).map(order => ({
             id: order.id,
             customerName: order.recipient_name,
             email: order.recipient_email,
@@ -502,14 +610,26 @@ exports.handleNotification = async (req, res) => {
             return res.status(400).json({ message: "reference_id tidak ada di body notifikasi" });
         }
 
-        const { data: existingOrder } = await supabase
-            .from("orders")
-            .select("status, promo_code, recipient_name, recipient_email, items, subtotal, discount_amount, total")
-            .eq("id", orderId)
-            .maybeSingle();
+        const { data: existingOrder } = await withOrderMode((withMode) =>
+            supabase
+                .from("orders")
+                .select(withMode
+                    ? "status, promo_code, recipient_name, recipient_email, items, subtotal, discount_amount, total, order_mode"
+                    : "status, promo_code, recipient_name, recipient_email, items, subtotal, discount_amount, total")
+                .eq("id", orderId)
+                .maybeSingle()
+        );
 
         if (!existingOrder) {
             return res.status(404).json({ message: "Order tidak ditemukan" });
+        }
+
+        // Test order tidak pernah lewat payment gateway, jadi webhook iPaymu
+        // untuk ID itu PASTI palsu (atau ID-nya ditebak). Tolak diam-diam
+        // tanpa menyentuh status dan tanpa mengirim notifikasi.
+        if (isTestOrder(existingOrder)) {
+            console.log(`Webhook iPaymu diabaikan untuk test order ${orderId}.`);
+            return res.status(200).json({ message: "OK" });
         }
 
         // Verifikasi ulang ke server iPaymu — JANGAN PERNAH percaya status dari
@@ -653,6 +773,17 @@ exports.updateOrderStatusAdmin = async (req, res) => {
     if (!["pending", "paid", "expired", "failed"].includes(status)) {
         return res.status(400).json({ message: "Status pesanan tidak valid" });
     }
+
+    // Test order hanya boleh diubah lewat endpoint aksi test khusus
+    // (superadmin + PIN + audit hash-chain). Jalur generik ini menolaknya
+    // supaya tidak ada perubahan test order yang lolos tanpa jejak.
+    if ((await readOrderMode(id)) === ORDER_MODES.TEST) {
+        return res.status(403).json({
+            code: "TEST_ORDER_REQUIRES_TEST_ENDPOINT",
+            message: "Test order hanya bisa diubah lewat aksi test order (khusus Super Admin)."
+        });
+    }
+
     try {
         const { data, error } = await supabase
             .from("orders")
@@ -680,6 +811,16 @@ exports.adminOrderAction = async (req, res) => {
         return res.status(400).json({ message: "Gunakan endpoint action topup untuk order TP" });
     }
     const action = String(req.body.action || "").trim().toLowerCase();
+
+    // Sama seperti updateOrderStatusAdmin: cancel/refund test order harus
+    // lewat endpoint test khusus supaya selalu tercatat di hash chain.
+    if ((await readOrderMode(req.params.id)) === ORDER_MODES.TEST) {
+        return res.status(403).json({
+            code: "TEST_ORDER_REQUIRES_TEST_ENDPOINT",
+            message: "Test order hanya bisa diubah lewat aksi test order (khusus Super Admin)."
+        });
+    }
+
     try {
         const result = await performAdminOrderAction({
             orderType: "regular",
@@ -694,5 +835,204 @@ exports.adminOrderAction = async (req, res) => {
     } catch (err) {
         console.error("adminOrderAction:", err);
         res.status(500).json({ code: "ADMIN_ORDER_ACTION_FAILED", message: "Aksi pesanan gagal diproses" });
+    }
+};
+
+// ===========================================================
+// TEST ORDER — KHUSUS PEMILIK (Super Admin + email NEXSHOP_OWNER_EMAILS)
+//
+// Semua endpoint di bawah memakai superAdminMiddleware + requireAdminPin
+// (lihat routes/orderRoutes.js) dan hanya melayani order ber-order_mode
+// 'test'. Aksi apa pun menulis satu baris hash-chain lewat
+// recordTestOrderAudit, sehingga walau test order sengaja tidak muncul di
+// daftar operasional, riwayatnya tetap utuh dan bisa diverifikasi.
+// ===========================================================
+
+// GET /api/orders/test/access — dipakai dashboard untuk memutuskan apakah
+// panel Test Order ditampilkan. Hanya memberi tahu BOLEH/TIDAK; tidak
+// membocorkan data order apa pun, jadi tidak perlu Security PIN.
+exports.testOrderAccess = async (req, res) => {
+    try {
+        const { data, error } = await supabase
+            .from("users")
+            .select("role, email")
+            .eq("id", req.user.id)
+            .maybeSingle();
+
+        if (error || !data) {
+            return res.json({ allowed: false, reason: "USER_NOT_FOUND" });
+        }
+
+        // Daftar pemilik dibaca dari konfigurasi runtime (dashboard →
+        // Login & Captcha), dengan fallback env NEXSHOP_OWNER_EMAILS.
+        const owners = await getOwnerEmails();
+        const allowed = canUseTestMode({ role: data.role, email: data.email, owners });
+        res.json({
+            allowed,
+            mode: ORDER_MODES.TEST,
+            owner_emails_configured: owners.length > 0
+        });
+    } catch (err) {
+        console.error("testOrderAccess:", err);
+        res.json({ allowed: false, reason: "LOOKUP_FAILED" });
+    }
+};
+
+async function loadTestOrderForOwner(req, res) {
+    const orderId = String(req.params.id || "");
+    if (!orderId) {
+        res.status(400).json({ message: "Order ID wajib diisi" });
+        return null;
+    }
+
+    const mode = await readOrderMode(orderId);
+    if (mode !== ORDER_MODES.TEST) {
+        res.status(404).json({ message: "Test order tidak ditemukan" });
+        return null;
+    }
+
+    const { data, error } = await supabase
+        .from("orders")
+        .select("*")
+        .eq("id", orderId)
+        .maybeSingle();
+
+    if (error || !data) {
+        res.status(404).json({ message: "Test order tidak ditemukan" });
+        return null;
+    }
+    return data;
+}
+
+// POST /api/orders/admin/test — daftar test order (hanya pemilik).
+// POST, bukan GET: mengikuti pola modul bergerbang Security PIN lainnya,
+// supaya PIN selalu ada di body dan tidak pernah masuk query string.
+exports.listTestOrders = async (req, res) => {
+    try {
+        const limit = Math.min(Math.max(Number(req.body?.limit) || 50, 1), 200);
+        const { data, error } = await supabase
+            .from("orders")
+            .select("id, user_id, recipient_name, recipient_email, payment_method, items, subtotal, discount_amount, total, status, order_mode, created_at, paid_at")
+            .eq("order_mode", ORDER_MODES.TEST)
+            .order("created_at", { ascending: false })
+            .limit(limit);
+
+        if (error) {
+            // Kolom order_mode belum ada: fitur memang belum di-setup.
+            if (isMissingOrderModeColumn(error)) {
+                return res.status(503).json({
+                    code: "ORDER_TEST_MODE_NOT_SETUP",
+                    message: "Mode test order belum siap. Jalankan migrations/035_create_order_test_mode.sql di Supabase SQL Editor."
+                });
+            }
+            console.log(error);
+            return res.status(500).json({ message: "Gagal memuat test order" });
+        }
+
+        res.json({ mode: ORDER_MODES.TEST, count: (data || []).length, orders: data || [] });
+    } catch (err) {
+        console.error("listTestOrders:", err);
+        res.status(500).json({ message: "Server Error" });
+    }
+};
+
+// POST /api/orders/admin/test/:id/action — mark_paid | cancel (hanya pemilik).
+exports.testOrderAction = async (req, res) => {
+    const action = String(req.body.action || "").trim().toLowerCase();
+    if (!["mark_paid", "cancel"].includes(action)) {
+        return res.status(400).json({ code: "TEST_ORDER_ACTION_INVALID", message: "Aksi test order tidak valid (mark_paid / cancel)." });
+    }
+
+    try {
+        const order = await loadTestOrderForOwner(req, res);
+        if (!order) return;
+
+        const fromStatus = String(order.status || "pending").toLowerCase();
+        let nextStatus = fromStatus;
+
+        if (action === "mark_paid") {
+            if (fromStatus === "paid") {
+                return res.json({ message: "Test order sudah lunas", data: order, already_done: true });
+            }
+            if (!["pending", "failed", "expired"].includes(fromStatus)) {
+                return res.status(409).json({ code: "TEST_ORDER_NOT_MARKABLE", message: `Status ${fromStatus} tidak bisa ditandai lunas.` });
+            }
+            nextStatus = "paid";
+        } else {
+            if (["cancelled"].includes(fromStatus)) {
+                return res.json({ message: "Test order sudah dibatalkan", data: order, already_done: true });
+            }
+            if (["paid"].includes(fromStatus)) {
+                return res.status(409).json({ code: "TEST_ORDER_ALREADY_PAID", message: "Test order sudah lunas; batalkan setelah status di-reset tidak didukung." });
+            }
+            nextStatus = "cancelled";
+        }
+
+        const updatePayload = { status: nextStatus, updated_at: new Date().toISOString() };
+        if (nextStatus === "paid") updatePayload.paid_at = new Date().toISOString();
+
+        const { data: updated, error } = await supabase
+            .from("orders")
+            .update(updatePayload)
+            .eq("id", order.id)
+            .eq("order_mode", ORDER_MODES.TEST)
+            .select()
+            .maybeSingle();
+
+        if (error) {
+            console.log(error);
+            return res.status(500).json({ message: "Gagal memperbarui test order" });
+        }
+        if (!updated) return res.status(409).json({ message: "Status test order berubah sebelum aksi selesai" });
+
+        // Jejak audit WAJIB ditulis untuk setiap perubahan status. Kalau
+        // gagal, operasinya sudah terjadi — dicatat di log server oleh
+        // service, dan response tetap menyertakan audit_written: false
+        // supaya pemilik tahu jejaknya belum lengkap.
+        const audit = await recordTestOrderAudit({
+            orderId: order.id,
+            action: `test_order_${action}`,
+            actorUserId: req.user.id,
+            actorEmail: req.user.email,
+            detail: { from_status: fromStatus, to_status: nextStatus, reason: String(req.body.reason || "").trim().slice(0, 300) }
+        });
+
+        res.json({
+            message: nextStatus === "paid" ? "Test order ditandai lunas" : "Test order dibatalkan",
+            data: updated,
+            audit_written: audit.ok
+        });
+    } catch (err) {
+        console.error("testOrderAction:", err);
+        res.status(500).json({ message: "Server Error" });
+    }
+};
+
+function isMissingAuditTable(error) {
+    const code = String(error?.code || "");
+    const message = String(error?.message || "");
+    return code === "42P01" || code === "PGRST205" || /order_test_audit_logs/i.test(message);
+}
+
+// POST /api/orders/admin/test/audit — verifikasi rantai hash test order.
+exports.verifyTestOrderAudit = async (req, res) => {
+    try {
+        const rows = await readRecentTestAudit(Number(req.body?.limit) || 200);
+        const verification = verifyAuditChain(rows);
+        res.json({
+            checked: verification.checked,
+            valid: verification.valid,
+            issues: verification.issues,
+            entries: rows
+        });
+    } catch (err) {
+        if (isMissingAuditTable(err) || isMissingOrderModeColumn(err)) {
+            return res.status(503).json({
+                code: "ORDER_TEST_MODE_NOT_SETUP",
+                message: "Jejak audit test order belum siap. Jalankan migrations/035_create_order_test_mode.sql di Supabase SQL Editor."
+            });
+        }
+        console.error("verifyTestOrderAudit:", err);
+        res.status(500).json({ message: "Gagal memverifikasi jejak audit" });
     }
 };

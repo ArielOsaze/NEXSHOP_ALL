@@ -1083,6 +1083,25 @@ function renderAvatar(target, user, { header = false } = {}) {
     if (header) target.setAttribute("aria-label", `Akun ${user.fullname || "saya"}`);
 }
 
+// ===========================================================
+// MODE TEST ORDER (storefront)
+//
+// Baris checkbox "Mode Test" hanya ditampilkan kalau server bilang akun
+// yang login boleh (profil user membawa `test_order_available`, dihitung
+// dari NEXSHOP_OWNER_EMAILS). Ini murni tampilan — penegakan sebenarnya
+// ada di backend (ownerTestModeGate + orderController), jadi menghapus
+// checkbox lewat devtools tidak memberi akses apa pun.
+// ===========================================================
+function refreshCheckoutTestModeUI() {
+    const row = document.getElementById("checkoutTestModeRow");
+    const box = document.getElementById("checkoutTestMode");
+    if (!row || !box) return;
+
+    const allowed = currentUser?.test_order_available === true;
+    row.classList.toggle("hidden", !allowed);
+    if (!allowed) box.checked = false;
+}
+
 async function refreshCurrentUserProfile() {
     const token = localStorage.getItem(PUBLIC_TOKEN_STORAGE_KEY);
     if (!token) {
@@ -1116,6 +1135,7 @@ async function refreshCurrentUserProfile() {
             currentUserProfileReady = true;
             saveUser();
             refreshAccountUI();
+            refreshCheckoutTestModeUI();
 
             /* Daftar metode pembayaran bergantung pada siapa yang login, jadi
              * harus dirender ulang begitu profil lengkapnya tiba. Tanpa ini,
@@ -2083,6 +2103,10 @@ async function openCheckout(items, source = "cart") {
 
     document.getElementById("checkoutGuestNote").classList.toggle("hidden", !!currentUser);
 
+    // Sinkronkan visibilitas baris "Mode Test" dengan status akun terkini
+    // (server yang menentukan, lihat refreshCheckoutTestModeUI).
+    refreshCheckoutTestModeUI();
+
     if (currentUser) {
         // currentUser yang sampai sini sudah pasti hasVerifiedPhone (dicek di
         // awal openCheckout), jadi field ini hanya prefill untuk kompatibilitas
@@ -2181,7 +2205,13 @@ document.getElementById("checkoutForm").addEventListener("submit", async (e) => 
     }
     const submitBtn = e.target.querySelector('button[type="submit"]');
 
-    if (!selectedPaymentMethod) {
+    // Mode test order diperiksa LEBIH DULU: order uji tidak butuh metode
+    // pembayaran sama sekali (tidak ada gateway yang dipanggil), jadi
+    // validasi "pilih metode pembayaran" tidak boleh menahannya.
+    const testModeBox = document.getElementById("checkoutTestMode");
+    const testMode = !!(testModeBox && !testModeBox.closest(".hidden") && testModeBox.checked);
+
+    if (!testMode && !selectedPaymentMethod) {
         toast("Pilih metode pembayaran dulu ya.", "error");
         return;
     }
@@ -2212,11 +2242,12 @@ document.getElementById("checkoutForm").addEventListener("submit", async (e) => 
                 recipient_name,
                 recipient_email,
                 recipient_phone,
-                payment_method: selectedPaymentMethod,
+                payment_method: testMode ? "test" : selectedPaymentMethod,
                 payment_channel: checkoutVaBank,
                 items,
                 total,
-                promo_code: appliedPromo ? appliedPromo.code : undefined
+                promo_code: appliedPromo ? appliedPromo.code : undefined,
+                order_mode: testMode ? "test" : undefined
             })
         });
         const data = await res.json();
@@ -2228,6 +2259,28 @@ document.getElementById("checkoutForm").addEventListener("submit", async (e) => 
             return;
         }
 
+        // Test order selesai di sini: tidak ada popup pembayaran, tidak ada
+        // notifikasi, dan tidak ada polling status.
+        if (data.orderMode === "test" || data.flow === "test") {
+            if (checkoutSource === "cart") {
+                cart = [];
+                saveCart();
+                updateCartCount();
+            }
+            checkoutItems = null;
+            checkoutSource = "cart";
+            if (testModeBox) testModeBox.checked = false;
+
+            document.getElementById("checkoutSuccessMsg").innerHTML =
+                `Test order <strong>${escapeHtml(data.orderId)}</strong> dibuat. Tidak ada pembayaran yang diproses dan tidak ada notifikasi terkirim. ` +
+                `Tandai lunas atau batalkan lewat panel <strong>Test Order</strong> di dashboard admin.`;
+            document.getElementById("checkoutStep").classList.add("hidden");
+            document.getElementById("checkoutSuccess").classList.remove("hidden");
+            openOverlay("checkoutOverlay");
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Bayar Sekarang";
+            return;
+        }
         // Pesanan sudah tercatat "pending" di server & bakal diupdate otomatis
         // lewat webhook iPaymu begitu lunas. Checkout dari keranjang dikosongkan
         // sebelum redirect, sedangkan "Beli Sekarang" membiarkan keranjang tetap utuh.

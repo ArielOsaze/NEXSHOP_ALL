@@ -4,6 +4,9 @@ const { notify } = require("../config/notify");
 const { generateOtp, OTP_EXPIRY_MINUTES } = require("./authController");
 const { startPhoneOtp, verifyPhoneOtp } = require("../services/phoneOtpService");
 const { getUserProfile, toPublicProfile } = require("../services/userProfileService");
+const { stripTestOrders, canUseTestMode } = require("../utils/orderMode");
+const { withOrderMode } = require("../services/orderModeService");
+const { getOwnerEmails } = require("../services/ownerService");
 
 // ===========================
 // GET SEMUA USER (untuk admin dashboard)
@@ -121,10 +124,12 @@ exports.getUserDetail = async (req, res) => {
         }
 
         const [ordersRes, topupRes] = await Promise.all([
-            supabase.from("orders")
-                .select("id, total, status, items, created_at")
-                .eq("user_id", id)
-                .order("created_at", { ascending: false }),
+            withOrderMode((withMode) =>
+                supabase.from("orders")
+                    .select(withMode ? "id, total, status, items, created_at, order_mode" : "id, total, status, items, created_at")
+                    .eq("user_id", id)
+                    .order("created_at", { ascending: false })
+            ),
             supabase.from("topup_orders")
                 .select("id, harga, status, kode_produk, nama_produk, tujuan, created_at")
                 .eq("user_id", id)
@@ -135,7 +140,8 @@ exports.getUserDetail = async (req, res) => {
             return res.status(500).json({ message: "Gagal mengambil riwayat order" });
         }
 
-        const regularHistory = (ordersRes.data || []).map(o => ({
+        // Test order tidak muncul di riwayat user — bahkan untuk pemiliknya.
+        const regularHistory = stripTestOrders(ordersRes.data).map(o => ({
             type: "regular",
             id: o.id,
             title: (o.items || []).map(i => i.name).filter(Boolean).join(", ") || "Order",
@@ -439,7 +445,18 @@ exports.getOwnProfile = async (req, res) => {
     try {
         const user = await getUserProfile(req.user.id);
         if (!user) return res.status(404).json({ message: "User tidak ditemukan" });
-        return res.json({ user: toPublicProfile(user) });
+        const profile = toPublicProfile(user);
+        // Penanda untuk storefront: apakah akun ini boleh memakai Mode Test
+        // Order. Dihitung di server dari daftar pemilik (konfigurasi runtime,
+        // fallback env) — bukan dari email di token — supaya pencabutan
+        // akses langsung berlaku.
+        const owners = await getOwnerEmails();
+        return res.json({
+            user: {
+                ...profile,
+                test_order_available: canUseTestMode({ role: user.role, email: user.email, owners })
+            }
+        });
     } catch (err) {
         return res.status(500).json({ message: "Gagal memuat profil" });
     }

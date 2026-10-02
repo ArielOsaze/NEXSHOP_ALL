@@ -2,6 +2,40 @@ const supabase = require("../config/db");
 const { getStoreSettings, getApiKeys, DEFAULT_GEMINI_MODEL, callGeminiWithFallback } = require("../config/settings");
 const axios = require("axios");
 const { fetchAllRows } = require("../utils/supabasePaginate");
+const { stripTestOrders } = require("../utils/orderMode");
+const { isMissingOrderModeColumn } = require("../services/orderModeService");
+
+// ===========================================================
+// SEMUA statistik/laporan memakai helper di bawah supaya test order
+// pemilik tidak pernah ikut terhitung, TANPA merusak deployment yang
+// belum menjalankan migration 035 (kolom order_mode belum ada):
+// percobaan pertama memakai kolom itu, kalau kolomnya belum ada query
+// diulang tanpa kolom tersebut dan semua baris dianggap "live".
+// ===========================================================
+
+async function fetchAllLiveOrders(columns) {
+    const build = (withMode) => (from, to) =>
+        supabase.from("orders")
+            .select(withMode ? `${columns}, order_mode` : columns)
+            .range(from, to);
+
+    try {
+        return stripTestOrders(await fetchAllRows(build(true)));
+    } catch (err) {
+        if (!isMissingOrderModeColumn(err)) throw err;
+        return await fetchAllRows(build(false));
+    }
+}
+
+async function queryOrdersExcludingTest(run) {
+    const first = await run(true);
+    if (!first.error) return { data: stripTestOrders(first.data), error: null };
+    if (isMissingOrderModeColumn(first.error)) {
+        const fallback = await run(false);
+        return { data: fallback.data || [], error: fallback.error };
+    }
+    return { data: [], error: first.error };
+}
 
 // Status yang dianggap "sukses/terbayar" di masing-masing tabel — dipakai
 // buat hitung omzet asli (bukan sekadar jumlah order yang dibuat).
@@ -54,9 +88,7 @@ exports.getOverview = async (req, res) => {
         // dan peta kode->kategori cuma kebaca 1000 dari 11.000+ produk (jadi
         // hampir semua order topup jatuh ke kategori "Lainnya").
         const [orders, topupOrders, topupProducts] = await Promise.all([
-            fetchAllRows((from, to) =>
-                supabase.from("orders").select("id, total, status, items, created_at").range(from, to)
-            ),
+            fetchAllLiveOrders("id, total, status, items, created_at"),
             fetchAllRows((from, to) =>
                 supabase.from("topup_orders").select("id, harga, status, kode_produk, nama_produk, created_at").range(from, to)
             ),
@@ -67,7 +99,10 @@ exports.getOverview = async (req, res) => {
 
         const kodeToKategori = new Map(topupProducts.map(p => [p.kode_produk, p.kategori || "Lainnya"]));
 
-        const paidOrders = orders.filter(o => o.status === SUCCESS_ORDER_STATUS);
+        // fetchAllLiveOrders sudah membuang test order pemilik.
+        const liveOrders = orders;
+
+        const paidOrders = liveOrders.filter(o => o.status === SUCCESS_ORDER_STATUS);
         const paidTopups = topupOrders.filter(t => t.status === SUCCESS_TOPUP_STATUS);
 
         const revenueRegular = paidOrders.reduce((s, o) => s + Number(o.total || 0), 0);
@@ -75,7 +110,7 @@ exports.getOverview = async (req, res) => {
 
         // breakdown status gabungan (buat tahu berapa banyak yang masih pending/gagal)
         const statusBreakdown = {};
-        orders.forEach(o => { statusBreakdown[o.status || "pending"] = (statusBreakdown[o.status || "pending"] || 0) + 1; });
+        liveOrders.forEach(o => { statusBreakdown[o.status || "pending"] = (statusBreakdown[o.status || "pending"] || 0) + 1; });
         topupOrders.forEach(t => { statusBreakdown[t.status || "pending"] = (statusBreakdown[t.status || "pending"] || 0) + 1; });
 
         // tren omzet 30 hari & 12 bulan terakhir
@@ -137,7 +172,7 @@ exports.getOverview = async (req, res) => {
             total_revenue: revenueRegular + revenueTopup,
             revenue_regular: revenueRegular,
             revenue_topup: revenueTopup,
-            total_orders: orders.length + topupOrders.length,
+            total_orders: liveOrders.length + topupOrders.length,
             total_paid_orders: paidOrders.length + paidTopups.length,
             status_breakdown: statusBreakdown,
             revenue_by_day: revenueByDay,
@@ -159,13 +194,10 @@ exports.exportOrders = async (req, res) => {
 
     try {
         // Paginasi supaya laporan CSV gak diam-diam kepotong di 1000 baris.
+        // Laporan keuangan TIDAK memuat test order: omzet/CSV harus murni
+        // transaksi nyata.
         const [ordersData, topupData] = await Promise.all([
-            fetchAllRows((from, to) =>
-                supabase.from("orders")
-                    .select("id, recipient_name, recipient_email, total, status, items, created_at")
-                    .order("created_at", { ascending: false })
-                    .range(from, to)
-            ),
+            fetchAllLiveOrders("id, recipient_name, recipient_email, total, status, items, created_at"),
             fetchAllRows((from, to) =>
                 supabase.from("topup_orders")
                     .select("id, recipient_email, harga, status, nama_produk, tujuan, server_id, created_at")
@@ -263,7 +295,12 @@ exports.getAiInsights = async (req, res) => {
         const model = apiKeys.gemini_news_model || DEFAULT_GEMINI_MODEL;
 
         const [ordersRes, topupRes, productsRes] = await Promise.all([
-            supabase.from("orders").select("total, status, items, created_at").order("created_at", { ascending: false }).limit(100),
+            queryOrdersExcludingTest((withMode) =>
+                supabase.from("orders")
+                    .select(withMode ? "total, status, items, created_at, order_mode" : "total, status, items, created_at")
+                    .order("created_at", { ascending: false })
+                    .limit(100)
+            ),
             supabase.from("topup_orders").select("harga, status, nama_produk, created_at").order("created_at", { ascending: false }).limit(100),
             supabase.from("products").select("name, price, sold, is_flash_sale")
         ]);
@@ -314,7 +351,25 @@ exports.getAiInsights = async (req, res) => {
 exports.getPublicOverview = async (req, res) => {
     try {
         const [regularPaidRes, topupPaidRes, activeKategoriRes] = await Promise.all([
-            supabase.from("orders").select("id", { count: "exact", head: true }).eq("status", SUCCESS_ORDER_STATUS),
+            // Hitungan publik: test order TIDAK pernah menambah angka trust
+            // bar. Dipakai head-count (bukan menarik semua baris) supaya
+            // tetap ringan; kalau kolom order_mode belum ada, fallback ke
+            // hitungan lama — dan saat itu test order memang belum bisa
+            // dibuat sama sekali (insert-nya ditolak 503).
+            (async () => {
+                const withMode = await supabase
+                    .from("orders")
+                    .select("id", { count: "exact", head: true })
+                    .eq("status", SUCCESS_ORDER_STATUS)
+                    .eq("order_mode", "live");
+                if (!withMode.error) return { count: withMode.count || 0, error: null };
+                if (!isMissingOrderModeColumn(withMode.error)) return { count: 0, error: withMode.error };
+                const legacy = await supabase
+                    .from("orders")
+                    .select("id", { count: "exact", head: true })
+                    .eq("status", SUCCESS_ORDER_STATUS);
+                return { count: legacy.count || 0, error: legacy.error };
+            })(),
             supabase.from("topup_orders").select("id", { count: "exact", head: true }).eq("status", SUCCESS_TOPUP_STATUS),
             supabase.from("topup_products").select("kategori").eq("is_active", true)
         ]);
@@ -346,7 +401,12 @@ exports.getPublicOverview = async (req, res) => {
 exports.getLeaderboard = async (req, res) => {
     try {
         const [ordersRes, topupRes, manualRes] = await Promise.all([
-            supabase.from("orders").select("user_id, recipient_email, recipient_name, total, status").eq("status", SUCCESS_ORDER_STATUS),
+            // Leaderboard publik: belanja test pemilik tidak dihitung.
+            queryOrdersExcludingTest((withMode) =>
+                supabase.from("orders")
+                    .select(withMode ? "user_id, recipient_email, recipient_name, total, status, order_mode" : "user_id, recipient_email, recipient_name, total, status")
+                    .eq("status", SUCCESS_ORDER_STATUS)
+            ),
             supabase.from("topup_orders").select("user_id, recipient_email, harga, status").eq("status", SUCCESS_TOPUP_STATUS),
             supabase.from("top_spenders").select("*").eq("is_active", true)
         ]);

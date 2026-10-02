@@ -19,16 +19,31 @@ function cariProdukTumpangTindih(items, requestedProductIds) {
 async function cariCheckoutProdukPending(supabase, userId, requestedProductIds) {
     if (!userId) return null;
 
-    const { data, error } = await supabase
+    // Coba dengan kolom order_mode; kalau deployment belum menjalankan
+    // migration 035, ulangi tanpa kolom itu (perilaku lama, semua dianggap live).
+    let query = await supabase
         .from("orders")
-        .select("id, items, created_at")
+        .select("id, items, created_at, order_mode")
         .eq("user_id", userId)
         .eq("status", "pending")
         .order("created_at", { ascending: false });
 
+    if (query.error && ["42703", "PGRST204", "PGRST205"].includes(String(query.error.code || ""))) {
+        query = await supabase
+            .from("orders")
+            .select("id, items, created_at")
+            .eq("user_id", userId)
+            .eq("status", "pending")
+            .order("created_at", { ascending: false });
+    }
+
+    const { data, error } = query;
     if (error) throw error;
 
     for (const order of data || []) {
+        // Test order TIDAK pernah menahan checkout nyata: uji coba pemilik
+        // tidak boleh memblokir pembelian produk yang sama.
+        if (String(order.order_mode || "").toLowerCase() === "test") continue;
         const productIds = cariProdukTumpangTindih(order.items, requestedProductIds);
         if (productIds.length) return { ...order, product_ids: productIds };
     }

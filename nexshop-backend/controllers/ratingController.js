@@ -1,4 +1,6 @@
 const supabase = require("../config/db");
+const { isTestOrder } = require("../utils/orderMode");
+const { withOrderMode } = require("../services/orderModeService");
 
 // ============================================================================
 // Helper: sembunyikan nama asli pembeli untuk tampilan publik (testimoni).
@@ -103,11 +105,13 @@ exports.checkEligibility = async (req, res) => {
         }
 
         // 1. Ambil order
-        const { data: order, error: orderErr } = await supabase
-            .from("orders")
-            .select("id, status, user_id")
-            .eq("id", orderId)
-            .maybeSingle();
+        const { data: order, error: orderErr } = await withOrderMode((withMode) =>
+            supabase
+                .from("orders")
+                .select(withMode ? "id, status, user_id, order_mode" : "id, status, user_id")
+                .eq("id", orderId)
+                .maybeSingle()
+        );
 
         if (orderErr) {
             return res.status(500).json({ message: "Gagal memverifikasi pesanan." });
@@ -116,6 +120,11 @@ exports.checkEligibility = async (req, res) => {
         // 2. Jika tidak ada
         if (!order) {
             return res.status(404).json({ message: "Pesanan tidak ditemukan." });
+        }
+
+        // Test order bukan pembelian: tidak bisa dinilai/diulas.
+        if (isTestOrder(order)) {
+            return res.json({ eligible: false, reason: "order_not_rateable" });
         }
 
         // 3. Status harus paid
@@ -184,16 +193,24 @@ exports.submitRating = async (req, res) => {
         const finalShowName = req.body.show_name === true;
 
         // 1. Ambil order
-        const { data: order, error: orderErr } = await supabase
-            .from("orders")
-            .select("id, status, user_id")
-            .eq("id", order_id)
-            .maybeSingle();
+        const { data: order, error: orderErr } = await withOrderMode((withMode) =>
+            supabase
+                .from("orders")
+                .select(withMode ? "id, status, user_id, order_mode" : "id, status, user_id")
+                .eq("id", order_id)
+                .maybeSingle()
+        );
 
         if (orderErr) return res.status(500).json({ message: "Gagal memverifikasi pesanan." });
         
         // 2. Jika tidak ada
         if (!order) return res.status(404).json({ message: "Pesanan tidak ditemukan." });
+
+        // Test order tidak bisa dinilai: bukan pembelian, dan rating-nya
+        // tidak boleh muncul di testimoni publik.
+        if (isTestOrder(order)) {
+            return res.status(400).json({ message: "Test order tidak dapat dinilai." });
+        }
 
         // 3. Status harus paid
         if (order.status !== "paid") {
@@ -299,7 +316,10 @@ exports.getAdminRatings = async (req, res) => {
                 .from("orders")
                 .select("id")
                 .or(`id.ilike.%${safeSearch}%,recipient_name.ilike.%${safeSearch}%`);
-            
+
+            // Test order tidak punya rating, jadi tidak akan pernah cocok —
+            // tetapi disaring tetap agar pencarian admin tidak menyeret
+            // order uji ke daftar rating operasional.
             let orderIdsFilter = [safeSearch];
             if (searchOrders && searchOrders.length > 0) {
                 orderIdsFilter = searchOrders.map(o => o.id);

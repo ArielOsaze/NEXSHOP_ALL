@@ -1148,6 +1148,20 @@ Cek Transaksi
                     <p>Pilih metode pembayaran di bawah. Setelah itu kamu akan diarahkan ke iPaymu sesuai pilihanmu.</p>
                 </div>
                 <div class="checkout-payment-grid" id="checkoutPaymentGrid" aria-label="Pilih metode pembayaran"></div>
+
+                <!-- Mode test order — hanya dirender/ditampilkan untuk pemilik
+                     toko (akun admin yang emailnya terdaftar di server).
+                     Order test tidak melewati payment gateway, tidak
+                     mengirim notifikasi, dan tidak masuk laporan; jejaknya
+                     tetap tercatat di audit server. -->
+                <label class="checkout-test-mode hidden" id="checkoutTestModeRow">
+                    <input type="checkbox" id="checkoutTestMode">
+                    <span>
+                        <strong>Mode Test (khusus pemilik)</strong> — buat pesanan uji
+                        tanpa pembayaran &amp; tanpa notifikasi. Tidak masuk laporan.
+                    </span>
+                </label>
+
                 <div class="promo-code-row">
                     <input type="text" id="promoCodeInput" placeholder="Punya kode promo?">
                     <button type="button" id="applyPromoBtn">Terapkan</button>

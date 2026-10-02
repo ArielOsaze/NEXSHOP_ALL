@@ -6,6 +6,46 @@ This repository is a small fullstack project with:
 - `nexshop-frontend/`: static HTML/JS frontend demo for the store and admin pages.
 - `nginx-nexshop.conf`: reverse-proxy config that the backend expects when deployed.
 
+## Mode test order (khusus pemilik)
+Fitur untuk menguji alur checkout/finalisasi tanpa mengotori data
+operasional: order uji **tidak** memanggil iPaymu, **tidak** mengirim
+notifikasi apa pun, **tidak** masuk statistik/laporan/leaderboard/rating,
+dan **tidak** muncul di halaman publik atau daftar pesanan. Sebagai
+gantinya, setiap aksinya ditulis ke jejak audit ber-hash-chain.
+
+Tiga hal yang tidak boleh diubah tanpa mengerti akibatnya:
+
+1. **Hanya role `admin` + email pemilik.** Gerbangnya di
+   `middleware/ownerTestModeMiddleware.js` (checkout) dan
+   `superAdminMiddleware` + `requireAdminPin` (aksi dashboard). Role dibaca
+   ULANG dari database, bukan dari JWT. Daftar pemilik dibaca dari
+   konfigurasi runtime (dashboard → Pengaturan Toko → Login & Captcha →
+   "Email Pemilik Toko") lewat `services/ownerService.js`, dengan fallback
+   env `NEXSHOP_OWNER_EMAILS`. Daftar kosong = fitur mati.
+2. **Test order tidak pernah menghilang dari audit.** Justru karena ia
+   sengaja tidak muncul di daftar operasional, jejaknya harus paling kuat:
+   `order_test_audit_logs` mengikat tiap baris ke hash baris sebelumnya
+   (`utils/orderTestAudit.js`, verifikasi di
+   `POST /api/orders/admin/test/audit`). Jangan pernah menambah jalur yang
+   mengubah test order tanpa menulis entri audit.
+3. **Semua pembaca `orders` harus menyaring test order.** Daftar lengkap
+   titiknya ada di bawah; kalau menambah query baru atas tabel `orders`
+   untuk statistik/riwayat/pencarian, pakai `stripTestOrders` (atau
+   `withOrderMode`/`fetchAllLiveOrders` bila querynya memilih kolom).
+
+Titik yang sudah disaring: `orderController` (getMyOrders, getAllOrders,
+getPublicStatus, getPublicDetail, handleNotification, updateOrderStatusAdmin,
+adminOrderAction), `statsController` (overview, exportOrders, aiInsights,
+publicOverview, leaderboard), `aiController.handleOrderLookup`,
+`ratingController` (checkEligibility, submit, pencarian admin),
+`userController.getUserDetail`, `promoCodeController.incrementUsage`, dan
+`notificationDeliveryService.fetchNotificationPayload`.
+
+Kompatibilitas: kolom `orders.order_mode` baru ada setelah migration 035.
+Semua pembacaan memakai pola coba-dengan-kolom → ulang-tanpa-kolom
+(`services/orderModeService.js`), jadi deployment lama tetap jalan dan
+insert order test ditolak 503 sampai migration dijalankan.
+
 ## How to run
 - Change to `nexshop-backend/`.
 - Install dependencies with `npm install`.

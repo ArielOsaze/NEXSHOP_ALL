@@ -84,6 +84,9 @@ async function fetchNotificationPayload(orderId, notificationType) {
     } else {
         const { data: order } = await supabase.from('orders').select('*').eq('id', orderId).maybeSingle();
         if (!order) return null;
+        // Test order tidak pernah memicu notifikasi apa pun, termasuk kalau
+        // ada retry job yang memanggil service ini dengan order ID test.
+        if (String(order.order_mode || '').toLowerCase() === 'test') return null;
         return {
             targetNumber: order.recipient_phone,
             variables: {

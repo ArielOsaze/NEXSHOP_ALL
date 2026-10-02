@@ -5879,6 +5879,36 @@ input::placeholder {
     cursor: pointer;
 }
 
+/* Baris "Mode Test (khusus pemilik)" di form checkout. Hanya dirender
+   untuk akun pemilik (server yang menentukan), jadi gayanya sengaja
+   menonjol tanpa mengganggu alur checkout biasa. */
+.checkout-test-mode {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--bg-panel-2);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.checkout-test-mode input {
+    margin-top: 2px;
+    flex: 0 0 auto;
+}
+
+.checkout-test-mode strong {
+    color: var(--text);
+}
+
+.checkout-test-mode.hidden {
+    display: none;
+}
+
 .checkout-payment-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
