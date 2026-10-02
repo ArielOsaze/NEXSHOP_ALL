@@ -4,7 +4,7 @@ const { notify } = require("../config/notify");
 const { generateOtp, OTP_EXPIRY_MINUTES } = require("./authController");
 const { startPhoneOtp, verifyPhoneOtp } = require("../services/phoneOtpService");
 const { getUserProfile, toPublicProfile } = require("../services/userProfileService");
-const { stripTestOrders, canUseTestMode } = require("../utils/orderMode");
+const { stripTestOrders, stripNonOperationalOrders, canUseTestMode } = require("../utils/orderMode");
 const { withOrderMode } = require("../services/orderModeService");
 const { getOwnerEmails } = require("../services/ownerService");
 
@@ -131,7 +131,7 @@ exports.getUserDetail = async (req, res) => {
                     .order("created_at", { ascending: false })
             ),
             supabase.from("topup_orders")
-                .select("id, harga, status, kode_produk, nama_produk, tujuan, created_at")
+                .select("id, harga, status, kode_produk, nama_produk, tujuan, created_at, payment_method")
                 .eq("user_id", id)
                 .order("created_at", { ascending: false })
         ]);
@@ -141,6 +141,9 @@ exports.getUserDetail = async (req, res) => {
         }
 
         // Test order tidak muncul di riwayat user — bahkan untuk pemiliknya.
+        // Pembelian internal pemilik (Saldo Deposit Tokcer) juga dibuang:
+        // panel ini untuk melihat nilai belanja PELANGGAN, dan pemilik tidak
+        // dihitung sebagai pelanggan toko sendiri.
         const regularHistory = stripTestOrders(ordersRes.data).map(o => ({
             type: "regular",
             id: o.id,
@@ -150,7 +153,7 @@ exports.getUserDetail = async (req, res) => {
             created_at: o.created_at
         }));
 
-        const topupHistory = (topupRes.data || []).map(t => ({
+        const topupHistory = stripNonOperationalOrders(topupRes.data).map(t => ({
             type: "topup",
             id: t.id,
             title: t.nama_produk || t.kode_produk,

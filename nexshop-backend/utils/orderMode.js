@@ -69,6 +69,38 @@ function isTestOrder(row) {
     return !!row && String(row.order_mode || "").trim().toLowerCase() === ORDER_MODES.TEST;
 }
 
+// ===========================================================
+// PEMBELIAN INTERNAL PEMILIK — jalur "Saldo Deposit Tokcer"
+//
+// Endpoint POST /topup/direct-tokovoucher HANYA bisa dipakai pemilik toko:
+// middleware/directTokovoucherPurchaseMiddleware memaksa id=1, fullname,
+// email pemilik, role admin, dan email_verified. Jadi setiap baris dengan
+// payment_method "tokovoucher_deposit" PASTI pembelian pemilik sendiri,
+// bukan pesanan pelanggan.
+//
+// Karena itu baris tersebut TIDAK BOLEH muncul di daftar Pesanan operasional
+// maupun ikut terhitung sebagai penjualan toko — daftar dan laporan itu
+// untuk melayani pesanan pelanggan.
+//
+// PENTING: barisnya TIDAK dihapus. Saldo deposit TokoVoucher benar-benar
+// terpotong dan serial number terbit, jadi baris ini satu-satunya bukti untuk
+// rekonsiliasi saldo dan klaim ke TokoVoucher kalau ada masalah. Yang
+// dilakukan hanya MENYEMBUNYIKAN dari daftar/laporan, bukan menghapus jejak.
+//
+// CATATAN soal "tokovoucher_direct": itu BUKAN jalur ini. Baris tersebut
+// dicatat dari webhook TokoVoucher untuk transaksi yang tidak dibuat lewat
+// checkout NexShop (user_id NULL, tujuan "Input langsung di TokoVoucher").
+// Sengaja TIDAK dimasukkan ke daftar sembunyi di sini karena artinya berbeda
+// dan jumlahnya besar — lihat catatan di AGENTS.md.
+// ===========================================================
+const OWNER_PURCHASE_PAYMENT_METHODS = Object.freeze(["tokovoucher_deposit"]);
+
+function isOwnerPurchase(row) {
+    if (!row) return false;
+    const method = String(row.payment_method || "").trim().toLowerCase();
+    return OWNER_PURCHASE_PAYMENT_METHODS.includes(method);
+}
+
 // Dipakai untuk menyaring baris yang SUDAH terambil dari database.
 // Lebih aman daripada filter di query untuk deployment yang belum
 // menjalankan migration 035/036: kolom `order_mode` yang belum ada tidak
@@ -83,14 +115,22 @@ function stripTestTopupOrders(rows) {
     return stripTestOrders(rows);
 }
 
+// Buang test order DAN pembelian internal pemilik dari daftar operasional.
+function stripNonOperationalOrders(rows) {
+    return stripTestOrders(rows).filter((row) => !isOwnerPurchase(row));
+}
+
 module.exports = {
     ORDER_MODES,
+    OWNER_PURCHASE_PAYMENT_METHODS,
     parseOwnerList,
     ownerAllowlist,
     parseOrderMode,
     isOwnerEmail,
     canUseTestMode,
     isTestOrder,
+    isOwnerPurchase,
     stripTestOrders,
-    stripTestTopupOrders
+    stripTestTopupOrders,
+    stripNonOperationalOrders
 };

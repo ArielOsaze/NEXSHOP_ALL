@@ -2,37 +2,50 @@ const supabase = require("../config/db");
 const { getStoreSettings, getApiKeys, DEFAULT_GEMINI_MODEL, callGeminiWithFallback } = require("../config/settings");
 const axios = require("axios");
 const { fetchAllRows } = require("../utils/supabasePaginate");
-const { stripTestOrders } = require("../utils/orderMode");
+const { stripNonOperationalOrders, OWNER_PURCHASE_PAYMENT_METHODS } = require("../utils/orderMode");
 const { isMissingOrderModeColumn } = require("../services/orderModeService");
 
 // ===========================================================
 // SEMUA statistik/laporan memakai helper di bawah supaya test order
-// pemilik tidak pernah ikut terhitung, TANPA merusak deployment yang
-// belum menjalankan migration 035 (kolom order_mode belum ada):
-// percobaan pertama memakai kolom itu, kalau kolomnya belum ada query
-// diulang tanpa kolom tersebut dan semua baris dianggap "live".
+// pemilik DAN pembelian internal pemilik (Saldo Deposit Tokcer) tidak
+// pernah ikut terhitung, TANPA merusak deployment yang belum menjalankan
+// migration 035 (kolom order_mode belum ada): percobaan pertama memakai
+// kolom itu, kalau kolomnya belum ada query diulang tanpa kolom tersebut
+// dan semua baris dianggap "live".
+//
+// CATATAN PENTING soal pembelian internal: barisnya TIDAK dihapus dari
+// database. Saldo deposit TokoVoucher benar-benar terpotong, jadi baris
+// itu satu-satunya bukti rekonsiliasi saldo. Yang dihilangkan HANYA
+// pengaruhnya ke daftar pesanan, omzet, dan statistik toko — karena itu
+// bukan penjualan ke pelanggan.
 // ===========================================================
+
+// Kolom yang WAJIB ikut terambil supaya penyaring bisa bekerja. Tanpa
+// `payment_method`, stripNonOperationalOrders tidak bisa mengenali pembelian
+// internal pemilik dan barisnya diam-diam ikut terhitung sebagai penjualan.
+// Ditambahkan di helper (bukan di setiap pemanggil) supaya tidak bisa lupa.
+const FILTER_COLUMNS = "payment_method";
 
 async function fetchAllLiveOrders(columns) {
     const build = (withMode) => (from, to) =>
         supabase.from("orders")
-            .select(withMode ? `${columns}, order_mode` : columns)
+            .select(withMode ? `${columns}, order_mode, ${FILTER_COLUMNS}` : `${columns}, ${FILTER_COLUMNS}`)
             .range(from, to);
 
     try {
-        return stripTestOrders(await fetchAllRows(build(true)));
+        return stripNonOperationalOrders(await fetchAllRows(build(true)));
     } catch (err) {
         if (!isMissingOrderModeColumn(err)) throw err;
-        return await fetchAllRows(build(false));
+        return stripNonOperationalOrders(await fetchAllRows(build(false)));
     }
 }
 
 async function queryOrdersExcludingTest(run) {
     const first = await run(true);
-    if (!first.error) return { data: stripTestOrders(first.data), error: null };
+    if (!first.error) return { data: stripNonOperationalOrders(first.data), error: null };
     if (isMissingOrderModeColumn(first.error)) {
         const fallback = await run(false);
-        return { data: fallback.data || [], error: fallback.error };
+        return { data: stripNonOperationalOrders(fallback.data), error: fallback.error };
     }
     return { data: [], error: first.error };
 }
@@ -42,24 +55,24 @@ async function queryOrdersExcludingTest(run) {
 async function fetchAllLiveTopupOrders(columns) {
     const build = (withMode) => (from, to) =>
         supabase.from("topup_orders")
-            .select(withMode ? `${columns}, order_mode` : columns)
+            .select(withMode ? `${columns}, order_mode, ${FILTER_COLUMNS}` : `${columns}, ${FILTER_COLUMNS}`)
             .range(from, to);
 
     try {
-        return stripTestOrders(await fetchAllRows(build(true)));
+        return stripNonOperationalOrders(await fetchAllRows(build(true)));
     } catch (err) {
         if (!isMissingOrderModeColumn(err)) throw err;
-        return await fetchAllRows(build(false));
+        return stripNonOperationalOrders(await fetchAllRows(build(false)));
     }
 }
 
 // Versi non-paginasi untuk query yang sudah punya order/limit sendiri.
 async function queryTopupOrdersExcludingTest(run) {
     const first = await run(true);
-    if (!first.error) return { data: stripTestOrders(first.data), error: null };
+    if (!first.error) return { data: stripNonOperationalOrders(first.data), error: null };
     if (isMissingOrderModeColumn(first.error)) {
         const fallback = await run(false);
-        return { data: fallback.data || [], error: fallback.error };
+        return { data: stripNonOperationalOrders(fallback.data), error: fallback.error };
     }
     return { data: [], error: first.error };
 }
@@ -317,13 +330,13 @@ exports.getAiInsights = async (req, res) => {
         const [ordersRes, topupRes, productsRes] = await Promise.all([
             queryOrdersExcludingTest((withMode) =>
                 supabase.from("orders")
-                    .select(withMode ? "total, status, items, created_at, order_mode" : "total, status, items, created_at")
+                    .select(withMode ? "total, status, items, created_at, order_mode, payment_method" : "total, status, items, created_at, payment_method")
                     .order("created_at", { ascending: false })
                     .limit(100)
             ),
             queryTopupOrdersExcludingTest((withMode) =>
                 supabase.from("topup_orders")
-                    .select(withMode ? "harga, status, nama_produk, created_at, order_mode" : "harga, status, nama_produk, created_at")
+                    .select(withMode ? "harga, status, nama_produk, created_at, order_mode, payment_method" : "harga, status, nama_produk, created_at, payment_method")
                     .order("created_at", { ascending: false })
                     .limit(100)
             ),
@@ -400,13 +413,15 @@ exports.getPublicOverview = async (req, res) => {
                     .from("topup_orders")
                     .select("id", { count: "exact", head: true })
                     .eq("status", SUCCESS_TOPUP_STATUS)
-                    .eq("order_mode", "live");
+                    .eq("order_mode", "live")
+                    .not("payment_method", "in", `(${OWNER_PURCHASE_PAYMENT_METHODS.map((m) => `"${m}"`).join(",")})`);
                 if (!withMode.error) return { count: withMode.count || 0, error: null };
                 if (!isMissingOrderModeColumn(withMode.error)) return { count: 0, error: withMode.error };
                 const legacy = await supabase
                     .from("topup_orders")
                     .select("id", { count: "exact", head: true })
-                    .eq("status", SUCCESS_TOPUP_STATUS);
+                    .eq("status", SUCCESS_TOPUP_STATUS)
+                    .not("payment_method", "in", `(${OWNER_PURCHASE_PAYMENT_METHODS.map((m) => `"${m}"`).join(",")})`);
                 return { count: legacy.count || 0, error: legacy.error };
             })(),
             supabase.from("topup_products").select("kategori").eq("is_active", true)
@@ -442,12 +457,12 @@ exports.getLeaderboard = async (req, res) => {
             // Leaderboard publik: belanja test pemilik tidak dihitung.
             queryOrdersExcludingTest((withMode) =>
                 supabase.from("orders")
-                    .select(withMode ? "user_id, recipient_email, recipient_name, total, status, order_mode" : "user_id, recipient_email, recipient_name, total, status")
+                    .select(withMode ? "user_id, recipient_email, recipient_name, total, status, order_mode, payment_method" : "user_id, recipient_email, recipient_name, total, status, payment_method")
                     .eq("status", SUCCESS_ORDER_STATUS)
             ),
             queryTopupOrdersExcludingTest((withMode) =>
                 supabase.from("topup_orders")
-                    .select(withMode ? "user_id, recipient_email, harga, status, order_mode" : "user_id, recipient_email, harga, status")
+                    .select(withMode ? "user_id, recipient_email, harga, status, order_mode, payment_method" : "user_id, recipient_email, harga, status, payment_method")
                     .eq("status", SUCCESS_TOPUP_STATUS)
             ),
             supabase.from("top_spenders").select("*").eq("is_active", true)

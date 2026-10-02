@@ -1,6 +1,7 @@
 const supabase = require('../config/db');
 const { sendUserWhatsApp } = require('./userWhatsAppService');
 const { resolveUserDisplayName } = require('./userNotificationHelpers');
+const { isOwnerPurchase } = require('../utils/orderMode');
 const crypto = require('crypto');
 const {
     resolveNexshopCategory,
@@ -70,6 +71,10 @@ async function fetchNotificationPayload(orderId, notificationType) {
     if (orderId.startsWith("TP")) {
         const { data: topup } = await supabase.from('topup_orders').select('*').eq('id', orderId).maybeSingle();
         if (!topup) return null;
+        // Pembelian internal pemilik (Saldo Deposit Tokcer) bukan pesanan
+        // pelanggan: tidak pernah memicu notifikasi WA, termasuk kalau ada
+        // retry job yang memanggil service ini dengan order ID tersebut.
+        if (isOwnerPurchase(topup)) return null;
         const extraMessage = notificationType === "success" ? await buildTopupDetailBlock(topup) : "";
         return {
             targetNumber: topup.recipient_phone,

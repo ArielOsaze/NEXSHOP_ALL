@@ -24,13 +24,16 @@ const assert = require("assert");
 
 const {
     ORDER_MODES,
+    OWNER_PURCHASE_PAYMENT_METHODS,
     parseOwnerList,
     parseOrderMode,
     isOwnerEmail,
     canUseTestMode,
     isTestOrder,
+    isOwnerPurchase,
     stripTestOrders,
-    stripTestTopupOrders
+    stripTestTopupOrders,
+    stripNonOperationalOrders
 } = require("../nexshop-backend/utils/orderMode");
 
 const {
@@ -195,6 +198,67 @@ test("stripTestTopupOrders menyaring baris topup_orders dengan aturan sama", () 
     ];
     assert.deepStrictEqual(stripTestTopupOrders(rows).map(r => r.id), ["TP1", "TP3"]);
     assert.deepStrictEqual(stripTestTopupOrders(null), []);
+});
+
+// -----------------------------------------------------------------------------
+// C2. PEMBELIAN INTERNAL PEMILIK (jalur "Saldo Deposit Tokcer")
+//
+// Endpoint POST /topup/direct-tokovoucher hanya bisa dipakai pemilik toko,
+// jadi setiap baris payment_method "tokovoucher_deposit" PASTI belanja
+// pemilik sendiri. Baris itu tidak boleh muncul di daftar Pesanan
+// operasional / omzet / statistik / notifikasi, TAPI datanya tetap ada di
+// database sebagai bukti rekonsiliasi saldo deposit TokoVoucher.
+// -----------------------------------------------------------------------------
+test("isOwnerPurchase hanya benar untuk tokovoucher_deposit", () => {
+    assert.strictEqual(isOwnerPurchase({ payment_method: "tokovoucher_deposit" }), true);
+    assert.strictEqual(isOwnerPurchase({ payment_method: " TOKOVOUCHER_DEPOSIT " }), true);
+    assert.strictEqual(isOwnerPurchase({ payment_method: "tokovoucher_direct" }), false, "riwayat manual TokoVoucher bukan pembelian pemilik");
+    assert.strictEqual(isOwnerPurchase({ payment_method: "qris" }), false);
+    assert.strictEqual(isOwnerPurchase({ payment_method: "wallet" }), false);
+    assert.strictEqual(isOwnerPurchase({ payment_method: null }), false);
+    assert.strictEqual(isOwnerPurchase({}), false);
+    assert.strictEqual(isOwnerPurchase(null), false);
+});
+
+test("stripNonOperationalOrders membuang test order DAN pembelian internal", () => {
+    const rows = [
+        { id: "A", payment_method: "qris" },
+        { id: "B", payment_method: "tokovoucher_deposit" },   // pembelian pemilik
+        { id: "C", payment_method: "tokovoucher_direct" },    // riwayat manual -> tetap tampil
+        { id: "D", payment_method: "qris", order_mode: "test" },
+        { id: "E", payment_method: "wallet", order_mode: "live" }
+    ];
+    assert.deepStrictEqual(stripNonOperationalOrders(rows).map(r => r.id), ["A", "C", "E"]);
+    assert.deepStrictEqual(stripNonOperationalOrders(null), []);
+    assert.deepStrictEqual(stripNonOperationalOrders(undefined), []);
+});
+
+test("pembelian internal pemilik tidak pernah muncul walau tanpa kolom order_mode", () => {
+    // Deployment pra-migrasi 035/036: kolom order_mode belum ada, jadi
+    // penyaring tidak boleh bergantung pada kolom itu untuk membuang
+    // pembelian internal.
+    const rows = [
+        { id: "TPX", payment_method: "tokovoucher_deposit", status: "sukses" },
+        { id: "TPY", payment_method: "qris", status: "sukses" }
+    ];
+    assert.deepStrictEqual(stripNonOperationalOrders(rows).map(r => r.id), ["TPY"]);
+});
+
+test("daftar pembelian internal tidak mengubah arti stripTestOrders biasa", () => {
+    // stripTestOrders TIDAK boleh ikut membuang pembelian internal, karena
+    // beberapa pemanggil memakainya untuk riwayat pemilik sendiri.
+    const rows = [
+        { id: "B", payment_method: "tokovoucher_deposit" },
+        { id: "D", payment_method: "qris", order_mode: "test" }
+    ];
+    assert.deepStrictEqual(stripTestOrders(rows).map(r => r.id), ["B"]);
+});
+
+test("metode pembayaran internal terdaftar eksplisit (bukan cocok sebagian)", () => {
+    assert.deepStrictEqual([...OWNER_PURCHASE_PAYMENT_METHODS], ["tokovoucher_deposit"]);
+    // Nama yang mirip TIDAK boleh ikut terbawa.
+    assert.strictEqual(isOwnerPurchase({ payment_method: "tokovoucher_deposit_extra" }), false);
+    assert.strictEqual(isOwnerPurchase({ payment_method: "tokovoucher" }), false);
 });
 
 // -----------------------------------------------------------------------------

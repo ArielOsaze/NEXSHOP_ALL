@@ -9,7 +9,7 @@ const { getResellerContext } = require("../services/resellerService");
 const { hitungHargaReseller } = require("../utils/resellerPricing");
 const aiProviderManager = require("../services/aiProviderManager");
 const supabase = require("../config/db");
-const { isTestOrder } = require("../utils/orderMode");
+const { isTestOrder, isOwnerPurchase } = require("../utils/orderMode");
 const { withOrderMode } = require("../services/orderModeService");
 
 const NEXBOT_DB_TIMEOUT_MS = 3000;
@@ -650,11 +650,14 @@ async function handleOrderLookup(message, user) {
 
         const { data: topupOrder } = await supabase
             .from("topup_orders")
-            .select("id, status, harga, nama_produk, tujuan, server_id, created_at")
+            .select("id, status, harga, nama_produk, tujuan, server_id, created_at, payment_method")
             .eq("id", orderId)
             .maybeSingle();
 
-        if (topupOrder) {
+        // Pembelian internal pemilik (Saldo Deposit Tokcer) bukan pesanan
+        // pelanggan — jangan pernah ditampilkan lewat bot, sekalipun yang
+        // bertanya tahu nomor ordernya.
+        if (topupOrder && !isOwnerPurchase(topupOrder)) {
             const statusLabel = (topupOrder.status === "sukses" || topupOrder.status === "paid") ? "✅ Berhasil (Sukses)" : topupOrder.status === "pending" ? "⏳ Menunggu Pembayaran / Diproses" : "❌ Gagal";
             const targetInfo = topupOrder.tujuan + (topupOrder.server_id ? ` (${topupOrder.server_id})` : "");
             return `💎 **Detail Topup ${topupOrder.id}**\n\nProduk: **${topupOrder.nama_produk || '-'}**\nTujuan: **${targetInfo}**\nStatus: **${statusLabel}**\nTotal: **Rp${Number(topupOrder.harga || 0).toLocaleString("id-ID")}**\nTanggal: ${new Date(topupOrder.created_at).toLocaleString("id-ID")}`;
@@ -675,11 +678,11 @@ async function handleOrderLookup(message, user) {
                     .order("created_at", { ascending: false })
                     .limit(3)
             ),
-            supabase.from("topup_orders").select("id, status, harga, nama_produk, created_at").eq("recipient_email", email).order("created_at", { ascending: false }).limit(3)
+            supabase.from("topup_orders").select("id, status, harga, nama_produk, created_at, payment_method").eq("recipient_email", email).order("created_at", { ascending: false }).limit(3)
         ]);
 
         const regList = (ordersRes.data || []).filter(o => !isTestOrder(o)).map(o => ({ id: o.id, title: (o.items || []).map(i => i.name).join(", ") || "Pesanan Produk", total: o.total, status: o.status, date: o.created_at }));
-        const topList = (topupRes.data || []).map(t => ({ id: t.id, title: t.nama_produk || "Topup Game", total: t.harga, status: t.status, date: t.created_at }));
+        const topList = (topupRes.data || []).filter(t => !isOwnerPurchase(t)).map(t => ({ id: t.id, title: t.nama_produk || "Topup Game", total: t.harga, status: t.status, date: t.created_at }));
         const combined = [...regList, ...topList].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
 
         if (combined.length) {
@@ -700,11 +703,11 @@ async function handleOrderLookup(message, user) {
                     .order("created_at", { ascending: false })
                     .limit(3)
             ),
-            supabase.from("topup_orders").select("id, status, harga, nama_produk, created_at").eq("user_id", String(user.id)).order("created_at", { ascending: false }).limit(3)
+            supabase.from("topup_orders").select("id, status, harga, nama_produk, created_at, payment_method").eq("user_id", String(user.id)).order("created_at", { ascending: false }).limit(3)
         ]);
 
         const regList = (ordersRes.data || []).filter(o => !isTestOrder(o)).map(o => ({ id: o.id, title: (o.items || []).map(i => i.name).join(", ") || "Pesanan Produk", total: o.total, status: o.status, date: o.created_at }));
-        const topList = (topupRes.data || []).map(t => ({ id: t.id, title: t.nama_produk || "Topup Game", total: t.harga, status: t.status, date: t.created_at }));
+        const topList = (topupRes.data || []).filter(t => !isOwnerPurchase(t)).map(t => ({ id: t.id, title: t.nama_produk || "Topup Game", total: t.harga, status: t.status, date: t.created_at }));
         const combined = [...regList, ...topList].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
 
         if (combined.length) {

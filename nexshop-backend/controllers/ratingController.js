@@ -1,5 +1,5 @@
 const supabase = require("../config/db");
-const { isTestOrder } = require("../utils/orderMode");
+const { isTestOrder, isOwnerPurchase } = require("../utils/orderMode");
 const { withOrderMode } = require("../services/orderModeService");
 
 // ============================================================================
@@ -451,7 +451,7 @@ exports.checkTopupEligibility = async (req, res) => {
 
         const { data: order, error: orderErr } = await supabase
             .from("topup_orders")
-            .select("id, status, user_id")
+            .select("id, status, user_id, payment_method")
             .eq("id", orderId)
             .maybeSingle();
 
@@ -460,6 +460,11 @@ exports.checkTopupEligibility = async (req, res) => {
         }
         if (!order) {
             return res.status(404).json({ message: "Pesanan tidak ditemukan." });
+        }
+        // Pembelian internal pemilik (Saldo Deposit Tokcer) bukan pesanan
+        // pelanggan, jadi tidak boleh masuk jalur rating/publikasi ulasan.
+        if (isOwnerPurchase(order)) {
+            return res.json({ eligible: false, reason: "order_not_paid" });
         }
         if (order.status !== "sukses") {
             return res.json({ eligible: false, reason: "order_not_paid" });
@@ -546,12 +551,18 @@ exports.submitTopupRating = async (req, res) => {
 
         const { data: order, error: orderErr } = await supabase
             .from("topup_orders")
-            .select("id, status, user_id")
+            .select("id, status, user_id, payment_method")
             .eq("id", order_id)
             .maybeSingle();
 
         if (orderErr) return res.status(500).json({ message: "Gagal memverifikasi pesanan." });
         if (!order) return res.status(404).json({ message: "Pesanan tidak ditemukan." });
+
+        // Pembelian internal pemilik (Saldo Deposit Tokcer) bukan pesanan
+        // pelanggan, jadi tidak boleh masuk jalur rating/publikasi ulasan.
+        if (isOwnerPurchase(order)) {
+            return res.status(400).json({ message: "Hanya pesanan berstatus sukses yang dapat dinilai." });
+        }
 
         if (order.status !== "sukses") {
             return res.status(400).json({ message: "Hanya pesanan berstatus sukses yang dapat dinilai." });

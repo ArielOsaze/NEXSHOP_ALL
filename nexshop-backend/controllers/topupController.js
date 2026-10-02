@@ -19,7 +19,7 @@ const { sendTelegramNotification } = require("../config/telegram");
 const { sendWhatsAppNotification } = require("../config/whatsapp");
 const { validatePromoCode, incrementUsage } = require("./promoCodeController");
 const { buildDiscountedIpaymuItems } = require("../utils/promoDiscountSplit");
-const { parseOrderMode, ORDER_MODES, isTestOrder, canUseTestMode } = require("../utils/orderMode");
+const { parseOrderMode, ORDER_MODES, isTestOrder, canUseTestMode, stripNonOperationalOrders, isOwnerPurchase } = require("../utils/orderMode");
 const { getOwnerEmails } = require("../services/ownerService");
 const { isMissingOrderModeColumn, readOrderMode } = require("../services/orderModeService");
 const { recordTestOrderAudit } = require("../services/orderAuditService");
@@ -451,16 +451,20 @@ exports.smartActivateProducts = async (req, res) => {
         const groupable = parsed.filter((p) => p.groupType !== null);
 
         // Histori order sukses buat produk-produk ini, dipakai buat nentuin
-        // kelompok mana yang "beneran laku" per game.
+        // kelompok mana yang "beneran laku" per game. Pembelian internal
+        // pemilik (Saldo Deposit Tokcer) TIDAK dihitung: itu belanja sendiri,
+        // bukan permintaan pelanggan — kalau ikut dihitung, produk yang cuma
+        // dibeli pemilik buat uji coba bisa ikut teraktivasi otomatis.
         const kodeSet = new Set(groupable.map((p) => p.kode_produk));
         const orderRows = kodeSet.size
             ? await fetchAllRows((from, to) =>
-                  supabase.from("topup_orders").select("kode_produk").eq("status", "sukses").range(from, to)
+                  supabase.from("topup_orders").select("kode_produk, payment_method").eq("status", "sukses").range(from, to)
               )
             : [];
         const salesCount = {};
         orderRows.forEach((o) => {
             if (!kodeSet.has(o.kode_produk)) return;
+            if (isOwnerPurchase(o)) return;
             salesCount[o.kode_produk] = (salesCount[o.kode_produk] || 0) + 1;
         });
 
@@ -2437,13 +2441,19 @@ exports.getPublicStatus = async (req, res) => {
     try {
         const { data, error } = await supabase
             .from("topup_orders")
-            .select("id, status, harga, nama_produk, tujuan, target_kind")
+            .select("id, status, harga, nama_produk, tujuan, target_kind, payment_method")
             .eq("id", req.params.id)
             .maybeSingle();
 
         if (error || !data) return res.status(404).json({ message: "Order tidak ditemukan" });
+        // Pembelian internal pemilik bukan pesanan pelanggan: jangan pernah
+        // bisa dibuka lewat endpoint publik ini.
+        if (isOwnerPurchase(data)) return res.status(404).json({ message: "Order tidak ditemukan" });
+        // payment_method dipakai hanya untuk penyaring di atas -- jangan ikut
+        // dikirim ke luar, biar bentuk responsnya tetap sama seperti sebelumnya.
+        const { payment_method: _omitMethod, ...publicFields } = data;
         res.json({
-            ...data,
+            ...publicFields,
             tujuan: data.target_kind === "recipient_phone" ? null : data.tujuan,
             target_label: data.target_kind === "recipient_phone" ? "Voucher Game" : "Tujuan"
         });
@@ -2465,6 +2475,10 @@ exports.getPublicDetail = async (req, res) => {
             .maybeSingle();
 
         if (error || !order) return res.status(404).json({ message: "Transaksi tidak ditemukan" });
+
+        // Pembelian internal pemilik bukan pesanan pelanggan: tidak boleh
+        // bisa dibuka lewat halaman "Cek Transaksi" publik.
+        if (isOwnerPurchase(order)) return res.status(404).json({ message: "Transaksi tidak ditemukan" });
 
         // Resolusi kategori NexShop produk ini (PLN/Pulsa/E-Wallet/dst) supaya
         // frontend "Cek Status Transaksi" bisa nampilin label field & instruksi
@@ -2592,9 +2606,12 @@ exports.getAllOrders = async (req, res) => {
 
         if (error) return res.status(500).json({ message: "Database Error" });
 
-        // Test order pemilik tidak pernah muncul di daftar operasional,
-        // termasuk untuk staff. Daftar khususnya ada di panel Test Order.
-        const liveOrders = (data || []).filter((o) => String(o.order_mode || "live").toLowerCase() !== "test");
+        // Daftar operasional hanya untuk pesanan PELANGGAN. Buang:
+        //  - test order pemilik (uji coba)
+        //  - pembelian internal pemilik lewat Saldo Deposit Tokcer
+        // Keduanya tetap tersimpan di database (bukti transaksi & rekonsiliasi
+        // saldo deposit) — hanya tidak ditampilkan di sini.
+        const liveOrders = stripNonOperationalOrders(data);
 
         const codes = [...new Set(liveOrders.map((o) => String(o.kode_produk || "").trim()).filter(Boolean))];
         const productByCode = new Map();
@@ -2713,8 +2730,15 @@ async function fulfillOrder(order) {
             // Pertahanan berlapis: jalur test sudah berhenti sebelum ke sini,
             // tapi cek ulang supaya tidak ada test order yang lolos ke
             // notifikasi admin lewat jalur lain (mis. reconcile / poller).
+            //
+            // Pembelian internal pemilik (Saldo Deposit Tokcer) juga tidak
+            // memicu alert operasional "Pembelian Topup Baru": itu belanja
+            // pemilik sendiri, bukan pesanan pelanggan yang perlu dilayani.
+            // Invoice email tetap dikirim di atas sebagai bukti pembelian.
             if ((await readOrderMode(order.id, "topup_orders")) === ORDER_MODES.TEST) {
                 console.log(`Notifikasi topup dilewati: ${order.id} adalah test order.`);
+            } else if (isOwnerPurchase(order)) {
+                console.log(`Notifikasi topup dilewati: ${order.id} adalah pembelian internal pemilik.`);
             } else {
                 sendTelegramNotification(
                 `💎 <b>Pembelian Topup Baru</b>\nOrder ID: ${order.id}\nProduk: ${order.nama_produk}\nTujuan: ${order.tujuan}${order.server_id ? ` (${order.server_id})` : ""}\nTotal: ${rupiahLog(order.harga)}`
@@ -2947,8 +2971,12 @@ async function reconcileTopupOrder(order, result) {
         // Pertahanan berlapis: jalur test sudah berhenti sebelum ke sini,
         // tapi cek ulang supaya tidak ada test order yang lolos ke
         // notifikasi admin lewat jalur lain (mis. reconcile / poller).
+        // Pembelian internal pemilik juga dilewati (belanja sendiri, bukan
+        // pesanan pelanggan yang perlu dilayani).
         if ((await readOrderMode(order.id, "topup_orders")) === ORDER_MODES.TEST) {
             console.log(`Notifikasi topup dilewati: ${order.id} adalah test order.`);
+        } else if (isOwnerPurchase(order)) {
+            console.log(`Notifikasi topup dilewati: ${order.id} adalah pembelian internal pemilik.`);
         } else {
             sendTelegramNotification(
             `💎 <b>Pembelian Topup Baru</b>\nOrder ID: ${order.id}\nProduk: ${order.nama_produk}\nTujuan: ${order.tujuan}${order.server_id ? ` (${order.server_id})` : ""}\nTotal: ${rupiahLog(order.harga)}`
