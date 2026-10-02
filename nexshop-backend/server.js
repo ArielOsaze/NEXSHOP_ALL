@@ -36,6 +36,8 @@ const promoCodeRoutes = require("./routes/promoCodeRoutes");
 const marketplacePromoRoutes = require("./routes/marketplacePromoRoutes");
 const waCampaignRoutes = require("./routes/waCampaignRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
+const akuntuntasRoutes = require("./routes/akuntuntasRoutes"); // jembatan pembayaran AkunTuntas
+const lumawallRoutes = require("./routes/lumawallRoutes"); // jembatan pembayaran LumaWall
 const adminApprovalRoutes = require("./routes/adminApprovalRoutes");
 const statsRoutes = require("./routes/statsRoutes");
 const newsRoutes = require("./routes/newsRoutes");
@@ -243,6 +245,8 @@ app.use("/api/promo-codes", promoCodeRoutes);
 app.use("/api/marketplace-promos", marketplacePromoRoutes);
 app.use("/api/wa-marketing", waCampaignRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/akuntuntas", akuntuntasRoutes); // jembatan pembayaran AkunTuntas
+app.use("/api/lumawall", lumawallRoutes); // jembatan pembayaran LumaWall
 app.use("/api/admin/approvals", adminApprovalRoutes);
 app.use("/api/admin/stats", statsRoutes);
 app.use("/api/news", newsRoutes);
