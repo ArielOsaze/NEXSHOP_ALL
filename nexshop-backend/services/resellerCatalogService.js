@@ -4,7 +4,7 @@ const {
     cleanProductName,
     hitungMarkupWajar,
     isCheckerUtilityProduct,
-    isIndonesiaEligibleProduct
+    isForeignProduct
 } = require("../utils/topupHelpers");
 const { hitungHargaReseller } = require("../utils/resellerPricing");
 
@@ -19,15 +19,14 @@ const PORTAL_PRODUCT_COLUMNS = [
     "butuh_server_id",
     "is_active",
     "source_status",
-    "supplier_sku",
-    "supplier_description",
     "operator_logo",
     "item_icon"
 ].join(", ");
 
 function isSellablePortalProduct(product) {
     if (!product || product.is_active !== true) return false;
-    if (product.source_status !== "active" || !isIndonesiaEligibleProduct(product)) return false;
+    if (product.source_status && String(product.source_status).toLowerCase() !== "active") return false;
+    if (isForeignProduct(product.kategori, product.kode_produk, product.nama)) return false;
     if (isCheckerUtilityProduct(product.nama)) return false;
     return true;
 }

@@ -23,7 +23,6 @@ const {
     isForeignRegion,
     isForeignRegionCode,
     isForeignProduct,
-    isIndonesiaEligibleProduct,
     FOREIGN_REGION_KATEGORI,
     FOREIGN_REGION_CODE_PATTERNS,
     hitungMarkupWajar,
@@ -387,7 +386,7 @@ function isGameTierProduct(p) {
 }
 
 const SMART_ACTIVATE_COLUMNS =
-    "id, kode_produk, nama, supplier_sku, supplier_description, kategori, source_category_name, source_operator_id, source_operator_name, source_jenis_name, source_status, harga_beli, harga_jual, is_active, auto_managed, manual_category_override";
+    "id, kode_produk, nama, kategori, source_category_name, source_operator_id, source_operator_name, source_jenis_name, source_status, harga_beli, harga_jual, is_active, auto_managed, manual_category_override";
 
 // Pemenang dalam satu grup = harga modal PALING MURAH. Kalau modalnya sama
 // persis, dahulukan yang udah aktif (biar aksi ini idempoten, gak
@@ -407,7 +406,6 @@ exports.smartActivateProducts = async (req, res) => {
     }
 
     const { ids, maxAktifPerKategori, applyToAll } = req.body;
-    const dryRun = req.body.dryRun === true;
     // applyToAll = jalanin ke SELURUH katalog (tombol "Aktivasi Cerdas
     // Semua" di dashboard), tanpa admin harus nyentang produk satu-satu.
     const semuaProduk = applyToAll === true || applyToAll === "true";
@@ -430,11 +428,9 @@ exports.smartActivateProducts = async (req, res) => {
         // konsisten sama applyToFilter/toggleOperator.
         let skippedManual = 0;
         let skippedSupplierOff = 0;
-        let skippedIneligible = 0;
         const kandidat = [];
         scope.forEach((p) => {
-            if (!isIndonesiaEligibleProduct(p)) return skippedIneligible++;
-            if (p.source_status !== "active") return skippedSupplierOff++;
+            if (p.source_status && p.source_status !== "active") return skippedSupplierOff++;
             if (p.auto_managed === false) return skippedManual++;
             kandidat.push(p);
         });
@@ -606,22 +602,7 @@ exports.smartActivateProducts = async (req, res) => {
             else deactivated++;
         });
 
-        // Karantina baris aktif yang kini tidak layak, termasuk override manual.
-        // Pakai snapshot yang sama di preview, write, dan riwayat undo.
-        const quarantined = scope.filter((p) => p.is_active && (p.source_status !== "active" || !isIndonesiaEligibleProduct(p)));
-        quarantined.forEach((p) => {
-            beforeRows.push({ id: p.id, is_active: true });
-            afterRows.push({ id: p.id, is_active: false });
-            deactivated++;
-        });
-
-        // Dry-run returns exact proposed IDs without touching products, audit or notifications.
-        if (dryRun) return res.json({ dryRun: true, activated, deactivated,
-            skippedIneligible, skippedSupplierOff, skippedManual, skippedForeignRegion,
-            proposed: afterRows.map((after, i) => ({ id: after.id, before: beforeRows[i], after })) });
-
         if (afterRows.length > 0) {
-            await assertEligibleActivation(afterRows.filter((row) => row.is_active).map((row) => row.id));
             // Update dikelompokin per payload yang identik lalu di-chunk --
             // 1 query per 200 produk, bukan 1 query per produk (mode
             // applyToAll bisa nyentuh puluhan ribu baris sekaligus).
@@ -673,7 +654,6 @@ exports.smartActivateProducts = async (req, res) => {
             skipped: skipped.length,
             skippedManual,
             skippedSupplierOff,
-            skippedIneligible,
             skippedForeignRegion,
             gameProducts: produkGame.length,
             marketplaceProducts: produkMarketplace.length,
@@ -728,7 +708,6 @@ async function logAction({ action, label, ids, beforeRows, afterRows, adminEmail
 // aksi SELAIN 'delete' (yang butuh insert/delete penuh, ditangani terpisah
 // di undoLastAction/redoLastAction).
 async function applyRowSnapshot(rows) {
-    await assertEligibleActivation((rows || []).filter((r) => r.is_active === true).map((r) => r.id));
     const results = await Promise.all(
         (rows || []).map((r) => {
             const { id, ...cols } = r;
@@ -742,26 +721,10 @@ async function applyRowSnapshot(rows) {
     if (failed) throw new Error("Gagal menerapkan perubahan ke produk");
 }
 
-// Reject an entire activation request before writes if any row lacks positive evidence.
-async function assertEligibleActivation(ids) {
-    const unique = [...new Set(ids.map(String))];
-    for (let i = 0; i < unique.length; i += 200) {
-        const chunk = unique.slice(i, i + 200);
-        const { data, error } = await supabase.from("topup_products")
-            .select("id, kode_produk, supplier_sku, supplier_description, source_status")
-            .in("id", chunk);
-        if (error || !data || data.length !== chunk.length ||
-            data.some((p) => p.source_status !== "active" || !isIndonesiaEligibleProduct(p))) {
-            throw new Error("Aktivasi ditolak: kelayakan Indonesia atau status supplier belum terverifikasi");
-        }
-    }
-}
-
 // Helper generik buat bulk-update yang cuma ganti SATU kolom ke nilai yang
 // SAMA buat semua produk terpilih (status aktif, butuh_server_id, kategori,
 // item_icon) — otomatis nyimpen snapshot before/after ke riwayat undo/redo.
 async function bulkUpdateSimpleField({ ids, column, newValue, action, label, adminEmail }) {
-    if (column === "is_active" && newValue === true) await assertEligibleActivation(ids);
     const { data: before, error: fetchErr } = await supabase
         .from("topup_products")
         .select(`id, ${column}, auto_managed`)
@@ -849,14 +812,14 @@ exports.inquiryPascabayarHandler = async (req, res) => {
     try {
         const { data: product, error } = await supabase
             .from("topup_products")
-            .select("kode_produk, nama, supplier_sku, supplier_description, kategori, is_active, source_status, source_category_id, source_category_name")
+            .select("kode_produk, nama, is_active, source_status, source_category_id, source_category_name")
             .eq("kode_produk", kodeProduk)
             .maybeSingle();
 
         if (error) {
             return res.status(500).json({ success: false, message: "Gagal memeriksa produk" });
         }
-        if (!product || !product.is_active || product.source_status !== "active" || !isIndonesiaEligibleProduct(product)) {
+        if (!product || !product.is_active || (product.source_status && product.source_status !== "active")) {
             return res.status(404).json({ success: false, message: "Produk tidak ditemukan atau sedang tidak tersedia" });
         }
         if (!isPascabayarProduct(product)) {
@@ -911,7 +874,7 @@ exports.getProducts = async (req, res) => {
         while (true) {
             const { data, error } = await supabase
                 .from("topup_products")
-                .select("id, kode_produk, nama, deskripsi, kategori, harga_beli, harga_jual, sort_order, source_status, supplier_sku, supplier_description, source_category_id, source_category_name, source_operator_id, source_operator_name, source_jenis_name, source_format_form, source_requires_server_id, butuh_server_id, operator_logo, item_icon, manual_name_override")
+                .select("*")
                 .eq("is_active", true)
                 .order("kategori", { ascending: true })
                 .order("sort_order", { ascending: true })
@@ -964,7 +927,7 @@ exports.getProducts = async (req, res) => {
         // region luar Indonesia dari awal, baris LAMA yang kesimpen sebelum filter
         // ini ada masih mungkin nyangkut di DB. Disaring lagi di sini biar toko
         // publik gak PERNAH nampilin produk region luar Indonesia.
-        const indoOnly = (data || []).filter((p) => isIndonesiaEligibleProduct(p));
+        const indoOnly = (data || []).filter((p) => !isForeignProduct(p.kategori, p.kode_produk));
 
         // Endpoint ini KHUSUS feed grid "Topup Diamond" (game) -- kategori
         // non-game (E-Wallet, PLN, Pulsa, dst) punya etalase sendiri di
@@ -998,8 +961,10 @@ exports.getProducts = async (req, res) => {
          * jadi tanpa baris ini dua etalase menyajikan himpunan produk yang
          * berbeda, dan yang satu menjual barang yang sudah tidak ada.
          *
-         * Baris tanpa status supplier yang terverifikasi tidak dijual. */
-        const supplierActive = sellableOnly.filter((p) => p.source_status === "active");
+         * Baris tanpa source_status dibiarkan lolos: itu produk yang
+         * ditambahkan manual (bukan hasil sync), dan tidak punya status
+         * supplier untuk diperiksa. */
+        const supplierActive = sellableOnly.filter((p) => !p.source_status || p.source_status === "active");
 
         /* Buang kolom internal supplier, PALING AKHIR sebelum dikirim.
          *
@@ -1019,6 +984,7 @@ exports.getProducts = async (req, res) => {
             id: p.id,
             kode_produk: p.kode_produk,
             nama: p.nama,
+            deskripsi: p.deskripsi,
             kategori: p.kategori,
             harga_jual: p.harga_jual,
             harga_jual_normal: p.harga_jual_normal,
@@ -1066,13 +1032,15 @@ exports.syncProducts = async (req, res) => {
             });
         }
 
-        // Simpan bukti per SKU, termasuk baris karantina agar sync ulang
-        // tidak mempertahankan aktivasi lama saat bukti supplier berubah.
-        const rows = result.data.filter((p) => p.code).map((p) => ({
+        // Buang produk region luar Indonesia (lihat isForeignRegion) SEBELUM
+        // dipetakan -- jadi produk kayak "RM 5" (Malaysia) atau "VND 10"
+        // (Vietnam) gak pernah ikut disimpen ke DB, gak ke-hitung markup, dan
+        // otomatis gak pernah nongol di smart filter / aktivasi cerdas.
+        const indoData = result.data.filter((p) => !isForeignProduct(p.operator_produk || p.category_name, p.code));
+        const skippedForeignCount = result.data.length - indoData.length;
+
+        const rows = indoData.map((p) => ({
             kode_produk: p.code,
-            supplier_sku: p.code,
-            supplier_description: typeof p.deskripsi === "string" ? p.deskripsi : null,
-            source_status: ["active", "aktif", 1, "1"].includes(p.status) ? "active" : "inactive",
             nama: p.nama_produk,
             kategori: p.operator_produk || p.category_name,
             deskripsi: p.deskripsi,
@@ -1083,7 +1051,12 @@ exports.syncProducts = async (req, res) => {
         }));
 
         if (rows.length === 0) {
-            return res.json({ message: `Gak ada produk ditemukan buat kode "${kode}"`, data: [] });
+            return res.json({
+                message: skippedForeignCount
+                    ? `Semua ${skippedForeignCount} produk hasil pencarian "${kode}" adalah region luar Indonesia, gak ada yang disinkronkan`
+                    : `Gak ada produk ditemukan buat kode "${kode}"`,
+                data: []
+            });
         }
 
         const kodeList = rows.map((r) => r.kode_produk);
@@ -1099,7 +1072,7 @@ exports.syncProducts = async (req, res) => {
             return {
                 ...r,
                 harga_jual: prev ? prev.harga_jual : hitungMarkupWajar(r.harga_beli, r.kategori), // produk baru -> langsung dikasih markup wajar, admin tinggal sesuaikan kalau perlu
-                is_active: prev && isIndonesiaEligibleProduct(r) && r.source_status === "active" ? prev.is_active : false,
+                is_active: prev ? prev.is_active : false,
                 // produk yg udah ada: pertahankan kategori yang udah diatur admin
                 // (misal habis dipindah manual), sync ulang gak nimpa balik
                 kategori: prev ? prev.kategori : r.kategori,
@@ -1110,7 +1083,7 @@ exports.syncProducts = async (req, res) => {
         const { data, error } = await supabase
             .from("topup_products")
             .upsert(upsertRows, { onConflict: "kode_produk" })
-            .select("id, kode_produk, is_active");
+            .select();
 
         if (error) {
             console.log(error);
@@ -1118,7 +1091,9 @@ exports.syncProducts = async (req, res) => {
         }
 
         res.json({
-            message: `${data.length} produk berhasil disinkronkan; produk tanpa bukti region Indonesia tetap nonaktif`,
+            message: `${data.length} produk berhasil disinkronkan${
+                skippedForeignCount ? ` (${skippedForeignCount} produk region luar Indonesia dilewatin)` : ""
+            }`,
             data
         });
     } catch (err) {
@@ -1155,8 +1130,10 @@ async function loadAdminCatalog(columns = "*") {
         )
     ]);
 
-    // Admin tetap melihat baris karantina; aktivasi memeriksa bukti SKU masing-masing.
+    // Buang produk region luar Indonesia yang mungkin masih nyangkut di DB
+    // dari sync lama (sebelum filter region ada).
     return rows
+        .filter((p) => !isForeignProduct(p.kategori, p.kode_produk, p.nama))
         .map((p) => {
             const op = resolveOperator(p);
             const nexshopCategory = resolveNexshopCategory(p, categoryMap);
@@ -1273,7 +1250,6 @@ exports.updateProduct = async (req, res) => {
     if (item_icon !== undefined) payload.item_icon = item_icon;
 
     try {
-        if (is_active === true) await assertEligibleActivation([id]);
         const { data, error } = await supabase
             .from("topup_products")
             .update(payload)
@@ -1302,11 +1278,6 @@ exports.setKategoriActive = async (req, res) => {
         return res.status(400).json({ message: "kategori wajib diisi" });
     }
     try {
-        if (is_active) {
-            const rows = await fetchAllRows((from, to) => supabase.from("topup_products")
-                .select("id").eq("kategori", kategori).order("id").range(from, to));
-            await assertEligibleActivation(rows.map((p) => p.id));
-        }
         const { error } = await supabase
             .from("topup_products")
             .update({ is_active: !!is_active, updated_at: new Date().toISOString() })
@@ -1355,7 +1326,6 @@ exports.bulkUpdateStatus = async (req, res) => {
         return res.status(400).json({ message: "ids wajib diisi (array)" });
     }
     try {
-        if (is_active) await assertEligibleActivation(ids);
         await bulkUpdateSimpleField({
             ids,
             column: "is_active",
@@ -1837,12 +1807,12 @@ exports.create = async (req, res) => {
         }
         const { data: product, error: prodErr } = await supabase
             .from("topup_products")
-            .select("nama, kode_produk, supplier_sku, supplier_description, source_status, harga_beli, harga_jual, butuh_server_id, kategori, source_category_name, source_jenis_name, source_format_form, source_requires_server_id, source_operator_name")
+            .select("nama, kode_produk, harga_beli, harga_jual, butuh_server_id, kategori, source_category_name, source_jenis_name, source_format_form, source_requires_server_id, source_operator_name")
             .eq("kode_produk", kode_produk)
             .eq("is_active", true)
             .maybeSingle();
 
-        if (prodErr || !product || product.source_status !== "active" || !isIndonesiaEligibleProduct(product)) {
+        if (prodErr || !product || isForeignProduct(product.kategori, product.kode_produk, product.nama)) {
             return res.status(404).json({ message: "Produk topup tidak ditemukan atau tidak aktif" });
         }
 
@@ -2199,11 +2169,11 @@ exports.createDirectTokoVoucher = async (req, res) => {
 
         const { data: product, error: productError } = await supabase
             .from("topup_products")
-            .select("nama, kode_produk, supplier_sku, supplier_description, source_status, harga_beli, butuh_server_id, kategori, source_category_name, source_jenis_name, source_format_form, source_requires_server_id, source_operator_name")
+            .select("nama, kode_produk, harga_beli, butuh_server_id, kategori, source_category_name, source_jenis_name, source_format_form, source_requires_server_id, source_operator_name")
             .eq("kode_produk", kodeProduk)
             .eq("is_active", true)
             .maybeSingle();
-        if (productError || !product || product.source_status !== "active" || !isIndonesiaEligibleProduct(product)) {
+        if (productError || !product || isForeignProduct(product.kategori, product.kode_produk, product.nama)) {
             return res.status(404).json({ message: "Produk topup tidak ditemukan atau tidak aktif." });
         }
 
@@ -3214,7 +3184,7 @@ exports.toggleOperator = async (req, res) => {
         // Paginasi -- operator besar (mis. Mobile Legends) gampang lewat 1000
         // produk, dan tanpa ini sisanya diam-diam gak ikut keubah.
         const products = await fetchAllRows((from, to) =>
-            applyFilter(supabase.from("topup_products").select("id, kode_produk, nama, supplier_sku, supplier_description, is_active, auto_managed, source_status, harga_beli, harga_jual, kategori, source_operator_name")).range(from, to)
+            applyFilter(supabase.from("topup_products").select("id, is_active, auto_managed, source_status, harga_beli, harga_jual, kategori, source_operator_name")).range(from, to)
         );
 
         let protectedCount = 0;
@@ -3222,10 +3192,6 @@ exports.toggleOperator = async (req, res) => {
         const toUpdate = [];
 
         products.forEach((p) => {
-            if (active && (p.source_status !== "active" || !isIndonesiaEligibleProduct(p))) {
-                foreignCount++;
-                return;
-            }
             if (p.source_status && p.source_status !== "active") {
                 foreignCount++;
                 return;
@@ -3310,7 +3276,7 @@ exports.applyToFilter = async (req, res) => {
         }
 
         const catalog = await loadAdminCatalog(
-            "id, nama, kode_produk, supplier_sku, supplier_description, kategori, source_category_name, source_operator_id, source_operator_name, source_status, is_active, auto_managed, manual_category_override, harga_beli, harga_jual, butuh_server_id"
+            "id, nama, kode_produk, kategori, source_category_name, source_operator_id, source_operator_name, source_status, is_active, auto_managed, manual_category_override, harga_beli, harga_jual, butuh_server_id"
         );
 
         let list = catalog.filter((p) => !(p.source_status && p.source_status !== "active"));
@@ -3361,7 +3327,6 @@ exports.applyToFilter = async (req, res) => {
         if (action === "activate" || action === "deactivate") {
             const active = action === "activate";
             const eligible = list.filter((p) => {
-                if (active && (p.source_status !== "active" || !isIndonesiaEligibleProduct(p))) return false;
                 if (p.is_active === active) return false;
                 if (!p.auto_managed) {
                     protectedCount++;
@@ -3675,7 +3640,7 @@ exports.getPublicCatalog = async (req, res) => {
         
         while (true) {
             const { data, error } = await supabase.from("topup_products")
-                .select("id, nama, kode_produk, kategori, source_category_id, source_category_name, source_operator_id, source_operator_name, source_jenis_name, source_format_form, source_requires_server_id, harga_beli, harga_jual, butuh_server_id, source_status, supplier_sku, supplier_description, operator_logo, item_icon, manual_category_override, manual_name_override")
+                .select("id, nama, kode_produk, kategori, source_category_id, source_category_name, source_operator_id, source_operator_name, source_jenis_name, source_format_form, source_requires_server_id, harga_beli, harga_jual, butuh_server_id, source_status, operator_logo, item_icon, manual_category_override, manual_name_override")
                 .eq("is_active", true)
                 .neq("kategori", "Gaming")
                 .order("kategori")
@@ -3712,7 +3677,7 @@ exports.getPublicCatalog = async (req, res) => {
         const catalogMap = new Map();
         
         data.forEach(p => {
-            if (p.source_status !== 'active' || !isIndonesiaEligibleProduct(p)) return;
+            if (p.source_status && p.source_status !== 'active') return;
             delete p.source_status; // Security: hide internal status
             
             // Category Mapping Logic (Priority: manual override -> category map -> safe fallback)
@@ -3790,8 +3755,6 @@ exports.getPublicCatalog = async (req, res) => {
             delete p.source_jenis_name;
             delete p.source_format_form;
             delete p.source_requires_server_id;
-            delete p.supplier_sku;
-            delete p.supplier_description;
             
             const opLogo = p.operator_logo;
             delete p.operator_logo; 
