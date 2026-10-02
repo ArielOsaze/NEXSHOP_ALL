@@ -24,6 +24,15 @@ const { getOwnerEmails } = require("../services/ownerService");
 const { isMissingOrderModeColumn, readOrderMode } = require("../services/orderModeService");
 const { recordTestOrderAudit } = require("../services/orderAuditService");
 const {
+    isTransientFailure,
+    retryDelayMs,
+    shouldRetry,
+    buildRetryMessage,
+    isRetryPending,
+    parseRetryAttempt,
+    MAX_TRANSIENT_ATTEMPTS
+} = require("../utils/topupFailurePolicy");
+const {
     isForeignRegion,
     isForeignRegionCode,
     isForeignProduct,
@@ -2677,27 +2686,85 @@ async function fulfillOrder(order) {
         let finalStatus = "processing";
         if (result.status === 0 || result.status === "0") {
             finalStatus = "gagal";
-
-            // FINAL FAILURE seketika dari provider: refund saldo wallet jika dibayar via saldo
-            if (order.user_id && (order.payment_method === "wallet" || order.payment_method === "reseller_wallet")) {
-                await walletService.refundWallet({
-                    userId: order.user_id,
-                    amount: order.harga,
-                    referenceId: `REFUND-${order.id}`,
-                    originalOrderId: order.id,
-                    refundReferenceId: `REFUND-${order.id}`,
-                    reason: result.error_msg || result.message || "Ditolak oleh provider TokoVoucher"
-                }).then(async () => {
-                    const { error: refundMarkError } = await supabase
-                        .from("topup_orders")
-                        .update({ refunded_at: new Date().toISOString() })
-                        .eq("id", order.id)
-                        .is("refunded_at", null);
-                    if (refundMarkError) throw refundMarkError;
-                }).catch(e => console.log("Refund wallet gagal:", e.message));
-            }
         } else {
             finalStatus = TOKOVOUCHER_STATUS_MAP[result.status] || "processing";
+        }
+
+        // ---------------------------------------------------------------
+        // GAGAL SEMENTARA vs PERMANEN
+        //
+        // Balasan gagal dari supplier TIDAK semuanya berarti pesanan mati.
+        // "Sedang Proses Cut Off" (DANA punya jendela cut off tiap malam),
+        // "Produk sedang gangguan", dan "Gagal dari biller" hampir selalu
+        // berhasil kalau dicoba lagi beberapa saat kemudian. Kalau semuanya
+        // langsung ditandai gagal, pelanggan melihat pesanannya gagal
+        // padahal cuma perlu tunggu — dan order yang bisa diselamatkan
+        // berhenti percuma.
+        //
+        // Sebaliknya "Nomor tujuan salah" / "Region Lock" TIDAK akan pernah
+        // berhasil diulang, jadi langsung final supaya pelanggan cepat tahu
+        // dan dananya bisa dikembalikan.
+        // ---------------------------------------------------------------
+        const supplierMessage = result.error_msg || result.message || null;
+        let retryScheduled = false;
+
+        if (finalStatus === "gagal" && isTransientFailure(supplierMessage)) {
+            // Jumlah percobaan disimpan di kolom tv_message (lihat
+            // topupFailurePolicy). Order yang belum pernah dicoba ulang
+            // belum punya penanda, jadi dihitung 0.
+            const attemptsDone = isRetryPending(order.tv_message) ? parseRetryAttempt(order.tv_message) : 0;
+
+            if (shouldRetry(attemptsDone)) {
+                const nextAttempt = attemptsDone + 1;
+                const delay = retryDelayMs(nextAttempt);
+                await supabase.from("topup_orders").update({
+                    // Tetap "processing" — pesanan BELUM mati, cuma tertunda.
+                    // Job retry yang akan menyelesaikannya nanti.
+                    status: "processing",
+                    tv_ref_id: result.ref_id || order.id,
+                    tv_trx_id: result.trx_id || null,
+                    tv_message: buildRetryMessage(nextAttempt, supplierMessage),
+                    next_status_check_at: new Date(Date.now() + delay).toISOString(),
+                    updated_at: new Date().toISOString()
+                }).eq("id", order.id);
+
+                retryScheduled = true;
+                console.log(
+                    `Topup ${order.id} gagal SEMENTARA (${supplierMessage || "tanpa pesan"}) — ` +
+                    `dijadwalkan coba ulang ke-${nextAttempt}/${MAX_TRANSIENT_ATTEMPTS} dalam ${Math.round(delay / 60000)} menit.`
+                );
+            }
+        }
+
+        if (retryScheduled) return;
+
+        // ---------------------------------------------------------------
+        // REFUND SALDO WALLET — hanya untuk kegagalan PERMANEN
+        //
+        // Dulu refund ini dijalankan SEBELUM jenis kegagalan diputuskan,
+        // jadi kalau transaksinya sebenarnya cuma kena cut off dan nanti
+        // berhasil saat dicoba ulang, saldo sudah terlanjur dikembalikan
+        // padahal produknya tetap terkirim — toko yang menanggung
+        // kerugiannya. Sekarang refund baru jalan setelah dipastikan
+        // tidak ada percobaan ulang lagi.
+        // ---------------------------------------------------------------
+        if (finalStatus === "gagal" && order.user_id &&
+            (order.payment_method === "wallet" || order.payment_method === "reseller_wallet")) {
+            await walletService.refundWallet({
+                userId: order.user_id,
+                amount: order.harga,
+                referenceId: `REFUND-${order.id}`,
+                originalOrderId: order.id,
+                refundReferenceId: `REFUND-${order.id}`,
+                reason: supplierMessage || "Ditolak oleh provider TokoVoucher"
+            }).then(async () => {
+                const { error: refundMarkError } = await supabase
+                    .from("topup_orders")
+                    .update({ refunded_at: new Date().toISOString() })
+                    .eq("id", order.id)
+                    .is("refunded_at", null);
+                if (refundMarkError) throw refundMarkError;
+            }).catch(e => console.log("Refund wallet gagal:", e.message));
         }
 
         await supabase.from("topup_orders").update({
@@ -2860,13 +2927,36 @@ exports.handleIpaymuNotification = async (req, res) => {
         }
 
         const { data: updatedRows, error } = await query.select();
-        
+
         if (error) {
             console.log(error);
             return res.status(500).json({ message: "Gagal update status pesanan" });
         }
 
+        // ---------------------------------------------------------------
+        // PEMULIHAN: sudah dibayar tapi BELUM PERNAH dikirim ke supplier
+        //
+        // Dulu kalau transisi status tidak menghasilkan baris apa pun, fungsi
+        // ini langsung balas "No status transition made" dan BERHENTI. Kalau
+        // order sudah terlanjur berstatus "processing" padahal transaksinya
+        // belum pernah dikirim ke TokoVoucher (mis. server mati tepat setelah
+        // status diubah, atau percobaan sebelumnya gagal di tengah jalan),
+        // order itu nyangkut: pelanggan sudah bayar, produk tidak pernah
+        // dipesan, dan poller nanti menandainya "Trx tidak ditemukan" →
+        // gagal permanen.
+        //
+        // Ciri order seperti itu: sudah dibayar, tapi tv_trx_id MASIH kosong
+        // (belum pernah ada balasan transaksi dari supplier). Untuk kasus ini
+        // kita kirim ulang transaksinya, bukan menyerah.
+        // ---------------------------------------------------------------
+        const belumDikirimKeSupplier = shouldFulfill && !order.tv_trx_id;
+
         if (!updatedRows || updatedRows.length === 0) {
+            if (belumDikirimKeSupplier && order.status === "processing") {
+                console.log(`Topup ${orderId} sudah dibayar tapi belum pernah dikirim ke supplier — mengirim ulang.`);
+                await fulfillOrder({ ...order, status: "processing" });
+                return res.status(200).json({ message: "OK (dipulihkan: transaksi dikirim ke supplier)" });
+            }
             return res.status(200).json({ message: "OK (No status transition made)" });
         }
 
@@ -2903,12 +2993,44 @@ async function reconcileTopupOrder(order, result) {
     let finalStatus = "processing";
     if (result.status === 0 || result.status === "0") finalStatus = "gagal";
     else finalStatus = TOKOVOUCHER_STATUS_MAP[result.status] || "processing";
-    
+
     const wasNotYetSukses = order.status !== "sukses";
 
     // Monotonic Check untuk Tokovoucher Webhook / Reconcile
     if (order.status === "sukses" && finalStatus !== "sukses") {
         return order.status; // Ignore downgrade
+    }
+
+    // ---------------------------------------------------------------
+    // Gagal SEMENTARA ditangani sama seperti di fulfillOrder: jangan
+    // tandai mati, jadwalkan percobaan ulang. Kalau tidak, retry yang
+    // baru saja dikirim akan langsung dibatalkan oleh fungsi ini.
+    // ---------------------------------------------------------------
+    const supplierMessage = result.error_msg || result.message || null;
+    if (finalStatus === "gagal" && isTransientFailure(supplierMessage)) {
+        const attemptsDone = isRetryPending(order.tv_message) ? parseRetryAttempt(order.tv_message) : 0;
+
+        if (shouldRetry(attemptsDone)) {
+            const nextAttempt = attemptsDone + 1;
+            const delay = retryDelayMs(nextAttempt);
+            const { data: scheduledRows } = await supabase.from("topup_orders").update({
+                status: "processing",
+                tv_ref_id: result.ref_id || order.tv_ref_id || order.id,
+                tv_trx_id: result.trx_id || order.tv_trx_id || null,
+                tv_message: buildRetryMessage(nextAttempt, supplierMessage),
+                next_status_check_at: new Date(Date.now() + delay).toISOString(),
+                updated_at: new Date().toISOString()
+            }).eq("id", order.id).neq("status", "sukses").select();
+
+            if (scheduledRows && scheduledRows.length) {
+                console.log(
+                    `Topup ${order.id} gagal SEMENTARA saat rekonsiliasi (${supplierMessage || "tanpa pesan"}) — ` +
+                    `dijadwalkan coba ulang ke-${nextAttempt}/${MAX_TRANSIENT_ATTEMPTS} dalam ${Math.round(delay / 60000)} menit.`
+                );
+                return "processing";
+            }
+            return finalStatus;
+        }
     }
 
     let query = supabase.from("topup_orders").update({
@@ -2971,8 +3093,11 @@ async function reconcileTopupOrder(order, result) {
         // Pertahanan berlapis: jalur test sudah berhenti sebelum ke sini,
         // tapi cek ulang supaya tidak ada test order yang lolos ke
         // notifikasi admin lewat jalur lain (mis. reconcile / poller).
-        // Pembelian internal pemilik juga dilewati (belanja sendiri, bukan
-        // pesanan pelanggan yang perlu dilayani).
+        //
+        // Pembelian internal pemilik (Saldo Deposit Tokcer) juga tidak
+        // memicu alert operasional "Pembelian Topup Baru": itu belanja
+        // pemilik sendiri, bukan pesanan pelanggan yang perlu dilayani.
+        // Invoice email tetap dikirim di atas sebagai bukti pembelian.
         if ((await readOrderMode(order.id, "topup_orders")) === ORDER_MODES.TEST) {
             console.log(`Notifikasi topup dilewati: ${order.id} adalah test order.`);
         } else if (isOwnerPurchase(order)) {
@@ -2988,6 +3113,58 @@ async function reconcileTopupOrder(order, result) {
             // Fonnte user WA delivery idempotency
             const { processNotificationEvent } = require('../services/notificationDeliveryService');
             processNotificationEvent(order.id, "success").catch(e => console.log("Gagal trigger notif WA Topup:", e));
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // PESANAN GAGAL PERMANEN — pelanggan HARUS dikabari
+    //
+    // Dulu pelanggan yang sudah membayar tapi pesanannya gagal tidak
+    // dapat notifikasi apa pun: uangnya tertahan dan mereka tidak tahu
+    // harus bagaimana. Sekarang mereka dikabari lewat WA (dan Telegram
+    // untuk admin) supaya bisa segera ditindaklanjuti — refund atau
+    // ganti nomor tujuan.
+    // ---------------------------------------------------------------
+    if (finalStatus === "gagal" && wasNotYetSukses) {
+        const sudahRefund = !!order.refunded_at;
+        const ringkasPesan = String(supplierMessage || "").slice(0, 160);
+        const pesanPelanggan =
+            `Mohon maaf, pesanan ${order.id} (${order.nama_produk}) GAGAL diproses supplier.` +
+            (ringkasPesan ? ` Alasan: ${ringkasPesan}.` : "") +
+            (sudahRefund
+                ? " Dana sudah dikembalikan ke saldo NexShop kamu."
+                : " Tim kami akan mengembalikan dana kamu — balas pesan ini kalau butuh bantuan.");
+
+        if (order.recipient_phone) {
+            sendUserWhatsApp(order.recipient_phone, "failed", {
+                name: order.recipient_name,
+                email: order.recipient_email,
+                order_id: order.id,
+                total: rupiahLog(order.harga)
+            }, pesanPelanggan).catch((waErr) => console.log("Gagal kirim WA pesanan gagal:", waErr.message));
+        }
+
+        if (order.recipient_email) {
+            try {
+                await sendTopupInvoiceEmail(order.recipient_email, {
+                    orderId: order.id,
+                    namaProduk: order.nama_produk,
+                    tujuan: order.tujuan,
+                    serverId: order.server_id,
+                    harga: order.harga,
+                    serialNumber: null,
+                    failureMessage: ringkasPesan || null,
+                    refunded: sudahRefund
+                });
+            } catch (mailErr) {
+                console.log("Gagal kirim email pesanan gagal:", mailErr.response?.data || mailErr.message);
+            }
+        }
+
+        if (!isOwnerPurchase(order)) {
+            sendTelegramNotification(
+                `⚠️ <b>Pesanan Topup GAGAL</b>\nOrder ID: ${order.id}\nProduk: ${order.nama_produk}\nTujuan: ${order.tujuan}\nTotal: ${rupiahLog(order.harga)}\nAlasan: ${ringkasPesan || "-"}\nPerlu refund manual: ${sudahRefund ? "sudah" : "BELUM"}`
+            );
         }
     }
 
@@ -3126,9 +3303,88 @@ exports.pollStuckOrders = async () => {
         if (claimErr || !order) continue; // Someone else claimed it
 
         try {
-            const result = await tokovoucher.checkStatus(order.id);
-            const finalStatus = await reconcileTopupOrder(order, result);
+            // ---------------------------------------------------------------
+            // Order yang sedang menunggu percobaan ulang karena gagal
+            // SEMENTARA tidak boleh dicek status ke supplier dengan ref_id
+            // lama: transaksi yang gagal tidak ada di sisi mereka, jadi
+            // jawabannya "trx tidak ditemukan" — dan itu akan menandai
+            // pesanan gagal permanen, membatalkan retry yang sedang berjalan.
+            //
+            // Yang benar: kirim ULANG transaksinya (createTransaction),
+            // bukan cek status. Saldo supplier hanya terpotong kalau
+            // transaksinya benar-benar jalan.
+            // ---------------------------------------------------------------
+            if (isRetryPending(order.tv_message)) {
+                const attempt = parseRetryAttempt(order.tv_message);
 
+                if (!shouldRetry(attempt)) {
+                    // Sudah kehabisan jatah percobaan: jadikan gagal final
+                    // supaya pelanggan bisa dikabari & dananya dikembalikan.
+                    await supabase.from("topup_orders").update({
+                        status: "gagal",
+                        locked_at: null,
+                        lock_token: null,
+                        tv_message: `Gagal setelah ${attempt} percobaan ulang: ${order.tv_message}`,
+                        updated_at: new Date().toISOString()
+                    }).eq("id", order.id);
+                    console.log(`Topup ${order.id} menyerah setelah ${attempt} percobaan ulang.`);
+                    continue;
+                }
+
+                const result = await tokovoucher.createTransaction({
+                    refId: order.id,
+                    kodeProduk: order.kode_produk,
+                    tujuan: order.tujuan,
+                    serverId: order.server_id
+                });
+
+                const finalStatus = await reconcileTopupOrder(order, result);
+                if (finalStatus === "processing") {
+                    // Masih gagal sementara: mundurkan jadwal berikutnya.
+                    const nextAttempt = attempt + 1;
+                    await supabase.from("topup_orders").update({
+                        locked_at: null,
+                        lock_token: null,
+                        next_status_check_at: new Date(Date.now() + retryDelayMs(nextAttempt)).toISOString()
+                    }).eq("id", order.id);
+                } else {
+                    await supabase.from("topup_orders").update({
+                        locked_at: null,
+                        lock_token: null,
+                        next_status_check_at: null
+                    }).eq("id", order.id);
+                }
+                continue;
+            }
+
+            const result = await tokovoucher.checkStatus(order.id);
+
+            // ---------------------------------------------------------------
+            // JANGAN tanya status kalau transaksinya belum pernah dikirim.
+            //
+            // checkStatus memakai ref_id; kalau transaksi itu tidak ada di
+            // sisi supplier (karena pengirimannya belum pernah jalan —
+            // mis. server mati tepat setelah pembayaran lunas), jawabannya
+            // "Trx tidak ditemukan" dan order langsung ditandai GAGAL
+            // PERMANEN padahal pelanggan sudah bayar dan produknya masih
+            // bisa dikirim.
+            //
+            // Ciri order seperti itu: sudah dibayar, tapi tv_trx_id masih
+            // kosong. Untuk kasus ini KIRIM transaksinya, bukan tanya status.
+            // ---------------------------------------------------------------
+            if (!order.tv_trx_id && order.payment_status &&
+                ["1", "paid", "berhasil", "success", "settlement"].includes(String(order.payment_status).toLowerCase())) {
+                console.log(`Topup ${order.id} sudah dibayar tapi belum pernah dikirim ke supplier — mengirim sekarang (dari poller).`);
+                await fulfillOrder({ ...order, status: "processing" });
+                await supabase.from("topup_orders").update({
+                    locked_at: null,
+                    lock_token: null,
+                    next_status_check_at: null
+                }).eq("id", order.id).eq("lock_token", lockToken);
+                continue;
+            }
+
+            const finalStatus = await reconcileTopupOrder(order, result);
             if (finalStatus === "processing") {
                 await supabase.from("topup_orders").update({
                     locked_at: null,

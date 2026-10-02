@@ -204,32 +204,45 @@ async function sendOrderInvoiceEmail(to, { orderId, recipientName, items, subtot
 // Invoice buat pesanan TOPUP DIAMOND/VOUCHER — dikirim pas status order
 // jadi "sukses" (bukan cuma "paid"), karena buat topup yang penting itu
 // diamond/voucher-nya beneran udah kekirim, bukan cuma uangnya diterima.
-async function sendTopupInvoiceEmail(to, { orderId, namaProduk, tujuan, serverId, harga, serialNumber }) {
+async function sendTopupInvoiceEmail(to, { orderId, namaProduk, tujuan, serverId, harga, serialNumber, failureMessage, refunded }) {
     const config = await getBrevoConfig();
+    const gagal = !!failureMessage;
 
     try {
         await sendConfiguredEmail(config, {
                 to,
-                subject: `Invoice Topup ${orderId} — Diamond/Voucher Terkirim`,
+                subject: gagal
+                    ? `Pesanan Topup ${orderId} Gagal — Dana Dikembalikan`
+                    : `Invoice Topup ${orderId} — Diamond/Voucher Terkirim`,
                 htmlContent: `
                     <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto;">
         <h2 style="color:#00C2E8;">NexShop</h2>
-                        <p>Topup kamu <strong style="color:#22C55E;">berhasil terkirim</strong> ✅</p>
+                        ${gagal
+                            ? `<p>Mohon maaf, pesanan topup kamu <strong style="color:#EF4444;">GAGAL diproses</strong> ❌</p>`
+                            : `<p>Topup kamu <strong style="color:#22C55E;">berhasil terkirim</strong> ✅</p>`}
                         <p style="color:#888; font-size:13px; margin-bottom:20px;">No. Pesanan: <strong>${orderId}</strong></p>
                         <table style="width:100%; border-collapse:collapse; font-size:14px;">
                             <tr><td style="padding:6px 0; color:#888;">Produk</td><td style="padding:6px 0; text-align:right;">${namaProduk}</td></tr>
                             <tr><td style="padding:6px 0; color:#888;">User ID</td><td style="padding:6px 0; text-align:right;">${tujuan}</td></tr>
                             ${serverId ? `<tr><td style="padding:6px 0; color:#888;">Server ID</td><td style="padding:6px 0; text-align:right;">${serverId}</td></tr>` : ""}
                             ${serialNumber ? `<tr><td style="padding:6px 0; color:#888;">Kode/SN</td><td style="padding:6px 0; text-align:right;">${serialNumber}</td></tr>` : ""}
+                            ${gagal ? `<tr><td style="padding:6px 0; color:#888;">Alasan Gagal</td><td style="padding:6px 0; text-align:right; color:#EF4444;">${failureMessage}</td></tr>` : ""}
                             <tr>
                                 <td style="padding:12px 0 0; font-weight:bold; border-top:1px solid #eee;">Total Bayar</td>
               <td style="padding:12px 0 0; text-align:right; font-weight:bold; color:#00C2E8; border-top:1px solid #eee;">${rupiah(harga)}</td>
                             </tr>
                         </table>
-                        <p style="color:#666; font-size:13px; margin-top:24px;">
+                        ${gagal
+                            ? `<p style="color:#666; font-size:13px; margin-top:24px;">
+                            ${refunded
+                                ? "Dana kamu <strong>sudah dikembalikan</strong> ke saldo NexShop. Silakan cek saldo di akun kamu."
+                                : "Tim kami akan mengembalikan dana kamu. Balas email ini kalau butuh bantuan."}
+                            <br>Kalau kamu ingin mencoba lagi, pastikan nomor tujuan sudah benar lalu buat pesanan baru.
+                        </p>`
+                            : `<p style="color:#666; font-size:13px; margin-top:24px;">
                             Simpan email ini sebagai bukti transaksi. Kalau item belum masuk ke akun game kamu,
                             hubungi CS kami dengan menyertakan No. Pesanan di atas.
-                        </p>
+                        </p>`}
                     </div>
                 `
         });
