@@ -409,19 +409,27 @@ exports.getPublicOverview = async (req, res) => {
                 return { count: legacy.count || 0, error: legacy.error };
             })(),
             (async () => {
+                // Filter "bukan pembelian internal" ditulis sebagai
+                // or(is.null, neq...) — bukan not.in(...) — karena not.in
+                // MEMBUANG baris ber-payment_method NULL, sehingga transaksi
+                // sah yang kolomnya kosong ikut hilang dari hitungan dan
+                // angka trust bar diam-diam menyusut.
+                const bukanInternal = `payment_method.is.null,${OWNER_PURCHASE_PAYMENT_METHODS
+                    .map((m) => `payment_method.neq.${m}`)
+                    .join(",")}`;
                 const withMode = await supabase
                     .from("topup_orders")
                     .select("id", { count: "exact", head: true })
                     .eq("status", SUCCESS_TOPUP_STATUS)
                     .eq("order_mode", "live")
-                    .not("payment_method", "in", `(${OWNER_PURCHASE_PAYMENT_METHODS.map((m) => `"${m}"`).join(",")})`);
+                    .or(bukanInternal);
                 if (!withMode.error) return { count: withMode.count || 0, error: null };
                 if (!isMissingOrderModeColumn(withMode.error)) return { count: 0, error: withMode.error };
                 const legacy = await supabase
                     .from("topup_orders")
                     .select("id", { count: "exact", head: true })
                     .eq("status", SUCCESS_TOPUP_STATUS)
-                    .not("payment_method", "in", `(${OWNER_PURCHASE_PAYMENT_METHODS.map((m) => `"${m}"`).join(",")})`);
+                    .or(bukanInternal);
                 return { count: legacy.count || 0, error: legacy.error };
             })(),
             supabase.from("topup_products").select("kategori").eq("is_active", true)
