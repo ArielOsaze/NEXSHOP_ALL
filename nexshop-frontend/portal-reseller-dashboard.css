@@ -602,7 +602,7 @@
 /* Pembungkus isi: dua kolom — teks | tombol */
 .rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-columns: minmax(0, 1fr) !important;   /* FIX: auto -> 1 kolom, kolom 1 tidak bisa jadi 0px */
     grid-template-areas:
         "judul  tombol"
         "teks   tombol" !important;
@@ -665,7 +665,7 @@
 .rs-portal-page .tv-widget-balance-wrap,
 .rs-portal-page .tv-widget-security-wrap {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-columns: minmax(0, 1fr) !important;   /* FIX: auto -> 1 kolom, kolom 1 tidak bisa jadi 0px */
     align-items: center !important;
     gap: 6px 12px !important;
     width: 100% !important;
@@ -750,7 +750,7 @@
    PERBAIKAN: kolom tombol pakai `max-content` supaya hanya selebar isinya.
    ══════════════════════════════════════════════════════════════════════════ */
 .rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) {
-    grid-template-columns: minmax(0, 1fr) max-content !important;
+    grid-template-columns: minmax(0, 1fr) !important;   /* FIX: max-content -> 1 kolom */
 }
 
 .rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) > div:last-child {
