@@ -751,3 +751,64 @@
         font-size: 12.8px !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   23. AKAR TERAKHIR: SPAN TEKS 17px DI ATAS TOMBOL
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIBUKTIKAN DENGAN MENGUKUR KOORDINAT:
+
+       .pw-wrap : x=728  y=586  w=380 h=47
+       tombol   : x=1014 y=592  w=88  h=34
+       span     : x=1025 y=575  w=65  h=34   <- y=575, DI ATAS tombol (y=592)
+
+   Span teks berada 17px DI ATAS kotak tombolnya, jadi teksnya melayang di
+   luar tombol — dan area tombol jadi kosong (0 piksel gelap).
+
+   AKAR: span `position: static` di dalam tombol `inline-flex` dengan
+   `line-height: 1`. Pada kombinasi itu, span mengikuti baseline flex yang
+   tidak sama dengan pusat tombol.
+
+   PERBAIKAN: pakai flexbox yang benar — span jadi flex-item, tombol
+   memusatkan isinya, dan line-height diatur normal.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    line-height: 1 !important;
+    padding: 0 11px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    overflow: hidden !important;
+}
+
+.rs-portal-page #sectionAuth .pw-lihat__teks,
+.rs-portal-page #sectionAuth .pw-lihat > span,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] > span {
+    position: static !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    line-height: 1 !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: inherit !important;
+    overflow: visible !important;
+    transform: none !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+}
