@@ -1756,3 +1756,72 @@
         gap: 6px;
     }
 }
+
+/* ============================================================================
+   76. BANNER STATUS VERIFIKASI DI PONSEL: PADATKAN
+   ============================================================================
+   Banner "Akun Belum Diverifikasi oleh Admin" setinggi ~330px di ponsel —
+   hampir 40% layar. Isinya penting (pemberitahuan status akun), jadi tidak
+   dihilangkan, tapi dipadatkan:
+     - teks penjelasan dirapatkan, tidak 179px
+     - dua tombol berdampingan, bukan bertumpuk 98px
+     - padding lebih rapat
+
+   Setelah ini, bagian utama dashboard mulai DI DALAM layar sehingga grafik
+   dan statistik terlihat tanpa perlu menggulir dulu.
+   ============================================================================ */
+@media (max-width: 1023.98px) {
+
+    .rs-portal-page #tvPendingBanner {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .rs-portal-page .tv-pending-badge-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .rs-portal-page .tv-pending-text {
+        min-height: 0;
+    }
+
+    /* Judul banner: ringkas, jangan 44px */
+    .rs-portal-page .tv-pending-text strong {
+        display: block;
+        font-size: 0.86rem;
+        line-height: 1.35;
+        margin-bottom: 4px;
+    }
+
+    /* Paragraf penjelasan: rapatkan jarak baris dan marginnya */
+    .rs-portal-page .tv-pending-text p {
+        margin: 0 0 4px;
+        font-size: 0.78rem;
+        line-height: 1.45;
+    }
+
+    /* Tombol banner: berdampingan, masing-masing 44px */
+    .rs-portal-page #tvPendingBanner .tv-btn-deposit-action,
+    .rs-portal-page #tvPendingBanner button,
+    .rs-portal-page #tvPendingBanner a {
+        min-height: 44px;
+        flex: 1 1 46%;
+    }
+
+    /* Wadah tombol: dua kolom */
+    .rs-portal-page .tv-pending-text > div:last-child,
+    .rs-portal-page #tvPendingBanner > div > div:last-child {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+/* Ponsel kecil: tombol banner bertumpuk lagi supaya teksnya tidak terpotong */
+@media (max-width: 400px) {
+    .rs-portal-page .tv-pending-text > div:last-child,
+    .rs-portal-page #tvPendingBanner > div > div:last-child {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
