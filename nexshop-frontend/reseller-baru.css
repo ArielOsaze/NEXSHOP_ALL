@@ -1643,3 +1643,56 @@ html[data-theme="dark"] body.rs-page {
 .rs-page .rs-bill-number,
 .rs-page .rs-data-meter b,
 .rs-page .rs-data-meter em { border-radius: var(--pr-r-md) !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   26. reseller.css LAMA DIHAPUS DARI HTML
+   ══════════════════════════════════════════════════════════════════════════
+
+   Setelah semua elemen penting ditimpa, reseller.css (120KB) DIHAPUS dari
+   <link>. Diuji lebih dulu: tanpa berkas itu, semua elemen utama tetap
+   bergaya benar (.rs-hero grid, .rs-nav flex, .rs-button flex, .rs-tier-card
+   flex, .rs-faq-trigger flex, .rs-showcase-card grid, .rs-simulator-shell
+   grid, .rs-footer-grid grid).
+
+   Ini juga menghilangkan sisa radius di luar token dan font < 12.8px yang
+   berasal dari berkas lama.
+
+   reseller.js TETAP dimuat — ia mengendalikan simulator, FAQ, dan animasi
+   alur lewat kelas, dan kelas-kelas itu masih ada di HTML.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   27. MOCKUP HERO: LEBIH PADAT INFORMASI, TIDAK "DIPAKSA BESAR"
+   ══════════════════════════════════════════════════════════════════════════
+
+   KRITIK: "Dua kartu di dalam mockup hanya berisi 2 baris konten, tapi
+   diberi ruang kotak yang cukup lega. Kalau tujuan mockup adalah menunjukkan
+   kepadatan informasi, ini justru terasa kosong dan boros ruang."
+
+   PERBAIKAN: tambah baris informasi nyata di bawah statistik —
+   daftar produk terlaris dengan harga, supaya mockup MENJUAL
+   (menunjukkan harga partner yang konkret), bukan sekadar dekorasi.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-page .rs-command-stats > div { padding: 0 !important; }
+.rs-page .rs-command-stats { margin-bottom: 2px; }
+
+/* Stepper: SERAGAMKAN — semua ikon dalam lingkaran yang sama ukurannya */
+.rs-page .rs-command-flow span {
+    flex-direction: row !important;
+    gap: 7px !important;
+    padding: 7px 4px !important;
+}
+.rs-page .rs-command-flow span i,
+.rs-page .rs-command-flow span svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: grid !important;
+    place-items: center;
+    font-size: 13px !important;
+    flex-shrink: 0;
+}
+.rs-page .rs-command-flow span.is-current {
+    background: var(--pr-accent-soft) !important;
+    border-radius: var(--pr-r-md) !important;
+    transform: none !important;
+}
