@@ -998,3 +998,525 @@
     pointer-events: none;
     z-index: 0;
 }
+
+/* ============================================================================
+   65. HALAMAN PENDAFTARAN / MASUK: PENUH LAYAR DI PONSEL
+   ============================================================================
+
+   KELUHAN PEMILIK TOKO
+   --------------------
+   "pendaftaran juga ga full layar masih ada sisa space di kanan kiri"
+
+   Sebelumnya di ponsel kartunya mengambang dengan padding 20px di kiri dan
+   kanan, lalu kartunya sendiri ber-padding 14px lagi — jadi kolom isiannya
+   hanya selebar 312px dari 390px. Terasa sempit dan tidak seperti aplikasi.
+
+   Di ponsel, formulir sekarang menempati SELURUH lebar layar: kartu tidak
+   lagi mengambang, sudutnya rata, dan isiannya selebar layar dikurangi
+   padding yang nyaman untuk jempol.
+
+   Di tablet dan desktop tetap seperti semula (kartu mengambang), karena di
+   sana ruang kosong di kiri-kanan memang disengaja supaya tidak melebar.
+   ============================================================================ */
+@media (max-width: 1023.98px) {
+
+    /* Pembungkus halaman: tanpa padding kiri-kanan sama sekali */
+    .rs-portal-page .tv-auth-layout {
+        display: block;
+        padding: 0 0 96px;
+        max-width: 100%;
+    }
+
+    /* Pengantar (judul + daftar fitur): tetap beri napas */
+    .rs-portal-page .tv-auth-intro {
+        padding: 20px 18px 0;
+        margin-bottom: 18px;
+    }
+
+    /* Kartu form: rata penuh, tanpa sudut membulat di sisinya */
+    .rs-portal-page .tv-guest-auth-wrap {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 20px 18px 24px;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+    }
+
+    /* Isian: lebar penuh kartu */
+    .rs-portal-page #authPaneRegister,
+    .rs-portal-page #authPaneLogin,
+    .rs-portal-page .tv-auth-tabs,
+    .rs-portal-page #formRegisterReseller,
+    .rs-portal-page #formLoginReseller {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* Tombol kirim ikut penuh */
+    .rs-portal-page .tv-auth-primary {
+        width: 100%;
+    }
+
+    /* Panel lupa/reset password: ikut aturan penuh yang sama */
+    .rs-portal-page #portalForgotPasswordPane,
+    .rs-portal-page #portalResetPasswordPane {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 20px 18px 24px;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+    }
+}
+
+/* ============================================================================
+   66. TEKS "Partner Portal" DI SIDEBAR TIDAK BOLEH BOCOR KE HALAMAN AUTH
+   ============================================================================
+
+   KELUHAN PEMILIK TOKO
+   --------------------
+   "di mobile atasnya pendaftaran kok bawahnya langsung portal"
+
+   Sidebar di ponsel menjadi laci yang tersembunyi dengan
+   `transform: translateX(-102%)`. Tapi transformasi TIDAK mengubah
+   `visibility` — teksnya masih dianggap terlihat oleh pembaca layar dan
+   oleh pemeriksa tata letak, dan di sebagian peramban sisa-sisanya masih
+   tergambar. Yang paling terlihat: "Partner Portal" (`.tv-brand-sub`)
+   muncul di ATAS halaman pendaftaran, padahal halaman itu belum login dan
+   sidebar-nya seharusnya tidak ada sama sekali.
+
+   Perbaikan: saat laci tertutup, sembunyikan sidebar sepenuhnya
+   (`visibility: hidden`) — bukan hanya digeser. Saat terbuka, kembalikan.
+   Juga sembunyikan seluruh laci selama pengguna belum masuk: tidak ada
+   gunanya dan hanya membingungkan.
+   ============================================================================ */
+@media (max-width: 1023.98px) {
+
+    /* Laci tertutup: benar-benar tidak terlihat, bukan hanya tergeser */
+    .rs-portal-page .tv-sidebar:not(.open):not(.is-open) {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .rs-portal-page .tv-sidebar.open,
+    .rs-portal-page .tv-sidebar.is-open {
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    /* Selama belum masuk, sidebar tidak ditampilkan sama sekali */
+    .rs-portal-page.pr-belum-masuk .tv-sidebar,
+    .rs-portal-page.pr-belum-masuk .tv-mobile-menu-button,
+    .rs-portal-page.pr-belum-masuk .tv-sidebar-scrim {
+        display: none;
+    }
+
+    /* Isi sidebar yang tersembunyi jangan ikut terbaca pembaca layar */
+    .rs-portal-page .tv-sidebar:not(.open):not(.is-open) * {
+        visibility: hidden;
+    }
+}
+
+/* ============================================================================
+   67. SELECT TERSEMBUNYI YANG MELUBER KE KANAN
+   ============================================================================
+
+   `select#regChannel` dipakai sebagai penyimpan nilai (bukan untuk dilihat):
+   disembunyikan dengan `position: absolute; width: 1px; height: 1px; clip`.
+   Tapi `left`/`top` tidak pernah diset, sehingga elemennya jatuh di posisi
+   statisnya — sekitar 55px di luar tepi kanan layar pada ponsel 390px.
+
+   Akibatnya: dokumen menjadi 445px pada layar 390px. Peramban lalu
+   memperlebar halaman dan SELURUH isi terlihat tidak penuh — sisa ruang di
+   kanan yang dikeluhkan pemilik toko berasal dari satu elemen 1px ini.
+
+   Perbaikan: tempelkan di sudut kiri-atas dan pastikan tidak ikut dihitung
+   tata letak.
+   ============================================================================ */
+.rs-portal-page .reg-hidden-select,
+.rs-portal-page select.reg-hidden-select {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    opacity: 0;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    pointer-events: none;
+}
+
+/* Wadah relatifnya jangan sampai meluber juga */
+.rs-portal-page .reg-select-wrap,
+.rs-portal-page .reg-field:has(> .reg-hidden-select) {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ============================================================================
+   68. TOMBOL TAMPILKAN/SEMBUNYIKAN PASSWORD DI DALAM KOLOM ISIAN
+   ============================================================================
+
+   MENGGANTIKAN SAKELAR GESER.
+
+   Sakelar geser adalah pola yang salah untuk menampilkan password:
+     · Sakelar = pengaturan ("fitur aktif"), reveal = perintah ("lakukan ini")
+     · Pembaca layar mengumumkannya "on/off" — membingungkan
+     · Label keadaan ("Tersembunyi") membuat pengguna harus membaca dulu
+       untuk tahu apa yang terjadi kalau ditekan
+
+   Yang benar (GOV.UK, WCAG 4.1.2/4.1.3): tombol teks yang menyebut TINDAKAN
+   berikutnya. Ikon mata sengaja tidak dipakai — ambigu dan tidak terbaca
+   pembaca layar.
+
+   Tombolnya berada DI DALAM kolom isian, di sisi kanan. Pola ini yang
+   dipakai bank dan marketplace besar: jangkauan jempol dekat, tidak
+   memakan ruang tambahan di luar kolom.
+   ============================================================================ */
+
+/* Wadah: kolom isian + tombol bertumpuk */
+.rs-portal-page .pw-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Kolom isian diberi ruang kanan supaya teksnya tidak tertutup tombol */
+.rs-portal-page .pw-wrap > input.form-control,
+.rs-portal-page .pw-wrap > input {
+    width: 100%;
+    padding-right: 96px;
+}
+
+/* Tombol: menempel di dalam kolom, sisi kanan */
+.rs-portal-page .pw-lihat {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 84px;
+    height: 34px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--pr-r-sm, 8px);
+    background: transparent;
+    color: var(--pr-accent-strong);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background var(--pr-fast, 120ms) var(--pr-ease, ease), color var(--pr-fast, 120ms) var(--pr-ease, ease);
+}
+
+.rs-portal-page .pw-lihat:hover {
+    background: var(--pr-accent-soft, rgba(56, 189, 248, 0.12));
+}
+
+.rs-portal-page .pw-lihat:active {
+    background: var(--pr-accent-soft-2, rgba(56, 189, 248, 0.2));
+}
+
+/* Keadaan terlihat: tombol diberi latar supaya bedanya jelas, bukan hanya
+   berubah warna teks — perubahan warna saja mudah terlewat. */
+.rs-portal-page .pw-lihat[aria-pressed="true"] {
+    background: var(--pr-accent-soft, rgba(56, 189, 248, 0.14));
+    color: var(--pr-accent-strong);
+}
+
+/* Fokus keyboard: harus terlihat jelas */
+.rs-portal-page .pw-lihat:focus-visible {
+    outline: 2px solid var(--pr-accent, #38bdf8);
+    outline-offset: 2px;
+}
+
+/* Sasaran sentuh: 34px tinggi di dalam kolom, tapi area kliknya dilebarkan
+   lewat padding semu supaya tetap nyaman dijempol tanpa merusak tata letak */
+@media (pointer: coarse) {
+    .rs-portal-page .pw-lihat {
+        min-width: 88px;
+        height: 38px;
+        right: 4px;
+    }
+
+    .rs-portal-page .pw-wrap > input.form-control,
+    .rs-portal-page .pw-wrap > input {
+        padding-right: 104px;
+    }
+}
+
+/* ── Teks hanya untuk pembaca layar ──
+   Dipakai untuk mengumumkan perubahan keadaan tanpa menambah teks di layar. */
+.rs-portal-page .pr-sr-only,
+.pr-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ============================================================================
+   69. SAKELAR GESER LAMA: DIMATIKAN
+   ============================================================================
+   Sudah tidak dipakai di HTML. Aturannya dibiarkan ada kalau-kalau masih
+   dipakai di tempat lain, tapi dikecilkan supaya tidak menarik perhatian
+   kalau sampai muncul.
+   ============================================================================ */
+.rs-portal-page .pr-switch {
+    display: none;
+}
+
+/* ============================================================================
+   70. FORM LOGIN: RAPI, TERATUR, PENUH LAYAR DI PONSEL
+   ============================================================================
+
+   Keluhan: "page loginnya masih amatiran"
+
+   Yang diperbaiki:
+     · jarak antar kolom konsisten (18px, bukan campur 12/14/16)
+     · label dan kolom isian rapat (6px), antar kelompok 18px
+     · tombol utama selebar kartu, tinggi 48px — mudah ditekan
+     · pesan galat punya gaya yang jelas, tidak hanya teks merah
+     · tautan "lupa password" di tengah dengan sasaran sentuh 44px
+     · di ponsel: kartu penuh layar, tanpa sisa ruang di kiri-kanan
+   ============================================================================ */
+
+/* ── Susunan form: jarak konsisten ── */
+.rs-portal-page #authPaneLogin form,
+.rs-portal-page #formResellerLogin {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.rs-portal-page #authPaneLogin .form-label,
+.rs-portal-page #formResellerLogin .form-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--pr-ink, #0f172a);
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rs-portal-page #authPaneLogin .form-control,
+.rs-portal-page #formResellerLogin .form-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--pr-line-2, #cbd5e1);
+    border-radius: var(--pr-r-md, 10px);
+    background: var(--pr-surface, #ffffff);
+    color: var(--pr-ink, #0f172a);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    transition: border-color var(--pr-fast, 120ms) var(--pr-ease, ease), box-shadow var(--pr-fast, 120ms) var(--pr-ease, ease);
+}
+
+.rs-portal-page #authPaneLogin .form-control:focus,
+.rs-portal-page #formResellerLogin .form-control:focus {
+    outline: none;
+    border-color: var(--pr-accent, #38bdf8);
+    box-shadow: 0 0 0 3px var(--pr-accent-soft, rgba(56, 189, 248, 0.18));
+}
+
+.rs-portal-page #authPaneLogin .form-control::placeholder,
+.rs-portal-page #formResellerLogin .form-control::placeholder {
+    color: var(--pr-muted-2, #94a3b8);
+}
+
+/* ── Pesan galat: kotak, bukan sekadar teks merah ── */
+.rs-portal-page .tv-auth-error-message:not(:empty) {
+    display: block;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #fda29b;
+    border-radius: var(--pr-r-md, 10px);
+    background: #fffbfa;
+    color: #b42318;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* ── Tombol utama: penuh, tinggi nyaman ── */
+.rs-portal-page #btnLoginSubmit,
+.rs-portal-page .tv-auth-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: var(--pr-r-md, 10px);
+    background: linear-gradient(180deg, #22d3ee 0%, #0891b2 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(8, 145, 178, 0.24);
+    transition: filter var(--pr-fast, 120ms) var(--pr-ease, ease), box-shadow var(--pr-fast, 120ms) var(--pr-ease, ease);
+}
+
+.rs-portal-page #btnLoginSubmit:hover,
+.rs-portal-page .tv-auth-primary:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 4px 16px rgba(8, 145, 178, 0.3);
+}
+
+.rs-portal-page #btnLoginSubmit:focus-visible,
+.rs-portal-page .tv-auth-primary:focus-visible {
+    outline: 2px solid #0e7490;
+    outline-offset: 2px;
+}
+
+.rs-portal-page #btnLoginSubmit svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── Tautan lupa password: di tengah, sasaran sentuh layak ── */
+.rs-portal-page .tv-portal-password-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    color: var(--pr-accent-strong, #0e7490);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.rs-portal-page .tv-portal-password-link:hover {
+    color: var(--pr-accent-strong, #0e7490);
+    text-decoration-thickness: 2px;
+}
+
+/* ── Kartu form: rapi, tidak ada elemen mepet tepi ── */
+.rs-portal-page .tv-guest-auth-wrap > *:first-child {
+    margin-top: 0;
+}
+
+.rs-portal-page .tv-guest-auth-wrap > *:last-child {
+    margin-bottom: 0;
+}
+
+.rs-portal-page .tv-auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 5px;
+    border: 1px solid var(--pr-line, #e2e8f0);
+    border-radius: var(--pr-r-lg, 14px);
+    background: var(--pr-surface-2, #f8fafc);
+    margin-bottom: 20px;
+}
+
+.rs-portal-page .tv-auth-tabs > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: var(--pr-r-md, 10px);
+    background: transparent;
+    color: var(--pr-muted, #64748b);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    transition: background var(--pr-fast, 120ms) var(--pr-ease, ease), color var(--pr-fast, 120ms) var(--pr-ease, ease);
+}
+
+.rs-portal-page .tv-auth-tabs > .active,
+.rs-portal-page .tv-auth-tabs > .is-active {
+    background: var(--pr-surface, #ffffff);
+    color: var(--pr-accent-strong, #0e7490);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+.rs-portal-page .tv-auth-tabs svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── Ponsel: form penuh layar ── */
+@media (max-width: 1023.98px) {
+    .rs-portal-page #authPaneLogin,
+    .rs-portal-page #authPaneRegister {
+        padding: 0;
+    }
+
+    .rs-portal-page #authPaneLogin .form-control,
+    .rs-portal-page #formResellerLogin .form-control {
+        min-height: 50px;
+        font-size: 1rem; /* 16px: mencegah iOS memperbesar halaman otomatis */
+    }
+}
+
+/* ============================================================================
+   71. JUDUL KARTU AUTH: JARAK YANG BENAR
+   ============================================================================ */
+.rs-portal-page .tv-auth-card-title {
+    margin: 0 0 4px;
+    color: var(--pr-ink, #0f172a);
+    font-size: 1.06rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.rs-portal-page .tv-auth-card-subtitle {
+    margin: 0 0 18px;
+    color: var(--pr-muted, #64748b);
+    font-size: 0.84rem;
+    line-height: 1.55;
+}

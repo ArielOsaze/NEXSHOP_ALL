@@ -25,23 +25,23 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-27">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-28">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261005-ui-27"></script>
-    <script defer src="/clean-url.js?v=20261005-ui-27"></script>
-    <script defer src="/cookie-consent.js?v=20261005-ui-27"></script>
-    <link rel="stylesheet" href="/style.css?v=20261005-ui-27">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-27">
+<script src="/theme-init.js?v=20261005-ui-28"></script>
+    <script defer src="/clean-url.js?v=20261005-ui-28"></script>
+    <script defer src="/cookie-consent.js?v=20261005-ui-28"></script>
+    <link rel="stylesheet" href="/style.css?v=20261005-ui-28">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-28">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-27">
-    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-27">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-27">
-    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261005-ui-27">
-<script src="/csp-display.js?v=20261005-ui-27"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-27"></script>
-<script defer src="/portal-reseller-ui.js?v=20261005-ui-27"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-28">
+    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-28">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-28">
+    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261005-ui-28">
+<script src="/csp-display.js?v=20261005-ui-28"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-28"></script>
+<script defer src="/portal-reseller-ui.js?v=20261005-ui-28"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -96,7 +96,13 @@
 
                     <div data-csp-style="se12e213489f747">
                         <label class="form-label" for="loginPassword">Password <span data-csp-style="sc0b89d302c9562">*</span></label>
-                        <input type="password" id="loginPassword" required autocomplete="current-password" class="form-control" placeholder="••••••••" aria-describedby="loginErrorMsg" data-csp-style="sf3d0ebe3e343fd">
+                        <div class="pw-wrap">
+                            <input type="password" id="loginPassword" required autocomplete="current-password" class="form-control" placeholder="••••••••" aria-describedby="loginErrorMsg" data-csp-style="sf3d0ebe3e343fd">
+                            <button type="button" class="pw-lihat" id="sakelarPasswordLogin" aria-pressed="false" aria-controls="loginPassword" aria-label="Tampilkan password">
+                                <span class="pw-lihat__teks">Tampilkan</span>
+                            </button>
+                        </div>
+                        <p class="pr-sr-only" role="status" aria-live="polite" id="statusPasswordLogin"></p>
                     </div>
 
                     <div id="resellerLoginTurnstile" class="auth-turnstile" hidden></div>
@@ -186,13 +192,11 @@
                                 <label class="form-label" for="regPassword">Password <span class="reg-wajib">*</span></label>
                                 <div class="pw-wrap">
                                     <input type="password" id="regPassword" required minlength="8" placeholder="Minimal 8 karakter" autocomplete="new-password" class="form-control"data-csp-style="s366a3e19b27d65">
-                                    <button type="button" class="pr-switch" id="sakelarPassword1" aria-pressed="false" aria-controls="regPassword" aria-label="Tampilkan password">
-                                        <span class="pr-switch__track">
-                                            <span class="pr-switch__thumb"></span>
-                                        </span>
-                                        <span class="pr-switch__teks">Tersembunyi</span>
+                                    <button type="button" class="pw-lihat" id="sakelarPassword1" aria-pressed="false" aria-controls="regPassword" aria-label="Tampilkan password">
+                                        <span class="pw-lihat__teks">Tampilkan</span>
                                     </button>
                                 </div>
+                                <p class="pr-sr-only" role="status" aria-live="polite" id="statusPassword1"></p>
                                 <div class="pw-strength" id="pwStrength" aria-live="polite">
                                     <span class="pw-strength-bar"><i></i></span>
                                     <span class="pw-strength-text" id="pwStrengthText">Minimal 8 karakter</span>
@@ -202,13 +206,11 @@
                                 <label class="form-label" for="regPassword2">Ulangi Password <span class="reg-wajib">*</span></label>
                                 <div class="pw-wrap">
                                     <input type="password" id="regPassword2" required minlength="8" placeholder="Ketik ulang password" autocomplete="new-password" class="form-control"data-csp-style="s366a3e19b27d65">
-                                    <button type="button" class="pr-switch" id="sakelarPassword2" aria-pressed="false" aria-controls="regPassword2" aria-label="Tampilkan password">
-                                        <span class="pr-switch__track">
-                                            <span class="pr-switch__thumb"></span>
-                                        </span>
-                                        <span class="pr-switch__teks">Tersembunyi</span>
+                                    <button type="button" class="pw-lihat" id="sakelarPassword2" aria-pressed="false" aria-controls="regPassword2" aria-label="Tampilkan ulangi password">
+                                        <span class="pw-lihat__teks">Tampilkan</span>
                                     </button>
                                 </div>
+                                <p class="pr-sr-only" role="status" aria-live="polite" id="statusPassword2"></p>
                                 <small class="reg-hint" id="pwMatchHint" aria-live="polite">Harus sama dengan password di atas.</small>
                             </div>
                         </div>
@@ -1333,17 +1335,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261005-ui-27"></script>
-    <script src="/auth-security.js?v=20261005-ui-27"></script>
+    <script src="/portal-password-reset.js?v=20261005-ui-28"></script>
+    <script src="/auth-security.js?v=20261005-ui-28"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261005-ui-27"></script>
+    <script src="/face-verification.js?v=20261005-ui-28"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261005-ui-27"></script>
+    <script src="/ktp-camera.js?v=20261005-ui-28"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -3104,29 +3106,75 @@
         })();
 
         /**
-         * SquishSwitch: tombol geser untuk menampilkan password.
-         * Menggantikan tombol "Lihat/Tutup" sebelumnya yang harus dibaca
-         * dulu baru jelas keadaannya. Sakelar menunjukkan keadaan tanpa
-         * perlu dibaca — posisinya sudah memberi tahu.
+         * TOMBOL "TAMPILKAN / SEMBUNYIKAN" PASSWORD
+         * =========================================
+         *
+         * MENGGANTIKAN SAKELAR GESER YANG SALAH POLA.
+         *
+         * Sakelar geser terlihat modern, tapi untuk menampilkan password itu
+         * pola yang keliru:
+         *
+         *   1. Sakelar berarti PENGATURAN ("fitur ini aktif"), sedangkan
+         *      menampilkan password adalah PERINTAH ("lakukan ini sekarang").
+         *   2. Pembaca layar mengumumkannya "on/off" — membingungkan. NVDA
+         *      pernah salah mengumumkannya sebagai kotak centang.
+         *   3. Label "Tersembunyi/Terlihat" menerangkan KEADAAN, bukan
+         *      tindakan. Pengguna harus membaca dulu untuk tahu apa yang akan
+         *      terjadi kalau ditekan.
+         *
+         * Yang dipakai sekarang mengikuti panduan GOV.UK dan WCAG 4.1.2/4.1.3:
+         *   - tombol sungguhan (<button type="button">), bukan ikon mati
+         *   - teks menyebut TINDAKAN berikutnya: "Tampilkan" / "Sembunyikan"
+         *   - aria-pressed menyatakan keadaan
+         *   - perubahan diumumkan lewat wilayah status aria-live
+         *   - fokus dikembalikan ke kolom isian supaya bisa lanjut mengetik
+         *   - password dikembalikan tersembunyi saat formulir dikirim
+         *
+         * Ikon mata sengaja TIDAK dipakai: ikon saja ambigu dan tidak terbaca
+         * pembaca layar. Teks lebih jelas untuk semua orang.
          */
         function pasangSakelarPassword() {
             const pasangan = [
-                { sakelar: "sakelarPassword1", input: "regPassword" },
-                { sakelar: "sakelarPassword2", input: "regPassword2" }
+                { sakelar: "sakelarPassword1", input: "regPassword", status: "statusPassword1", nama: "Password" },
+                { sakelar: "sakelarPassword2", input: "regPassword2", status: "statusPassword2", nama: "Ulangi password" },
+                { sakelar: "sakelarPasswordLogin", input: "loginPassword", status: "statusPasswordLogin", nama: "Password" }
             ];
-            pasangan.forEach(({ sakelar, input }) => {
+
+            pasangan.forEach(({ sakelar, input, status, nama }) => {
                 const el = document.getElementById(sakelar);
                 const inp = document.getElementById(input);
                 if (!el || !inp) return;
+
+                const teksEl = el.querySelector(".pw-lihat__teks");
+                const statusEl = document.getElementById(status);
+
+                function terapkan(terlihat) {
+                    inp.type = terlihat ? "text" : "password";
+                    el.setAttribute("aria-pressed", terlihat ? "true" : "false");
+                    // Teks menyebut tindakan BERIKUTNYA, bukan keadaan sekarang
+                    if (teksEl) teksEl.textContent = terlihat ? "Sembunyikan" : "Tampilkan";
+                    el.setAttribute("aria-label", (terlihat ? "Sembunyikan " : "Tampilkan ") + nama.toLowerCase());
+                    // Umumkan perubahan — TANPA menyebut isi passwordnya
+                    if (statusEl) {
+                        statusEl.textContent = terlihat
+                            ? nama + " sekarang terlihat di layar."
+                            : nama + " kembali tersembunyi.";
+                    }
+                }
+
                 el.addEventListener("click", () => {
-                    const terbuka = el.getAttribute("aria-pressed") === "true";
-                    const baru = !terbuka;
-                    el.setAttribute("aria-pressed", baru ? "true" : "false");
-                    inp.type = baru ? "text" : "password";
-                    const teks = el.querySelector(".pr-switch__teks");
-                    if (teks) teks.textContent = baru ? "Terlihat" : "Tersembunyi";
+                    const terlihat = inp.type === "password";
+                    terapkan(terlihat);
+                    // Kembalikan fokus ke kolom supaya pengguna bisa lanjut mengetik
                     inp.focus();
                 });
+
+                // Saat formulir dikirim, kembalikan ke tersembunyi supaya
+                // password tidak tertinggal terlihat di layar.
+                const form = inp.closest("form");
+                if (form) {
+                    form.addEventListener("submit", () => terapkan(false));
+                }
             });
         }
         pasangSakelarPassword();
