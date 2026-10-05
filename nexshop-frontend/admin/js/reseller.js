@@ -159,8 +159,14 @@ async function loadResellerApplications() {
 
         body.innerHTML = rows.map((a) => {
             const waHref = `https://wa.me/${String(a.whatsapp || "").replace(/\D/g, "")}`;
+            // Data KTP disimpan di cache lalu tombolnya hanya membawa KUNCI,
+            // bukan isi datanya. Kalau nama/NIK ditempel langsung ke atribut
+            // onclick, nama yang mengandung apostrof (mis. "O'Brien") akan
+            // memutus string-nya dan tombolnya berhenti bekerja.
+            const ktpKey = `app:${a.id}`;
+            simpanKtpKeCache(ktpKey, a.ktp_url, a.fullname, a.nik);
             const ktpBtn = a.ktp_url
-                ? `<button class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 mt-1" data-csp-onclick="showKtpModal('${escapeHtml(a.ktp_url)}', '${escapeHtml(a.fullname)}', '${escapeHtml(a.nik || '-')}')">
+                ? `<button class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 mt-1" data-csp-onclick="showKtpCached('${escapeHtml(ktpKey)}')">
                        <i class="bi bi-person-badge"></i> Lihat KTP
                    </button>`
                 : `<span class="text-muted small d-block mt-1"><i class="bi bi-x-circle me-1"></i>Tanpa KTP</span>`;
@@ -212,6 +218,26 @@ async function loadResellerApplications() {
 // Object URL blob yang sedang ditampilkan. Dilepas tiap modal dibuka ulang
 // / ditutup supaya foto KTP tidak menggantung di memori tab admin.
 let ktpObjectUrlAktif = null;
+
+// Peta kunci -> data dokumen. Dipakai supaya tombol "Lihat KTP" cukup
+// membawa kunci pendek, bukan path berkas + nama + NIK. Selain lebih rapi,
+// ini menghindari bug nama bernuansa apostrof (mis. "O'Brien") yang dulu
+// memutus string pada atribut onclick sehingga tombolnya mati.
+const ktpCache = new Map();
+
+function simpanKtpKeCache(key, ref, nama, nik) {
+    if (!key || !ref) return;
+    ktpCache.set(String(key), { ref, nama, nik });
+}
+
+function showKtpCached(key) {
+    const data = ktpCache.get(String(key));
+    if (!data) {
+        if (typeof showToast === "function") showToast("Data dokumen tidak ditemukan. Muat ulang panel.", "error");
+        return;
+    }
+    return showKtpModal(data.ref, data.nama, data.nik);
+}
 
 function lepasKtpObjectUrl() {
     if (ktpObjectUrlAktif) {
@@ -361,6 +387,7 @@ async function loadResellerList() {
                         <div>${escapeHtml(r.email || "-")}</div>
                         ${apiBadge}
                     </td>
+                    <td class="small">${kolomKontakKyc(r)}</td>
                     <td><select class="form-select form-select-sm" id="rsUserTier-${r.id}">${opsi || `<option value="silver">Silver</option>`}</select></td>
                     <td class="small text-muted">${rsTanggal(r.reseller_since)}</td>
                     <td><span class="badge ${dibekukan ? "bg-warning text-dark" : "bg-success"}">${dibekukan ? "Dibekukan" : "Aktif"}</span></td>
@@ -379,8 +406,46 @@ async function loadResellerList() {
         }).join("");
     } catch (err) {
         console.error("loadResellerList error:", err);
-        body.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-3"><i class="bi bi-exclamation-triangle me-1"></i> ${escapeHtml(err.message)}</td></tr>`;
+        body.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-3"><i class="bi bi-exclamation-triangle me-1"></i> ${escapeHtml(err.message)}</td></tr>`;
     }
+}
+
+/**
+ * Kolom "Kontak & KYC" pada daftar reseller terdaftar.
+ *
+ * Nomor WhatsApp, NIK, dan tombol foto KTP diambil dari pengajuan KYC
+ * pendaftar (lihat listResellers di backend). Sebelumnya data ini hanya
+ * ada di panel Pengajuan, dan panel itu defaultnya menyaring status
+ * "pending" — begitu pengajuan disetujui, barisnya hilang dan admin tidak
+ * punya cara cepat untuk melihat lagi identitas reseller yang sudah aktif.
+ */
+function kolomKontakKyc(r) {
+    const kyc = r.kyc;
+    if (!kyc || (!kyc.whatsapp && !kyc.nik && !kyc.ktp_url)) {
+        return `<span class="text-muted"><i class="bi bi-dash-circle me-1"></i>Data KYC tidak tersedia</span>`;
+    }
+
+    const waDigits = String(kyc.whatsapp || "").replace(/\D/g, "");
+    const wa = waDigits
+        ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noopener" class="text-decoration-none d-block">
+               <i class="bi bi-whatsapp text-success me-1"></i>${escapeHtml(kyc.whatsapp)}
+           </a>`
+        : `<span class="text-muted d-block"><i class="bi bi-whatsapp me-1"></i>WA tidak ada</span>`;
+
+    const nik = kyc.nik
+        ? `<div class="text-muted font-monospace small"><i class="bi bi-card-heading me-1"></i>${escapeHtml(kyc.nik)}</div>`
+        : "";
+
+    const ktpKey = `res:${r.id}`;
+    simpanKtpKeCache(ktpKey, kyc.ktp_url, kyc.fullname || r.fullname, kyc.nik);
+    const ktp = kyc.ktp_url
+        ? `<button class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 mt-1"
+                data-csp-onclick="showKtpCached('${escapeHtml(ktpKey)}')">
+               <i class="bi bi-person-badge"></i> Lihat KTP
+           </button>`
+        : `<div class="text-muted small mt-1"><i class="bi bi-x-circle me-1"></i>Tanpa KTP</div>`;
+
+    return wa + nik + ktp;
 }
 
 async function simpanTierReseller(id) {
@@ -438,6 +503,7 @@ window.loadResellerAll = loadResellerAll;
 window.loadResellerApplications = loadResellerApplications;
 window.loadResellerList = loadResellerList;
 window.showKtpModal = showKtpModal;
+window.showKtpCached = showKtpCached;
 window.simpanTier = simpanTier;
 window.putusanReseller = putusanReseller;
 window.simpanTierReseller = simpanTierReseller;

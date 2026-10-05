@@ -56,6 +56,59 @@ const {
 const BELUM_SETUP = "Fitur kemitraan NexShop saat ini sedang tidak tersedia. Silakan coba lagi nanti.";
 const FRONTEND_URL = (process.env.FRONTEND_URL || "").replace(/\/$/, "");
 
+/**
+ * Kabari pemohon reseller begitu pengajuannya diputuskan admin.
+ *
+ * Dipakai untuk dua jenis keputusan:
+ *  - DISETUJUI: pemohon diberi tahu tingkatan yang didapat, besaran diskon,
+ *    dan tautan Portal Reseller tempat dia mengambil API Key.
+ *  - DITOLAK: pemohon diberi tahu alasan penolakan (kalau admin mengisi
+ *    catatan) supaya dia bisa memperbaiki dan mengajukan ulang, bukan
+ *    menunggu tanpa kepastian.
+ *
+ * Tidak pernah melempar — pemanggil memakai .catch() dan keputusan admin
+ * sudah tersimpan sebelum fungsi ini dipanggil.
+ */
+async function kirimKabarKeputusanReseller({ whatsapp, fullname, approved, tier, adminNote, userId }) {
+    const nomor = String(whatsapp || "").trim();
+    if (!nomor) return { success: false, reason: "tanpa_nomor_wa" };
+
+    const nama = String(fullname || "Kak").trim();
+    const portal = FRONTEND_URL ? `${FRONTEND_URL}/portal-reseller` : "Portal Reseller NexShop";
+
+    let pesan;
+    if (approved) {
+        const namaTier = tier?.name || "Reseller";
+        const diskon = Number(tier?.discount_percent) || 0;
+        const diskonTeks = String(diskon).replace(".", ",");
+        pesan =
+            `Halo ${nama}! 🎉\n\n` +
+            `Selamat — pengajuan reseller kamu di NexShop sudah *DISETUJUI*.\n\n` +
+            `Tingkatan: *${namaTier}*\n` +
+            `Diskon harga: *${diskonTeks}%* (otomatis berlaku di semua produk)\n\n` +
+            `Berikutnya, buka Portal Reseller untuk mengambil *API Key* & *Secret Key* kamu:\n` +
+            `${portal}\n\n` +
+            `Di portal itu kamu juga bisa mengatur IP Whitelist, alamat Webhook, dan melihat daftar harga modal.\n\n` +
+            `Kalau ada yang belum jelas, balas pesan ini ya.`;
+    } else {
+        pesan =
+            `Halo ${nama},\n\n` +
+            `Terima kasih sudah mendaftar jadi reseller NexShop.\n\n` +
+            `Setelah ditinjau, pengajuan kamu *BELUM BISA KAMI SETUJUI* saat ini.` +
+            (adminNote ? `\n\nCatatan dari tim kami: ${adminNote}` : "") +
+            `\n\nKamu boleh memperbaiki data lalu mengajukan ulang kapan saja. ` +
+            `Kalau mau ditinjau ulang atau ada pertanyaan, balas pesan ini ya.`;
+    }
+
+    // Lewat jalur "security" supaya pengiriman keputusan ini tidak ikut
+    // terblokir toggle notifikasi transaksi — pemohon wajib tahu hasilnya.
+    const hasil = await sendUserSecurityWhatsApp(nomor, pesan);
+    if (!hasil?.success) {
+        console.log(`[reseller] kabar WA ke ${nomor} gagal:`, hasil?.reason || hasil?.error || "tidak diketahui");
+    }
+    return hasil;
+}
+
 async function requireResellerHumanVerification(req, res) {
     const { secretKey } = await getTurnstileConfig();
     if (!secretKey && !(await isTurnstileRequired())) return true;
@@ -1078,6 +1131,28 @@ exports.decideApplication = async (req, res) => {
                 : `❌ ${req.user.email} menolak pengajuan reseller ${app.fullname}`
         );
 
+        // ---------------------------------------------------------------
+        // KABARI PEMOHON LEWAT WHATSAPP
+        //
+        // Sebelumnya keputusan admin hanya tercatat di database dan muncul
+        // sebagai notifikasi internal ke admin sendiri — pemohon tidak
+        // pernah diberi tahu apa pun. Akibatnya banyak yang menunggu tanpa
+        // kepastian, atau mengira pengajuannya gagal karena tidak ada
+        // kabar. Sekarang mereka langsung dikabari begitu diputuskan.
+        //
+        // Dikirim SETELAH semua perubahan database selesai dan sengaja
+        // tidak di-await: kegagalan kirim WA tidak boleh membatalkan
+        // keputusan yang sudah tersimpan, dan admin tidak perlu menunggu.
+        // ---------------------------------------------------------------
+        kirimKabarKeputusanReseller({
+            whatsapp: app.whatsapp,
+            fullname: app.fullname,
+            approved: action === "approve",
+            tier,
+            adminNote,
+            userId: app.user_id
+        }).catch((waErr) => console.log("[reseller] kabar WA keputusan gagal:", waErr.message));
+
         res.json({
             message: action === "approve"
                 ? `${app.fullname} sekarang reseller resmi ${tier.name} (diskon ${tier.discount_percent}%)`
@@ -1106,8 +1181,9 @@ exports.listResellers = async (req, res) => {
             throw error;
         }
 
-        // Ambil info API Keys untuk daftar reseller
         const userIds = (data || []).map((u) => u.id);
+
+        // Ambil info API Keys untuk daftar reseller
         const apiKeyMap = new Map();
         if (userIds.length) {
             try {
@@ -1121,10 +1197,58 @@ exports.listResellers = async (req, res) => {
             }
         }
 
-        res.json((data || []).map((u) => ({
-            ...u,
-            api_info: apiKeyMap.get(String(u.id)) || null
-        })));
+        // ---------------------------------------------------------------
+        // Data KYC pendaftar ikut dibawa ke daftar reseller terdaftar.
+        //
+        // Sebelumnya data ini HANYA ada di daftar pengajuan, dan daftar itu
+        // defaultnya menyaring status "pending" — begitu pengajuan disetujui,
+        // barisnya hilang dari daftar dan admin kehilangan akses cepat ke
+        // nomor WhatsApp, NIK, dan foto KTP pendaftar. Untuk mengecek ulang
+        // identitas (mis. saat ada sengketa atau verifikasi ulang), admin
+        // harus mengubah filter dulu, dan itupun tidak terlihat dari panel
+        // reseller tempat admin benar-benar bekerja.
+        // ---------------------------------------------------------------
+        const kycMap = new Map();
+        if (userIds.length) {
+            try {
+                const { data: apps } = await supabase
+                    .from("reseller_applications")
+                    .select("user_id, fullname, whatsapp, nik, ktp_url, status, tier_code, reviewed_at, created_at")
+                    .in("user_id", userIds)
+                    .order("created_at", { ascending: false });
+                // Satu user bisa punya beberapa pengajuan (pernah ditolak lalu
+                // mengajukan lagi). Yang dipakai adalah pengajuan terbaru yang
+                // DISETUJUI — itu yang datanya cocok dengan status reseller aktif.
+                (apps || []).forEach((a) => {
+                    const key = String(a.user_id);
+                    if (kycMap.has(key) && a.status !== "approved") return;
+                    if (kycMap.has(key) && kycMap.get(key).status === "approved") return;
+                    kycMap.set(key, a);
+                });
+            } catch (kycErr) {
+                // Tabel pengajuan mungkin belum ada di deployment lama; daftar
+                // reseller tetap harus tampil tanpa data KYC.
+                console.log("[reseller] notice: data KYC tidak terbaca:", kycErr.message);
+            }
+        }
+
+        res.json((data || []).map((u) => {
+            const kyc = kycMap.get(String(u.id)) || null;
+            return {
+                ...u,
+                api_info: apiKeyMap.get(String(u.id)) || null,
+                kyc: kyc
+                    ? {
+                        fullname: kyc.fullname || null,
+                        whatsapp: kyc.whatsapp || null,
+                        nik: kyc.nik || null,
+                        ktp_url: kyc.ktp_url || null,
+                        status: kyc.status || null,
+                        reviewed_at: kyc.reviewed_at || null
+                    }
+                    : null
+            };
+        }));
     } catch (err) {
         console.error("listResellers:", err.message);
         res.status(500).json({ message: "Gagal memuat daftar reseller" });
