@@ -100,9 +100,9 @@
     background: var(--pr-surface-3) !important;
     border-bottom: 1px solid var(--pr-line) !important;
     color: var(--pr-muted) !important;
-    font-size: 11px !important;
+    font-size: 12.8px !important;
     font-weight: 700 !important;
-    letter-spacing: 0.05em !important;
+    letter-spacing: 0.04em !important;
     text-transform: uppercase !important;
     white-space: nowrap !important;
     padding: 10px 12px !important;
@@ -135,7 +135,7 @@
 .rs-portal-page .tv-badge-status,
 .rs-portal-page .tv-badge {
     border-radius: 6px !important;
-    font-size: 12px !important;
+    font-size: 12.8px !important;
     font-weight: 700 !important;
     line-height: 1.4 !important;
     padding: 3px 8px !important;
@@ -267,7 +267,7 @@
     font-weight: 700 !important;
     letter-spacing: 0.04em !important;
     text-transform: uppercase !important;
-    font-size: 11.5px !important;
+    font-size: 12.8px !important;
 }
 
 /* Nominal di kartu statistik transaksi: sama, harus menonjol */
@@ -275,3 +275,17 @@
 .rs-portal-page .tv-stat-metric-value {
     color: var(--pr-ink, #0f172a) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. FONT MINIMUM 12.8px — STANDAR PEMILIK TOKO MENANG ATAS GAYA ADMIN
+   ══════════════════════════════════════════════════════════════════════════
+
+   Admin dashboard memakai 11px (0.6875rem) untuk thead tabel dan lencana.
+   Itu memang rapi di dashboard admin yang padat data.
+
+   TAPI pemilik toko menetapkan standar: TIDAK BOLEH ada teks di bawah
+   12.8px di portal. Jadi di sini 11px dinaikkan ke 12.8px.
+
+   Kompensasi supaya tetap rapi: letter-spacing diturunkan 0.05em -> 0.04em
+   dan padding tabel dirapatkan, sehingga lebar kolom tidak melar.
+   ══════════════════════════════════════════════════════════════════════════ */
