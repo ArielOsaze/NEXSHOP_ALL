@@ -566,3 +566,82 @@
     color: #949494 !important;
     font-size: 12.8px !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. BERSIHKAN SEMUA WARNA INK GELAP WARISAN TEMA TERANG
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dengan MENGHITUNG KONTRAK WCAG SETIAP ELEMEN TEKS:
+   9 teks GAGAL ambang 4.5:1. Semuanya warna ink gelap yang dirancang untuk
+   latar TERANG, tapi tetap dipakai setelah latar jadi #0F0F0F:
+
+     KONTRAS   TEKS                                WARNA
+     1.07:1    "Harga modal, bukan harga jual"     rgb(15, 23, 42)  <- HITAM
+     1.07:1    "Siap disambung ke sistem kamu"     rgb(15, 23, 42)
+     1.07:1    "Saldo & transaksi terlihat jelas"  rgb(15, 23, 42)
+     1.07:1    "Akun portal terpisah."             rgb(15, 23, 42)
+     1.85:1    penjelasan portal terpisah          rgb(51, 65, 85)
+     4.03:1    "Diskon mitra otomatis..."          rgb(100, 116, 139)
+     4.03:1    "API key dan webhook..."            rgb(100, 116, 139)
+     4.03:1    "Pantau pemakaian, sisa saldo..."   rgb(100, 116, 139)
+     3.58:1    "Tampilkan"                         rgb(14, 116, 144)
+
+   Ini pelajaran penting: mengganti tema terang -> gelap TIDAK CUKUP dengan
+   mengganti latar. Setiap warna teks yang ditulis dengan nilai tetap
+   (bukan token) akan tetap gelap dan menjadi tidak terbaca.
+
+   Perbaikan: semua diarahkan ke token tema gelap.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Judul fitur di panel kiri (sebelumnya hitam 1.07:1) */
+.rs-portal-page:has(#sectionAuth:not([hidden])) strong,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature strong,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature b {
+    color: #F0F0F0 !important;
+}
+
+/* Keterangan fitur (sebelumnya 4.03:1) */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature p,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature small {
+    color: #B8B8B8 !important;   /* 8.9:1 */
+}
+
+/* Kotak info "Akun portal terpisah" (sebelumnya 1.07:1 / 1.85:1) */
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-note"] strong,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"] strong,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-note strong {
+    color: #4ECFB8 !important;   /* 9.1:1 di atas latar kotak */
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-note"] span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"] span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-note"] p {
+    color: #B8B8B8 !important;
+}
+
+/* Tangkap semua <strong> dan <b> di dalam #sectionAuth -- tema terang
+   mendefinisikannya sebagai ink gelap di banyak tempat. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth strong,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth b {
+    color: #F0F0F0 !important;
+}
+
+/* Span tanpa kelas yang masih memakai warna ink lama */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth > div span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth > div p {
+    color: #B8B8B8 !important;
+}
+
+/* Tombol "Tampilkan": cyan TERANG di latar gelap (sebelumnya 3.58:1) */
+.rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat__teks {
+    color: #7DD3E8 !important;   /* cyan terang, 8.6:1 di #292929 */
+}
+
+/* Judul utama panel kiri */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-side h2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-side"] h2 {
+    color: #F0F0F0 !important;
+}
