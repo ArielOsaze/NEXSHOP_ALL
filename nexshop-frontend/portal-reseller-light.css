@@ -434,3 +434,32 @@ html body.rs-portal-page #formResellerRegister .form-label,
 html.dark body.rs-portal-page #formResellerRegister .form-label {
     color: #334155 !important;
 }
+
+/* ── Ikon pemintal: animasi putar untuk SVG ── */
+.pr-spin {
+    animation: pr-spin 900ms linear infinite;
+    transform-origin: center;
+}
+
+@keyframes pr-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pr-spin { animation-duration: 2.4s; }
+}
+
+/* ── Ikon SVG di dalam tombol & tab: gaya garis seragam ── */
+.rs-portal-page .tv-auth-tabs svg,
+.rs-portal-page .tv-auth-primary svg,
+.rs-portal-page .tv-auth-secondary svg,
+.rs-portal-page .face-btn-cancel svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
