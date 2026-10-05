@@ -11,10 +11,20 @@
 .nexshop-cookie-banner {
     position: fixed;
     z-index: 100000;
-    left: 50%;
-    bottom: 18px;
-    transform: translateX(-50%);
-    width: min(620px, calc(100% - 28px));
+    /* JANGAN pakai `left:50% + transform:translateX(-50%)` di sini.
+       Transform pada elemen fixed mengubah containing block-nya, dan
+       banner pernah muncul di atas=1515px pada layar 844px sehingga
+       tombolnya terpotong di luar layar. left+right+margin auto tidak
+       mengubah containing block, jadi posisinya selalu benar. */
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    margin: 0 auto;
+    max-width: 620px;
+    width: auto;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     box-sizing: border-box;
     padding: 18px;
     border: 1px solid rgba(0, 194, 232, 0.28);
@@ -77,7 +87,25 @@
 }
 
 @media (max-width: 520px) {
-    .nexshop-cookie-banner { bottom: 10px; padding: 16px; }
-    .nexshop-cookie-actions { display: grid; grid-template-columns: 1fr; }
-    .nexshop-cookie-button { min-height: 40px; }
+    .nexshop-cookie-banner {
+        left: 10px;
+        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        padding: 16px;
+        border-radius: 16px;
+        max-height: calc(100vh - 20px);
+    }
+
+    .nexshop-cookie-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    /* Sasaran sentuh 44px supaya nyaman dijempol */
+    .nexshop-cookie-button {
+        min-height: 44px;
+        width: 100%;
+        justify-content: center;
+    }
 }

@@ -1581,3 +1581,38 @@
 .rs-portal-page [data-csp-style="sd0466aa33fa806"][hidden] {
     display: none !important;
 }
+
+/* ============================================================================
+   74. LABEL KOLOM: JANGAN HURUF KAPITAL SEMUA
+   ============================================================================
+   Label "EMAIL PORTAL RESELLER (HARUS BERBEDA DARI AKUN BELANJA)" memakai
+   huruf kapital semua, sehingga memakan DUA BARIS di ponsel dan sulit
+   dibaca cepat. Huruf kapital semua juga menurunkan keterbacaan karena
+   bentuk katanya jadi seragam (studi keterbacaan: teks kapital lebih
+   lambat dibaca 10-15%).
+
+   Label ditulis normal, tapi tetap ditebalkan supaya jelas mana label
+   dan mana isian.
+   ============================================================================ */
+.rs-portal-page #authPaneLogin .form-label,
+.rs-portal-page #formResellerLogin .form-label,
+.rs-portal-page #authPaneRegister .form-label,
+.rs-portal-page #formResellerRegister .form-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Label yang panjang: beri jarak baris supaya tidak terasa padat */
+@media (max-width: 1023.98px) {
+    .rs-portal-page #authPaneLogin .form-label,
+    .rs-portal-page #formResellerLogin .form-label,
+    .rs-portal-page #authPaneRegister .form-label,
+    .rs-portal-page #formResellerRegister .form-label {
+        font-size: 0.85rem;
+        line-height: 1.45;
+        margin-bottom: 7px;
+    }
+}
