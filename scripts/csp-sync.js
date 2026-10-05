@@ -5,25 +5,28 @@
  *
  * MASALAH YANG DISELESAIKAN
  * -------------------------
- * Nginx punya batas keras: satu parameter tidak boleh lebih dari ~4096
- * karakter. Directive `add_header Content-Security-Policy "..."` dihitung
- * sebagai SATU parameter.
+ * Ada TIGA jebakan yang membuat perbaikan CSP berulang kali gagal:
  *
- * CSP kita menyimpan hash setiap blok <script>/<style> inline. Setiap kali
- * halaman diubah, hash baru ditambahkan — tapi hash lama TIDAK PERNAH
- * dibuang. Akibatnya daftar itu tumbuh terus sampai menembus batas nginx,
- * dan gejalanya membingungkan:
+ * 1. BATAS NGINX. Nginx menolak parameter lebih dari ~4096 karakter, dan
+ *    directive add_header Content-Security-Policy "..." dihitung sebagai
+ *    SATU parameter. Kalau daftar hash tumbuh melewatinya:
+ *      nginx: [emerg] too long parameter, probably missing terminating """
+ *    Akibatnya CSP baru TIDAK BISA dipasang sama sekali.
  *
- *   nginx: [emerg] too long parameter, probably missing terminating """ ...
+ * 2. HASH BASI MENUMPUK. Setiap halaman diubah, hash baru ditambahkan tapi
+ *    yang lama tidak pernah dibuang. Daftar tumbuh sampai menembus batas,
+ *    sementara hash halaman yang sedang dipakai justru bisa hilang.
  *
- * Yang lebih berbahaya: kalau hash sebuah halaman tidak ada di CSP, blok
- * inline halaman itu DIBLOKIR peramban — halamannya rusak tanpa pesan yang
- * jelas di server.
+ * 3. AKHIR BARIS CRLF vs LF — ini yang paling berbahaya dan paling sulit
+ *    terlihat. Hash CSP dihitung dari byte mentah isi blok. Git di Windows
+ *    (core.autocrlf=true) menyimpan berkas lokal dengan CRLF, tapi server
+ *    Linux menyajikannya dengan LF. Blok yang sama menghasilkan hash
+ *    BERBEDA, jadi hash yang dihitung di Windows SELALU salah di server
+ *    dan blok inline tetap diblokir walaupun hash-nya "sudah ditambahkan".
  *
- * Script ini menghitung ulang daftar hash dari SELURUH halaman HTML:
- * yang dibuang hanya hash yang benar-benar tidak dipakai lagi, dan hash
- * yang hilang ditambahkan. Hasilnya selalu sepanjang yang diperlukan,
- * tidak lebih.
+ *    Karena itu script ini menormalkan akhir baris ke LF sebelum menghitung
+ *    — persis seperti yang disajikan server. Itu sebabnya perhitungannya
+ *    TIDAK memakai berkas lokal apa adanya.
  *
  * PEMAKAIAN
  * ---------
@@ -46,6 +49,22 @@ const CONF = path.join(AKAR, "nginx-nexshop.conf");
 const BATAS_NGINX = 4096;
 const MARGIN = 200;
 
+/**
+ * Baca berkas HTML dan normalkan akhir baris ke LF.
+ *
+ * WAJIB: hash CSP dihitung dari byte mentah. Git di Windows menyimpan CRLF
+ * sementara server Linux menyajikan LF, sehingga blok yang sama menghasilkan
+ * hash berbeda. Tanpa normalisasi ini, hash yang dihitung di Windows SELALU
+ * salah di server — blok inline tetap diblokir walaupun hash sudah ditambah.
+ */
+function bacaHtml(berkas) {
+    // Dipisah memakai kode karakter supaya baris-baru tidak pernah
+    // masuk ke dalam berkas ini dan merusak sintaksnya.
+    const CRLF = String.fromCharCode(13, 10);
+    const LF = String.fromCharCode(10);
+    return fs.readFileSync(berkas, "utf8").split(CRLF).join(LF);
+}
+
 function cariHtml(dir, keluar = []) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
         if (["node_modules", ".git", "vendor", "tmp"].includes(e.name)) continue;
@@ -58,7 +77,7 @@ function cariHtml(dir, keluar = []) {
 
 /** Hitung hash tiap blok <script>/<style> inline di sebuah berkas HTML. */
 function hashDariHalaman(berkas) {
-    const isi = fs.readFileSync(berkas, "utf8");
+    const isi = bacaHtml(berkas);
     const hasil = new Set();
     // Hanya blok TANPA atribut src/href — blok eksternal tidak butuh hash.
     const re = /<(script|style)(?![^>]*\ssrc=)(?![^>]*\shref=)[^>]*>([\s\S]*?)<\/\1>/gi;
@@ -108,7 +127,7 @@ function utama() {
     const gayaButuh = new Set();
     const skripButuh = new Set();
     for (const berkas of cariHtml(FRONTEND)) {
-        const isi = fs.readFileSync(berkas, "utf8");
+        const isi = bacaHtml(berkas);
         for (const jenis of ["script", "style"]) {
             const re = new RegExp("<" + jenis + "(?![^>]*\\ssrc=)[^>]*>([\\s\\S]*?)<\\/" + jenis + ">", "gi");
             let m;
