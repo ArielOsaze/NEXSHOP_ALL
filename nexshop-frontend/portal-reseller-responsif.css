@@ -2792,3 +2792,41 @@
         gap: 8px;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   95. SELEKTOR SALAH: .tv-pending-banner TIDAK di dalam .tv-console-view
+   ══════════════════════════════════════════════════════════════════════════
+
+   Perbaikan bagian 91 memakai selektor:
+       .rs-portal-page .tv-console-view [data-csp-style="sdefeae6db5822b"]
+
+   TAPI banner verifikasi TIDAK berada di dalam .tv-console-view. Rantai
+   sebenarnya (terukur):
+       #sectionDashboard > main.tv-console-main > .tv-pending-banner
+                                                      > div[s6253876a649a63]
+                                                        > div[sdefeae6db5822b]
+
+   Karena .tv-console-view tidak ada di rantai itu, selektornya TIDAK PERNAH
+   cocok, dan gridnya tetap 2 kolom 152px+152px -> tombolnya terjepit
+   (teks 163-171px vs ruang 132px) -> terpotong.
+
+   PELAJARAN: setelah menulis perbaikan CSS, VERIFIKASI selektornya benar-benar
+   cocok dengan `element.matches(selector)` di browser. Jangan asumsikan
+   struktur DOM-nya.
+
+   Perbaikan: hapus syarat .tv-console-view — banner ini memang di luar sana.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 767.98px) {
+
+    /* Selektor BENAR: tanpa .tv-console-view */
+    .rs-portal-page .tv-pending-banner [data-csp-style="sdefeae6db5822b"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    .rs-portal-page .tv-pending-banner [data-csp-style="sdefeae6db5822b"] > * {
+        width: 100%;
+        white-space: nowrap;
+        min-width: 0;
+    }
+}
