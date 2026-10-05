@@ -1953,15 +1953,12 @@
     white-space: normal;
 }
 
-/* Kartu keamanan tetap dua kolom (hemat ~130px tinggi) — yang salah
-   sebelumnya adalah `overflow-wrap: anywhere`, BUKAN lebar kolomnya.
-   Dengan `break-word` kalimatnya membungkus rapi dalam beberapa baris.
-   Di bawah 400px baru dilebarkan penuh karena kolomnya terlalu sempit. */
-@media (max-width: 400px) {
-    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
-        grid-column: 1 / -1;
-    }
-}
+/* Kartu keamanan TETAP dua kolom di semua ukuran ponsel.
+   Yang salah sebelumnya adalah `overflow-wrap: anywhere` — BUKAN lebar
+   kolomnya. Setelah diganti `break-word`, teks statusnya muat dalam SATU
+   baris (166px pada kartu 188px), jadi tidak perlu dilebarkan penuh.
+   Melebarkannya justru menambah ~130px tinggi dan mendorong isi utama
+   dashboard kembali ke bawah layar. */
 
 /* Ikon + teks keamanan: beri ruang supaya kalimatnya tidak terjepit */
 .rs-portal-page .tv-security-links {
