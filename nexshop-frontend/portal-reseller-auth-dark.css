@@ -957,3 +957,71 @@
     background: rgba(34, 211, 238, 0.12) !important;
     border-color: #22D3EE !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   23. TOMBOL "TAMPILKAN" DI HALAMAN LOGIN -- ID MENANG ATAS KELAS
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: tombol #sakelarPasswordLogin latarnya rgb(236, 254, 255)
+   (hampir PUTIH) meski aturanku bilang rgb(41, 41, 41).
+
+   AKAR: portal-reseller-auth.css:620 menulis
+       .rs-portal-page #sectionAuth #sakelarPasswordLogin { background-color: #ecfeff; }
+   Itu punya ID (#sakelarPasswordLogin) + 2 kelas + elemen = spesifisitas
+   (1,2,0). Aturanku memakai :has() + [id^=...] = (0,3,0). ID MENANG.
+
+   PELAJARAN (yang sama seperti bug brand sebelumnya): kalau aturan lawan
+   memakai ID, perbaikan berbasis KELAS tidak akan pernah menang.
+   Solusi: pakai ID yang sama + :has() + !important, ATAU tulis di berkas
+   yang dimuat LEBIH AKHIR dengan ID juga.
+
+   Di sini: sebut ID-nya langsung supaya spesifisitasnya setara.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPasswordLogin,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword1,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-wrap button.pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button.pw-lihat {
+    background-color: #292929 !important;
+    background-image: none !important;
+    border: 1px solid #3D3D3D !important;
+    border-radius: 6px !important;
+    color: #7DD3E8 !important;
+    -webkit-text-fill-color: #7DD3E8 !important;
+    height: 30px !important;
+    min-height: 0 !important;
+    width: auto !important;
+    padding: 0 10px !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    position: absolute !important;
+    right: 7px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPasswordLogin span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword1 span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword2 span {
+    color: #7DD3E8 !important;
+    -webkit-text-fill-color: #7DD3E8 !important;
+    font-size: 12.8px !important;
+    line-height: 1 !important;
+    position: static !important;
+    white-space: nowrap !important;
+}
+
+/* Tombol berlatar CYAN: teks WAJIB putih (sebut ID juga kalau ada) */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-submit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [id*="Masuk"][class*="btn"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth a[class*="konsol"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth a[class*="distributor"] {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
