@@ -3104,3 +3104,198 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
     .reg-step { padding: 8px 9px; font-size: 0.73rem; }
     .reg-step2-actions { flex-direction: column-reverse; }
 }
+
+/* ===========================================================
+   LENGKAPI FORM PENDAFTARAN — password, kartu cara jual, pesan salah
+   =========================================================== */
+
+/* Field yang membentang dua kolom (email, omzet). */
+.reg-span-2 { grid-column: 1 / -1; }
+.reg-mt { margin-top: 16px; }
+
+/* ── Password: pembungkus + tombol mata ── */
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 46px !important; }
+
+.pw-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #8a99b5;
+    cursor: pointer;
+    transition: color 160ms ease, background 160ms ease;
+}
+.pw-toggle:hover, .pw-toggle:focus-visible {
+    color: #67e8f9;
+    background: rgba(103, 232, 249, 0.1);
+    outline: none;
+}
+.pw-toggle:focus-visible { box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.45); }
+
+/* ── Kekuatan password ── */
+.pw-strength {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 7px;
+}
+.pw-strength-bar {
+    flex: 1;
+    height: 4px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+}
+.pw-strength-bar i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 100px;
+    background: #64748b;
+    transition: width 240ms ease, background 240ms ease;
+}
+.pw-strength-text { font-size: 0.72rem; color: #8a99b5; white-space: nowrap; }
+
+.pw-strength.is-lemah  .pw-strength-bar i { background: #f87171; }
+.pw-strength.is-cukup  .pw-strength-bar i { background: #fbbf24; }
+.pw-strength.is-kuat   .pw-strength-bar i { background: #4ade80; }
+.pw-strength.is-sangat .pw-strength-bar i { background: #22d3ee; }
+.pw-strength.is-lemah  .pw-strength-text { color: #fca5a5; }
+.pw-strength.is-cukup  .pw-strength-text { color: #fcd34d; }
+.pw-strength.is-kuat   .pw-strength-text,
+.pw-strength.is-sangat .pw-strength-text { color: #86efac; }
+
+/* ── Pesan kesalahan di bawah field ── */
+.reg-error-inline {
+    display: block;
+    margin-top: 6px;
+    color: #fca5a5;
+    font-size: 0.74rem;
+    font-weight: 500;
+}
+.reg-hint.is-salah { color: #fca5a5; }
+.reg-hint.is-ok { color: #86efac; }
+
+input.is-salah,
+select.is-salah,
+textarea.is-salah {
+    border-color: rgba(248, 113, 113, 0.75) !important;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.13) !important;
+}
+
+/* ── Kartu pilih cara jualan ── */
+.channel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.channel-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 14px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 12px;
+    background: rgba(148, 163, 184, 0.06);
+    color: #cbd5e1;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 170ms ease, background 170ms ease, transform 120ms ease;
+}
+.channel-card:hover {
+    border-color: rgba(103, 232, 249, 0.45);
+    background: rgba(103, 232, 249, 0.07);
+}
+.channel-card:active { transform: scale(0.985); }
+.channel-card:focus-visible {
+    outline: none;
+    border-color: #67e8f9;
+    box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.28);
+}
+
+.channel-ikon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(103, 232, 249, 0.12);
+    color: #67e8f9;
+    font-size: 0.95rem;
+    transition: background 170ms ease;
+}
+.channel-teks { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.channel-teks strong { font-size: 0.82rem; font-weight: 600; color: #e8eefc; }
+.channel-teks small { font-size: 0.71rem; color: #8a99b5; line-height: 1.35; }
+
+/* Tanda centang: hanya tampil pada kartu yang dipilih. */
+.channel-cek {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #22d3ee;
+    color: #04121c;
+    font-size: 0.6rem;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 170ms ease, transform 170ms ease;
+}
+
+.channel-card.is-aktif {
+    border-color: #22d3ee;
+    background: rgba(34, 211, 238, 0.13);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+}
+.channel-card.is-aktif .channel-ikon { background: rgba(34, 211, 238, 0.22); color: #a5f3fc; }
+.channel-card.is-aktif .channel-teks strong { color: #ffffff; }
+.channel-card.is-aktif .channel-cek { opacity: 1; transform: scale(1); }
+
+.channel-card.is-salah {
+    border-color: rgba(248, 113, 113, 0.7);
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
+}
+
+/* Select asli disembunyikan: nilainya tetap dipakai saat mengirim data,
+   tapi pendaftar memilih lewat kartu di atasnya. */
+.reg-hidden-select {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ── Rapikan grid form: beri jarak antar baris yang konsisten ── */
+.rs-portal-page #formResellerRegister .tv-register-grid { gap: 14px 16px; }
+.rs-portal-page #formResellerRegister .reg-group { padding: 18px 18px 20px; }
+.rs-portal-page #formResellerRegister .reg-group-title { margin-bottom: 14px; }
+.rs-portal-page #formResellerRegister .form-label { margin-bottom: 7px; }
+
+@media (max-width: 560px) {
+    .channel-grid { grid-template-columns: 1fr; }
+    .channel-card { padding: 12px; }
+    .rs-portal-page #formResellerRegister .reg-group { padding: 16px 14px 18px; }
+}

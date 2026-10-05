@@ -589,6 +589,12 @@ if (typeof window.hambilKtp === "function") window.hambilKtp(event);
 },
 "hbatalKtpCam": function(event) {
 if (typeof window.hbatalKtpCam === "function") window.hbatalKtpCam(event);
+},
+"htogglePassword": function(event) {
+if (typeof window.htogglePassword === "function") window.htogglePassword(event);
+},
+"hpilihChannel": function(event) {
+if (typeof window.hpilihChannel === "function") window.hpilihChannel(event);
 }
   };
   function decodeQuoted(token) {

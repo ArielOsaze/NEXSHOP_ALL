@@ -1352,7 +1352,7 @@
         }
     </style>
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
-<link rel="stylesheet" href="/portal-reseller.css?v=20261005-wajib-cam-1">
+<link rel="stylesheet" href="/portal-reseller.css?v=20261005-form-lengkap-1">
 <script defer src="/csp-legacy-handlers.js?v=20260909-portal-qris-selection-1"></script>
 <script defer src="/portal-reseller-ui.js?v=20260903-portal-mobile-nav-3"></script>
 </head>
@@ -1488,14 +1488,35 @@
                             <span class="reg-group-hint">Untuk masuk ke portal setelah disetujui</span>
                         </legend>
                         <div class="tv-register-grid">
-                            <div>
+                            <div class="reg-span-2">
                                 <label class="form-label" for="regEmail">Email <span class="reg-wajib">*</span></label>
-                                <input type="email" id="regEmail" required placeholder="mitra@domain.com" data-csp-style="s366a3e19b27d65">
+                                <input type="email" id="regEmail" required placeholder="mitra@domain.com" autocomplete="email" data-csp-style="s366a3e19b27d65">
                                 <small class="reg-hint">Boleh berbeda dari email akun belanja kamu.</small>
                             </div>
+                        </div>
+                        <div class="tv-register-grid">
                             <div>
                                 <label class="form-label" for="regPassword">Password <span class="reg-wajib">*</span></label>
-                                <input type="password" id="regPassword" required minlength="8" placeholder="Minimal 8 karakter" data-csp-style="s366a3e19b27d65">
+                                <div class="pw-wrap">
+                                    <input type="password" id="regPassword" required minlength="8" placeholder="Minimal 8 karakter" autocomplete="new-password" data-csp-style="s366a3e19b27d65">
+                                    <button type="button" class="pw-toggle" data-csp-onclick="htogglePassword" data-pw="regPassword" aria-label="Tampilkan password" tabindex="0">
+                                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <div class="pw-strength" id="pwStrength" aria-live="polite">
+                                    <span class="pw-strength-bar"><i></i></span>
+                                    <span class="pw-strength-text" id="pwStrengthText">Minimal 8 karakter</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label" for="regPassword2">Ulangi Password <span class="reg-wajib">*</span></label>
+                                <div class="pw-wrap">
+                                    <input type="password" id="regPassword2" required minlength="8" placeholder="Ketik ulang password" autocomplete="new-password" data-csp-style="s366a3e19b27d65">
+                                    <button type="button" class="pw-toggle" data-csp-onclick="htogglePassword" data-pw="regPassword2" aria-label="Tampilkan password" tabindex="0">
+                                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <small class="reg-hint" id="pwMatchHint" aria-live="polite">Harus sama dengan password di atas.</small>
                             </div>
                         </div>
                     </fieldset>
@@ -1533,18 +1554,60 @@
                             Gambaran Usaha
                             <span class="reg-group-hint">Membantu kami menyesuaikan layanan</span>
                         </legend>
-                        <div class="tv-register-grid">
-                            <div>
-                                <label class="form-label" for="regChannel">Cara Jualan</label>
-                                <select id="regChannel" data-csp-style="s562c5b18e8fe04">
-                                    <option value="Website Sendiri (API/Integrasi)">Website sendiri (pakai API)</option>
-                                    <option value="WhatsApp / Bot Otomatis">WhatsApp / bot otomatis</option>
-                                    <option value="Konter Fisik / Toko Offline">Konter / toko offline</option>
-                                    <option value="Marketplace (Shopee/Tokopedia)">Marketplace (Shopee/Tokopedia)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="form-label" for="regMonthly">Perkiraan Omzet / Bulan</label>
+
+                        <!-- Cara jualan dipilih lewat kartu, bukan dropdown.
+                             Dropdown menyembunyikan pilihan sampai diklik, jadi
+                             pendaftar sering membiarkan nilai bawaan tanpa
+                             membaca. Kartu memperlihatkan semuanya sekaligus. -->
+                        <label class="form-label" id="labelChannel">Cara Jualan <span class="reg-wajib">*</span></label>
+                        <div class="channel-grid" role="radiogroup" aria-labelledby="labelChannel" id="channelGrid">
+                            <button type="button" class="channel-card" role="radio" aria-checked="false" data-value="Website Sendiri (API/Integrasi)" data-csp-onclick="hpilihChannel">
+                                <span class="channel-ikon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                                <span class="channel-teks">
+                                    <strong>Website sendiri</strong>
+                                    <small>Pakai API / integrasi</small>
+                                </span>
+                                <span class="channel-cek"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            </button>
+                            <button type="button" class="channel-card" role="radio" aria-checked="false" data-value="WhatsApp / Bot Otomatis" data-csp-onclick="hpilihChannel">
+                                <span class="channel-ikon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+                                <span class="channel-teks">
+                                    <strong>WhatsApp / bot</strong>
+                                    <small>Jualan lewat chat otomatis</small>
+                                </span>
+                                <span class="channel-cek"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            </button>
+                            <button type="button" class="channel-card" role="radio" aria-checked="false" data-value="Konter Fisik / Toko Offline" data-csp-onclick="hpilihChannel">
+                                <span class="channel-ikon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                                <span class="channel-teks">
+                                    <strong>Konter / toko</strong>
+                                    <small>Usaha offline</small>
+                                </span>
+                                <span class="channel-cek"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            </button>
+                            <button type="button" class="channel-card" role="radio" aria-checked="false" data-value="Marketplace (Shopee/Tokopedia)" data-csp-onclick="hpilihChannel">
+                                <span class="channel-ikon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
+                                <span class="channel-teks">
+                                    <strong>Marketplace</strong>
+                                    <small>Shopee / Tokopedia</small>
+                                </span>
+                                <span class="channel-cek"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                            </button>
+                        </div>
+                        <!-- Nilai sesungguhnya yang dibaca saat submit. Tetap
+                             memakai <select> tersembunyi supaya kode pengiriman
+                             data yang sudah ada tidak perlu diubah. -->
+                        <select id="regChannel" class="reg-hidden-select" tabindex="-1" aria-hidden="true">
+                            <option value="Website Sendiri (API/Integrasi)" selected>Website sendiri (pakai API)</option>
+                            <option value="WhatsApp / Bot Otomatis">WhatsApp / bot otomatis</option>
+                            <option value="Konter Fisik / Toko Offline">Konter / toko offline</option>
+                            <option value="Marketplace (Shopee/Tokopedia)">Marketplace (Shopee/Tokopedia)</option>
+                        </select>
+                        <small class="reg-error-inline" id="channelError" hidden>Pilih salah satu cara jualan dulu.</small>
+
+                        <div class="tv-register-grid reg-mt">
+                            <div class="reg-span-2">
+                                <label class="form-label" for="regMonthly">Perkiraan Omzet / Bulan <span class="reg-opsional">opsional</span></label>
                                 <select id="regMonthly" data-csp-style="s562c5b18e8fe04">
                                     <option value="Rp 5 - 20 Juta / Bulan">Rp 5 - 20 juta</option>
                                     <option value="Rp 20 - 50 Juta / Bulan">Rp 20 - 50 juta</option>
@@ -3969,10 +4032,11 @@
         // ===========================================================
         // NAVIGASI DUA LANGKAH
         //
-        // Form dipecah supaya pendaftar tidak langsung dihadapkan pada 11
-        // field. Langkah 1 diisi dulu; kalau ada yang kosong atau tidak
-        // valid, perpindahan ditahan dan kesalahannya ditunjukkan di field
-        // yang bersangkutan — bukan pesan umum di atas form.
+        // PENTING: tidak memakai reportValidity(). Di iOS Safari, fungsi itu
+        // sering TIDAK menampilkan apa pun — tombolnya terasa mati total
+        // tanpa keterangan, persis keluhan yang dilaporkan. Di sini pesan
+        // kesalahan ditulis sendiri ke elemen di bawah field, jadi selalu
+        // terlihat di peramban apa pun.
         // ===========================================================
         function tampilkanLangkah(nomor) {
             const s1 = document.getElementById("regStep1");
@@ -3987,25 +4051,106 @@
                 el.classList.toggle("is-done", n < nomor);
             });
 
-            const kotak = document.getElementById("tvAuthCard") || document.querySelector(".tv-guest-auth-wrap");
-            if (kotak) kotak.scrollIntoView({ behavior: "smooth", block: "start" });
+            // Gulir ke atas form, bukan ke seluruh kartu: kartu itu berisi
+            // juga panel login sehingga posisinya bisa melompat jauh.
+            const panel = nomor === 1 ? s1 : s2;
+            if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function pesanField(id, pesan) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const kotak = el.closest("div") || el.parentElement;
+            let pesanEl = kotak ? kotak.querySelector(".reg-error-inline") : null;
+            if (!pesanEl && kotak) {
+                pesanEl = document.createElement("small");
+                pesanEl.className = "reg-error-inline";
+                kotak.appendChild(pesanEl);
+            }
+            if (pesanEl) {
+                if (pesan) { pesanEl.textContent = pesan; pesanEl.hidden = false; }
+                else { pesanEl.textContent = ""; pesanEl.hidden = true; }
+            }
+            el.classList.toggle("is-salah", !!pesan);
+            el.setAttribute("aria-invalid", pesan ? "true" : "false");
+        }
+
+        function bersihkanPesan() {
+            document.querySelectorAll("#regStep1 .reg-error-inline").forEach((e) => { e.hidden = true; e.textContent = ""; });
+            document.querySelectorAll("#regStep1 input, #regStep1 select").forEach((e) => { e.classList.remove("is-salah"); e.removeAttribute("aria-invalid"); });
+            const channelError = document.getElementById("channelError");
+            if (channelError) channelError.hidden = true;
+            document.querySelectorAll(".channel-card").forEach((c) => c.classList.remove("is-salah"));
+        }
+
+        /**
+         * Periksa isian langkah 1 dan kembalikan daftar kesalahan.
+         * Dipisah dari lanjutStep2 supaya bisa diuji tanpa mengubah tampilan.
+         */
+        function periksaStep1() {
+            const salah = [];
+            const nilai = (id) => (document.getElementById(id) || {}).value || "";
+
+            const email = nilai("regEmail").trim();
+            if (!email) salah.push(["regEmail", "Email belum diisi."]);
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) salah.push(["regEmail", "Format email belum benar. Contoh: nama@domain.com"]);
+
+            const pw = nilai("regPassword");
+            if (!pw) salah.push(["regPassword", "Password belum diisi."]);
+            else if (pw.length < 8) salah.push(["regPassword", "Password minimal 8 karakter (sekarang " + pw.length + ")."]);
+
+            const pw2 = nilai("regPassword2");
+            if (!pw2) salah.push(["regPassword2", "Ulangi password belum diisi."]);
+            else if (pw !== pw2) salah.push(["regPassword2", "Password dan ulanginya belum sama."]);
+
+            const nama = nilai("regFullname").trim();
+            if (!nama) salah.push(["regFullname", "Nama lengkap belum diisi."]);
+            else if (nama.length < 3) salah.push(["regFullname", "Nama terlalu pendek — tulis sesuai KTP."]);
+
+            const wa = nilai("regWhatsapp").replace(/[\s\-().+]/g, "");
+            if (!wa) salah.push(["regWhatsapp", "Nomor WhatsApp belum diisi."]);
+            else if (!/^(0|62)\d{8,13}$/.test(wa)) salah.push(["regWhatsapp", "Nomor WhatsApp belum benar. Contoh: 081234567890"]);
+
+            const nik = nilai("regNik").replace(/\s/g, "");
+            if (!nik) salah.push(["regNik", "NIK belum diisi."]);
+            else if (!/^\d{16}$/.test(nik)) salah.push(["regNik", "NIK harus 16 angka (sekarang " + nik.length + ")."]);
+
+            const channel = document.getElementById("regChannel");
+            if (!channel || !channel.value) salah.push(["regChannel", "Pilih salah satu cara jualan dulu."]);
+
+            return salah;
         }
 
         function lanjutStep2() {
             const errEl = document.getElementById("regErrorMsg");
             errEl.style.display = "none";
+            bersihkanPesan();
 
-            // Validasi memakai aturan bawaan peramban supaya pesannya
-            // konsisten dengan yang sudah dikenal pendaftar.
-            const fields = ["regEmail", "regPassword", "regFullname", "regWhatsapp", "regNik"];
-            for (const id of fields) {
-                const el = document.getElementById(id);
-                if (el && !el.checkValidity()) {
-                    el.reportValidity();
-                    el.focus();
-                    return;
-                }
+            const salah = periksaStep1();
+            if (salah.length) {
+                // Tandai SEMUA yang salah, bukan hanya yang pertama — supaya
+                // pendaftar tidak memperbaiki satu per satu lalu ditolak lagi.
+                salah.forEach(([id, pesan]) => {
+                    if (id === "regChannel") {
+                        const kotak = document.getElementById("channelError");
+                        if (kotak) { kotak.textContent = pesan; kotak.hidden = false; }
+                        document.querySelectorAll(".channel-card").forEach((c) => c.classList.add("is-salah"));
+                    } else {
+                        pesanField(id, pesan);
+                    }
+                });
+
+                errEl.textContent = salah.length === 1
+                    ? "Ada 1 isian yang perlu diperbaiki sebelum lanjut."
+                    : `Ada ${salah.length} isian yang perlu diperbaiki sebelum lanjut.`;
+                errEl.style.display = "block";
+                errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+
+                const pertama = document.getElementById(salah[0][0]);
+                if (pertama && typeof pertama.focus === "function") pertama.focus();
+                return;
             }
+
             tampilkanLangkah(2);
         }
 
@@ -4016,12 +4161,128 @@
         window.hlanjutStep2 = () => { lanjutStep2(); };
         window.hkembaliStep1 = () => { kembaliStep1(); };
 
+        // ── Tampilkan / sembunyikan password ──
+        function togglePassword(tombol) {
+            const id = tombol.getAttribute("data-pw");
+            const input = document.getElementById(id);
+            if (!input) return;
+            const tampil = input.type === "password";
+            input.type = tampil ? "text" : "password";
+            tombol.setAttribute("aria-label", tampil ? "Sembunyikan password" : "Tampilkan password");
+            const ikon = tombol.querySelector("i");
+            if (ikon) {
+                ikon.classList.toggle("fa-eye", !tampil);
+                ikon.classList.toggle("fa-eye-slash", tampil);
+            }
+            input.focus();
+        }
+        window.htogglePassword = (ev) => { togglePassword(ev.currentTarget || ev.target.closest(".pw-toggle")); };
+
+        // ── Kekuatan password & kecocokan ulangi password ──
+        function nilaiKekuatan(pw) {
+            if (!pw) return { skor: 0, teks: "Minimal 8 karakter", kelas: "" };
+            let skor = 0;
+            if (pw.length >= 8) skor++;
+            if (pw.length >= 12) skor++;
+            if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) skor++;
+            if (/\d/.test(pw)) skor++;
+            if (/[^A-Za-z0-9]/.test(pw)) skor++;
+            if (skor <= 1) return { skor: 1, teks: "Lemah — tambah panjang & variasinya", kelas: "is-lemah" };
+            if (skor === 2) return { skor: 2, teks: "Cukup", kelas: "is-cukup" };
+            if (skor === 3) return { skor: 3, teks: "Kuat", kelas: "is-kuat" };
+            return { skor: 4, teks: "Sangat kuat", kelas: "is-sangat" };
+        }
+
+        function perbaruiKekuatan() {
+            const pw = (document.getElementById("regPassword") || {}).value || "";
+            const k = nilaiKekuatan(pw);
+            const wadah = document.getElementById("pwStrength");
+            const teks = document.getElementById("pwStrengthText");
+            if (wadah) {
+                wadah.className = "pw-strength " + (pw ? k.kelas : "");
+                const isi = wadah.querySelector(".pw-strength-bar i");
+                if (isi) isi.style.width = (pw ? (k.skor / 4) * 100 : 0) + "%";
+            }
+            if (teks) teks.textContent = k.teks;
+        }
+
+        function perbaruiKecocokan() {
+            const a = (document.getElementById("regPassword") || {}).value || "";
+            const b = (document.getElementById("regPassword2") || {}).value || "";
+            const hint = document.getElementById("pwMatchHint");
+            if (!hint) return;
+            if (!b) {
+                hint.textContent = "Harus sama dengan password di atas.";
+                hint.className = "reg-hint";
+                pesanField("regPassword2", "");
+                return;
+            }
+            if (a === b) {
+                hint.textContent = "Password sudah sama.";
+                hint.className = "reg-hint is-ok";
+                pesanField("regPassword2", "");
+            } else {
+                hint.textContent = "Belum sama dengan password di atas.";
+                hint.className = "reg-hint is-salah";
+            }
+        }
+
+        (function pasangPemantauPassword() {
+            const a = document.getElementById("regPassword");
+            const b = document.getElementById("regPassword2");
+            if (a) a.addEventListener("input", () => { perbaruiKekuatan(); perbaruiKecocokan(); pesanField("regPassword", ""); });
+            if (b) b.addEventListener("input", () => { perbaruiKecocokan(); pesanField("regPassword2", ""); });
+            // Hapus tanda salah begitu pendaftar memperbaiki isian, supaya
+            // tanda merah tidak tertinggal di field yang sudah benar.
+            ["regEmail", "regFullname", "regWhatsapp", "regNik"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener("input", () => pesanField(id, ""));
+            });
+        })();
+
+        // ── Pilih cara jualan (kartu) ──
+        function pilihChannel(kartu) {
+            const nilai = kartu.getAttribute("data-value");
+            const select = document.getElementById("regChannel");
+            if (select) select.value = nilai;
+
+            document.querySelectorAll(".channel-card").forEach((c) => {
+                const aktif = c === kartu;
+                c.classList.toggle("is-aktif", aktif);
+                c.setAttribute("aria-checked", aktif ? "true" : "false");
+                c.classList.remove("is-salah");
+            });
+
+            const err = document.getElementById("channelError");
+            if (err) err.hidden = true;
+        }
+        window.hpilihChannel = (ev) => { pilihChannel(ev.currentTarget || ev.target.closest(".channel-card")); };
+
         // ── Submit Register ──
         document.getElementById("formResellerRegister").addEventListener("submit", async (e) => {
             e.preventDefault();
             const errEl = document.getElementById("regErrorMsg");
             const btn = document.getElementById("btnRegisterSubmit");
             errEl.style.display = "none";
+
+            // Periksa ulang isian langkah 1: pendaftar bisa kembali ke langkah 1
+            // lalu mengosongkan field setelah lolos validasi pertama.
+            const salahStep1 = periksaStep1();
+            if (salahStep1.length) {
+                tampilkanLangkah(1);
+                bersihkanPesan();
+                salahStep1.forEach(([id, pesan]) => {
+                    if (id === "regChannel") {
+                        const kotak = document.getElementById("channelError");
+                        if (kotak) { kotak.textContent = pesan; kotak.hidden = false; }
+                    } else {
+                        pesanField(id, pesan);
+                    }
+                });
+                errEl.textContent = "Ada isian di langkah 1 yang perlu diperbaiki.";
+                errEl.style.display = "block";
+                return;
+            }
 
             const file = ktpFileHasil;
             if (!file) {
