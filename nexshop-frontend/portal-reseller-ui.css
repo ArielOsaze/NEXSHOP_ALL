@@ -76,6 +76,19 @@
     --pr-ok-soft: #d1fae5;
     --pr-warn: #d97706;
     --pr-warn-line: #fcd34d;   /* garis tepi kuning muda (dipakai banner peringatan) */
+
+    /* ── SELARASKAN RADIUS GLOBAL KE TOKEN PORTAL ──────────────────────────
+       TERUKUR: 7 <input> + 2 <button> di dashboard punya radius 10px,
+       padahal token portal tidak punya 10px (8/12/16/22/999).
+
+       Akar: style.css:5306  input, textarea, select { border-radius: var(--radius-sm) }
+             style.css:92    --radius-sm: 10px
+
+       Override DI SINI (bukan di style.css) supaya:
+         - halaman portal seragam 12px
+         - halaman lain (landing, marketplace) TIDAK terpengaruh
+       ──────────────────────────────────────────────────────────────────── */
+    --radius-sm: 12px;
     --pr-warn-soft: #fef3c7;
     --pr-danger: #dc2626;
     --pr-danger-soft: #fee2e2;

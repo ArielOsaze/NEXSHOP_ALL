@@ -845,3 +845,19 @@
 .rs-portal-page .tv-console-view svg[width="14"] {
     stroke-width: 2;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   20. SAMAKAN RADIUS KE TOKEN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: .tv-pending-badge-icon memakai border-radius: 50%.
+   Bentuknya lingkaran (22x22) jadi SECARA VISUAL sama dengan 999px, tapi
+   50% bukan token — dan audit tidak bisa membedakan mana 50% yang memang
+   lingkaran sah vs mana yang keliru.
+
+   Pakai 999px supaya seragam dengan 54 elemen lain yang juga lingkaran.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-pending-badge-icon {
+    border-radius: 999px !important;
+}
