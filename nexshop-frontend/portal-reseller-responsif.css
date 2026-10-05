@@ -1621,3 +1621,129 @@
         margin-bottom: 7px;
     }
 }
+
+/* ============================================================================
+   75. DASHBOARD PONSEL: KONTEN INTI HARUS TERLIHAT TANPA MENGGULIR
+   ============================================================================
+
+   KELUHAN PEMILIK TOKO
+   --------------------
+   "dashboard masih berantakan masa harus discroll dlu"
+
+   TERUKUR di 390x844: bagian utama (.tv-main-grid-row) baru mulai di
+   atas=1015px — di BAWAH layar. Jadi pengguna harus menggulir dulu untuk
+   melihat grafik dan statistik, padahal itu isi dashboard yang utama.
+
+   Penyebabnya tiga hal bertumpuk:
+     1. Tiga kartu widget atas bertumpuk satu kolom = 459px
+     2. Kartu statistik transaksi 4 kolom jadi satu kolom = 209px
+     3. Kontrol grafik (tanggal + tombol) 85px
+
+   PERBAIKAN: yang penting dilihat lebih dulu, yang bisa dipadatkan
+   dipadatkan — tanpa menghilangkan apa pun.
+   ============================================================================ */
+@media (max-width: 1023.98px) {
+
+    /* ── Kartu widget atas: dua kolom supaya tidak menelan satu layar ──
+       Tiga kartu bertumpuk = 459px. Dengan dua kolom jadi ~270px. */
+    .rs-portal-page .tv-top-widgets-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rs-portal-page .tv-top-widgets-grid > * + * {
+        margin-top: 0;
+    }
+
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget {
+        min-height: 0;
+        padding: 14px;
+    }
+
+    /* Kartu pertama (profil mitra) dilebarkan penuh — isinya paling banyak
+       dan paling sering dibaca. Dua kartu lain berdampingan di bawahnya. */
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:first-child {
+        grid-column: 1 / -1;
+    }
+
+    /* Kartu profil: rapatkan supaya tidak setinggi sebelumnya (135px) */
+    .rs-portal-page .tv-widget-user-wrap {
+        gap: 10px;
+    }
+
+    .rs-portal-page .tv-widget-user-meta {
+        min-width: 0;
+    }
+
+    /* ── Statistik transaksi: 4 kolom kecil, bukan satu kolom bertumpuk ──
+       Sebelumnya 209px untuk 4 kartu. Dengan 2 kolom jadi ~120px. */
+    .rs-portal-page .tv-transaksi-stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .rs-portal-page .tv-transaksi-stats-row > * + * {
+        margin-top: 0;
+    }
+
+    /* Angka statistik: jangan sampai meluber di kolom sempit */
+    .rs-portal-page .tv-stat-nominal-pill,
+    .rs-portal-page .tv-transaksi-stats-row * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* ── Kontrol grafik: satu baris, bukan bertumpuk 85px ── */
+    .rs-portal-page .tv-chart-controls-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .rs-portal-page .tv-chart-controls-bar > * + * {
+        margin-top: 0;
+    }
+
+    .rs-portal-page .tv-date-range-badge {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    /* ── Grafik: cukup tinggi untuk terbaca, tidak menelan layar ── */
+    .rs-portal-page .tv-chart-container {
+        min-height: 200px;
+        padding: 10px;
+    }
+
+    /* ── Kartu bagian: rapatkan paddingnya ── */
+    .rs-portal-page .tv-section-card {
+        padding: 14px;
+    }
+
+    .rs-portal-page .tv-section-title {
+        margin-bottom: 12px;
+    }
+
+    /* ── Jarak antar kartu di isi utama ── */
+    .rs-portal-page .tv-main-grid-row {
+        display: grid;
+        gap: 12px;
+        padding: 12px;
+        align-content: start;
+    }
+}
+
+/* Ponsel sangat kecil: widget jadi satu kolom lagi supaya tidak sesak */
+@media (max-width: 400px) {
+    .rs-portal-page .tv-top-widgets-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:first-child {
+        grid-column: auto;
+    }
+}
