@@ -13,6 +13,7 @@ const { hitungHargaReseller } = require("../utils/resellerPricing");
 const { hitungMarkupWajar } = require("../utils/topupHelpers");
 const { sendTelegramNotification } = require("../config/telegram");
 const { dispatchResellerWebhook } = require("../services/resellerWebhookService");
+const checkNicknameFee = require("../utils/checkNicknameFee");
 
 function rupiahLog(n) {
     return "Rp " + Number(n || 0).toLocaleString("id-ID");
@@ -537,7 +538,7 @@ exports.getProducts = async (req, res) => {
  * Validasi ID/Server akun game pelanggan sebelum checkout
  */
 exports.checkNickname = async (req, res) => {
-    const { kode_game, user_id, zone_id } = req.body || {};
+    const { kode_game, user_id, zone_id, ref_id } = req.body || {};
     const kategori = String(kode_game || "").trim().toLowerCase();
     const tujuan = String(user_id || "").trim();
     const serverId = zone_id == null || String(zone_id).trim() === ""
@@ -559,6 +560,76 @@ exports.checkNickname = async (req, res) => {
         });
     }
 
+    // ── BIAYA Rp50 PER CEK (khusus reseller) ────────────────────────────
+    //
+    // Cek nickname memanggil API ApiGames, dan tiap panggilan memotong
+    // saldo ApiGames milik toko. Endpoint ini dipakai sistem reseller
+    // sendiri (bisa ribuan panggilan), jadi biayanya dibebankan ke
+    // reseller: Rp50 per cek, dipotong dari saldo deposit.
+    //
+    // URUTAN PENTING — inilah yang melindungi kedua pihak:
+    //
+    //   1. Cek saldo DULU, sebelum memanggil provider. Kalau saldo kurang,
+    //      kita tolak tanpa memanggil provider — toko tidak menanggung
+    //      biaya untuk permintaan yang tidak akan dibayar.
+    //   2. Baru panggil provider.
+    //   3. Potong saldo HANYA kalau provider benar-benar menjawab. Kalau
+    //      provider sedang gangguan (503), tidak ada hasil yang diberikan
+    //      dan tidak ada biaya yang keluar, jadi reseller juga tidak
+    //      dipotong.
+    //   4. Hasil diberikan SETELAH potongan berhasil. Kalau potongan gagal,
+    //      permintaan ditolak — supaya tidak ada celah memakai layanan
+    //      tanpa membayar.
+    //
+    // Catatan penting untuk reseller: hasil "akun tidak ditemukan" TETAP
+    // dikenakan biaya Rp50, karena provider tetap dipanggil dan biaya
+    // tetap keluar. Ini disebutkan di pesan respons supaya transparan.
+    const pembayar = checkNicknameFee.tentukanPembayar(req);
+    const biaya = checkNicknameFee.BIAYA_CEK_NICKNAME;
+
+    // Kunci idempotency. Tujuannya: percobaan ULANG atas cek yang SAMA
+    // tidak menagih dua kali, tapi cek atas TARGET BERBEDA selalu menagih.
+    //
+    // Kunci karena itu selalu memuat sasaran cek (game + tujuan + server).
+    // Kalau hanya memakai ref_id, reseller yang mengirim ref_id sama untuk
+    // target berbeda akan lolos gratis — celah yang tertangkap di uji
+    // sim41 ("kunci berbeda untuk target berbeda").
+    //
+    // Tanpa ref_id, ditambah jendela waktu 60 detik supaya klik ganda /
+    // percobaan ulang cepat tetap dihitung satu kali.
+    const jendelaWaktu = Math.floor(Date.now() / 60000);
+    const sasaran = `${kategori}-${tujuan}-${serverId || "-"}`;
+    const kunciCek = ref_id
+        ? `RSL-CEK-${pembayar.userId}-${sasaran}-${String(ref_id).trim()}`
+        : `RSL-CEK-${pembayar.userId}-${sasaran}-${jendelaWaktu}`;
+
+    if (pembayar.bayar) {
+        let saldoSekarang;
+        try {
+            saldoSekarang = await walletService.getWalletBalance(pembayar.userId);
+        } catch (saldoErr) {
+            console.error("Reseller check nickname: gagal baca saldo:", saldoErr.message);
+            return res.status(503).json({
+                success: false,
+                code: "WALLET_UNAVAILABLE",
+                message: "Saldo deposit sedang tidak bisa dibaca. Coba lagi sebentar lagi."
+            });
+        }
+
+        if (Number(saldoSekarang || 0) < biaya) {
+            return res.status(402).json({
+                success: false,
+                code: "INSUFFICIENT_RESELLER_BALANCE",
+                message: checkNicknameFee.pesanSaldoKurang(saldoSekarang, biaya),
+                data: {
+                    biaya_per_cek: biaya,
+                    saldo: Number(saldoSekarang || 0),
+                    kurang: Math.max(0, biaya - Number(saldoSekarang || 0))
+                }
+            });
+        }
+    }
+
     try {
         // ApiGames menerima kategori dan target sebagai object. Kode dengan
         // tanda hubung (mobile-legends/free-fire) dinormalisasi oleh adapter.
@@ -568,6 +639,8 @@ exports.checkNickname = async (req, res) => {
             serverId
         });
 
+        // Provider tidak menjawab -> tidak ada biaya yang keluar -> jangan
+        // potong saldo reseller.
         if (result?.reason === "provider_unavailable" || result?.reason === "service_not_configured") {
             return res.status(503).json({
                 success: false,
@@ -582,16 +655,63 @@ exports.checkNickname = async (req, res) => {
                 message: "Kode game belum didukung untuk cek nickname"
             });
         }
+
+        // ── Potong biaya setelah provider menjawab ──────────────────────
+        // Sampai titik ini provider sudah dipanggil dan biaya sudah keluar,
+        // jadi biaya dibebankan baik hasilnya valid maupun tidak valid.
+        if (pembayar.bayar) {
+            try {
+                // Idempotency ditangani walletService lewat reference_id:
+                // kalau kunci ini sudah pernah diproses, dia mengembalikan
+                // { idempotent: true } TANPA memotong saldo lagi — bukan
+                // melempar error. Jadi percobaan ulang tidak menagih dua
+                // kali, dan di sini kita tidak perlu memperlakukannya
+                // sebagai kegagalan.
+                await walletService.debitWallet({
+                    userId: pembayar.userId,
+                    type: checkNicknameFee.JENIS_TRANSAKSI,
+                    amount: biaya,
+                    referenceId: kunciCek,
+                    description: `Biaya cek ID ${kategori} (${tujuan})`,
+                    metadata: {
+                        kode_game: kategori,
+                        user_id: tujuan,
+                        zone_id: serverId,
+                        hasil_valid: !!result.is_valid
+                    }
+                });
+            } catch (debitErr) {
+                // Saldo bisa habis tepat di antara pengecekan awal dan
+                // potongan ini (dipakai request lain yang berjalan
+                // bersamaan). Hasil TIDAK diberikan supaya tidak ada
+                // pemakaian layanan tanpa membayar.
+                console.error("Reseller check nickname: potong saldo gagal:", debitErr.message);
+                const saldoKini = await walletService
+                    .getWalletBalance(pembayar.userId)
+                    .catch(() => 0);
+                const dompetBermasalah = debitErr.code === walletService.WALLET_NOT_SETUP_CODE;
+                return res.status(dompetBermasalah ? 503 : 402).json({
+                    success: false,
+                    code: dompetBermasalah ? "WALLET_UNAVAILABLE" : "INSUFFICIENT_RESELLER_BALANCE",
+                    message: dompetBermasalah
+                        ? "Saldo deposit sedang bermasalah. Hubungi admin toko."
+                        : checkNicknameFee.pesanSaldoKurang(saldoKini, biaya),
+                    data: { biaya_per_cek: biaya, saldo: Number(saldoKini || 0) }
+                });
+            }
+        }
+
         if (!result.is_valid) {
             return res.status(422).json({
                 success: false,
                 code: "INVALID_GAME_ACCOUNT",
-                message: "User ID atau Zone ID tidak valid",
+                message: `User ID atau Zone ID tidak valid. Biaya cek Rp${biaya.toLocaleString("id-ID")} tetap dikenakan karena pemeriksaan sudah dilakukan.`,
                 data: {
                     kode_game: kategori,
                     user_id: tujuan,
                     zone_id: serverId,
-                    username: null
+                    username: null,
+                    biaya: pembayar.bayar ? biaya : 0
                 }
             });
         }
@@ -603,7 +723,11 @@ exports.checkNickname = async (req, res) => {
                 kode_game: kategori,
                 user_id: tujuan,
                 zone_id: serverId,
-                username: result.username
+                username: result.username,
+                biaya: pembayar.bayar ? biaya : 0,
+                saldo_setelah: pembayar.bayar
+                    ? await walletService.getWalletBalance(pembayar.userId).catch(() => null)
+                    : null
             }
         });
     } catch (err) {
