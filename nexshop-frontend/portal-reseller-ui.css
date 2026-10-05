@@ -77,18 +77,6 @@
     --pr-warn: #d97706;
     --pr-warn-line: #fcd34d;   /* garis tepi kuning muda (dipakai banner peringatan) */
 
-    /* ── SELARASKAN RADIUS GLOBAL KE TOKEN PORTAL ──────────────────────────
-       TERUKUR: 7 <input> + 2 <button> di dashboard punya radius 10px,
-       padahal token portal tidak punya 10px (8/12/16/22/999).
-
-       Akar: style.css:5306  input, textarea, select { border-radius: var(--radius-sm) }
-             style.css:92    --radius-sm: 10px
-
-       Override DI SINI (bukan di style.css) supaya:
-         - halaman portal seragam 12px
-         - halaman lain (landing, marketplace) TIDAK terpengaruh
-       ──────────────────────────────────────────────────────────────────── */
-    --radius-sm: 12px;
     --pr-warn-soft: #fef3c7;
     --pr-danger: #dc2626;
     --pr-danger-soft: #fee2e2;
@@ -4223,4 +4211,31 @@ body.pr-kunci-gulir {
 .rs-portal-page [data-csp-style="s54c2d31936ccbe"],
 .rs-portal-page [data-csp-style="s477ba6589a8fd3"] {
     border-radius: 12px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SELARASKAN --radius-sm KE TOKEN PORTAL — HANYA DI HALAMAN PORTAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: <input> di dashboard mewarisi radius 10px.
+   Akar: style.css:5306  input, textarea, select { border-radius: var(--radius-sm) }
+         style.css:92    --radius-sm: 10px
+
+   PENTING: override ini HARUS di .rs-portal-page, BUKAN di :root.
+   Kalau di :root, --radius-sm berubah untuk SELURUH SITUS (landing,
+   marketplace, berita) — dan itu melanggar aturan "jangan sentuh global".
+
+   :root  -> semua halaman (SALAH)
+   .rs-portal-page -> hanya portal reseller (BENAR)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page {
+    --radius-sm: 12px;
+}
+
+/* .reg-step-num didefinisikan DUA KALI (portal-reseller.css:3023 dan
+   ui.css:1904). Yang terakhir menang, jadi keduanya harus diselaraskan. */
+.rs-portal-page .reg-step-num,
+.rs-portal-page .reg-group-num {
+    border-radius: 999px;
 }
