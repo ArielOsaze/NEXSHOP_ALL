@@ -4240,3 +4240,10 @@ body.pr-kunci-gulir {
 .rs-portal-page .reg-group-num {
     border-radius: 999px;
 }
+
+/* Tanda bintang penanda kolom wajib — pakai token danger yang LULUS kontras.
+   #ef4444 di latar putih = 3.76:1 (gagal WCAG 4.5:1)
+   #dc2626 di latar putih = 4.83:1 (lulus) */
+.rs-portal-page [data-csp-style="sc0b89d302c9562"] {
+    color: var(--pr-danger, #dc2626);
+}
