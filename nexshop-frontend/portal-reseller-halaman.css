@@ -6,8 +6,19 @@
    portal-reseller-light.css, jadi ada satu sumber kebenaran.
    =========================================================== */
 
-/* ── Tata letak dua kolom ── */
-.rs-portal-page .tv-guest-auth-wrap {
+/* ── Tata letak dua kolom ──
+   PENTING: pembungkus halaman di HTML memakai `.tv-auth-layout`, BUKAN
+   `.tv-guest-auth-wrap`. Nama terakhir itu dipakai untuk KARTU FORM
+   (`<div class="tv-guest-auth-wrap tv-auth-card">`), jadi memberinya
+   `display: grid` dua kolom membuat isi kartu terbelah dua kolom sempit:
+   kartu selebar 470px hanya menyisakan 163px untuk kolom isian, dan
+   sisa 126px terbuang.
+
+   Versi pertama berkas ini salah menaruh grid di situ, sehingga form
+   pendaftaran tampak sempit dan tidak rapi. Sekarang grid dua kolom
+   dipasang pada pembungkus yang BENAR, dan kartu form dibiarkan
+   mengalir satu kolom. */
+.rs-portal-page .tv-auth-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: clamp(24px, 4vw, 56px);
@@ -17,8 +28,15 @@
     padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 40px) 72px;
 }
 
+/* Kartu form: satu kolom, lebar penuh kartu. */
+.rs-portal-page .tv-guest-auth-wrap {
+    display: block;
+    grid-template-columns: none;
+    max-width: none;
+}
+
 @media (max-width: 980px) {
-    .rs-portal-page .tv-guest-auth-wrap { grid-template-columns: 1fr; gap: 32px; }
+    .rs-portal-page .tv-auth-layout { grid-template-columns: 1fr; gap: 32px; }
 }
 
 /* ── Kolom penjelasan (kiri) ── */
