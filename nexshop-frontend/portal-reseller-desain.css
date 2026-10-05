@@ -365,3 +365,39 @@
 
 .rs-portal-page #formResellerRegister .reg-hint.is-ok { color: var(--berhasil); }
 .rs-portal-page #formResellerRegister .reg-hint.is-salah { color: var(--bahaya); }
+
+/* ── Rapikan sisa detail kecil ── */
+
+/* Dropdown omzet: panah bawaan peramban terlihat kasar dibanding ikon kartu
+   di atasnya. Diganti panah sendiri supaya setara. */
+.rs-portal-page #formResellerRegister select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.78)),
+        url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a99cff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-position: 0 0, right 13px center !important;
+    background-size: 100% 100%, 15px 15px !important;
+    padding-right: 38px !important;
+}
+
+.rs-portal-page #formResellerRegister select option {
+    background: #0f172a;
+    color: #e9edf5;
+}
+
+/* Keterangan kelompok: sedikit lebih terbaca, karena sebelumnya terlalu
+   redup sehingga mudah terlewat. */
+.rs-portal-page #formResellerRegister .reg-group-hint {
+    color: #9dabc0;
+}
+
+/* Kartu cara jual: pastikan tinggi isi sejajar walau teksnya panjang. */
+.rs-portal-page #formResellerRegister .channel-card {
+    align-items: flex-start;
+}
+.rs-portal-page #formResellerRegister .channel-teks {
+    padding-top: 1px;
+    padding-right: 22px;
+}
