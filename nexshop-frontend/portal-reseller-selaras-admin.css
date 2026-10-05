@@ -237,3 +237,41 @@
     line-height: 1.15 !important;
     font-variant-numeric: tabular-nums;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   10. HIERARKI KARTU SALDO — NOMINAL HARUS PALING MENONJOL
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dari kritik vision: "teks KREDIT / SALDO MODAL dan Rp 0
+   terlihat sedikit tenggelam".
+
+   TERUKUR: keduanya memakai warna IDENTIK rgb(100,116,139):
+       .tv-widget-balance-label   "Kredit / Saldo Modal"  abu  11.52px/700
+       .tv-widget-balance-amount  "Rp 0"                   abu  24px/800
+
+   Kontrasnya 4.76:1 (lulus WCAG), TAPI hierarki visualnya salah: nominal
+   saldo -- elemen paling penting di kartu -- tidak lebih menonjol dari
+   labelnya. Admin dashboard memakai --text #0E1B21 (16.9:1) untuk angka
+   besar dan --text-muted untuk labelnya.
+
+   Perbaikan: nominal jadi ink (17.85:1), label tetap abu.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-balance-amount {
+    color: var(--pr-ink, #0f172a) !important;
+    font-weight: 800 !important;
+}
+
+.rs-portal-page .tv-widget-balance-label {
+    color: var(--pr-muted, #64748b) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    font-size: 11.5px !important;
+}
+
+/* Nominal di kartu statistik transaksi: sama, harus menonjol */
+.rs-portal-page .tv-stat-nominal-pill,
+.rs-portal-page .tv-stat-metric-value {
+    color: var(--pr-ink, #0f172a) !important;
+}
