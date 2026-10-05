@@ -463,3 +463,75 @@ html.dark body.rs-portal-page #formResellerRegister .form-label {
     stroke-linejoin: round;
     flex-shrink: 0;
 }
+
+/* ===========================================================
+   TIMPA BIDANG ISIAN GELAP DARI portal-reseller.css
+   ===========================================================
+   portal-reseller.css baris 339-358 memaksa SEMUA input, select, dan
+   textarea di halaman portal jadi gelap:
+
+       .rs-portal-page input.form-control,
+       .rs-portal-page .tv-auth-card input, ... {
+           background: rgba(15, 23, 42, 0.72) !important;
+           color: #e8eefc !important;
+       }
+
+   Aturan itu menang atas gaya light mode karena selektornya sama
+   spesifik DAN memakai !important, sehingga kolom isian tetap gelap
+   walaupun tema halaman sudah terang. Di tab MASUK ini terlihat seperti
+   kotak tanpa batas karena latarnya nyaris menyatu dengan panel.
+
+   Blok ini memakai selektor yang sama persis supaya menang, dan
+   memaksanya terang di SEMUA keadaan (dengan atau tanpa kelas dark).
+   =========================================================== */
+html body.rs-portal-page input.form-control,
+html body.rs-portal-page select,
+html body.rs-portal-page textarea,
+html body.rs-portal-page .tv-auth-card input,
+html body.rs-portal-page .tv-auth-card select,
+html body.rs-portal-page .tv-auth-card textarea,
+html.dark body.rs-portal-page input.form-control,
+html.dark body.rs-portal-page select,
+html.dark body.rs-portal-page textarea,
+html.dark body.rs-portal-page .tv-auth-card input,
+html.dark body.rs-portal-page .tv-auth-card select,
+html.dark body.rs-portal-page .tv-auth-card textarea,
+html[data-theme="dark"] body.rs-portal-page input.form-control,
+html[data-theme="dark"] body.rs-portal-page select,
+html[data-theme="dark"] body.rs-portal-page textarea,
+html[data-theme="dark"] body.rs-portal-page .tv-auth-card input,
+html[data-theme="dark"] body.rs-portal-page .tv-auth-card select,
+html[data-theme="dark"] body.rs-portal-page .tv-auth-card textarea {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    color-scheme: light !important;
+}
+
+html body.rs-portal-page input.form-control::placeholder,
+html body.rs-portal-page textarea::placeholder,
+html body.rs-portal-page .tv-auth-card input::placeholder,
+html.dark body.rs-portal-page input.form-control::placeholder,
+html.dark body.rs-portal-page textarea::placeholder,
+html.dark body.rs-portal-page .tv-auth-card input::placeholder {
+    color: #7c8aa0 !important;
+    opacity: 1 !important;
+}
+
+html body.rs-portal-page input.form-control:focus,
+html body.rs-portal-page select:focus,
+html body.rs-portal-page textarea:focus,
+html.dark body.rs-portal-page input.form-control:focus,
+html.dark body.rs-portal-page select:focus,
+html.dark body.rs-portal-page textarea:focus {
+    background: #ffffff !important;
+    border-color: #00c2e8 !important;
+    box-shadow: 0 0 0 3px rgba(0, 194, 232, 0.16) !important;
+}
+
+/* Tombol "Masuk" di tab MASUK: warnanya sudah cyan (benar), tapi
+   tingginya 86px karena aturan lama memberi min-height besar. Dirapikan. */
+html body.rs-portal-page .tv-auth-primary,
+html.dark body.rs-portal-page .tv-auth-primary {
+    min-height: 46px !important;
+}
