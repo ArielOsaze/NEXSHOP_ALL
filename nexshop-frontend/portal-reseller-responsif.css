@@ -1737,13 +1737,22 @@
     }
 }
 
-/* Ponsel sangat kecil: widget jadi satu kolom lagi supaya tidak sesak */
+/* Ponsel kecil (360-400px): TETAP dua kolom.
+   Sebelumnya blok ini mengembalikannya ke satu kolom, dan karena ponsel yang
+   paling umum (360-390px) masuk rentang ini, niat "supaya tidak sesak"
+   justru mengembalikan tumpukan 459px — persis masalah yang mau diperbaiki.
+   Kalau terasa sesak, yang dikecilkan adalah jarak dan padding, bukan
+   jumlah kolomnya. */
 @media (max-width: 400px) {
     .rs-portal-page .tv-top-widgets-grid {
-        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
     }
 
-    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:first-child {
-        grid-column: auto;
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget {
+        padding: 12px;
+    }
+
+    .rs-portal-page .tv-transaksi-stats-row {
+        gap: 6px;
     }
 }
