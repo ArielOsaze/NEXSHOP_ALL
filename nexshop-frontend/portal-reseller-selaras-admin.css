@@ -289,3 +289,72 @@
    Kompensasi supaya tetap rapi: letter-spacing diturunkan 0.05em -> 0.04em
    dan padding tabel dirapatkan, sehingga lebar kolom tidak melar.
    ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   26. TOMBOL "LAINNYA" DI SIDEBAR — DIPERBAIKI
+   ══════════════════════════════════════════════════════════════════════════
+
+   DUA BUG NYATA yang dilaporkan pemilik toko: "di klik ga ngaruh, terus di
+   tengah sendiri posisinya gajelas".
+
+   BUG 1: KLIK TIDAK BERPENGARUH
+     - Tidak ada handler JS sama sekali untuk .tv-nav-more (diverifikasi
+       dengan grep: hanya atribut aria-expanded statis di HTML).
+     - Submenu #tvNavSecondary SELALU terlihat karena
+       portal-reseller-ui.css:526 menulis `display: flex`, menimpa
+       `display: contents` di portal-reseller.css:723.
+     - Jadi aria-expanded berubah true/false, tapi tidak ada yang dibuka.
+     FIX: handler JS pasangSakelarLainnya() (ditambahkan di HTML) + CSS di
+     bawah ini yang benar-benar menyembunyikan submenu saat tertutup.
+
+   BUG 2: POSISI "DI TENGAH SENDIRI"
+     - .tv-nav-more memakai `justify-content: space-between` sehingga ikon
+       titik-tiga di KIRI dan chevron di KANAN terpisah jauh, teks
+       "Lainnya" mengambang di tengah.
+     - Menu lain memakai `justify-content: normal` (rata kiri).
+     FIX: samakan jadi rata kiri, chevron didorong ke kanan dengan
+     margin-left: auto (bukan space-between).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* BUG 2: rata kiri seperti menu lain, chevron ke kanan lewat margin */
+.rs-portal-page .tv-nav-link.tv-nav-more {
+    justify-content: flex-start !important;
+    gap: 12px !important;
+}
+
+.rs-portal-page .tv-nav-link.tv-nav-more > span {
+    flex: 1 1 auto;
+    text-align: left;
+}
+
+.rs-portal-page .tv-nav-more-chevron {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+    width: 16px !important;
+    height: 16px !important;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Chevron berputar saat submenu terbuka */
+.rs-portal-page .tv-nav-link.tv-nav-more[aria-expanded="true"] .tv-nav-more-chevron {
+    transform: rotate(180deg);
+}
+
+/* BUG 1: submenu benar-benar tertutup saat [hidden], terbuka saat .is-open.
+   WAJIB pakai [hidden] sebagai penjaga -- pelajaran dari bug widget grid
+   yang punya 19 aturan display:grid tanpa penjaga. */
+.rs-portal-page .tv-nav-secondary-group[hidden] {
+    display: none !important;
+}
+
+.rs-portal-page .tv-nav-secondary-group:not([hidden]) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+/* Submenu menjorok sedikit supaya hierarkinya terlihat, tapi tidak sampai
+   mempersempit label (pelajaran dari bug 68px sebelumnya). */
+.rs-portal-page .tv-nav-secondary-group:not([hidden]) .tv-nav-link {
+    padding-left: 10px !important;
+}
