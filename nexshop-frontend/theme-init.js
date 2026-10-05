@@ -53,7 +53,13 @@
         }
         const storedTheme = localStorage.getItem(key);
         const cookieTheme = !isAdmin ? readCookie("nexshop_user_theme") : null;
-        const theme = (storedTheme || cookieTheme) === "light" ? "light" : "dark";
+        // Portal reseller WAJIB terang (desain barunya light mode). Tanpa
+        // pengecualian ini, preferensi tema tersimpan (default "dark")
+        // akan menimpanya dan widget Turnstile ikut dirender gelap.
+        const dipaksaTerang = document.documentElement.classList.contains("pr-light");
+        const theme = dipaksaTerang
+            ? "light"
+            : ((storedTheme || cookieTheme) === "light" ? "light" : "dark");
         apply(theme, isAdmin);
     } catch {
         apply("dark", true);

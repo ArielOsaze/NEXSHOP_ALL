@@ -535,3 +535,13 @@ html body.rs-portal-page .tv-auth-primary,
 html.dark body.rs-portal-page .tv-auth-primary {
     min-height: 46px !important;
 }
+
+/* ── Sakelar tema tersembunyi (halaman ini wajib terang) ──
+   Halaman portal reseller dipaksa light mode, jadi tombol pengubah tema
+   hanya akan membingungkan pengguna (ditekan, tampilan tidak berubah).
+   Disembunyikan khusus di halaman ini. */
+html.pr-light .theme-toggle,
+html.pr-light [data-theme-toggle],
+html.pr-light .nexshop-theme-toggle {
+    display: none !important;
+}
