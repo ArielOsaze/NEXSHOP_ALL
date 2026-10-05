@@ -2830,3 +2830,13 @@
         min-width: 0;
     }
 }
+
+/* ── 95b. Grid tombol banner: biarkan mengisi lebar wadahnya ──
+   Grid 219px di dalam wadah 312px karena `flex: 0 1 auto`. Tombolnya sudah
+   muat dan 44px, tapi gridnya lebih rapi kalau mengisi penuh. ── */
+@media (max-width: 767.98px) {
+    .rs-portal-page .tv-pending-banner [data-csp-style="sdefeae6db5822b"] {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
