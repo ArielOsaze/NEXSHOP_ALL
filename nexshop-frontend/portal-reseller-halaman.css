@@ -1,0 +1,377 @@
+/* ===========================================================
+   PORTAL RESELLER — TAMPILAN HALAMAN (LIGHT MODE)
+   ===========================================================
+   Mengatur bagian luar form: kolom penjelasan, kartu auth, tab, dan
+   catatan. Semua warna mengacu ke variabel yang didefinisikan di
+   portal-reseller-light.css, jadi ada satu sumber kebenaran.
+   =========================================================== */
+
+/* ── Tata letak dua kolom ── */
+.rs-portal-page .tv-guest-auth-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 40px) 72px;
+}
+
+@media (max-width: 980px) {
+    .rs-portal-page .tv-guest-auth-wrap { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* ── Kolom penjelasan (kiri) ── */
+.rs-portal-page .tv-auth-hero { padding-top: 8px; }
+
+.rs-portal-page .tv-auth-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border: 1px solid var(--pr-accent-line);
+    border-radius: 100px;
+    background: var(--pr-accent-soft);
+    color: var(--pr-accent-dark);
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.rs-portal-page .tv-auth-hero h1 {
+    margin: 18px 0 14px;
+    font-size: clamp(1.85rem, 4.2vw, 2.7rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    color: var(--pr-ink);
+}
+
+.rs-portal-page .tv-auth-hero > p {
+    margin: 0 0 26px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--pr-ink-2);
+    max-width: 46ch;
+}
+
+/* Daftar keunggulan: ikon dalam kotak, bukan ikon telanjang. */
+.rs-portal-page .tv-auth-trust {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rs-portal-page .tv-auth-trust li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 15px 17px;
+    border: 1px solid var(--pr-line);
+    border-radius: var(--pr-radius);
+    background: var(--pr-surface);
+    box-shadow: var(--pr-shadow-sm);
+    transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.rs-portal-page .tv-auth-trust li:hover {
+    border-color: var(--pr-accent-line);
+    box-shadow: var(--pr-shadow);
+    transform: translateY(-1px);
+}
+
+.rs-portal-page .tv-auth-trust-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    color: var(--pr-accent);
+    background: var(--pr-accent-soft);
+    border: 1px solid var(--pr-accent-line);
+}
+
+.rs-portal-page .tv-auth-trust-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rs-portal-page .tv-auth-trust li > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--pr-muted);
+}
+
+.rs-portal-page .tv-auth-trust li strong {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--pr-ink);
+    letter-spacing: -0.01em;
+}
+
+/* ── Kartu auth (kanan) ── */
+.rs-portal-page .tv-auth-card {
+    border: 1px solid var(--pr-line);
+    border-radius: 20px;
+    background: var(--pr-surface);
+    box-shadow: var(--pr-shadow-lg);
+    padding: clamp(22px, 3.4vw, 34px);
+}
+
+.rs-portal-page .tv-auth-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.rs-portal-page .tv-auth-card-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: var(--pr-surface-2);
+    border: 1px solid var(--pr-line);
+    padding: 6px;
+}
+
+.rs-portal-page .tv-auth-card-header h2 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--pr-ink);
+}
+
+.rs-portal-page .tv-auth-card-header p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--pr-muted);
+}
+
+/* ── Tab: masuk / daftar ── */
+.rs-portal-page .tv-auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 20px;
+    padding: 5px;
+    border: 1px solid var(--pr-line);
+    border-radius: 12px;
+    background: var(--pr-surface-2);
+}
+
+.rs-portal-page .tv-auth-tabs button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--pr-muted);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.rs-portal-page .tv-auth-tabs button svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.rs-portal-page .tv-auth-tabs button:hover { color: var(--pr-ink-2); background: #ffffff; }
+
+.rs-portal-page .tv-auth-tabs button.is-active,
+.rs-portal-page .tv-auth-tabs button[aria-selected="true"] {
+    background: #ffffff;
+    color: var(--pr-accent-dark);
+    border-color: var(--pr-accent-line);
+    box-shadow: var(--pr-shadow-sm);
+}
+
+.rs-portal-page .tv-auth-tabs button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 194, 232, 0.24);
+}
+
+/* ── Catatan pemisah akun ── */
+.rs-portal-page .tv-auth-separation-note,
+.rs-portal-page .tv-auth-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--pr-accent-line);
+    border-radius: var(--pr-radius-sm);
+    background: var(--pr-accent-soft);
+    color: var(--pr-ink-2);
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.rs-portal-page .tv-auth-separation-note svg,
+.rs-portal-page .tv-auth-notice svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--pr-accent);
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.rs-portal-page .tv-auth-separation-note strong,
+.rs-portal-page .tv-auth-notice strong { color: var(--pr-accent-dark); font-weight: 700; }
+
+/* ── Catatan kaki ── */
+.rs-portal-page .reg-footnote,
+.rs-portal-page .tv-auth-footnote {
+    margin: 12px 0 0;
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: var(--pr-muted);
+    text-align: center;
+}
+
+/* ── Tombol sekunder ── */
+.rs-portal-page .face-btn-cancel,
+.rs-portal-page .tv-auth-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 11px 16px;
+    border: 1px solid var(--pr-line-2);
+    border-radius: var(--pr-radius-sm);
+    background: var(--pr-surface);
+    color: var(--pr-ink-2);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 170ms ease, background 170ms ease, color 170ms ease;
+}
+
+.rs-portal-page .face-btn-cancel:hover,
+.rs-portal-page .tv-auth-secondary:hover {
+    border-color: var(--pr-accent-line);
+    background: var(--pr-accent-soft);
+    color: var(--pr-accent-dark);
+}
+
+.rs-portal-page .face-btn-cancel:focus-visible,
+.rs-portal-page .tv-auth-secondary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 194, 232, 0.24);
+}
+
+/* ── Bilah kemajuan verifikasi wajah ── */
+.rs-portal-page .face-progress {
+    height: 6px;
+    border-radius: 100px;
+    background: var(--pr-line);
+    overflow: hidden;
+    margin: 0 auto 14px;
+    max-width: 400px;
+}
+
+.rs-portal-page .face-progress > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 100px;
+    background: linear-gradient(90deg, #0891b2, #00c2e8);
+    transition: width 260ms ease;
+}
+
+.rs-portal-page .face-status {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--pr-ink-2);
+    margin: 0 0 12px;
+    min-height: 1.3em;
+}
+
+.rs-portal-page .face-status.is-warning { color: var(--pr-warn); font-weight: 600; }
+.rs-portal-page .face-status.is-ready { color: var(--pr-ok); font-weight: 600; }
+
+/* ── Panel verifikasi wajah ── */
+.rs-portal-page .face-panel {
+    border: 1px solid var(--pr-line);
+    border-radius: var(--pr-radius);
+    background: var(--pr-surface-2);
+    padding: 16px;
+}
+
+.rs-portal-page .face-video-wrap {
+    position: relative;
+    border-radius: var(--pr-radius-sm);
+    overflow: hidden;
+    background: #0f172a;
+    margin-bottom: 12px;
+}
+
+.rs-portal-page .face-video-wrap video { width: 100%; display: block; }
+
+.rs-portal-page .face-guide::after { border-color: rgba(255, 255, 255, 0.7); }
+
+.rs-portal-page .face-result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.rs-portal-page .face-result-badge.is-good { background: #d1fae5; color: #065f46; }
+.rs-portal-page .face-result-badge.is-warn { background: #fef3c7; color: #92400e; }
+.rs-portal-page .face-result-badge.is-bad { background: #fee2e2; color: #991b1b; }
+
+/* ── Tabel harga modal ── */
+.rs-portal-page .tv-price-table th {
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pr-muted);
+    border-bottom: 1px solid var(--pr-line);
+}
+
+.rs-portal-page .tv-price-table td { border-bottom: 1px solid var(--pr-line); color: var(--pr-ink-2); }
+
+/* ── Layar sempit ── */
+@media (max-width: 640px) {
+    .rs-portal-page .tv-auth-card { border-radius: 16px; }
+    .rs-portal-page .tv-auth-hero h1 { font-size: 1.6rem; }
+    .rs-portal-page .tv-auth-tabs button { font-size: 0.78rem; min-height: 42px; }
+}
