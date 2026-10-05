@@ -2583,3 +2583,98 @@ html.pr-light .nexshop-theme-toggle {
 .tv-auth-separation-note span {
     display: block;
 }
+
+/* ============================================================================
+   17. PERBAIKAN: PANEL LANGKAH PENDAFTARAN TIDAK MUNCUL
+   ============================================================================
+
+   BUG YANG DIPERBAIKI
+   -------------------
+   Panel langkah pendaftaran (#regStep1, #regStep2) dikendalikan JS lewat
+   ATRIBUT `hidden`, bukan kelas:
+
+       function tampilkanLangkah(nomor) {
+           s1.hidden = nomor !== 1;
+           s2.hidden = nomor !== 2;
+           ...
+       }
+
+   CSS versi pertama saya salah: ia mengatur `.reg-step-panel.is-active`,
+   kelas yang TIDAK PERNAH ditambahkan JS. Akibatnya SEMUA panel punya
+   `display: none` dan isi form pendaftaran tidak pernah muncul — halaman
+   hanya menampilkan judul langkah tanpa satu pun kolom isian.
+
+   Perbaikan: panel ditampilkan berdasarkan keadaan `hidden`, sesuai cara
+   kerja JS yang sebenarnya. Tanpa `hidden` = tampil.
+   ============================================================================ */
+.rs-portal-page .reg-step-panel {
+    display: block;
+}
+
+.rs-portal-page .reg-step-panel[hidden] {
+    display: none;
+}
+
+/* Penanda langkah: JS memakai .is-active dan .is-done (bukan .is-active
+   saja), jadi keduanya perlu gaya. */
+.rs-portal-page .reg-step.is-done {
+    border-color: var(--pr-accent-line);
+    background: var(--pr-surface);
+}
+
+.rs-portal-page .reg-step.is-done .reg-step-num {
+    background: var(--pr-ok-soft);
+    color: var(--pr-ok);
+}
+
+.rs-portal-page .reg-step.is-done .reg-step-label {
+    color: var(--pr-ink-2);
+}
+
+/* ============================================================================
+   18. KEADAAN SALAH PADA KOLOM ISIAN
+   ============================================================================
+   JS menandai kolom yang bermasalah dengan kelas .is-salah dan atribut
+   aria-invalid. Tanpa gaya, pengguna tidak tahu kolom mana yang salah.
+   ============================================================================ */
+.rs-portal-page .form-control.is-salah,
+.rs-portal-page input.is-salah,
+.rs-portal-page select.is-salah,
+.rs-portal-page textarea.is-salah {
+    border-color: var(--pr-danger);
+    background: #fff5f5;
+}
+
+.rs-portal-page .form-control.is-salah:focus,
+.rs-portal-page input.is-salah:focus {
+    border-color: var(--pr-danger);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+/* ============================================================================
+   19. PANEL TAMBAHAN YANG DIKENDALIKAN JS
+   ============================================================================
+   Beberapa panel disembunyikan JS lewat atribut hidden, bukan kelas.
+   Dipastikan perilakunya benar untuk semua keadaan.
+   ============================================================================ */
+.rs-portal-page .face-panel[hidden],
+.rs-portal-page .tv-portal-password-pane[hidden],
+.rs-portal-page #portalTwoFactorChallenge[hidden],
+.rs-portal-page .tv-console-view[hidden] {
+    display: none;
+}
+
+/* Panel wajah & kata sandi: tampil sebagai blok saat tidak hidden. */
+.rs-portal-page .face-panel,
+.rs-portal-page .tv-portal-password-pane {
+    display: block;
+}
+
+/* Tampilan konsol (dashboard): JS memakai kelas .is-active */
+.rs-portal-page .tv-console-view {
+    display: none;
+}
+
+.rs-portal-page .tv-console-view.is-active {
+    display: block;
+}
