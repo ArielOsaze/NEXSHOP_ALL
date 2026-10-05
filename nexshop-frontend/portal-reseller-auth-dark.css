@@ -712,3 +712,86 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneRegister {
     background-color: #181818 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   19. -webkit-text-fill-color MASIH HITAM DI JUDUL KARTU
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dari kritik vision: "judul 'Akses Partner Portal' berwarna biru
+   tua gelap di atas latar abu gelap, hampir tidak terlihat".
+
+   TERUKUR: getComputedStyle(el).color = rgb(240, 240, 240) -- TERANG.
+   TAPI getComputedStyle(el).webkitTextFillColor = rgb(15, 23, 42) -- HITAM.
+   Properti text-fill MENANG atas color, jadi teksnya tetap hitam.
+
+   AKAR: portal-reseller-auth.css:71 menulis
+       -webkit-text-fill-color: var(--pr-ink) !important;
+   --pr-ink = #0f172a (ink tema terang).
+
+   PELAJARAN: kalau memeriksa kontras, WAJIB cek webkitTextFillColor juga.
+   getComputedStyle().color saja bisa MENYESATKAN.
+
+   Perbaikan: paksa text-fill ke warna terang untuk semua teks di #sectionAuth.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-title,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-title,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth h1,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth h2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth h3,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth h4 {
+    -webkit-text-fill-color: #F0F0F0 !important;
+    color: #F0F0F0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth p,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth small,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth div {
+    -webkit-text-fill-color: currentColor !important;
+}
+
+/* Kecuali elemen yang memang butuh warna khusus */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-submit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button[type="submit"] {
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   20. KOTAK INFO -- LATAR HAMPIR PUTIH DI DARK MODE
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dari kritik vision: "kotak biru muda dengan teks merah muda
+   tidak cocok untuk dark mode".
+
+   TERUKUR: latar rgb(236, 254, 255) -- hampir PUTIH.
+   AKAR: portal-reseller-auth.css:620 menulis background-color: #ecfeff.
+
+   Perbaikan: latar biru-gelap transparan, teks terang.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) [data-csp-style],
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-note,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-note"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="note"] {
+    background-color: transparent !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-note,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-note"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"] {
+    background-color: #16302C !important;
+    border: 1px solid #2A4A44 !important;
+    border-radius: 7px !important;
+    color: #B8B8B8 !important;
+    -webkit-text-fill-color: #B8B8B8 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-note strong,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-note"] strong,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"] strong {
+    color: #4ECFB8 !important;
+    -webkit-text-fill-color: #4ECFB8 !important;
+}
