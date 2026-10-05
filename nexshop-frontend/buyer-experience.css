@@ -175,3 +175,37 @@ html[data-theme="dark"] #tickerTrack .text-brand-indigo {
     display: flex;
     align-items: center;
 }
+
+/* ============================================================================
+   SASARAN SENTUH: CHATBOT, TOMBOL CAROUSEL, EDIT AVATAR
+   ============================================================================
+   Terukur di 1280-1440px:
+     .nexbot-speech-bubble      138x39   (sapaan chatbot)
+     .account-avatar-edit        40x40   (tombol ganti foto profil)
+     tombol carousel promo       40x40   (w-10 h-10, muncul saat hover)
+
+   Ketiganya sasaran yang benar-benar ditekan. Tombol carousel hanya muncul
+   saat hover, jadi tidak mengganggu tampilan kalau diperbesar sedikit.
+   ============================================================================ */
+
+/* Sapaan chatbot: beri tinggi 44px */
+.nexbot-speech-bubble {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Tombol ganti foto profil */
+.account-avatar-edit {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tombol navigasi carousel promo (muncul saat hover) */
+.promo-carousel-container > button {
+    min-width: 44px;
+    min-height: 44px;
+}
