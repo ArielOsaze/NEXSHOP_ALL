@@ -2275,3 +2275,53 @@
     min-height: 0 !important;
     overflow: hidden !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   83. GRID DENGAN KOLOM LEBAR TETAP MELUBER DI PONSEL
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di view-api (ponsel 390px): pembungkus kartu memakai
+       display: grid; grid-template-columns: 393.609px 168.234px
+   — dua kolom dengan lebar TETAP. Total 561px pada layar 390px, sehingga
+   kartu "Panduan & Dokumentasi API" meluber +193px ke luar layar.
+
+   Penyebabnya: kolom didefinisikan dengan nilai tetap (mis. dari inline
+   style atau aturan lama) yang tidak menyesuaikan lebar layar.
+
+   PERBAIKAN: paksa semua grid di dalam tampilan konsol memakai kolom
+   yang boleh mengecil (`minmax(0, 1fr)`), kecuali yang memang sudah
+   mengaturnya sendiri untuk ponsel.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+
+    /* Pembungkus langsung di dalam setiap tampilan konsol: satu kolom penuh */
+    .rs-portal-page .tv-console-view > div,
+    .rs-portal-page .tv-console-view > div > div {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Grid apa pun di dalam konsol tidak boleh memakai kolom lebar tetap */
+    .rs-portal-page .tv-console-view [style*="grid-template-columns"],
+    .rs-portal-page .tv-console-view [class*="grid"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    /* Tapi grid dua-kolom yang memang dirancang untuk ponsel (widget,
+       statistik) tetap dua kolom — dikecualikan lewat daftar di bawah. */
+    .rs-portal-page .tv-console-view .tv-top-widgets-grid,
+    .rs-portal-page .tv-console-view .tv-transaksi-stats-row,
+    .rs-portal-page .tv-console-view .tv-form-grid,
+    .rs-portal-page .tv-console-view .tv-register-grid,
+    .rs-portal-page .tv-console-view .channel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    /* Semua kartu di konsol: tidak boleh lebih lebar dari layar */
+    .rs-portal-page .tv-console-view .tv-section-card,
+    .rs-portal-page .tv-console-view > div > * {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
