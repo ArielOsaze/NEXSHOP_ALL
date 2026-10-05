@@ -4198,3 +4198,29 @@ body.pr-kunci-gulir {
     font-size: 0.74rem;
     line-height: 1.45;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SELARASKAN RADIUS DARI inline-styles.css (berkas ter-hash CSP)
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR dengan menelusuri SEMUA stylesheet + el.matches():
+     [data-csp-style="s6e07a330028fb1"]  <button> di .tv-security-panel  -> 10px
+     [data-csp-style="scb60744b11edd8"]  #inputApiKey / #inputSecretKey   -> 10px
+     [data-csp-style="s54c2d31936ccbe"]  #inputIpWhitelist                -> 10px
+     [data-csp-style="s477ba6589a8fd3"]  input di view-api                -> 10px
+
+   inline-styles.css TIDAK BOLEH disentuh (hash CSP-nya terikat di nginx).
+   Jadi dinaikkan spesifisitasnya di halaman portal saja.
+
+   Pakai pola [data-csp-style="..."] yang sama, DITAMBAH .rs-portal-page
+   di depan supaya:
+     - menang atas aturan asli (2 selektor vs 1)
+     - TIDAK memengaruhi halaman lain yang memakai data-csp-style sama
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page [data-csp-style="s6e07a330028fb1"],
+.rs-portal-page [data-csp-style="scb60744b11edd8"],
+.rs-portal-page [data-csp-style="s54c2d31936ccbe"],
+.rs-portal-page [data-csp-style="s477ba6589a8fd3"] {
+    border-radius: 12px !important;
+}

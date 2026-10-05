@@ -2862,7 +2862,7 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
     justify-content: center;
     width: 21px;
     height: 21px;
-    border-radius: 50%;
+    border-radius: 999px;
     background: rgba(0, 194, 232, 0.14);
     color: #4dd8f0;
     font-size: 0.72rem;
@@ -3026,7 +3026,7 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
     justify-content: center;
     width: 20px;
     height: 20px;
-    border-radius: 50%;
+    border-radius: 999px;
     background: rgba(255, 255, 255, 0.09);
     font-size: 0.72rem;
     flex-shrink: 0;
