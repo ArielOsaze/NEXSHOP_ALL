@@ -483,3 +483,53 @@
         grid-column: 1 / -1 !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   15. KARTU SALDO DI PONSEL: LABEL MEMBUNGKUS 4 BARIS VERTIKAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 390px:
+     .tv-widget-balance-wrap         49x72px     <- kartu saldo HANYA 49px!
+       .tv-widget-balance-label       50x72px     <- label 4 BARIS
+       .tv-widget-balance-amount      28x48px     <- "Rp 0" 2 baris
+   Di 1600px: label 161x18px (1 baris), kartu 293x24px.
+
+   AKAR: kartu saldo dan kartu keamanan dulu BERDAMPINGAN di grid 2 kolom
+   (186px each). Setelah kartu keamanan dibuat lebar penuh (aturan 14),
+   kartu saldo harus ikut lebar penuh -- tapi aturan lama masih memaksa
+   dua kolom, sehingga kartu saldo terjepit jadi 49px.
+
+   Perbaikan: kartu saldo juga LEBAR PENUH di bawah 1024px, dan label
+   + nominal disusun sejajar (label kiri, nominal kanan) supaya tidak
+   bertumpuk vertikal.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1023.98px) {
+    /* Kartu saldo lebar penuh juga */
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-widget-balance-wrap) {
+        grid-column: 1 / -1 !important;
+    }
+
+    /* Label + nominal sejajar, bukan bertumpuk */
+    .rs-portal-page .tv-widget-balance-wrap > *:first-child {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .rs-portal-page .tv-widget-balance-label {
+        white-space: nowrap !important;
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    .rs-portal-page .tv-widget-balance-amount {
+        white-space: nowrap !important;
+        flex: 0 0 auto !important;
+        margin-left: auto !important;
+    }
+}
