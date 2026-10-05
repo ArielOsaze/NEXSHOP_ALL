@@ -844,3 +844,116 @@
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   22. SEMUA LATAR TERANG WARISAN TEMA LIGHT -- DIBERSIHKAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: 18 elemen masih berlatar TERANG di tengah halaman gelap.
+   Semuanya komponen yang dirancang untuk tema terang:
+
+     KELAS                    JUMLAH   LATAR
+     .tv-auth-kicker            1      rgb(224, 247, 253)  cyan sangat muda
+     .tv-auth-trust-icon        3      rgb(224, 247, 253)
+     .tv-auth-card-logo         1      rgb(224, 247, 253)
+     .tv-auth-separation-note   1      rgb(236, 254, 255)  hampir putih
+     .reg-step.is-active        1      rgb(224, 247, 253)
+     .reg-step                  1      rgb(255, 255, 255)  PUTIH
+     .reg-group                 3      rgb(248, 250, 252)  hampir putih
+     .pw-strength-bar           1      rgb(241, 245, 249)
+     .reg-opsional              2      rgb(241, 245, 249)
+     .channel-ikon              4      rgb(241, 245, 249)
+
+   Ini pelajaran terpenting dari konversi tema: TIDAK CUKUP mengganti latar
+   halaman dan warna teks. Setiap KOMPONEN yang punya latar sendiri juga
+   harus disesuaikan -- dan jumlahnya bisa belasan.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Penanda kecil & ikon: cyan transparan di latar gelap */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-kicker,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-logo,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .channel-ikon {
+    background: rgba(34, 211, 238, 0.14) !important;
+    border-color: rgba(34, 211, 238, 0.28) !important;
+    color: #7DD3E8 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-kicker {
+    border: 1px solid rgba(34, 211, 238, 0.28) !important;
+    border-radius: 999px !important;
+    color: #7DD3E8 !important;
+    font-size: 12.8px !important;
+    font-weight: 700 !important;
+    padding: 5px 12px !important;
+}
+
+/* Kotak catatan "akun portal terpisah" */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+    background: #16302C !important;
+    border: 1px solid #2A4A44 !important;
+    border-left: 3px solid #22D3EE !important;
+    border-radius: 7px !important;
+    color: #B8B8B8 !important;
+    -webkit-text-fill-color: #B8B8B8 !important;
+    padding: 11px 13px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note strong {
+    color: #4ECFB8 !important;
+    -webkit-text-fill-color: #4ECFB8 !important;
+}
+
+/* Langkah pendaftaran */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active {
+    background: rgba(34, 211, 238, 0.10) !important;
+    border: 1px solid rgba(34, 211, 238, 0.28) !important;
+    border-radius: 7px !important;
+    padding: 6px 10px !important;
+}
+
+/* Kelompok isian (Akun Portal / Data Diri) */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-group {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+/* Bar kekuatan password */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength-bar {
+    background: #292929 !important;
+    border-radius: 999px !important;
+    height: 5px !important;
+    overflow: hidden !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength-bar > * {
+    border-radius: 999px !important;
+}
+
+/* Lencana "opsional" */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-opsional {
+    background: #292929 !important;
+    color: #B8B8B8 !important;
+    -webkit-text-fill-color: #B8B8B8 !important;
+    border-radius: 5px !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    padding: 2px 7px !important;
+}
+
+/* Kartu pilihan kanal (KYC) */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .channel-card {
+    background: #202020 !important;
+    border: 1px solid #3D3D3D !important;
+    border-radius: 7px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .channel-card.is-aktif {
+    background: rgba(34, 211, 238, 0.12) !important;
+    border-color: #22D3EE !important;
+}
