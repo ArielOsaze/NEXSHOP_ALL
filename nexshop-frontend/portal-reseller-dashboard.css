@@ -470,3 +470,105 @@
 
 /* Hanya judul + satu baris keterangan yang terlihat */
 .rs-portal-page .tv-pending-banner p:nth-of-type(n+2) { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   10. BUG BUATAN SENDIRI: BANNER TEKS TERPOTONG
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN LEWAT PEMERIKSAAN MATA (vision): "Teks paragraf terakhir
+   terpotong di bagian bawah. Kalimat 'Selama masa peninjauan, Anda tetap
+   dapat melihat seluruh katalog harga modal reseller dan mempelajari...'
+   terputus begitu saja."
+
+   AKAR: aku sendiri menambahkan `max-height: 120px; overflow: hidden` untuk
+   "meringkas" banner — tapi itu MEMOTONG TEKS, bukan meringkas.
+
+   Memotong teks informatif adalah kesalahan yang sama dengan `line-clamp: 1`
+   pada subjudul sebelumnya. Informasi yang hilang lebih buruk daripada
+   banner yang sedikit lebih tinggi.
+
+   PERBAIKAN: buang max-height & overflow. Ringkas dengan MENGURANGI JUMLAH
+   PARAGRAF (pilih yang penting), bukan dengan memotongnya.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-pending-banner {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 13px 16px !important;
+    align-items: start !important;
+}
+
+/* Kembalikan paragraf ke-2 (penjelasan singkat) tapi sembunyikan yang ke-3+ */
+.rs-portal-page .tv-pending-banner p:nth-of-type(n+2) { display: block !important; }
+.rs-portal-page .tv-pending-banner p:nth-of-type(n+3) { display: none !important; }
+
+/* Teks banner: rapat tapi tidak dipotong */
+.rs-portal-page .tv-pending-banner p,
+.rs-portal-page .tv-pending-banner .tv-pending-text {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    margin: 0 0 4px !important;
+}
+
+.rs-portal-page .tv-pending-banner p:last-of-type { margin-bottom: 0 !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. KARTU WIDGET: JANGAN POTONG ISI
+   ══════════════════════════════════════════════════════════════════════════
+
+   Vision: "Teks 'Member Code' terpotong di bagian bawahnya."
+
+   AKAR: `max-height: 132px; overflow: hidden` juga memotong isi kartu.
+
+   PERBAIKAN: buang max-height & overflow. Ringkas dengan mengurangi gap
+   dan ukuran, bukan memotong.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-top-widgets-grid > * {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 13px 15px !important;
+}
+
+/* Rapatkan isi supaya tinggi alami tetap ~132px */
+.rs-portal-page .tv-widget-user-wrap,
+.rs-portal-page .tv-widget-balance-wrap,
+.rs-portal-page .tv-widget-security-wrap {
+    gap: 5px !important;
+}
+
+.rs-portal-page .tv-widget-user-wrap > *,
+.rs-portal-page .tv-widget-balance-wrap > *,
+.rs-portal-page .tv-widget-security-wrap > * {
+    line-height: 1.3 !important;
+}
+
+/* Teks kecil di kartu: jangan dipotong */
+.rs-portal-page .tv-top-widgets-grid * {
+    text-overflow: clip !important;
+    overflow: visible !important;
+    white-space: normal !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   12. AREA GRAFIK KOSONG — BERI KETERANGAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   Vision: "Area putih besar di bawah 'Transaksi' saat ini kosong."
+
+   Ini karena belum login (tidak ada data), BUKAN bug. Tapi kotak kosong
+   besar terlihat seperti halaman rusak. Tambahkan keterangan.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-chart-container,
+.rs-portal-page [class*="chart-container"] {
+    min-height: 200px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    background: var(--pr-surface) !important;
+    border: 1px dashed var(--pr-line-2) !important;
+    border-radius: var(--pr-r-lg) !important;
+}
+
+/* Kalau ada kanvas, biarkan tampil normal */
+.rs-portal-page .tv-chart-container:has(canvas[width]) {
+    border-style: solid !important;
+}
