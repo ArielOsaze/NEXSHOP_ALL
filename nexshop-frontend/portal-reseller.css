@@ -2827,7 +2827,7 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 /* Fieldset dipakai untuk mengelompokkan form. Default browser
    memberi border & padding yang merusak tata letak, jadi direset. */
 .reg-group {
-    margin: 0 0 22px;
+    margin: 0 0 15px;
     padding: 0;
     border: 0;
 }
@@ -2838,8 +2838,8 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
     flex-wrap: wrap;
     gap: 8px;
     width: 100%;
-    margin: 0 0 14px;
-    padding: 0 0 9px;
+    margin: 0 0 10px;
+    padding: 0 0 7px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     color: #e8eefc;
     font-size: 0.86rem;
@@ -2871,7 +2871,7 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
    dan karena SEMUA label memakai bobot itu, tidak ada hierarki.
    Sekarang medium (600) dengan warna lebih terang supaya terbaca. */
 .rs-portal-page #formResellerRegister .form-label {
-    margin-bottom: 6px !important;
+    margin-bottom: 4px !important;
     color: #b9c6de !important;
     font-size: 0.795rem !important;
     font-weight: 600 !important;
@@ -2901,9 +2901,9 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 
 .reg-hint {
     display: block;
-    margin-top: 5px;
+    margin-top: 3px;
     color: #7d8ba6;
-    font-size: 0.735rem;
+    font-size: 0.725rem;
     line-height: 1.45;
     font-weight: 400;
 }
@@ -2925,8 +2925,8 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
     display: flex;
     align-items: flex-start;
     gap: 9px;
-    margin-bottom: 13px;
-    padding: 11px 13px;
+    margin-bottom: 10px;
+    padding: 9px 12px;
     border-left: 3px solid #00c2e8;
     border-radius: 0 8px 8px 0;
     background: rgba(0, 194, 232, 0.09);
@@ -2959,4 +2959,17 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 @media (max-width: 640px) {
     .reg-group { margin-bottom: 18px; }
     .reg-group-hint { display: block; width: 100%; }
+}
+
+/* Grid form dibuat lebih rapat supaya form tidak terasa panjang.
+   Jarak 1rem (16px) default terasa boros untuk 11 field berturut-turut. */
+.rs-portal-page #formResellerRegister .tv-register-grid {
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.rs-portal-page #formResellerRegister .tv-register-grid:last-child {
+    margin-bottom: 0;
+}
+.rs-portal-page #formResellerRegister .reg-group-hint {
+    font-size: 0.715rem;
 }
