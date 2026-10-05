@@ -539,7 +539,17 @@ exports.resellerRegister = async (req, res) => {
 
         try {
             if (typeof notify === "function") {
-                notify("reseller", `🤝 Pengajuan reseller baru (+KYC KTP) dari ${fullname} (${email}) — WhatsApp: ${whatsapp}`).catch(() => {});
+                // Notifikasi ini otomatis tersimpan di lonceng dashboard DAN
+                // diteruskan ke WhatsApp admin (lihat config/notify.js).
+                // Skor wajah ikut dicantumkan supaya admin bisa langsung
+                // menilai mana yang perlu diperiksa lebih teliti.
+                const infoWajah = faceColumnAvailable && faceMatchScore !== null
+                    ? ` — skor wajah ${faceMatchScore}% (gerakan terverifikasi)`
+                    : " — TANPA verifikasi wajah";
+                notify(
+                    "reseller",
+                    `🤝 Pengajuan reseller baru dari ${fullname} (${email}) — WhatsApp: ${whatsapp}${infoWajah}`
+                ).catch(() => {});
             }
         } catch (_) {}
 
