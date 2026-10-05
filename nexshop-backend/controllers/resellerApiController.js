@@ -667,12 +667,15 @@ exports.checkNickname = async (req, res) => {
                 // melempar error. Jadi percobaan ulang tidak menagih dua
                 // kali, dan di sini kita tidak perlu memperlakukannya
                 // sebagai kegagalan.
-                await walletService.debitWallet({
+                //
+                // potongBiayaCek juga menangani database yang belum
+                // mengizinkan jenis 'check_nickname_fee' (migrasi 038 belum
+                // jalan): biaya dicatat sebagai ADJUSTMENT dengan penanda
+                // metadata, jadi fitur tetap jalan dan jejak auditnya utuh.
+                await checkNicknameFee.potongBiayaCek(walletService, {
                     userId: pembayar.userId,
-                    type: checkNicknameFee.JENIS_TRANSAKSI,
                     amount: biaya,
                     referenceId: kunciCek,
-                    description: `Biaya cek ID ${kategori} (${tujuan})`,
                     metadata: {
                         kode_game: kategori,
                         user_id: tujuan,

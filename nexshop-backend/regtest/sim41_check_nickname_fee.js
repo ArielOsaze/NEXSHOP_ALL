@@ -129,14 +129,18 @@ const sumber = fs.readFileSync(
 );
 const posCekSaldo = sumber.indexOf("INSUFFICIENT_RESELLER_BALANCE");
 const posPanggilProvider = sumber.indexOf("apigames.checkNickname({");
-const posDebit = sumber.indexOf("type: checkNicknameFee.JENIS_TRANSAKSI");
+const posDebit = sumber.indexOf("checkNicknameFee.potongBiayaCek(");
+const posDebitUtils = fs.readFileSync(
+    path.join(__dirname, "..", "utils", "checkNicknameFee.js"),
+    "utf8"
+).indexOf("walletService.debitWallet({");
 
 cek("saldo dicek SEBELUM provider dipanggil (toko tidak menanggung cek tak terbayar)",
     posCekSaldo > -1 && posPanggilProvider > -1 && posCekSaldo < posPanggilProvider,
     `saldo@${posCekSaldo} < provider@${posPanggilProvider}`);
 cek("potongan dilakukan SETELAH provider menjawab",
-    posDebit > posPanggilProvider,
-    `provider@${posPanggilProvider} < debit@${posDebit}`);
+    posDebit > posPanggilProvider && posDebitUtils > -1,
+    `provider@${posPanggilProvider} < potongBiayaCek@${posDebit}, debit nyata di utils@${posDebitUtils}`);
 cek("provider gangguan (503) tidak memotong saldo",
     sumber.includes("NICKNAME_PROVIDER_UNAVAILABLE") &&
     sumber.indexOf("NICKNAME_PROVIDER_UNAVAILABLE") < posDebit,
@@ -147,34 +151,89 @@ cek("hasil 'akun tidak valid' memberi tahu biaya tetap dikenakan",
 cek("respons sukses menyertakan biaya dan saldo setelah",
     sumber.includes("saldo_setelah") && sumber.includes("biaya: pembayar.bayar ? biaya : 0"));
 
-// ── 7. Jalur user biasa tidak tersentuh ─────────────────────────────
-const routesTopup = fs.readFileSync(
-    path.join(__dirname, "..", "routes", "topupRoutes.js"),
+// ── 6b. Cadangan saat database belum mengizinkan jenis khusus ───────
+const utilsFee = fs.readFileSync(
+    path.join(__dirname, "..", "utils", "checkNicknameFee.js"),
     "utf8"
 );
-cek("jalur user biasa (/api/topup/check-nickname) tetap ada & publik",
-    /router\.post\("\/check-nickname",\s*checkNicknameLimiter/.test(routesTopup),
-    "tidak ada biaya di jalur ini — tetap gratis");
+cek("ada cadangan kalau jenis khusus belum diizinkan database",
+    utilsFee.includes("JENIS_TRANSAKSI_CADANGAN") && utilsFee.includes("ditolakConstraintJenis"),
+    "biaya tetap tercatat sebagai ADJUSTMENT + penanda metadata");
+cek("deteksi constraint spesifik (tidak menelan error lain)",
+    /code.*23514/.test(utilsFee) && utilsFee.includes("wallet_transactions"),
+    "hanya cocok untuk CHECK constraint wallet_transactions");
 
-const sumberTopup = fs.readFileSync(
-    path.join(__dirname, "..", "controllers", "topupController.js"),
-    "utf8"
-);
-const blokTopup = sumberTopup.slice(
-    sumberTopup.indexOf("exports.checkNicknameHandler"),
-    sumberTopup.indexOf("exports.checkNicknameHandler") + 3000
-);
-cek("controller user biasa TIDAK memotong saldo",
-    !blokTopup.includes("debitWallet"),
-    "tetap gratis seperti sebelumnya");
+// Fungsi cadangan diuji langsung dengan tiruan (tidak menyentuh uang).
+(async () => {
+    let dipakai = null;
+    const tiruan = {
+        debitWallet: async ({ type, metadata }) => {
+            if (type === "check_nickname_fee") {
+                const e = new Error('violates check constraint "wallet_transactions_type_check"');
+                e.code = "23514";
+                throw e;
+            }
+            dipakai = { type, metadata };
+            return { success: true, balance_after: 950 };
+        }
+    };
+    const hasil = await fee.potongBiayaCek(tiruan, {
+        userId: 1, amount: 50, referenceId: "uji", metadata: { a: 1 }
+    });
+    cek("cadangan dipakai saat constraint menolak, jenis jadi ADJUSTMENT",
+        hasil.pakaiCadangan === true && dipakai?.type === "ADJUSTMENT",
+        `jenis=${dipakai?.type}`);
+    cek("penanda metadata mencatat jenis asli (jejak audit utuh)",
+        dipakai?.metadata?.jenis_asli === "check_nickname_fee",
+        JSON.stringify(dipakai?.metadata || {}).slice(0, 80));
 
-// ── Ringkasan ───────────────────────────────────────────────────────
-console.log("\n" + "=".repeat(72));
-console.log(`  HASIL: ${lulus}/${lulus + gagal} uji lulus`);
-console.log("=".repeat(72));
-if (kegagalan.length) {
-    console.log("\n  Yang gagal:");
-    kegagalan.forEach((k) => console.log(`   - ${k}`));
-}
-console.log("");
-process.exit(gagal ? 1 : 0);
+    // Error lain TIDAK boleh ditelan jadi cadangan.
+    let ditelan = false;
+    const tiruan2 = {
+        debitWallet: async () => {
+            const e = new Error("Saldo tidak mencukupi");
+            e.code = "P0001";
+            throw e;
+        }
+    };
+    try {
+        await fee.potongBiayaCek(tiruan2, { userId: 1, amount: 50, referenceId: "u2", metadata: {} });
+        ditelan = true;
+    } catch (e) {
+        ditelan = false;
+    }
+    cek("error saldo kurang TIDAK ditelan jadi cadangan",
+        ditelan === false, "kegagalan sebenarnya tetap dilaporkan");
+
+    // ── 7. Jalur user biasa tidak tersentuh ─────────────────────────────
+    const routesTopup = fs.readFileSync(
+        path.join(__dirname, "..", "routes", "topupRoutes.js"),
+        "utf8"
+    );
+    cek("jalur user biasa (/api/topup/check-nickname) tetap ada & publik",
+        /router\.post\("\/check-nickname",\s*checkNicknameLimiter/.test(routesTopup),
+        "tidak ada biaya di jalur ini — tetap gratis");
+
+    const sumberTopup = fs.readFileSync(
+        path.join(__dirname, "..", "controllers", "topupController.js"),
+        "utf8"
+    );
+    const blokTopup = sumberTopup.slice(
+        sumberTopup.indexOf("exports.checkNicknameHandler"),
+        sumberTopup.indexOf("exports.checkNicknameHandler") + 3000
+    );
+    cek("controller user biasa TIDAK memotong saldo",
+        !blokTopup.includes("debitWallet"),
+        "tetap gratis seperti sebelumnya");
+
+    // ── Ringkasan ───────────────────────────────────────────────────────
+    console.log("\n" + "=".repeat(72));
+    console.log(`  HASIL: ${lulus}/${lulus + gagal} uji lulus`);
+    console.log("=".repeat(72));
+    if (kegagalan.length) {
+        console.log("\n  Yang gagal:");
+        kegagalan.forEach((k) => console.log(`   - ${k}`));
+    }
+    console.log("");
+    process.exit(gagal ? 1 : 0);
+})();

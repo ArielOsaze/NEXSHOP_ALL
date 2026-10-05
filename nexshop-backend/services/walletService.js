@@ -43,6 +43,35 @@ function isWalletMissing(error) {
 }
 
 /**
+ * Apakah kegagalan ini disebabkan kolom cermin `users.balance` yang hilang?
+ *
+ * Kasus nyata di produksi: fungsi credit_wallet_atomic / debit_wallet_atomic
+ * versi lama menulis `UPDATE users SET balance = ...`, padahal kolom itu
+ * tidak pernah dibuat migrasi mana pun. Akibatnya SETIAP operasi saldo
+ * gagal dengan 42703 — sistem saldo mati total, walaupun tabel `wallets`
+ * dan `wallet_transactions` sebenarnya sehat.
+ *
+ * Kegagalan seperti ini TIDAK BOLEH mematikan sistem saldo, karena
+ * users.balance hanya cermin untuk tampilan cepat. Sumber kebenaran saldo
+ * ada di tabel `wallets`. Kalau terdeteksi, pemanggil memakai jalur
+ * cadangan yang hanya menyentuh tabel sumber kebenaran.
+ *
+ * Sengaja dibuat spesifik: hanya cocok untuk pesan kolom `balance` pada
+ * relasi `users`. Kesalahan lain (mis. saldo tidak mencukupi) tetap
+ * diteruskan apa adanya supaya tidak menutupi masalah sebenarnya.
+ */
+function isCerminRusak(error) {
+    if (!error) return false;
+    const message = String(error.message || "").toLowerCase();
+    const kode = String(error.code || "");
+    return (
+        kode === "42703" &&
+        message.includes("balance") &&
+        message.includes("users")
+    );
+}
+
+/**
  * Mendapatkan atau menginisialisasi wallet untuk user/reseller
  */
 async function getOrCreateWallet(userId, walletType = "USER_WALLET") {
@@ -147,6 +176,33 @@ async function creditWallet({
                     metadata
                 }));
             }
+            // RPC ada tapi isinya rusak — kasus nyata yang ditemukan di
+            // produksi: versi lama credit_wallet_atomic menulis kolom
+            // users.balance yang tidak pernah dibuat migrasi mana pun,
+            // sehingga SETIAP operasi saldo gagal 42703 walaupun ledger
+            // dan tabel wallets sudah benar.
+            //
+            // Jalur cadangan di bawah ini hanya menyentuh tabel `wallets`
+            // dan `wallet_transactions` (sumber kebenaran), jadi saldo
+            // tetap bisa dipakai tanpa menunggu migrasi 038 dijalankan.
+            // Keamanannya sama: tetap pakai compare-and-swap dan
+            // reference_id UNIQUE untuk idempotency.
+            if (isCerminRusak(error)) {
+                console.warn(
+                    "[walletService] RPC credit_wallet_atomic gagal karena kolom cermin users.balance:",
+                    error.message,
+                    "— memakai jalur cadangan (tabel wallets tetap sumber kebenaran)."
+                );
+                return normalizeWalletResult(await fallbackCreditWallet({
+                    userId,
+                    type,
+                    amount: numAmount,
+                    referenceId,
+                    externalTransactionId,
+                    description,
+                    metadata
+                }));
+            }
             if (isWalletMissing(error)) throw new WalletNotSetupError();
             throw error;
         }
@@ -191,6 +247,26 @@ async function debitWallet({
 
         if (error) {
             if (error.message && (error.message.includes("function") || error.code === "42883")) {
+                return normalizeWalletResult(await fallbackDebitWallet({
+                    userId,
+                    type,
+                    amount: numAmount,
+                    referenceId,
+                    externalTransactionId,
+                    description,
+                    metadata
+                }));
+            }
+            // RPC ada tapi isinya rusak (kolom cermin users.balance tidak
+            // ada). Sama seperti di creditWallet: pakai jalur cadangan
+            // yang hanya menyentuh tabel wallets + wallet_transactions,
+            // supaya pemotongan saldo tetap bisa jalan.
+            if (isCerminRusak(error)) {
+                console.warn(
+                    "[walletService] RPC debit_wallet_atomic gagal karena kolom cermin users.balance:",
+                    error.message,
+                    "— memakai jalur cadangan."
+                );
                 return normalizeWalletResult(await fallbackDebitWallet({
                     userId,
                     type,

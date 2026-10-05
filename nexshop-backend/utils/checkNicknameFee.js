@@ -48,6 +48,83 @@ const BIAYA_CEK_NICKNAME = 50; // rupiah per panggilan
 // difilter dan diaudit terpisah dari transaksi lain.
 const JENIS_TRANSAKSI = "check_nickname_fee";
 
+// Jenis cadangan kalau database BELUM mengizinkan JENIS_TRANSAKSI.
+//
+// Tabel wallet_transactions.type dibatasi CHECK constraint yang hanya
+// mengizinkan 8 nilai lama (migrasi 011), sehingga 'check_nickname_fee'
+// ditolak dengan 23514 sampai migrasi 038 dijalankan. Daripada fitur ini
+// mati total menunggu migrasi, biaya dicatat sebagai 'ADJUSTMENT' dengan
+// penanda di metadata — jejak auditnya tetap utuh dan bisa dibedakan.
+//
+// Setelah migrasi 038 dijalankan, jenis khusus otomatis dipakai kembali.
+const JENIS_TRANSAKSI_CADANGAN = "ADJUSTMENT";
+
+/**
+ * Deteksi kegagalan karena CHECK constraint menolak jenis transaksi.
+ *
+ * Sengaja spesifik pada constraint wallet_transactions supaya kegagalan
+ * lain (mis. saldo tidak mencukupi) tidak ikut ditelan.
+ */
+function ditolakConstraintJenis(err) {
+    if (!err) return false;
+    const pesan = String(err.message || "").toLowerCase();
+    return (
+        String(err.code) === "23514" &&
+        pesan.includes("wallet_transactions") &&
+        pesan.includes("type")
+    );
+}
+
+/**
+ * Potong biaya cek nickname dari saldo, dengan cadangan kalau jenis
+ * transaksi khusus belum diizinkan database.
+ *
+ * Ditaruh di sini supaya controller tetap ringkas dan logika ini bisa
+ * diuji terpisah. `walletService` diterima sebagai argumen (bukan
+ * di-require langsung) supaya pengujian bisa menyuntikkan tiruan tanpa
+ * menyentuh uang sungguhan.
+ *
+ * @returns {{hasil: object, jenisDipakai: string, pakaiCadangan: boolean}}
+ */
+async function potongBiayaCek(walletService, { userId, amount, referenceId, metadata }) {
+    const dasar = {
+        userId,
+        amount,
+        referenceId,
+        description: `Biaya cek ID (${amount >= 0 ? "Rp" + amount : ""})`.trim(),
+        metadata
+    };
+
+    try {
+        const hasil = await walletService.debitWallet({
+            ...dasar,
+            type: JENIS_TRANSAKSI
+        });
+        return { hasil, jenisDipakai: JENIS_TRANSAKSI, pakaiCadangan: false };
+    } catch (err) {
+        if (!ditolakConstraintJenis(err)) throw err;
+
+        // Database belum mengizinkan jenis khusus -> catat sebagai
+        // ADJUSTMENT tapi tetap tandai asalnya di metadata supaya bisa
+        // diaudit dan dipisahkan dari penyesuaian saldo manual admin.
+        console.warn(
+            "[checkNicknameFee] Database belum mengizinkan jenis '" + JENIS_TRANSAKSI + "'",
+            "— memakai '" + JENIS_TRANSAKSI_CADANGAN + "' dengan penanda metadata.",
+            "Jalankan migrasi 038 untuk memakai jenis khusus."
+        );
+        const hasil = await walletService.debitWallet({
+            ...dasar,
+            type: JENIS_TRANSAKSI_CADANGAN,
+            metadata: {
+                ...metadata,
+                jenis_asli: JENIS_TRANSAKSI,
+                alasan_cadangan: "jenis khusus belum diizinkan database (migrasi 038 belum jalan)"
+            }
+        });
+        return { hasil, jenisDipakai: JENIS_TRANSAKSI_CADANGAN, pakaiCadangan: true };
+    }
+}
+
 /**
  * Apakah pemanggil ini reseller yang harus membayar?
  *
@@ -89,6 +166,9 @@ function pesanSaldoKurang(saldo, biaya = BIAYA_CEK_NICKNAME) {
 module.exports = {
     BIAYA_CEK_NICKNAME,
     JENIS_TRANSAKSI,
+    JENIS_TRANSAKSI_CADANGAN,
     tentukanPembayar,
-    pesanSaldoKurang
+    pesanSaldoKurang,
+    ditolakConstraintJenis,
+    potongBiayaCek
 };
