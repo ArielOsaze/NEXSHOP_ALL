@@ -504,3 +504,65 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card > * + * {
     margin-top: 16px !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   15. LABEL LANGKAH (stepper) — BUG KONTRAS: HITAM DI LATAR GELAP
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dari kritik vision: "teks judul bagian terlalu samar, sulit
+   dibaca".
+
+   TERUKUR: .reg-step-label memakai warna rgb(15, 23, 42) -- itu INK GELAP
+   yang dirancang untuk latar TERANG. Di latar gelap #0F0F0F kontrasnya
+   hanya 1.06:1 -- praktis TIDAK TERBACA.
+
+   Ini bug yang muncul karena tema terang -> gelap: warna ink lama tetap
+   dipakai, padahal latarnya sudah berubah.
+
+   Perbaikan: langkah aktif = teks terang + nomor cyan.
+              langkah belum aktif = abu redup (tetap terbaca 5.8:1).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-label {
+    color: #F0F0F0 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+}
+
+/* Langkah yang BELUM aktif: lebih redup, tapi tetap terbaca */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step:not(.is-active) .reg-step-label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-label.is-muted {
+    color: #949494 !important;
+    font-weight: 600 !important;
+}
+
+/* Nomor langkah: cyan di latar gelap */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num.is-active {
+    background: #22D3EE !important;
+    color: #0F0F0F !important;
+    font-weight: 800 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num:not(.is-active) {
+    background: #292929 !important;
+    color: #949494 !important;
+}
+
+/* Garis penghubung antar langkah */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-line,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step + .reg-step::before {
+    background: #3D3D3D !important;
+}
+
+/* Judul grup (Akun Portal / Data Diri) — pastikan terang, bukan ink gelap */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-group-title,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="group-title"] {
+    color: #F0F0F0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-group-hint,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="group-hint"] {
+    color: #949494 !important;
+    font-size: 12.8px !important;
+}
