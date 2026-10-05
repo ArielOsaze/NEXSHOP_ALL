@@ -2506,3 +2506,80 @@ html.pr-light .nexshop-theme-toggle {
 
 /* Halaman auth memakai latar aurora penuh; konten di atasnya. */
 .rs-portal-page #sectionAuth { position: relative; }
+
+/* ============================================================================
+   15. PERBAIKAN: [hidden] HARUS SELALU TERSEMBUNYI
+   ============================================================================
+
+   BUG YANG DIPERBAIKI
+   -------------------
+   Aturan di atas memberi banyak elemen `display: flex` atau `display: grid`
+   (mis. .tv-portal-password-pane, .face-panel, .tv-console-view). Itu
+   MENIMPA aturan bawaan browser untuk atribut `hidden` (yang aslinya
+   `display: none`), karena keduanya sama spesifiknya dan aturan kita
+   ditulis belakangan.
+
+   Akibatnya: panel "Lupa password" dan "Buat password baru" MUNCUL
+   bersamaan dengan form login, walau HTML-nya sudah benar diberi `hidden`.
+   Halaman jadi terlihat berantakan dan ada tiga form terbuka sekaligus.
+
+   ATURAN INI WAJIB ADA
+   --------------------
+   Setiap kali sebuah elemen diberi `display`, pastikan elemen itu tetap
+   tersembunyi saat punya atribut `hidden`. Aturan di bawah menangani itu
+   untuk SELURUH halaman, jadi tidak perlu diulang per komponen.
+
+   Spesifisitasnya sengaja dinaikkan (.rs-portal-page [hidden]) supaya
+   mengalahkan aturan `display` mana pun di berkas ini tanpa !important.
+   ============================================================================ */
+.rs-portal-page [hidden] {
+    display: none;
+}
+
+/* Elemen yang disembunyikan lewat kelas .hidden (dipakai JS) */
+.rs-portal-page .hidden {
+    display: none;
+}
+
+/* ============================================================================
+   16. PERBAIKAN: SPASI ANTAR TEKS DI DAFTAR FITUR
+   ============================================================================
+
+   BUG YANG DIPERBAIKI
+   -------------------
+   `.tv-auth-trust-list li` memakai `display: flex`, sehingga <strong> dan
+   teks sesudahnya menjadi dua flex item terpisah. Di dalam flex container,
+   teks anonim TIDAK mendapat spasi otomatis — hasilnya "harga jualDiskon
+   mitra otomatis terpasang".
+
+   Perbaikannya: teks dibungkus dalam satu blok (.tv-auth-trust-text) di
+   HTML, sehingga <li> hanya punya dua flex item: ikon dan blok teks.
+   ============================================================================ */
+.tv-auth-trust-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.tv-auth-trust-text strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--pr-ink);
+    font-weight: 700;
+}
+
+.tv-auth-trust-text span {
+    display: block;
+    color: var(--pr-muted);
+    font-size: 0.83rem;
+    line-height: 1.55;
+}
+
+/* Sama untuk kotak catatan pemisahan akun: teks harus jadi satu blok. */
+.tv-auth-separation-note strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.tv-auth-separation-note span {
+    display: block;
+}
