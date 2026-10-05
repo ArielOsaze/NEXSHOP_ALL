@@ -2766,3 +2766,13 @@
         padding-right: 11px;
     }
 }
+
+/* ── 93b. 320px: kurang 2px lagi. Rapatkan padding jadi 10px. ── */
+@media (max-width: 359.98px) {
+    .rs-portal-page .tv-console-view input:not([type="checkbox"]):not([type="radio"]),
+    .rs-portal-page .tv-console-view select,
+    .rs-portal-page .tv-console-view textarea {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
