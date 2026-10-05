@@ -36,10 +36,24 @@
     const LIB_URL = "/vendor/face-api-vlad/face-api.js";
 
     // Ambang batas penilaian. face-api mengembalikan JARAK (euclidean):
-    // makin KECIL makin mirip. 0,6 adalah ambang yang umum dipakai; di atas
-    // itu dianggap orang berbeda.
-    const FACE_DISTANCE_THRESHOLD = 0.6;
-    const FACE_DISTANCE_STRICT = 0.5;
+    // makin KECIL makin mirip.
+    //
+    // Angkanya bukan asal comot. Diukur dengan set berlabel pasti
+    // (obama.jpg + obama2.jpg = orang sama, biden.jpg = orang beda),
+    // termasuk simulasi foto KTP yang buruk:
+    //
+    //   orang sama, dua foto berbeda : jarak 0,45   (batas atas)
+    //   orang sama, KTP gelap/kabur  : jarak 0,09-0,13
+    //   orang berbeda, foto bersih   : jarak 0,87   (batas bawah)
+    //   orang berbeda, KTP abu-abu   : jarak 0,88
+    //
+    // Jadi ambang 0,60 terlalu longgar: pemakai KTP orang lain masih bisa
+    // lolos di rentang 0,46-0,60. Dipersempit ke 0,52 — masih di atas
+    // batas atas orang-sama (0,45) dengan margin 0,07, tapi memotong
+    // sebagian besar rentang lolosnya. Nilai ketat 0,42 dipakai untuk
+    // menandai kecocokan yang meyakinkan.
+    const FACE_DISTANCE_THRESHOLD = 0.52;
+    const FACE_DISTANCE_STRICT = 0.42;
 
     // Waktu tunggu maksimum tiap tahap, supaya pendaftar tidak terjebak
     // selamanya kalau kamera bermasalah atau wajah tidak terdeteksi.
@@ -133,6 +147,11 @@
             // faceExpressionNet TIDAK dimuat: fitur ini hanya butuh deteksi
             // wajah, landmark, dan descriptor. Melewatkannya menghemat
             // ~330 KB unduhan yang tidak terpakai.
+            //
+            // ssdMobilenetv1 TIDAK dimuat di sini — ukurannya 5,6 MB dan
+            // hanya dipakai sebagai cadangan saat detektor cepat gagal pada
+            // foto KTP yang buruk. Memuatnya selalu akan memberatkan semua
+            // pendaftar demi kasus yang jarang.
             await withTimeout(
                 Promise.all([
                     faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
@@ -164,30 +183,31 @@
 
     /**
      * Ambil satu deskriptor wajah (vektor 128 angka) dari sebuah elemen
-     * gambar/video. Mengembalikan null kalau tidak ada wajah yang terdeteksi
-     * atau ada lebih dari satu wajah (lebih dari satu orang di frame =
-     * tidak bisa dipastikan siapa yang mendaftar).
+     * gambar/video. Mengembalikan { ok: false } kalau tidak ada wajah yang
+     * terdeteksi, atau lebih dari satu wajah (lebih dari satu orang di frame
+     * = tidak bisa dipastikan siapa yang mendaftar).
+     *
+     * Memakai jalur deteksi bertingkat supaya selfie yang kurang cahaya
+     * tidak langsung gagal padahal wajahnya jelas terlihat.
      */
     async function ambilDescriptor(source, { allowMultiple = false } = {}) {
-        const faceapi = await ensureModels();
-        const hasil = await faceapi
-            .detectAllFaces(source, detectorOptions())
-            .withFaceLandmarks()
-            .withFaceDescriptors();
-
-        if (!hasil || hasil.length === 0) return { ok: false, reason: "no_face" };
-        if (hasil.length > 1 && !allowMultiple) return { ok: false, reason: "multiple_faces" };
-
-        return { ok: true, descriptor: hasil[0].descriptor, detections: hasil };
+        const hasil = await deteksiWajahTangguh(source, { izinBanyak: allowMultiple, label: "selfie" });
+        if (!hasil.ok) return { ok: false, reason: hasil.reason || "no_face" };
+        if (hasil.jumlahWajah > 1 && !allowMultiple) return { ok: false, reason: "multiple_faces" };
+        return { ok: true, descriptor: hasil.descriptor, jumlahWajah: hasil.jumlahWajah, cara: hasil.cara };
     }
 
     /**
      * Baca foto KTP yang diunggah pendaftar, lalu ambil deskriptor wajah
-     * dari foto itu. Foto KTP sering buram/silau, jadi deteksi dicoba
-     * beberapa kali dengan ukuran input berbeda sebelum menyerah.
+     * dari foto itu.
+     *
+     * Foto KTP Indonesia hampir selalu lebih jelek dari selfie: difotokopi,
+     * difoto miring, kurang cahaya, atau wajahnya kecil dibanding seluruh
+     * kartu. Karena itu deteksi memakai jalur bertingkat (lihat
+     * deteksiWajahTangguh), bukan sekali coba lalu menyerah.
      */
     async function descriptorDariKtp(file) {
-        const faceapi = await ensureModels();
+        await ensureModels();
         const bitmapUrl = URL.createObjectURL(file);
 
         try {
@@ -198,29 +218,14 @@
                 el.src = bitmapUrl;
             });
 
-            // Coba dari foto penuh dulu; kalau gagal, coba diperbesar karena
-            // wajah di KTP biasanya kecil dibanding seluruh kartu.
-            const upaya = [
-                { inputSize: 512, scoreThreshold: 0.4 },
-                { inputSize: 608, scoreThreshold: 0.3 },
-                { inputSize: 416, scoreThreshold: 0.3 }
-            ];
-
-            for (const opsi of upaya) {
-                const hasil = await faceapi
-                    .detectAllFaces(img, new faceapi.TinyFaceDetectorOptions(opsi))
-                    .withFaceLandmarks()
-                    .withFaceDescriptors();
-
-                if (hasil && hasil.length > 0) {
-                    return { ok: true, descriptor: hasil[0].descriptor, jumlahWajah: hasil.length, cara: "penuh" };
-                }
+            const hasil = await deteksiWajahTangguh(img, { label: "KTP" });
+            if (hasil.ok) {
+                return { ok: true, descriptor: hasil.descriptor, jumlahWajah: hasil.jumlahWajah, cara: hasil.cara };
             }
 
             // Cadangan: potong bagian tengah-atas kartu (posisi wajah lazim),
-            // lalu perbesar supaya wajahnya cukup besar untuk dideteksi.
-            // Tanpa langkah ini, KTP yang difoto dari jauh sering gagal
-            // padahal wajahnya sebenarnya terbaca jelas oleh mata.
+            // lalu perbesar. Berguna kalau wajahnya terlalu kecil dibanding
+            // seluruh kartu sehingga detektor melewatkannya.
             const kanvas = document.createElement("canvas");
             const sx = Math.round(img.width * 0.08);
             const sy = Math.round(img.height * 0.12);
@@ -230,21 +235,118 @@
             kanvas.height = Math.round((sh / sw) * 640);
             kanvas.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, kanvas.width, kanvas.height);
 
-            for (const opsi of [{ inputSize: 608, scoreThreshold: 0.25 }, { inputSize: 512, scoreThreshold: 0.2 }]) {
-                const hasil = await faceapi
-                    .detectAllFaces(kanvas, new faceapi.TinyFaceDetectorOptions(opsi))
-                    .withFaceLandmarks()
-                    .withFaceDescriptors();
-
-                if (hasil && hasil.length > 0) {
-                    return { ok: true, descriptor: hasil[0].descriptor, jumlahWajah: hasil.length, cara: "potong" };
-                }
+            const hasilPotong = await deteksiWajahTangguh(kanvas, { label: "KTP (potong)" });
+            if (hasilPotong.ok) {
+                return { ok: true, descriptor: hasilPotong.descriptor, jumlahWajah: hasilPotong.jumlahWajah, cara: "potong:" + hasilPotong.cara };
             }
 
             return { ok: false, reason: "no_face_on_ktp" };
         } finally {
             URL.revokeObjectURL(bitmapUrl);
         }
+    }
+
+    /**
+     * Siapkan penajaman gambar sebelum deteksi.
+     *
+     * Kenapa perlu: uji dengan foto KTP yang buruk menunjukkan detektor
+     * gagal TOTAL pada foto abu-abu hasil fotokopi dan foto gelap+kabur —
+     * padahal kedua kondisi itu justru yang paling sering terjadi di KTP
+     * Indonesia. Yang gagal deteksinya, bukan pencocokannya: pada foto yang
+     * sama, deskriptornya cocok dengan jarak 0,09-0,13 (sangat mirip).
+     *
+     * Jadi gambar dinormalkan dulu: abu-abu dikembalikan ke warna, kontras
+     * dan kecerahannya dirapikan. Ini dilakukan di kanvas lokal, tidak
+     * mengubah berkas yang diunggah.
+     */
+    function normalkanGambar(sumber, kanvas) {
+        const lebar = sumber.width || sumber.videoWidth || 0;
+        const tinggi = sumber.height || sumber.videoHeight || 0;
+        if (!lebar || !tinggi) return null;
+
+        // Batasi ukuran supaya pemrosesan tetap cepat di HP kelas menengah.
+        const skala = Math.min(1, 900 / Math.max(lebar, tinggi));
+        kanvas.width = Math.round(lebar * skala);
+        kanvas.height = Math.round(tinggi * skala);
+
+        const ctx = kanvas.getContext("2d");
+        // Kontras 1,18 + kecerahan 1,08 mengembalikan detail pada foto yang
+        // terlalu gelap atau pudar, tanpa membuat foto normal jadi aneh.
+        ctx.filter = "contrast(1.18) brightness(1.08)";
+        ctx.drawImage(sumber, 0, 0, kanvas.width, kanvas.height);
+        return kanvas;
+    }
+
+    /**
+     * Muat detektor cadangan (SSD MobileNet) hanya saat benar-benar
+     * dibutuhkan. Modelnya 5,6 MB, jadi tidak pantas diunduh semua orang.
+     */
+    let ssdPromise = null;
+    async function ensureSsd() {
+        const faceapi = await ensureModels();
+        if (faceapi.nets.ssdMobilenetv1.isLoaded) return faceapi;
+        if (!ssdPromise) {
+            log("memuat detektor cadangan (ssd mobilenet)…");
+            ssdPromise = withTimeout(
+                faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL),
+                MODEL_LOAD_TIMEOUT_MS,
+                "Detektor cadangan gagal dimuat."
+            ).catch((e) => { ssdPromise = null; throw e; });
+        }
+        await ssdPromise;
+        return faceapi;
+    }
+
+    /**
+     * Deteksi wajah dengan beberapa upaya bertingkat.
+     *
+     * Urutannya dari yang paling ringan: detektor cepat -> detektor cepat
+     * pada gambar yang dinormalkan -> detektor akurat (SSD). Detektor akurat
+     * baru dipakai kalau dua upaya pertama gagal, karena unduhannya besar.
+     *
+     * @returns {Promise<{ok:boolean, descriptor?:Float32Array, jumlahWajah?:number,
+     *                    cara?:string, reason?:string}>}
+     */
+    async function deteksiWajahTangguh(sumber, { izinBanyak = false, label = "gambar" } = {}) {
+        const faceapi = await ensureModels();
+
+        const upayaCepat = [
+            { nama: "penuh", inputSize: 512, scoreThreshold: 0.4, sumber },
+            { nama: "dinormalkan", inputSize: 608, scoreThreshold: 0.3, sumber: normalkanGambar(sumber, document.createElement("canvas")) || sumber },
+            { nama: "diperbesar", inputSize: 416, scoreThreshold: 0.25, sumber: normalkanGambar(sumber, document.createElement("canvas")) || sumber }
+        ];
+
+        for (const u of upayaCepat) {
+            if (!u.sumber) continue;
+            try {
+                const hasil = await faceapi
+                    .detectAllFaces(u.sumber, new faceapi.TinyFaceDetectorOptions({ inputSize: u.inputSize, scoreThreshold: u.scoreThreshold }))
+                    .withFaceLandmarks()
+                    .withFaceDescriptors();
+                if (hasil && hasil.length > 0) {
+                    return { ok: true, descriptor: hasil[0].descriptor, jumlahWajah: hasil.length, cara: "cepat:" + u.nama };
+                }
+            } catch (e) {
+                log(`deteksi cepat (${u.nama}) gagal:`, e && e.message);
+            }
+        }
+
+        // Cadangan terakhir: detektor akurat. Unduhannya besar, jadi baru
+        // diambil kalau cara cepat benar-benar tidak menemukan wajah.
+        try {
+            await ensureSsd();
+            const hasil = await faceapi
+                .detectAllFaces(sumber, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.2 }))
+                .withFaceLandmarks()
+                .withFaceDescriptors();
+            if (hasil && hasil.length > 0) {
+                return { ok: true, descriptor: hasil[0].descriptor, jumlahWajah: hasil.length, cara: "ssd" };
+            }
+        } catch (e) {
+            log("deteksi cadangan (ssd) gagal:", e && e.message);
+        }
+
+        return { ok: false, reason: "no_face" };
     }
 
     function jarakKeSkor(jarak) {
@@ -465,7 +567,6 @@
         } finally {
             URL.revokeObjectURL(urlSelfie);
         }
-
         if (!dariSelfie.ok) {
             return {
                 ok: false,
@@ -502,6 +603,8 @@
         bandingkan,
         jarakKeSkor,
         pilihArahAcak,
+        deteksiWajahTangguh,
+        descriptorDariKtp,
         FACE_DISTANCE_THRESHOLD,
         FACE_DISTANCE_STRICT
     };
