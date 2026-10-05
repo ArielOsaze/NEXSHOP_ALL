@@ -1288,9 +1288,10 @@
     display: block;
     margin-bottom: 6px;
     color: var(--pr-ink-2);
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
 }
 
 .rs-portal-page input.form-control,
