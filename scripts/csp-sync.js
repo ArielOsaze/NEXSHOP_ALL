@@ -143,15 +143,37 @@ function utama() {
 
     // 3. Susun CSP baru: urutan direktif dipertahankan, hanya daftar hash
     //    di script-src dan style-src-elem yang diganti.
+    //
+    //    PENTING: memakai fungsi pengganti, BUKAN string. Kalau memakai
+    //    string, karakter "$" di dalamnya (mis. "$&") diperlakukan sebagai
+    //    pola khusus oleh String.replace dan hasilnya rusak.
+    const gantiDaftar = (csp, direktif, daftar) => {
+        const re = new RegExp(direktif + " ([^;]*)");
+        const m = csp.match(re);
+        if (!m) return csp;
+        const nonHash = m[1].replace(/\s*sha256-[A-Za-z0-9+/=]+/g, " ").replace(/\s+/g, " ").trim();
+        // Buang sisa tanda kutip tunggal yang menggantung (bekas hash kosong).
+        const bersih = nonHash.split(" ").filter((x) => x && x !== "''" && x !== "'").join(" ");
+        const hasil = direktif + " " + bersih + (daftar.length ? " " + daftar.join(" ") : "");
+        return csp.replace(re, () => hasil);
+    };
+
     let cspBaru = cspLama;
-    cspBaru = cspBaru.replace(/script-src ([^;]*)/, (_, isi) => {
-        const nonHash = isi.replace(/\s*sha256-[A-Za-z0-9+/=]+/g, "").trim();
-        return "script-src " + nonHash + (skripButuh.size ? " " + [...skripButuh].join(" ") : "");
-    });
-    cspBaru = cspBaru.replace(/style-src-elem ([^;]*)/, (_, isi) => {
-        const nonHash = isi.replace(/\s*sha256-[A-Za-z0-9+/=]+/g, "").trim();
-        return "style-src-elem " + nonHash + (gayaButuh.size ? " " + [...gayaButuh].join(" ") : "");
-    });
+    cspBaru = gantiDaftar(cspBaru, "script-src", [...skripButuh]);
+    cspBaru = gantiDaftar(cspBaru, "style-src-elem", [...gayaButuh]);
+
+    // Jaring pengaman: jangan pernah menulis CSP yang rusak.
+    const rusak = [
+        ["kutip ganda", /''/],
+        ["hash kosong", /sha256-\s/],
+        ["direktif kosong", /;\s*;/],
+        ["spasi ganda", /\s{2,}/]
+    ].filter(([, re]) => re.test(cspBaru)).map(([nama]) => nama);
+    if (rusak.length) {
+        console.error("\n  CSP hasil tidak valid (" + rusak.join(", ") + ") — TIDAK ditulis.");
+        process.exitCode = 1;
+        return;
+    }
 
     console.log("\n  panjang CSP lama  : " + cspLama.length);
     console.log("  panjang CSP baru  : " + cspBaru.length + " / " + BATAS_NGINX +
