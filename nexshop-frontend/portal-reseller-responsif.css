@@ -2583,3 +2583,35 @@
         min-width: 0;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   89. .tv-dl-split: DUA TOMBOL BERDAMPINGAN KURANG 6px DI 360px
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di view-products, layar 360px:
+
+       .tv-dl-split (flex row nowrap, 316px)
+         ├─ [Unduh Harga Tier S...]   ~99px
+         └─ [Rincian Harga Semua Level] 213px
+              teks butuh 165px + ikon 18px + gap 8px + padding 28px = 219px
+              tersedia 213px  ->  KURANG 6px  ->  membungkus 2 baris (57px)
+
+   Di 390px TIDAK masalah (tombolnya dapat 243px). Hanya di 360px.
+
+   PERBAIKAN: izinkan .tv-dl-split membungkus di ponsel. Saat membungkus,
+   tombolnya dapat lebar penuh dan labelnya muat satu baris.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+
+    .rs-portal-page .tv-dl-split {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    /* Saat membungkus, tombol di dalamnya mengisi lebar barisnya */
+    .rs-portal-page .tv-dl-split > * {
+        flex: 1 1 150px;
+        min-width: 0;
+        white-space: nowrap;
+    }
+}
