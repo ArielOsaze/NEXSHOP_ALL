@@ -2026,3 +2026,50 @@
 .rs-portal-page .tv-security-link-item svg {
     flex-shrink: 0;
 }
+
+/* ============================================================================
+   79. SISA 51px: PADATKAN HEADER & BANNER DI PONSEL
+   ============================================================================
+   Setelah semua pemadatan, isi utama masih mulai di 895px pada layar 844px
+   — kurang 51px. Yang masih bisa dipadatkan tanpa menghilangkan apa pun:
+     - subjudul halaman (dipotong 1 baris, sudah begitu sejak awal)
+     - judul topbar
+     - jarak antar kartu
+   ============================================================================ */
+@media (max-width: 1023.98px) {
+
+    /* Topbar: ringkas lagi */
+    .rs-portal-page .tv-portal-topbar {
+        padding: 10px 12px;
+        min-height: 56px;
+    }
+
+    .rs-portal-page .tv-page-title {
+        font-size: 1rem;
+        line-height: 1.2;
+    }
+
+    /* Subjudul: satu baris saja, tidak dua */
+    .rs-portal-page .tv-page-subtitle {
+        font-size: 0.68rem;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+    }
+
+    /* Isi utama: jarak antar kartu lebih rapat */
+    .rs-portal-page .tv-main-grid-row {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    /* Kartu bagian: padding lebih rapat */
+    .rs-portal-page .tv-section-card {
+        padding: 12px;
+    }
+
+    /* Judul bagian: rapatkan */
+    .rs-portal-page .tv-section-title {
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+    }
+}
