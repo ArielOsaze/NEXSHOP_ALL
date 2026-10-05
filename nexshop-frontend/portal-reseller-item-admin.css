@@ -449,3 +449,37 @@
     flex: 1 1 auto !important;
     min-width: 0 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   14. KARTU KEAMANAN HARUS LEBAR PENUH DI BAWAH 1024px
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR:
+     1600px  kartu 435px  -> kotak teks 375px  sisa 231px  OK
+     1024px  kartu 310px  -> kotak teks 310px  sisa 163px  OK
+      390px  kartu 186px  -> kotak teks 132px  sisa -15px  MEMBUNGKUS 2 BARIS
+      360px  kartu 171px  -> kotak teks 117px  sisa  -8px  MEMBUNGKUS 2 BARIS
+      320px  kartu 310px  -> kotak teks 256px  sisa 109px  OK
+
+   AKAR: portal-reseller-responsif.css punya aturan
+       @media (max-width: 1023.98px) {
+           .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
+               grid-column: auto;     <- dipaksa berdampingan
+           }
+       }
+   Komentar di sana berkata "teks status tetap satu baris" -- itu BENAR
+   untuk label lama yang pendek, tapi SALAH sekarang: label terpanjang
+   ("IP Whitelist belum diatur" = 147px) butuh > 186px setelah dikurangi
+   ikon 18px + gap 8px + padding 28px.
+
+   Perbaikan: kartu keamanan LEBAR PENUH juga di bawah 1024px.
+   Konsekuensi: dashboard ponsel lebih tinggi ~90px, itu wajar karena
+   daftar indikator memang butuh ruang -- dan lebih baik daripada teks
+   membungkus 2 baris dengan tinggi baris tidak seragam (40px vs 53px).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1023.98px) {
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
+        grid-column: 1 / -1 !important;
+    }
+}
