@@ -245,3 +245,55 @@
         font-size: 13px !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   9. TINGGI BARIS BULAT -- HILANGKAN SELISIH 1px DARI SUB-PIXEL
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: 39, 39, 39, 38 px -- selisih 1px pada baris terakhir.
+   Penyebabnya pembulatan sub-pixel (line-height 1.45 x 12.8px = 18.56px).
+   Dengan min-height bulat, semua baris pasti sama.
+
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page #tvSecurityList .tv-security-link-item {
+    min-height: 40px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   10. DI PONSEL — BARIS LEBIH TINGGI TAPI TETAP RAPI
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 390px: tinggi 57, 57, 76, 75 px dan teks cuma dapat 122px.
+   Dua baris terakhir membungkus 2 baris karena namanya panjang
+   ("Identitas (KYC) menunggu tinjauan admin").
+
+   Yang TIDAK dilakukan: memotong teks (line-clamp) -- itu menghilangkan
+   informasi. Yang dilakukan: beri teks ruang lebih dengan mengecilkan
+   ikon dan gap di ponsel, supaya kalimatnya muat di baris lebih sedikit.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+    .rs-portal-page #tvSecurityList .tv-security-link-item {
+        gap: 8px !important;
+        align-items: flex-start !important;
+        padding: 8px 0 !important;
+        min-height: 0 !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-ikon {
+        width: 18px !important;
+        height: 18px !important;
+        flex: 0 0 18px !important;
+        margin-top: 1px !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-ikon svg {
+        width: 12px !important;
+        height: 12px !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-link-item > span:last-child {
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+    }
+}
