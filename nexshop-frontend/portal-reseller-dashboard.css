@@ -341,3 +341,132 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   8. AKAR TINGGI KARTU 160px: PEMBUNGKUS DI DALAM
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR — setiap kartu punya SATU pembungkus, dan tingginya berbeda:
+       kartu 1: .tv-widget-user-wrap      348x102
+       kartu 2: .tv-widget-balance-wrap   348x130   <- TERTINGGI
+       kartu 3: .tv-widget-security-wrap  348x92
+
+   Grid membuat semua baris sama tinggi = 130px isi + 30px padding = 160px.
+   Jadi kartu 1 dan 3 dipaksa setinggi kartu 2.
+
+   PERBAIKAN: rapatkan pembungkus-pembungkus itu supaya tingginya seragam
+   dan lebih pendek. Kartu saldo (130px) punya tombol Deposit yang menambah
+   tinggi — buat tombolnya sejajar dengan nominal, bukan di bawahnya.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-user-wrap,
+.rs-portal-page .tv-widget-balance-wrap,
+.rs-portal-page .tv-widget-security-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Semua anak langsung: rapatkan */
+.rs-portal-page .tv-widget-user-wrap > *,
+.rs-portal-page .tv-widget-balance-wrap > *,
+.rs-portal-page .tv-widget-security-wrap > * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    min-height: 0 !important;
+}
+
+/* Baris judul kartu: ikon + label sejajar */
+.rs-portal-page .tv-widget-user-wrap > *:first-child,
+.rs-portal-page .tv-widget-balance-wrap > *:first-child,
+.rs-portal-page .tv-widget-security-wrap > *:first-child {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+}
+
+/* Kartu saldo: nominal + tombol dalam SATU baris, bukan bertumpuk */
+.rs-portal-page .tv-widget-balance-wrap {
+    gap: 8px !important;
+}
+
+/* Tombol Deposit: kecil, sejajar kanan */
+.rs-portal-page .tv-widget-balance-wrap .tv-btn-deposit-action,
+.rs-portal-page .tv-widget-balance-wrap button,
+.rs-portal-page .tv-widget-balance-wrap a[class*="btn"] {
+    align-self: flex-start !important;
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 6px 13px !important;
+    font-size: 13px !important;
+    margin: 0 !important;
+}
+
+/* Nominal saldo: besar tapi tidak menggelembungkan kartu */
+.rs-portal-page .tv-widget-balance-wrap strong,
+.rs-portal-page .tv-widget-balance-wrap .tv-widget-value {
+    font-size: 22px !important;
+    line-height: 1.1 !important;
+    margin: 0 !important;
+}
+
+/* Kartu keamanan: status pill rapat */
+.rs-portal-page .tv-widget-security-wrap .tv-badge-status,
+.rs-portal-page .tv-widget-security-wrap [class*="badge"] {
+    margin: 0 !important;
+    align-self: flex-start !important;
+}
+
+/* Ikon besar di kartu: batasi supaya tidak menambah tinggi */
+.rs-portal-page .tv-widget-user-wrap svg,
+.rs-portal-page .tv-widget-balance-wrap svg,
+.rs-portal-page .tv-widget-security-wrap svg {
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    flex-shrink: 0;
+}
+
+/* Kunci tinggi maksimum kartu widget */
+.rs-portal-page .tv-top-widgets-grid > * {
+    max-height: 132px !important;
+    overflow: hidden !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   9. BANNER: MASIH 227px — TEKS 8 BARIS
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: banner 1166x227px dengan 8 baris teks -> 28px/baris.
+   Grid 3 kolom belum berlaku karena isi banner punya struktur bersarang
+   (pembungkus teks + pembungkus tombol).
+
+   PERBAIKAN: kunci tinggi maksimum dan rapatkan semua paragraf.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-pending-banner {
+    max-height: 120px !important;
+    overflow: hidden !important;
+    padding: 12px 15px !important;
+}
+
+.rs-portal-page .tv-pending-banner * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.rs-portal-page .tv-pending-banner p,
+.rs-portal-page .tv-pending-banner span,
+.rs-portal-page .tv-pending-banner div {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+/* Hanya judul + satu baris keterangan yang terlihat */
+.rs-portal-page .tv-pending-banner p:nth-of-type(n+2) { display: none !important; }
