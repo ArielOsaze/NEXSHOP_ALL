@@ -4009,3 +4009,104 @@ body.pr-kunci-gulir {
     content: "Belum ada data untuk ditampilkan.";
     color: var(--pr-muted);
 }
+
+/* ============================================================================
+   50. PERBAIKAN: TOMBOL KATEGORI / SUBCATEGORY TIDAK MENANDAI DIRI
+   ============================================================================
+
+   KELUHAN: "subkategori gabisa dibuka"
+
+   SEBABNYA DITEMUKAN DENGAN MEMBANDINGKAN kelas yang dipakai JS
+   (classList.add/remove/toggle) dengan kelas yang punya aturan di CSS:
+
+     .tv-operator-pill.active    -> 0 aturan   (subkategori operator)
+     .tv-subvariant-btn.active   -> 0 aturan   (subkategori varian)
+     .is-good / .is-warn         -> 0 aturan   (lencana hasil wajah)
+
+   JS menambahkan kelas `active` saat tombol diklik, TAPI tidak ada satu
+   pun aturan CSS untuknya. Jadi tombolnya benar-benar bekerja (data
+   tersaring), tapi TIDAK ADA perubahan yang terlihat — bagi pengguna itu
+   sama saja dengan "tidak bisa dibuka".
+
+   CSS versi saya memakai `.is-active` / `.is-selected`, sedangkan JS
+   memakai `.active`. Ketidakcocokan nama ini sudah dua kali menimbulkan
+   bug di halaman ini (dashboard dan sekarang subkategori).
+
+   Perbaikan: dukung SEMUA nama kelas yang dipakai JS, dan tulis
+   aturannya di SATU tempat supaya tidak terpisah-pisah lagi.
+   ============================================================================ */
+
+/* ── Tombol kategori (Semua Kategori / Topup Game / Voucher / dst) ── */
+.rs-portal-page .tv-cat-tab-btn.active,
+.rs-portal-page .tv-cat-tab-btn.is-active {
+    border-color: var(--pr-accent);
+    background: var(--pr-accent-soft);
+    color: var(--pr-accent-strong);
+    font-weight: 700;
+}
+
+/* ── Subkategori operator (Mobile Legends, Free Fire, dst) ── */
+.rs-portal-page .tv-operator-pill.active,
+.rs-portal-page .tv-operator-pill.is-active,
+.rs-portal-page .tv-operator-pill.is-selected {
+    border-color: var(--pr-accent);
+    background: var(--pr-accent-soft);
+    color: var(--pr-accent-strong);
+    font-weight: 700;
+}
+
+/* ── Subkategori varian (Denom / Nominal) ── */
+.rs-portal-page .tv-subvariant-btn.active,
+.rs-portal-page .tv-subvariant-btn.is-active,
+.rs-portal-page .tv-subvariant-btn.is-selected {
+    border-color: var(--pr-accent);
+    background: var(--pr-accent-soft);
+    color: var(--pr-accent-strong);
+    font-weight: 700;
+}
+
+/* ── Lencana hasil verifikasi wajah ── */
+.rs-portal-page .face-result-badge.is-good {
+    border-color: #a7f3d0;
+    background: var(--pr-ok-soft);
+    color: #065f46;
+}
+
+.rs-portal-page .face-result-badge.is-warn {
+    border-color: #fde68a;
+    background: var(--pr-warn-soft);
+    color: #92400e;
+}
+
+.rs-portal-page .face-result-badge.is-bad {
+    border-color: #fecaca;
+    background: var(--pr-danger-soft);
+    color: #991b1b;
+}
+
+/* ============================================================================
+   51. PERBAIKAN: GRAFIK TRANSAKSI KOSONG
+   ============================================================================
+
+   Ditemukan dari tangkapan layar: sumbu Y grafik muncul (angka 4, 3),
+   tapi garis dan labelnya tidak ada. Area grafik terlihat rusak.
+
+   SEBABNYA: renderDynamicChart() menghitung lebar dari
+   canvas.getBoundingClientRect(). Kalau fungsi itu dipanggil SAAT panel
+   masih tersembunyi (display:none), lebarnya 0 — sehingga seluruh grafik
+   digambar pada kanvas selebar 0 piksel. Yang tersisa hanya sisa
+   penggambaran sebelumnya.
+
+   Perbaikan: kalau lebar 0 (panel belum terlihat), tunda penggambaran
+   sampai panelnya benar-benar tampil. Jangan menggambar di kanvas 0px.
+   ============================================================================ */
+.rs-portal-page .tv-chart-container canvas {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Area grafik: beri tinggi minimum supaya tidak runtuh saat kosong */
+.rs-portal-page .tv-chart-container {
+    min-height: 300px;
+}
