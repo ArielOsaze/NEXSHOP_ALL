@@ -2420,3 +2420,58 @@
         flex-shrink: 0;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   86. GRID DUA KOLOM LEBAR TETAP MENJEPIT KARTU DI PONSEL
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di view-deposit (ponsel 390px):
+
+   RANTAI MASALAHNYA:
+     <div csp="s56aff50eaf4b65">   grid 2 kolom: 195.484px 162.922px (total 380px)
+       └─ .tv-section-card           195px   <- kartu deposit DIJEJALKAN ke kolom 1
+            └─ <form>                169px   (195 - padding 26)
+                 └─ <div csp="s5d40a7605a1b80">  grid repeat(3,1fr) gap 10px
+                      -> kolom jadi 98.9 + 61.9 + 81.7 = 242px pada wadah 169px
+                      -> MELUBER 73px
+
+   AKAR: `repeat(3, 1fr)` — `1fr` sebenarnya `minmax(auto, 1fr)`, dan `auto`
+   TIDAK BOLEH lebih kecil dari lebar konten minimum. Jadi kolomnya berhenti
+   di 61-98px (lebar teks "QRIS Instan", "Mandiri VA") dan totalnya melebihi
+   wadahnya.
+
+   Tapi masalah SEBENARNYA ada di atasnya: grid dua kolom lebar tetap
+   (195px + 163px) tidak masuk akal di layar 390px — kontennya perlu lebar
+   penuh. Di ponsel, grid itu harus SATU kolom.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+
+    /* ── Grid dua kolom di view-deposit: jadikan satu kolom penuh ──
+       Kartu deposit dan kartu ringkasan tidak boleh berdampingan di ponsel. */
+    .rs-portal-page #view-deposit [data-csp-style="s56aff50eaf4b65"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    /* ── Grid metode pembayaran (QRIS / BCA VA / Mandiri VA) ──
+       Jangan paksa 3 kolom sempit. Biarkan membungkus dengan lebar minimum
+       yang cukup untuk labelnya. */
+    .rs-portal-page #view-deposit [data-csp-style="s5d40a7605a1b80"] {
+        grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    /* Tombol metode di dalamnya: label pendek, jangan membungkus */
+    .rs-portal-page #view-deposit [data-csp-style="s5d40a7605a1b80"] > * {
+        white-space: nowrap;
+        min-width: 0;
+    }
+
+    /* ── Semua grid repeat(N, 1fr) di konsol: pakai minmax(0,1fr) ──
+       `1fr` boleh membesar melebihi wadah kalau kontennya tidak bisa
+       mengecil. `minmax(0, 1fr)` mengizinkan kolom mengecil sampai 0,
+       sehingga grid TIDAK PERNAH meluber. */
+    .rs-portal-page .tv-console-view [data-csp-style] {
+        min-width: 0;
+    }
+}
