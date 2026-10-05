@@ -1,0 +1,53 @@
+/* ============================================================================
+   csp-display.css — kelas pendukung csp-display.js
+   ============================================================================
+
+   Menggantikan gaya inline yang diblokir CSP (`style-src-attr 'none'`).
+
+   JS tidak lagi menulis `el.style.display = "flex"` (diblokir), tapi
+   menambahkan kelas .pr-d-flex + menghapus atribut hidden. Gaya di bawah
+   yang mengatur tampilannya.
+
+   URUTAN PENTING: berkas ini harus dimuat SEBELUM portal-reseller-ui.css
+   agar aturan display di sana tidak menimpa kelas ini. Kalau dimuat
+   sesudah, gunakan spesifisitas .pr-tampil.pr-d-* yang sudah dinaikkan.
+   ============================================================================ */
+
+/* Elemen yang dikendalikan JS: patuhi kelas .pr-d-*, jangan aturan bawaan. */
+.pr-tampil {
+    display: block;
+}
+
+.pr-tampil.pr-d-block { display: block; }
+.pr-tampil.pr-d-flex { display: flex; }
+.pr-tampil.pr-d-grid { display: grid; }
+.pr-tampil.pr-d-inline-flex { display: inline-flex; }
+.pr-tampil.pr-d-inline-block { display: inline-block; }
+
+/* Atribut hidden SELALU menang — ini yang menggantikan display:none. */
+.pr-tampil[hidden],
+.pr-d-flex[hidden],
+.pr-d-grid[hidden],
+.pr-d-block[hidden] {
+    display: none;
+}
+
+/* Tanpa kelas .pr-tampil, atribut hidden tetap menyembunyikan. */
+[hidden] {
+    display: none;
+}
+
+/* Tata letak yang sering dipakai JS, disiapkan sebagai kelas supaya tidak
+   perlu gaya inline. */
+.pr-layout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+    gap: var(--pr-gap, 16px);
+}
+
+.pr-layout-flex {
+    display: flex;
+    align-items: center;
+    gap: var(--pr-gap-sm, 10px);
+    flex-wrap: wrap;
+}

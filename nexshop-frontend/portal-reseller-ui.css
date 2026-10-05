@@ -2679,3 +2679,168 @@ html.pr-light .nexshop-theme-toggle {
 .rs-portal-page .tv-console-view.is-active {
     display: block;
 }
+
+/* ============================================================================
+   20. KELAS YANG DIKENDALIKAN JS TAPI BELUM PUNYA GAYA
+   ============================================================================
+
+   Ditemukan dengan MEMBANDINGKAN daftar kelas yang dipakai JS
+   (classList.add/remove/toggle) dengan kelas yang ada di CSS. Tiga kelas
+   dipakai JS tapi tidak punya gaya sama sekali, sehingga aksinya tidak
+   terlihat oleh pengguna:
+
+     - "open"        : membuka sidebar di layar kecil. CSS saya memakai
+                       "is-open", jadi tombol menu TIDAK BEKERJA.
+     - "is-warning"  : status kamera KTP saat perlu diperhatikan.
+     - "is-ready"    : status kamera KTP saat siap dipotret.
+
+   Aturan di bawah melengkapinya. Sekalian: "open" dan "is-open" sama-sama
+   didukung supaya tidak ada lagi ketidakcocokan nama.
+   ============================================================================ */
+
+/* ── Sidebar terbuka (JS memakai "open", CSS lama memakai "is-open") ── */
+@media (max-width: 1024px) {
+    .rs-portal-page .tv-sidebar.open,
+    .rs-portal-page .tv-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    /* Scrim ikut aktif saat sidebar terbuka, supaya bisa ditutup dengan
+       menekan area gelap di luarnya. */
+    .rs-portal-page .tv-sidebar.open ~ .tv-sidebar-scrim,
+    .rs-portal-page .tv-sidebar.is-open ~ .tv-sidebar-scrim {
+        display: block;
+    }
+}
+
+/* ── Status kamera KTP: peringatan & siap ── */
+.rs-portal-page .face-status.is-warning {
+    color: var(--pr-warn);
+    font-weight: 700;
+}
+
+.rs-portal-page .face-status.is-ready {
+    color: var(--pr-ok);
+    font-weight: 700;
+}
+
+/* ── Tombol menu: pastikan terlihat dan bisa ditekan ── */
+.rs-portal-page .tv-mobile-menu-button {
+    border: 1px solid var(--pr-line);
+    background: var(--pr-surface);
+    color: var(--pr-ink);
+}
+
+.rs-portal-page .tv-mobile-menu-button:hover {
+    border-color: var(--pr-accent-line);
+    color: var(--pr-accent-strong);
+}
+
+/* ============================================================================
+   21. SPASI & KERAPIAN DASHBOARD
+   ============================================================================
+   Tata letak dashboard dirapikan: jarak antar bagian konsisten, kartu
+   tidak berdempetan, dan isi kartu punya jarak dalam yang cukup.
+   ============================================================================ */
+
+/* Grid utama: satu kolom dengan jarak seragam */
+.rs-portal-page .tv-console-main .tv-main-grid-row {
+    display: grid;
+    gap: var(--pr-gap-lg);
+    padding: var(--pr-gap-lg);
+    align-content: start;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Baris widget atas */
+.rs-portal-page .tv-top-widgets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+    gap: var(--pr-gap);
+}
+
+/* Kartu: isi di dalamnya diberi jarak yang konsisten */
+.rs-portal-page .tv-section-card > * + *,
+.rs-portal-page .tv-card-widget > * + * {
+    margin-top: var(--pr-gap);
+}
+
+/* Judul bagian: pemisah yang jelas dari isinya */
+.rs-portal-page .tv-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pr-gap);
+    flex-wrap: wrap;
+    margin-bottom: var(--pr-gap);
+    padding-bottom: var(--pr-gap-sm);
+    border-bottom: 1px solid var(--pr-line);
+}
+
+/* Baris tabel: beri jarak vertikal yang cukup */
+.rs-portal-page .tv-data-table tbody td { padding: 14px 13px; }
+
+/* Tombol aksi di dalam tabel: jangan berdempetan */
+.rs-portal-page .tv-data-table td > * + * { margin-left: 6px; }
+
+/* Baris pencarian + saringan: sejajar dan berjarak */
+.rs-portal-page .tv-table-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pr-gap);
+    flex-wrap: wrap;
+    margin-bottom: var(--pr-gap);
+}
+
+/* Statistik: kartu tidak berdempetan di layar sempit */
+.rs-portal-page .tv-transaksi-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+    gap: var(--pr-gap);
+}
+
+/* Widget saldo & pengguna: tinggi seragam supaya barisnya rapi */
+.rs-portal-page .tv-top-widgets-grid > * {
+    min-height: 116px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Tautan sidebar: jarak antar item nyaman ditekan */
+.rs-portal-page .tv-nav-link { min-height: 42px; }
+
+/* Sub-menu sidebar: menjorok rapi */
+.rs-portal-page .tv-nav-secondary-group { margin-left: 6px; }
+
+/* Topbar: judul dan aksi tidak berdempetan */
+.rs-portal-page .tv-portal-topbar {
+    gap: var(--pr-gap);
+    min-height: 66px;
+}
+
+/* Kartu tier: jarak antar kartu */
+.rs-portal-page .tv-portal-tier-card + .tv-portal-tier-card { margin-top: var(--pr-gap); }
+
+/* Panel keamanan: item tidak berdempetan */
+.rs-portal-page .tv-security-link-item { min-height: 62px; }
+
+/* Grafik: beri ruang agar label tidak terpotong */
+.rs-portal-page .tv-chart-container { padding: var(--pr-gap-lg); }
+
+/* Layar kecil: kurangi padding supaya isi tidak terjepit */
+@media (max-width: 720px) {
+    .rs-portal-page .tv-console-main .tv-main-grid-row {
+        padding: var(--pr-gap);
+        gap: var(--pr-gap);
+    }
+    .rs-portal-page .tv-section-card,
+    .rs-portal-page .tv-card-widget,
+    .rs-portal-page .tv-table-card {
+        padding: var(--pr-gap);
+    }
+    .rs-portal-page .tv-portal-topbar { padding: 12px var(--pr-gap); }
+}

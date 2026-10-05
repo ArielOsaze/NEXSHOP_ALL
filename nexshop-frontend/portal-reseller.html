@@ -25,21 +25,23 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-5">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-6">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-    <script src="/theme-init.js?v=20261005-ui-5"></script>
-    <script defer src="/clean-url.js?v=20261005-ui-5"></script>
-    <script defer src="/cookie-consent.js?v=20261005-ui-5"></script>
-    <link rel="stylesheet" href="/style.css?v=20261005-ui-5">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-5">
+    <script src="/theme-init.js?v=20261005-ui-6"></script>
+    <script defer src="/clean-url.js?v=20261005-ui-6"></script>
+    <script defer src="/cookie-consent.js?v=20261005-ui-6"></script>
+    <link rel="stylesheet" href="/style.css?v=20261005-ui-6">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-6">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-5">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-5">
-<script defer src="/csp-legacy-handlers.js?v=20261005-ui-5"></script>
-<script defer src="/portal-reseller-ui.js?v=20261005-ui-5"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-6">
+    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-6">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-6">
+<script src="/csp-display.js?v=20261005-ui-6"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-6"></script>
+<script defer src="/portal-reseller-ui.js?v=20261005-ui-6"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -1280,17 +1282,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261005-ui-5"></script>
-    <script src="/auth-security.js?v=20261005-ui-5"></script>
+    <script src="/portal-password-reset.js?v=20261005-ui-6"></script>
+    <script src="/auth-security.js?v=20261005-ui-6"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261005-ui-5"></script>
+    <script src="/face-verification.js?v=20261005-ui-6"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261005-ui-5"></script>
+    <script src="/ktp-camera.js?v=20261005-ui-6"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -1368,8 +1370,8 @@
             const toast = document.getElementById("mktToast");
             if (!toast) return;
             toast.textContent = msg;
-            toast.style.display = "block";
-            setTimeout(() => { toast.style.display = "none"; }, 3500);
+            prTampil(toast);
+            setTimeout(() => { prSembunyi(toast); }, 3500);
         }
 
         // Nomor WhatsApp admin & tier aktif -- diisi dari server saat
@@ -1405,10 +1407,10 @@
                 const url = linkWhatsApp(el.getAttribute("data-wa-pesan"));
                 if (url) {
                     el.href = url;
-                    el.style.display = "";
+                    prTampil(el);
                 } else {
                     el.removeAttribute("href");
-                    el.style.display = "none";
+                    prSembunyi(el);
                 }
             });
         }
@@ -1454,7 +1456,7 @@
             const el = document.getElementById("twoFactorSettingsMessage");
             if (!el) return;
             el.textContent = message || "";
-            el.style.display = message ? "block" : "none";
+            prAtur(el, message, "block");
             el.style.color = success ? "#067647" : "#b42318";
         }
 
@@ -1520,7 +1522,7 @@
                 hidePortalTwoFactorChallenge();
                 return;
             }
-            errorEl.style.display = "none";
+            prSembunyi(errorEl);
             button.disabled = true;
             button.textContent = "Memverifikasi…";
             try {
@@ -1537,7 +1539,7 @@
                 loadPortalOverview();
             } catch (err) {
                 errorEl.textContent = err.message || "Verifikasi 2FA gagal.";
-                errorEl.style.display = "block";
+                prTampil(errorEl);
             } finally {
                 button.disabled = false;
                 button.textContent = "Verifikasi & Masuk";
@@ -1620,21 +1622,21 @@
             hidePortalTwoFactorChallenge();
             const secAuth = document.getElementById("sectionAuth");
             const secDash = document.getElementById("sectionDashboard");
-            if (secAuth) secAuth.style.display = "block";
-            if (secDash) secDash.style.display = "none";
+            if (secAuth) prTampil(secAuth);
+            if (secDash) prSembunyi(secDash);
 
             const errEl = document.getElementById("loginErrorMsg");
             if (errEl) {
                 errEl.textContent = message;
-                errEl.style.display = message ? "block" : "none";
+                prAtur(errEl, message, "block");
             }
         }
 
         function showPortalDashboard() {
             const secAuth = document.getElementById("sectionAuth");
             const secDash = document.getElementById("sectionDashboard");
-            if (secAuth) secAuth.style.display = "none";
-            if (secDash) secDash.style.display = "flex";
+            if (secAuth) prSembunyi(secAuth);
+            if (secDash) prTampil(secDash, "flex");
         }
 
         function logoutReseller() {
@@ -1656,13 +1658,13 @@
             if (mode === "register") {
                 btnReg.classList.add("active");
                 btnLogin.classList.remove("active");
-                paneLogin.style.display = "none";
-                paneReg.style.display = "block";
+                prSembunyi(paneLogin);
+                prTampil(paneReg);
             } else {
                 btnLogin.classList.add("active");
                 btnReg.classList.remove("active");
-                paneLogin.style.display = "block";
-                paneReg.style.display = "none";
+                prTampil(paneLogin);
+                prSembunyi(paneReg);
             }
         }
 
@@ -1684,7 +1686,7 @@
             if (activeLink) activeLink.classList.add("active");
 
             const widgets = document.querySelector(".tv-top-widgets-grid");
-            if (widgets) widgets.style.display = viewId === "view-dashboard" ? "grid" : "none";
+            if (widgets) prAtur(widgets, viewId === "view-dashboard", "grid");
 
             if (window.innerWidth <= 992) {
                 document.getElementById("tvSidebar")?.classList.remove("open");
@@ -1950,7 +1952,7 @@
             if (!subBar) return;
 
             if (activeOperator === "all") {
-                subBar.style.display = "none";
+                prSembunyi(subBar);
                 return;
             }
 
@@ -1972,14 +1974,14 @@
                     html += `<button type="button" class="tv-subvariant-btn ${activeSubvariant === variant ? 'active' : ''}" data-subvariant-index="${index + 1}">${escapeHtml(variant)}</button>`;
                 });
                 subBar.innerHTML = html;
-                subBar.style.display = "flex";
+                prTampil(subBar, "flex");
                 subBar.querySelectorAll("[data-subvariant-index]").forEach((button) => {
                     const index = Number(button.dataset.subvariantIndex);
                     const variant = index === 0 ? "all" : Array.from(detectedVariants)[index - 1];
                     if (variant) button.addEventListener("click", () => selectSubvariant(variant, button));
                 });
             } else {
-                subBar.style.display = "none";
+                prSembunyi(subBar);
             }
         }
 
@@ -2003,15 +2005,15 @@
                 btnGrid.style.borderColor = "#3b82f6";
                 btnTable.style.background = "rgba(16,24,40,0.06)";
                 btnTable.style.borderColor = "rgba(16,24,40,0.12)";
-                gridView.style.display = "grid";
-                tableView.style.display = "none";
+                prTampil(gridView, "grid");
+                prSembunyi(tableView);
             } else {
                 btnTable.style.background = "rgba(37,99,235,0.25)";
                 btnTable.style.borderColor = "#3b82f6";
                 btnGrid.style.background = "rgba(16,24,40,0.06)";
                 btnGrid.style.borderColor = "rgba(16,24,40,0.12)";
-                gridView.style.display = "none";
-                tableView.style.display = "block";
+                prSembunyi(gridView);
+                prTampil(tableView);
             }
             filterAndRenderProducts();
         }
@@ -2020,7 +2022,7 @@
             const q = (document.getElementById("inputSearchOperator")?.value || "").toLowerCase().trim();
             document.querySelectorAll(".tv-operator-pill").forEach(pill => {
                 const text = pill.textContent.toLowerCase();
-                pill.style.display = text.includes(q) ? "flex" : "none";
+                prAtur(pill, text.includes(q), "flex");
             });
         }
 
@@ -2853,7 +2855,7 @@
 
         function lanjutStep2() {
             const errEl = document.getElementById("regErrorMsg");
-            errEl.style.display = "none";
+            prSembunyi(errEl);
             bersihkanPesan();
 
             const salah = periksaStep1();
@@ -2873,7 +2875,7 @@
                 errEl.textContent = salah.length === 1
                     ? "Ada 1 isian yang perlu diperbaiki sebelum lanjut."
                     : `Ada ${salah.length} isian yang perlu diperbaiki sebelum lanjut.`;
-                errEl.style.display = "block";
+                prTampil(errEl);
                 errEl.scrollIntoView({ behavior: "smooth", block: "center" });
 
                 const pertama = document.getElementById(salah[0][0]);
@@ -3032,7 +3034,7 @@
             e.preventDefault();
             const errEl = document.getElementById("regErrorMsg");
             const btn = document.getElementById("btnRegisterSubmit");
-            errEl.style.display = "none";
+            prSembunyi(errEl);
 
             // Periksa ulang isian langkah 1: pendaftar bisa kembali ke langkah 1
             // lalu mengosongkan field setelah lolos validasi pertama.
@@ -3049,14 +3051,14 @@
                     }
                 });
                 errEl.textContent = "Ada isian di langkah 1 yang perlu diperbaiki.";
-                errEl.style.display = "block";
+                prTampil(errEl);
                 return;
             }
 
             const file = ktpFileHasil;
             if (!file) {
                 errEl.textContent = "Foto KTP belum diambil. Buka kamera di langkah verifikasi lalu potret KTP kamu.";
-                errEl.style.display = "block";
+                prTampil(errEl);
                 return;
             }
 
@@ -3113,7 +3115,7 @@
                 // ke login portal. User harus membuat credential portal terpisah.
                 if (data.code === "PORTAL_EMAIL_MUST_BE_SEPARATE" || data.code === "PORTAL_EMAIL_ALREADY_REGISTERED") {
                     errEl.textContent = data.message || "Gunakan email dan password Portal Reseller yang berbeda dari akun belanja.";
-                    errEl.style.display = "block";
+                    prTampil(errEl);
                     return;
                 }
 
@@ -3132,7 +3134,7 @@
                 errEl.textContent = err instanceof TypeError
                     ? "Tidak dapat menghubungi server NexShop. Periksa koneksi lalu coba lagi."
                     : (err.message || "Pendaftaran belum dapat diproses. Coba lagi sebentar.");
-                errEl.style.display = "block";
+                prTampil(errEl);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8.4" r="3.6"/><path d="M4.2 19.2c0-3.2 2.6-5.2 5.8-5.2 1.4 0 2.6.4 3.6 1"/><path d="m14.8 17.4 1.7 1.7 3.3-3.4"/></svg> <span>Daftar Akun Portal Reseller &amp; Kirim Berkas KYC</span>`;
@@ -3144,7 +3146,7 @@
             e.preventDefault();
             const errEl = document.getElementById("loginErrorMsg");
             const btn = document.getElementById("btnLoginSubmit");
-            errEl.style.display = "none";
+            prSembunyi(errEl);
 
             btn.disabled = true;
             btn.innerHTML = `<i class="fa-solid fa-spinner mkt-spin" style="font-size:1.1rem;" aria-hidden="true"></i> Masuk...`;
@@ -3182,7 +3184,7 @@
                 errEl.textContent = err instanceof TypeError
                     ? "Tidak dapat menghubungi server NexShop. Periksa koneksi lalu coba lagi."
                     : (err.message || "Login belum dapat diproses. Coba lagi sebentar.");
-                errEl.style.display = "block";
+                prTampil(errEl);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 4.8h3.2a1.6 1.6 0 0 1 1.6 1.6v11.2a1.6 1.6 0 0 1-1.6 1.6h-3.2"/><path d="M9.6 12h9"/><path d="m13 8.4 3.6 3.6-3.6 3.6"/><path d="M4.8 4.8v14.4"/></svg> <span>Masuk ke Konsol Distributor</span>`;
@@ -3264,7 +3266,7 @@
                     const errEl = document.getElementById("loginErrorMsg");
                     if (errEl) {
                         errEl.textContent = data.message || "Portal Reseller belum siap di server. Admin perlu menerapkan migration terbaru.";
-                        errEl.style.display = "block";
+                        prTampil(errEl);
                     }
                     return;
                 }
@@ -3313,11 +3315,11 @@
 
                     // Update Status Banner, Chip & API Credentials
                     if (pendingBanner) {
-                        pendingBanner.style.display = isApproved ? "none" : "flex";
+                        prAtur(pendingBanner, !(isApproved), "flex");
                     }
                     const apiNotice = document.getElementById("apiPendingNotice");
                     if (apiNotice) {
-                        apiNotice.style.display = isApproved ? "none" : "flex";
+                        prAtur(apiNotice, !(isApproved), "flex");
                     }
                     const statusChip = document.getElementById("topWidgetStatusChip");
                     if (statusChip) {
@@ -3883,11 +3885,11 @@
                 clearInterval(activeResellerTopupPoll);
                 activeResellerTopupPoll = null;
             }
-            document.getElementById("depositQrisCard").style.display = "none";
+            prSembunyi(document.getElementById("depositQrisCard"));
             document.getElementById("depositVaCard").hidden = true;
-            document.getElementById("depositVaCard").style.display = "none";
-            document.getElementById("depositSuccessCard").style.display = "none";
-            document.getElementById("depositFormCard").style.display = "block";
+            prSembunyi(document.getElementById("depositVaCard"));
+            prSembunyi(document.getElementById("depositSuccessCard"));
+            prTampil(document.getElementById("depositFormCard"));
             showToast("Deposit dibatalkan");
         }
 
@@ -3896,11 +3898,11 @@
                 clearInterval(activeResellerTopupPoll);
                 activeResellerTopupPoll = null;
             }
-            document.getElementById("depositQrisCard").style.display = "none";
+            prSembunyi(document.getElementById("depositQrisCard"));
             document.getElementById("depositVaCard").hidden = true;
-            document.getElementById("depositVaCard").style.display = "none";
-            document.getElementById("depositSuccessCard").style.display = "none";
-            document.getElementById("depositFormCard").style.display = "block";
+            prSembunyi(document.getElementById("depositVaCard"));
+            prSembunyi(document.getElementById("depositSuccessCard"));
+            prTampil(document.getElementById("depositFormCard"));
             switchConsoleView("view-overview");
         }
 
@@ -3924,10 +3926,10 @@
                         clearInterval(activeResellerTopupPoll);
                         activeResellerTopupPoll = null;
 
-                        document.getElementById("depositQrisCard").style.display = "none";
+                        prSembunyi(document.getElementById("depositQrisCard"));
                         document.getElementById("depositVaCard").hidden = true;
-                        document.getElementById("depositVaCard").style.display = "none";
-                        document.getElementById("depositSuccessCard").style.display = "block";
+                        prSembunyi(document.getElementById("depositVaCard"));
+                        prTampil(document.getElementById("depositSuccessCard"));
                         document.getElementById("resellerDepositSuccessMsg").textContent = `Deposit saldo sebesar Rp ${Number(amount).toLocaleString('id-ID')} berhasil diverifikasi.`;
 
                         loadPortalOverview();
@@ -3991,11 +3993,11 @@
                         ? "Berlaku sampai: " + String(data.expired)
                         : "Masa berlaku mengikuti invoice provider.";
 
-                    document.getElementById("depositFormCard").style.display = "none";
-                    document.getElementById("depositQrisCard").style.display = "none";
-                    document.getElementById("depositSuccessCard").style.display = "none";
+                    prSembunyi(document.getElementById("depositFormCard"));
+                    prSembunyi(document.getElementById("depositQrisCard"));
+                    prSembunyi(document.getElementById("depositSuccessCard"));
                     document.getElementById("depositVaCard").hidden = false;
-                    document.getElementById("depositVaCard").style.display = "block";
+                    prTampil(document.getElementById("depositVaCard"));
 
                     showToast(`${bankName} berhasil dibuat. Silakan transfer ke nomor VA.`);
                     startResellerTopupPolling({
@@ -4041,9 +4043,9 @@
                     }
                     document.getElementById("resellerQrisAmount").textContent = "Rp " + Number(amount).toLocaleString("id-ID");
 
-                    document.getElementById("depositFormCard").style.display = "none";
-                    document.getElementById("depositSuccessCard").style.display = "none";
-                    document.getElementById("depositQrisCard").style.display = "block";
+                    prSembunyi(document.getElementById("depositFormCard"));
+                    prSembunyi(document.getElementById("depositSuccessCard"));
+                    prTampil(document.getElementById("depositQrisCard"));
 
                     showToast("QRIS berhasil dibuat! Silakan scan untuk membayar.");
 
