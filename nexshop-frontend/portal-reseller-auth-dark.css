@@ -373,9 +373,11 @@
     background: #0E7490 !important;
 }
 
-/* Tombol sekunder */
+/* Tombol sekunder -- KECUALI tombol "Tampilkan" (pw-lihat), yang punya
+   aturan sendiri di bagian 7. Tanpa pengecualian ini, min-height 44px di
+   sini MENGALAHKAN height 30px di sana dan tombolnya jadi 44px. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-ghost,
-.rs-portal-page:has(#sectionAuth:not([hidden])) button[type="button"]:not(#sakelarPasswordLogin) {
+.rs-portal-page:has(#sectionAuth:not([hidden])) button[type="button"]:not(.pw-lihat):not([id^="sakelarPassword"]) {
     background: transparent !important;
     border: 1px solid #3D3D3D !important;
     border-radius: 7px !important;
