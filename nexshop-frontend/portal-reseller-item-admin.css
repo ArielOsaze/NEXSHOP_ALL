@@ -332,3 +332,41 @@
 .rs-portal-page #tvSecurityList .tv-security-link-item:last-child {
     border-bottom: 0 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   12. SISA RUANG UNTUK TEKS TERPANJANG
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR dengan canvas measureText:
+     "Two-Factor Authentication belum tersedia"  lebar 255px dari 261px
+     -> hanya sisa 6px (2%). MUAT, tapi terlihat "mepek".
+
+   Vision membacanya sebagai "terpotong" karena terlalu rapat ke tepi --
+   pengukuran membuktikan tidak terpotong (scrollW = clientW = 261,
+   clamp = none, ellipsis = clip).
+
+   Perbaikan: longgarkan sedikit supaya ada sisa ruang yang nyaman,
+   tanpa mengurangi ukuran font (12.8px tetap, standar pemilik toko).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Ikon sedikit lebih kecil + gap lebih rapat -> teks dapat ~12px lebih */
+.rs-portal-page #tvSecurityList .tv-security-link-item {
+    gap: 8px !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-ikon {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-ikon svg {
+    width: 12px !important;
+    height: 12px !important;
+    stroke-width: 2 !important;
+}
+
+/* Padding kartu sedikit lebih rapat -> lebih banyak ruang untuk teks */
+.rs-portal-page .tv-card-widget {
+    padding: 13px 14px !important;
+}
