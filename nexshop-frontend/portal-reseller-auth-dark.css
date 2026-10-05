@@ -241,18 +241,43 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   7. TOMBOL "TAMPILKAN" — KECIL, TIDAK MEMAKAN TINGGI
-   ══════════════════════════════════════════════════════════════════════════ */
+   7. TOMBOL "TAMPILKAN" — DI DALAM KOLOM, TIDAK MEMAKAN TINGGI
+   ══════════════════════════════════════════════════════════════════════════
 
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sakelarPasswordLogin,
-.rs-portal-page:has(#sectionAuth:not([hidden])) [id^="sakelarPassword"],
+   BUG YANG DITEMUKAN (kritik vision: "kotak putih Tampilkan menumpuk di
+   kolom password"):
+
+   TERUKUR: tombol #sakelarPassword2 punya position=RELATIVE, bukan absolute.
+   Akibatnya tombol TURUN KE BARIS BARU di bawah input (top=1246 sedangkan
+   input-nya di ~1200), dan terlihat seperti elemen rusak yang menumpuk.
+
+   AKAR: ada TIGA id berbeda di HTML:
+       #sakelarPasswordLogin   (form masuk)
+       #sakelarPassword1       (daftar: password)
+       #sakelarPassword2       (daftar: ulangi password)
+   Selektor [id^="sakelarPassword"] HARUS menangkap ketiganya. Sebelumnya
+   aku menulis #sakelarPasswordLogin lebih dulu sehingga hanya form masuk
+   yang tertangani -- dua tombol lain tetap relative.
+
+   Perbaikan: satu selektor untuk KETIGA id, position absolute di dalam
+   .pw-wrap (yang sudah position: relative). */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-wrap {
+    position: relative !important;
+    display: block !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-wrap > button.pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"],
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat {
     position: absolute !important;
-    right: 8px !important;
+    right: 7px !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
+    margin: 0 !important;
     min-height: 0 !important;
     height: 30px !important;
+    width: auto !important;
     padding: 0 10px !important;
     background: #292929 !important;
     border: 1px solid #3D3D3D !important;
@@ -260,17 +285,27 @@
     color: #B8B8B8 !important;
     font-size: 12.8px !important;
     font-weight: 600 !important;
+    font-family: inherit !important;
     line-height: 1 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     cursor: pointer !important;
+    z-index: 2 !important;
+    white-space: nowrap !important;
 }
 
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sakelarPasswordLogin:hover,
-.rs-portal-page:has(#sectionAuth:not([hidden])) [id^="sakelarPassword"]:hover {
+.rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"]:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:hover {
     color: #F0F0F0 !important;
     border-color: #22D3EE !important;
+    background: #333333 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"]:focus-visible,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:focus-visible {
+    outline: 2px solid #22D3EE !important;
+    outline-offset: 2px !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat__teks {
@@ -278,12 +313,13 @@
     font-size: 12.8px !important;
     line-height: 1 !important;
     white-space: nowrap !important;
+    color: inherit !important;
 }
 
-/* Wadah kolom password: posisi relatif supaya tombol bisa absolute */
-.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat-wrap,
-.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="pw-lihat"] {
-    position: relative !important;
+/* Kekuatan password: tidak boleh mendorong tata letak */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength {
+    margin-top: 8px !important;
+    font-size: 12.8px !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
