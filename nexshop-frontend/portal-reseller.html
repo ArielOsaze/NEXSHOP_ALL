@@ -1352,7 +1352,7 @@
         }
     </style>
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
-<link rel="stylesheet" href="/portal-reseller.css?v=20261005-ui-polish-2">
+<link rel="stylesheet" href="/portal-reseller.css?v=20261005-steps-ktp-1">
 <script defer src="/csp-legacy-handlers.js?v=20260909-portal-qris-selection-1"></script>
 <script defer src="/portal-reseller-ui.js?v=20260903-portal-mobile-nav-3"></script>
 </head>
@@ -1468,10 +1468,23 @@
                 <form id="formResellerRegister">
                     <div id="regErrorMsg" class="tv-auth-error-message" data-csp-style="sc6479dc91a2daf"></div>
 
-                    <!-- Kelompok 1: kredensial masuk portal -->
+                    <!-- Penanda langkah. Form dipecah dua supaya pendaftar
+                         tidak langsung dihadapkan pada 11 field sekaligus,
+                         dan bagian verifikasi bisa dijelaskan sendiri. -->
+                    <ol class="reg-steps" id="regSteps">
+                        <li class="reg-step is-active" data-step="1">
+                            <span class="reg-step-num">1</span><span class="reg-step-label">Data Diri</span>
+                        </li>
+                        <li class="reg-step" data-step="2">
+                            <span class="reg-step-num">2</span><span class="reg-step-label">Verifikasi Berkas</span>
+                        </li>
+                    </ol>
+
+                    <!-- ============ LANGKAH 1: DATA DIRI ============ -->
+                    <div id="regStep1" class="reg-step-panel">
                     <fieldset class="reg-group">
                         <legend class="reg-group-title">
-                            <span class="reg-group-num">1</span> Akun Portal
+                            Akun Portal
                             <span class="reg-group-hint">Untuk masuk ke portal setelah disetujui</span>
                         </legend>
                         <div class="tv-register-grid">
@@ -1487,10 +1500,9 @@
                         </div>
                     </fieldset>
 
-                    <!-- Kelompok 2: identitas sesuai KTP -->
                     <fieldset class="reg-group">
                         <legend class="reg-group-title">
-                            <span class="reg-group-num">2</span> Data Diri
+                            Data Diri
                             <span class="reg-group-hint">Harus sama persis dengan KTP</span>
                         </legend>
                         <div class="tv-register-grid">
@@ -1516,10 +1528,9 @@
                         </div>
                     </fieldset>
 
-                    <!-- Kelompok 3: gambaran usaha (opsional, bisa dilewati) -->
                     <fieldset class="reg-group">
                         <legend class="reg-group-title">
-                            <span class="reg-group-num">3</span> Gambaran Usaha
+                            Gambaran Usaha
                             <span class="reg-group-hint">Membantu kami menyesuaikan layanan</span>
                         </legend>
                         <div class="tv-register-grid">
@@ -1543,56 +1554,94 @@
                         </div>
                     </fieldset>
 
-                    <!-- Kelompok 4: berkas verifikasi -->
+                    <button type="button" id="btnLanjutStep2" class="tv-auth-primary" data-csp-onclick="hlanjutStep2">
+                        <span>Lanjut ke Verifikasi</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <p class="reg-footnote">Langkah berikutnya: foto KTP dan verifikasi wajah.</p>
+                    </div>
+
+                    <!-- ============ LANGKAH 2: VERIFIKASI BERKAS ============ -->
+                    <div id="regStep2" class="reg-step-panel" hidden>
+
+                    <!-- =============================================================== -->
+                    <!-- FOTO KTP — WAJIB LEWAT KAMERA                                   -->
+                    <!--                                                                 -->
+                    <!-- Tidak ada pilihan unggah dari galeri, dan itu disengaja: kalau   -->
+                    <!-- berkas boleh dipilih dari galeri, pendaftar bisa memakai foto    -->
+                    <!-- KTP orang lain atau hasil suntingan. Dengan memotret langsung,   -->
+                    <!-- kartu fisiknya harus benar-benar ada di depan kamera.            -->
+                    <!-- =============================================================== -->
                     <fieldset class="reg-group">
                         <legend class="reg-group-title">
-                            <span class="reg-group-num">4</span> Verifikasi Berkas
-                            <span class="reg-group-hint">Wajib — tanpa ini pengajuan tidak bisa ditinjau</span>
+                            Foto KTP
+                            <span class="reg-group-hint">Harus dipotret langsung, tidak bisa dari galeri</span>
                         </legend>
 
-                    <!-- Upload Foto KTP -->
-                    <div data-csp-style="sc0cf36691966f4">
-                        <label class="form-label">Foto KTP <span class="reg-wajib">*</span></label>
-                        <div id="ktpDropzone" data-csp-style="sd45a618d56869b">
-                            <input aria-label="Unggah foto KTP untuk verifikasi" type="file" id="ktpFile" accept="image/*" data-csp-style="sd0466aa33fa806">
-                            <div id="ktpUploadPrompt">
-                                <i class="fa-regular fa-image" data-csp-style="s70c22bdd5565f7" aria-hidden="true"></i>
-                                <div data-csp-style="s2706ff4a0d9ff6">Ketuk untuk pilih foto KTP</div>
-                                <div data-csp-style="s59429616482a6c">Pastikan seluruh kartu terlihat &amp; tidak silau</div>
+                        <div id="ktpIdlePanel">
+                            <div class="face-note">
+                                <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                                <span>Siapkan KTP asli. Kamera akan membuka bingkai seukuran KTP — cukup posisikan kartunya sampai pas.</span>
                             </div>
-                            <!-- BUG FIX: style lama menulis `display` DUA KALI
-                                 ("display:none; ... ;display:inline-block"). Deklarasi
-                                 terakhir yang menang, jadi kotak pratinjau ini selalu
-                                 tampil sejak awal -- memunculkan ikon gambar rusak plus
-                                 tombol hapus melayang padahal belum ada file dipilih.
-                                 Sekarang cuma satu deklarasi display, dan JS yang
-                                 mengubahnya jadi inline-block setelah file dibaca. -->
-                            <div id="ktpPreviewBox" data-csp-style="sb2ab78c0b299c7">
-                                <img id="ktpPreviewImg" src="" alt="KTP" data-csp-style="s79894e6e448395">
-                                <button type="button" data-csp-onclick="h37a42970c29ca5" data-csp-style="sa4d614ce31a35f">&times;</button>
+                            <button type="button" id="btnMulaiKtpCam" class="tv-auth-primary" data-csp-onclick="hstartKtpCam">
+                                <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                                <span>Buka Kamera</span>
+                            </button>
+                        </div>
+
+                        <div id="ktpCamPanel" hidden>
+                            <div class="ktp-cam-wrap">
+                                <video id="ktpVideo" playsinline autoplay muted></video>
+                                <!-- Kotak panduan: rasio mengikuti ukuran KTP asli
+                                     (85,60 x 53,98 mm = 1,586:1) supaya pendaftar
+                                     bisa memposisikan kartunya dengan pas. -->
+                                <div class="ktp-frame" aria-hidden="true">
+                                    <span class="ktp-corner tl"></span><span class="ktp-corner tr"></span>
+                                    <span class="ktp-corner bl"></span><span class="ktp-corner br"></span>
+                                </div>
+                            </div>
+                            <p id="ktpStatus" class="face-status" role="status" aria-live="polite">Menyiapkan kamera…</p>
+                            <div class="ktp-cam-actions">
+                                <button type="button" id="btnAmbilKtp" class="tv-auth-primary" data-csp-onclick="hambilKtp">
+                                    <i class="fa-solid fa-camera-retro" aria-hidden="true"></i>
+                                    <span>Ambil Foto</span>
+                                </button>
+                                <button type="button" id="btnBatalKtpCam" class="face-btn-cancel" data-csp-onclick="hbatalKtpCam">Batalkan</button>
                             </div>
                         </div>
-                    </div>
+
+                        <div id="ktpHasilPanel" hidden>
+                            <div class="ktp-preview-wrap">
+                                <img id="ktpHasilImg" src="" alt="Hasil foto KTP">
+                                <span class="ktp-preview-badge"><i class="fa-solid fa-check" aria-hidden="true"></i> Terpotret</span>
+                            </div>
+                            <button type="button" id="btnUlangiKtp" class="face-btn-cancel" data-csp-onclick="hstartKtpCam">
+                                Potret Ulang
+                            </button>
+                        </div>
+
+                        <p id="ktpErrorText" class="auth-error hidden" role="alert" aria-live="polite"></p>
+                    </fieldset>
 
                     <!-- =============================================================== -->
                     <!-- VERIFIKASI WAJAH (SELFIE + LIVENESS)                            -->
                     <!--                                                                 -->
-                    <!-- Menutup celah "cuma modal KTP": unggah foto KTP saja tidak      -->
-                    <!-- membuktikan pemohon adalah orang di KTP itu. Di sini wajah di   -->
-                    <!-- KTP dicocokkan dengan selfie yang diambil langsung dari kamera, -->
-                    <!-- ditambah gerakan liveness supaya foto diam / foto layar HP      -->
-                    <!-- tidak lolos.                                                     -->
+                    <!-- Menutup celah "cuma modal KTP": foto KTP saja tidak membuktikan  -->
+                    <!-- pemohon adalah orang di KTP itu. Wajah di KTP dicocokkan dengan  -->
+                    <!-- selfie dari kamera, ditambah gerakan liveness supaya foto diam   -->
+                    <!-- atau foto layar HP tidak lolos.                                  -->
                     <!--                                                                 -->
                     <!-- Perhitungannya jalan di HP pendaftar, bukan di server, karena    -->
-                    <!-- server hanya 1 core. Hasilnya ditampilkan ke admin sebagai      -->
-                    <!-- bahan pertimbangan; admin tetap yang memutuskan ACC/tolak.      -->
+                    <!-- server hanya 1 core. Hasilnya ditampilkan ke admin sebagai       -->
+                    <!-- bahan pertimbangan; admin tetap yang memutuskan ACC/tolak.       -->
                     <!-- =============================================================== -->
-                    <div id="faceVerifyBox" data-csp-style="sc0cf36691966f4">
-                        <label class="form-label">
-                            <i class="fa-solid fa-face-smile" aria-hidden="true"></i>
-                            Verifikasi Wajah <span data-csp-style="sc0b89d302c9562">*</span>
-                        </label>
+                    <fieldset class="reg-group">
+                        <legend class="reg-group-title">
+                            Verifikasi Wajah
+                            <span class="reg-group-hint">Wajah dicocokkan dengan foto KTP</span>
+                        </legend>
 
+                        <div id="faceVerifyBox">
                         <div id="faceIdlePanel" class="face-panel">
                             <div class="face-note">
                                 <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
@@ -1624,22 +1673,28 @@
                         </div>
 
                         <p id="faceErrorText" class="auth-error hidden" role="alert" aria-live="polite"></p>
-                    </div>
+                        </div>
+                    </fieldset>
 
                     <div data-csp-style="se13d3bb5fe5799">
                         <label class="form-label" for="regNote">Catatan untuk Verifikator <span class="reg-opsional">opsional</span></label>
                         <textarea id="regNote" rows="2" placeholder="Ada hal yang perlu kami tahu?" data-csp-style="s366a3e19b27d65"></textarea>
                     </div>
-                    </fieldset>
 
                     <div id="resellerRegisterTurnstile" class="auth-turnstile" hidden></div>
                     <p id="resellerRegisterTurnstileStatus" class="auth-error hidden" role="alert" aria-live="polite"></p>
 
-                    <button type="submit" id="btnRegisterSubmit" class="tv-auth-primary" data-csp-style="s8ace4e6d67ca68">
-                        <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-                        <span>Kirim Pengajuan</span>
-                    </button>
-                    <p class="reg-footnote">Kami tinjau dalam 1×24 jam kerja. Hasilnya dikabari lewat WhatsApp yang kamu isi di atas.</p>
+                    <div class="reg-step2-actions">
+                        <button type="button" id="btnKembaliStep1" class="face-btn-cancel" data-csp-onclick="hkembaliStep1">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali
+                        </button>
+                        <button type="submit" id="btnRegisterSubmit" class="tv-auth-primary" data-csp-style="s8ace4e6d67ca68">
+                            <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                            <span>Kirim Pengajuan</span>
+                        </button>
+                    </div>
+                    <p class="reg-footnote">Kami tinjau dalam 1×24 jam kerja. Hasilnya dikabari lewat WhatsApp yang kamu isi di langkah pertama.</p>
+                    </div>
                 </form>
             </div>
             </div>
@@ -2474,10 +2529,14 @@
     <script src="/portal-password-reset.js?v=20260909-portal-reset-1"></script>
     <script src="/auth-security.js?v=20260908-auth-resilience-1"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
-         pendaftar, bukan di server. Pustaka face-api.js (7 MB) baru diunduh
-         saat pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak
-         memberatkan pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261005-face-verify-1"></script>
+         pendaftar, bukan di server. Pustaka face-api baru diunduh saat
+         pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
+         pemuatan halaman. -->
+    <script src="/face-verification.js?v=20261005-vlad-1"></script>
+    <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
+         Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
+         ada di depan kamera. -->
+    <script src="/ktp-camera.js?v=20261005-ktp-cam-1"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -3598,38 +3657,120 @@
             }
         });
 
-        // ── Upload KTP ──
-        const ktpDropzone = document.getElementById("ktpDropzone");
-        const ktpFileInput = document.getElementById("ktpFile");
-        if (ktpDropzone && ktpFileInput) {
-            ktpDropzone.addEventListener("click", () => ktpFileInput.click());
-            ktpFileInput.addEventListener("change", (e) => {
-                const file = e.target.files && e.target.files[0];
-                if (file) {
-                    // KTP baru = verifikasi wajah lama batal.
-                    if (typeof resetFaceVerification === "function") resetFaceVerification();
-                    const reader = new FileReader();
-                    reader.onload = (re) => {
-                        document.getElementById("ktpPreviewImg").src = re.target.result;
-                        document.getElementById("ktpUploadPrompt").style.display = "none";
-                        document.getElementById("ktpPreviewBox").style.display = "inline-block";
-                    };
-                    reader.readAsDataURL(file);
-                }
+        // ===========================================================
+        // FOTO KTP — WAJIB LEWAT KAMERA
+        //
+        // Tidak ada input file sama sekali, dan itu disengaja: kalau berkas
+        // boleh dipilih dari galeri, pendaftar bisa memakai foto KTP orang
+        // lain atau hasil suntingan. Dengan memotret langsung, kartu
+        // fisiknya harus benar-benar ada di depan kamera.
+        // ===========================================================
+        let ktpFileHasil = null;   // File hasil pemotretan, siap diunggah
+        let ktpPreviewUrl = null;  // object URL untuk pratinjau
+
+        function ktpEl(id) { return document.getElementById(id); }
+
+        function ktpPanel(nama) {
+            ["ktpIdlePanel", "ktpCamPanel", "ktpHasilPanel"].forEach((id) => {
+                const el = ktpEl(id);
+                if (el) el.hidden = (id !== nama);
             });
         }
 
-        function removeKtpFile(e) {
-            e.stopPropagation();
-            ktpFileInput.value = "";
-            uploadedKtpUrl = "";
-            document.getElementById("ktpPreviewImg").src = "";
-            document.getElementById("ktpUploadPrompt").style.display = "block";
-            document.getElementById("ktpPreviewBox").style.display = "none";
-            // Ganti KTP = hasil verifikasi wajah lama tidak berlaku lagi,
-            // karena wajah yang sudah diverifikasi milik KTP yang berbeda.
+        function ktpPesan(pesan, jenis) {
+            const status = ktpEl("ktpStatus");
+            if (status && jenis !== "error") {
+                status.textContent = pesan || "";
+                status.classList.toggle("is-warning", jenis === "peringatan");
+                status.classList.toggle("is-ready", jenis === "siap");
+            }
+            const err = ktpEl("ktpErrorText");
+            if (err) {
+                if (jenis === "error" && pesan) { err.textContent = pesan; err.classList.remove("hidden"); }
+                else { err.classList.add("hidden"); err.textContent = ""; }
+            }
+        }
+
+        function ktpBersihkanPreview() {
+            if (ktpPreviewUrl) { try { URL.revokeObjectURL(ktpPreviewUrl); } catch (_) {} ktpPreviewUrl = null; }
+            const img = ktpEl("ktpHasilImg");
+            if (img) img.removeAttribute("src");
+        }
+
+        async function startKtpCam() {
+            ktpPesan("", null);
+            if (!window.NexShopKtpCamera) {
+                ktpPesan("Fitur kamera belum termuat. Muat ulang halaman ini.", "error");
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                ktpPesan("Peramban ini tidak mendukung akses kamera. Coba buka lewat Chrome atau Safari terbaru.", "error");
+                return;
+            }
+
+            ktpBersihkanPreview();
+            ktpFileHasil = null;
+            ktpPanel("ktpCamPanel");
+            const tombol = ktpEl("btnAmbilKtp");
+            if (tombol) tombol.disabled = true;
+
+            try {
+                await window.NexShopKtpCamera.mulai({
+                    video: ktpEl("ktpVideo"),
+                    onStatus: (pesan, jenis) => {
+                        ktpPesan(pesan, jenis);
+                        // Tombol baru aktif setelah kartunya benar-benar terlihat.
+                        if (tombol) tombol.disabled = (jenis === "peringatan");
+                    },
+                    onHasil: () => {}
+                });
+            } catch (err) {
+                const pesan = String(err && err.message || "");
+                ktpPanel("ktpIdlePanel");
+                ktpPesan(
+                    /permission|denied|notallowed/i.test(pesan)
+                        ? "Akses kamera ditolak. Izinkan kamera di pengaturan peramban lalu coba lagi."
+                        : /notfound|devices/i.test(pesan)
+                            ? "Kamera tidak ditemukan di perangkat ini."
+                            : (pesan || "Gagal membuka kamera."),
+                    "error"
+                );
+            }
+        }
+
+        async function ambilKtp() {
+            if (!window.NexShopKtpCamera) return;
+            const tombol = ktpEl("btnAmbilKtp");
+            if (tombol) tombol.disabled = true;
+
+            const hasil = await window.NexShopKtpCamera.ambil();
+            window.NexShopKtpCamera.hentikan();
+
+            if (!hasil || !hasil.ok) {
+                ktpPanel("ktpIdlePanel");
+                ktpPesan((hasil && hasil.pesan) || "Gagal mengambil foto. Coba lagi.", "error");
+                return;
+            }
+
+            ktpFileHasil = hasil.file;
+            ktpBersihkanPreview();
+            ktpPreviewUrl = URL.createObjectURL(hasil.file);
+            ktpEl("ktpHasilImg").src = ktpPreviewUrl;
+            ktpPanel("ktpHasilPanel");
+
+            // KTP baru = verifikasi wajah lama tidak berlaku lagi.
             if (typeof resetFaceVerification === "function") resetFaceVerification();
         }
+
+        function batalKtpCam() {
+            if (window.NexShopKtpCamera) window.NexShopKtpCamera.hentikan();
+            ktpPanel(ktpFileHasil ? "ktpHasilPanel" : "ktpIdlePanel");
+        }
+
+        // Handler untuk atribut data-csp-onclick (CSP melarang onclick inline).
+        window.hstartKtpCam = () => { startKtpCam(); };
+        window.hambilKtp = () => { ambilKtp(); };
+        window.hbatalKtpCam = () => { batalKtpCam(); };
 
         async function uploadKtpFile(file) {
             const formData = new FormData();
@@ -3709,9 +3850,9 @@
             if (faceSedangJalan) return;
             facePesanError("");
 
-            const fileKtp = ktpFileInput.files && ktpFileInput.files[0];
+            const fileKtp = ktpFileHasil;
             if (!fileKtp) {
-                facePesanError("Unggah foto KTP terlebih dahulu, lalu jalankan verifikasi wajah.");
+                facePesanError("Potret KTP dulu di bagian atas, lalu jalankan verifikasi wajah.");
                 return;
             }
             if (!window.NexShopFaceVerification) {
@@ -3825,6 +3966,56 @@
         window.hstartFaceScan = () => { startFaceScan(); };
         window.hcancelFaceScan = () => { cancelFaceScan(); };
 
+        // ===========================================================
+        // NAVIGASI DUA LANGKAH
+        //
+        // Form dipecah supaya pendaftar tidak langsung dihadapkan pada 11
+        // field. Langkah 1 diisi dulu; kalau ada yang kosong atau tidak
+        // valid, perpindahan ditahan dan kesalahannya ditunjukkan di field
+        // yang bersangkutan — bukan pesan umum di atas form.
+        // ===========================================================
+        function tampilkanLangkah(nomor) {
+            const s1 = document.getElementById("regStep1");
+            const s2 = document.getElementById("regStep2");
+            if (!s1 || !s2) return;
+            s1.hidden = nomor !== 1;
+            s2.hidden = nomor !== 2;
+
+            document.querySelectorAll(".reg-step").forEach((el) => {
+                const n = Number(el.dataset.step);
+                el.classList.toggle("is-active", n === nomor);
+                el.classList.toggle("is-done", n < nomor);
+            });
+
+            const kotak = document.getElementById("tvAuthCard") || document.querySelector(".tv-guest-auth-wrap");
+            if (kotak) kotak.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function lanjutStep2() {
+            const errEl = document.getElementById("regErrorMsg");
+            errEl.style.display = "none";
+
+            // Validasi memakai aturan bawaan peramban supaya pesannya
+            // konsisten dengan yang sudah dikenal pendaftar.
+            const fields = ["regEmail", "regPassword", "regFullname", "regWhatsapp", "regNik"];
+            for (const id of fields) {
+                const el = document.getElementById(id);
+                if (el && !el.checkValidity()) {
+                    el.reportValidity();
+                    el.focus();
+                    return;
+                }
+            }
+            tampilkanLangkah(2);
+        }
+
+        function kembaliStep1() {
+            tampilkanLangkah(1);
+        }
+
+        window.hlanjutStep2 = () => { lanjutStep2(); };
+        window.hkembaliStep1 = () => { kembaliStep1(); };
+
         // ── Submit Register ──
         document.getElementById("formResellerRegister").addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -3832,9 +4023,9 @@
             const btn = document.getElementById("btnRegisterSubmit");
             errEl.style.display = "none";
 
-            const file = ktpFileInput.files && ktpFileInput.files[0];
-            if (!file && !uploadedKtpUrl) {
-                errEl.textContent = "Foto KTP (KYC) wajib dipilih untuk verifikasi kemitraan.";
+            const file = ktpFileHasil;
+            if (!file) {
+                errEl.textContent = "Foto KTP belum diambil. Buka kamera di langkah verifikasi lalu potret KTP kamu.";
                 errEl.style.display = "block";
                 return;
             }
@@ -3849,7 +4040,6 @@
                 if (file && !uploadedKtpUrl) {
                     uploadedKtpUrl = await uploadKtpFile(file);
                 }
-
                 // Verifikasi wajah wajib: tanpa selfie + liveness yang berhasil,
                 // pendaftaran tidak bisa dikirim. Ini yang membedakan pemohon
                 // dari orang yang sekadar mengunggah foto KTP milik orang lain.

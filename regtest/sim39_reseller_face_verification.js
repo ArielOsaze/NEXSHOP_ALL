@@ -71,25 +71,24 @@ test("modul verifikasi wajah tersedia dan diekspos ke window", () => {
 });
 
 test("pustaka & model dimuat dari berkas LOKAL, bukan CDN", () => {
-    assert.ok(faceJs.includes('LIB_URL = "/vendor/face-api/face-api.min.js"'), "pustaka harus dari /vendor");
-    assert.ok(faceJs.includes('MODEL_URL = "/vendor/face-api/models"'), "model harus dari /vendor");
+    assert.ok(faceJs.includes('LIB_URL = "/vendor/face-api-vlad/face-api.js"'), "pustaka harus dari /vendor");
+    assert.ok(faceJs.includes('MODEL_URL = "/vendor/face-api-vlad/models"'), "model harus dari /vendor");
     assert.ok(!/https?:\/\/cdn/.test(faceJs), "tidak boleh memuat dari CDN (CSP script-src membatasinya)");
 });
 
 test("aset face-api benar-benar ada di repo (bukan tautan kosong)", () => {
-    const lib = path.join(frontend, "vendor", "face-api", "face-api.min.js");
-    assert.ok(fs.existsSync(lib), "face-api.min.js harus ada");
-    assert.ok(fs.statSync(lib).size > 100000, "face-api.min.js harus berisi berkas asli, bukan halaman error");
+    const lib = path.join(frontend, "vendor", "face-api-vlad", "face-api.js");
+    assert.ok(fs.existsSync(lib), "face-api.js (vladmandic) harus ada");
+    assert.ok(fs.statSync(lib).size > 100000, "face-api.js harus berisi berkas asli, bukan halaman error");
 
-    const models = path.join(frontend, "vendor", "face-api", "models");
+    const models = path.join(frontend, "vendor", "face-api-vlad", "models");
     const wajib = [
         "tiny_face_detector_model-weights_manifest.json",
-        "tiny_face_detector_model-shard1",
+        "tiny_face_detector_model.bin",
         "face_landmark_68_model-weights_manifest.json",
-        "face_landmark_68_model-shard1",
+        "face_landmark_68_model.bin",
         "face_recognition_model-weights_manifest.json",
-        "face_recognition_model-shard1",
-        "face_recognition_model-shard2"
+        "face_recognition_model.bin"
     ];
     for (const f of wajib) {
         const p = path.join(models, f);
@@ -302,4 +301,108 @@ console.log("===================================================================
 console.log(`  HASIL: ${passed}/${total} test lulus`);
 console.log("===============================================================================");
 
+if (passed !== total) process.exitCode = 1;
+
+// -----------------------------------------------------------------------------
+// I. PENURUNAN BACKEND & KTP WAJIB KAMERA
+// (ditambahkan setelah keluhan "stuck di menyiapkan model" berulang)
+// -----------------------------------------------------------------------------
+const ktpCam = fs.readFileSync(path.join(frontend, "ktp-camera.js"), "utf8");
+
+console.log("");
+console.log("--- Bagian tambahan: backend & kamera KTP ---");
+
+test("backend TensorFlow diturunkan bertingkat (webgl -> wasm -> cpu)", () => {
+    // Di sebagian HP, WebGL gagal untuk model besar dan pemuatan model
+    // menggantung tanpa error. Tanpa penurunan bertingkat, fitur mati total.
+    assert.ok(faceJs.includes('["webgl", "wasm", "cpu"]'), "harus ada urutan backend");
+    assert.ok(faceJs.includes("setBackend"), "harus memanggil setBackend");
+    assert.ok(faceJs.includes("tf.ready()"), "harus menunggu tf.ready()");
+});
+
+test("pemuatan model punya batas waktu (tidak menggantung selamanya)", () => {
+    assert.ok(faceJs.includes("MODEL_LOAD_TIMEOUT_MS"), "harus ada batas waktu");
+    assert.ok(faceJs.includes("withTimeout"), "harus memakai pembungkus batas waktu");
+    assert.ok(
+        /MODEL_LOAD_TIMEOUT_MS[\s\S]{0,400}?melebihi batas waktu/i.test(faceJs),
+        "pesan batas waktu harus jelas untuk pendaftar"
+    );
+});
+
+test("faceExpressionNet tidak dimuat (tidak dipakai, hemat unduhan)", () => {
+    assert.ok(
+        !/nets\.faceExpressionNet\.loadFromUri/.test(faceJs),
+        "model ekspresi tidak dipakai fitur ini, jangan dimuat"
+    );
+});
+
+test("wajah KTP dicoba ulang dengan pemotongan bila deteksi penuh gagal", () => {
+    assert.ok(faceJs.includes('cara: "penuh"'), "harus mencatat cara baca penuh");
+    assert.ok(faceJs.includes('cara: "potong"'), "harus ada upaya potong bagian wajah");
+});
+
+test("KTP hanya bisa dipotret lewat kamera, tidak ada input file", () => {
+    assert.ok(ktpCam.includes("getUserMedia"), "kamera KTP harus memakai getUserMedia");
+    assert.ok(
+        !/<input[^>]*type="file"[^>]*id="ktpFile"/.test(portalHtml),
+        "tidak boleh ada input file untuk KTP — itu celah memakai KTP orang lain"
+    );
+    assert.ok(portalHtml.includes("ktpVideo"), "harus ada elemen video kamera KTP");
+});
+
+test("kotak panduan KTP memakai rasio ukuran KTP asli", () => {
+    assert.ok(ktpCam.includes("85.6 / 53.98"), "rasio harus mengikuti ukuran KTP (85,60 x 53,98 mm)");
+    assert.ok(portalHtml.includes("ktp-frame"), "harus ada elemen bingkai panduan");
+    assert.ok(portalHtml.includes("ktp-corner"), "bingkai memakai sudut, bukan garis penuh, agar isi kartu tidak tertutup");
+});
+
+test("kamera KTP memeriksa kualitas sebelum foto diterima", () => {
+    assert.ok(ktpCam.includes("AMBANG_TERANG"), "harus memeriksa kecerahan");
+    assert.ok(ktpCam.includes("AMBANG_BUUR"), "harus memeriksa ketajaman");
+    assert.ok(ktpCam.includes("adaKartu"), "harus memeriksa keberadaan kartu di bingkai");
+});
+
+test("kamera belakang dipakai untuk memotret KTP", () => {
+    assert.ok(
+        /facingMode:\s*\{\s*ideal:\s*"environment"/.test(ktpCam),
+        "KTP paling jelas dibaca kamera belakang"
+    );
+});
+
+test("kamera KTP dimatikan setelah selesai atau dibatalkan", () => {
+    assert.ok(ktpCam.includes("function hentikan"), "harus ada fungsi hentikan");
+    assert.ok(/getTracks\(\)[\s\S]{0,60}?\.stop\(\)/.test(ktpCam), "track harus dihentikan");
+    assert.ok(portalHtml.includes("NexShopKtpCamera.hentikan()"), "portal harus memanggil hentikan");
+});
+
+// -----------------------------------------------------------------------------
+// J. FORM DUA LANGKAH
+// -----------------------------------------------------------------------------
+test("form dipecah dua langkah dengan penanda kemajuan", () => {
+    assert.ok(portalHtml.includes('id="regStep1"'), "harus ada panel langkah 1");
+    assert.ok(portalHtml.includes('id="regStep2"'), "harus ada panel langkah 2");
+    assert.ok(portalHtml.includes('class="reg-steps"'), "harus ada penanda langkah");
+    assert.ok(portalHtml.includes('data-step="1"') && portalHtml.includes('data-step="2"'), "kedua langkah harus ditandai");
+});
+
+test("perpindahan langkah memvalidasi isian lebih dulu", () => {
+    assert.ok(portalHtml.includes("function lanjutStep2"), "harus ada fungsi lanjut");
+    assert.ok(portalHtml.includes("checkValidity()"), "harus memakai validasi peramban");
+    assert.ok(portalHtml.includes("reportValidity()"), "kesalahan harus ditunjukkan di field terkait");
+});
+
+test("ada tombol kembali dari langkah verifikasi", () => {
+    assert.ok(portalHtml.includes("hkembaliStep1"), "harus bisa kembali mengubah data");
+});
+
+test("handler tombol langkah & kamera terdaftar di csp-legacy-handlers", () => {
+    const handlers = fs.readFileSync(path.join(frontend, "csp-legacy-handlers.js"), "utf8");
+    for (const h of ["hlanjutStep2", "hkembaliStep1", "hstartKtpCam", "hambilKtp", "hbatalKtpCam"]) {
+        assert.ok(handlers.includes(h), `handler ${h} harus terdaftar`);
+    }
+});
+
+console.log("===============================================================================");
+console.log(`  HASIL AKHIR: ${passed}/${total} test lulus`);
+console.log("===============================================================================");
 if (passed !== total) process.exitCode = 1;

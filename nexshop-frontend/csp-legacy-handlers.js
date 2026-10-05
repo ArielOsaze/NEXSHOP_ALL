@@ -574,6 +574,21 @@ if (typeof window.hstartFaceScan === "function") window.hstartFaceScan(event);
 },
 "hcancelFaceScan": function(event) {
 if (typeof window.hcancelFaceScan === "function") window.hcancelFaceScan(event);
+},
+"hlanjutStep2": function(event) {
+if (typeof window.hlanjutStep2 === "function") window.hlanjutStep2(event);
+},
+"hkembaliStep1": function(event) {
+if (typeof window.hkembaliStep1 === "function") window.hkembaliStep1(event);
+},
+"hstartKtpCam": function(event) {
+if (typeof window.hstartKtpCam === "function") window.hstartKtpCam(event);
+},
+"hambilKtp": function(event) {
+if (typeof window.hambilKtp === "function") window.hambilKtp(event);
+},
+"hbatalKtpCam": function(event) {
+if (typeof window.hbatalKtpCam === "function") window.hbatalKtpCam(event);
 }
   };
   function decodeQuoted(token) {

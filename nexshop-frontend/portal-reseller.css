@@ -2973,3 +2973,121 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 .rs-portal-page #formResellerRegister .reg-group-hint {
     font-size: 0.715rem;
 }
+
+/* ===========================================================
+   PENANDA LANGKAH & KAMERA KTP
+   =========================================================== */
+.reg-steps {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+.reg-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #8a99b5;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: border-color 200ms ease, background 200ms ease, color 200ms ease;
+}
+.reg-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    font-size: 0.72rem;
+    flex-shrink: 0;
+}
+.reg-step.is-active {
+    border-color: rgba(0, 194, 232, 0.5);
+    background: rgba(0, 194, 232, 0.1);
+    color: #e8eefc;
+}
+.reg-step.is-active .reg-step-num { background: #00c2e8; color: #04121c; }
+.reg-step.is-done { border-color: rgba(34, 197, 94, 0.4); color: #86efac; }
+.reg-step.is-done .reg-step-num { background: rgba(34, 197, 94, 0.25); color: #86efac; }
+.reg-step-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Kotak panduan KTP: rasionya mengikuti ukuran KTP asli (85,60 x 53,98 mm)
+   supaya pendaftar bisa memposisikan kartunya dengan pas. */
+.ktp-cam-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0b0f1a;
+    aspect-ratio: 4 / 3;
+}
+.ktp-cam-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.ktp-frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 84%;
+    aspect-ratio: 85.6 / 53.98;   /* KTP Indonesia */
+    border-radius: 8px;
+    box-shadow: 0 0 0 9999px rgba(4, 10, 20, 0.55);  /* gelapkan luar bingkai */
+    pointer-events: none;
+}
+.ktp-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 3px solid #00e0ff;
+}
+.ktp-corner.tl { top: -2px; left: -2px; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+.ktp-corner.tr { top: -2px; right: -2px; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
+.ktp-corner.bl { bottom: -2px; left: -2px; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
+.ktp-corner.br { bottom: -2px; right: -2px; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+
+.ktp-cam-actions { display: flex; flex-direction: column; gap: 9px; align-items: stretch; max-width: 460px; margin: 0 auto; }
+.ktp-cam-actions .face-btn-cancel { margin: 0; }
+
+.face-status.is-warning { color: #fbbf24; }
+.face-status.is-ready { color: #4ade80; }
+
+.ktp-preview-wrap { position: relative; max-width: 460px; margin: 0 auto 11px; }
+.ktp-preview-wrap img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    display: block;
+}
+.ktp-preview-badge {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: rgba(34, 197, 94, 0.92);
+    color: #04140a;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.reg-step2-actions { display: flex; gap: 10px; align-items: stretch; }
+.reg-step2-actions .tv-auth-primary { flex: 1; }
+.reg-step2-actions .face-btn-cancel { margin: 0; white-space: nowrap; }
+
+@media (max-width: 560px) {
+    .reg-step { padding: 8px 9px; font-size: 0.73rem; }
+    .reg-step2-actions { flex-direction: column-reverse; }
+}

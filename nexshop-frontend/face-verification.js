@@ -32,8 +32,8 @@
 (function (global) {
     "use strict";
 
-    const MODEL_URL = "/vendor/face-api/models";
-    const LIB_URL = "/vendor/face-api/face-api.min.js";
+    const MODEL_URL = "/vendor/face-api-vlad/models";
+    const LIB_URL = "/vendor/face-api-vlad/face-api.js";
 
     // Ambang batas penilaian. face-api mengembalikan JARAK (euclidean):
     // makin KECIL makin mirip. 0,6 adalah ambang yang umum dipakai; di atas
@@ -43,12 +43,27 @@
 
     // Waktu tunggu maksimum tiap tahap, supaya pendaftar tidak terjebak
     // selamanya kalau kamera bermasalah atau wajah tidak terdeteksi.
-    const STEP_TIMEOUT_MS = 30000;
+    const STEP_TIMEOUT_MS = 45000;
     // Jeda minimal antar frame pemeriksaan liveness.
-    const FRAME_INTERVAL_MS = 120;
+    const FRAME_INTERVAL_MS = 140;
+    // Batas waktu pemuatan model. Tanpa ini, kegagalan backend membuat UI
+    // menggantung tanpa pesan apa pun — persis keluhan yang dilaporkan.
+    const MODEL_LOAD_TIMEOUT_MS = 60000;
 
-    let libPromise = null;
     let modelPromise = null;
+
+    function log() {
+        // Jejak sederhana supaya kalau ada masalah di perangkat pendaftar,
+        // penyebabnya bisa dilihat dari konsol tanpa menebak.
+        try { console.log.apply(console, ["[face-verify]"].concat([].slice.call(arguments))); } catch (_) {}
+    }
+
+    function withTimeout(promise, ms, pesan) {
+        return Promise.race([
+            promise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error(pesan)), ms))
+        ]);
+    }
 
     function loadScript(src) {
         return new Promise((resolve, reject) => {
@@ -69,8 +84,37 @@
     }
 
     /**
+     * Pilih backend TensorFlow yang paling mungkin berhasil di perangkat ini.
+     *
+     * Urutannya penting: WebGL paling cepat, tapi di sebagian HP gagal
+     * (driver GPU bermasalah / memori tidak cukup). Kalau gagal, turun ke
+     * WASM, lalu CPU. Tanpa penurunan bertingkat ini, satu kegagalan WebGL
+     * membuat seluruh fitur mati tanpa pesan yang jelas.
+     */
+    async function siapkanBackend(faceapi) {
+        const tf = faceapi.tf;
+        if (!tf || !tf.setBackend) {
+            log("tf tidak tersedia — memakai backend bawaan");
+            return { backend: "default" };
+        }
+        for (const nama of ["webgl", "wasm", "cpu"]) {
+            try {
+                const ok = await tf.setBackend(nama);
+                if (!ok) { log(`backend ${nama} tidak tersedia`); continue; }
+                await tf.ready();
+                log(`backend aktif: ${tf.getBackend()}`);
+                return { backend: tf.getBackend() };
+            } catch (err) {
+                log(`backend ${nama} gagal:`, err && err.message);
+            }
+        }
+        log("semua backend gagal, melanjutkan dengan bawaan");
+        return { backend: "unknown" };
+    }
+
+    /**
      * Muat pustaka face-api.js lalu modelnya. Dipanggil sekali saja; hasilnya
-     * di-cache supaya tidak mengunduh 7 MB berulang kali.
+     * di-cache supaya tidak mengunduh berulang kali.
      */
     async function ensureModels() {
         if (modelPromise) return modelPromise;
@@ -84,12 +128,23 @@
             }
 
             const faceapi = global.faceapi;
-            await Promise.all([
-                faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
-                faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
-                faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL),
-                faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL)
-            ]);
+            const { backend } = await siapkanBackend(faceapi);
+
+            // faceExpressionNet TIDAK dimuat: fitur ini hanya butuh deteksi
+            // wajah, landmark, dan descriptor. Melewatkannya menghemat
+            // ~330 KB unduhan yang tidak terpakai.
+            await withTimeout(
+                Promise.all([
+                    faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+                    faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+                    faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+                ]),
+                MODEL_LOAD_TIMEOUT_MS,
+                "Model verifikasi wajah gagal dimuat (melebihi batas waktu). Periksa koneksi lalu coba lagi."
+            );
+
+            faceapi.__backendTerpakai = backend;
+            log("model siap, backend:", backend);
             return faceapi;
         })();
 
@@ -98,7 +153,6 @@
         } catch (err) {
             // Jangan simpan kegagalan selamanya — biar bisa dicoba lagi.
             modelPromise = null;
-            libPromise = null;
             throw err;
         }
     }
@@ -148,7 +202,8 @@
             // wajah di KTP biasanya kecil dibanding seluruh kartu.
             const upaya = [
                 { inputSize: 512, scoreThreshold: 0.4 },
-                { inputSize: 608, scoreThreshold: 0.3 }
+                { inputSize: 608, scoreThreshold: 0.3 },
+                { inputSize: 416, scoreThreshold: 0.3 }
             ];
 
             for (const opsi of upaya) {
@@ -158,7 +213,31 @@
                     .withFaceDescriptors();
 
                 if (hasil && hasil.length > 0) {
-                    return { ok: true, descriptor: hasil[0].descriptor, jumlahWajah: hasil.length };
+                    return { ok: true, descriptor: hasil[0].descriptor, jumlahWajah: hasil.length, cara: "penuh" };
+                }
+            }
+
+            // Cadangan: potong bagian tengah-atas kartu (posisi wajah lazim),
+            // lalu perbesar supaya wajahnya cukup besar untuk dideteksi.
+            // Tanpa langkah ini, KTP yang difoto dari jauh sering gagal
+            // padahal wajahnya sebenarnya terbaca jelas oleh mata.
+            const kanvas = document.createElement("canvas");
+            const sx = Math.round(img.width * 0.08);
+            const sy = Math.round(img.height * 0.12);
+            const sw = Math.round(img.width * 0.42);
+            const sh = Math.round(img.height * 0.55);
+            kanvas.width = 640;
+            kanvas.height = Math.round((sh / sw) * 640);
+            kanvas.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, kanvas.width, kanvas.height);
+
+            for (const opsi of [{ inputSize: 608, scoreThreshold: 0.25 }, { inputSize: 512, scoreThreshold: 0.2 }]) {
+                const hasil = await faceapi
+                    .detectAllFaces(kanvas, new faceapi.TinyFaceDetectorOptions(opsi))
+                    .withFaceLandmarks()
+                    .withFaceDescriptors();
+
+                if (hasil && hasil.length > 0) {
+                    return { ok: true, descriptor: hasil[0].descriptor, jumlahWajah: hasil.length, cara: "potong" };
                 }
             }
 
@@ -411,7 +490,9 @@
                 arah: arah.kode,
                 bukti: liveness.bukti
             },
-            jumlahWajahKtp: dariKtp.jumlahWajah
+            jumlahWajahKtp: dariKtp.jumlahWajah,
+            caraBacaKtp: dariKtp.cara,
+            backend: global.faceapi ? global.faceapi.__backendTerpakai : null
         };
     }
 
