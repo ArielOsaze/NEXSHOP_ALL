@@ -265,7 +265,7 @@
     justify-content: center;
     width: 19px;
     height: 19px;
-    border-radius: 50%;
+    border-radius: 999px;
     background: var(--pr-accent-bright);
     color: #ffffff;
     opacity: 0;
@@ -381,7 +381,7 @@
     transition: background 220ms ease;
 }
 
-.rs-portal-page #formResellerRegister .pw-strength.is-lemah  .pw-strength-bar i:nth-child(-n+1) { background: #ef4444; }
+.rs-portal-page #formResellerRegister .pw-strength.is-lemah  .pw-strength-bar i:nth-child(-n+1) { background: #dc2626; }
 .rs-portal-page #formResellerRegister .pw-strength.is-cukup  .pw-strength-bar i:nth-child(-n+2) { background: #f59e0b; }
 .rs-portal-page #formResellerRegister .pw-strength.is-kuat   .pw-strength-bar i:nth-child(-n+3) { background: #10b981; }
 .rs-portal-page #formResellerRegister .pw-strength.is-sangat .pw-strength-bar i { background: #10b981; }
@@ -441,7 +441,7 @@
     content: "";
     width: 4px;
     height: 4px;
-    border-radius: 50%;
+    border-radius: 999px;
     background: currentColor;
     flex-shrink: 0;
 }
@@ -513,7 +513,7 @@
     height: 13px;
     stroke: currentColor;
     fill: none;
-    stroke-width: 1.9;
+    stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
     flex-shrink: 0;

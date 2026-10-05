@@ -1412,7 +1412,7 @@
 .tv-badge-pending {
     border-color: #fde68a;
     background: var(--pr-warn-soft);
-    color: #92400e;
+    color: #b45309;
 }
 
 .tv-badge-gagal {
@@ -1458,7 +1458,7 @@
     border: 1px solid #fde68a;
     border-radius: var(--pr-r-md);
     background: var(--pr-warn-soft);
-    color: #92400e;
+    color: #b45309;
     font-size: 0.82rem;
 }
 
@@ -2256,7 +2256,7 @@
     padding: 7px 13px;
     border-radius: var(--pr-r-pill);
     background: var(--pr-warn-soft);
-    color: #92400e;
+    color: #b45309;
     font-size: 0.76rem;
     font-weight: 700;
 }
@@ -2474,7 +2474,7 @@ html.pr-light .nexshop-theme-toggle {
 /* Kotak status menunggu verifikasi */
 .rs-portal-page .tv-pending-banner div,
 .rs-portal-page .tv-pending-banner span {
-    color: #92400e;
+    color: #b45309;
 }
 
 /* Teks kecil di widget saldo */
@@ -2998,7 +2998,7 @@ html.pr-light .nexshop-theme-toggle {
     border-radius: var(--pr-r-lg);
     border: 1px solid #fcd34d;
     background: #fffbeb;
-    color: #78350f;
+    color: #b45309;
     font-size: 0.84rem;
     line-height: 1.6;
     align-items: flex-start;
@@ -3013,7 +3013,7 @@ html.pr-light .nexshop-theme-toggle {
 .rs-portal-page .tv-pending-banner strong {
     display: block;
     margin-bottom: 3px;
-    color: #78350f;
+    color: #b45309;
     font-weight: 700;
 }
 
@@ -4094,7 +4094,7 @@ body.pr-kunci-gulir {
 .rs-portal-page .face-result-badge.is-warn {
     border-color: #fde68a;
     background: var(--pr-warn-soft);
-    color: #92400e;
+    color: #b45309;
 }
 
 .rs-portal-page .face-result-badge.is-bad {

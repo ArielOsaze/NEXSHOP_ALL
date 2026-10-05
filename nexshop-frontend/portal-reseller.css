@@ -344,7 +344,7 @@ body.rs-portal-page::after {
 .rs-portal-page .tv-auth-card textarea {
     min-height: 44px;
     border: 1px solid rgba(148, 163, 184, 0.28) !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     /* Sebelumnya dipaksa putih (sisa desain terang). Di halaman bertema
        gelap, kotak putih menyala membuat form tidak menyatu dan terlihat
        seperti elemen asing. Sekarang mengikuti tema. */
@@ -409,7 +409,7 @@ body.rs-portal-page::after {
        halaman memakai satu palet. Sebelumnya di sini dipaksa #0F172A
        dengan !important, sehingga aturan palet SELALU kalah dan tombol
        tidak pernah ikut berubah. */
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     font: inherit;
     font-size: 0.83rem;
     font-weight: 800;
@@ -455,7 +455,7 @@ body.rs-portal-page::after {
     margin: 0 0 14px;
     padding: 11px 12px;
     border: 1px solid rgba(180, 35, 24, 0.18);
-    border-radius: 10px;
+    border-radius: 12px;
     background: #fff4f2;
     color: var(--portal-red) !important;
     font-size: 0.8rem;
@@ -625,7 +625,7 @@ body.rs-portal-page::after {
     min-width: 44px;
     min-height: 44px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 12px;
     background: transparent;
     color: var(--portal-muted) !important;
     cursor: pointer;
@@ -655,7 +655,7 @@ body.rs-portal-page::after {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 12px;
     background: transparent !important;
     color: var(--portal-muted) !important;
     font: inherit;
@@ -846,7 +846,7 @@ body.rs-portal-page::after {
     gap: 8px;
     padding: 10px 13px;
     border: 1px solid var(--portal-line-strong);
-    border-radius: 10px;
+    border-radius: 12px;
     background: #fff;
     color: var(--portal-ink-soft) !important;
     font-size: 0.75rem;
@@ -972,7 +972,7 @@ body.rs-portal-page::after {
     justify-content: center;
     gap: 7px;
     border: 1px solid var(--portal-line-strong) !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     background: #fff !important;
     color: var(--portal-ink-soft) !important;
     font: inherit;
@@ -1243,7 +1243,7 @@ body.rs-portal-page::after {
 .rs-portal-page #twoFactorRecoveryCodes {
     min-height: 44px;
     border: 1px solid var(--portal-line-strong) !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     background: #fff !important;
     color: var(--portal-ink) !important;
     box-shadow: none !important;
@@ -1302,7 +1302,7 @@ body.rs-portal-page::after {
 .rs-portal-page .tv-operator-thumb,
 .rs-portal-page .tv-product-photo {
     border: 1px solid var(--portal-line);
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--portal-surface-soft) !important;
     box-shadow: none !important;
 }
@@ -1561,7 +1561,7 @@ body.rs-portal-page::after {
 .rs-portal-page #btnSaveSettings {
     min-height: 46px;
     border: 1px solid var(--portal-ink) !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     background: var(--portal-ink) !important;
     color: #fff !important;
     font-weight: 800;
@@ -1652,7 +1652,7 @@ body.rs-portal-page::after {
         width: 100%;
         padding: 10px 12px;
         border: 1px solid transparent;
-        border-radius: 10px;
+        border-radius: 12px;
         background: transparent;
         color: var(--portal-muted);
         font: inherit;
@@ -1908,7 +1908,7 @@ body.rs-portal-page::after {
         gap: 4px;
         padding: 8px 12px;
         border: 1px solid transparent;
-        border-radius: 10px;
+        border-radius: 12px;
         background: transparent;
         color: var(--portal-nav) !important;
         font-size: .72rem;
@@ -2528,7 +2528,7 @@ html[data-theme="dark"] body.rs-portal-page .tv-purchase-dialog .tv-purchase-err
     margin: 18px auto 0;
     padding: 10px 16px;
     border: 1px solid var(--portal-blue);
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--portal-surface-blue);
     color: var(--portal-blue);
     font: inherit;
@@ -2657,7 +2657,7 @@ html[data-theme="dark"] body.rs-portal-page .tv-portal-password-message {
     margin: 12px auto 0;
     padding: 10px 12px;
     border: 1px solid var(--portal-line-strong);
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--portal-surface-blue);
     color: var(--portal-ink);
     text-align: left;
@@ -2816,7 +2816,7 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 .face-btn-cancel:hover { border-color: rgba(255, 255, 255, 0.4); color: var(--tv-text, #e2e8f0); }
 .face-result-badge {
     text-align: center; font-size: 1.6rem; font-weight: 700;
-    padding: 0.75rem; border-radius: 10px; margin-bottom: 0.6rem;
+    padding: 0.75rem; border-radius: 12px; margin-bottom: 0.6rem;
     background: rgba(255, 255, 255, 0.06);
 }
 .face-result-badge.is-good { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
@@ -3086,7 +3086,7 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 .ktp-preview-wrap { position: relative; max-width: 460px; margin: 0 auto 11px; }
 .ktp-preview-wrap img {
     width: 100%;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid rgba(34, 197, 94, 0.4);
     display: block;
 }
@@ -3179,7 +3179,7 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 .pw-strength.is-kuat   .pw-strength-bar i { background: #4ade80; }
 .pw-strength.is-sangat .pw-strength-bar i { background: #22d3ee; }
 .pw-strength.is-lemah  .pw-strength-text { color: #fca5a5; }
-.pw-strength.is-cukup  .pw-strength-text { color: #fcd34d; }
+.pw-strength.is-cukup  .pw-strength-text { color: #d97706; }
 .pw-strength.is-kuat   .pw-strength-text,
 .pw-strength.is-sangat .pw-strength-text { color: #86efac; }
 
@@ -3244,7 +3244,7 @@ textarea.is-salah {
     width: 36px;
     height: 36px;
     flex-shrink: 0;
-    border-radius: 10px;
+    border-radius: 12px;
     background: rgba(103, 232, 249, 0.12);
     color: #67e8f9;
     font-size: 0.95rem;

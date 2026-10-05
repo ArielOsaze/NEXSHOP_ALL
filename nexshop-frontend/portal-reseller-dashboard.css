@@ -142,7 +142,7 @@
     font-size: 14px !important;
     font-weight: 700 !important;
     line-height: 1.4 !important;
-    color: #92400e !important;
+    color: #b45309 !important;
     margin: 0 0 3px !important;
 }
 
@@ -150,7 +150,7 @@
 .rs-portal-page .tv-pending-banner .tv-pending-text {
     font-size: 13.5px !important;
     line-height: 1.5 !important;
-    color: #78350f !important;
+    color: #b45309 !important;
     margin: 0 !important;
     max-width: 72ch;
 }
@@ -651,7 +651,7 @@
 .rs-portal-page .tv-pending-banner .tv-pending-text strong {
     display: inline !important;
     font-weight: 700 !important;
-    color: #92400e !important;
+    color: #b45309 !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -808,4 +808,40 @@
     border: 1px solid var(--pr-line) !important;
     background: var(--pr-surface) !important;
     min-height: 220px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   19. SERAGAMKAN STROKE IKON
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: ikon di dashboard punya 2 nilai stroke berbeda:
+       18px | stroke 1.8px  x18   (sidebar, mayoritas)
+       20px | stroke 1.8px  x 4
+       24px | stroke 1.8px  x 2
+       18px | stroke 2.4px  x 1   <- .tv-pending-badge-icon, SATU-SATUNYA beda
+
+   Satu ikon dengan stroke lebih tebal di antara 24 ikon lain terlihat
+   seperti kesalahan, bukan penekanan.
+
+   ATURAN BARU:
+     - ikon 15px ke atas  -> 1.8  (samakan dengan mayoritas)
+     - ikon <= 14px       -> 2.0  (butuh lebih tebal supaya sama kuatnya)
+     - ikon khusus (syarat/wajah/KTP) -> 2.4 (tetap, memang dirancang tebal)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-pending-badge-icon svg,
+.rs-portal-page .tv-pending-banner svg {
+    stroke-width: 1.8 !important;
+}
+
+/* Ikon 15px+ di dalam konsol: 1.8 */
+.rs-portal-page .tv-console-view svg:not([width="12"]):not([width="13"]):not([width="14"]) {
+    stroke-width: 1.8;
+}
+
+/* Ikon <= 14px: 2.0 supaya terlihat sama kuat */
+.rs-portal-page .tv-console-view svg[width="12"],
+.rs-portal-page .tv-console-view svg[width="13"],
+.rs-portal-page .tv-console-view svg[width="14"] {
+    stroke-width: 2;
 }
