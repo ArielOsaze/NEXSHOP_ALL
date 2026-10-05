@@ -2113,3 +2113,58 @@
         font-size: 0.9rem;
     }
 }
+
+/* ============================================================================
+   80. BRAND SIDEBAR: BADGE TERLALU RAPAT + RUANG TERBUANG DI KANAN
+   ============================================================================
+
+   TERUKUR (ponsel & desktop sama):
+     .tv-brand-logo-wrap : 203px lebar
+     .tv-brand-text      : hanya 118px  <- tidak mengisi wadahnya
+     jarak badge MITRA ke "NexShop" : 3px
+
+   DUA MASALAH:
+     1. Badge MITRA hanya 3px dari kata "NexShop" — terbaca seperti menempel,
+        bukan seperti label terpisah.
+     2. .tv-brand-text hanya selebar isinya (118px) sehingga menyisakan ~85px
+        ruang kosong di kanan. Wadah brand terlihat seperti punya lubang.
+
+   Penyebabnya: .tv-brand-text hanya punya `min-width: 0` tanpa `flex: 1`,
+   jadi ia tidak mengisi ruang yang tersedia. Dan gap judul hanya 3px.
+   ============================================================================ */
+.rs-portal-page .tv-brand-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Judul + badge: beri jarak yang layak, dan jangan biarkan badge mengecil
+   sampai menempel. */
+.rs-portal-page .tv-brand-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.rs-portal-page .tv-brand-title > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Badge: jangan menyusut, dan beri jarak dalam yang wajar */
+.rs-portal-page .tv-brand-tag {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    line-height: 1.3;
+}
+
+/* Di ponsel, badge boleh turun ke baris kedua kalau tidak muat —
+   lebih baik daripada menempel atau terpotong. */
+@media (max-width: 420px) {
+    .rs-portal-page .tv-brand-title {
+        gap: 6px;
+    }
+}
