@@ -688,30 +688,32 @@
    yang memang perlu tersembunyi.
    ============================================================================ */
 
-/* ── Tab varian (subkategori): HARUS terlihat ── */
-.rs-portal-page #tvSubvariantTabsScroll:not([hidden]) {
+/* ── Tab varian (subkategori) ──
+   Aturannya di bagian 55 di bawah (memakai #tvSubvariantTabsScroll) dan
+   sudah benar karena tidak menetapkan `display` permanen — JS yang
+   menentukan lewat prTampil/prSembunyi. */
+
+/* ── Banner status verifikasi ──
+   Pakai ATRIBUT, bukan ID: aturan ID akan mengalahkan .pr-d-*[hidden] dari
+   csp-display.css sehingga prSembunyi() tidak bisa menyembunyikannya. */
+.rs-portal-page #tvPendingBanner:not([hidden]):not(.pr-tampil) {
     display: flex;
 }
 
-/* ── Banner status verifikasi: dikendalikan JS ── */
-.rs-portal-page #tvPendingBanner:not([hidden]) {
-    display: flex;
-}
+/* ── Panel pendaftaran: dikendalikan JS ──
+   JANGAN tulis `#authPaneRegister:not([hidden]) { display: block }` di sini.
+   Aturan ID seperti itu mengalahkan .pr-d-none dari csp-display.css, jadi
+   prSembunyi() tidak akan pernah berhasil menyembunyikan panel ini — dan
+   form login + form pendaftaran akan terbuka bersamaan. csp-display.css
+   sudah menangani keduanya dengan benar:
+       .pr-tampil.pr-d-block { display: block; }
+       .pr-d-block[hidden]   { display: none; }
+   Yang perlu di sini HANYA netralisasi hash data-csp-style di bawah. */
 
-/* ── Panel pendaftaran & dashboard: dikendalikan JS ── */
-.rs-portal-page #authPaneRegister:not([hidden]) {
-    display: block;
-}
-
-.rs-portal-page #sectionDashboard:not([hidden]) {
-    display: grid;
-    /* PENTING: aturan ini memakai ID, jadi spesifisitasnya mengalahkan
-       aturan kelas mana pun. Karena itu kolomnya WAJIB ditentukan per
-       ukuran layar di bawah — jangan sekali-kali menulis satu nilai tetap
-       di sini, atau tata letak ponsel akan terjepit. */
-    grid-template-columns: minmax(0, 1fr);
-}
-
+/* Kolom dashboard ditentukan per ukuran layar. JANGAN menulis satu nilai
+   tetap di luar blok media — itu yang membuat tata letak ponsel terjepit.
+   `:not([hidden])` tetap dipakai supaya aturan tidak menyalakan elemen
+   yang sedang disembunyikan JS. */
 @media (min-width: 1024px) {
     .rs-portal-page #sectionDashboard:not([hidden]) {
         grid-template-columns: 264px minmax(0, 1fr);
@@ -1540,4 +1542,25 @@
     .rs-portal-page .tv-auth-intro {
         padding-top: 22px;
     }
+}
+
+/* ============================================================================
+   73. NETRALISASI HASH data-csp-style TANPA MERUSAK prSembunyi()
+   ============================================================================
+   Hash di inline-styles.css memaksa `display:none` pada beberapa elemen
+   yang tampil/sembunyinya dikendalikan JS. Netralisasinya HARUS memakai
+   selektor ber-spesifisitas RENDAH (atribut, bukan ID), dan HARUS kalah
+   saat elemen punya atribut `hidden`.
+
+   Urutan yang benar:
+     - elemen tidak punya [hidden]  -> tampil (aturan di bawah)
+     - elemen punya [hidden]        -> tersembunyi (.pr-d-*[hidden] menang,
+                                       karena aturan itu lebih spesifik)
+   ============================================================================ */
+.rs-portal-page [data-csp-style="sd0466aa33fa806"]:not([hidden]) {
+    display: block;
+}
+
+.rs-portal-page [data-csp-style="sd0466aa33fa806"][hidden] {
+    display: none !important;
 }
