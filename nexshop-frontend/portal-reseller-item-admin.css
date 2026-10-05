@@ -276,11 +276,20 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 480px) {
+    /* min-height 40px juga di ponsel -- supaya baris terpendek tidak
+       jadi 36px (terukur di 320px). Baris yang teksnya panjang boleh
+       lebih tinggi; itu konsekuensi wajar, bukan bug. */
     .rs-portal-page #tvSecurityList .tv-security-link-item {
         gap: 8px !important;
         align-items: flex-start !important;
         padding: 8px 0 !important;
-        min-height: 0 !important;
+        min-height: 40px !important;
+        box-sizing: border-box !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-link-item:first-child,
+    .rs-portal-page #tvSecurityList .tv-security-link-item:last-child {
+        min-height: 40px !important;
+        padding: 8px 0 !important;
     }
     .rs-portal-page #tvSecurityList .tv-security-ikon {
         width: 18px !important;
