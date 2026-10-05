@@ -25,23 +25,23 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-25">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-26">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261005-ui-25"></script>
-    <script defer src="/clean-url.js?v=20261005-ui-25"></script>
-    <script defer src="/cookie-consent.js?v=20261005-ui-25"></script>
-    <link rel="stylesheet" href="/style.css?v=20261005-ui-25">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-25">
+<script src="/theme-init.js?v=20261005-ui-26"></script>
+    <script defer src="/clean-url.js?v=20261005-ui-26"></script>
+    <script defer src="/cookie-consent.js?v=20261005-ui-26"></script>
+    <link rel="stylesheet" href="/style.css?v=20261005-ui-26">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-26">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-25">
-    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-25">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-25">
-    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261005-ui-25">
-<script src="/csp-display.js?v=20261005-ui-25"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-25"></script>
-<script defer src="/portal-reseller-ui.js?v=20261005-ui-25"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-26">
+    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-26">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-26">
+    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261005-ui-26">
+<script src="/csp-display.js?v=20261005-ui-26"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-26"></script>
+<script defer src="/portal-reseller-ui.js?v=20261005-ui-26"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -1333,17 +1333,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261005-ui-25"></script>
-    <script src="/auth-security.js?v=20261005-ui-25"></script>
+    <script src="/portal-password-reset.js?v=20261005-ui-26"></script>
+    <script src="/auth-security.js?v=20261005-ui-26"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261005-ui-25"></script>
+    <script src="/face-verification.js?v=20261005-ui-26"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261005-ui-25"></script>
+    <script src="/ktp-camera.js?v=20261005-ui-26"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -3789,8 +3789,14 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
 
             ctx.clearRect(0, 0, w, h);
 
+            // Tandai apakah datanya memang kosong (bukan nol karena kebetulan).
+            // Tanpa penanda ini, grafik menggambar 7 hari bernilai 0 dan
+            // hasilnya: grid kosong dengan sumbu Y 0-4 yang terlihat seperti
+            // GRAFIK RUSAK, padahal artinya "belum ada transaksi".
+            const dataKosong = !dailyData || !dailyData.length;
+
             let list = dailyData;
-            if (!list || !list.length) {
+            if (dataKosong) {
                 const now = new Date();
                 list = [];
                 for (let i = 6; i>= 0; i--) {
@@ -3883,6 +3889,22 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
                 ctx.lineWidth = 2.5;
                 ctx.stroke();
             });
+
+            // Kalau memang belum ada transaksi, tulis keterangannya di tengah.
+            // Tanpa ini, grafik hanya menampilkan grid kosong dengan sumbu
+            // 0-4 dan terlihat seperti RUSAK, bukan seperti "belum ada data".
+            if (dataKosong) {
+                ctx.save();
+                ctx.fillStyle = "#64748b";
+                ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("Belum ada transaksi pada rentang ini", padding.left + plotW / 2, padding.top + plotH / 2 - 10);
+                ctx.fillStyle = "#94a3b8";
+                ctx.font = "12px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText("Grafik akan terisi setelah transaksi pertama masuk.", padding.left + plotW / 2, padding.top + plotH / 2 + 12);
+                ctx.restore();
+            }
         }
 
         // ── Render Real News Feed ──
