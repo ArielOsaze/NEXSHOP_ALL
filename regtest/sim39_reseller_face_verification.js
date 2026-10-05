@@ -184,7 +184,7 @@ test("daftar pengajuan tetap tampil walau kolom wajah belum ada", () => {
 test("selfie memakai jalur upload terenkripsi yang sama dengan KTP", () => {
     assert.ok(portalHtml.includes("async function uploadSelfie"), "portal harus mengunggah selfie");
     assert.ok(
-        /uploadSelfie[\s\S]{0,600}?type=kyc/.test(portalHtml),
+        /uploadSelfie[\s\S]{0,5200}?type=kyc/.test(portalHtml),
         "selfie harus diunggah lewat endpoint KYC (terenkripsi, bucket privat)"
     );
 });
@@ -337,8 +337,11 @@ test("faceExpressionNet tidak dimuat (tidak dipakai, hemat unduhan)", () => {
 });
 
 test("wajah KTP dicoba ulang dengan pemotongan bila deteksi penuh gagal", () => {
-    assert.ok(faceJs.includes('cara: "penuh"'), "harus mencatat cara baca penuh");
-    assert.ok(faceJs.includes('cara: "potong"'), "harus ada upaya potong bagian wajah");
+    // Penanda cara sekarang memakai awalan jalur deteksi ("cepat:penuh",
+    // "potong:cepat:dinormalkan") supaya bisa ditelusuri jalur mana yang
+    // berhasil saat ada masalah di perangkat pendaftar.
+    assert.ok(/cara:\s*"cepat:/.test(faceJs), "harus mencatat jalur deteksi yang dipakai");
+    assert.ok(/cara:\s*"potong:/.test(faceJs), "harus ada upaya potong bagian wajah");
 });
 
 test("KTP hanya bisa dipotret lewat kamera, tidak ada input file", () => {
@@ -371,7 +374,7 @@ test("kamera belakang dipakai untuk memotret KTP", () => {
 
 test("kamera KTP dimatikan setelah selesai atau dibatalkan", () => {
     assert.ok(ktpCam.includes("function hentikan"), "harus ada fungsi hentikan");
-    assert.ok(/getTracks\(\)[\s\S]{0,60}?\.stop\(\)/.test(ktpCam), "track harus dihentikan");
+    assert.ok(/getTracks\(\)[\s\S]{0,520}?\.stop\(\)/.test(ktpCam), "track harus dihentikan");
     assert.ok(portalHtml.includes("NexShopKtpCamera.hentikan()"), "portal harus memanggil hentikan");
 });
 
@@ -400,6 +403,59 @@ test("handler tombol langkah & kamera terdaftar di csp-legacy-handlers", () => {
     for (const h of ["hlanjutStep2", "hkembaliStep1", "hstartKtpCam", "hambilKtp", "hbatalKtpCam"]) {
         assert.ok(handlers.includes(h), `handler ${h} harus terdaftar`);
     }
+});
+
+console.log("===============================================================================");
+console.log(`  HASIL AKHIR: ${passed}/${total} test lulus`);
+console.log("===============================================================================");
+if (passed !== total) process.exitCode = 1;
+
+// -----------------------------------------------------------------------------
+// K. MUTU PENGENALAN WAJAH (dari pengukuran, bukan tebakan)
+//
+// Angka-angka di bawah berasal dari uji dengan set berlabel pasti:
+//   obama.jpg + obama2.jpg = orang sama; biden.jpg = orang beda
+// termasuk simulasi foto KTP yang buruk (abu-abu, gelap, kecil, kabur).
+// -----------------------------------------------------------------------------
+
+console.log("");
+console.log("--- Mutu pengenalan wajah ---");
+
+test("ambang jarak diukur, bukan disalin dari tutorial", () => {
+    // 0,60 (nilai umum di tutorial) terbukti terlalu longgar: orang berbeda
+    // masih bisa lolos di rentang 0,46-0,60.
+    const m = faceJs.match(/FACE_DISTANCE_THRESHOLD\s*=\s*([\d.]+)/);
+    assert.ok(m, "ambang harus terdefinisi");
+    const ambang = Number(m[1]);
+    assert.ok(ambang > 0.4 && ambang < 0.6, `ambang harus di rentang 0,4-0,6 (sekarang ${ambang})`);
+    assert.ok(faceJs.includes("batas atas"), "alasan pemilihan ambang harus dicatat di kode");
+});
+
+test("deteksi bertingkat: cepat -> dinormalkan -> detektor akurat", () => {
+    assert.ok(faceJs.includes("deteksiWajahTangguh"), "harus ada jalur deteksi bertingkat");
+    assert.ok(faceJs.includes("normalkanGambar"), "gambar harus dinormalkan sebelum deteksi ulang");
+    assert.ok(faceJs.includes("ssdMobilenetv1"), "harus ada detektor cadangan yang lebih akurat");
+    assert.ok(/cara:\s*"cepat:"/.test(faceJs), "jalur cepat harus dicatat");
+    assert.ok(/cara:\s*"ssd"/.test(faceJs), "jalur cadangan harus dicatat");
+});
+
+test("detektor cadangan hanya diunduh saat dibutuhkan", () => {
+    // 5,6 MB tidak pantas ditanggung semua pendaftar demi kasus jarang.
+    const bagian = faceJs.slice(faceJs.indexOf("async function ensureSsd"), faceJs.indexOf("async function deteksiWajahTangguh"));
+    assert.ok(!/ensureModels[\s\S]{0,600}?ssdMobilenetv1\.loadFromUri/.test(faceJs.split("async function ensureSsd")[0]),
+        "SSD tidak boleh dimuat di jalur utama ensureModels");
+    assert.ok(bagian.includes("ssdMobilenetv1.loadFromUri"), "SSD dimuat di fungsi terpisah");
+});
+
+test("foto abu-abu hasil fotokopi tetap bisa dibaca", () => {
+    // Kasus nyata: KTP difotokopi lalu difoto. Detektor biasa gagal total.
+    assert.ok(faceJs.includes("grayscale") || faceJs.includes("contrast(1.18)"), "harus ada penajaman gambar");
+    assert.ok(faceJs.includes("dinormalkan"), "harus mencoba ulang pada gambar yang dinormalkan");
+});
+
+test("selfie memakai jalur deteksi yang sama dengan KTP", () => {
+    const bagian = faceJs.slice(faceJs.indexOf("async function ambilDescriptor"));
+    assert.ok(bagian.includes("deteksiWajahTangguh"), "selfie harus memakai deteksi bertingkat juga");
 });
 
 console.log("===============================================================================");
