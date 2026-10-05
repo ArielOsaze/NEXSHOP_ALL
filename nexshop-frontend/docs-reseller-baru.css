@@ -439,3 +439,101 @@ img, .dr-logo, .docs-logo, [class*="avatar"], [class*="icon-wrap"], [class*="bul
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. FONT < 12.8px MASIH ADA — SELEKTOR `body p` TIDAK KENA
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR setelah perbaikan pertama: 65 elemen masih di bawah 12.8px,
+   dalam 9 kelompok:
+
+       12.75px x38  <span class="docs-code">  <- kode API
+       11.90px x13  <span class="docs-code">  <- nama error
+       11.70px x 6  <span class="docs-code">  <- nama header
+       11.56px x 2  <span class="docs-code">  <- kode status
+       11.20px x 2  <span class="span">       <- NIB
+        9.60px x 1  <span class="nx-tag">     <- "Reseller & API Docs"
+        9.60px x 1  <span class="span">       <- "DEVELOPER"
+       12.00px x 1  <span class="span">       <- "Usaha Mikro"
+       12.00px x 1  <p class="nx-footer__bottom-note">
+
+   AKAR: selektorku memakai `body p, body span, ...` — tapi berkas lama
+   mendefinisikan `.docs-code { font-size: 11.9px }` yang spesifisitasnya
+   (0,1,0) MENGALAHKAN `body span` (0,0,2). Jadi fontnya tetap kecil.
+
+   PERBAIKAN: pakai selektor yang lebih spesifik + !important, dan tulis
+   kelas yang benar-benar ada di halaman ini.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Kode API: 13px monospace (dari 11.56-12.75px) */
+.docs-code,
+span.docs-code,
+code.docs-code,
+pre .docs-code,
+.docs-code *,
+[class*="docs-code"],
+[class*="api-code"],
+[class*="code-line"],
+[class*="code-key"],
+[class*="code-value"],
+[class*="code-method"],
+[class*="code-url"] {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+
+/* Tag / lencana kecil: 12.8px (dari 9.6px) */
+.nx-tag,
+span.nx-tag,
+[class*="nx-tag"],
+[class*="eyebrow"],
+[class*="kicker"] {
+    font-size: 12.8px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+}
+
+/* Footer: 13px (dari 12px) */
+.nx-footer__bottom-note,
+[class*="footer"] p,
+[class*="footer"] span,
+footer p,
+footer span,
+footer small {
+    font-size: 13px !important;
+}
+
+/* Legalitas: 13px (dari 11.2-12px) */
+[class*="legal"] span,
+[class*="legal"] p,
+[class*="nib"],
+[class*="kbli"] {
+    font-size: 13px !important;
+}
+
+/* Jaring pengaman TERAKHIR: elemen teks apa pun di dalam <main> */
+main span:not([class*="icon"]):not([class*="dot"]):not([class*="badge"]),
+main p, main li, main dd, main dt, main figcaption, main cite {
+    font-size: max(12.8px, 1em) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   17. RADIUS DI LUAR TOKEN: 10px, 24px, 11px, 18px
+   ══════════════════════════════════════════════════════════════════════════ */
+.docs-code, pre, code, [class*="code"], [class*="snippet"] {
+    border-radius: var(--pr-r-md) !important;
+}
+
+.nx-tag, [class*="tag"], [class*="badge"], [class*="pill"], [class*="chip"] {
+    border-radius: var(--pr-r-pill) !important;
+}
+
+[class*="card"], [class*="panel"], [class*="box"], [class*="section"] {
+    border-radius: var(--pr-r-lg) !important;
+}
+
+[class*="btn"], button, [class*="button"] {
+    border-radius: var(--pr-r-md) !important;
+}
