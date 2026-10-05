@@ -674,3 +674,80 @@
 .rs-portal-page #sectionAuth .pw-wrap input {
     padding-right: 100px !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   22. AKAR TOMBOL "Tampilkan" TERLIHAT TERPOTONG — DUA MASALAH NYATA
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dengan menelusuri SEMUA elemen yang teksnya "Tampilkan"
+   (bukan hanya menebak selektornya):
+
+   MASALAH 1 — span di dalam tombol meluber keluar:
+       <button id="sakelarPasswordLogin" class="pw-lihat">   88x34
+         └─ <span class="pw-lihat__teks">                    91x34  <- LEBIH LEBAR
+       Span itu `position: absolute` dan 91px, sedangkan tombolnya 88px.
+       Jadi teksnya meluber 3px ke luar tombol -> terlihat terpotong.
+
+   MASALAH 2 — padding kanan input password tidak menang:
+       input#... padding-right = 14px, padahal aturanku menulis 100px.
+       Artinya ada aturan lain yang lebih spesifik. Tanpa padding yang cukup,
+       teks password akan TERTUTUP tombol "Tampilkan".
+
+   PERBAIKAN: span dibuat static (mengikuti tombol), dan padding input
+   dipaksa lewat selektor ber-ID.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* MASALAH 1: span teks di dalam tombol — jangan absolute */
+.rs-portal-page #sectionAuth .pw-lihat__teks,
+.rs-portal-page #sectionAuth .pw-lihat > span,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] > span {
+    position: static !important;
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: inherit !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+}
+
+/* Tombolnya sendiri: biarkan melebar mengikuti isinya */
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 7px 11px !important;
+    overflow: visible !important;
+}
+
+/* MASALAH 2: padding kanan input password — paksa lewat ID & atribut */
+.rs-portal-page #sectionAuth .pw-wrap > input[type="password"],
+.rs-portal-page #sectionAuth .pw-wrap > input[type="text"],
+.rs-portal-page #sectionAuth #loginPassword,
+.rs-portal-page #sectionAuth #regPassword,
+.rs-portal-page #sectionAuth #regPasswordConfirm,
+.rs-portal-page #sectionAuth .pw-wrap input {
+    padding-right: 104px !important;
+}
+
+/* Di ponsel: tombol lebih kecil, ruang kanan menyesuaikan */
+@media (max-width: 767.98px) {
+    .rs-portal-page #sectionAuth .pw-wrap > input,
+    .rs-portal-page #sectionAuth .pw-wrap input {
+        padding-right: 98px !important;
+    }
+    .rs-portal-page #sectionAuth button.pw-lihat,
+    .rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+        padding: 7px 10px !important;
+        font-size: 12.8px !important;
+    }
+}
