@@ -897,3 +897,52 @@
         grid-template-columns: 1fr auto !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   23. AKAR MUTLAK: grid-area bernama TANPA grid-template-areas
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: grid-template-columns = 0px 0px 0px 1706.55px (EMPAT kolom!)
+   padahal aku hanya menulis 1 kolom.
+
+   AKAR: anak-anak banner punya `grid-area: judul` dan `grid-area: tombol`
+   (dari HTML). Ketika `grid-template-areas` TIDAK mendefinisikan area
+   bernama itu, CSS Grid memperlakukan `judul`/`tombol` sebagai NAMED LINES
+   dan membuat kolom IMPLISIT untuk masing-masing -> 4 kolom.
+
+   grid-template-columns bilang 1 kolom, tapi named line menambah 3 kolom
+   implisit. Itu sebabnya menghapus grid-template-areas TIDAK menyelesaikan
+   masalah — malah memburuk.
+
+   PERBAIKAN: pakai FLEXBOX. `grid-area` tidak berpengaruh apa pun di dalam
+   flex container, jadi named line tidak bisa membuat kolom implisit.
+
+   Ini lebih kokoh daripada mencocokkan grid-template-areas di setiap
+   breakpoint (rawan lupa satu breakpoint = bug kembali).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    grid-template-areas: none !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) > div {
+    grid-area: auto !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: auto !important;
+}
+
+/* Tombol di dalam banner: rata kiri, bukan didorong ke kanan */
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) > div > button,
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) > div > a {
+    align-self: flex-start !important;
+    max-width: 100% !important;
+}
