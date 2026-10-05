@@ -352,7 +352,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-submit {
     width: 100% !important;
     min-height: 48px !important;
-    background: #0891B2 !important;
+    background: #0E7490 !important;
     background-image: none !important;
     border: 0 !important;
     border-radius: 7px !important;
@@ -1054,7 +1054,7 @@
 /* Tombol "Masuk ke Konsol Distributor" -- pastikan latar cyan penuh */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary {
-    background-color: #0891B2 !important;
+    background-color: #0E7490 !important;
     background-image: none !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
@@ -1063,4 +1063,42 @@
     min-height: 46px !important;
     font-size: 15px !important;
     font-weight: 700 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   25. WARNA TOMBOL: #0891B2 GAGAL KONTRAS DENGAN TEKS PUTIH
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dengan MENGHITUNG KONTRAS SETIAP TEKS:
+       3.68:1  "Masuk ke Konsol Distributor"  putih di rgb(8, 145, 178)
+       3.68:1  "Lanjut ke Verifikasi"         putih di rgb(8, 145, 178)
+
+   Ambang WCAG untuk teks normal adalah 4.5:1. Nilai 3.68:1 GAGAL.
+
+   TERHITUNG (rumus WCAG, teks putih di atasnya):
+       #0891b2  3.68:1  gagal   <- warna lama
+       #0e7490  5.36:1  LULUS   <- --pr-accent-strong (token resmi NexShop)
+       #0c6a83  6.17:1  LULUS
+       #155e75  7.27:1  LULUS
+
+   Dipilih #0E7490 karena itu SUDAH menjadi token resmi NexShop
+   (--pr-accent-strong), jadi tidak menambah warna baru ke palet.
+
+   PELAJARAN: warna merek yang indah belum tentu lolos kontras dengan teks
+   putih. Selalu hitung -- jangan asumsikan.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-submit {
+    background-color: #0E7490 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"]:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary:hover {
+    background-color: #155E75 !important;
 }
