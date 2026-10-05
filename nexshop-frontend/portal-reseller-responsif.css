@@ -2776,3 +2776,19 @@
         padding-right: 10px;
     }
 }
+
+/* ── 94. Font tombol banner verifikasi masih 12.48px ──
+   Perbaikan bagian 91 menetapkan 13.44px, tapi ada aturan lain yang menang
+   (fontnya tetap 12.48px). 12.48px terlalu kecil untuk tombol aksi.
+   Pakai `!important` + selektor lebih spesifik supaya benar-benar menang. ── */
+@media (max-width: 767.98px) {
+    .rs-portal-page .tv-console-view .tv-pending-banner [data-csp-style="sdefeae6db5822b"] > *,
+    .rs-portal-page .tv-pending-banner [data-csp-style="sdefeae6db5822b"] > * {
+        font-size: 13.44px !important;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+}
