@@ -1,0 +1,305 @@
+/**
+ * REGTEST 39: VERIFIKASI WAJAH (SELFIE + LIVENESS) PENDAFTARAN RESELLER
+ *
+ * Menjaga fitur yang menutup celah "cuma modal KTP": mengunggah foto KTP
+ * saja tidak membuktikan pemohon adalah orang di KTP itu.
+ *
+ * Yang dijaga:
+ *  A. Modul verifikasi wajah ada dan memuat pustaka + model dari berkas
+ *     LOKAL (bukan CDN), karena CSP `script-src` hanya mengizinkan domain
+ *     tertentu dan model 7 MB sebaiknya tidak diambil dari pihak ketiga.
+ *  B. Liveness memakai gerakan yang dipilih ACAK — kalau arahnya tetap,
+ *     penyerang bisa menyiapkan satu rekaman gerakan untuk semua percobaan.
+ *  C. Backend memvalidasi klaim wajah (rentang skor, referensi selfie,
+ *     liveness wajib lolos) dan TIDAK menolak pendaftaran sendiri —
+ *     keputusan tetap di admin.
+ *  D. Kolom baru bersifat opsional: deployment yang belum menjalankan
+ *     migration 037 tetap bisa menerima pendaftaran.
+ *  E. Foto selfie ikut terenkripsi lewat jalur yang sama dengan KTP.
+ *  F. CSP mengizinkan kamera (Permissions-Policy) dan hash inline-nya
+ *     konsisten, karena blok yang hash-nya tidak terdaftar akan diblokir
+ *     browser dan fiturnya mati tanpa pesan error yang jelas.
+ *
+ * Tidak butuh jaringan maupun database.
+ * Jalankan: node regtest/sim39_reseller_face_verification.js
+ */
+
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+
+const root = path.join(__dirname, "..");
+const backend = path.join(root, "nexshop-backend");
+const frontend = path.join(root, "nexshop-frontend");
+
+const faceJs = fs.readFileSync(path.join(frontend, "face-verification.js"), "utf8");
+const portalHtml = fs.readFileSync(path.join(frontend, "portal-reseller.html"), "utf8");
+const adminJs = fs.readFileSync(path.join(frontend, "admin", "js", "reseller.js"), "utf8");
+const adminHtml = fs.readFileSync(path.join(frontend, "admin", "dashboard.html"), "utf8");
+const resellerCtrl = fs.readFileSync(path.join(backend, "controllers", "resellerController.js"), "utf8");
+const migration = fs.readFileSync(path.join(backend, "migrations", "037_add_reseller_face_verification.sql"), "utf8");
+const nginx = fs.readFileSync(path.join(root, "nginx-nexshop.conf"), "utf8");
+const csp = (nginx.match(/add_header Content-Security-Policy "([^"]+)" always;/) || [])[1] || "";
+
+console.log("===============================================================================");
+console.log("  NEXSHOP REGTEST 39: VERIFIKASI WAJAH PENDAFTARAN RESELLER");
+console.log("===============================================================================\n");
+
+let passed = 0;
+let total = 0;
+
+function test(name, fn) {
+    total++;
+    try {
+        fn();
+        console.log("  [PASS] " + name);
+        passed++;
+    } catch (err) {
+        console.error("  [FAIL] " + name);
+        console.error("         " + err.message + "\n");
+        process.exitCode = 1;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// A. MODUL & ASET LOKAL
+// -----------------------------------------------------------------------------
+test("modul verifikasi wajah tersedia dan diekspos ke window", () => {
+    assert.ok(faceJs.includes("NexShopFaceVerification"), "harus mengekspos NexShopFaceVerification");
+    assert.ok(faceJs.includes("verifikasiWajah"), "harus punya fungsi verifikasiWajah");
+});
+
+test("pustaka & model dimuat dari berkas LOKAL, bukan CDN", () => {
+    assert.ok(faceJs.includes('LIB_URL = "/vendor/face-api/face-api.min.js"'), "pustaka harus dari /vendor");
+    assert.ok(faceJs.includes('MODEL_URL = "/vendor/face-api/models"'), "model harus dari /vendor");
+    assert.ok(!/https?:\/\/cdn/.test(faceJs), "tidak boleh memuat dari CDN (CSP script-src membatasinya)");
+});
+
+test("aset face-api benar-benar ada di repo (bukan tautan kosong)", () => {
+    const lib = path.join(frontend, "vendor", "face-api", "face-api.min.js");
+    assert.ok(fs.existsSync(lib), "face-api.min.js harus ada");
+    assert.ok(fs.statSync(lib).size > 100000, "face-api.min.js harus berisi berkas asli, bukan halaman error");
+
+    const models = path.join(frontend, "vendor", "face-api", "models");
+    const wajib = [
+        "tiny_face_detector_model-weights_manifest.json",
+        "tiny_face_detector_model-shard1",
+        "face_landmark_68_model-weights_manifest.json",
+        "face_landmark_68_model-shard1",
+        "face_recognition_model-weights_manifest.json",
+        "face_recognition_model-shard1",
+        "face_recognition_model-shard2"
+    ];
+    for (const f of wajib) {
+        const p = path.join(models, f);
+        assert.ok(fs.existsSync(p), `model ${f} harus ada`);
+        const size = fs.statSync(p).size;
+        // Manifest JSON kecil (beberapa KB); shard bobotnya ratusan KB ke atas.
+        const minimal = f.endsWith(".json") ? 1000 : 50000;
+        assert.ok(size >= minimal, `${f} terlalu kecil (${size} byte) — kemungkinan halaman error, bukan model asli`);
+    }
+});
+
+test("model dimuat sekali lalu di-cache (tidak unduh 7 MB berulang)", () => {
+    assert.ok(faceJs.includes("if (modelPromise) return modelPromise"), "harus ada cache promise model");
+});
+
+// -----------------------------------------------------------------------------
+// B. LIVENESS
+// -----------------------------------------------------------------------------
+test("arah gerakan liveness dipilih ACAK dari beberapa pilihan", () => {
+    assert.ok(faceJs.includes("function pilihArahAcak"), "harus ada pemilih arah acak");
+    assert.ok(faceJs.includes("Math.random()"), "harus memakai keacakan");
+    const jumlahArah = (faceJs.match(/kode: "(kiri|kanan|dekat)"/g) || []).length;
+    assert.ok(jumlahArah >= 3, `harus ada minimal 3 arah gerakan, dapat ${jumlahArah}`);
+});
+
+test("liveness punya batas waktu supaya pendaftar tidak terjebak", () => {
+    assert.ok(faceJs.includes("STEP_TIMEOUT_MS"), "harus ada batas waktu per tahap");
+    assert.ok(/liveness_timeout/.test(faceJs), "harus melaporkan kalau liveness kehabisan waktu");
+});
+
+test("kamera dihentikan setelah selesai (privasi & baterai)", () => {
+    // Penghentian kamera ada di portal (bukan di modul face-verification.js),
+    // karena portal yang memegang stream-nya. Diperiksa di kedua berkas supaya
+    // tetap tertangkap kalau pemiliknya dipindah.
+    const gabungan = faceJs + portalHtml;
+    assert.ok(/getTracks\(\)[\s\S]{0,80}?\.stop\(\)/.test(gabungan), "track kamera harus dihentikan");
+    assert.ok(portalHtml.includes("faceStopKamera"), "portal harus mematikan kamera setelah selesai");
+});
+
+test("hanya menerima satu wajah di frame", () => {
+    assert.ok(faceJs.includes("multiple_faces"), "harus menolak kalau ada lebih dari satu wajah");
+});
+
+// -----------------------------------------------------------------------------
+// C. VALIDASI BACKEND
+// -----------------------------------------------------------------------------
+test("backend memvalidasi rentang skor wajah", () => {
+    assert.ok(resellerCtrl.includes("FACE_SCORE_INVALID"), "skor di luar 0-100 harus ditolak");
+    assert.ok(resellerCtrl.includes("face_match_score"), "harus membaca face_match_score");
+});
+
+test("backend mewajibkan selfie + liveness saat ada klaim wajah", () => {
+    assert.ok(resellerCtrl.includes("SELFIE_REQUIRED"), "selfie wajib ada");
+    assert.ok(resellerCtrl.includes("SELFIE_REF_INVALID"), "referensi selfie harus format kyc:");
+    assert.ok(resellerCtrl.includes("LIVENESS_REQUIRED"), "liveness wajib lolos");
+    assert.ok(resellerCtrl.includes("isDocumentRef(selfieUrl)"), "harus pakai validator referensi dokumen yang sama dengan KTP");
+});
+
+test("pendaftaran TIDAK ditolak otomatis karena skor wajah", () => {
+    // Skor rendah harus tetap tersimpan supaya admin bisa menilai — wajah di
+    // foto KTP sering buram, penolakan otomatis berisiko menolak orang sah.
+    assert.ok(
+        !/face_match_score\s*[<>]=?\s*(50|60|70)/.test(resellerCtrl),
+        "tidak boleh ada ambang skor yang menolak pendaftaran otomatis"
+    );
+    assert.ok(resellerCtrl.includes("Keputusan tetap di admin"), "niat desain harus terdokumentasi");
+});
+
+// -----------------------------------------------------------------------------
+// D. KOMPATIBILITAS MIGRASI
+// -----------------------------------------------------------------------------
+test("migration 037 menambah kolom wajah secara aman (IF NOT EXISTS)", () => {
+    for (const kolom of ["face_match_score", "face_liveness_passed", "face_verified_at", "selfie_url"]) {
+        assert.ok(migration.includes(kolom), `migration harus menambah ${kolom}`);
+    }
+    assert.ok(migration.includes("IF NOT EXISTS"), "harus idempoten");
+    assert.ok(migration.includes("CHECK (face_match_score"), "skor harus dibatasi di level database");
+});
+
+test("pendaftaran tetap jalan walau migration 037 belum dijalankan", () => {
+    assert.ok(resellerCtrl.includes('appErr.code === "42703"'), "harus mendeteksi kolom belum ada");
+    assert.ok(resellerCtrl.includes("menyimpan tanpa data wajah"), "harus ada fallback simpan tanpa kolom wajah");
+});
+
+test("daftar pengajuan tetap tampil walau kolom wajah belum ada", () => {
+    assert.ok(resellerCtrl.includes("KOLOM_APP_WAJAH"), "harus punya daftar kolom terpisah");
+    assert.ok(/bangunQuery\(KOLOM_APP\)/.test(resellerCtrl), "harus bisa mengulang query tanpa kolom wajah");
+});
+
+// -----------------------------------------------------------------------------
+// E. FOTO SELFIE IKUT TERLINDUNGI
+// -----------------------------------------------------------------------------
+test("selfie memakai jalur upload terenkripsi yang sama dengan KTP", () => {
+    assert.ok(portalHtml.includes("async function uploadSelfie"), "portal harus mengunggah selfie");
+    assert.ok(
+        /uploadSelfie[\s\S]{0,600}?type=kyc/.test(portalHtml),
+        "selfie harus diunggah lewat endpoint KYC (terenkripsi, bucket privat)"
+    );
+});
+
+test("selfie tidak dikirim sebagai base64 di dalam body JSON", () => {
+    // Base64 di body akan membengkakkan request, masuk log, dan tidak lewat
+    // jalur enkripsi dokumen. Yang dikirim ke server hanya REFERENSInya.
+    assert.ok(
+        portalHtml.includes("const selfieUrl = await uploadSelfie(faceHasil.selfie)"),
+        "selfie harus diunggah terpisah lalu direferensikan"
+    );
+    assert.ok(portalHtml.includes("selfie_url: selfieUrl"), "payload hanya memuat referensi selfie");
+});
+
+// -----------------------------------------------------------------------------
+// F. KAMERA & CSP
+// -----------------------------------------------------------------------------
+test("Permissions-Policy mengizinkan kamera untuk halaman sendiri", () => {
+    const pp = (nginx.match(/add_header Permissions-Policy "([^"]+)"/) || [])[1] || "";
+    if (!pp) {
+        // Kalau header tidak dipasang, kamera memakai default browser
+        // (diizinkan untuk origin sendiri) — itu tetap aman.
+        return;
+    }
+    assert.ok(
+        /camera=\(self/.test(pp) || !/camera=\(\)/.test(pp),
+        "kamera tidak boleh diblokir total (camera=()) karena fitur ini membutuhkannya"
+    );
+});
+
+test("blok inline portal-reseller punya hash yang terdaftar di CSP", () => {
+    const ambil = (tag) => {
+        const pola = new RegExp(`<${tag}\\b([^>]*)>([\\s\\S]*?)<\\/${tag}>`, "gi");
+        return [...portalHtml.matchAll(pola)]
+            .filter((m) => !/\bsrc\s*=/i.test(m[1]) && !/\bhref\s*=/i.test(m[1]) && !/application\/ld\+json/i.test(m[1]) && m[2].trim())
+            .map((m) => `sha256-${crypto.createHash("sha256").update(m[2].replace(/\r\n/g, "\n"), "utf8").digest("base64")}`);
+    };
+    const hash = [...ambil("style"), ...ambil("script")];
+    assert.ok(hash.length > 0, "portal-reseller harus punya blok inline");
+    for (const h of hash) {
+        assert.ok(csp.includes(h), `CSP harus memuat hash ${h} — kalau tidak, bloknya diblokir browser`);
+    }
+});
+
+test("modul verifikasi dimuat portal lewat berkas eksternal (bukan inline)", () => {
+    assert.ok(
+        portalHtml.includes('src="/face-verification.js'),
+        "harus dimuat sebagai berkas terpisah supaya tidak menambah hash CSP"
+    );
+});
+
+test("handler tombol kamera terdaftar di csp-legacy-handlers", () => {
+    const handlers = fs.readFileSync(path.join(frontend, "csp-legacy-handlers.js"), "utf8");
+    assert.ok(handlers.includes("hstartFaceScan"), "handler mulai harus terdaftar");
+    assert.ok(handlers.includes("hcancelFaceScan"), "handler batal harus terdaftar");
+});
+
+// -----------------------------------------------------------------------------
+// G. PANEL ADMIN
+// -----------------------------------------------------------------------------
+test("tabel pengajuan admin punya kolom Verifikasi Wajah", () => {
+    assert.ok(adminHtml.includes("Verifikasi Wajah"), "kolom verifikasi wajah harus ada");
+    assert.ok(adminJs.includes("function badgeWajah"), "harus ada perender badge wajah");
+});
+
+test("badge wajah membedakan cocok / meragukan / tidak cocok", () => {
+    const fn = adminJs.slice(adminJs.indexOf("function badgeWajah"));
+    const body = fn.slice(0, fn.indexOf("async function putusanReseller"));
+    assert.ok(body.includes("Cocok"), "label cocok harus ada");
+    assert.ok(body.includes("Meragukan"), "label meragukan harus ada");
+    assert.ok(body.includes("Tidak cocok"), "label tidak cocok harus ada");
+    assert.ok(body.includes("Liveness gagal"), "status liveness gagal harus terlihat");
+});
+
+test("admin bisa melihat foto selfie pendaftar", () => {
+    assert.ok(adminJs.includes("Lihat Selfie"), "harus ada tombol lihat selfie");
+    assert.ok(/selfie_url/.test(resellerCtrl), "backend harus mengirim selfie_url ke admin");
+});
+
+test("pengajuan lama ditandai belum ada verifikasi wajah, bukan dianggap gagal", () => {
+    assert.ok(adminJs.includes("Belum ada verifikasi wajah"), "pengajuan lama harus ditandai jelas");
+});
+
+test("jumlah kolom tabel pengajuan konsisten (7 kolom)", () => {
+    const i = adminHtml.indexOf('id="resellerAppBody"');
+    const head = adminHtml.slice(adminHtml.lastIndexOf("<thead>", i), i);
+    const th = (head.match(/<th[^>]*>[\s\S]*?<\/th>/g) || []).length;
+    assert.strictEqual(th, 7, `header tabel pengajuan harus 7 kolom, dapat ${th}`);
+    const body = adminHtml.slice(i);
+    assert.ok(body.slice(0, body.indexOf("</tr>")).includes('colspan="7"'), "placeholder harus colspan 7");
+});
+
+// -----------------------------------------------------------------------------
+// H. PEMICU DI FORM PENDAFTARAN
+// -----------------------------------------------------------------------------
+test("pendaftaran ditolak di sisi klien kalau verifikasi wajah belum selesai", () => {
+    assert.ok(portalHtml.includes("Verifikasi wajah belum selesai"), "harus ada pesan yang jelas");
+    assert.ok(/if \(!faceHasil\)/.test(portalHtml), "harus memeriksa hasil verifikasi sebelum kirim");
+});
+
+test("mengganti foto KTP membatalkan hasil verifikasi wajah sebelumnya", () => {
+    const jumlah = (portalHtml.match(/resetFaceVerification\(\)/g) || []).length;
+    assert.ok(jumlah >= 2, `ganti KTP harus mereset verifikasi (ditemukan ${jumlah} pemanggilan, minimal 2)`);
+});
+
+test("portal menjelaskan data wajah disimpan terenkripsi", () => {
+    assert.ok(
+        /selfie[\s\S]{0,200}terenkripsi/i.test(portalHtml) || /terenkripsi/i.test(portalHtml),
+        "pendaftar harus diberi tahu soal penyimpanan selfie"
+    );
+});
+
+console.log("===============================================================================");
+console.log(`  HASIL: ${passed}/${total} test lulus`);
+console.log("===============================================================================");
+
+if (passed !== total) process.exitCode = 1;

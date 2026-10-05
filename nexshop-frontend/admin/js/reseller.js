@@ -138,7 +138,7 @@ async function loadResellerApplications() {
     if (!body) return;
     const filter = document.getElementById("resellerAppFilter")?.value ?? "pending";
 
-    body.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3"><span class="spinner-border spinner-border-sm me-2"></span>Memuat pengajuan...</td></tr>`;
+    body.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-3"><span class="spinner-border spinner-border-sm me-2"></span>Memuat pengajuan...</td></tr>`;
 
     try {
         const rows = await rsFetch(`/reseller/admin/applications${filter ? `?status=${encodeURIComponent(filter)}` : ""}`);
@@ -148,7 +148,7 @@ async function loadResellerApplications() {
             filter === "pending" ? rows.length : (document.getElementById("rsStatPending")?.textContent || "0");
 
         if (!Array.isArray(rows) || !rows.length) {
-            body.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">Belum ada pengajuan di kategori ini.</td></tr>`;
+            body.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">Belum ada pengajuan di kategori ini.</td></tr>`;
             return;
         }
 
@@ -199,6 +199,7 @@ async function loadResellerApplications() {
                     </td>
                     <td><a href="${waHref}" target="_blank" rel="noopener" class="text-decoration-none">
                         <i class="bi bi-whatsapp text-success me-1"></i>${escapeHtml(a.whatsapp)}</a></td>
+                    <td class="small">${badgeWajah(a)}</td>
                     <td>
                         <div>${escapeHtml(a.channel || "-")}</div>
                         <div class="text-muted small">${escapeHtml(a.monthly_estimate || "-")}</div>
@@ -211,7 +212,7 @@ async function loadResellerApplications() {
         }).join("");
     } catch (err) {
         console.error("loadResellerApplications error:", err);
-        body.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-3"><i class="bi bi-exclamation-triangle me-1"></i> ${escapeHtml(err.message)}</td></tr>`;
+        body.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-3"><i class="bi bi-exclamation-triangle me-1"></i> ${escapeHtml(err.message)}</td></tr>`;
     }
 }
 
@@ -322,6 +323,49 @@ async function showKtpModal(ref, nama, nik) {
         img.alt = "Gagal memuat dokumen identitas";
         if (typeof showToast === "function") showToast("Gagal memuat dokumen identitas", "error");
     }
+}
+
+/**
+ * Badge hasil verifikasi wajah untuk tabel pengajuan.
+ *
+ * Menampilkan skor kemiripan KTP↔selfie, status liveness, dan tombol untuk
+ * melihat foto selfie-nya. Skor ini dihitung di perangkat pendaftar, jadi
+ * ditampilkan sebagai BAHAN PERTIMBANGAN admin — bukan bukti yang tidak
+ * bisa dipalsukan. Admin tetap yang memutuskan ACC/tolak.
+ */
+function badgeWajah(a) {
+    // Pengajuan lama (sebelum fitur ini ada) tidak punya data wajah.
+    if (a.face_match_score === null || a.face_match_score === undefined) {
+        return `<span class="text-muted"><i class="bi bi-dash-circle me-1"></i>Belum ada verifikasi wajah</span>`;
+    }
+
+    const skor = Number(a.face_match_score);
+    const livenessOk = a.face_liveness_passed === true;
+    const warna = !livenessOk ? "bg-danger" : skor >= 70 ? "bg-success" : skor >= 50 ? "bg-warning text-dark" : "bg-danger";
+    const label = !livenessOk ? "Liveness gagal" : skor >= 70 ? "Cocok" : skor >= 50 ? "Meragukan" : "Tidak cocok";
+
+    let html = `<span class="badge ${warna}">${label}</span>
+        <div class="text-muted small mt-1">Skor: <strong>${skor}%</strong></div>`;
+
+    if (livenessOk) {
+        html += `<div class="text-success small"><i class="bi bi-check-circle me-1"></i>Gerakan terverifikasi</div>`;
+    } else {
+        html += `<div class="text-danger small"><i class="bi bi-x-circle me-1"></i>Gerakan tidak lolos</div>`;
+    }
+
+    if (a.selfie_url) {
+        const kunci = `selfie:${a.id}`;
+        simpanKtpKeCache(kunci, a.selfie_url, `Selfie ${a.fullname || ""}`, a.nik);
+        html += `<button class="btn btn-sm btn-outline-secondary mt-1" data-csp-onclick="showKtpCached('${escapeHtml(kunci)}')">
+                    <i class="bi bi-person-bounding-box"></i> Lihat Selfie
+                 </button>`;
+    }
+
+    if (a.face_verified_at) {
+        html += `<div class="text-muted small mt-1">${rsTanggal(a.face_verified_at)}</div>`;
+    }
+
+    return html;
 }
 
 async function putusanReseller(id, action) {

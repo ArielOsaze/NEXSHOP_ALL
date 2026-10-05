@@ -290,6 +290,46 @@ exports.resellerRegister = async (req, res) => {
     const note = bersihkan(req.body.note, 500);
     const ktpUrl = bersihkan(req.body.ktp_url, 500);
 
+    // ---------------------------------------------------------------
+    // HASIL VERIFIKASI WAJAH (selfie + liveness)
+    //
+    // Nilainya dihitung di perangkat pendaftar, jadi diperlakukan sebagai
+    // KLAIM yang perlu divalidasi bentuknya, bukan sebagai kebenaran. Yang
+    // bisa dipastikan server: rentang skor wajar, referensi selfie memang
+    // menunjuk ke berkas yang tersimpan (format "kyc:<path>"), dan
+    // konsistensinya (kalau liveness gagal, tidak mungkin ada skor cocok).
+    //
+    // Hasil ini TIDAK menolak pendaftaran sendiri. Keputusan tetap di admin,
+    // karena wajah di foto KTP sering buram dan penolakan otomatis berisiko
+    // menolak orang yang sebenarnya sah.
+    // ---------------------------------------------------------------
+    const selfieUrl = bersihkan(req.body.selfie_url, 500);
+    let faceMatchScore = null;
+    if (req.body.face_match_score !== undefined && req.body.face_match_score !== null && req.body.face_match_score !== "") {
+        const skor = Number(req.body.face_match_score);
+        if (!Number.isFinite(skor) || skor < 0 || skor > 100) {
+            return res.status(400).json({ message: "Skor kecocokan wajah tidak valid.", code: "FACE_SCORE_INVALID" });
+        }
+        faceMatchScore = Math.round(skor);
+    }
+    const faceLivenessPassed = req.body.face_liveness_passed === true;
+    const adaKlaimWajah = faceMatchScore !== null || !!selfieUrl || req.body.face_liveness_passed === false;
+
+    if (adaKlaimWajah) {
+        if (!selfieUrl) {
+            return res.status(400).json({ message: "Foto selfie verifikasi wajah wajib disertakan.", code: "SELFIE_REQUIRED" });
+        }
+        if (!isDocumentRef(selfieUrl)) {
+            return res.status(400).json({ message: "Referensi foto selfie tidak valid.", code: "SELFIE_REF_INVALID" });
+        }
+        if (!faceLivenessPassed) {
+            return res.status(400).json({ message: "Verifikasi gerakan (liveness) belum berhasil. Ulangi pengambilan selfie.", code: "LIVENESS_REQUIRED" });
+        }
+        if (faceMatchScore === null) {
+            return res.status(400).json({ message: "Skor kecocokan wajah tidak terbaca. Ulangi verifikasi wajah.", code: "FACE_SCORE_MISSING" });
+        }
+    }
+
     if (!await requireResellerHumanVerification(req, res)) return;
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -420,6 +460,19 @@ exports.resellerRegister = async (req, res) => {
             status: "pending"
         };
 
+        // Kolom verifikasi wajah baru ada setelah migration 037. Ditambahkan
+        // terpisah supaya deployment yang belum menjalankan migrasi itu tetap
+        // bisa menerima pendaftaran (tanpa data wajah), bukan gagal total.
+        const facePayload = adaKlaimWajah
+            ? {
+                face_match_score: faceMatchScore,
+                face_liveness_passed: faceLivenessPassed,
+                face_verified_at: new Date().toISOString(),
+                selfie_url: selfieUrl || null
+            }
+            : null;
+        let faceColumnAvailable = !!facePayload;
+
         // Cek apakah user sudah punya pengajuan berstatus pending
         const { data: existingApp } = await supabase
             .from("reseller_applications")
@@ -429,16 +482,18 @@ exports.resellerRegister = async (req, res) => {
             .maybeSingle();
 
         let appErr;
+        const payloadUntukSimpan = faceColumnAvailable ? { ...appPayload, ...facePayload } : appPayload;
+
         if (existingApp) {
             const updateAppRes = await supabase
                 .from("reseller_applications")
-                .update(appPayload)
+                .update(payloadUntukSimpan)
                 .eq("id", existingApp.id);
             appErr = updateAppRes.error;
         } else {
             const insertAppRes = await supabase
                 .from("reseller_applications")
-                .insert([appPayload]);
+                .insert([payloadUntukSimpan]);
             appErr = insertAppRes.error;
 
             // Race condition pada unique pending index: ambil baris pending
@@ -446,10 +501,30 @@ exports.resellerRegister = async (req, res) => {
             if (appErr && (appErr.code === "23505" || String(appErr.message || "").includes("idx_reseller_app_one_pending"))) {
                 const fallbackUpdate = await supabase
                     .from("reseller_applications")
-                    .update(appPayload)
+                    .update(payloadUntukSimpan)
                     .eq("user_id", userId)
                     .eq("status", "pending");
                 appErr = fallbackUpdate.error;
+            }
+        }
+
+        // Kalau gagal HANYA karena kolom wajah belum ada (migration 037 belum
+        // dijalankan), ulangi tanpa kolom itu. Pendaftaran jangan sampai gagal
+        // total hanya karena fitur tambahan ini belum siap di database.
+        if (appErr && faceColumnAvailable && appErr.code === "42703") {
+            console.log("[reseller] kolom verifikasi wajah belum ada (migration 037) — menyimpan tanpa data wajah.");
+            faceColumnAvailable = false;
+            if (existingApp) {
+                const ulang = await supabase
+                    .from("reseller_applications")
+                    .update(appPayload)
+                    .eq("id", existingApp.id);
+                appErr = ulang.error;
+            } else {
+                const ulang = await supabase
+                    .from("reseller_applications")
+                    .insert([appPayload]);
+                appErr = ulang.error;
             }
         }
 
@@ -998,15 +1073,31 @@ exports.applyReseller = async (req, res) => {
 exports.listApplications = async (req, res) => {
     const status = String(req.query.status || "").trim();
     try {
-        let query = supabase
-            .from("reseller_applications")
-            .select("id, user_id, fullname, whatsapp, store_name, channel, monthly_estimate, note, status, tier_code, admin_note, reviewed_by, reviewed_at, created_at, ktp_url, nik")
-            .order("created_at", { ascending: false })
-            .limit(300);
+        // Kolom verifikasi wajah (migration 037) ikut dimuat supaya admin bisa
+        // menilai kecocokan wajah sebelum memutuskan.
+        const KOLOM_APP = "id, user_id, fullname, whatsapp, store_name, channel, monthly_estimate, note, status, tier_code, admin_note, reviewed_by, reviewed_at, created_at, ktp_url, nik";
+        const KOLOM_APP_WAJAH = `${KOLOM_APP}, face_match_score, face_liveness_passed, face_verified_at, selfie_url`;
 
-        if (["pending", "approved", "rejected"].includes(status)) query = query.eq("status", status);
+        const bangunQuery = (kolom) => {
+            let q = supabase
+                .from("reseller_applications")
+                .select(kolom)
+                .order("created_at", { ascending: false })
+                .limit(300);
+            if (["pending", "approved", "rejected"].includes(status)) q = q.eq("status", status);
+            return q;
+        };
 
-        const { data, error } = await query;
+        let { data, error } = await bangunQuery(KOLOM_APP_WAJAH);
+
+        // Kolom verifikasi wajah baru ada setelah migration 037. Kalau belum,
+        // ulangi TANPA kolom itu supaya daftar pengajuan tetap tampil.
+        if (error && error.code === "42703") {
+            console.log("[reseller] kolom verifikasi wajah belum ada (migration 037) — memuat tanpa data wajah.");
+            const ulang = await bangunQuery(KOLOM_APP);
+            data = ulang.data;
+            error = ulang.error;
+        }
         if (error) {
             if (isMissingTableError(error)) return res.status(503).json({ message: BELUM_SETUP, code: "RESELLER_NOT_SETUP" });
             throw error;
@@ -1211,11 +1302,19 @@ exports.listResellers = async (req, res) => {
         const kycMap = new Map();
         if (userIds.length) {
             try {
-                const { data: apps } = await supabase
+                // Kolom wajah (migration 037) ikut diambil; kalau belum ada,
+                // ulangi tanpa kolom itu supaya daftar tetap tampil.
+                const ambilKyc = (kolom) => supabase
                     .from("reseller_applications")
-                    .select("user_id, fullname, whatsapp, nik, ktp_url, status, tier_code, reviewed_at, created_at")
+                    .select(kolom)
                     .in("user_id", userIds)
                     .order("created_at", { ascending: false });
+
+                let apps = (await ambilKyc("user_id, fullname, whatsapp, nik, ktp_url, status, tier_code, reviewed_at, created_at, face_match_score, face_liveness_passed, face_verified_at, selfie_url")).data;
+                if (apps === null || apps === undefined) {
+                    apps = (await ambilKyc("user_id, fullname, whatsapp, nik, ktp_url, status, tier_code, reviewed_at, created_at")).data;
+                }
+
                 // Satu user bisa punya beberapa pengajuan (pernah ditolak lalu
                 // mengajukan lagi). Yang dipakai adalah pengajuan terbaru yang
                 // DISETUJUI — itu yang datanya cocok dengan status reseller aktif.
@@ -1244,7 +1343,11 @@ exports.listResellers = async (req, res) => {
                         nik: kyc.nik || null,
                         ktp_url: kyc.ktp_url || null,
                         status: kyc.status || null,
-                        reviewed_at: kyc.reviewed_at || null
+                        reviewed_at: kyc.reviewed_at || null,
+                        face_match_score: kyc.face_match_score ?? null,
+                        face_liveness_passed: kyc.face_liveness_passed ?? null,
+                        face_verified_at: kyc.face_verified_at || null,
+                        selfie_url: kyc.selfie_url || null
                     }
                     : null
             };

@@ -1352,7 +1352,7 @@
         }
     </style>
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
-<link rel="stylesheet" href="/portal-reseller.css?v=20260909-portal-va-2">
+<link rel="stylesheet" href="/portal-reseller.css?v=20261005-face-verify-1">
 <script defer src="/csp-legacy-handlers.js?v=20260909-portal-qris-selection-1"></script>
 <script defer src="/portal-reseller-ui.js?v=20260903-portal-mobile-nav-3"></script>
 </head>
@@ -1543,6 +1543,57 @@
                                 <button type="button" data-csp-onclick="h37a42970c29ca5" data-csp-style="sa4d614ce31a35f">&times;</button>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- =============================================================== -->
+                    <!-- VERIFIKASI WAJAH (SELFIE + LIVENESS)                            -->
+                    <!--                                                                 -->
+                    <!-- Menutup celah "cuma modal KTP": unggah foto KTP saja tidak      -->
+                    <!-- membuktikan pemohon adalah orang di KTP itu. Di sini wajah di   -->
+                    <!-- KTP dicocokkan dengan selfie yang diambil langsung dari kamera, -->
+                    <!-- ditambah gerakan liveness supaya foto diam / foto layar HP      -->
+                    <!-- tidak lolos.                                                     -->
+                    <!--                                                                 -->
+                    <!-- Perhitungannya jalan di HP pendaftar, bukan di server, karena    -->
+                    <!-- server hanya 1 core. Hasilnya ditampilkan ke admin sebagai      -->
+                    <!-- bahan pertimbangan; admin tetap yang memutuskan ACC/tolak.      -->
+                    <!-- =============================================================== -->
+                    <div id="faceVerifyBox" data-csp-style="sc0cf36691966f4">
+                        <label class="form-label">
+                            <i class="fa-solid fa-face-smile" aria-hidden="true"></i>
+                            Verifikasi Wajah <span data-csp-style="sc0b89d302c9562">*</span>
+                        </label>
+
+                        <div id="faceIdlePanel" class="face-panel">
+                            <p class="face-panel-text">
+                                Wajah kamu akan dicocokkan dengan foto KTP untuk mencegah pemakaian KTP orang lain.
+                                Kamera hanya aktif saat kamu menekan tombol di bawah, dan foto selfie disimpan terenkripsi.
+                            </p>
+                            <button type="button" id="btnMulaiFaceScan" class="tv-auth-primary" data-csp-onclick="hstartFaceScan">
+                                <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                                <span>Mulai Verifikasi Wajah</span>
+                            </button>
+                        </div>
+
+                        <div id="faceCameraPanel" class="face-panel" hidden>
+                            <div class="face-video-wrap">
+                                <video id="faceVideo" playsinline autoplay muted></video>
+                                <div id="faceGuide" class="face-guide" aria-hidden="true"></div>
+                            </div>
+                            <p id="faceStatus" class="face-status" role="status" aria-live="polite">Menyiapkan kamera…</p>
+                            <div class="face-progress" aria-hidden="true"><span id="faceProgressBar"></span></div>
+                            <button type="button" id="btnBatalFaceScan" class="face-btn-cancel" data-csp-onclick="hcancelFaceScan">Batalkan</button>
+                        </div>
+
+                        <div id="faceDonePanel" class="face-panel" hidden>
+                            <div id="faceResultBadge" class="face-result-badge">—</div>
+                            <p id="faceResultText" class="face-panel-text"></p>
+                            <button type="button" id="btnUlangiFaceScan" class="face-btn-cancel" data-csp-onclick="hstartFaceScan">
+                                Ulangi Verifikasi Wajah
+                            </button>
+                        </div>
+
+                        <p id="faceErrorText" class="auth-error hidden" role="alert" aria-live="polite"></p>
                     </div>
 
                     <div data-csp-style="se13d3bb5fe5799">
@@ -2390,6 +2441,11 @@
     <!-- =============================================================== -->
     <script src="/portal-password-reset.js?v=20260909-portal-reset-1"></script>
     <script src="/auth-security.js?v=20260908-auth-resilience-1"></script>
+    <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
+         pendaftar, bukan di server. Pustaka face-api.js (7 MB) baru diunduh
+         saat pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak
+         memberatkan pemuatan halaman. -->
+    <script src="/face-verification.js?v=20261005-face-verify-1"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -3518,6 +3574,8 @@
             ktpFileInput.addEventListener("change", (e) => {
                 const file = e.target.files && e.target.files[0];
                 if (file) {
+                    // KTP baru = verifikasi wajah lama batal.
+                    if (typeof resetFaceVerification === "function") resetFaceVerification();
                     const reader = new FileReader();
                     reader.onload = (re) => {
                         document.getElementById("ktpPreviewImg").src = re.target.result;
@@ -3536,6 +3594,9 @@
             document.getElementById("ktpPreviewImg").src = "";
             document.getElementById("ktpUploadPrompt").style.display = "block";
             document.getElementById("ktpPreviewBox").style.display = "none";
+            // Ganti KTP = hasil verifikasi wajah lama tidak berlaku lagi,
+            // karena wajah yang sudah diverifikasi milik KTP yang berbeda.
+            if (typeof resetFaceVerification === "function") resetFaceVerification();
         }
 
         async function uploadKtpFile(file) {
@@ -3554,6 +3615,183 @@
             if (!res.ok) throw new Error(data.message || "Gagal mengunggah foto KTP");
             return data.url || data.imageUrl || "";
         }
+
+        // ===========================================================
+        // VERIFIKASI WAJAH (SELFIE + LIVENESS)
+        //
+        // Unggah foto KTP saja tidak membuktikan pemohon adalah orang di KTP
+        // itu — siapa pun bisa mengunggah foto KTP orang lain. Di sini wajah
+        // di foto KTP dicocokkan dengan selfie yang diambil langsung dari
+        // kamera, ditambah gerakan liveness supaya foto diam / foto layar HP
+        // tidak lolos.
+        //
+        // Semua perhitungan jalan di HP pendaftar (server cuma 1 core).
+        // Hasilnya dikirim ke server sebagai bahan pertimbangan admin, dan
+        // admin tetap yang memutuskan ACC/tolak.
+        // ===========================================================
+        let faceStream = null;
+        let faceHasil = null;   // hasil verifikasi yang siap dikirim
+        let faceSedangJalan = false;
+
+        function faceEl(id) { return document.getElementById(id); }
+
+        function faceTampilkanPanel(nama) {
+            ["faceIdlePanel", "faceCameraPanel", "faceDonePanel"].forEach((id) => {
+                const el = faceEl(id);
+                if (el) el.hidden = (id !== nama);
+            });
+        }
+
+        function facePesanError(pesan) {
+            const el = faceEl("faceErrorText");
+            if (!el) return;
+            if (!pesan) { el.classList.add("hidden"); el.textContent = ""; return; }
+            el.textContent = pesan;
+            el.classList.remove("hidden");
+        }
+
+        function faceSetProgress(persen) {
+            const bar = faceEl("faceProgressBar");
+            if (bar) bar.style.width = `${Math.max(0, Math.min(100, persen))}%`;
+        }
+
+        function faceStopKamera() {
+            if (faceStream) {
+                faceStream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
+                faceStream = null;
+            }
+            const v = faceEl("faceVideo");
+            if (v) v.srcObject = null;
+        }
+
+        function resetFaceVerification() {
+            faceStopKamera();
+            faceHasil = null;
+            faceSedangJalan = false;
+            facePesanError("");
+            faceSetProgress(0);
+            faceTampilkanPanel("faceIdlePanel");
+        }
+
+        async function startFaceScan() {
+            if (faceSedangJalan) return;
+            facePesanError("");
+
+            const fileKtp = ktpFileInput.files && ktpFileInput.files[0];
+            if (!fileKtp) {
+                facePesanError("Unggah foto KTP terlebih dahulu, lalu jalankan verifikasi wajah.");
+                return;
+            }
+            if (!window.NexShopFaceVerification) {
+                facePesanError("Fitur verifikasi wajah belum termuat. Muat ulang halaman ini.");
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                facePesanError("Peramban kamu tidak mendukung akses kamera. Coba buka lewat Chrome atau Safari terbaru.");
+                return;
+            }
+
+            faceSedangJalan = true;
+            faceHasil = null;
+            faceTampilkanPanel("faceCameraPanel");
+            faceSetProgress(8);
+            const statusEl = faceEl("faceStatus");
+            if (statusEl) statusEl.textContent = "Meminta izin kamera…";
+
+            try {
+                faceStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 540 } },
+                    audio: false
+                });
+                const video = faceEl("faceVideo");
+                video.srcObject = faceStream;
+                await video.play().catch(() => {});
+
+                faceSetProgress(20);
+
+                const hasil = await window.NexShopFaceVerification.verifikasiWajah({
+                    video,
+                    fileKtp,
+                    onProgress: (pesan, tahap) => {
+                        if (statusEl) statusEl.textContent = pesan;
+                        if (tahap === "memuat") faceSetProgress(30);
+                        if (tahap === "ktp") faceSetProgress(45);
+                        if (tahap === "liveness") faceSetProgress(65);
+                        if (tahap === "selfie") faceSetProgress(85);
+                    }
+                });
+
+                faceStopKamera();
+
+                if (!hasil.ok) {
+                    faceSetProgress(0);
+                    faceTampilkanPanel("faceIdlePanel");
+                    facePesanError(hasil.pesan || "Verifikasi wajah gagal. Coba lagi.");
+                    faceSedangJalan = false;
+                    return;
+                }
+
+                faceHasil = hasil;
+                faceSetProgress(100);
+                faceTampilkanPanel("faceDonePanel");
+
+                const badge = faceEl("faceResultBadge");
+                const teks = faceEl("faceResultText");
+                if (badge) {
+                    badge.textContent = `${hasil.skor}%`;
+                    badge.className = "face-result-badge " + (hasil.sangatCocok ? "is-good" : hasil.cocok ? "is-warn" : "is-bad");
+                }
+                if (teks) {
+                    teks.textContent = hasil.sangatCocok
+                        ? "Wajah sangat mirip dengan foto KTP. Hasil ini akan ditinjau admin bersama berkas lainnya."
+                        : hasil.cocok
+                            ? "Wajah cukup mirip dengan foto KTP. Admin akan meninjau hasilnya."
+                            : "Kemiripan wajah rendah. Pastikan foto KTP jelas dan pencahayaan cukup, lalu coba lagi — pengajuan tetap bisa dikirim dan akan ditinjau admin.";
+                }
+            } catch (err) {
+                faceStopKamera();
+                faceSetProgress(0);
+                faceTampilkanPanel("faceIdlePanel");
+                const pesan = String(err && err.message || "");
+                facePesanError(
+                    /permission|denied|notallowed/i.test(pesan)
+                        ? "Akses kamera ditolak. Izinkan kamera di pengaturan peramban lalu coba lagi."
+                        : /notfound|devices/i.test(pesan)
+                            ? "Kamera tidak ditemukan di perangkat ini."
+                            : (pesan || "Verifikasi wajah gagal. Coba lagi.")
+                );
+            } finally {
+                faceSedangJalan = false;
+            }
+        }
+
+        function cancelFaceScan() {
+            faceStopKamera();
+            faceSedangJalan = false;
+            faceSetProgress(0);
+            faceTampilkanPanel("faceIdlePanel");
+        }
+
+        async function uploadSelfie(blob) {
+            const formData = new FormData();
+            formData.append("image", blob, "selfie.jpg");
+            const token = getResellerToken();
+            const headers = {};
+            if (token) headers["Authorization"] = `Bearer ${token}`;
+
+            const res = await fetch(`${API_BASE}/upload/image?type=kyc`, {
+                method: "POST",
+                headers,
+                body: formData
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.message || "Gagal mengunggah foto selfie");
+            return data.url || data.imageUrl || "";
+        }
+
+        // Handler untuk atribut data-csp-onclick (CSP melarang onclick inline).
+        window.hstartFaceScan = () => { startFaceScan(); };
+        window.hcancelFaceScan = () => { cancelFaceScan(); };
 
         // ── Submit Register ──
         document.getElementById("formResellerRegister").addEventListener("submit", async (e) => {
@@ -3580,6 +3818,21 @@
                     uploadedKtpUrl = await uploadKtpFile(file);
                 }
 
+                // Verifikasi wajah wajib: tanpa selfie + liveness yang berhasil,
+                // pendaftaran tidak bisa dikirim. Ini yang membedakan pemohon
+                // dari orang yang sekadar mengunggah foto KTP milik orang lain.
+                if (!faceHasil) {
+                    throw new Error("Verifikasi wajah belum selesai. Klik \"Mulai Verifikasi Wajah\" lalu ikuti instruksinya.");
+                }
+
+                btn.innerHTML = `<i class="fa-solid fa-spinner mkt-spin" style="font-size:1.1rem;" aria-hidden="true"></i> Mengunggah selfie...`;
+                const selfieUrl = await uploadSelfie(faceHasil.selfie);
+                if (!selfieUrl) {
+                    throw new Error("Gagal mengunggah foto selfie. Coba ulangi verifikasi wajah.");
+                }
+
+                btn.innerHTML = `<i class="fa-solid fa-spinner mkt-spin" style="font-size:1.1rem;" aria-hidden="true"></i> Memproses...`;
+
                 const payload = {
                     email: document.getElementById("regEmail").value.trim(),
                     password: document.getElementById("regPassword").value,
@@ -3591,6 +3844,9 @@
                     monthly_estimate: document.getElementById("regMonthly").value,
                     note: document.getElementById("regNote").value.trim(),
                     ktp_url: uploadedKtpUrl,
+                    selfie_url: selfieUrl,
+                    face_match_score: faceHasil.skor,
+                    face_liveness_passed: true,
                     captcha_token
                 };
 

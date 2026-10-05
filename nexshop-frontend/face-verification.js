@@ -1,0 +1,427 @@
+/**
+ * VERIFIKASI WAJAH (SELFIE + LIVENESS) UNTUK PENDAFTARAN RESELLER
+ *
+ * Kenapa ada berkas ini:
+ * Pendaftaran reseller sebelumnya hanya meminta foto KTP. Itu tidak
+ * membuktikan apa pun: siapa saja bisa mengunggah foto KTP milik orang lain
+ * (atau foto KTP hasil sunting) tanpa pernah terlihat di depan kamera.
+ * Modul ini menambahkan dua pembuktian:
+ *
+ *   1. KECOCOKAN WAJAH — wajah di foto KTP dibandingkan dengan selfie yang
+ *      diambil langsung dari kamera pendaftar. Hasilnya berupa skor
+ *      kemiripan 0–100.
+ *   2. LIVENESS (anti-foto palsu) — pendaftar diminta melakukan gerakan
+ *      acak (menoleh / mendekat). Foto diam, foto layar HP, atau video
+ *      putar tidak akan lolos karena gerakannya harus terjadi SAAT itu.
+ *
+ * PENTING soal tempat berjalannya perhitungan:
+ * Seluruh pemrosesan gambar terjadi di perangkat pendaftar (browser), bukan
+ * di server. Server NexShop hanya menerima ANGKA skor + foto selfie yang
+ * sudah dikompres. Alasannya: server hanya punya 1 core dan ~1,5 GB RAM —
+ * menjalankan model pengenalan wajah di sana akan membekukan toko setiap
+ * ada pendaftar.
+ *
+ * KONSEKUENSI YANG HARUS DISADARI: karena dihitung di perangkat pendaftar,
+ * penyerang yang teknis bisa memalsukan skornya. Modul ini adalah penghalang
+ * kuat untuk penipuan biasa (pakai KTP orang lain), BUKAN jaminan mutlak.
+ * Untuk jaminan mutlak dibutuhkan penyedia eKYC berbayar. Karena itu hasil
+ * modul ini SELALU ditampilkan ke admin sebagai bahan pertimbangan, bukan
+ * sebagai keputusan otomatis.
+ */
+
+(function (global) {
+    "use strict";
+
+    const MODEL_URL = "/vendor/face-api/models";
+    const LIB_URL = "/vendor/face-api/face-api.min.js";
+
+    // Ambang batas penilaian. face-api mengembalikan JARAK (euclidean):
+    // makin KECIL makin mirip. 0,6 adalah ambang yang umum dipakai; di atas
+    // itu dianggap orang berbeda.
+    const FACE_DISTANCE_THRESHOLD = 0.6;
+    const FACE_DISTANCE_STRICT = 0.5;
+
+    // Waktu tunggu maksimum tiap tahap, supaya pendaftar tidak terjebak
+    // selamanya kalau kamera bermasalah atau wajah tidak terdeteksi.
+    const STEP_TIMEOUT_MS = 30000;
+    // Jeda minimal antar frame pemeriksaan liveness.
+    const FRAME_INTERVAL_MS = 120;
+
+    let libPromise = null;
+    let modelPromise = null;
+
+    function loadScript(src) {
+        return new Promise((resolve, reject) => {
+            const existing = document.querySelector(`script[src="${src}"]`);
+            if (existing) {
+                if (existing.dataset.loaded === "1") return resolve();
+                existing.addEventListener("load", () => resolve());
+                existing.addEventListener("error", () => reject(new Error("Gagal memuat pustaka verifikasi wajah.")));
+                return;
+            }
+            const el = document.createElement("script");
+            el.src = src;
+            el.async = true;
+            el.addEventListener("load", () => { el.dataset.loaded = "1"; resolve(); });
+            el.addEventListener("error", () => reject(new Error("Gagal memuat pustaka verifikasi wajah.")));
+            document.head.appendChild(el);
+        });
+    }
+
+    /**
+     * Muat pustaka face-api.js lalu modelnya. Dipanggil sekali saja; hasilnya
+     * di-cache supaya tidak mengunduh 7 MB berulang kali.
+     */
+    async function ensureModels() {
+        if (modelPromise) return modelPromise;
+
+        modelPromise = (async () => {
+            if (!global.faceapi) {
+                await loadScript(LIB_URL);
+            }
+            if (!global.faceapi) {
+                throw new Error("Pustaka verifikasi wajah tidak tersedia.");
+            }
+
+            const faceapi = global.faceapi;
+            await Promise.all([
+                faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+                faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+                faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL),
+                faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL)
+            ]);
+            return faceapi;
+        })();
+
+        try {
+            return await modelPromise;
+        } catch (err) {
+            // Jangan simpan kegagalan selamanya — biar bisa dicoba lagi.
+            modelPromise = null;
+            libPromise = null;
+            throw err;
+        }
+    }
+
+    function detectorOptions() {
+        const faceapi = global.faceapi;
+        return new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 });
+    }
+
+    /**
+     * Ambil satu deskriptor wajah (vektor 128 angka) dari sebuah elemen
+     * gambar/video. Mengembalikan null kalau tidak ada wajah yang terdeteksi
+     * atau ada lebih dari satu wajah (lebih dari satu orang di frame =
+     * tidak bisa dipastikan siapa yang mendaftar).
+     */
+    async function ambilDescriptor(source, { allowMultiple = false } = {}) {
+        const faceapi = await ensureModels();
+        const hasil = await faceapi
+            .detectAllFaces(source, detectorOptions())
+            .withFaceLandmarks()
+            .withFaceDescriptors();
+
+        if (!hasil || hasil.length === 0) return { ok: false, reason: "no_face" };
+        if (hasil.length > 1 && !allowMultiple) return { ok: false, reason: "multiple_faces" };
+
+        return { ok: true, descriptor: hasil[0].descriptor, detections: hasil };
+    }
+
+    /**
+     * Baca foto KTP yang diunggah pendaftar, lalu ambil deskriptor wajah
+     * dari foto itu. Foto KTP sering buram/silau, jadi deteksi dicoba
+     * beberapa kali dengan ukuran input berbeda sebelum menyerah.
+     */
+    async function descriptorDariKtp(file) {
+        const faceapi = await ensureModels();
+        const bitmapUrl = URL.createObjectURL(file);
+
+        try {
+            const img = await new Promise((resolve, reject) => {
+                const el = new Image();
+                el.onload = () => resolve(el);
+                el.onerror = () => reject(new Error("Foto KTP tidak bisa dibaca."));
+                el.src = bitmapUrl;
+            });
+
+            // Coba dari foto penuh dulu; kalau gagal, coba diperbesar karena
+            // wajah di KTP biasanya kecil dibanding seluruh kartu.
+            const upaya = [
+                { inputSize: 512, scoreThreshold: 0.4 },
+                { inputSize: 608, scoreThreshold: 0.3 }
+            ];
+
+            for (const opsi of upaya) {
+                const hasil = await faceapi
+                    .detectAllFaces(img, new faceapi.TinyFaceDetectorOptions(opsi))
+                    .withFaceLandmarks()
+                    .withFaceDescriptors();
+
+                if (hasil && hasil.length > 0) {
+                    return { ok: true, descriptor: hasil[0].descriptor, jumlahWajah: hasil.length };
+                }
+            }
+
+            return { ok: false, reason: "no_face_on_ktp" };
+        } finally {
+            URL.revokeObjectURL(bitmapUrl);
+        }
+    }
+
+    function jarakKeSkor(jarak) {
+        // Ubah jarak (makin kecil makin mirip) jadi skor 0–100 supaya lebih
+        // mudah dibaca admin. 0 jarak = 100, 1.0 jarak = 0.
+        const skor = Math.max(0, Math.min(100, Math.round((1 - jarak) * 100)));
+        return skor;
+    }
+
+    function bandingkan(descriptorA, descriptorB) {
+        const faceapi = global.faceapi;
+        const jarak = faceapi.euclideanDistance(descriptorA, descriptorB);
+        return {
+            jarak: Number(jarak.toFixed(4)),
+            skor: jarakKeSkor(jarak),
+            cocok: jarak <= FACE_DISTANCE_THRESHOLD,
+            sangatCocok: jarak <= FACE_DISTANCE_STRICT
+        };
+    }
+
+    // ===========================================================
+    // LIVENESS — deteksi gerakan
+    //
+    // Pendaftar diminta menoleh ke satu arah yang dipilih acak. Arah
+    // ditentukan dari pergeseran hidung terhadap garis mata (landmark 68):
+    //   - menoleh ke kiri/kanan  -> posisi hidung bergeser horizontal
+    //   - mendekat               -> ukuran wajah membesar
+    // ===========================================================
+
+    const ARAH = [
+        { kode: "kiri", label: "Menoleh ke KIRI", instruksi: "Tolehkan kepala ke kiri kamu" },
+        { kode: "kanan", label: "Menoleh ke KANAN", instruksi: "Tolehkan kepala ke kanan kamu" },
+        { kode: "dekat", label: "Mendekat ke kamera", instruksi: "Dekatkan wajah ke kamera" }
+    ];
+
+    function pilihArahAcak() {
+        return ARAH[Math.floor(Math.random() * ARAH.length)];
+    }
+
+    /**
+     * Hitung ukuran "sinyal gerak" dari landmark wajah.
+     * Mengembalikan { geser: -1..1, skala: angka } — geser negatif artinya
+     * hidung bergeser ke satu sisi, positif ke sisi lain.
+     */
+    function ukurPose(landmarks) {
+        const titik = landmarks.positions;
+        const mataKiri = titik[36];
+        const mataKanan = titik[45];
+        const hidung = titik[30];
+        const dagu = titik[8];
+        const dahi = titik[27];
+
+        const lebarMata = Math.abs(mataKanan.x - mataKiri.x) || 1;
+        const tengahMataX = (mataKiri.x + mataKanan.x) / 2;
+        const geser = (hidung.x - tengahMataX) / lebarMata;
+
+        const tinggiWajah = Math.abs(dagu.y - dahi.y) || 1;
+        const skala = tinggiWajah / lebarMata;
+
+        return { geser, skala, lebarMata, tinggiWajah };
+    }
+
+    /**
+     * Jalankan liveness: pendaftar harus benar-benar melakukan gerakan yang
+     * diminta, terdeteksi lewat perubahan pose antar frame.
+     *
+     * @param {HTMLVideoElement} video
+     * @param {object} arah hasil pilihArahAcak()
+     * @param {function} onProgress(pesan) untuk memberi tahu pendaftar
+     */
+    async function jalankanLiveness(video, arah, onProgress) {
+        const faceapi = await ensureModels();
+        const mulai = Date.now();
+
+        let poseAwal = null;
+        let buktiGerak = 0;
+        let frameTerpakai = 0;
+        let wajahHilang = 0;
+
+        while (Date.now() - mulai < STEP_TIMEOUT_MS) {
+            if (video.readyState < 2) {
+                await new Promise((r) => setTimeout(r, 100));
+                continue;
+            }
+
+            const deteksi = await faceapi
+                .detectSingleFace(video, detectorOptions())
+                .withFaceLandmarks();
+
+            if (!deteksi) {
+                wajahHilang += 1;
+                // Kalau wajah sering hilang, minta pendaftar memposisikan ulang.
+                if (wajahHilang === 8 && onProgress) {
+                    onProgress("Wajah tidak terdeteksi. Pastikan cahaya cukup dan wajah terlihat jelas.");
+                }
+                await new Promise((r) => setTimeout(r, FRAME_INTERVAL_MS));
+                continue;
+            }
+
+            wajahHilang = 0;
+            frameTerpakai += 1;
+            const pose = ukurPose(deteksi.landmarks);
+
+            if (!poseAwal) {
+                poseAwal = pose;
+                if (onProgress) onProgress(`Bagus. Sekarang ${arah.instruksi}.`);
+                await new Promise((r) => setTimeout(r, FRAME_INTERVAL_MS));
+                continue;
+            }
+
+            if (arah.kode === "dekat") {
+                // Wajah harus membesar minimal 18% dibanding posisi awal.
+                const rasio = pose.tinggiWajah / poseAwal.tinggiWajah;
+                buktiGerak = rasio;
+                if (rasio >= 1.18) {
+                    return { ok: true, bukti: Number(rasio.toFixed(3)), frame: frameTerpakai };
+                }
+            } else {
+                // Pergeseran hidung harus melewati ambang, dengan ARAH yang benar.
+                const delta = pose.geser - poseAwal.geser;
+                const perlu = arah.kode === "kiri" ? -0.18 : 0.18;
+                buktiGerak = delta;
+                if (arah.kode === "kiri" && delta <= perlu) {
+                    return { ok: true, bukti: Number(delta.toFixed(3)), frame: frameTerpakai };
+                }
+                if (arah.kode === "kanan" && delta >= perlu) {
+                    return { ok: true, bukti: Number(delta.toFixed(3)), frame: frameTerpakai };
+                }
+            }
+
+            await new Promise((r) => setTimeout(r, FRAME_INTERVAL_MS));
+        }
+
+        return { ok: false, reason: "liveness_timeout", bukti: Number(Number(buktiGerak).toFixed(3)) };
+    }
+
+    /**
+     * Ambil foto selfie dari video, dikompres supaya tidak memberatkan
+     * unggahan. Ukuran maksimum sisi panjang 720 px, kualitas JPEG 0,82.
+     */
+    function ambilSelfie(video) {
+        const lebarAsli = video.videoWidth || 640;
+        const tinggiAsli = video.videoHeight || 480;
+        const skala = Math.min(1, 720 / Math.max(lebarAsli, tinggiAsli));
+
+        const kanvas = document.createElement("canvas");
+        kanvas.width = Math.round(lebarAsli * skala);
+        kanvas.height = Math.round(tinggiAsli * skala);
+
+        const ctx = kanvas.getContext("2d");
+        // Cermin: kamera depan menampilkan gambar terbalik, dan pendaftar
+        // terbiasa melihat dirinya seperti di cermin.
+        ctx.translate(kanvas.width, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, 0, 0, kanvas.width, kanvas.height);
+
+        return new Promise((resolve) => {
+            kanvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.82);
+        });
+    }
+
+    /**
+     * Alur lengkap: kamera -> liveness -> selfie -> bandingkan dengan KTP.
+     *
+     * @param {object} opsi
+     *   - video: HTMLVideoElement yang sudah menampilkan kamera
+     *   - fileKtp: File foto KTP yang diunggah pendaftar
+     *   - onProgress(pesan, tahap)
+     * @returns hasil lengkap untuk dikirim ke server
+     */
+    async function verifikasiWajah({ video, fileKtp, onProgress = () => {} }) {
+        const lapor = (pesan, tahap) => { try { onProgress(pesan, tahap); } catch (_) {} };
+
+        lapor("Menyiapkan model verifikasi wajah…", "memuat");
+        await ensureModels();
+
+        // 1. Ambil wajah dari foto KTP
+        lapor("Membaca wajah dari foto KTP…", "ktp");
+        const dariKtp = await descriptorDariKtp(fileKtp);
+        if (!dariKtp.ok) {
+            return {
+                ok: false,
+                reason: dariKtp.reason,
+                pesan: "Wajah di foto KTP tidak terbaca. Pastikan foto KTP jelas, tidak silau, dan seluruh kartu terlihat."
+            };
+        }
+
+        // 2. Liveness
+        const arah = pilihArahAcak();
+        lapor(`Ikuti gerakan: ${arah.instruksi}`, "liveness");
+        const liveness = await jalankanLiveness(video, arah, (p) => lapor(p, "liveness"));
+        if (!liveness.ok) {
+            return {
+                ok: false,
+                reason: liveness.reason,
+                arah: arah.kode,
+                pesan: "Gerakan tidak terdeteksi. Pastikan wajah terlihat jelas dan ikuti instruksinya."
+            };
+        }
+
+        // 3. Ambil selfie SETELAH liveness lolos, lalu cocokkan
+        lapor("Mengambil foto selfie…", "selfie");
+        const selfie = await ambilSelfie(video);
+        if (!selfie) {
+            return { ok: false, reason: "selfie_gagal", pesan: "Gagal mengambil foto selfie. Coba lagi." };
+        }
+
+        const urlSelfie = URL.createObjectURL(selfie);
+        let dariSelfie;
+        try {
+            const img = await new Promise((resolve, reject) => {
+                const el = new Image();
+                el.onload = () => resolve(el);
+                el.onerror = () => reject(new Error("Selfie tidak bisa dibaca."));
+                el.src = urlSelfie;
+            });
+            dariSelfie = await ambilDescriptor(img);
+        } finally {
+            URL.revokeObjectURL(urlSelfie);
+        }
+
+        if (!dariSelfie.ok) {
+            return {
+                ok: false,
+                reason: dariSelfie.reason,
+                pesan: dariSelfie.reason === "multiple_faces"
+                    ? "Terdeteksi lebih dari satu wajah. Pastikan hanya kamu yang ada di depan kamera."
+                    : "Wajah tidak terdeteksi di selfie. Coba lagi dengan pencahayaan lebih baik."
+            };
+        }
+
+        const perbandingan = bandingkan(dariKtp.descriptor, dariSelfie.descriptor);
+
+        return {
+            ok: true,
+            selfie,
+            jarak: perbandingan.jarak,
+            skor: perbandingan.skor,
+            cocok: perbandingan.cocok,
+            sangatCocok: perbandingan.sangatCocok,
+            liveness: {
+                lolos: true,
+                arah: arah.kode,
+                bukti: liveness.bukti
+            },
+            jumlahWajahKtp: dariKtp.jumlahWajah
+        };
+    }
+
+    global.NexShopFaceVerification = {
+        ensureModels,
+        verifikasiWajah,
+        bandingkan,
+        jarakKeSkor,
+        pilihArahAcak,
+        FACE_DISTANCE_THRESHOLD,
+        FACE_DISTANCE_STRICT
+    };
+})(window);

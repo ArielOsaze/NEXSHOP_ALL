@@ -568,6 +568,12 @@ switchConsoleView('view-transactions')
 },
 "hff9a4c205d8e11": function(event) {
 bulkSetTopupStatus(true)
+},
+"hstartFaceScan": function(event) {
+if (typeof window.hstartFaceScan === "function") window.hstartFaceScan(event);
+},
+"hcancelFaceScan": function(event) {
+if (typeof window.hcancelFaceScan === "function") window.hcancelFaceScan(event);
 }
   };
   function decodeQuoted(token) {
