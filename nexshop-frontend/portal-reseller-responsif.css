@@ -687,7 +687,17 @@
 
 .rs-portal-page #sectionDashboard:not([hidden]) {
     display: grid;
-    grid-template-columns: 264px minmax(0, 1fr);
+    /* PENTING: aturan ini memakai ID, jadi spesifisitasnya mengalahkan
+       aturan kelas mana pun. Karena itu kolomnya WAJIB ditentukan per
+       ukuran layar di bawah — jangan sekali-kali menulis satu nilai tetap
+       di sini, atau tata letak ponsel akan terjepit. */
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+    .rs-portal-page #sectionDashboard:not([hidden]) {
+        grid-template-columns: 264px minmax(0, 1fr);
+    }
 }
 
 /* ── Tombol bantuan mengambang ── */
@@ -871,4 +881,15 @@
         overflow-wrap: anywhere;
         text-align: left;
     }
+}
+
+/* ============================================================================
+   60. AURORA: JANGAN MELUBER 1px
+   ============================================================================
+   Terdeteksi: .pr-aurora kanan=1441 pada layar 1440px. Satu piksel saja
+   sudah cukup membuat halaman bisa digulir ke samping.
+   ============================================================================ */
+.rs-portal-page .pr-aurora {
+    max-width: 100%;
+    overflow: hidden;
 }
