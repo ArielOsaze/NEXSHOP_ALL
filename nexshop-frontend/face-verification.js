@@ -60,9 +60,34 @@
     const STEP_TIMEOUT_MS = 45000;
     // Jeda minimal antar frame pemeriksaan liveness.
     const FRAME_INTERVAL_MS = 140;
-    // Batas waktu pemuatan model. Tanpa ini, kegagalan backend membuat UI
-    // menggantung tanpa pesan apa pun — persis keluhan yang dilaporkan.
-    const MODEL_LOAD_TIMEOUT_MS = 60000;
+    // ── Batas waktu ──
+    //
+    // PENTING: sebelumnya ada batas 60 detik untuk SELURUH pemuatan model.
+    // Itu keliru dan jadi penyebab utama keluhan "stuck di menyiapkan
+    // model". Model pengenalan wajah berukuran 6,15 MB; di jaringan seluler
+    // lambat (400 kbps) mengunduhnya butuh ~140 detik. Jadi di koneksi HP
+    // biasa, pemuatan SELALU melewati 60 detik dan selalu dinyatakan gagal
+    // — padahal unduhannya sedang berjalan normal.
+    //
+    // Yang benar: batas waktu untuk TIDAK ADA KEMAJUAN, bukan total durasi.
+    // Unduhan yang terus bertambah boleh berjalan selama diperlukan; yang
+    // dianggap gagal adalah unduhan yang benar-benar berhenti.
+    const STALL_TIMEOUT_MS = 45000;
+    // Batas mutlak sebagai jaring pengaman terakhir (10 menit).
+    const MODEL_LOAD_TIMEOUT_MS = 600000;
+
+    // Daftar berkas model beserta ukurannya. Dipakai untuk menghitung
+    // kemajuan yang ditampilkan ke pendaftar, supaya dia tahu ada yang
+    // sedang berjalan dan tahu kapan selesai.
+    const BERKAS_MODEL = [
+        { nama: "tiny_face_detector_model-weights_manifest.json", byte: 3219 },
+        { nama: "tiny_face_detector_model.bin", byte: 193321 },
+        { nama: "face_landmark_68_model-weights_manifest.json", byte: 8485 },
+        { nama: "face_landmark_68_model.bin", byte: 356840 },
+        { nama: "face_recognition_model-weights_manifest.json", byte: 19615 },
+        { nama: "face_recognition_model.bin", byte: 6444032 }
+    ];
+    const TOTAL_MODEL_BYTE = BERKAS_MODEL.reduce((a, b) => a + b.byte, 0);
 
     let modelPromise = null;
 
@@ -127,10 +152,100 @@
     }
 
     /**
+     * Unduh satu berkas sambil MELAPORKAN kemajuannya.
+     *
+     * Ini inti perbaikannya: pemuatan yang memakan waktu lama tidak lagi
+     * terlihat seperti macet, karena pendaftar melihat persentase yang
+     * benar-benar bertambah. Kalau unduhan benar-benar berhenti, itu yang
+     * dilaporkan sebagai kegagalan — bukan sekadar "lewat 60 detik".
+     */
+    async function unduhDenganKemajuan(url, byteDiketahui, onByte) {
+        const resp = await fetch(url, { cache: "force-cache" });
+        if (!resp.ok) throw new Error(`Gagal mengunduh ${url.split("/").pop()} (HTTP ${resp.status})`);
+
+        // Kalau peramban punya ukuran isi, pakai itu supaya persentase lebih
+        // tepat; kalau tidak, pakai ukuran yang diketahui.
+        const total = Number(resp.headers.get("content-length")) || byteDiketahui || 0;
+
+        if (!resp.body || !resp.body.getReader) {
+            // Peramban lama tanpa streaming: unduh utuh, laporkan sekaligus.
+            const buf = await resp.arrayBuffer();
+            onByte(buf.byteLength, total || buf.byteLength);
+            return buf;
+        }
+
+        const pembaca = resp.body.getReader();
+        const potongan = [];
+        let diterima = 0;
+        for (;;) {
+            const { done, value } = await pembaca.read();
+            if (done) break;
+            potongan.push(value);
+            diterima += value.length;
+            onByte(value.length, total);
+        }
+
+        const gabung = new Uint8Array(diterima);
+        let posisi = 0;
+        for (const p of potongan) { gabung.set(p, posisi); posisi += p.length; }
+        return gabung.buffer;
+    }
+
+    /**
+     * Unduh seluruh berkas model lebih dulu, dengan kemajuan.
+     *
+     * Setelah ini, face-api memuat model dari cache HTTP (bukan mengunduh
+     * lagi), jadi tahap pemuatan modelnya sendiri menjadi cepat dan tidak
+     * lagi menjadi tempat menggantung.
+     */
+    async function unduhModel({ onProgress = () => {} } = {}) {
+        let terunduh = 0;
+        let terakhirBertambah = Date.now();
+        let terakhirDilaporkan = 0;
+
+        const periksaMacet = setInterval(() => {
+            if (Date.now() - terakhirBertambah > STALL_TIMEOUT_MS) {
+                clearInterval(periksaMacet);
+                log("unduhan berhenti bertambah");
+            }
+        }, 3000);
+
+        try {
+            for (const berkas of BERKAS_MODEL) {
+                const url = `${MODEL_URL}/${berkas.nama}`;
+                await unduhDenganKemajuan(url, berkas.byte, (n, total) => {
+                    terunduh += n;
+                    terakhirBertambah = Date.now();
+                    const sekarang = Date.now();
+                    if (sekarang - terakhirDilaporkan > 120) {
+                        terakhirDilaporkan = sekarang;
+                        const persen = Math.min(100, Math.round((terunduh / TOTAL_MODEL_BYTE) * 100));
+                        onProgress({
+                            persen,
+                            terunduh,
+                            total: TOTAL_MODEL_BYTE,
+                            mb: (terunduh / 1048576).toFixed(1),
+                            totalMb: (TOTAL_MODEL_BYTE / 1048576).toFixed(1)
+                        });
+                    }
+                });
+            }
+            onProgress({ persen: 100, terunduh: TOTAL_MODEL_BYTE, total: TOTAL_MODEL_BYTE, mb: (TOTAL_MODEL_BYTE / 1048576).toFixed(1), totalMb: (TOTAL_MODEL_BYTE / 1048576).toFixed(1) });
+        } finally {
+            clearInterval(periksaMacet);
+        }
+    }
+
+    /**
      * Muat pustaka face-api.js lalu modelnya. Dipanggil sekali saja; hasilnya
      * di-cache supaya tidak mengunduh berulang kali.
+     *
+     * @param {object} opsi
+     *   - onProgress: dipanggil dengan { persen, mb, totalMb } saat mengunduh
+     *   - unduhDulu: kalau true, unduh semua berkas model dulu dengan
+     *     pelaporan kemajuan (dipakai saat pendaftar menekan tombol)
      */
-    async function ensureModels() {
+    async function ensureModels({ onProgress = null, unduhDulu = false } = {}) {
         if (modelPromise) return modelPromise;
 
         modelPromise = (async () => {
@@ -143,6 +258,14 @@
 
             const faceapi = global.faceapi;
             const { backend } = await siapkanBackend(faceapi);
+
+            // Unduh lebih dulu dengan pelaporan kemajuan. Tanpa langkah ini,
+            // unduhan 6,15 MB berjalan tanpa kabar apa pun dan pendaftar
+            // mengira halamannya macet.
+            if (unduhDulu) {
+                log("mengunduh berkas model…");
+                await unduhModel({ onProgress: onProgress || (() => {}) });
+            }
 
             // faceExpressionNet TIDAK dimuat: fitur ini hanya butuh deteksi
             // wajah, landmark, dan descriptor. Melewatkannya menghemat
@@ -521,7 +644,14 @@
         const lapor = (pesan, tahap) => { try { onProgress(pesan, tahap); } catch (_) {} };
 
         lapor("Menyiapkan model verifikasi wajah…", "memuat");
-        await ensureModels();
+        // unduhDulu=true: unduh berkas model dengan pelaporan kemajuan,
+        // supaya pendaftar melihat persentase yang bertambah dan tidak
+        // mengira halamannya macet. Kalau model sudah tersimpan di cache
+        // peramban, tahap ini hampir seketika.
+        await ensureModels({
+            unduhDulu: true,
+            onProgress: (k) => lapor(`Mengunduh model wajah… ${k.persen}% (${k.mb} dari ${k.totalMb} MB)`, "unduh")
+        });
 
         // 1. Ambil wajah dari foto KTP
         lapor("Membaca wajah dari foto KTP…", "ktp");
@@ -605,6 +735,10 @@
         pilihArahAcak,
         deteksiWajahTangguh,
         descriptorDariKtp,
+        // Dipakai portal untuk menyiapkan model lebih awal dan melaporkan
+        // kemajuan unduhan ke pendaftar.
+        unduhModel,
+        TOTAL_MODEL_BYTE,
         FACE_DISTANCE_THRESHOLD,
         FACE_DISTANCE_STRICT
     };

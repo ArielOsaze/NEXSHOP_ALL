@@ -3951,10 +3951,19 @@
                     fileKtp,
                     onProgress: (pesan, tahap) => {
                         if (statusEl) statusEl.textContent = pesan;
-                        if (tahap === "memuat") faceSetProgress(30);
-                        if (tahap === "ktp") faceSetProgress(45);
-                        if (tahap === "liveness") faceSetProgress(65);
-                        if (tahap === "selfie") faceSetProgress(85);
+                        // Saat mengunduh model, bilah mengikuti persentase
+                        // unduhan yang sebenarnya (10-70%). Sebelumnya bilah
+                        // hanya melompat ke angka tetap sambil menunggu
+                        // unduhan 6,15 MB — terlihat seperti macet.
+                        if (tahap === "unduh") {
+                            const m = /(\d+)%/.exec(pesan);
+                            const persen = m ? Number(m[1]) : 0;
+                            faceSetProgress(10 + Math.round(persen * 0.6));
+                        }
+                        if (tahap === "memuat") faceSetProgress(75);
+                        if (tahap === "ktp") faceSetProgress(80);
+                        if (tahap === "liveness") faceSetProgress(88);
+                        if (tahap === "selfie") faceSetProgress(94);
                     }
                 });
 
@@ -4039,6 +4048,33 @@
         // kesalahan ditulis sendiri ke elemen di bawah field, jadi selalu
         // terlihat di peramban apa pun.
         // ===========================================================
+        /**
+         * Siapkan model wajah di latar belakang saat pendaftar baru sampai
+         * di langkah verifikasi.
+         *
+         * Alasannya: model berukuran 6,15 MB. Kalau baru diunduh setelah
+         * tombol ditekan, pendaftar menunggu lama tanpa kabar. Dengan
+         * dimulai lebih awal (saat dia masih memotret KTP), sebagian besar
+         * sudah terunduh saat dibutuhkan.
+         *
+         * Kegagalan di sini diabaikan dengan sengaja — pemuatan sebenarnya
+         * terjadi saat tombol ditekan, lengkap dengan pesan kesalahannya.
+         */
+        let pemanasanWajahSudahJalan = false;
+        function panaskanModelWajah() {
+            if (pemanasanWajahSudahJalan) return;
+            if (!window.NexShopFaceVerification) return;
+            pemanasanWajahSudahJalan = true;
+            try {
+                window.NexShopFaceVerification.ensureModels({ unduhDulu: true })
+                    .then(() => console.log("[face-verify] model siap lebih awal"))
+                    .catch((e) => {
+                        console.log("[face-verify] pemanasan gagal, akan dicoba lagi saat tombol ditekan:", e && e.message);
+                        pemanasanWajahSudahJalan = false;
+                    });
+            } catch (_) { pemanasanWajahSudahJalan = false; }
+        }
+
         function tampilkanLangkah(nomor) {
             const s1 = document.getElementById("regStep1");
             const s2 = document.getElementById("regStep2");
@@ -4056,6 +4092,9 @@
             // juga panel login sehingga posisinya bisa melompat jauh.
             const panel = nomor === 1 ? s1 : s2;
             if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+            // Langkah 2 butuh model wajah: mulai unduh sekarang juga.
+            if (nomor === 2) panaskanModelWajah();
         }
 
         function pesanField(id, pesan) {
