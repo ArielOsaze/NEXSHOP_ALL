@@ -46,7 +46,10 @@
 .rs-portal-page #tvSecurityList .tv-security-link-item.is-nonaktif {
     display: flex !important;
     align-items: center !important;
-    gap: 10px !important;
+    /* gap HARUS sama dengan baris aktif (8px). TERUKUR: dengan 10px,
+       jarak ikon->teks baris 2FA = 10px sedangkan 3 baris lain 8px --
+       selisih 2px ini terlihat sebagai "ikon tidak sejajar". */
+    gap: 8px !important;
     padding: 9px 0 !important;
     min-height: 0 !important;
     height: auto !important;
