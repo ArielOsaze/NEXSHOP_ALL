@@ -88,6 +88,16 @@
 }
 
 .nexshop-cookie-button:focus-visible {
+    border-color: #64748b;
+    background: #f8fafc;
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.35);
+}
+
+/* Tombol utama tidak boleh lebih menonjol, termasuk saat difokuskan
+   peramban secara otomatis saat halaman dibuka. */
+.nexshop-cookie-button--primary:focus-visible {
+    border-color: #64748b;
+    background: #f8fafc;
     box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.35);
 }
 
