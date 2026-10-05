@@ -50,8 +50,8 @@
 
 .nexshop-cookie-banner p {
     margin: 0;
-    color: #526074;
-    font-size: 0.82rem;
+    color: #475569;
+    font-size: 0.875rem;
     line-height: 1.6;
 }
 
@@ -63,15 +63,21 @@
     flex-wrap: wrap;
 }
 
+/* KEDUA tombol diberi bobot yang SAMA.
+   Sebelumnya "Terima Semua" memakai cyan terang dan "Hanya Esensial" abu-abu
+   pucat, sehingga pilihan menerima jauh lebih menonjol. Itu mendorong
+   pengguna memilih sesuatu yang belum tentu mereka mau. Pilihan menolak
+   harus sama mudah ditemukan dan digunakan. */
 .nexshop-cookie-button {
     appearance: none;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #94a3b8;
     border-radius: 10px;
-    padding: 9px 14px;
-    background: #f1f5f9;
-    color: #334155;
-    font: 700 0.78rem/1 Inter, "Plus Jakarta Sans", system-ui, sans-serif;
+    padding: 11px 16px;
+    background: #ffffff;
+    color: #1e293b;
+    font: 700 0.82rem/1 Inter, "Plus Jakarta Sans", system-ui, sans-serif;
     cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease;
 }
 
 .nexshop-cookie-button:hover,
@@ -80,10 +86,12 @@
     outline: none;
 }
 
+/* Sengaja TIDAK diberi warna berbeda supaya setara dengan pilihan menolak.
+   Pembedaannya hanya lewat huruf tebal yang sama dan urutan. */
 .nexshop-cookie-button--primary {
-    border-color: #00c2e8;
-    background: #00c2e8;
-    color: #041018;
+    border-color: #64748b;
+    background: #ffffff;
+    color: #0f172a;
 }
 
 @media (max-width: 520px) {
