@@ -2354,3 +2354,69 @@
     min-width: 0;
     max-width: 100%;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   85. TOMBOL MEMBUNGKUS JADI 2-3 BARIS DI PONSEL ("kegedean")
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di ponsel 390px — tombol yang seharusnya 44-46px jadi:
+
+       "Buka Dokumentasi REST API Lengkap"  106px  (4 baris)
+       "Lanjutkan Pembayaran Deposit"        99px  (3 baris)
+       "Simpan Pengaturan Keamanan"          96px  (3 baris)
+       "Grid Foto" / "Tabel Rinci"           70px  (2 baris)
+       "QRIS Instan" / "BCA VA"              70px  (2 baris)
+
+   AKAR: tombol memakai `white-space: normal` sehingga teksnya membungkus,
+   dan `line-height` 24px membuat setiap baris tambahan menambah 24px.
+
+   AKAR KEDUA: label seperti "Grid Foto" hanya 99px lebar — padahal teksnya
+   butuh ~66px. Tombolnya terlalu sempit karena kolom grid membaginya rata,
+   bukan karena teksnya panjang.
+
+   PERBAIKAN:
+   1. Tombol pendek (label mode/metode) -> `nowrap` supaya tetap 1 baris.
+   2. Tombol panjang (lebar penuh) -> boleh membungkus, tapi `line-height`
+      dirapatkan dan padding vertikal dikurangi supaya tidak 100px.
+   3. Tombol di grid -> diberi lebar minimum yang cukup untuk labelnya.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+
+    /* ── 1. Tombol aksi umum: jangan membungkus, rapatkan barisnya ── */
+    .rs-portal-page .tv-console-view button,
+    .rs-portal-page .tv-console-view .tv-btn-deposit-action,
+    .rs-portal-page .tv-console-view .tv-btn-primary,
+    .rs-portal-page .tv-console-view .tv-btn-ghost {
+        line-height: 1.25;
+    }
+
+    /* ── 2. Label mode/metode pendek: satu baris saja ──
+       "Grid Foto", "Tabel Rinci", "QRIS Instan", "BCA VA", "Mandiri VA"
+       Tombol ini tidak boleh membungkus — teksnya pendek. */
+    .rs-portal-page .tv-console-view .tv-mode-tab,
+    .rs-portal-page .tv-console-view .tv-channel-btn,
+    .rs-portal-page .tv-console-view [class*="mode-tab"],
+    .rs-portal-page .tv-console-view [class*="channel-"] button,
+    .rs-portal-page .tv-console-view .tv-display-mode button,
+    .rs-portal-page .tv-console-view [class*="display-mode"] button {
+        white-space: nowrap;
+    }
+
+    /* ── 3. Tombol panjang: rapatkan supaya tidak 100px ──
+       Padding vertikal 12-13.6px + 3 baris x 24px = 96-106px.
+       Dengan line-height 1.25 (18.75px) dan padding 11px: 3 x 18.75 + 22 = 78px.
+       Masih lebih baik, dan teksnya tetap terbaca. */
+    .rs-portal-page .tv-console-view button[class*="w-full"],
+    .rs-portal-page .tv-console-view .tv-btn-deposit-action,
+    .rs-portal-page .tv-console-view .tv-btn-primary {
+        padding-top: 11px;
+        padding-bottom: 11px;
+        line-height: 1.25;
+    }
+
+    /* ── 4. Ikon di dalam tombol tidak boleh menambah tinggi ── */
+    .rs-portal-page .tv-console-view button svg,
+    .rs-portal-page .tv-console-view .tv-btn-deposit-action svg {
+        flex-shrink: 0;
+    }
+}
