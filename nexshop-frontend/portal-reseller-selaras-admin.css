@@ -1,0 +1,231 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PORTAL RESELLER — SELARASKAN DENGAN ADMIN DASHBOARD NEXSHOP
+   ══════════════════════════════════════════════════════════════════════════
+
+   Permintaan pemilik toko: "disamain ui nya kya admin dashboard nexshop
+   tp disesuain bagusin".
+
+   Yang diadopsi dari admin (admin-cockpit.css), setelah membandingkan token:
+
+     ASPEK           ADMIN                        PORTAL (sebelum)
+     ─────────────   ──────────────────────────   ────────────────────────
+     garis           #C3CFD3  (1.52:1, TERLIHAT)  #e2e8f0 (nyaris tak ada)
+     bayangan kartu  box-shadow: none             glow cyan berlapis
+     radius kartu    10px                         12/16px
+     thead tabel     abu + KAPITAL 11px + spasi    biasa
+     badge           radius 5px, 11px bold        radius 999px
+
+   Yang DIPERTAHANKAN (identitas NexShop, bukan admin):
+     - aksen cyan #0891b2 (admin memakai teal #0B7C6F untuk panel admin;
+       portal mitra tetap cyan supaya konsisten dengan situs publik)
+     - semua struktur & nama kelas (JS portal bergantung padanya)
+
+   PRINSIP dari admin yang paling berpengaruh: kartu TIDAK memakai bayangan,
+   tapi GARIS yang jelas. Di layar non-retina, ring 1px lebih tajam daripada
+   shadow — dan itulah yang membuat dashboard admin terasa rapi, bukan
+   "mengambang".
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page {
+    /* Garis: naikkan dari #e2e8f0 (tak terlihat) ke setara admin.
+       Dipakai lebih terang sedikit dari admin (#cbd5e1 vs #c3cfd3) supaya
+       tetap selaras dengan palet slate portal. */
+    --pr-line: #cbd5e1;
+    --pr-line-2: #94a3b8;
+
+    /* Radius: ikuti skala admin (5/7/10/14) yang lebih rapat.
+       Kartu 12px -> 10px, kecil 8px -> 7px, besar 16px -> 14px. */
+    --pr-r-sm: 7px;
+    --pr-r-md: 10px;
+    --pr-r-lg: 14px;
+    --pr-r-xl: 18px;
+
+    /* Bayangan: admin memakai SATU bahasa tipis. Glow cyan dihapus karena
+       menambah noise tanpa menambah informasi. */
+    --pr-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --pr-shadow-2: 0 1px 3px rgba(15, 23, 42, 0.07), 0 8px 20px -12px rgba(15, 23, 42, 0.12);
+    --pr-shadow-3: 0 1px 3px rgba(15, 23, 42, 0.08), 0 12px 28px -14px rgba(15, 23, 42, 0.16);
+    --pr-shadow-4: 0 2px 6px rgba(15, 23, 42, 0.10), 0 24px 48px -20px rgba(15, 23, 42, 0.20);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. KARTU — GARIS JELAS, BUKAN BAYANGAN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-section-card,
+.rs-portal-page .tv-card-widget,
+.rs-portal-page .tv-stat-card,
+.rs-portal-page .tv-console-card,
+.rs-portal-page .tv-security-panel,
+.rs-portal-page .tv-api-card,
+.rs-portal-page .tv-deposit-card {
+    border: 1px solid var(--pr-line) !important;
+    box-shadow: none !important;
+    border-radius: var(--pr-r-md) !important;
+}
+
+/* Bayangan hanya untuk elemen yang memang MENGAMBANG di atas konten:
+   menu turun, popover, dialog. Bukan untuk kartu yang diam. */
+.rs-portal-page .tv-modal-box,
+.rs-portal-page .tv-popover,
+.rs-portal-page .tv-dropdown-menu {
+    box-shadow: var(--pr-shadow-3) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. KEPALA KARTU — PEMISAH TEGAS SEPERTI ADMIN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-section-head,
+.rs-portal-page .tv-card-head {
+    border-bottom: 1px solid var(--pr-line) !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 14px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. TABEL — KEPALA ABU + HURUF KAPITAL (gaya admin)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-data-table thead th,
+.rs-portal-page table thead th {
+    background: var(--pr-surface-3) !important;
+    border-bottom: 1px solid var(--pr-line) !important;
+    color: var(--pr-muted) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    padding: 10px 12px !important;
+}
+
+.rs-portal-page .tv-data-table tbody td,
+.rs-portal-page table tbody td {
+    border-bottom: 1px solid var(--pr-line) !important;
+    padding: 11px 12px !important;
+    vertical-align: middle !important;
+}
+
+.rs-portal-page .tv-data-table tbody tr:last-child td,
+.rs-portal-page table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+/* Angka rupiah & kode: rata kanan + angka tabular supaya kolom sejajar */
+.rs-portal-page .tv-data-table td:last-child,
+.rs-portal-page .tv-nominal,
+.rs-portal-page .tv-stat-nominal-pill {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   4. LENCANA STATUS — SUDUT RAPAT (gaya admin), BUKAN PIL PENUH
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-badge-status,
+.rs-portal-page .tv-badge {
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    padding: 3px 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. KEPALA HALAMAN — PEMISAH TEGAS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-console-head,
+.rs-portal-page .tv-page-head {
+    border-bottom: 1px solid var(--pr-line) !important;
+    padding-bottom: 14px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   6. KOLOM ISIAN — GARIS JELAS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page input:not([type="checkbox"]):not([type="radio"]),
+.rs-portal-page select,
+.rs-portal-page textarea {
+    border: 1px solid var(--pr-line-2) !important;
+    border-radius: var(--pr-r-sm) !important;
+}
+
+.rs-portal-page input:not([type="checkbox"]):not([type="radio"]):focus,
+.rs-portal-page select:focus,
+.rs-portal-page textarea:focus {
+    border-color: var(--pr-accent) !important;
+    outline: 2px solid var(--pr-accent-soft) !important;
+    outline-offset: 1px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   7. TAB — GARIS BAWAH TEGAS (gaya admin)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-mode-tab,
+.rs-portal-page .tv-deposit-method-option,
+.rs-portal-page .tv-cat-tab-btn {
+    border-radius: var(--pr-r-sm) !important;
+    border: 1px solid var(--pr-line) !important;
+}
+
+.rs-portal-page .tv-mode-tab.is-active,
+.rs-portal-page .tv-mode-tab.active,
+.rs-portal-page .tv-cat-tab-btn.is-active,
+.rs-portal-page .tv-cat-tab-btn.active {
+    border-color: var(--pr-accent) !important;
+    background: var(--pr-accent-soft) !important;
+    color: var(--pr-accent-strong) !important;
+    font-weight: 700 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   8. TOMBOL — RADIUS IKUT SKALA ADMIN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-btn,
+.rs-portal-page .tv-btn-primary,
+.rs-portal-page .tv-btn-ghost,
+.rs-portal-page .tv-console-main button:not(.tv-nav-link):not(.tv-icon-btn) {
+    border-radius: var(--pr-r-sm) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   9. KARTU STATISTIK — IKUTI POLA ADMIN (label kecil di atas nilai besar)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-stat-card,
+.rs-portal-page .tv-transaksi-stat {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding: 14px 16px !important;
+    border: 1px solid var(--pr-line) !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page .tv-stat-metric-date,
+.rs-portal-page .tv-stat-label {
+    order: 2 !important;
+    color: var(--pr-muted) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+}
+
+.rs-portal-page .tv-stat-metric-value,
+.rs-portal-page .tv-stat-value {
+    order: 1 !important;
+    color: var(--pr-ink) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    font-variant-numeric: tabular-nums;
+}
