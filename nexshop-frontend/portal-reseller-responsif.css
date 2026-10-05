@@ -812,7 +812,11 @@
     }
 
     .rs-portal-page .tv-portal-topbar-actions {
-        min-width: 0;
+        /* JANGAN beri min-width:0 di sini. Wadah aksi harus selebar isinya;
+           min-width:0 membuatnya boleh mengecil sampai 0px sehingga tombol
+           44px di dalamnya meluber keluar topbar. Yang boleh mengecil hanya
+           kolom judul di sebelahnya. */
+        min-width: max-content;
         flex-shrink: 0;
     }
 
@@ -951,4 +955,30 @@
     align-items: center;
     min-height: 24px;
     padding: 0 2px;
+}
+
+/* ============================================================================
+   64. AURORA MELUBER 1px DI DESKTOP
+   ============================================================================
+   Kanvas aurora (efek ReactBits) di-`transform: scale(1.04)` supaya
+   animasinya tidak terlihat tepinya. Akibatnya lebar 1440px menjadi
+   1441px — cukup untuk membuat halaman bergulir ke samping.
+
+   `max-width:100%` dan `overflow:hidden` pada kanvasnya TIDAK menolong:
+   transform dihitung SETELAH tata letak, dan kanvasnya `position: fixed`
+   sehingga keluar dari aliran dokumen.
+
+   Perbaikan: kanvas dibatasi pada pembungkus tetap yang memotong
+   kelebihannya. Pembungkusnya sendiri tidak menggeser tata letak.
+   ============================================================================ */
+.rs-portal-page body > .pr-aurora,
+.rs-portal-page .pr-aurora {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100vw !important;
+    overflow: clip !important;
+    pointer-events: none;
+    z-index: 0;
 }
