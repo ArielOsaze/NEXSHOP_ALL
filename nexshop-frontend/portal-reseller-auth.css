@@ -518,3 +518,64 @@
     height: 18px !important;
     align-self: center;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   18. HALAMAN DAFTAR: 17 ELEMEN FONT < 12.8px
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR dengan membuka ?mode=register (8 kelompok):
+       12.48px  .reg-step-label     "Data Diri"
+       12.16px  .reg-group-hint     "Untuk masuk ke portal setelah..."
+       11.84px  .reg-hint           "Boleh berbeda dari email akun..."
+       11.52px  .pw-strength-text   "Minimal 8 karakter"    <- petunjuk penting!
+       11.84px  .reg-bantuan        "Nomor harus yang belum pernah..."
+       10.56px  .reg-opsional       "opsional"              <- TERKECIL
+       11.68px  (small)             "Pakai API / integrasi"
+       12.16px  .reg-footnote       "Langkah berikutnya: foto KTP..."
+
+   "Minimal 8 karakter" di 11.52px adalah petunjuk aturan password — kalau
+   terlalu kecil, pengguna tidak membacanya dan mendaftar dengan password
+   yang ditolak server.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth .reg-step-label,
+.rs-portal-page #sectionAuth .reg-group-hint,
+.rs-portal-page #sectionAuth .reg-hint,
+.rs-portal-page #sectionAuth .reg-bantuan,
+.rs-portal-page #sectionAuth .reg-opsional,
+.rs-portal-page #sectionAuth .reg-footnote,
+.rs-portal-page #sectionAuth .pw-strength-text,
+.rs-portal-page #sectionAuth #authPaneRegister small,
+.rs-portal-page #authPaneRegister small {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+}
+
+/* Petunjuk aturan password: beri sedikit penekanan supaya terbaca */
+.rs-portal-page #sectionAuth .pw-strength-text {
+    font-weight: 600 !important;
+    color: var(--pr-ink-2) !important;
+}
+
+/* Label "opsional": bukan teks utama, tapi tetap harus terbaca */
+.rs-portal-page #sectionAuth .reg-opsional {
+    font-weight: 600 !important;
+    color: var(--pr-faint) !important;
+}
+
+/* Label langkah (Data Diri / Verifikasi Berkas): ini JUDUL, bukan hint */
+.rs-portal-page #sectionAuth .reg-step-label {
+    font-weight: 700 !important;
+    color: var(--pr-ink) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   19. JARING PENGAMAN TERAKHIR: SEMUA TEKS DI HALAMAN AUTH
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth span:not([class*="icon"]):not([class*="dot"]),
+.rs-portal-page #sectionAuth small,
+.rs-portal-page #sectionAuth p,
+.rs-portal-page #sectionAuth li,
+.rs-portal-page #sectionAuth label,
+.rs-portal-page #sectionAuth div:not([class*="icon"]):not([class*="step-number"]):not([class*="badge"]) {
+    font-size: max(12.8px, 1em);
+}
