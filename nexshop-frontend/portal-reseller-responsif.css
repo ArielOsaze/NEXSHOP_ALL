@@ -1917,3 +1917,35 @@
         line-height: 1.35;
     }
 }
+
+/* ============================================================================
+   78. DAFTAR KEAMANAN: BOLEH MEMBUNGKUS DI KARTU SEMPIT
+   ============================================================================
+   Setelah kartu widget dibuat dua kolom (lebih sempit), daftar keamanan di
+   dalamnya meluber +13px dan memunculkan gulir horizontal. Teksnya harus
+   boleh membungkus, bukan memaksa lebar.
+   ============================================================================ */
+.rs-portal-page .tv-security-links {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.rs-portal-page .tv-security-link-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.rs-portal-page .tv-security-link-item > span:last-child,
+.rs-portal-page .tv-security-link-item > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.rs-portal-page .tv-security-link-item svg {
+    flex-shrink: 0;
+}
