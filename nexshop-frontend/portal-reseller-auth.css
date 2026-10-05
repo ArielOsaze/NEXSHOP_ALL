@@ -812,3 +812,33 @@
     right: auto !important;
     bottom: auto !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   21. TAB MASUK/DAFTAR DI LAYAR SANGAT KECIL (320-360px)
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 320px:
+     wadah .tv-auth-tabs : w=276px  scrollW=370px  flex-wrap=nowrap
+     #tabBtnLogin        : 184px ("Masuk Portal Reseller")
+     #tabBtnRegister     : 161px ("Daftar Baru & KYC")
+     -> 184 + 161 + gap 24 = 369px di wadah 276px = MELUBER 112px
+     -> dokumen jadi 388px di layar 320px
+
+   Akar: `flex-wrap: nowrap` dari aturan global + label panjang.
+   Perbaikan: izinkan membungkus + ringkas label di layar kecil.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 360px) {
+    .rs-portal-page #sectionAuth .tv-auth-tabs,
+    .rs-portal-page #sectionAuth [role="tablist"] {
+        flex-wrap: wrap !important;
+        gap: 8px 20px !important;
+    }
+    .rs-portal-page #sectionAuth .tv-auth-tab,
+    .rs-portal-page #sectionAuth [role="tab"] {
+        flex: 0 1 auto;
+        min-width: 0;
+        font-size: 14px !important;
+        padding: 0 0 10px !important;
+    }
+}
