@@ -3757,8 +3757,8 @@ body.pr-kunci-gulir {
    sub-menu adalah kelompok terpisah, bukan menu yang hilang.
    ============================================================================ */
 .rs-portal-page .tv-sidebar-menu > .tv-nav-secondary-group {
-    margin-top: 14px;
-    padding-top: 14px;
+    margin-top: 6px;
+    padding-top: 6px;
     border-top: 1px solid var(--pr-line);
     gap: 6px;
 }
