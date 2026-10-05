@@ -631,3 +631,145 @@
         grid-template-columns: auto 1fr;
     }
 }
+
+/* ============================================================================
+   54. AKAR MASALAH: HASH data-csp-style YANG MEMAKSA display:none
+   ============================================================================
+
+   INI PENYEBAB "subkategori tidak bisa dibuka".
+
+   Berkas inline-styles.css dibuat dari 177 atribut style= yang dikonversi
+   agar lolos CSP. Karena itu namanya HASH, dan beberapa di antaranya
+   memaksa `display: none` — sisa dari desain lama yang menyembunyikan
+   elemen lewat gaya inline.
+
+   Hash `sd0466aa33fa806` isinya hanya `display:none;` dan dipakai oleh
+   LIMA elemen sekaligus, termasuk:
+
+       <div class="tv-subvariant-tabs-scroll" id="tvSubvariantTabsScroll"
+            data-csp-style="sd0466aa33fa806">
+
+   Itulah mengapa SUBKATEGORI (tab varian: denom/nominal) TIDAK PERNAH
+   terlihat, walaupun JS sudah membuat isinya dengan benar. Yang terlihat
+   hanya kategori dan operator; variannya selalu tersembunyi.
+
+   Elemen lain yang juga terdampak:
+     - tvPendingBanner     (banner status verifikasi)
+     - authPaneRegister    (panel pendaftaran)
+     - sectionDashboard    (dashboard)
+     - tv-fab-help         (tombol bantuan)
+
+   PERBAIKAN
+   ---------
+   Untuk elemen yang tampil/sembunyinya DIKENDALIKAN JS (lewat atribut
+   hidden atau kelas), `display:none` bawaan itu harus dinetralkan —
+   cukup dengan `display: revert` pada elemen yang TIDAK punya `hidden`.
+   Kalau punya `hidden`, aturan [hidden] di atas yang menang.
+
+   Ditulis dengan atribut spesifik supaya tidak menyentuh elemen lain
+   yang memang perlu tersembunyi.
+   ============================================================================ */
+
+/* ── Tab varian (subkategori): HARUS terlihat ── */
+.rs-portal-page #tvSubvariantTabsScroll:not([hidden]) {
+    display: flex;
+}
+
+/* ── Banner status verifikasi: dikendalikan JS ── */
+.rs-portal-page #tvPendingBanner:not([hidden]) {
+    display: flex;
+}
+
+/* ── Panel pendaftaran & dashboard: dikendalikan JS ── */
+.rs-portal-page #authPaneRegister:not([hidden]) {
+    display: block;
+}
+
+.rs-portal-page #sectionDashboard:not([hidden]) {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+}
+
+/* ── Tombol bantuan mengambang ── */
+.rs-portal-page .tv-fab-help:not([hidden]) {
+    display: inline-flex;
+}
+
+/* Di layar kecil, tombol bantuan jadi bulat */
+@media (max-width: 1023.98px) {
+    .rs-portal-page .tv-fab-help:not([hidden]) {
+        display: inline-flex;
+    }
+}
+
+/* ── Hash lain yang menyembunyikan elemen penting ── */
+/* s947a090cd01e76: display:none;overflow-x:auto  (wadah gulir tabel) */
+.rs-portal-page [data-csp-style="s947a090cd01e76"]:not([hidden]) {
+    display: block;
+}
+
+/* s9ad551cc058417 & s3365ad0ede053f: keadaan kosong, JS yang menentukan */
+.rs-portal-page [data-csp-style="s9ad551cc058417"][hidden],
+.rs-portal-page [data-csp-style="s3365ad0ede053f"][hidden] {
+    display: none;
+}
+
+/* ============================================================================
+   55. SUBKATEGORI: TAMPILAN YANG JELAS
+   ============================================================================
+   Karena tab varian sekarang benar-benar terlihat, tampilannya dirapikan:
+   baris yang bisa digulir mendatar, dengan label yang jelas.
+   ============================================================================ */
+.rs-portal-page #tvSubvariantTabsScroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 8px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.rs-portal-page #tvSubvariantTabsScroll::-webkit-scrollbar {
+    height: 5px;
+}
+
+.rs-portal-page #tvSubvariantTabsScroll::-webkit-scrollbar-thumb {
+    border-radius: var(--pr-r-pill);
+    background: var(--pr-line-2);
+}
+
+/* Di mobile: beri sedikit lekukan supaya jelas bisa digulir */
+@media (max-width: 1023.98px) {
+    .rs-portal-page #tvSubvariantTabsScroll {
+        margin: 0 -14px;
+        padding: 2px 14px 10px;
+    }
+}
+
+/* ============================================================================
+   56. BARIS PENYARING PRODUK: RAPI DI KEDUA DESAIN
+   ============================================================================
+   Kategori, operator, dan varian adalah tiga tingkat penyaringan. Diberi
+   jarak dan judul kecil supaya jelas mana yang sedang disaring.
+   ============================================================================ */
+.rs-portal-page .tv-operator-grid-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+@media (max-width: 1023.98px) {
+    .rs-portal-page .tv-operator-grid-box {
+        margin: 0 -14px;
+        padding: 2px 14px 8px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .rs-portal-page .tv-operator-pill {
+        flex-shrink: 0;
+    }
+}
