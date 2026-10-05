@@ -1,0 +1,441 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   NEXSHOP DOCS-RESELLER — SISTEM DESAIN BARU (menggantikan docs-reseller.css)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Dimuat SETELAH docs-reseller.css. Menimpa seluruh sistem visual lama, tapi
+   TIDAK menghapus kelas — dokumen ini punya 126KB HTML dengan banyak kelas.
+
+   MASALAH DESAIN LAMA (terukur):
+     font-size : 9.6px, 11.2px, 11.52px  -> 101 elemen di bawah 12.8px
+     radius    : 5px, 8px, 10px, 12px, 16px, 50%  -> tanpa sistem
+     tema      : <html class="dark"> tapi body terang -> sama seperti /reseller
+
+   SISTEM BARU — token sama dengan /reseller dan portal reseller.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --pr-bg: #f5f8fc;
+    --pr-surface: #ffffff;
+    --pr-surface-2: #f8fafc;
+    --pr-surface-3: #f1f5f9;
+    --pr-surface-accent: #ecfeff;
+
+    --pr-ink: #0f172a;
+    --pr-ink-2: #334155;
+    --pr-muted: #64748b;
+    --pr-faint: #7c8aa0;
+    --pr-line: #e2e8f0;
+    --pr-line-2: #cbd5e1;
+
+    --pr-accent: #0891b2;
+    --pr-accent-strong: #0e7490;
+    --pr-accent-bright: #00c2e8;
+    --pr-accent-soft: #e0f7fd;
+    --pr-accent-line: #a5e8f5;
+
+    --pr-ok: #059669;
+    --pr-ok-soft: #d1fae5;
+    --pr-warn: #d97706;
+    --pr-warn-soft: #fef3c7;
+
+    --pr-r-sm: 8px;
+    --pr-r-md: 12px;
+    --pr-r-lg: 16px;
+    --pr-r-xl: 22px;
+    --pr-r-pill: 999px;
+
+    --pr-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --pr-shadow-2: 0 4px 14px rgba(15, 23, 42, 0.07);
+
+    --pr-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --pr-fast: 130ms;
+    --pr-mid: 220ms;
+
+    --pr-gap-xs: 6px;
+    --pr-gap-sm: 10px;
+    --pr-gap: 16px;
+    --pr-gap-lg: 24px;
+    --pr-gap-xl: 36px;
+
+    --dr-max: 1320px;
+    --dr-gutter: 24px;
+}
+
+/* ══════════ 1. DASAR + NETRALKAN TEMA GELAP ══════════
+   Sama seperti /reseller: theme-init.js menetapkan <html class="dark">,
+   dan berkas tema lain menetapkan latar gelap pada html/body. */
+html.dark,
+html[data-theme="dark"],
+html[data-bs-theme="dark"] {
+    background-color: #f5f8fc !important;
+    background-image: none !important;
+    color-scheme: light !important;
+}
+
+body,
+body.dr-page,
+body.docs-page {
+    background: var(--pr-bg) !important;
+    color: var(--pr-ink) !important;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+    overflow-x: clip;
+    color-scheme: light !important;
+}
+
+body * , body *::before, body *::after { box-sizing: border-box; }
+
+body :focus-visible {
+    outline: 2px solid var(--pr-accent) !important;
+    outline-offset: 2px !important;
+    border-radius: var(--pr-r-sm);
+}
+
+/* ══════════ 2. TIPOGRAFI — MINIMUM 12.8px ══════════
+   101 elemen di halaman ini sebelumnya di bawah 12.8px (terkecil 9.6px).
+   Ini perbaikan terpentingnya. */
+
+body p, body li, body span, body small, body strong, body b, body em,
+body label, body button, body a, body td, body th, body div, body dd, body dt,
+body figcaption, body cite, body code, body kbd, body samp {
+    font-size: max(12.8px, 1em);
+}
+
+/* Kode: monospace tetap boleh 13px */
+body code, body pre, body kbd, body samp {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+    font-size: 13px !important;
+}
+
+body h1 {
+    font-size: clamp(28px, 3.4vw, 42px) !important;
+    line-height: 1.15 !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--pr-ink) !important;
+    margin: 0 0 var(--pr-gap) !important;
+    text-wrap: balance;
+}
+
+body h2 {
+    font-size: clamp(22px, 2.4vw, 30px) !important;
+    line-height: 1.22 !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.014em !important;
+    color: var(--pr-ink) !important;
+    margin: var(--pr-gap-xl) 0 var(--pr-gap-sm) !important;
+    text-wrap: balance;
+}
+
+body h3 {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+    color: var(--pr-ink) !important;
+    margin: var(--pr-gap-lg) 0 var(--pr-gap-xs) !important;
+}
+
+body h4 {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    color: var(--pr-ink) !important;
+    margin: var(--pr-gap) 0 var(--pr-gap-xs) !important;
+}
+
+body p, body li {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+    color: var(--pr-ink-2) !important;
+}
+
+body a { color: var(--pr-accent-strong) !important; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+body a:hover { color: var(--pr-accent) !important; }
+
+/* ══════════ 3. LAYOUT DOKUMENTASI ══════════ */
+.dr-shell, .docs-shell, .dr-container, .docs-container, main {
+    width: 100%;
+    max-width: var(--dr-max);
+    margin-inline: auto;
+    padding-inline: var(--dr-gutter);
+}
+
+/* Sidebar daftar isi */
+.dr-sidebar, .docs-sidebar, .dr-toc, .docs-toc, aside {
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line) !important;
+    border-radius: var(--pr-r-lg) !important;
+    padding: var(--pr-gap) !important;
+    box-shadow: none !important;
+}
+
+.dr-sidebar a, .docs-sidebar a, .dr-toc a, .docs-toc a, aside a {
+    display: block;
+    padding: 8px 10px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: var(--pr-ink-2) !important;
+    text-decoration: none !important;
+    border-radius: var(--pr-r-sm) !important;
+    transition: background-color var(--pr-fast) var(--pr-ease), color var(--pr-fast) var(--pr-ease);
+}
+.dr-sidebar a:hover, .docs-sidebar a:hover, .dr-toc a:hover, .docs-toc a:hover, aside a:hover {
+    background: var(--pr-accent-soft) !important;
+    color: var(--pr-accent-strong) !important;
+}
+.dr-sidebar a.is-active, .docs-sidebar a.is-active, .dr-toc a.is-active, .docs-toc a.is-active,
+.dr-sidebar a[aria-current], .docs-toc a[aria-current] {
+    background: var(--pr-accent-soft) !important;
+    color: var(--pr-accent-strong) !important;
+    font-weight: 700 !important;
+}
+
+/* Judul grup di sidebar */
+.dr-sidebar h2, .docs-sidebar h2, .dr-toc h2, .docs-toc h2, aside h2 {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: var(--pr-faint) !important;
+    margin: 0 0 var(--pr-gap-sm) !important;
+}
+
+/* ══════════ 4. KARTU / PANEL — hanya yang perlu ══════════ */
+.dr-card, .docs-card, .dr-panel, .docs-panel, .card, .panel,
+.dr-section, .docs-section, section[class*="card"], div[class*="card"] {
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line) !important;
+    border-radius: var(--pr-r-lg) !important;
+    padding: var(--pr-gap-lg) !important;
+    box-shadow: none !important;
+}
+
+/* ══════════ 5. KODE ══════════ */
+pre, .dr-code, .docs-code, .code-block, [class*="code-block"], [class*="snippet"] {
+    background: #0f172a !important;
+    border: 1px solid #1e293b !important;
+    border-radius: var(--pr-r-md) !important;
+    padding: 16px !important;
+    overflow-x: auto;
+    color: #e2e8f0 !important;
+    line-height: 1.75 !important;
+    box-shadow: none !important;
+}
+
+pre code, .dr-code code, .docs-code code { color: #e2e8f0 !important; background: none !important; }
+
+/* Kode inline */
+:not(pre) > code {
+    background: var(--pr-surface-3) !important;
+    color: var(--pr-accent-strong) !important;
+    padding: 2px 7px !important;
+    border-radius: var(--pr-r-sm) !important;
+    font-size: 13px !important;
+    border: 1px solid var(--pr-line) !important;
+}
+
+/* ══════════ 6. TABEL ══════════ */
+table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 14px !important;
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line) !important;
+    border-radius: var(--pr-r-lg) !important;
+    overflow: hidden;
+}
+
+th {
+    text-align: left !important;
+    padding: 12px 14px !important;
+    background: var(--pr-surface-2) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    color: var(--pr-muted) !important;
+    border-bottom: 1px solid var(--pr-line) !important;
+}
+
+td {
+    padding: 12px 14px !important;
+    border-bottom: 1px solid var(--pr-line) !important;
+    color: var(--pr-ink-2) !important;
+    font-size: 14px !important;
+    vertical-align: top;
+}
+
+tr:last-child td { border-bottom: 0 !important; }
+tbody tr:hover { background: var(--pr-surface-2) !important; }
+
+/* ══════════ 7. LENCANA / STATUS ══════════ */
+.dr-badge, .docs-badge, .badge, .dr-tag, .docs-tag, [class*="badge"], [class*="pill"] {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.8px !important;
+    font-weight: 650 !important;
+    padding: 4px 11px !important;
+    border-radius: var(--pr-r-pill) !important;
+    background: var(--pr-surface-3) !important;
+    color: var(--pr-ink-2) !important;
+    border: 1px solid var(--pr-line) !important;
+    white-space: nowrap;
+}
+
+/* Metode HTTP */
+.dr-method, .docs-method, [class*="method"] {
+    display: inline-flex !important;
+    align-items: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace !important;
+    font-size: 12.8px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.03em !important;
+    padding: 4px 10px !important;
+    border-radius: var(--pr-r-sm) !important;
+    background: var(--pr-accent-soft) !important;
+    color: var(--pr-accent-strong) !important;
+    border: 1px solid var(--pr-accent-line) !important;
+}
+
+/* ══════════ 8. TOMBOL ══════════ */
+button, .dr-btn, .docs-btn, [class*="btn"] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px !important;
+    padding: 10px 18px !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    border-radius: var(--pr-r-md) !important;
+    border: 1px solid var(--pr-line-2) !important;
+    background: var(--pr-surface) !important;
+    color: var(--pr-ink) !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    transition: border-color var(--pr-fast) var(--pr-ease),
+                background-color var(--pr-fast) var(--pr-ease),
+                color var(--pr-fast) var(--pr-ease);
+}
+
+button:hover, .dr-btn:hover, .docs-btn:hover, [class*="btn"]:hover {
+    border-color: var(--pr-accent) !important;
+    color: var(--pr-accent-strong) !important;
+    background: var(--pr-surface-accent) !important;
+}
+
+/* Tombol utama */
+[class*="btn-primary"], [class*="btn-utama"], .dr-btn-primer {
+    background: var(--pr-accent) !important;
+    border-color: var(--pr-accent) !important;
+    color: #ffffff !important;
+}
+[class*="btn-primary"]:hover, [class*="btn-utama"]:hover, .dr-btn-primer:hover {
+    background: var(--pr-accent-strong) !important;
+    border-color: var(--pr-accent-strong) !important;
+    color: #ffffff !important;
+}
+
+/* ══════════ 9. KOLOM ISIAN ══════════ */
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    min-height: 42px !important;
+    padding: 10px 14px !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    color: var(--pr-ink) !important;
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line-2) !important;
+    border-radius: var(--pr-r-md) !important;
+    max-width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--pr-accent) !important;
+    outline: 2px solid var(--pr-accent-soft) !important;
+}
+
+/* ══════════ 10. NAVIGASI ATAS (kalau ada) ══════════ */
+header, .dr-header, .docs-header, nav {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-bottom: 1px solid var(--pr-line) !important;
+    box-shadow: none !important;
+}
+
+nav a, header a {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: var(--pr-ink-2) !important;
+    text-decoration: none !important;
+}
+nav a:hover, header a:hover { color: var(--pr-accent-strong) !important; }
+
+/* ══════════ 11. CATATAN / PERINGATAN ══════════ */
+[class*="note"], [class*="callout"], [class*="alert"], blockquote {
+    border-left: 3px solid var(--pr-accent) !important;
+    background: var(--pr-surface-accent) !important;
+    border-radius: 0 var(--pr-r-md) var(--pr-r-md) 0 !important;
+    padding: 14px 18px !important;
+    margin: var(--pr-gap) 0 !important;
+    color: var(--pr-ink-2) !important;
+}
+
+[class*="warning"], [class*="peringatan"] {
+    border-left-color: var(--pr-warn) !important;
+    background: var(--pr-warn-soft) !important;
+}
+
+/* ══════════ 12. FOOTER ══════════ */
+footer {
+    background: var(--pr-surface) !important;
+    border-top: 1px solid var(--pr-line) !important;
+    padding: var(--pr-gap-xl) 0 var(--pr-gap-lg) !important;
+    margin-top: var(--pr-gap-xl) !important;
+}
+
+footer p, footer li { font-size: 14px !important; color: var(--pr-muted) !important; }
+footer h2, footer h3 { font-size: 13px !important; text-transform: uppercase !important; letter-spacing: 0.05em !important; color: var(--pr-faint) !important; }
+footer a { font-size: 14px !important; color: var(--pr-ink-2) !important; }
+
+/* ══════════ 13. RADIUS — SERAGAMKAN SEMUA KE TOKEN ══════════
+   TERUKUR: 6 nilai radius (5px, 8px, 10px, 12px, 16px, 50%).
+   Semua elemen BULAT -> pill, sisanya -> token. */
+img, .dr-logo, .docs-logo, [class*="avatar"], [class*="icon-wrap"], [class*="bullet"] {
+    border-radius: var(--pr-r-sm) !important;
+}
+[class*="avatar"], [class*="dot"], [class*="bullet"], [class*="circle"] {
+    border-radius: var(--pr-r-pill) !important;
+}
+.dr-toc, .docs-toc, .dr-sidebar, .docs-sidebar, aside, table, .dr-card, .docs-card, .card, .panel {
+    border-radius: var(--pr-r-lg) !important;
+}
+
+/* ══════════ 14. RESPONSIF ══════════ */
+@media (max-width: 1023.98px) {
+    .dr-sidebar, .docs-sidebar, .dr-toc, .docs-toc, aside {
+        position: static !important;
+        width: 100% !important;
+        max-height: none !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    :root { --dr-gutter: 18px; }
+    body h1 { font-size: 26px !important; }
+    body h2 { font-size: 21px !important; }
+    .dr-card, .docs-card, .card, .panel { padding: var(--pr-gap) !important; }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+
+/* ══════════ 15. AKSESIBILITAS ══════════ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
