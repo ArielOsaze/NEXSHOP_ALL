@@ -556,3 +556,130 @@
     .rs-portal-page #formResellerRegister .reg-group { padding: 16px 14px 18px 16px; }
     .rs-portal-page #formResellerRegister .reg-step { padding: 9px 10px; font-size: 0.72rem; }
 }
+
+/* ===========================================================
+   TOMBOL MATA — dibuat jauh lebih mudah ditekan
+   ===========================================================
+   Keluhan: "toggle ga user friendly, ribet". Yang salah sebelumnya:
+   ukurannya 32x32 px — di bawah ukuran sasaran sentuh yang nyaman
+   (44x44 px), dan hanya ikon garis tipis tanpa label sehingga tidak
+   jelas bisa ditekan. Sekarang ada teks "Lihat" / "Tutup" di samping
+   ikon, jadi jelas fungsinya tanpa harus menebak.
+   =========================================================== */
+
+.rs-portal-page #formResellerRegister .pw-wrap input {
+    padding-right: 74px !important;
+}
+
+.rs-portal-page #formResellerRegister .pw-toggle {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: auto;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    background: rgba(148, 163, 184, 0.07);
+    color: #a9b6c8;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.rs-portal-page #formResellerRegister .pw-toggle svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.rs-portal-page #formResellerRegister .pw-toggle:hover,
+.rs-portal-page #formResellerRegister .pw-toggle:focus-visible {
+    color: var(--aksen-terang);
+    background: var(--aksen-redup);
+    border-color: var(--aksen-garis);
+    outline: none;
+}
+
+.rs-portal-page #formResellerRegister .pw-toggle:focus-visible {
+    box-shadow: 0 0 0 2px var(--aksen-garis);
+}
+
+/* Saat password sedang terlihat, tombolnya berubah jelas. */
+.rs-portal-page #formResellerRegister .pw-toggle.is-terbuka {
+    color: var(--aksen-tinta);
+    background: var(--aksen);
+    border-color: var(--aksen);
+}
+
+/* Sasaran sentuh lebih besar di layar sempit, tanpa membuat tinggi input
+   ikut membengkak. */
+@media (max-width: 560px) {
+    .rs-portal-page #formResellerRegister .pw-toggle {
+        height: 36px;
+        padding: 0 11px;
+        font-size: 0.7rem;
+    }
+    .rs-portal-page #formResellerRegister .pw-wrap input {
+        padding-right: 80px !important;
+    }
+}
+
+/* ── Ikon SVG di dalam form: samakan gaya garisnya ── */
+.rs-portal-page #formResellerRegister .tv-auth-primary svg,
+.rs-portal-page #formResellerRegister .face-btn-cancel svg,
+.rs-portal-page #formResellerRegister .face-btn svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.rs-portal-page #formResellerRegister .ktp-preview-badge svg,
+.rs-portal-page #formResellerRegister .channel-cek svg {
+    width: 11px;
+    height: 11px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rs-portal-page #formResellerRegister .face-note svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--aksen-terang);
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.rs-portal-page #formResellerRegister .reg-group-hint.is-wajib svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -2px;
+}
