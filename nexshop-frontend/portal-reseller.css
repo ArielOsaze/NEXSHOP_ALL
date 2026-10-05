@@ -343,11 +343,14 @@ body.rs-portal-page::after {
 .rs-portal-page .tv-auth-card select,
 .rs-portal-page .tv-auth-card textarea {
     min-height: 44px;
-    border: 1px solid var(--portal-line-strong) !important;
+    border: 1px solid rgba(148, 163, 184, 0.28) !important;
     border-radius: 10px !important;
-    background: #fff !important;
-    color: #0F172A !important;
-    color-scheme: light;
+    /* Sebelumnya dipaksa putih (sisa desain terang). Di halaman bertema
+       gelap, kotak putih menyala membuat form tidak menyatu dan terlihat
+       seperti elemen asing. Sekarang mengikuti tema. */
+    background: rgba(15, 23, 42, 0.72) !important;
+    color: #e8eefc !important;
+    color-scheme: dark;
     box-shadow: none !important;
     font: inherit;
     font-size: 0.86rem;
@@ -357,7 +360,7 @@ body.rs-portal-page::after {
 .rs-portal-page input.form-control::placeholder,
 .rs-portal-page textarea::placeholder,
 .rs-portal-page .tv-auth-card input::placeholder {
-    color: #64748B !important;
+    color: #7d8ba3 !important;
     opacity: 1 !important;
 }
 
@@ -368,24 +371,27 @@ body.rs-portal-page::after {
 .rs-portal-page .tv-auth-card select:focus,
 .rs-portal-page .tv-auth-card textarea:focus {
     border-color: var(--portal-cyan) !important;
-    background: #fff !important;
-    box-shadow: 0 0 0 4px rgba(0, 168, 199, 0.1) !important;
+    background: rgba(15, 23, 42, 0.92) !important;
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.14) !important;
     outline: none;
 }
 
 .rs-portal-page .tv-auth-card select option,
 .rs-portal-page #sectionAuth select option {
-    background: #FFFFFF;
-    color: #0F172A;
+    background: #0f172a;
+    color: #e8eefc;
 }
 
 .rs-portal-page #sectionAuth input:-webkit-autofill,
 .rs-portal-page #sectionAuth input:-webkit-autofill:hover,
-.rs-portal-page #sectionAuth input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #0F172A !important;
-    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
-    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
-    caret-color: #0F172A;
+.rs-portal-page #sectionAuth input:-webkit-autofill:focus,
+.rs-portal-page #formResellerRegister input:-webkit-autofill,
+.rs-portal-page #formResellerRegister input:-webkit-autofill:hover,
+.rs-portal-page #formResellerRegister input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #e8eefc !important;
+    -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+    box-shadow: 0 0 0 1000px #0f172a inset !important;
+    caret-color: #e8eefc;
 }
 
 .rs-portal-page .tv-auth-primary,
