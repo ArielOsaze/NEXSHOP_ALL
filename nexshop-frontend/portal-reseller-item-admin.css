@@ -370,3 +370,82 @@
 .rs-portal-page .tv-card-widget {
     padding: 13px 14px !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   13. BUG KOLOM IMPLISIT DI KARTU INDIKATOR KEAMANAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR (1600px):
+     .tv-widget-security-wrap  display=grid
+     grid-template-columns = minmax(0, 1fr)      <- HANYA 1 KOLOM
+     cols terhitung        = 206.5px  188.844px  <- DUA KOLOM!
+
+   AKAR: portal-reseller-dashboard.css:388 menulis
+       .tv-widget-security-wrap > *:first-child { grid-column: 1 }
+       .tv-widget-security-wrap > *:nth-child(2) { grid-column: 2 }
+   Padahal grid-template-columns hanya mendefinisikan 1 kolom.
+   CSS Grid otomatis MEMBUAT kolom implisit ke-2 (lebar auto), sehingga:
+     - .tv-widget-shield-icon dapat kolom 1 = 206.5px (lebih dari separuh kartu!)
+     - daftar indikator dapat kolom 2 = 188.8px (menyusut, teks mepek)
+
+   Ini bug yang SAMA PERSIS dengan bug grid-area sebelumnya:
+   "grid-column: <n> tanpa kolom ke-n = kolom implisit".
+
+   Perbaikan: kembalikan ke flexbox -- ikon shield + judul jadi satu baris
+   di atas, daftar indikator memakai LEBAR PENUH kartu.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-security-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    width: 100% !important;
+}
+
+/* Ikon shield + judul: satu baris, ikon tidak melebar */
+.rs-portal-page .tv-widget-security-wrap > *:first-child {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    grid-column: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+.rs-portal-page .tv-widget-security-wrap .tv-widget-shield-icon {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+}
+
+/* Daftar indikator: LEBAR PENUH kartu (bukan 188px) */
+.rs-portal-page .tv-widget-security-wrap > *:last-child,
+.rs-portal-page .tv-widget-security-wrap > div:not(.tv-widget-shield-icon) {
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+}
+
+/* Daftar + barisnya: penuh, garis pemisah rata */
+.rs-portal-page #tvSecurityList,
+.rs-portal-page .tv-security-links {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    grid-template-columns: none !important;
+}
+
+.rs-portal-page #tvSecurityList > * {
+    width: 100% !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+}
+
+.rs-portal-page #tvSecurityList > * > span:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
