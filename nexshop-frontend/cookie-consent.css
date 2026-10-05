@@ -1,0 +1,81 @@
+/* ===========================================================
+   BANNER PILIHAN COOKIE
+   ===========================================================
+   Sebelumnya gaya ini disuntikkan sebagai blok <style> lewat JavaScript.
+   Blok yang dibuat saat berjalan tidak punya hash di CSP, jadi selalu
+   diblokir peramban — akibatnya banner tampil tanpa gaya sama sekali.
+   Dipindahkan ke berkas ini supaya tidak butuh hash dan tidak bisa
+   diblokir.
+   =========================================================== */
+
+.nexshop-cookie-banner {
+    position: fixed;
+    z-index: 100000;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    width: min(620px, calc(100% - 28px));
+    box-sizing: border-box;
+    padding: 18px;
+    border: 1px solid rgba(0, 194, 232, 0.28);
+    border-radius: 18px;
+    background: rgba(7, 12, 24, 0.96);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+    color: #f8fafc;
+    font-family: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.nexshop-cookie-banner[hidden] { display: none !important; }
+
+.nexshop-cookie-banner h2 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #fff;
+}
+
+.nexshop-cookie-banner p {
+    margin: 0;
+    color: #a7b1c2;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.nexshop-cookie-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.nexshop-cookie-button {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 9px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e5e7eb;
+    font: 700 0.78rem/1 Inter, "Plus Jakarta Sans", system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.nexshop-cookie-button:hover,
+.nexshop-cookie-button:focus-visible {
+    border-color: #00c2e8;
+    outline: none;
+}
+
+.nexshop-cookie-button--primary {
+    border-color: #00c2e8;
+    background: #00c2e8;
+    color: #041018;
+}
+
+@media (max-width: 520px) {
+    .nexshop-cookie-banner { bottom: 10px; padding: 16px; }
+    .nexshop-cookie-actions { display: grid; grid-template-columns: 1fr; }
+    .nexshop-cookie-button { min-height: 40px; }
+}
