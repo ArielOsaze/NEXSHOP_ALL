@@ -2507,7 +2507,26 @@ html.pr-light .nexshop-theme-toggle {
    Elemen .pr-aurora harus berada DI BELAKANG seluruh konten.
    ============================================================================ */
 .rs-portal-page > .pr-aurora { z-index: 0; }
-.rs-portal-page > *:not(.pr-aurora) { position: relative; z-index: 1; }
+/* Konten dinaikkan di atas latar aurora. KECUALIKAN elemen yang memang
+   harus mengambang (fixed/sticky) — kalau tidak, `position: relative` di
+   sini akan menimpa `position: fixed` miliknya. Banner cookie pernah
+   kehilangan posisi fixed karena ini dan muncul di luar layar.
+   Selektor `>` lebih spesifik daripada aturan banner, jadi pengecualian
+   HARUS ada di sini, bukan di berkas banner. */
+.rs-portal-page > *:not(.pr-aurora):not(.nexshop-cookie-banner):not(.tv-sidebar):not(.tv-sidebar-scrim):not(.tv-purchase-overlay):not(.tv-fab-help):not(.pr-toast):not([data-csp-style="sd0466aa33fa806"]) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Elemen yang harus mengambang: posisinya TIDAK boleh ditimpa. */
+.rs-portal-page > .nexshop-cookie-banner {
+    position: fixed;
+    z-index: 100000;
+}
+
+.rs-portal-page > .tv-sidebar {
+    z-index: 60;
+}
 
 /* Halaman auth memakai latar aurora penuh; konten di atasnya. */
 .rs-portal-page #sectionAuth { position: relative; }
