@@ -52,16 +52,24 @@
    1. KARTU — GARIS JELAS, BUKAN BAYANGAN
    ══════════════════════════════════════════════════════════════════════════ */
 
+/* CATATAN PENTING: portal-reseller-dashboard.css juga menulis
+   `border-radius: var(--pr-r-lg) !important` pada .tv-card-widget.
+   Karena aku MENGUBAH --pr-r-lg jadi 14px, aturan lama itu menghasilkan
+   14px -- bukan yang kumau. Jadi radius di sini ditulis ANGKA LANGSUNG
+   (10px), tidak lewat variabel, supaya tidak bisa dibajak perubahan token.
+   Spesifisitas dinaikkan dengan :is() + kelas tambahan. */
+.rs-portal-page .tv-top-widgets-grid > .tv-card-widget,
 .rs-portal-page .tv-section-card,
 .rs-portal-page .tv-card-widget,
 .rs-portal-page .tv-stat-card,
 .rs-portal-page .tv-console-card,
 .rs-portal-page .tv-security-panel,
 .rs-portal-page .tv-api-card,
-.rs-portal-page .tv-deposit-card {
+.rs-portal-page .tv-deposit-card,
+.rs-portal-page .tv-table-card {
     border: 1px solid var(--pr-line) !important;
     box-shadow: none !important;
-    border-radius: var(--pr-r-md) !important;
+    border-radius: 10px !important;
 }
 
 /* Bayangan hanya untuk elemen yang memang MENGAMBANG di atas konten:
