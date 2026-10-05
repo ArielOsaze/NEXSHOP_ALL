@@ -3834,3 +3834,55 @@ body.pr-kunci-gulir {
 .rs-portal-page .tv-nav-link {
     flex-wrap: nowrap;
 }
+
+/* ============================================================================
+   47. PERBAIKAN: LEBAR SIDEBAR 176px (HARUSNYA 264px)
+   ============================================================================
+
+   BUG YANG DIPERBAIKI — akibat dari mekanisme csp-display.js.
+
+   #sectionDashboard adalah grid dua kolom (sidebar + konten):
+       <div id="sectionDashboard" class="tv-console-layout">
+
+   Tapi saat login, JS memanggil prTampil(dash, "flex") untuk
+   menampilkannya. Fungsi itu menambahkan kelas .pr-d-flex yang berisi
+   `display: flex` — dan itu MENIMPA `display: grid` dari
+   .tv-console-layout. Grid dua kolomnya hilang, sehingga sidebar tidak
+   lagi mendapat lebar 264px dan menyusut jadi 176px. Akibatnya label
+   seperti "Tingkatan Reseller" (butuh 128px, hanya dapat 84px) terpotong.
+
+   Perbaikan: untuk elemen yang tata letaknya sudah diatur CSS sendiri
+   (grid/flex khusus), jangan paksakan kelas tampilan dari JS. Cukup
+   tampilkan dengan `display: block` bawaan, dan biarkan CSS elemen itu
+   yang menentukan tata letaknya.
+
+   Ditulis sebagai penimpa yang lebih spesifik supaya tetap benar walau
+   JS menambahkan kelas pr-d-*.
+   ============================================================================ */
+.rs-portal-page .tv-console-layout.pr-d-flex,
+.rs-portal-page .tv-console-layout.pr-d-block,
+.rs-portal-page .tv-console-layout {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+}
+
+/* Di layar kecil, sidebar jadi laci melayang */
+@media (max-width: 1024px) {
+    .rs-portal-page .tv-console-layout.pr-d-flex,
+    .rs-portal-page .tv-console-layout.pr-d-block,
+    .rs-portal-page .tv-console-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Label sidebar: sekarang ada ruang cukup, jadi tidak perlu elipsis
+   agresif. Tetap dipotong rapi kalau memang kepanjangan. */
+.rs-portal-page .tv-sidebar {
+    width: 264px;
+}
+
+@media (max-width: 1024px) {
+    .rs-portal-page .tv-sidebar {
+        width: 280px;
+    }
+}
