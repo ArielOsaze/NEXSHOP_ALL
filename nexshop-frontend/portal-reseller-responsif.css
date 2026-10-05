@@ -2731,3 +2731,38 @@
     /* 220px = placeholder terpanjang (167px) + padding (52px) */
     min-width: min(220px, 100%);
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   93. LAYAR SANGAT SEMPIT (320px): RAPATKAN PADDING KOLOM ISIAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di view-api, layar 320px:
+
+       input#inputWebhookUrl: lebar 265px - padding 15.2px x 2 = 234px tersedia
+       placeholder "https://toko-anda.com/callback" butuh 249px
+       -> KURANG 15px
+
+   320px adalah lebar iPhone SE generasi pertama — masih dipakai, tapi sangat
+   sempit. Di lebar ini, padding 15.2px di setiap sisi memakan 30px ruang yang
+   lebih berguna untuk teks.
+
+   PERBAIKAN: di bawah 360px, rapatkan padding kolom isian jadi 12px. Itu
+   mengembalikan 6px per sisi = 12px total, cukup untuk menutup kekurangan
+   15px saat digabung dengan sedikit penyesuaian font.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 359.98px) {
+
+    .rs-portal-page .tv-console-view input:not([type="checkbox"]):not([type="radio"]),
+    .rs-portal-page .tv-console-view select,
+    .rs-portal-page .tv-console-view textarea {
+        padding-left: 11px;
+        padding-right: 11px;
+        font-size: 13.44px;
+    }
+
+    /* Kolom dengan ikon di kiri: padding kirinya tetap, hanya kanan dirapatkan */
+    .rs-portal-page .tv-console-view .tv-search-input-wrap > input {
+        padding-left: 34px;
+        padding-right: 11px;
+    }
+}
