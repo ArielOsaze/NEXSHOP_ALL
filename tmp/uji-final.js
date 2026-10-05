@@ -187,8 +187,10 @@ async function keForm(p) {
             fontForm: s(label)?.fontFamily?.split(",")[0] || "-"
         };
     });
-    catat("warna aksen berubah ke indigo-violet",
-        /124, 108, 245|7c6cf5/i.test(tampilan.warnaAksenKartu), tampilan.warnaAksenKartu);
+    // Palet yang benar adalah cyan NexShop (34, 211, 238) — warna brand
+    // yang sudah dipakai di seluruh situs. Ungu sudah dibuang seluruhnya.
+    catat("warna aksen memakai cyan NexShop (bukan ungu)",
+        /34, 211, 238/i.test(tampilan.warnaAksenKartu), tampilan.warnaAksenKartu);
     catat("label memakai huruf kapital kecil + jarak huruf",
         tampilan.labelKapital === "uppercase" && tampilan.labelSpasi !== "normal",
         `${tampilan.labelKapital}, jarak ${tampilan.labelSpasi}`);
