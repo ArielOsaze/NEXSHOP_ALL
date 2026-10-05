@@ -136,16 +136,27 @@
     }
 
     /* ── Topbar: ringkas, judul tidak terpotong ── */
+    /* PENTING: topbar punya TIGA anak, bukan dua:
+         1. pembungkus judul   2. .tv-portal-topbar-actions
+         3. .tv-top-widgets-grid  <- kartu dashboard, ada DI DALAM topbar
+       Dengan tiga kolom, anak ketiga jatuh ke kolom ketiga yang lebarnya
+       0px — kartu dashboard dan tombol aksi jadi tidak terlihat.
+       Jadi: DUA kolom saja, dan grid widget dilebarkan penuh di baris
+       kedua lewat `grid-column: 1 / -1`. */
     .rs-portal-page .tv-portal-topbar {
         position: sticky;
         top: 0;
         z-index: 40;
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
         gap: 12px;
         padding: 12px 14px;
         min-height: 64px;
+    }
+
+    .rs-portal-page .tv-portal-topbar > .tv-top-widgets-grid {
+        grid-column: 1 / -1;
     }
 
     /* Baris judul: mengecil dengan benar, tidak mendorong tombol keluar */
@@ -433,16 +444,23 @@
     .rs-portal-page .tv-sidebar-toggle { display: none; }
 
     /* ── Topbar: judul kiri, aksi kanan ── */
+    /* Sama seperti mobile: pakai grid dua kolom, dan grid widget
+       (anak ketiga) melebar penuh di baris kedua. Flex akan menaruh
+       ketiganya dalam SATU baris — itu yang membuat tombol aksi terjepit. */
     .rs-portal-page .tv-portal-topbar {
         position: sticky;
         top: 0;
         z-index: 30;
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
-        justify-content: space-between;
-        gap: 20px;
+        gap: 16px 20px;
         padding: 14px 24px;
         min-height: 68px;
+    }
+
+    .rs-portal-page .tv-portal-topbar > .tv-top-widgets-grid {
+        grid-column: 1 / -1;
     }
 
     .rs-portal-page .tv-portal-title-row {
@@ -812,11 +830,9 @@
     }
 
     .rs-portal-page .tv-portal-topbar-actions {
-        /* JANGAN beri min-width:0 di sini. Wadah aksi harus selebar isinya;
-           min-width:0 membuatnya boleh mengecil sampai 0px sehingga tombol
-           44px di dalamnya meluber keluar topbar. Yang boleh mengecil hanya
-           kolom judul di sebelahnya. */
-        min-width: max-content;
+        /* Kolomnya sudah `auto`, jadi wadah ini selebar isinya.
+           Jangan beri min-width:0 — itu membuatnya boleh mengecil sampai 0
+           sehingga tombol 44px di dalamnya meluber keluar layar. */
         flex-shrink: 0;
     }
 
