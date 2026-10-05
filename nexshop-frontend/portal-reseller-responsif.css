@@ -773,3 +773,102 @@
         flex-shrink: 0;
     }
 }
+
+/* ============================================================================
+   57. TOPBAR PONSEL: MELUBER KE KANAN (gulir horizontal)
+   ============================================================================
+   Terdeteksi dari uji lintas ukuran: dokumen 486px padahal layar 390px.
+   Penyebabnya topbar — judul, status, dan tombol keluar tidak muat dalam
+   satu baris, dan flex tidak mengizinkan judulnya mengecil.
+
+   Perbaikan: kolom judul diberi min-width:0 supaya boleh mengecil, dan
+   aksi topbar tidak boleh menyusut.
+   ============================================================================ */
+@media (max-width: 1023.98px) {
+    .rs-portal-page .tv-portal-topbar {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    /* min-width:0 WAJIB: tanpa ini flex tidak mengizinkan judul mengecil,
+       jadi topbar meluber dan seluruh halaman bisa digulir ke samping. */
+    .rs-portal-page .tv-portal-topbar > * {
+        min-width: 0;
+    }
+
+    .rs-portal-page .tv-portal-title-row {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .rs-portal-page .tv-portal-topbar-actions {
+        min-width: 0;
+        flex-shrink: 0;
+    }
+
+    /* Status: hanya titiknya, teks disembunyikan supaya tidak meluber */
+    .rs-portal-page .tv-topbar-status {
+        max-width: 44px;
+        overflow: hidden;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .rs-portal-page .tv-topbar-status > *:not(.tv-topbar-status-dot):not(svg) {
+        display: none;
+    }
+}
+
+/* ============================================================================
+   58. BANNER STATUS VERIFIKASI: MELUBER DI PONSEL
+   ============================================================================
+   Banner ini memakai data-csp-style yang memaksa display:none, lalu
+   dinetralkan di bagian 54. Ternyata lebarnya juga meluber (kanan 486px
+   pada layar 390px). Diperbaiki: boleh mengecil, teksnya membungkus.
+   ============================================================================ */
+@media (max-width: 1023.98px) {
+    .rs-portal-page #tvPendingBanner {
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .rs-portal-page #tvPendingBanner > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .rs-portal-page .tv-pending-text {
+        min-width: 0;
+        flex: 1 1 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .rs-portal-page .tv-pending-text strong {
+        display: block;
+        white-space: normal;
+    }
+}
+
+/* ============================================================================
+   59. WADAH STATUS DI ATAS DASHBOARD
+   ============================================================================
+   #topWidgetStatusChip (kanan 486px) juga meluber. Sama: boleh mengecil
+   dan teksnya membungkus, bukan memaksa lebar.
+   ============================================================================ */
+@media (max-width: 1023.98px) {
+    .rs-portal-page #topWidgetStatusChip {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .rs-portal-page #topWidgetStatusChip .tv-badge-status {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: left;
+    }
+}
