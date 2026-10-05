@@ -1025,3 +1025,42 @@
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   24. SPAN DI DALAM TOMBOL CYAN -- TIDAK MEWARISI WARNA INDUK
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: tombol #btnLoginSubmit sendiri BENAR --
+       color = rgb(255, 255, 255)  bg = rgb(8, 145, 178)  (putih di cyan)
+
+   TAPI <span> di dalamnya masih abu:
+       color = rgb(184, 184, 184)  -> kontras 1.86:1  GAGAL
+
+   Span tidak mewarisi warna tombol karena ada aturan lain
+   (#sectionAuth span { color: #B8B8B8 }) yang lebih spesifik.
+
+   Perbaikan: paksa span di dalam tombol berlatar cyan supaya putih.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"] span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"] *,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Tombol "Masuk ke Konsol Distributor" -- pastikan latar cyan penuh */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary {
+    background-color: #0891B2 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    min-height: 46px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
