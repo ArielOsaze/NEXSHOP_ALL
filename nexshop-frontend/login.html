@@ -9,14 +9,14 @@
          selalu != "/login", sehingga halaman memuat ulang tanpa henti dan
          widget verifikasi keamanan tidak pernah muncul. -->
     <link rel="canonical" href="https://nexshop.cloud/login">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-42">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-44">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-    <script src="theme-init.js?v=20261005-ui-42"></script>
-    <script defer src="/clean-url.js?v=20261005-ui-42"></script>
-    <script defer src="/cookie-consent.js?v=20261005-ui-42"></script>
-    <link rel="stylesheet" href="style.css?v=20261005-ui-42">
-<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-42">
-<script defer src="/csp-legacy-handlers.js?v=20261005-ui-42"></script>
+    <script src="theme-init.js?v=20261005-ui-44"></script>
+    <script defer src="/clean-url.js?v=20261005-ui-44"></script>
+    <script defer src="/cookie-consent.js?v=20261005-ui-44"></script>
+    <link rel="stylesheet" href="style.css?v=20261005-ui-44">
+<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-44">
+<script defer src="/csp-legacy-handlers.js?v=20261005-ui-44"></script>
 </head>
 <body class="public-login-page">
 
@@ -36,9 +36,14 @@
             <input type="email" id="email" required autocomplete="email" placeholder="kamu@email.com">
         </label>
 
-        <label for="password">Password
-            <input type="password" id="password" required autocomplete="current-password" placeholder="Masukkan password">
-        </label>
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+            <input type="password" id="password" required autocomplete="current-password" placeholder="Masukkan password" aria-describedby="pwStatus">
+            <button type="button" class="pw-lihat" id="sakelarPasswordLogin" aria-pressed="false" aria-controls="password" aria-label="Tampilkan password">
+                <span class="pw-lihat__teks">Tampilkan</span>
+            </button>
+        </div>
+        <p class="pr-sr-only" role="status" aria-live="polite" id="pwStatus"></p>
 
         <p id="loginStatus" class="public-login-status" role="status" aria-live="polite"></p>
         <div class="auth-turnstile" id="publicLoginTurnstile" hidden></div>
@@ -53,8 +58,47 @@
         <p class="public-login-help">Belum punya akun? <a href="/#top">Daftar dari menu akun di beranda</a>.</p>
 </main>
 
-<script src="/auth-security.js?v=20261005-ui-42"></script>
-<script src="public-login.js?v=20261005-ui-42"></script>
+<script src="/auth-security.js?v=20261005-ui-44"></script>
+<script src="public-login.js?v=20261005-ui-44"></script>
+
+<script>
+/* Tombol Tampilkan/Sembunyikan password.
+   Mengikuti panduan GOV.UK dan WCAG 4.1.2/4.1.3:
+     - tombol sungguhan, teks menyebut TINDAKAN berikutnya
+     - aria-pressed menyatakan keadaan
+     - perubahan diumumkan lewat wilayah status (TANPA menyebut isinya)
+     - fokus kembali ke kolom supaya bisa lanjut mengetik
+     - password dikembalikan tersembunyi saat formulir dikirim
+   Ikon mata sengaja tidak dipakai: ambigu dan tidak terbaca pembaca layar. */
+(function () {
+    "use strict";
+    var tombol = document.getElementById("sakelarPasswordLogin");
+    var kolom = document.getElementById("password");
+    var status = document.getElementById("pwStatus");
+    if (!tombol || !kolom) return;
+    var teks = tombol.querySelector(".pw-lihat__teks");
+
+    function terapkan(terlihat) {
+        kolom.type = terlihat ? "text" : "password";
+        tombol.setAttribute("aria-pressed", terlihat ? "true" : "false");
+        if (teks) teks.textContent = terlihat ? "Sembunyikan" : "Tampilkan";
+        tombol.setAttribute("aria-label", terlihat ? "Sembunyikan password" : "Tampilkan password");
+        if (status) {
+            status.textContent = terlihat
+                ? "Password sekarang terlihat di layar."
+                : "Password kembali tersembunyi.";
+        }
+    }
+
+    tombol.addEventListener("click", function () {
+        terapkan(kolom.type === "password");
+        kolom.focus();
+    });
+
+    var form = kolom.closest("form");
+    if (form) form.addEventListener("submit", function () { terapkan(false); });
+})();
+</script>
 
 </body>
 </html>

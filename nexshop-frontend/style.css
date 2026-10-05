@@ -10918,3 +10918,80 @@ html:not(.dark) .home-glass-badge {
     .home-product-progress-card { padding: .9rem 1rem; border-radius: 14px; }
     .home-product-loadmore-btn { width: 100%; }
 }
+
+/* ============================================================================
+   TOMBOL TAMPILKAN/SEMBUNYIKAN PASSWORD
+   ============================================================================
+   Mengikuti pola yang dipakai bank dan marketplace: tombol menempel DI DALAM
+   kolom isian, sisi kanan — jangkauan jempol dekat, tidak memakan ruang
+   tambahan di luar kolom.
+
+   Teks dipakai, bukan ikon mata: ikon ambigu dan tidak terbaca pembaca
+   layar. Teksnya menyebut TINDAKAN berikutnya ("Tampilkan" / "Sembunyikan"),
+   bukan keadaan sekarang.
+   ============================================================================ */
+.pw-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.pw-wrap > input {
+    width: 100%;
+    padding-right: 104px;
+}
+
+.pw-lihat {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    height: 34px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #38bdf8;
+    font: 700 0.78rem/1 Inter, "Plus Jakarta Sans", system-ui, sans-serif;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+}
+
+.pw-lihat:hover {
+    background: rgba(56, 189, 248, 0.12);
+}
+
+/* Keadaan terlihat: diberi latar, bukan hanya ganti warna teks — perubahan
+   warna saja mudah terlewat di layar ponsel. */
+.pw-lihat[aria-pressed="true"] {
+    background: rgba(56, 189, 248, 0.16);
+}
+
+.pw-lihat:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+    .pw-lihat { min-width: 92px; height: 38px; right: 4px; }
+    .pw-wrap > input { padding-right: 110px; }
+}
+
+/* Teks hanya untuk pembaca layar */
+.pr-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
