@@ -1,0 +1,1184 @@
+{
+  "dashboard-dark": [
+    [
+      1.16,
+      14,
+      "text-muted text-center py-3 sm",
+      "Belum ada aktivitas."
+    ],
+    [
+      2.41,
+      14,
+      "btn btn-danger w-100 mt-5",
+      "Logout"
+    ],
+    [
+      2.9,
+      12,
+      "btn btn-primary btn-sm",
+      "Refresh"
+    ],
+    [
+      3.17,
+      10,
+      "badge bg-primary px-1 py-0 mt-",
+      "Admin"
+    ],
+    [
+      3.4,
+      11,
+      "badge bg-primary",
+      "Gemini AI"
+    ],
+    [
+      3.46,
+      11,
+      "badge bg-success",
+      "Warning"
+    ],
+    [
+      3.74,
+      10,
+      "cmd-k-badge",
+      "Ctrl + K"
+    ]
+  ],
+  "dashboard-light": [
+    [
+      1.0,
+      20,
+      "accent",
+      "Shop"
+    ],
+    [
+      1.11,
+      14,
+      "text-muted text-center py-3 sm",
+      "Belum ada aktivitas."
+    ],
+    [
+      1.21,
+      14,
+      "",
+      "Dashboard"
+    ],
+    [
+      1.6,
+      14,
+      "nav-link",
+      "Kode Promo"
+    ],
+    [
+      1.61,
+      14,
+      "nav-link",
+      "Produk Toko"
+    ],
+    [
+      1.67,
+      14,
+      "nav-link",
+      "Music Player"
+    ],
+    [
+      1.88,
+      14,
+      "nav-link",
+      "Promo & Banner"
+    ],
+    [
+      1.91,
+      14,
+      "nav-link",
+      "NexShop News"
+    ],
+    [
+      1.96,
+      14,
+      "btn btn-danger w-100 mt-5",
+      "Logout"
+    ],
+    [
+      1.96,
+      14,
+      "nav-link",
+      "AI Management"
+    ],
+    [
+      2.18,
+      14,
+      "nav-link",
+      "Rating & Testimoni"
+    ],
+    [
+      2.31,
+      14,
+      "nav-link",
+      "Promo Marketplace"
+    ],
+    [
+      2.64,
+      14,
+      "small text-muted",
+      "Klik \"Generate Insight\" untu"
+    ],
+    [
+      3.0,
+      10,
+      "badge bg-primary px-1 py-0 mt-",
+      "Admin"
+    ],
+    [
+      3.16,
+      10,
+      "cmd-k-badge",
+      "Ctrl + K"
+    ],
+    [
+      3.21,
+      12,
+      "btn btn-outline-secondary btn-",
+      "Buat Slide"
+    ],
+    [
+      3.25,
+      11,
+      "badge bg-primary",
+      "Gemini AI"
+    ],
+    [
+      3.36,
+      11,
+      "badge bg-success",
+      "Warning"
+    ],
+    [
+      3.44,
+      12,
+      "btn btn-outline-secondary btn-",
+      "Buat Kode Promo"
+    ],
+    [
+      3.46,
+      12,
+      "btn btn-outline-secondary btn-",
+      "Tambah Produk"
+    ],
+    [
+      3.52,
+      12,
+      "btn btn-outline-secondary btn-",
+      "Topup TokoVoucher"
+    ],
+    [
+      3.58,
+      12,
+      "btn btn-primary btn-sm",
+      "Refresh"
+    ],
+    [
+      3.68,
+      11,
+      "",
+      "Total Nilai"
+    ],
+    [
+      3.7,
+      12,
+      "btn btn-outline-primary btn-sm",
+      "Generate Insight"
+    ]
+  ],
+  "products-dark": [
+    [
+      1.41,
+      12,
+      "",
+      "No."
+    ],
+    [
+      1.51,
+      12,
+      "",
+      "Nama"
+    ],
+    [
+      1.74,
+      12,
+      "",
+      "Aksi"
+    ],
+    [
+      1.82,
+      14,
+      "",
+      "Akun"
+    ],
+    [
+      2.27,
+      14,
+      "nav-link",
+      "Kode Promo"
+    ],
+    [
+      2.29,
+      14,
+      "btn btn-success text-nowrap",
+      "Tambah Produk"
+    ],
+    [
+      2.41,
+      12,
+      "",
+      "Harga"
+    ],
+    [
+      2.41,
+      14,
+      "btn btn-danger w-100 mt-5",
+      "Logout"
+    ],
+    [
+      2.87,
+      12,
+      "btn btn-primary btn-sm",
+      "Refresh"
+    ],
+    [
+      3.06,
+      12,
+      "",
+      "Status"
+    ],
+    [
+      3.17,
+      10,
+      "badge bg-primary px-1 py-0 mt-",
+      "Admin"
+    ],
+    [
+      3.21,
+      14,
+      "nav-link",
+      "Promo & Banner"
+    ],
+    [
+      3.22,
+      14,
+      "",
+      "Rp 25.000"
+    ],
+    [
+      3.29,
+      12,
+      "",
+      "Badge"
+    ],
+    [
+      3.58,
+      12,
+      "",
+      "Kategori"
+    ],
+    [
+      3.74,
+      10,
+      "cmd-k-badge",
+      "Ctrl + K"
+    ],
+    [
+      3.78,
+      14,
+      "nav-link",
+      "Rating & Testimoni"
+    ],
+    [
+      3.8,
+      12,
+      "",
+      "Gambar"
+    ],
+    [
+      4.1,
+      14,
+      "nav-link",
+      "Promo Marketplace"
+    ]
+  ],
+  "products-light": [
+    [
+      1.0,
+      20,
+      "accent",
+      "Shop"
+    ],
+    [
+      1.11,
+      14,
+      "nav-link active",
+      "Produk Toko"
+    ],
+    [
+      1.22,
+      12,
+      "",
+      "No."
+    ],
+    [
+      1.28,
+      12,
+      "",
+      "Nama"
+    ],
+    [
+      1.38,
+      12,
+      "",
+      "Aksi"
+    ],
+    [
+      1.43,
+      14,
+      "",
+      "Akun"
+    ],
+    [
+      1.6,
+      14,
+      "nav-link",
+      "Kode Promo"
+    ],
+    [
+      1.67,
+      12,
+      "",
+      "Harga"
+    ],
+    [
+      1.67,
+      14,
+      "nav-link",
+      "Music Player"
+    ],
+    [
+      1.91,
+      14,
+      "nav-link",
+      "NexShop News"
+    ],
+    [
+      1.93,
+      14,
+      "",
+      "Rp 25.000"
+    ],
+    [
+      1.95,
+      12,
+      "",
+      "Status"
+    ],
+    [
+      1.96,
+      14,
+      "btn btn-danger w-100 mt-5",
+      "Logout"
+    ],
+    [
+      1.96,
+      14,
+      "nav-link",
+      "AI Management"
+    ],
+    [
+      1.96,
+      14,
+      "nav-link",
+      "Promo & Banner"
+    ],
+    [
+      2.07,
+      12,
+      "",
+      "Badge"
+    ],
+    [
+      2.18,
+      14,
+      "nav-link",
+      "Rating & Testimoni"
+    ],
+    [
+      2.19,
+      12,
+      "",
+      "Kategori"
+    ],
+    [
+      2.3,
+      12,
+      "",
+      "Gambar"
+    ],
+    [
+      2.31,
+      14,
+      "nav-link",
+      "Promo Marketplace"
+    ],
+    [
+      2.47,
+      14,
+      "btn btn-success text-nowrap",
+      "Tambah Produk"
+    ],
+    [
+      2.96,
+      12,
+      "text-muted small",
+      "#p1 · urutan: -"
+    ],
+    [
+      3.0,
+      10,
+      "badge bg-primary px-1 py-0 mt-",
+      "Admin"
+    ],
+    [
+      3.16,
+      10,
+      "cmd-k-badge",
+      "Ctrl + K"
+    ],
+    [
+      3.62,
+      12,
+      "btn btn-primary btn-sm",
+      "Refresh"
+    ]
+  ],
+  "aimgmt-dark": [
+    [
+      1.47,
+      12,
+      "",
+      "Judul"
+    ],
+    [
+      1.64,
+      12,
+      "text-end",
+      "Aksi"
+    ],
+    [
+      1.73,
+      14,
+      "text-center text-muted py-3",
+      "Tidak ada aktivitas log perm"
+    ],
+    [
+      1.93,
+      12,
+      "btn btn-primary btn-sm fw-semi",
+      "Test Connection"
+    ],
+    [
+      1.93,
+      12,
+      "btn btn-primary btn-sm fw-semi",
+      "Test Connection"
+    ],
+    [
+      1.93,
+      12,
+      "btn btn-primary btn-sm fw-semi",
+      "Test Connection"
+    ],
+    [
+      2.27,
+      14,
+      "nav-link",
+      "Kode Promo"
+    ],
+    [
+      2.31,
+      14,
+      "nav-link",
+      "Produk Toko"
+    ],
+    [
+      2.41,
+      14,
+      "btn btn-danger w-100 mt-5",
+      "Logout"
+    ],
+    [
+      2.74,
+      11,
+      "text-muted d-block",
+      "Model AI Aktif"
+    ],
+    [
+      2.76,
+      14,
+      "nav-link",
+      "Music Player"
+    ],
+    [
+      2.8,
+      11,
+      "text-muted d-block",
+      "Model AI Aktif"
+    ],
+    [
+      2.81,
+      11,
+      "text-muted d-block",
+      "Model AI Aktif"
+    ],
+    [
+      2.98,
+      14,
+      "nav-link",
+      "Promo & Banner"
+    ],
+    [
+      3.02,
+      12,
+      "",
+      "Status"
+    ],
+    [
+      3.06,
+      11,
+      "text-muted d-block",
+      "Masked API Key"
+    ],
+    [
+      3.06,
+      14,
+      "btn btn-primary fw-semibold",
+      "Test Seluruh AI Provider"
+    ],
+    [
+      3.07,
+      12,
+      "",
+      "Latency"
+    ],
+    [
+      3.1,
+      11,
+      "text-muted d-block",
+      "Masked API Key"
+    ],
+    [
+      3.1,
+      12,
+      "",
+      "Waktu"
+    ],
+    [
+      3.1,
+      14,
+      "nav-link",
+      "NexShop News"
+    ],
+    [
+      3.12,
+      11,
+      "text-muted d-block",
+      "Masked API Key"
+    ],
+    [
+      3.17,
+      10,
+      "badge bg-primary px-1 py-0 mt-",
+      "Admin"
+    ],
+    [
+      3.24,
+      16,
+      "badge bg-primary px-3 py-2 fs-",
+      "Google Gemini"
+    ],
+    [
+      3.29,
+      12,
+      "",
+      "HTTP Status"
+    ],
+    [
+      3.29,
+      12,
+      "",
+      "Model"
+    ],
+    [
+      3.3,
+      12,
+      "btn btn-sm btn-primary",
+      "Tambah Knowledge"
+    ],
+    [
+      3.34,
+      12,
+      "",
+      "Kata Kunci"
+    ],
+    [
+      3.48,
+      11,
+      "badge bg-danger",
+      "Nonaktif"
+    ],
+    [
+      3.52,
+      11,
+      "badge bg-success",
+      "Aktif"
+    ],
+    [
+      3.52,
+      11,
+      "badge bg-success",
+      "Aktif"
+    ],
+    [
+      3.6,
+      12,
+      "",
+      "Status"
+    ],
+    [
+      3.72,
+      12,
+      "",
+      "Provider"
+    ],
+    [
+      3.74,
+      10,
+      "cmd-k-badge",
+      "Ctrl + K"
+    ],
+    [
+      3.78,
+      14,
+      "nav-link",
+      "Rating & Testimoni"
+    ],
+    [
+      3.8,
+      12,
+      "",
+      "Pesan User"
+    ],
+    [
+      3.98,
+      12,
+      "btn btn-sm btn-outline-primary",
+      "Edit"
+    ],
+    [
+      3.98,
+      12,
+      "btn btn-sm btn-outline-primary",
+      "Edit"
+    ],
+    [
+      3.98,
+      12,
+      "btn btn-sm btn-outline-primary",
+      "Edit"
+    ],
+    [
+      4.1,
+      14,
+      "nav-link",
+      "Promo Marketplace"
+    ],
+    [
+      4.16,
+      12,
+      "",
+      "Keterangan / Token"
+    ],
+    [
+      4.47,
+      12,
+      "",
+      "Kategori"
+    ],
+    [
+      4.47,
+      12,
+      "btn btn-sm btn-outline-danger",
+      "Hapus"
+    ],
+    [
+      4.47,
+      12,
+      "btn btn-sm btn-outline-danger",
+      "Hapus"
+    ],
+    [
+      4.47,
+      12,
+      "btn btn-sm btn-outline-danger",
+      "Hapus"
+    ]
+  ],
+  "aimgmt-light": [
+    [
+      1.05,
+      14,
+      "text-light",
+      "1. Google Gemini ➔ 2. Groq A"
+    ],
+    [
+      1.13,
+      14,
+      "nav-link active",
+      "AI Management"
+    ],
+    [
+      1.33,
+      12,
+      "",
+      "Judul"
+    ],
+    [
+      1.42,
+      12,
+      "text-end",
+      "Aksi"
+    ],
+    [
+      1.45,
+      14,
+      "text-center text-muted py-3",
+      "Tidak ada aktivitas log perm"
+    ],
+    [
+      1.6,
+      14,
+      "nav-link",
+      "Kode Promo"
+    ],
+    [
+      1.61,
+      14,
+      "nav-link",
+      "Produk Toko"
+    ],
+    [
+      1.77,
+      14,
+      "nav-link",
+      "Music Player"
+    ],
+    [
+      1.8,
+      11,
+      "text-muted d-block",
+      "Model AI Aktif"
+    ],
+    [
+      1.8,
+      11,
+      "text-muted d-block",
+      "Model AI Aktif"
+    ],
+    [
+      1.81,
+      11,
+      "text-muted d-block",
+      "Model AI Aktif"
+    ],
+    [
+      1.88,
+      12,
+      "btn btn-primary btn-sm fw-semi",
+      "Test Connection"
+    ],
+    [
+      1.88,
+      12,
+      "btn btn-primary btn-sm fw-semi",
+      "Test Connection"
+    ],
+    [
+      1.88,
+      14,
+      "nav-link",
+      "Promo & Banner"
+    ],
+    [
+      1.89,
+      12,
+      "btn btn-primary btn-sm fw-semi",
+      "Test Connection"
+    ],
+    [
+      1.92,
+      11,
+      "text-muted d-block",
+      "Masked API Key"
+    ],
+    [
+      1.92,
+      11,
+      "text-muted d-block",
+      "Masked API Key"
+    ],
+    [
+      1.92,
+      11,
+      "text-muted d-block",
+      "Masked API Key"
+    ],
+    [
+      1.92,
+      14,
+      "nav-link",
+      "NexShop News"
+    ],
+    [
+      1.93,
+      12,
+      "",
+      "Status"
+    ],
+    [
+      1.96,
+      12,
+      "",
+      "Latency"
+    ],
+    [
+      1.96,
+      14,
+      "btn btn-danger w-100 mt-5",
+      "Logout"
+    ],
+    [
+      1.97,
+      12,
+      "",
+      "Waktu"
+    ],
+    [
+      2.05,
+      12,
+      "",
+      "HTTP Status"
+    ],
+    [
+      2.06,
+      12,
+      "",
+      "Model"
+    ],
+    [
+      2.18,
+      14,
+      "nav-link",
+      "Rating & Testimoni"
+    ],
+    [
+      2.23,
+      12,
+      "",
+      "Kata Kunci"
+    ],
+    [
+      2.26,
+      12,
+      "",
+      "Provider"
+    ],
+    [
+      2.3,
+      12,
+      "",
+      "Pesan User"
+    ],
+    [
+      2.31,
+      14,
+      "nav-link",
+      "Promo Marketplace"
+    ],
+    [
+      2.37,
+      12,
+      "",
+      "Status"
+    ],
+    [
+      2.46,
+      12,
+      "",
+      "Keterangan / Token"
+    ],
+    [
+      2.75,
+      14,
+      "text-muted mb-0",
+      "Kelola konfigurasi NexBot AI"
+    ],
+    [
+      2.79,
+      12,
+      "btn btn-sm btn-outline-primary",
+      "Edit"
+    ],
+    [
+      2.79,
+      12,
+      "btn btn-sm btn-outline-primary",
+      "Edit"
+    ],
+    [
+      2.79,
+      12,
+      "btn btn-sm btn-outline-primary",
+      "Edit"
+    ],
+    [
+      2.86,
+      12,
+      "",
+      "Kategori"
+    ],
+    [
+      2.97,
+      12,
+      "btn btn-sm btn-outline-danger",
+      "Hapus"
+    ],
+    [
+      2.97,
+      12,
+      "btn btn-sm btn-outline-danger",
+      "Hapus"
+    ],
+    [
+      2.97,
+      12,
+      "btn btn-sm btn-outline-danger",
+      "Hapus"
+    ],
+    [
+      2.99,
+      12,
+      "",
+      "Prioritas"
+    ],
+    [
+      3.0,
+      10,
+      "badge bg-primary px-1 py-0 mt-",
+      "Admin"
+    ],
+    [
+      3.07,
+      11,
+      "text-muted d-block",
+      "Latency"
+    ],
+    [
+      3.08,
+      16,
+      "badge bg-primary px-3 py-2 fs-",
+      "Google Gemini"
+    ],
+    [
+      3.12,
+      11,
+      "text-muted d-block",
+      "Latency"
+    ],
+    [
+      3.16,
+      10,
+      "cmd-k-badge",
+      "Ctrl + K"
+    ],
+    [
+      3.16,
+      11,
+      "text-muted d-block",
+      "Latency"
+    ],
+    [
+      3.24,
+      11,
+      "badge bg-info text-dark",
+      "P-3"
+    ],
+    [
+      3.24,
+      14,
+      "btn btn-primary fw-semibold",
+      "Test Seluruh AI Provider"
+    ],
+    [
+      3.35,
+      12,
+      "text-muted small",
+      "Pilih game, masukkan ID, lal"
+    ],
+    [
+      3.37,
+      12,
+      "btn btn-outline-light btn-sm",
+      "Kelola Key & Model"
+    ],
+    [
+      3.39,
+      11,
+      "badge bg-danger",
+      "Nonaktif"
+    ],
+    [
+      3.4,
+      11,
+      "badge bg-success",
+      "Aktif"
+    ],
+    [
+      3.4,
+      11,
+      "badge bg-success",
+      "Aktif"
+    ],
+    [
+      3.41,
+      12,
+      "btn btn-outline-light btn-sm",
+      "Kelola Key & Model"
+    ],
+    [
+      3.41,
+      12,
+      "btn btn-sm btn-outline-seconda",
+      "Auto-Generate FAQ"
+    ],
+    [
+      3.42,
+      12,
+      "btn btn-outline-light btn-sm",
+      "Kelola Key & Model"
+    ],
+    [
+      3.44,
+      11,
+      "text-muted d-block",
+      "Total Req"
+    ],
+    [
+      3.49,
+      12,
+      "btn btn-sm btn-primary",
+      "Tambah Knowledge"
+    ],
+    [
+      3.5,
+      11,
+      "badge bg-info text-dark",
+      "P-2"
+    ],
+    [
+      3.52,
+      12,
+      "text-muted small",
+      "Senin sampai Sabtu, 08.00-21"
+    ],
+    [
+      3.55,
+      11,
+      "text-muted d-block",
+      "Success %"
+    ],
+    [
+      3.6,
+      11,
+      "text-muted d-block",
+      "Total Req"
+    ],
+    [
+      3.64,
+      12,
+      "btn btn-sm btn-outline-seconda",
+      "Auto-Generate Knowledge"
+    ],
+    [
+      3.73,
+      11,
+      "text-muted d-block",
+      "Success %"
+    ],
+    [
+      3.74,
+      11,
+      "text-muted d-block",
+      "Success %"
+    ],
+    [
+      3.78,
+      11,
+      "text-muted d-block",
+      "Total Req"
+    ],
+    [
+      3.96,
+      14,
+      "small text-muted",
+      "Priority Chain: 1. Google Ge"
+    ],
+    [
+      4.07,
+      12,
+      "text-muted small",
+      "Dana dikembalikan bila pesan"
+    ],
+    [
+      4.15,
+      12,
+      "small text-muted d-block",
+      "Active Primary Provider:"
+    ],
+    [
+      4.22,
+      11,
+      "badge bg-secondary px-2 py-1",
+      "Checking..."
+    ],
+    [
+      4.27,
+      11,
+      "badge bg-secondary px-2 py-1",
+      "Checking..."
+    ],
+    [
+      4.32,
+      11,
+      "badge bg-secondary px-2 py-1",
+      "Checking..."
+    ],
+    [
+      4.46,
+      12,
+      "",
+      "Sukses Terakhir:"
+    ],
+    [
+      4.49,
+      12,
+      "",
+      "Gagal Terakhir:"
+    ]
+  ]
+}

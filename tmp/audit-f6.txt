@@ -1,0 +1,110 @@
+
+╔══════════════════════════════════════════════════════════════════╗
+║  1. IKON — 82   ikon diperiksa                              ║
+╚══════════════════════════════════════════════════════════════════╝
+  Ukuran berbeda: 1
+        18px  x 82   contoh: .-
+  viewBox tidak '0 0 24 24': 0
+  stroke-width: 1.8px x82
+  ikon TIDAK sejajar dengan teksnya (>1.5px): 0
+
+╔══════════════════════════════════════════════════════════════════╗
+║  2. SUDUT — 252  elemen ber-radius                          ║
+╚══════════════════════════════════════════════════════════════════╝
+    7px        x 100   <- DI LUAR TOKEN
+    10px       x  96   <- DI LUAR TOKEN
+    999px      x  34
+    14px       x  16   <- DI LUAR TOKEN
+    8px        x   2
+    12px       x   2
+    6px        x   2   <- DI LUAR TOKEN
+      7px pada: <span>.channel-ikon, <span>.channel-ikon, <span>.channel-ikon
+      10px pada: <span>.tv-auth-trust-icon, <span>.tv-auth-trust-icon, <span>.tv-auth-trust-icon
+      14px pada: <div>.tv-guest-auth-wrap tv-auth-car, <form>.-, <div>.tv-guest-auth-wrap tv-auth-car
+      6px pada: <span>.tv-badge-status, <span>.tv-badge-status
+
+╔══════════════════════════════════════════════════════════════════╗
+║  3. JARAK — 120  wadah ber-gap                            ║
+╚══════════════════════════════════════════════════════════════════╝
+    8px        x  56
+    16px       x  14
+    6px        x  10
+    4px        x  10
+    10px       x   8
+    12px       x   7
+    24px       x   5
+    21.6px     x   4
+    57.6px     x   2   <- di luar skala
+    18px       x   2
+    14px       x   2
+
+╔══════════════════════════════════════════════════════════════════╗
+║  4. WARNA — 2473 pemakaian warna                         ║
+╚══════════════════════════════════════════════════════════════════╝
+    rgb(15, 23, 42)           #0f172a   x 626  ink
+    rgb(51, 65, 85)           #334155   x 544  ink-2
+    rgb(14, 116, 144)         #0e7490   x 372  accent-strong
+    rgb(100, 116, 139)        #64748b   x 190  muted
+    rgb(255, 255, 255)        #ffffff   x 166  surface
+    rgb(203, 213, 225)        #cbd5e1   x  90  line-2
+    rgb(148, 163, 184)        #94a3b8   x  84  line-strong
+    rgb(224, 247, 253)        #e0f7fd   x  76  accent-soft
+    rgb(8, 145, 178)          #0891b2   x  64  accent
+    rgb(124, 138, 160)        #7c8aa0   x  60  faint
+    rgb(241, 245, 249)        #f1f5f9   x  53  surface-3
+    rgb(165, 232, 245)        #a5e8f5   x  46  accent-line
+    rgb(220, 38, 38)          #dc2626   x  36  danger
+    rgb(217, 119, 6)          #d97706   x  16  warn
+    rgb(180, 83, 9)           #b45309   x  14  warn-teks
+    rgb(248, 250, 252)        #f8fafc   x  10  surface-2
+    rgba(9, 14, 26, 0.85)     #090e1a   x   8  ink-lama (tidak dipakai di portal)
+    rgb(236, 254, 255)        #ecfeff   x   6  surface-accent
+    rgba(255, 255, 255, 0.08) #ffffff   x   4  surface
+    rgb(254, 243, 199)        #fef3c7   x   4  warn-soft
+    rgba(255, 255, 255, 0.03) #ffffff   x   2  surface
+    rgb(252, 211, 77)         #fcd34d   x   2  warn-line
+
+╔══════════════════════════════════════════════════════════════════╗
+║  5. FONT — 319  elemen teks                             ║
+╚══════════════════════════════════════════════════════════════════╝
+        24px  x   4
+      21.6px  x   2
+        21px  x   4   <- hanya 3% beda dari atasnya
+      17.6px  x   4
+        16px  x   6
+        15px  x 134   <- hanya 6% beda dari atasnya
+        14px  x  28   <- hanya 7% beda dari atasnya
+     13.76px  x   8   <- hanya 2% beda dari atasnya
+      13.5px  x   8   <- hanya 2% beda dari atasnya
+     13.44px  x   2   <- hanya 0% beda dari atasnya
+     13.28px  x   8   <- hanya 1% beda dari atasnya
+     13.12px  x  12   <- hanya 1% beda dari atasnya
+        13px  x  44   <- hanya 1% beda dari atasnya
+      12.8px  x  32   <- hanya 2% beda dari atasnya
+        12px  x   2   <- hanya 6% beda dari atasnya   <- DI BAWAH 12.8px
+        11px  x  21   <- hanya 8% beda dari atasnya   <- DI BAWAH 12.8px
+  Total elemen < 12.8px: 23
+
+╔══════════════════════════════════════════════════════════════════╗
+║  6. GARIS (border)                                               ║
+╚══════════════════════════════════════════════════════════════════╝
+    1px solid rgb(203, 213, 225)   x90
+    1px solid rgb(148, 163, 184)   x56
+    1px solid rgb(165, 232, 245)   x46
+    1px solid rgb(8, 145, 178)     x4
+    1px solid rgba(255, 255, 255, 0.08) x4
+    1px solid rgb(252, 211, 77)    x2
+
+╔══════════════════════════════════════════════════════════════════╗
+║  7. BAYANGAN (box-shadow)                                        ║
+╚══════════════════════════════════════════════════════════════════╝
+    x   8  rgba(15, 23, 42, 0.04) 0px 1px 2px 0px, rgba(15, 23,
+    x   4  rgba(8, 145, 178, 0.28) 0px 4px 14px 0px
+    x   2  rgba(8, 145, 178, 0.2) 0px 1px 2px 0px
+    x   2  rgba(8, 145, 178, 0.3) 0px 4px 16px 0px
+
+╔══════════════════════════════════════════════════════════════════╗
+║  RINGKASAN TEMUAN                                                ║
+╚══════════════════════════════════════════════════════════════════╝
+  1. radius di luar token: 7px, 10px, 14px, 6px
+  2. 23 elemen font < 12.8px

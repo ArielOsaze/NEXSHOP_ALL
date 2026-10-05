@@ -1,0 +1,878 @@
+{
+  "dashboard-dark": [
+    {
+      "cr": 2.23,
+      "need": 4.5,
+      "size": 13,
+      "cls": "fw-bold",
+      "text": "Ariel Admin",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(162,163,166)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 2.88,
+      "need": 4.5,
+      "size": 11,
+      "cls": "",
+      "text": "Produk Flash Sale",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(99,105,110)",
+      "tag": "SMALL"
+    },
+    {
+      "cr": 2.88,
+      "need": 4.5,
+      "size": 11,
+      "cls": "",
+      "text": "Total Sold",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(99,105,110)",
+      "tag": "SMALL"
+    },
+    {
+      "cr": 3.59,
+      "need": 4.5,
+      "size": 11,
+      "cls": "badge bg-success",
+      "text": "Warning",
+      "fg": "rgb(41, 148, 90)",
+      "bg": "rgb(23,50,42)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 12,
+      "cls": "d-none d-sm-inline",
+      "text": "Cari Pintas",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(92,88,92)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 10,
+      "cls": "badge bg-primary px-1 py-0 mt-1",
+      "text": "Admin",
+      "fg": "rgb(0, 144, 160)",
+      "bg": "rgb(15,49,56)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 11,
+      "cls": "badge bg-primary",
+      "text": "Gemini AI",
+      "fg": "rgb(0, 144, 160)",
+      "bg": "rgb(15,49,56)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.73,
+      "need": 4.5,
+      "size": 16,
+      "cls": "mb-0 fw-bold",
+      "text": "AI Sales Growth Advisor",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(109,126,138)",
+      "tag": "H6"
+    },
+    {
+      "cr": 4.19,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm",
+      "text": "Refresh",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(0,136,153)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.41,
+      "need": 4.5,
+      "size": 14,
+      "cls": "text-success",
+      "text": "0 ms",
+      "fg": "rgb(41, 148, 90)",
+      "bg": "rgb(19,30,31)",
+      "tag": "STRONG"
+    }
+  ],
+  "products-dark": [
+    {
+      "cr": 1.98,
+      "need": 4.5,
+      "size": 14,
+      "cls": "",
+      "text": "Produk Uji",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(173,174,169)",
+      "tag": "STRONG"
+    },
+    {
+      "cr": 2.23,
+      "need": 4.5,
+      "size": 13,
+      "cls": "fw-bold",
+      "text": "Ariel Admin",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(162,163,166)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 2.73,
+      "need": 4.5,
+      "size": 14,
+      "cls": "btn btn-success text-nowrap",
+      "text": "Tambah Produk",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(28,180,84)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 12,
+      "cls": "d-none d-sm-inline",
+      "text": "Cari Pintas",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(92,88,92)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 10,
+      "cls": "badge bg-primary px-1 py-0 mt-1",
+      "text": "Admin",
+      "fg": "rgb(0, 144, 160)",
+      "bg": "rgb(15,49,56)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 4.19,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm",
+      "text": "Refresh",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(0,136,153)",
+      "tag": "BUTTON"
+    }
+  ],
+  "aimgmt-dark": [
+    {
+      "cr": 1.01,
+      "need": 4.5,
+      "size": 14,
+      "cls": "font-monospace fw-bold fs-7",
+      "text": "Belum diisi",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(235,242,246)",
+      "tag": "CODE"
+    },
+    {
+      "cr": 1.02,
+      "need": 4.5,
+      "size": 14,
+      "cls": "font-monospace fw-bold fs-7",
+      "text": "Belum diisi",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(230,242,246)",
+      "tag": "CODE"
+    },
+    {
+      "cr": 1.1,
+      "need": 4.5,
+      "size": 14,
+      "cls": "font-monospace fw-bold fs-7",
+      "text": "Belum diisi",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(217,233,246)",
+      "tag": "CODE"
+    },
+    {
+      "cr": 1.66,
+      "need": 4.5,
+      "size": 16,
+      "cls": "mb-0 fw-bold",
+      "text": "Google Gemini",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(148,195,228)",
+      "tag": "H6"
+    },
+    {
+      "cr": 2.11,
+      "need": 4.5,
+      "size": 14,
+      "cls": "",
+      "text": "Cara top up",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(173,167,167)",
+      "tag": "STRONG"
+    },
+    {
+      "cr": 2.16,
+      "need": 4.5,
+      "size": 14,
+      "cls": "text-light",
+      "text": "1. Google Gemini ➔ 2. Groq A",
+      "fg": "rgb(248, 249, 250)",
+      "bg": "rgb(176,172,152)",
+      "tag": "STRONG"
+    },
+    {
+      "cr": 2.23,
+      "need": 4.5,
+      "size": 13,
+      "cls": "fw-bold",
+      "text": "Ariel Admin",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(162,163,166)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 2.99,
+      "need": 4.5,
+      "size": 14,
+      "cls": "",
+      "text": "Setiap 60 Detik",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(114,97,107)",
+      "tag": "STRONG"
+    },
+    {
+      "cr": 3.12,
+      "need": 4.5,
+      "size": 16,
+      "cls": "mb-0 fw-bold",
+      "text": "OpenRouter",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(131,137,143)",
+      "tag": "H6"
+    },
+    {
+      "cr": 3.26,
+      "need": 4.5,
+      "size": 16,
+      "cls": "mb-0 fw-bold",
+      "text": "Groq AI",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(124,135,143)",
+      "tag": "H6"
+    },
+    {
+      "cr": 3.27,
+      "need": 4.5,
+      "size": 14,
+      "cls": "small text-muted",
+      "text": "Sumber jawaban NexBot selain",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(104,92,101)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.59,
+      "need": 4.5,
+      "size": 11,
+      "cls": "badge bg-success",
+      "text": "Aktif",
+      "fg": "rgb(41, 148, 90)",
+      "bg": "rgb(23,50,42)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 12,
+      "cls": "d-none d-sm-inline",
+      "text": "Cari Pintas",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(92,88,92)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 10,
+      "cls": "badge bg-primary px-1 py-0 mt-1",
+      "text": "Admin",
+      "fg": "rgb(0, 144, 160)",
+      "bg": "rgb(15,49,56)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 16,
+      "cls": "badge bg-primary px-3 py-2 fs-6",
+      "text": "Google Gemini",
+      "fg": "rgb(0, 144, 160)",
+      "bg": "rgb(15,49,56)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 11,
+      "cls": "text-muted fw-semibold",
+      "text": "Status API",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(93,88,84)",
+      "tag": "SMALL"
+    },
+    {
+      "cr": 4.18,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-sm btn-primary",
+      "text": "Tambah Knowledge",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(0,136,153)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.19,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm fw-semibo",
+      "text": "Test Connection",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(0,136,153)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.19,
+      "need": 4.5,
+      "size": 14,
+      "cls": "btn btn-primary fw-semibold",
+      "text": "Test Seluruh AI Provider",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(0,136,153)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.2,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm fw-semibo",
+      "text": "Test Connection",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(0,136,152)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.2,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm fw-semibo",
+      "text": "Test Connection",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(0,136,152)",
+      "tag": "BUTTON"
+    }
+  ],
+  "settings-dark": [
+    {
+      "cr": 2.23,
+      "need": 4.5,
+      "size": 13,
+      "cls": "fw-bold",
+      "text": "Ariel Admin",
+      "fg": "rgb(239, 242, 246)",
+      "bg": "rgb(162,163,166)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 2.72,
+      "need": 4.5,
+      "size": 14,
+      "cls": "btn btn-success",
+      "text": "Simpan Profil",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(28,180,84)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 3.58,
+      "need": 4.5,
+      "size": 12,
+      "cls": "form-label",
+      "text": "Email",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(84,91,97)",
+      "tag": "LABEL"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 12,
+      "cls": "d-none d-sm-inline",
+      "text": "Cari Pintas",
+      "fg": "rgb(179, 188, 195)",
+      "bg": "rgb(92,88,92)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.62,
+      "need": 4.5,
+      "size": 10,
+      "cls": "badge bg-primary px-1 py-0 mt-1",
+      "text": "Admin",
+      "fg": "rgb(0, 144, 160)",
+      "bg": "rgb(15,49,56)",
+      "tag": "SPAN"
+    }
+  ],
+  "dashboard-light": [
+    {
+      "cr": 1.19,
+      "need": 4.5,
+      "size": 14,
+      "cls": "",
+      "text": "Dashboard",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(221,238,240)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.23,
+      "need": 4.5,
+      "size": 11,
+      "cls": "",
+      "text": "Produk Flash Sale",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(170,175,179)",
+      "tag": "SMALL"
+    },
+    {
+      "cr": 3.23,
+      "need": 4.5,
+      "size": 11,
+      "cls": "",
+      "text": "Total Sold",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(170,175,179)",
+      "tag": "SMALL"
+    },
+    {
+      "cr": 3.53,
+      "need": 4.5,
+      "size": 10,
+      "cls": "badge bg-primary px-1 py-0 mt-1",
+      "text": "Admin",
+      "fg": "rgb(0, 129, 145)",
+      "bg": "rgb(204,230,233)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.53,
+      "need": 4.5,
+      "size": 11,
+      "cls": "badge bg-primary",
+      "text": "Gemini AI",
+      "fg": "rgb(0, 129, 145)",
+      "bg": "rgb(204,230,233)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.55,
+      "need": 4.5,
+      "size": 11,
+      "cls": "badge bg-success",
+      "text": "Warning",
+      "fg": "rgb(19, 134, 78)",
+      "bg": "rgb(208,231,220)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 4.4,
+      "need": 4.5,
+      "size": 14,
+      "cls": "text-success",
+      "text": "0 ms",
+      "fg": "rgb(19, 134, 78)",
+      "bg": "rgb(246,250,248)",
+      "tag": "STRONG"
+    },
+    {
+      "cr": 4.42,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm",
+      "text": "Refresh",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(11,130,161)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.47,
+      "need": 4.5,
+      "size": 12,
+      "cls": "d-none d-sm-inline",
+      "text": "Cari Pintas",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(188,207,218)",
+      "tag": "SPAN"
+    }
+  ],
+  "products-light": [
+    {
+      "cr": 1.21,
+      "need": 4.5,
+      "size": 14,
+      "cls": "nav-link active",
+      "text": "Produk Toko",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(219,237,239)",
+      "tag": "A"
+    },
+    {
+      "cr": 2.73,
+      "need": 4.5,
+      "size": 14,
+      "cls": "btn btn-success text-nowrap",
+      "text": "Tambah Produk",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(28,180,84)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 3.53,
+      "need": 4.5,
+      "size": 10,
+      "cls": "badge bg-primary px-1 py-0 mt-1",
+      "text": "Admin",
+      "fg": "rgb(0, 129, 145)",
+      "bg": "rgb(204,230,233)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.96,
+      "need": 4.5,
+      "size": 14,
+      "cls": "",
+      "text": "Produk Uji",
+      "fg": "rgb(19, 28, 35)",
+      "bg": "rgb(116,121,126)",
+      "tag": "STRONG"
+    },
+    {
+      "cr": 4.42,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm",
+      "text": "Refresh",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(11,130,161)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.47,
+      "need": 4.5,
+      "size": 12,
+      "cls": "d-none d-sm-inline",
+      "text": "Cari Pintas",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(188,207,218)",
+      "tag": "SPAN"
+    }
+  ],
+  "aimgmt-light": [
+    {
+      "cr": 1.02,
+      "need": 4.5,
+      "size": 14,
+      "cls": "text-light",
+      "text": "1. Google Gemini ➔ 2. Groq A",
+      "fg": "rgb(248, 249, 250)",
+      "bg": "rgb(250,251,251)",
+      "tag": "STRONG"
+    },
+    {
+      "cr": 1.02,
+      "need": 4.5,
+      "size": 14,
+      "cls": "font-monospace fw-bold fs-7",
+      "text": "Belum diisi",
+      "fg": "rgb(19, 28, 35)",
+      "bg": "rgb(21,30,37)",
+      "tag": "CODE"
+    },
+    {
+      "cr": 1.08,
+      "need": 4.5,
+      "size": 14,
+      "cls": "font-monospace fw-bold fs-7",
+      "text": "Belum diisi",
+      "fg": "rgb(19, 28, 35)",
+      "bg": "rgb(26,34,41)",
+      "tag": "CODE"
+    },
+    {
+      "cr": 1.12,
+      "need": 4.5,
+      "size": 11,
+      "cls": "badge bg-dark text-white",
+      "text": "#2",
+      "fg": "rgb(19, 28, 35)",
+      "bg": "rgb(33,37,41)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 1.12,
+      "need": 4.5,
+      "size": 11,
+      "cls": "badge bg-dark text-white",
+      "text": "#3",
+      "fg": "rgb(19, 28, 35)",
+      "bg": "rgb(33,37,41)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 1.21,
+      "need": 4.5,
+      "size": 14,
+      "cls": "nav-link active",
+      "text": "AI Management",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(219,237,239)",
+      "tag": "A"
+    },
+    {
+      "cr": 1.3,
+      "need": 4.5,
+      "size": 14,
+      "cls": "font-monospace fw-bold fs-7",
+      "text": "Belum diisi",
+      "fg": "rgb(19, 28, 35)",
+      "bg": "rgb(40,49,55)",
+      "tag": "CODE"
+    },
+    {
+      "cr": 3.19,
+      "need": 4.5,
+      "size": 16,
+      "cls": "mb-0 fw-bold",
+      "text": "Google Gemini",
+      "fg": "rgb(19, 28, 35)",
+      "bg": "rgb(99,107,113)",
+      "tag": "H6"
+    },
+    {
+      "cr": 3.53,
+      "need": 4.5,
+      "size": 10,
+      "cls": "badge bg-primary px-1 py-0 mt-1",
+      "text": "Admin",
+      "fg": "rgb(0, 129, 145)",
+      "bg": "rgb(204,230,233)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.53,
+      "need": 4.5,
+      "size": 16,
+      "cls": "badge bg-primary px-3 py-2 fs-6",
+      "text": "Google Gemini",
+      "fg": "rgb(0, 129, 145)",
+      "bg": "rgb(204,230,233)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.55,
+      "need": 4.5,
+      "size": 11,
+      "cls": "badge bg-success",
+      "text": "Aktif",
+      "fg": "rgb(19, 134, 78)",
+      "bg": "rgb(208,231,220)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.58,
+      "need": 4.5,
+      "size": 14,
+      "cls": "",
+      "text": "Setiap 60 Detik",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(167,187,189)",
+      "tag": "STRONG"
+    },
+    {
+      "cr": 3.61,
+      "need": 4.5,
+      "size": 11,
+      "cls": "badge bg-info text-dark",
+      "text": "P-5",
+      "fg": "rgb(11, 14, 20)",
+      "bg": "rgb(14,116,144)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.75,
+      "need": 4.5,
+      "size": 14,
+      "cls": "small text-muted",
+      "text": "Sumber jawaban NexBot selain",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(171,191,196)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 4.03,
+      "need": 4.5,
+      "size": 11,
+      "cls": "text-muted fw-semibold",
+      "text": "Status API",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(189,195,201)",
+      "tag": "SMALL"
+    },
+    {
+      "cr": 4.26,
+      "need": 4.5,
+      "size": 14,
+      "cls": "",
+      "text": "Cara top up",
+      "fg": "rgb(19, 28, 35)",
+      "bg": "rgb(122,127,130)",
+      "tag": "STRONG"
+    },
+    {
+      "cr": 4.39,
+      "need": 4.5,
+      "size": 11,
+      "cls": "text-muted fw-semibold",
+      "text": "Status API",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(197,203,209)",
+      "tag": "SMALL"
+    },
+    {
+      "cr": 4.41,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm fw-semibo",
+      "text": "Test Connection",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(11,130,161)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.42,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm fw-semibo",
+      "text": "Test Connection",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(11,130,161)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.42,
+      "need": 4.5,
+      "size": 14,
+      "cls": "btn btn-primary fw-semibold",
+      "text": "Test Seluruh AI Provider",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(11,130,161)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.42,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-sm btn-primary",
+      "text": "Tambah Knowledge",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(11,130,161)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.43,
+      "need": 4.5,
+      "size": 12,
+      "cls": "btn btn-primary btn-sm fw-semibo",
+      "text": "Test Connection",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(11,130,161)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.47,
+      "need": 4.5,
+      "size": 12,
+      "cls": "d-none d-sm-inline",
+      "text": "Cari Pintas",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(188,207,218)",
+      "tag": "SPAN"
+    }
+  ],
+  "settings-light": [
+    {
+      "cr": 1.21,
+      "need": 4.5,
+      "size": 14,
+      "cls": "nav-link active",
+      "text": "Settings Toko",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(219,237,239)",
+      "tag": "A"
+    },
+    {
+      "cr": 2.72,
+      "need": 4.5,
+      "size": 14,
+      "cls": "btn btn-success",
+      "text": "Simpan Profil",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(28,180,84)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 3.53,
+      "need": 4.5,
+      "size": 10,
+      "cls": "badge bg-primary px-1 py-0 mt-1",
+      "text": "Admin",
+      "fg": "rgb(0, 129, 145)",
+      "bg": "rgb(204,230,233)",
+      "tag": "SPAN"
+    },
+    {
+      "cr": 3.99,
+      "need": 4.5,
+      "size": 12,
+      "cls": "form-label",
+      "text": "Email",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(190,194,197)",
+      "tag": "LABEL"
+    },
+    {
+      "cr": 4.42,
+      "need": 4.5,
+      "size": 13,
+      "cls": "nav-link active",
+      "text": "Profil Admin",
+      "fg": "rgb(0, 129, 145)",
+      "bg": "rgb(248,250,253)",
+      "tag": "BUTTON"
+    },
+    {
+      "cr": 4.47,
+      "need": 4.5,
+      "size": 12,
+      "cls": "d-none d-sm-inline",
+      "text": "Cari Pintas",
+      "fg": "rgb(80, 89, 98)",
+      "bg": "rgb(188,207,218)",
+      "tag": "SPAN"
+    }
+  ]
+}

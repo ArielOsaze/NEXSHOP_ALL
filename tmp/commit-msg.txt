@@ -1,0 +1,52 @@
+fix(admin+marketplace): redesign admin, benahi toggle, dan pulihkan ikon
+
+DASHBOARD ADMIN
+- Toggle tema tidak pernah jalan: seluruh logikanya ada di initThemeToggle()
+  yang tidak pernah dipanggil. Sekarang dipanggil, dan notifikasi toast yang
+  menutupi tombol dipindah ke kanan bawah (terukur: elemen di titik klik
+  berubah dari DIV#toastMessage menjadi ikon tombol).
+- currentView dipakai di 4 tempat tapi tidak pernah dideklarasikan; tanpa
+  mode strict, error-nya hanya muncul kalau switchView belum dipanggil, dan
+  itu mematikan auto-refresh pesanan Topup. Sekarang dideklarasikan eksplisit.
+- Panel AI Management kehilangan SELURUH tabel Knowledge Base (kbTableBody,
+  pencarian, filter kategori, tombol Auto-Generate). Semua ID yang dicari JS
+  sekarang ada di HTML.
+- Badge System Health selalu hijau walau teksnya "Warning" - dua sinyal yang
+  bertentangan. Sekarang warna ikut status (Online/Melambat/Gangguan).
+- Topbar sisi kiri kosong sehingga bilahnya terlihat belum selesai; diisi
+  penanda konteks halaman yang membaca dari tautan nav aktif.
+- Header grup sidebar: hanya "Overview" yang punya ikon, lima lainnya tidak.
+  Sekarang seragam.
+- Baris nilai System Health berjarak 160-242px di kartu 319px; diberi garis
+  titik penghubung supaya label dan nilainya terbaca sebagai satu baris.
+- Kartu AI terisi 50% karena dipaksa sama tinggi oleh h-100; kotak wawasan
+  sekarang mengisi tinggi kartu.
+
+IKON BOOTSTRAP ICONS TIDAK PERNAH TERGAMBAR
+- Berkas font bootstrap-icons dari jsdelivr tidak pernah selesai diunduh:
+  terukur 40 detik pun document.fonts.check() tetap false, sementara Font
+  Awesome di halaman yang sama siap dalam 0,75 detik. Akibatnya 39 ikon
+  `bi bi-*` di dashboard tampil kosong - tombol notifikasi terukur 0 piksel
+  glyph. Sekarang fontnya dihosting sendiri (866 ms, siap di detik ke-5).
+
+KONTRAS
+- 86 elemen teks gagal ambang WCAG di awal; sekarang 0 di kedua tema. Ukuran
+  memakai screenshot kedua dengan teks transparan supaya latar terbaca persis,
+  bukan dari sampling yang mengenai glyph.
+- Badge butuh selektor DUA kelas: style.css memuat `.badge.bg-success
+  { background:#22C55E !important }` yang mengalahkan selektor satu kelas.
+- Teks berwarna di atas tint sewarna selalu gagal (3.42-3.53:1), jadi warna
+  status dipindah ke titik penanda dan teksnya memakai warna tema (12-14:1).
+
+MARKETPLACE
+- Chip "Dana" memakai ikon petir yang tidak berarti apa-apa; diganti dompet.
+- Baris pintasan (Top Up Game / Pulsa & Data / Token PLN / E-Wallet) ditambah,
+  semuanya tautan ke `?q=` yang sudah didukung - tidak ada pencarian kedua.
+- Dua hash inline script hilang dari CSP: marketplace.html hilang dari
+  _headers (ada di nginx), portal-reseller.html hilang dari keduanya. Selama
+  itu inline script-nya DIBLOKIR di produksi. Sekarang keduanya terdaftar.
+
+Cache-buster admin-redesign.css dan dashboard.js dinaikkan. style.css tidak
+disentuh supaya sim33/sim48 yang mengunci cache-busternya tetap lolos.
+
+Test: sim19 26/26, sim32/33/48/76/46/35/41/90/17 OK, qa_news_portal_layout OK.

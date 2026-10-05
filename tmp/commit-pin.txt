@@ -1,0 +1,52 @@
+fix(topup): PIN hilang sebelum ditekan Bayar
+
+DILAPORKAN: "ini udh masukin pin tp masih gini" - pesan merah
+"Security PIN Admin wajib diisi untuk memakai saldo deposit Tokcer" muncul
+padahal PIN baru saja diisi. Field PIN-nya juga tidak terlihat di layar.
+
+TIGA BUG, SEMUANYA DARI PEKERJAAN SEBELUMNYA
+
+1. FIELD PIN DIPASANG DI LANGKAH YANG SALAH
+   Field PIN dirender di dalam grid metode pembayaran (panel 2), sedangkan
+   tombol "Bayar Sekarang" dan centang konfirmasi ada di panel 3. Akibatnya
+   pembeli mengisi PIN di langkah 2, pindah ke langkah 3, dan field-nya sudah
+   tidak ada di layar - sementara pesan errornya muncul di langkah 3. Persis
+   seperti di screenshot: pesan "PIN wajib diisi" tanpa field PIN mana pun.
+   Sekarang field PIN dirender di ringkasan langkah 3, satu panel dengan
+   tombol Bayar.
+
+2. renderTwSummary() MENGHAPUS PIN YANG SEDANG DIKETIK
+   Fungsi ini mengganti SELURUH isi #twSummary, dan field PIN ada di
+   dalamnya. Fungsi itu dipanggil bukan hanya saat masuk langkah 3, tapi juga
+   setiap kali saldo wallet selesai dimuat (fetchUserWallet) dan setiap kali
+   kode promo diterapkan. Jadi urutannya: isi PIN -> saldo selesai dimuat ->
+   render -> PIN hilang -> Bayar menolak.
+   Sekarang nilai PIN disimpan sebelum render dan dikembalikan sesudahnya,
+   termasuk posisi kursor bila pembeli sedang mengetik di kolom itu.
+
+3. CENTANG KONFIRMASI IKUT TER-RESET
+   Baris yang sama juga me-reset centang setiap render. Sekarang reset hanya
+   terjadi saat pengguna benar-benar BARU masuk langkah 3
+   (renderTwSummary({ resetKonfirmasi: true })), bukan pada render ulang yang
+   tidak diminta pengguna.
+
+DIBUKTIKAN
+   PIN bertahan pada semua enam pemicu render ulang yang nyata terjadi:
+     renderTwSummary() sekali, tiga kali berturut-turut,
+     renderTopupPaymentGrid(), keduanya berurutan (meniru fetchUserWallet),
+     dan fetchUserWallet() yang sungguhan.
+   Pada semua itu PIN tetap "999888" dan centang tetap terpasang.
+   Field PIN terukur 772x42px dan terlihat di langkah 3.
+   Menekan Bayar: 1 permintaan ke /topup/direct-tokovoucher, security_pin
+   terisi, tanpa pesan "PIN wajib diisi".
+
+CATATAN PENGUKURAN
+   Harness sempat melaporkan field PIN 0x0 padahal sudah benar. Penyebabnya
+   harness memanggil goToTwStep() langsung tanpa membuka wizard dulu, sehingga
+   SECTION#topupDetail masih berkelas `hidden` dan seluruh isinya berukuran 0.
+   Harness diperbaiki untuk membuka wizard seperti pengguna - kalau tidak,
+   pengukuran seperti ini bisa menyimpulkan bug yang tidak ada, atau sebaliknya
+   melewatkan bug yang ada.
+
+Cache-buster script.js dinaikkan.
+Test: sim130-134, sim40, sim52, sim19, sim41 - semua OK.

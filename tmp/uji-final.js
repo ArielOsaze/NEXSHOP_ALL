@@ -20,7 +20,7 @@ const path = require("path");
 const fs = require("fs");
 const puppeteer = require(path.join(__dirname, "..", "nexshop-backend", "node_modules", "puppeteer-core"));
 
-const PROFIL = path.join(__dirname, "profil-final");
+const PROFIL = path.join(__dirname, "profil-final-" + Date.now());
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 
 const hasil = [];
@@ -80,10 +80,10 @@ async function keForm(p) {
     // 2. Handler hidup
     const h = await p.evaluate(() => ({
         lanjut: typeof window.hlanjutStep2 === "function",
-        toggle: typeof window.htogglePassword === "function",
+        sakelar: !!document.querySelector(".pr-switch"),
         channel: typeof window.hpilihChannel === "function"
     }));
-    catat("semua handler hidup", h.lanjut && h.toggle && h.channel, JSON.stringify(h));
+    catat("semua handler hidup (sakelar password + langkah + kartu)", h.lanjut && h.sakelar && h.channel, JSON.stringify(h));
 
     // 3. Isi semua field
     await p.evaluate(() => {
@@ -125,14 +125,14 @@ async function keForm(p) {
     await p.evaluate(() => { document.getElementById("regStep1").hidden = false; document.getElementById("regStep2").hidden = true; });
     const pw = await p.evaluate(() => {
         const input = document.getElementById("regPassword");
-        const tombol = document.querySelector('.pw-toggle[data-pw="regPassword"]');
+        const sakelar = document.getElementById("sakelarPassword1");
         const a = input.type;
-        tombol.click();
+        sakelar.click();
         const c = input.type;
-        tombol.click();
-        return { a, c, d: input.type };
+        sakelar.click();
+        return { a, c, d: input.type, pressed: sakelar.getAttribute("aria-pressed") };
     });
-    catat("show password berfungsi (password -> text -> password)",
+    catat("sakelar password berfungsi (password -> text -> password)",
         pw.a === "password" && pw.c === "text" && pw.d === "password", `${pw.a} -> ${pw.c} -> ${pw.d}`);
 
     // 7. Konfirmasi password
@@ -189,8 +189,13 @@ async function keForm(p) {
     });
     // Palet yang benar adalah cyan NexShop (34, 211, 238) — warna brand
     // yang sudah dipakai di seluruh situs. Ungu sudah dibuang seluruhnya.
-    catat("warna aksen memakai cyan NexShop (bukan ungu)",
-        /34, 211, 238/i.test(tampilan.warnaAksenKartu), tampilan.warnaAksenKartu);
+    // Warna aksen yang benar: cyan NexShop. Di light mode dipakai #00c2e8
+    // (warna merek) dan #0891b2 (versi gelap untuk teks) — keduanya cyan.
+    // Yang dilarang adalah ungu, bukan nomor RGB tertentu.
+    const aksen = tampilan.warnaAksenKartu || "";
+    const cyan = /0, 194, 232|34, 211, 238|8, 145, 178/i.test(aksen);
+    const ungu = /124, 108, 245|94, 106, 210|113, 112, 255|99, 102, 241/i.test(aksen);
+    catat("warna aksen cyan NexShop, bukan ungu", cyan && !ungu, aksen);
     catat("label memakai huruf kapital kecil + jarak huruf",
         tampilan.labelKapital === "uppercase" && tampilan.labelSpasi !== "normal",
         `${tampilan.labelKapital}, jarak ${tampilan.labelSpasi}`);

@@ -1,0 +1,40 @@
+{
+  "dark": {
+    "bg-void": "#0B1014",
+    "bg-void-2": "#0F1419",
+    "bg-panel": "#13191E",
+    "bg-panel-2": "#1B2329",
+    "bg-panel-3": "#242C34",
+    "line": "#40484F",
+    "text": "#EFF2F6",
+    "text-muted": "#B3BCC3",
+    "text-dim": "#8A939C",
+    "accent": "#0090A0",
+    "accent-solid": "#008192",
+    "success": "#29945A",
+    "success-solid": "#00874A",
+    "danger": "#C9645B",
+    "danger-solid": "#BE534A",
+    "warning": "#B17700",
+    "warning-solid": "#A56700"
+  },
+  "light": {
+    "bg-void": "#F8FAFD",
+    "bg-void-2": "#F4F7FB",
+    "bg-panel": "#FFFFFF",
+    "bg-panel-2": "#EFF4F9",
+    "bg-panel-3": "#E3EBF1",
+    "line": "#B4BDC6",
+    "text": "#131C23",
+    "text-muted": "#505962",
+    "text-dim": "#626A72",
+    "accent": "#008191",
+    "accent-solid": "#008192",
+    "success": "#13864E",
+    "success-solid": "#00874A",
+    "danger": "#BA574E",
+    "danger-solid": "#BE534A",
+    "warning": "#A26900",
+    "warning-solid": "#A56700"
+  }
+}

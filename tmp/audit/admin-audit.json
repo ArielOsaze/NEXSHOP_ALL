@@ -1,0 +1,1976 @@
+{
+  "meta": {
+    "gateOpen": true,
+    "gateDisplay": "none",
+    "theme": "dark",
+    "bsTheme": "dark",
+    "user": "Ariel Admin"
+  },
+  "views": {
+    "dashboard": {
+      "exists": true,
+      "visible": true,
+      "height": 643,
+      "textLen": 2093,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Statistik Penjualan x Orders (227x28)",
+        "Top Spenders (HoF) x Semua Orders (227x38)",
+        "Top Spenders (HoF) x Catalog & Sales (227x26)",
+        "Semua Orders x Catalog & Sales (227x28)",
+        "Produk Topup x Produk Toko (227x38)",
+        "Produk Topup x Customers & Partners (227x26)",
+        "Produk Toko x Customers & Partners (227x28)",
+        "Promo & Banner x Users (227x38)",
+        "Promo & Banner x Content & Automation (227x26)",
+        "Kode Promo x Reseller (227x38)",
+        "Kode Promo x NexShop News (227x36)",
+        "Kode Promo x Settings & Approval (227x24)"
+      ]
+    },
+    "stats": {
+      "exists": true,
+      "visible": true,
+      "height": 993,
+      "textLen": 1242,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Semua Orders x Catalog & Sales (227x28)",
+        "Produk Topup x Produk Toko (227x38)",
+        "Produk Topup x Customers & Partners (227x26)",
+        "Produk Toko x Customers & Partners (227x28)",
+        "Promo & Banner x Users (227x38)",
+        "Promo & Banner x Content & Automation (227x26)",
+        "Kode Promo x Reseller (227x38)",
+        "Kode Promo x NexShop News (227x36)",
+        "Kode Promo x Settings & Approval (227x24)",
+        "Promo Marketplace x AI Management (227x36)",
+        "Promo Marketplace x Settings Toko (227x34)",
+        "Rating & Testimoni x Music Player (227x36)"
+      ]
+    },
+    "topSpenders": {
+      "exists": true,
+      "visible": true,
+      "height": 144,
+      "textLen": 373,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Semua Orders x Catalog & Sales (227x28)",
+        "Produk Topup x Produk Toko (227x38)",
+        "Produk Topup x Customers & Partners (227x26)",
+        "Produk Toko x Customers & Partners (227x28)",
+        "Promo & Banner x Users (227x38)",
+        "Promo & Banner x Content & Automation (227x26)",
+        "Kode Promo x Reseller (227x38)",
+        "Kode Promo x NexShop News (227x36)",
+        "Kode Promo x Settings & Approval (227x24)",
+        "Promo Marketplace x AI Management (227x36)",
+        "Promo Marketplace x Settings Toko (227x34)",
+        "Rating & Testimoni x Music Player (227x36)"
+      ]
+    },
+    "orders": {
+      "exists": true,
+      "visible": true,
+      "height": 368,
+      "textLen": 1174,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Produk Toko x Customers & Partners (227x28)",
+        "Promo & Banner x Users (227x38)",
+        "Promo & Banner x Content & Automation (227x26)",
+        "Kode Promo x Reseller (227x38)",
+        "Kode Promo x NexShop News (227x36)",
+        "Kode Promo x Settings & Approval (227x24)",
+        "Promo Marketplace x AI Management (227x36)",
+        "Promo Marketplace x Settings Toko (227x34)",
+        "Rating & Testimoni x Music Player (227x36)",
+        "Rating & Testimoni x Login Activity (227x34)",
+        "Rating & Testimoni x Logout (227x17)",
+        "Users x Content & Automation (227x28)"
+      ]
+    },
+    "topup": {
+      "exists": true,
+      "visible": true,
+      "height": 1263,
+      "textLen": 9968,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Produk Toko x Customers & Partners (227x28)",
+        "Promo & Banner x Users (227x38)",
+        "Promo & Banner x Content & Automation (227x26)",
+        "Kode Promo x Reseller (227x38)",
+        "Kode Promo x NexShop News (227x36)",
+        "Kode Promo x Settings & Approval (227x24)",
+        "Promo Marketplace x AI Management (227x36)",
+        "Promo Marketplace x Settings Toko (227x34)",
+        "Rating & Testimoni x Music Player (227x36)",
+        "Rating & Testimoni x Login Activity (227x34)",
+        "Rating & Testimoni x Logout (227x17)",
+        "Users x Content & Automation (227x28)"
+      ]
+    },
+    "products": {
+      "exists": true,
+      "visible": true,
+      "height": 506,
+      "textLen": 1415,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Users x Content & Automation (227x28)",
+        "Reseller x NexShop News (227x38)",
+        "Reseller x Settings & Approval (227x26)",
+        "NexShop News x Settings & Approval (227x28)",
+        "AI Management x Settings Toko (227x38)",
+        "Music Player x Login Activity (227x38)",
+        "Music Player x Logout (227x21)",
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)"
+      ]
+    },
+    "promo": {
+      "exists": true,
+      "visible": true,
+      "height": 217,
+      "textLen": 483,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Users x Content & Automation (227x28)",
+        "Reseller x NexShop News (227x38)",
+        "Reseller x Settings & Approval (227x26)",
+        "NexShop News x Settings & Approval (227x28)",
+        "AI Management x Settings Toko (227x38)",
+        "Music Player x Login Activity (227x38)",
+        "Music Player x Logout (227x21)",
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)"
+      ]
+    },
+    "promocodes": {
+      "exists": true,
+      "visible": true,
+      "height": 217,
+      "textLen": 370,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Users x Content & Automation (227x28)",
+        "Reseller x NexShop News (227x38)",
+        "Reseller x Settings & Approval (227x26)",
+        "NexShop News x Settings & Approval (227x28)",
+        "AI Management x Settings Toko (227x38)",
+        "Music Player x Login Activity (227x38)",
+        "Music Player x Logout (227x21)",
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)"
+      ]
+    },
+    "marketplacepromo": {
+      "exists": true,
+      "visible": true,
+      "height": 269,
+      "textLen": 610,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Users x Content & Automation (227x28)",
+        "Reseller x NexShop News (227x38)",
+        "Reseller x Settings & Approval (227x26)",
+        "NexShop News x Settings & Approval (227x28)",
+        "AI Management x Settings Toko (227x38)",
+        "Music Player x Login Activity (227x38)",
+        "Music Player x Logout (227x21)",
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)"
+      ]
+    },
+    "ratings": {
+      "exists": true,
+      "visible": true,
+      "height": 676,
+      "textLen": 2836,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Users x Content & Automation (227x28)",
+        "Reseller x NexShop News (227x38)",
+        "Reseller x Settings & Approval (227x26)",
+        "NexShop News x Settings & Approval (227x28)",
+        "AI Management x Settings Toko (227x38)",
+        "Music Player x Login Activity (227x38)",
+        "Music Player x Logout (227x21)",
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)",
+        "Testimoni Kustom (Homepa x OK (58x25)"
+      ]
+    },
+    "users": {
+      "exists": true,
+      "visible": true,
+      "height": 427,
+      "textLen": 414,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "NexShop News x Settings & Approval (227x28)",
+        "AI Management x Settings Toko (227x38)",
+        "Music Player x Login Activity (227x38)",
+        "Music Player x Logout (227x21)",
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)"
+      ]
+    },
+    "reseller": {
+      "exists": true,
+      "visible": true,
+      "height": 800,
+      "textLen": 3275,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "NexShop News x Settings & Approval (227x28)",
+        "AI Management x Settings Toko (227x38)",
+        "Music Player x Login Activity (227x38)",
+        "Music Player x Logout (227x21)",
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)"
+      ]
+    },
+    "editorial": {
+      "exists": true,
+      "visible": true,
+      "height": 484,
+      "textLen": 2237,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)"
+      ]
+    },
+    "aimgmt": {
+      "exists": true,
+      "visible": true,
+      "height": 1035,
+      "textLen": 7471,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)"
+      ]
+    },
+    "musicplayer": {
+      "exists": true,
+      "visible": true,
+      "height": 197,
+      "textLen": 565,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Login Activity x Logout (227x23)",
+        "WhatsApp API x Logout (227x19)"
+      ]
+    },
+    "settings": {
+      "exists": true,
+      "visible": true,
+      "height": 691,
+      "textLen": 19540,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": []
+    },
+    "loginActivity": {
+      "exists": true,
+      "visible": true,
+      "height": 381,
+      "textLen": 1254,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": []
+    },
+    "waApi": {
+      "exists": true,
+      "visible": true,
+      "height": 1549,
+      "textLen": 2757,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": [
+        "Generate / Rotasi Key x Error (193x43)",
+        "Testing Chat x OK (58x21)"
+      ]
+    },
+    "approvals": {
+      "exists": true,
+      "visible": true,
+      "height": 349,
+      "textLen": 432,
+      "visibleSections": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      },
+      "overlaps": []
+    }
+  },
+  "contrast": {
+    "dark": {
+      "dashboard": {
+        "samples": 67,
+        "fails": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Gemini AI",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 12,
+            "cls": "badge bg-primary",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Warning",
+            "ratio": 2.28,
+            "need": 4.5,
+            "size": 12,
+            "cls": "badge bg-success",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(34,197,94)"
+          },
+          {
+            "text": "0 ms",
+            "ratio": 4.04,
+            "need": 4.5,
+            "size": 14,
+            "cls": "text-success",
+            "fg": "rgb(25, 135, 84)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Tambah Produk",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Topup TokoVoucher",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Buat Slide",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Buat Kode Promo",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Generate Insight",
+            "ratio": 4.38,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-primary btn-sm",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(9,11,15)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Gemini AI",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 12,
+            "cls": "badge bg-primary",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Warning",
+            "ratio": 2.28,
+            "need": 4.5,
+            "size": 12,
+            "cls": "badge bg-success",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(34,197,94)"
+          },
+          {
+            "text": "0 ms",
+            "ratio": 4.04,
+            "need": 4.5,
+            "size": 14,
+            "cls": "text-success",
+            "fg": "rgb(25, 135, 84)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Tambah Produk",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Topup TokoVoucher",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Buat Slide",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Buat Kode Promo",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Generate Insight",
+            "ratio": 4.38,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-primary btn-sm",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(9,11,15)"
+          }
+        ]
+      },
+      "orders": {
+        "samples": 57,
+        "fails": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          }
+        ]
+      },
+      "products": {
+        "samples": 60,
+        "fails": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          }
+        ]
+      },
+      "settings": {
+        "samples": 55,
+        "fails": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          }
+        ]
+      },
+      "stats": {
+        "samples": 63,
+        "fails": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          }
+        ]
+      },
+      "waApi": {
+        "samples": 83,
+        "fails": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Refresh",
+            "ratio": 3.9,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-sm btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Refresh QR/Status",
+            "ratio": 4.04,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-success btn-sm",
+            "fg": "rgb(25, 135, 84)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Reset & Scan Ulang",
+            "ratio": 4.04,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-danger btn-sm",
+            "fg": "rgb(220, 53, 69)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Kirim Test Chat",
+            "ratio": 4.04,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-success mt-3",
+            "fg": "rgb(25, 135, 84)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Sinkronkan ke WA API",
+            "ratio": 4.06,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-sm btn-outline-primary",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Refresh",
+            "ratio": 4.38,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-primary",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(9,11,15)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Admin",
+            "ratio": 2.13,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(0,194,232)"
+          },
+          {
+            "text": "Refresh",
+            "ratio": 3.9,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-sm btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Refresh QR/Status",
+            "ratio": 4.04,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-success btn-sm",
+            "fg": "rgb(25, 135, 84)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Reset & Scan Ulang",
+            "ratio": 4.04,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-danger btn-sm",
+            "fg": "rgb(220, 53, 69)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Kirim Test Chat",
+            "ratio": 4.04,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-success mt-3",
+            "fg": "rgb(25, 135, 84)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Sinkronkan ke WA API",
+            "ratio": 4.06,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-sm btn-outline-primary",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(17,21,28)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.2,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(9,11,15)"
+          },
+          {
+            "text": "Refresh",
+            "ratio": 4.38,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-primary",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(9,11,15)"
+          }
+        ]
+      }
+    },
+    "light": {
+      "dashboard": {
+        "samples": 67,
+        "fails": [
+          {
+            "text": "Refresh",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-primary btn-sm",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Dashboard",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 14,
+            "cls": "",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Warning",
+            "ratio": 2.28,
+            "need": 4.5,
+            "size": 12,
+            "cls": "badge bg-success",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(34,197,94)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Gemini AI",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 12,
+            "cls": "badge bg-primary",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Generate Insight",
+            "ratio": 4.3,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-primary btn-sm",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Tambah Produk",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Topup TokoVoucher",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Buat Slide",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Buat Kode Promo",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Refresh",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-primary btn-sm",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Dashboard",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 14,
+            "cls": "",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Warning",
+            "ratio": 2.28,
+            "need": 4.5,
+            "size": 12,
+            "cls": "badge bg-success",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(34,197,94)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Gemini AI",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 12,
+            "cls": "badge bg-primary",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Generate Insight",
+            "ratio": 4.3,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-primary btn-sm",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Tambah Produk",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Topup TokoVoucher",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Buat Slide",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Buat Kode Promo",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-outline-secondary btn-sm",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ]
+      },
+      "orders": {
+        "samples": 57,
+        "fails": [
+          {
+            "text": "Semua Orders",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Semua Orders",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ]
+      },
+      "products": {
+        "samples": 60,
+        "fails": [
+          {
+            "text": "Refresh",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-primary btn-sm",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Produk Toko",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Tambah Produk",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-success text-nowrap",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Refresh",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-primary btn-sm",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Produk Toko",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Tambah Produk",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-success text-nowrap",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ]
+      },
+      "settings": {
+        "samples": 55,
+        "fails": [
+          {
+            "text": "Simpan Profil",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-success",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Settings Toko",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Profil Admin",
+            "ratio": 3.52,
+            "need": 4.5,
+            "size": 16,
+            "cls": "nav-link active",
+            "fg": "rgb(8, 145, 178)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Simpan Profil",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-success",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Settings Toko",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Profil Admin",
+            "ratio": 3.52,
+            "need": 4.5,
+            "size": 16,
+            "cls": "nav-link active",
+            "fg": "rgb(8, 145, 178)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ]
+      },
+      "stats": {
+        "samples": 63,
+        "fails": [
+          {
+            "text": "Statistik Penjualan",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Refresh",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-primary btn-sm",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Statistik Penjualan",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Refresh",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 14,
+            "cls": "btn btn-primary btn-sm",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ]
+      },
+      "waApi": {
+        "samples": 83,
+        "fails": [
+          {
+            "text": "Generate / Rotasi Key",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Queue Campaign",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-success mt-3",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "WhatsApp API",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Jalankan Queue Sekarang",
+            "ratio": 1.63,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-warning mt-3 ms-2",
+            "fg": "rgb(255, 193, 7)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Refresh",
+            "ratio": 4.3,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-primary",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ],
+        "worst": [
+          {
+            "text": "Generate / Rotasi Key",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Queue Campaign",
+            "ratio": 1,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-success mt-3",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "WhatsApp API",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 13,
+            "cls": "nav-link active",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Verifikasi PIN",
+            "ratio": 1.05,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-primary flex-grow-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Jalankan Queue Sekarang",
+            "ratio": 1.63,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-warning mt-3 ms-2",
+            "fg": "rgb(255, 193, 7)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "text": "Admin",
+            "ratio": 3.68,
+            "need": 4.5,
+            "size": 10,
+            "cls": "badge bg-primary px-1 py-0 mt-1",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(8,145,178)"
+          },
+          {
+            "text": "Refresh",
+            "ratio": 4.3,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-primary",
+            "fg": "rgb(13, 110, 253)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Cari Pintas",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 14,
+            "cls": "d-none d-sm-inline",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          },
+          {
+            "text": "Batal",
+            "ratio": 4.48,
+            "need": 4.5,
+            "size": 16,
+            "cls": "btn btn-outline-secondary",
+            "fg": "rgb(108, 117, 125)",
+            "bg": "rgb(248,250,252)"
+          }
+        ]
+      }
+    }
+  },
+  "toggle": {
+    "gateOpenBeforeClick": true,
+    "start": {
+      "theme": "dark",
+      "stored": "dark",
+      "aria": "false"
+    },
+    "afterClick1": {
+      "theme": "light",
+      "stored": "light",
+      "aria": "true",
+      "bg": "rgb(248, 250, 252)"
+    },
+    "afterReload": {
+      "theme": "dark",
+      "bg": "rgb(9, 11, 15)"
+    },
+    "afterClick2": {
+      "theme": "light",
+      "stored": "light"
+    }
+  },
+  "mobile": {
+    "overflow": {
+      "scrollW": 390,
+      "clientW": 390,
+      "escapees": []
+    },
+    "overlaps": [
+      "Statistik Penjualan x Orders (247x28)",
+      "Top Spenders (HoF) x Semua Orders (247x38)",
+      "Top Spenders (HoF) x Catalog & Sales (247x26)",
+      "Semua Orders x Catalog & Sales (247x28)",
+      "Produk Topup x Produk Toko (247x38)",
+      "Produk Topup x Customers & Partners (247x26)",
+      "Produk Toko x Customers & Partners (247x28)",
+      "Promo & Banner x Users (247x38)",
+      "Promo & Banner x Content & Automation (247x26)",
+      "Kode Promo x Reseller (247x38)",
+      "Kode Promo x NexShop News (247x36)",
+      "Kode Promo x Settings & Approval (247x24)"
+    ],
+    "drawer": {
+      "width": 280,
+      "left": -280,
+      "offScreen": true
+    },
+    "menuBtn": {
+      "w": 40,
+      "h": 40,
+      "visible": true
+    },
+    "afterOpen": {
+      "left": 0,
+      "width": 280,
+      "onScreen": true,
+      "overflow": 0
+    }
+  },
+  "consoleErrors": [
+    "TypeError: adminTopSpenders.map is not a function",
+    "TypeError: Cannot read properties of undefined (reading 'total')",
+    "loadResellerList error: TypeError: rows.filter is not a function"
+  ]
+}

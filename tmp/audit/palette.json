@@ -1,0 +1,30 @@
+{
+  "hues": {
+    "accent": 205,
+    "danger": 27,
+    "success": 155,
+    "warning": 75
+  },
+  "final": {
+    "accent": {
+      "dark_on": 0.576,
+      "light_on": 0.54,
+      "solid": 0.532
+    },
+    "danger": {
+      "dark_on": 0.616,
+      "light_on": 0.582,
+      "solid": 0.584
+    },
+    "success": {
+      "dark_on": 0.586,
+      "light_on": 0.552,
+      "solid": 0.544
+    },
+    "warning": {
+      "dark_on": 0.606,
+      "light_on": 0.572,
+      "solid": 0.572
+    }
+  }
+}

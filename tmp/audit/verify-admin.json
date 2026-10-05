@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "gateOpen": true,
+    "theme": "dark",
+    "redesignLoaded": true,
+    "accent": "#0090A0"
+  },
+  "views": {
+    "dashboard": {
+      "visible": true,
+      "height": 560,
+      "textLen": 2089,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "stats": {
+      "visible": true,
+      "height": 882,
+      "textLen": 1242,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "topSpenders": {
+      "visible": true,
+      "height": 120,
+      "textLen": 373,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "orders": {
+      "visible": true,
+      "height": 298,
+      "textLen": 1053,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "topup": {
+      "visible": true,
+      "height": 1227,
+      "textLen": 9972,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "products": {
+      "visible": true,
+      "height": 286,
+      "textLen": 916,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "promo": {
+      "visible": true,
+      "height": 189,
+      "textLen": 483,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "promocodes": {
+      "visible": true,
+      "height": 189,
+      "textLen": 370,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "marketplacepromo": {
+      "visible": true,
+      "height": 189,
+      "textLen": 610,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "ratings": {
+      "visible": true,
+      "height": 633,
+      "textLen": 2829,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "users": {
+      "visible": true,
+      "height": 401,
+      "textLen": 414,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "reseller": {
+      "visible": true,
+      "height": 765,
+      "textLen": 3275,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "editorial": {
+      "visible": true,
+      "height": 469,
+      "textLen": 2237,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "aimgmt": {
+      "visible": true,
+      "height": 1432,
+      "textLen": 9386,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "musicplayer": {
+      "visible": true,
+      "height": 162,
+      "textLen": 565,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "settings": {
+      "visible": true,
+      "height": 625,
+      "textLen": 19540,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "loginActivity": {
+      "visible": true,
+      "height": 341,
+      "textLen": 1254,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "waApi": {
+      "visible": true,
+      "height": 1472,
+      "textLen": 2757,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    },
+    "approvals": {
+      "visible": true,
+      "height": 308,
+      "textLen": 432,
+      "visibleCount": 1,
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "escapees": []
+      }
+    }
+  },
+  "kb": {
+    "tableExists": true,
+    "rows": 3,
+    "hasHeader": true,
+    "searchExists": true,
+    "filterExists": true,
+    "seedBtnExists": true,
+    "faqBtnExists": true,
+    "firstTitle": "Cara top up di NexShop",
+    "tableHeight": 216,
+    "afterSearchRows": 3,
+    "afterClearRows": 3
+  },
+  "toggle": {
+    "start": {
+      "theme": "light",
+      "stored": "light"
+    },
+    "afterClick": {
+      "theme": "dark",
+      "stored": "dark",
+      "aria": "false",
+      "bg": "rgb(11, 16, 20)"
+    },
+    "afterReload": {
+      "theme": "dark",
+      "bg": "rgb(11, 16, 20)"
+    },
+    "berubah": true,
+    "bertahan": true
+  },
+  "toast": {
+    "elementAtThemeButton": "I",
+    "buttonReachable": true,
+    "toastVisible": true,
+    "toastRect": {
+      "top": 884,
+      "bottom": 968,
+      "left": 1058
+    },
+    "themeButtonRect": {
+      "top": 66,
+      "bottom": 106,
+      "right": 1183
+    },
+    "themeChangedWhileToastVisible": true
+  },
+  "mobile": {
+    "overflow": {
+      "scrollW": 390,
+      "clientW": 390,
+      "escapees": []
+    },
+    "menuBtn": {
+      "w": 40,
+      "h": 40,
+      "exists": true
+    },
+    "afterOpen": {
+      "left": 0,
+      "width": 280,
+      "onScreen": true,
+      "overflow": 0
+    }
+  },
+  "consoleErrors": [
+    "Loading the script 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit' violates the following Content Security Policy directive: \"script-src 'self' ht",
+    "TypeError: adminTopSpenders.map is not a function",
+    "TypeError: Cannot read properties of undefined (reading 'total')",
+    "loadResellerList error: TypeError: rows.filter is not a function"
+  ],
+  "toggleDiagnostics": {
+    "scrollY": 0,
+    "btnRect": {
+      "top": 65,
+      "left": 1143,
+      "w": 40,
+      "h": 40
+    },
+    "stack": [
+      "I.fa-solid fa-sun",
+      "SPAN.theme-toggle-icon",
+      "BUTTON#themeToggle.theme-toggle",
+      "DIV.d-flex align-items-cente",
+      "DIV.admin-topbar"
+    ],
+    "toastsShowing": [
+      {
+        "id": "liveToast",
+        "top": 884,
+        "bottom": 968,
+        "left": 1058
+      }
+    ],
+    "themeNow": "light"
+  }
+}

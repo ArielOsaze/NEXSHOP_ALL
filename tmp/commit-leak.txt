@@ -1,0 +1,54 @@
+fix(topup): /api/topup/products bocorkan produk nonaktif + kolom internal
+
+Ditemukan lewat audit kebocoran ke endpoint publik di produksi, bukan dari
+laporan bug. Endpoint ini publik (tanpa login) dan menjawab 4,8 MB.
+
+1. 75 PRODUK YANG SUDAH TIDAK DIJUAL SUPPLIER TETAP DIKIRIM KE PUBLIK
+   `source_status` adalah status produk di sisi TokoVoucher. Kalau bukan
+   "active", supplier sudah menghentikannya - pembeli yang memesan barang itu
+   akan membayar lalu pesanannya gagal di sisi supplier.
+
+   Terukur: dari 2159 produk yang dikirim, 75 berstatus "inactive" tapi masih
+   `is_active = true` di toko (PUBGMKP11950, RXNG15840, BSMENA1000, dst).
+   Handler katalog lain (getPublicCatalog) sudah menyaring ini sejak lama:
+       if (p.source_status && p.source_status !== "active") return;
+   Jadi dua etalase menyajikan himpunan produk yang berbeda, dan yang satu
+   menjual barang yang sudah tidak ada.
+
+   Baris tanpa source_status tetap lolos: itu produk yang ditambahkan manual,
+   tidak punya status supplier untuk diperiksa.
+
+2. 20 KOLOM INTERNAL TERKIRIM KE SIAPA PUN
+   Query memakai select("*"), jadi setiap kolom tabel ikut terkirim:
+   source_raw_hash, source_product_id, source_missing_count,
+   source_last_seen_at, source_last_synced_at, source_format_form,
+   manual_category_override, manual_name_override, manual_image_override,
+   auto_managed, source_requires_server_id, dan nama kategori/operator/jenis
+   internal. Terukur 35 kolom per produk.
+
+   Diganti daftar putih 15 kolom yang benar-benar dipakai frontend. Daftar
+   putih lebih aman daripada daftar hitam: kolom baru yang ditambah nanti
+   tidak bocor dengan sendirinya.
+
+CATATAN: urutan pemasangan filter sempat salah dan sempat gagal
+   Pembersihan kolom awalnya dijalankan di dalam loop pengambilan data, jadi
+   `source_status` sudah terhapus saat filter membacanya - filter selalu
+   melihat undefined dan meloloskan semua produk. Terdeteksi oleh harness yang
+   memeriksa KELUARAN handler, bukan dengan membaca kode; sekarang pembersihan
+   dijalankan paling akhir.
+
+HARGA MODAL TIDAK BOCOR
+   Diverifikasi di produksi: `harga_beli` tidak ada di jawaban
+   /api/topup/products maupun /api/topup/public-catalog, dan tidak ada di HTML
+   halaman publik mana pun.
+
+YANG SUDAH AMAN (diverifikasi, tidak diubah)
+   - /api/topup/direct-tokovoucher menolak tanpa token, token sampah, token
+     JWT palsu, customer, reseller, staff, admin bukan owner, owner yang belum
+     verifikasi email, dan owner yang di-blacklist. Hanya owner sah (id 1 +
+     nama + email + role admin + email terverifikasi + tidak blacklist) lolos.
+   - Semua endpoint /api/topup/admin/* menolak tanpa token (401).
+   - Halaman publik (marketplace, beranda, berita) tidak memuat kredensial
+     supplier.
+
+Test: sim40, sim52, sim130-134, sim14, sim19 - semua OK.
