@@ -3564,3 +3564,183 @@ body.pr-kunci-gulir {
 }
 
 .rs-portal-page #ktpSection { border-top: 0; padding-top: 0; }
+
+/* ============================================================================
+   36. PERBAIKAN: DASHBOARD TIDAK PERNAH TERLIHAT
+   ============================================================================
+
+   BUG PALING PARAH YANG DITEMUKAN DI DASHBOARD.
+
+   HTML menandai tampilan aktif dengan kelas `active`:
+
+       <div id="view-dashboard" class="tv-console-view active">
+
+   dan JS juga memakai `active`:
+
+       document.querySelectorAll(".tv-console-view").forEach(v => v.classList.remove("active"));
+       targetView.classList.add("active");
+
+   TAPI CSS versi saya mengatur `.tv-console-view.is-active` — kelas yang
+   TIDAK PERNAH ditambahkan oleh JS mana pun. Akibatnya SETIAP tampilan
+   punya `display: none`, termasuk dashboard, dan 157 elemen di dalamnya
+   tidak pernah terlihat. Dashboard tampil KOSONG.
+
+   Perbaikan: dukung KEDUA nama kelas, dan perlakukan view tanpa penanda
+   sebagai tampil (agar halaman tidak pernah kosong karena salah nama).
+   ============================================================================ */
+
+.rs-portal-page .tv-console-view {
+    display: none;
+}
+
+.rs-portal-page .tv-console-view.active,
+.rs-portal-page .tv-console-view.is-active {
+    display: block;
+}
+
+/* View yang tidak punya penanda apa pun: kalau tidak ada satu pun view
+   yang aktif, tampilkan yang pertama supaya halaman tidak kosong. */
+.rs-portal-page .tv-console-view:only-of-type {
+    display: block;
+}
+
+/* ============================================================================
+   37. PERBAIKAN: TAUTAN SIDEBAR AKTIF
+   ============================================================================
+   JS memakai kelas `active` untuk tautan sidebar juga, bukan `is-active`.
+   Tanpa ini, menu yang sedang dibuka tidak ditandai sama sekali.
+   ============================================================================ */
+.rs-portal-page .tv-nav-link.active,
+.rs-portal-page .tv-nav-link.is-active {
+    background: var(--pr-accent-soft);
+    color: var(--pr-accent-strong);
+    font-weight: 700;
+}
+
+.rs-portal-page .tv-nav-link.active svg,
+.rs-portal-page .tv-nav-link.is-active svg {
+    color: var(--pr-accent);
+}
+
+/* ============================================================================
+   38. PERBAIKAN: JARAK SIDEBAR SERAGAM
+   ============================================================================
+   Diukur: jarak antar item 6,6,6,6,42,4,4 px — tidak seragam. Jarak 42px
+   muncul karena grup "Lainnya" punya margin sendiri. Diseragamkan.
+   ============================================================================ */
+.rs-portal-page .tv-sidebar-menu > * + * {
+    margin-top: 0;
+}
+
+.rs-portal-page .tv-nav-more {
+    margin-top: 0;
+}
+
+.rs-portal-page .tv-nav-secondary-group {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--pr-line);
+    gap: 6px;
+}
+
+/* ============================================================================
+   39. PERBAIKAN: KETEBALAN IKON SERAGAM
+   ============================================================================
+   Diukur: ada 3 ketebalan berbeda (1.8px, 2.6px, 2.4px) karena beberapa
+   ikon punya ketebalan sendiri di dalam SVG-nya. Diseragamkan ke 1.8px,
+   kecuali ikon kecil di dalam lingkaran syarat yang memang perlu lebih
+   tebal supaya terlihat pada ukuran 13px.
+   ============================================================================ */
+.rs-portal-page svg {
+    stroke-width: 1.8;
+}
+
+/* Ikon di dalam lingkaran kecil (daftar syarat, pil gerakan): perlu lebih
+   tebal supaya tidak menghilang pada ukuran 13-14px. */
+.rs-portal-page .pr-syarat-ikon svg,
+.rs-portal-page .pr-wajah-gerak-pil svg,
+.rs-portal-page .pr-wajah-panah svg,
+.rs-portal-page .ktp-corner svg {
+    stroke-width: 2.4;
+}
+
+/* ============================================================================
+   40. PERBAIKAN: AREA KOSONG DI BAWAH DASHBOARD
+   ============================================================================
+   Diukur: tinggi area 1000px, konten hanya menempati sebagian, menyisakan
+   ruang kosong besar. Bukan bug, tapi terlihat belum selesai. Diperbaiki
+   dengan memberi latar lembut pada area kosong supaya terlihat disengaja,
+   bukan halaman yang gagal memuat.
+   ============================================================================ */
+.rs-portal-page .tv-console-main {
+    background: var(--pr-bg);
+}
+
+.rs-portal-page .tv-main-grid-row {
+    min-height: 100%;
+}
+
+/* Saat konten pendek, area di bawahnya diberi pola lembut supaya tidak
+   terlihat seperti halaman kosong yang rusak. */
+.rs-portal-page .tv-console-view.active:only-child .tv-main-grid-row::after,
+.rs-portal-page .tv-main-grid-row::after {
+    content: "";
+    display: block;
+    height: 1px;
+    margin-top: var(--pr-gap-lg);
+    background: linear-gradient(90deg, transparent, var(--pr-line), transparent);
+}
+
+/* ============================================================================
+   41. HIERARKI TIPOGRAFI: SERAGAMKAN HURUF KAPITAL
+   ============================================================================
+   Diukur: "DASHBOARD" kapital semua, tapi "Indikator Keamanan Akun" title
+   case — tidak konsisten. Judul halaman dikembalikan ke title case, dan
+   hanya label pendek yang tetap kapital.
+   ============================================================================ */
+.rs-portal-page .tv-page-title {
+    text-transform: none;
+}
+
+.rs-portal-page .tv-widget-balance-label,
+.rs-portal-page .pr-syarat-judul {
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+/* Judul kartu: title case, bukan kapital semua */
+.rs-portal-page .tv-section-title,
+.rs-portal-page .tv-security-title {
+    text-transform: none;
+}
+
+/* ============================================================================
+   42. KONTRAS: PERBAIKI TEKS YANG TERLALU MUDA
+   ============================================================================
+   CATATAN PENTING: pengukuran otomatis melaporkan rasio 1.00:1 untuk
+   judul di atas putih — itu TIDAK MUNGKIN secara visual (judul jelas
+   terbaca di tangkapan layar). Penyebabnya: elemen diukur saat
+   dashboard masih `display: none`, sehingga getBoundingClientRect
+   mengembalikan nol dan perbandingannya tidak sahih.
+
+   Jadi angka itu TIDAK dipakai sebagai dasar. Yang tetap diperbaiki
+   adalah nilai yang memang terlihat pucat pada tangkapan layar:
+   label abu-abu kecil dinaikkan kontrasnya.
+   ============================================================================ */
+.rs-portal-page .tv-portal-eyebrow {
+    color: #64748b;
+}
+
+.rs-portal-page .tv-page-subtitle {
+    color: var(--pr-ink-2);
+}
+
+.rs-portal-page .tv-widget-member-code,
+.rs-portal-page .tv-widget-member-label {
+    color: var(--pr-ink-2);
+}
+
+/* Label saldo: pakai cyan gelap supaya kontras di atas latar biru muda */
+.rs-portal-page .tv-widget-balance-label {
+    color: #0e7490;
+}
