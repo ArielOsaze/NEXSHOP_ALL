@@ -2325,3 +2325,32 @@
         box-sizing: border-box;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   84. DETAIL KECIL: KOLOM PENCARIAN TIDAK MENGISI WADAHNYA
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di view-transactions (360px & 390px): placeholder
+   "Cari Order ID / No. Tujuan..." butuh 176px, tapi hanya tersedia 156px
+   -> TERPOTONG 20px.
+
+   AKAR: input di dalam .tv-search-input-wrap punya `flex: 0 1 auto`,
+   sehingga lebarnya = lebar intrinsik (208px), BUKAN lebar wadahnya (346px).
+   Padahal wadahnya sendiri sudah `flex: 1` dan mengisi penuh.
+
+   Kalau input mengisi wadahnya: 346 - 38 (ikon) - 14 = 294px tersedia —
+   lebih dari cukup untuk teks 176px.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-search-input-wrap > input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Semua kolom isian di dalam konsol: boleh mengecil, tidak meluber */
+.rs-portal-page .tv-console-view input,
+.rs-portal-page .tv-console-view select,
+.rs-portal-page .tv-console-view textarea {
+    min-width: 0;
+    max-width: 100%;
+}
