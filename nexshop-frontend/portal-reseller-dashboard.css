@@ -602,10 +602,10 @@
 /* Pembungkus isi: dua kolom — teks | tombol */
 .rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;   /* FIX: auto -> 1 kolom, kolom 1 tidak bisa jadi 0px */
-    grid-template-areas:
-        "judul  tombol"
-        "teks   tombol" !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    /* grid-template-areas DIHAPUS: "judul tombol" / "teks tombol" memaksa
+       browser membuat 2 KOLOM bernama meski grid-template-columns bilang
+       1 kolom -> hasil akhir 0px 1706px. Konflik template. */
     align-items: start !important;
     gap: 4px 18px !important;
     width: 100% !important;
