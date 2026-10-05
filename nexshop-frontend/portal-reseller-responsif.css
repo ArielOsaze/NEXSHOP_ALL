@@ -2704,3 +2704,30 @@
         min-width: 0;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   92. KOLOM PENCARIAN DIJEJALKAN JADI 177px DI TABLET (768px)
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di view-products, layar 768px:
+
+       <div csp="s8a1c79c8b792ed">   flex row wrap, 708px, gap 10px
+         ├─ <div csp="s68443324e11c71"> 521px  "Tampilan: Grid Foto Tabel..."
+         └─ .tv-search-input-wrap          177px  <- pencarian
+
+   Placeholder "Cari Kode SKU / Denom..." butuh 167px + padding 52px = 219px,
+   tersedia 177px -> TERPOTONG 43px.
+
+   KENAPA TIDAK TURUN BARIS: wadahnya sudah `flex-wrap: wrap`, tapi
+   521 + 177 + 10 = 708 = lebar wadah. Jadi secara teknis MASIH MUAT,
+   dan pencariannya tidak turun baris — ia hanya mengecil sampai 177px.
+   `flex: 1 1 0%` membuatnya bisa mengecil sampai nol.
+
+   PERBAIKAN: beri lebar minimum yang cukup untuk placeholder-nya. Dengan
+   min-width 220px, 521 + 220 + 10 = 751 > 708, sehingga pencariannya
+   TURUN BARIS dan mendapat lebar penuh.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-console-view .tv-search-input-wrap {
+    /* 220px = placeholder terpanjang (167px) + padding (52px) */
+    min-width: min(220px, 100%);
+}
