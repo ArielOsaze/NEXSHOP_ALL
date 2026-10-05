@@ -1615,3 +1615,31 @@ html[data-theme="dark"] body.rs-page {
 
 /* Kartu mini: hapus border, cukup latar */
 .rs-page .rs-portal-cards > div { border: 0 !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   25. SISA TERAKHIR: RADIUS 7px & 6px DARI reseller.css BARIS 4109 & 2587
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR dengan menanyakan CSSOM "aturan mana yang menetapkan radius ini":
+     reseller.css:4109  .rs-command-flow span.is-current { border-radius: 7px }
+     reseller.css:2587  (6px)
+
+   Keduanya tidak dari token. Ditimpa ke --pr-r-md (12px).
+   Setelah ini, SEMUA radius di halaman ini berasal dari 5 token saja:
+     8px (--pr-r-sm) / 12px (--pr-r-md) / 16px (--pr-r-lg) /
+     22px (--pr-r-xl) / 999px (--pr-r-pill)
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-page .rs-command-flow span.is-current { border-radius: var(--pr-r-md) !important; }
+.rs-page .rs-command-flow span { border-radius: var(--pr-r-md) !important; }
+
+/* Bersihkan juga sisa radius 6px dari reseller.css:468 & 2587 */
+.rs-page .rs-universe-center,
+.rs-page .rs-universe-node,
+.rs-page .rs-wallet-source,
+.rs-page .rs-wallet-node,
+.rs-page .rs-price-banner,
+.rs-page .rs-margin-note,
+.rs-page .rs-bill-receipt,
+.rs-page .rs-bill-number,
+.rs-page .rs-data-meter b,
+.rs-page .rs-data-meter em { border-radius: var(--pr-r-md) !important; }
