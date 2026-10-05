@@ -1692,7 +1692,9 @@
     .rs-portal-page .tv-stat-nominal-pill,
     .rs-portal-page .tv-transaksi-stats-row * {
         min-width: 0;
-        overflow-wrap: anywhere;
+        /* break-word, bukan anywhere — lihat catatan di daftar keamanan */
+        overflow-wrap: break-word;
+        word-break: normal;
     }
 
     /* ── Kontrol grafik: satu baris, bukan bertumpuk 85px ── */
@@ -1942,8 +1944,21 @@
 .rs-portal-page .tv-security-link-item > span:last-child,
 .rs-portal-page .tv-security-link-item > span {
     min-width: 0;
-    overflow-wrap: anywhere;
+    /* break-word, BUKAN anywhere: `anywhere` memecah kata di sembarang
+       tempat sehingga teks jadi satu huruf per baris di kolom sempit.
+       break-word hanya memecah kalau kata benar-benar tidak muat. */
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
     white-space: normal;
+}
+
+/* Di ponsel, kartu keamanan diberi lebar penuh supaya teksnya lega.
+   Dua kolom membuat kolomnya terlalu sempit untuk kalimat status. */
+@media (max-width: 640px) {
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
+        grid-column: 1 / -1;
+    }
 }
 
 .rs-portal-page .tv-security-link-item svg {
