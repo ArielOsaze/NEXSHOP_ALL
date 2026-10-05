@@ -771,12 +771,19 @@
    Perbaikan: latar biru-gelap transparan, teks terang.
    ══════════════════════════════════════════════════════════════════════════ */
 
-.rs-portal-page:has(#sectionAuth:not([hidden])) [data-csp-style],
+/* CATATAN: selektor [data-csp-style] di sini TERLALU LUAS -- ia juga
+   mengenai tombol pw-lihat sehingga latarnya jadi transparan dan terlihat
+   sebagai kotak putih. Diganti ke daftar kelas yang spesifik saja. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-note,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-note"],
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"],
-.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="note"] {
-    background-color: transparent !important;
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="portal-terpisah"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="terpisah"] {
+    background-color: #16302C !important;
+    border: 1px solid #2A4A44 !important;
+    border-radius: 7px !important;
+    color: #B8B8B8 !important;
+    -webkit-text-fill-color: #B8B8B8 !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-note,
@@ -794,4 +801,46 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"] strong {
     color: #4ECFB8 !important;
     -webkit-text-fill-color: #4ECFB8 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   21. DUA SISA KONTRAS
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR setelah aturan 19-20:
+     1.91:1  "Tampilkan"                   abu di rgb(236,254,255)
+     1.86:1  "Masuk ke Konsol Distributor" abu di rgb(8,145,178)
+
+   1. Tombol "Tampilkan": latarnya jadi hampir putih karena aturan 20 yang
+      terlalu luas sempat membatalkan latar gelapnya. Sekarang dilindungi
+      dengan aturan eksplisit yang lebih spesifik.
+
+   2. Tombol "Masuk ke Konsol Distributor": teksnya abu, padahal latarnya
+      cyan penuh -- harus PUTIH.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Tombol Tampilkan: kunci latar gelapnya, jangan sampai dibatalkan aturan lain */
+.rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) button.pw-lihat {
+    background-color: #292929 !important;
+    background-image: none !important;
+    border: 1px solid #3D3D3D !important;
+    color: #7DD3E8 !important;
+    -webkit-text-fill-color: #7DD3E8 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"] span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button.pw-lihat span {
+    color: #7DD3E8 !important;
+    -webkit-text-fill-color: #7DD3E8 !important;
+}
+
+/* Tombol berlatar CYAN: teks WAJIB putih */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-submit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button[type="submit"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) a[class*="primary"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="btn-primary"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="console"] {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
