@@ -2867,6 +2867,19 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
     font-weight: 400;
 }
 
+/* Syarat wajib (mis. "harus dipotret langsung, tidak bisa dari galeri")
+   TIDAK boleh tampil seperti teks bantuan biasa — kalau pendaftar
+   melewatkannya, dia akan mencari tombol unggah yang memang tidak ada,
+   lalu mengira halamannya rusak. Diberi warna peringatan + ikon. */
+.reg-group-hint.is-wajib {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #ffd166;
+    font-weight: 600;
+}
+.reg-group-hint.is-wajib i { font-size: 0.78rem; }
+
 /* Label: sebelumnya w800 @ 0.76rem — terlalu berat untuk teks kecil,
    dan karena SEMUA label memakai bobot itu, tidak ada hierarki.
    Sekarang medium (600) dengan warna lebih terang supaya terbaca. */
