@@ -2542,3 +2542,44 @@
     /* ── #3 .tv-pending-banner: 32px ikon + 312px teks. Ini SUDAH BENAR —
        ikon memang kecil dan teksnya mengisi sisa. Tidak diubah. ── */
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   88. BARIS TOMBOL MODE: 4 TOMBOL DIJEJALKAN KE 346px (nowrap)
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di view-products (ponsel 390px):
+
+       <div csp="s68443324e11c71">   flex row NOWRAP, 346px, 4 anak, gap 8px
+         ├─ [Grid Foto]    105px  <- membungkus 2 baris (62px)
+         ├─ [Tabel Rinci]  111px  <- membungkus 2 baris (62px)
+         └─ 2 tombol lain
+
+   Tersedia per tombol: (346 - 3x8) / 4 = 80px. Tapi label + ikon 18px + gap
+   8px + padding 28px butuh ~120px. Karena wadahnya `nowrap`, tombol TIDAK
+   BISA turun baris — ia hanya bisa menyusut, dan teksnya membungkus.
+
+   PERBAIKAN: izinkan wadahnya membungkus di ponsel, dan beri tombol lebar
+   minimum yang cukup untuk labelnya. Ini lebih baik daripada memaksa
+   `nowrap` pada teks (yang akan memotong label).
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+
+    /* Wadah baris tombol mode: boleh membungkus */
+    .rs-portal-page .tv-console-view [data-csp-style="s68443324e11c71"] {
+        flex-wrap: wrap !important;
+    }
+
+    /* Tombol di dalamnya: lebar minimum yang cukup untuk label + ikon */
+    .rs-portal-page .tv-console-view [data-csp-style="s68443324e11c71"] > * {
+        flex: 1 1 auto;
+        min-width: 118px;
+        white-space: nowrap;
+    }
+
+    /* ── ATURAN UMUM untuk SEMUA baris tombol di konsol ──
+       Baris flex yang berisi 3+ tombol dan tidak bisa membungkus akan
+       selalu menjepit tombolnya di ponsel. Biarkan membungkus. */
+    .rs-portal-page .tv-console-view > div > div[data-csp-style] {
+        min-width: 0;
+    }
+}
