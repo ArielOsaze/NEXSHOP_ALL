@@ -1352,7 +1352,7 @@
         }
     </style>
 <link rel="stylesheet" href="/inline-styles.css?v=20260829-visual-regression-1">
-<link rel="stylesheet" href="/portal-reseller.css?v=20261005-face-verify-1">
+<link rel="stylesheet" href="/portal-reseller.css?v=20261005-ui-polish-1">
 <script defer src="/csp-legacy-handlers.js?v=20260909-portal-qris-selection-1"></script>
 <script defer src="/portal-reseller-ui.js?v=20260903-portal-mobile-nav-3"></script>
 </head>
@@ -1366,12 +1366,12 @@
         <div class="tv-auth-layout">
             <section class="tv-auth-intro" aria-labelledby="portalAuthHeadline">
                 <span class="tv-auth-kicker"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> NexShop Partner Portal</span>
-                <h1 id="portalAuthHeadline">Satu konsol untuk operasi reseller yang lebih terukur.</h1>
-                <p>Kelola pengajuan kemitraan, status KYC, katalog harga modal, saldo, dan integrasi API dari ruang kerja khusus—tanpa mencampur akun belanja pelanggan.</p>
-                <ul class="tv-auth-trust-list" aria-label="Keunggulan keamanan portal">
-                    <li><span class="tv-auth-trust-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span><span><strong>Identitas portal terpisah</strong>Email dan password Partner Portal tidak dapat ditukar dengan akun belanja NexShop.</span></li>
-                    <li><span class="tv-auth-trust-icon"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i></span><span><strong>TOTP 2FA opsional</strong>Tambahkan authenticator dan recovery code sekali pakai saat akun siap diamankan.</span></li>
-                    <li><span class="tv-auth-trust-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span><span><strong>Review KYC transparan</strong>Pantau status pengajuan dan catatan verifikasi dari dashboard mitra.</span></li>
+                <h1 id="portalAuthHeadline">Jualan top-up dengan harga modal.</h1>
+                <p>Daftar sekali, lalu pakai API kami untuk jualan di toko atau bot kamu sendiri. Harga khusus mitra langsung berlaku, dan saldo bisa dipantau dari satu dashboard.</p>
+                <ul class="tv-auth-trust-list">
+                    <li><span class="tv-auth-trust-icon"><i class="fa-solid fa-percent" aria-hidden="true"></i></span><span><strong>Harga modal, bukan harga jual</strong>Diskon mitra otomatis terpasang di setiap produk — mulai 2% (Silver) sampai 5% (Platinum).</span></li>
+                    <li><span class="tv-auth-trust-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span><span><strong>Siap disambung ke sistem kamu</strong>API key dan webhook tersedia begitu pengajuan disetujui, lengkap dengan dokumentasi.</span></li>
+                    <li><span class="tv-auth-trust-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span><span><strong>Saldo &amp; transaksi terlihat jelas</strong>Pantau pemakaian, sisa saldo, dan riwayat pesanan tanpa perlu tanya admin.</span></li>
                 </ul>
             </section>
             <div class="tv-guest-auth-wrap tv-auth-card">
@@ -1468,68 +1468,97 @@
                 <form id="formResellerRegister">
                     <div id="regErrorMsg" class="tv-auth-error-message" data-csp-style="sc6479dc91a2daf"></div>
 
-                    <div class="tv-register-grid">
-                        <div>
-                            <label class="form-label" for="regEmail">Email Portal Reseller (wajib berbeda) <span data-csp-style="sc0b89d302c9562">*</span></label>
-                            <input type="email" id="regEmail" required placeholder="mitra@domain.com" data-csp-style="s366a3e19b27d65">
+                    <!-- Kelompok 1: kredensial masuk portal -->
+                    <fieldset class="reg-group">
+                        <legend class="reg-group-title">
+                            <span class="reg-group-num">1</span> Akun Portal
+                            <span class="reg-group-hint">Untuk masuk ke portal setelah disetujui</span>
+                        </legend>
+                        <div class="tv-register-grid">
+                            <div>
+                                <label class="form-label" for="regEmail">Email <span class="reg-wajib">*</span></label>
+                                <input type="email" id="regEmail" required placeholder="mitra@domain.com" data-csp-style="s366a3e19b27d65">
+                                <small class="reg-hint">Boleh berbeda dari email akun belanja kamu.</small>
+                            </div>
+                            <div>
+                                <label class="form-label" for="regPassword">Password <span class="reg-wajib">*</span></label>
+                                <input type="password" id="regPassword" required minlength="8" placeholder="Minimal 8 karakter" data-csp-style="s366a3e19b27d65">
+                            </div>
                         </div>
-                        <div>
-                            <label class="form-label" for="regPassword">Password Portal Reseller <span data-csp-style="sc0b89d302c9562">*</span></label>
-                            <input type="password" id="regPassword" required minlength="8" placeholder="Min. 8 Karakter" data-csp-style="s366a3e19b27d65">
-                        </div>
-                    </div>
+                    </fieldset>
 
-                    <div class="tv-register-grid">
-                        <div>
-                            <label class="form-label" for="regFullname">Nama Lengkap (KTP) <span data-csp-style="sc0b89d302c9562">*</span></label>
-                            <input type="text" id="regFullname" required placeholder="Nama Lengkap" data-csp-style="s366a3e19b27d65">
+                    <!-- Kelompok 2: identitas sesuai KTP -->
+                    <fieldset class="reg-group">
+                        <legend class="reg-group-title">
+                            <span class="reg-group-num">2</span> Data Diri
+                            <span class="reg-group-hint">Harus sama persis dengan KTP</span>
+                        </legend>
+                        <div class="tv-register-grid">
+                            <div>
+                                <label class="form-label" for="regFullname">Nama Lengkap <span class="reg-wajib">*</span></label>
+                                <input type="text" id="regFullname" required placeholder="Sesuai KTP" data-csp-style="s366a3e19b27d65">
+                            </div>
+                            <div>
+                                <label class="form-label" for="regWhatsapp">No. WhatsApp <span class="reg-wajib">*</span></label>
+                                <input type="tel" id="regWhatsapp" required placeholder="08xxxxxxxxxx" data-csp-style="s366a3e19b27d65">
+                                <small class="reg-hint">Dipakai untuk kabar persetujuan.</small>
+                            </div>
                         </div>
-                        <div>
-                            <label class="form-label" for="regWhatsapp">No. WhatsApp <span data-csp-style="sc0b89d302c9562">*</span></label>
-                            <input type="tel" id="regWhatsapp" required placeholder="08xxxxxxxxxx" data-csp-style="s366a3e19b27d65">
+                        <div class="tv-register-grid">
+                            <div>
+                                <label class="form-label" for="regNik">NIK (16 digit) <span class="reg-wajib">*</span></label>
+                                <input type="text" id="regNik" required maxlength="16" inputmode="numeric" placeholder="16 angka pada KTP" data-csp-style="s366a3e19b27d65">
+                            </div>
+                            <div>
+                                <label class="form-label" for="regStoreName">Nama Toko <span class="reg-opsional">opsional</span></label>
+                                <input type="text" id="regStoreName" placeholder="Contoh: Rex Topup" data-csp-style="s366a3e19b27d65">
+                            </div>
                         </div>
-                    </div>
+                    </fieldset>
 
-                    <div class="tv-register-grid">
-                        <div>
-                            <label class="form-label" for="regNik">NIK KTP (16 Digit) <span data-csp-style="sc0b89d302c9562">*</span></label>
-                            <input type="text" id="regNik" required maxlength="16" placeholder="33xxxxxxxxxxxxxx" data-csp-style="s366a3e19b27d65">
+                    <!-- Kelompok 3: gambaran usaha (opsional, bisa dilewati) -->
+                    <fieldset class="reg-group">
+                        <legend class="reg-group-title">
+                            <span class="reg-group-num">3</span> Gambaran Usaha
+                            <span class="reg-group-hint">Membantu kami menyesuaikan layanan</span>
+                        </legend>
+                        <div class="tv-register-grid">
+                            <div>
+                                <label class="form-label" for="regChannel">Cara Jualan</label>
+                                <select id="regChannel" data-csp-style="s562c5b18e8fe04">
+                                    <option value="Website Sendiri (API/Integrasi)">Website sendiri (pakai API)</option>
+                                    <option value="WhatsApp / Bot Otomatis">WhatsApp / bot otomatis</option>
+                                    <option value="Konter Fisik / Toko Offline">Konter / toko offline</option>
+                                    <option value="Marketplace (Shopee/Tokopedia)">Marketplace (Shopee/Tokopedia)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label" for="regMonthly">Perkiraan Omzet / Bulan</label>
+                                <select id="regMonthly" data-csp-style="s562c5b18e8fe04">
+                                    <option value="Rp 5 - 20 Juta / Bulan">Rp 5 - 20 juta</option>
+                                    <option value="Rp 20 - 50 Juta / Bulan">Rp 20 - 50 juta</option>
+                                    <option value="> Rp 50 Juta / Bulan">Di atas Rp 50 juta</option>
+                                </select>
+                            </div>
                         </div>
-                        <div>
-                            <label class="form-label" for="regStoreName">Nama Usaha / Toko</label>
-                            <input type="text" id="regStoreName" placeholder="Contoh: Rex Topup" data-csp-style="s366a3e19b27d65">
-                        </div>
-                    </div>
+                    </fieldset>
 
-                    <div class="tv-register-grid">
-                        <div>
-                            <label class="form-label" for="regChannel">Kanal Penjualan</label>
-                            <select id="regChannel" data-csp-style="s562c5b18e8fe04">
-                                <option value="Website Sendiri (API/Integrasi)">Website Sendiri (API/Integrasi)</option>
-                                <option value="WhatsApp / Bot Otomatis">WhatsApp / Bot Otomatis</option>
-                                <option value="Konter Fisik / Toko Offline">Konter Fisik / Toko Offline</option>
-                                <option value="Marketplace (Shopee/Tokopedia)">Marketplace (Shopee/Tokopedia)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="form-label" for="regMonthly">Estimasi Transaksi</label>
-                            <select id="regMonthly" data-csp-style="s562c5b18e8fe04">
-                                <option value="Rp 5 - 20 Juta / Bulan">Rp 5 - 20 Juta / Bulan</option>
-                                <option value="Rp 20 - 50 Juta / Bulan">Rp 20 - 50 Juta / Bulan</option>
-                                <option value="> Rp 50 Juta / Bulan">&gt; Rp 50 Juta / Bulan</option>
-                            </select>
-                        </div>
-                    </div>
+                    <!-- Kelompok 4: berkas verifikasi -->
+                    <fieldset class="reg-group">
+                        <legend class="reg-group-title">
+                            <span class="reg-group-num">4</span> Verifikasi Berkas
+                            <span class="reg-group-hint">Wajib — tanpa ini pengajuan tidak bisa ditinjau</span>
+                        </legend>
 
                     <!-- Upload Foto KTP -->
                     <div data-csp-style="sc0cf36691966f4">
-                        <label class="form-label">Foto KTP Asli (KYC) <span data-csp-style="sc0b89d302c9562">*</span></label>
+                        <label class="form-label">Foto KTP <span class="reg-wajib">*</span></label>
                         <div id="ktpDropzone" data-csp-style="sd45a618d56869b">
                             <input aria-label="Unggah foto KTP untuk verifikasi" type="file" id="ktpFile" accept="image/*" data-csp-style="sd0466aa33fa806">
                             <div id="ktpUploadPrompt">
                                 <i class="fa-regular fa-image" data-csp-style="s70c22bdd5565f7" aria-hidden="true"></i>
-                                <div data-csp-style="s2706ff4a0d9ff6">Klik untuk Unggah Foto KTP</div>
-                                <div data-csp-style="s59429616482a6c">Format JPG, PNG (Maks 5MB)</div>
+                                <div data-csp-style="s2706ff4a0d9ff6">Ketuk untuk pilih foto KTP</div>
+                                <div data-csp-style="s59429616482a6c">Pastikan seluruh kartu terlihat &amp; tidak silau</div>
                             </div>
                             <!-- BUG FIX: style lama menulis `display` DUA KALI
                                  ("display:none; ... ;display:inline-block"). Deklarasi
@@ -1565,14 +1594,15 @@
                         </label>
 
                         <div id="faceIdlePanel" class="face-panel">
-                            <p class="face-panel-text">
-                                Wajah kamu akan dicocokkan dengan foto KTP untuk mencegah pemakaian KTP orang lain.
-                                Kamera hanya aktif saat kamu menekan tombol di bawah, dan foto selfie disimpan terenkripsi.
-                            </p>
+                            <div class="face-note">
+                                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                                <span>Kami cocokkan wajahmu dengan foto KTP supaya KTP orang lain tidak bisa dipakai mendaftar.</span>
+                            </div>
                             <button type="button" id="btnMulaiFaceScan" class="tv-auth-primary" data-csp-onclick="hstartFaceScan">
                                 <i class="fa-solid fa-camera" aria-hidden="true"></i>
                                 <span>Mulai Verifikasi Wajah</span>
                             </button>
+                            <small class="reg-hint reg-hint-center">Kamera hanya menyala saat tombol ditekan. Foto selfie disimpan terenkripsi.</small>
                         </div>
 
                         <div id="faceCameraPanel" class="face-panel" hidden>
@@ -1597,17 +1627,19 @@
                     </div>
 
                     <div data-csp-style="se13d3bb5fe5799">
-                        <label class="form-label" for="regNote">Catatan Tambahan (Opsional)</label>
-                        <textarea id="regNote" rows="2" placeholder="Catatan untuk verifikator..." data-csp-style="s366a3e19b27d65"></textarea>
+                        <label class="form-label" for="regNote">Catatan untuk Verifikator <span class="reg-opsional">opsional</span></label>
+                        <textarea id="regNote" rows="2" placeholder="Ada hal yang perlu kami tahu?" data-csp-style="s366a3e19b27d65"></textarea>
                     </div>
+                    </fieldset>
 
                     <div id="resellerRegisterTurnstile" class="auth-turnstile" hidden></div>
                     <p id="resellerRegisterTurnstileStatus" class="auth-error hidden" role="alert" aria-live="polite"></p>
 
                     <button type="submit" id="btnRegisterSubmit" class="tv-auth-primary" data-csp-style="s8ace4e6d67ca68">
                         <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-                        <span>Daftar Akun Portal Reseller &amp; Kirim Berkas KYC</span>
+                        <span>Kirim Pengajuan</span>
                     </button>
+                    <p class="reg-footnote">Kami tinjau dalam 1×24 jam kerja. Hasilnya dikabari lewat WhatsApp yang kamu isi di atas.</p>
                 </form>
             </div>
             </div>

@@ -2813,3 +2813,150 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 .face-result-badge.is-good { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
 .face-result-badge.is-warn { background: rgba(234, 179, 8, 0.15); color: #facc15; }
 .face-result-badge.is-bad  { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+/* ===========================================================
+   PERBAIKAN UI/UX FORM PENDAFTARAN RESELLER
+   -----------------------------------------------------------
+   Hasil audit: form terasa panjang & melelahkan karena ritme
+   spacing datar (semua field berjarak sama), label kecil tapi
+   sangat tebal (w800) sehingga semua label "berteriak" dengan
+   volume sama, dan wajib/opsional tidak terbaca karena semua
+   ditandai bintang merah.
+   =========================================================== */
+
+/* Fieldset dipakai untuk mengelompokkan form. Default browser
+   memberi border & padding yang merusak tata letak, jadi direset. */
+.reg-group {
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+}
+
+.reg-group-title {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 0 0 9px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    color: #e8eefc;
+    font-size: 0.86rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+}
+
+.reg-group-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: rgba(0, 194, 232, 0.14);
+    color: #4dd8f0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.reg-group-hint {
+    color: #8a99b5;
+    font-size: 0.74rem;
+    font-weight: 400;
+}
+
+/* Label: sebelumnya w800 @ 0.76rem — terlalu berat untuk teks kecil,
+   dan karena SEMUA label memakai bobot itu, tidak ada hierarki.
+   Sekarang medium (600) dengan warna lebih terang supaya terbaca. */
+.rs-portal-page #formResellerRegister .form-label {
+    margin-bottom: 6px !important;
+    color: #b9c6de !important;
+    font-size: 0.795rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.005em;
+}
+
+.reg-wajib {
+    color: #ff7a7a;
+    font-weight: 700;
+    margin-left: 1px;
+}
+
+/* Penanda "opsional" berbentuk pil — jauh lebih mudah dipindai
+   daripada mengandalkan ada/tidaknya bintang merah. */
+.reg-opsional {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 7px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #8a99b5;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: lowercase;
+}
+
+.reg-hint {
+    display: block;
+    margin-top: 5px;
+    color: #7d8ba6;
+    font-size: 0.735rem;
+    line-height: 1.45;
+    font-weight: 400;
+}
+
+.reg-hint-center { text-align: center; margin-top: 9px; }
+
+.reg-footnote {
+    margin: 11px 0 0;
+    color: #7d8ba6;
+    font-size: 0.745rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Catatan pada bagian verifikasi wajah. Sebelumnya berupa paragraf
+   abu-abu di atas latar biru gelap — kontrasnya di bawah standar dan
+   tampak seperti catatan pasif, padahal ini instruksi wajib. */
+.face-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 13px;
+    padding: 11px 13px;
+    border-left: 3px solid #00c2e8;
+    border-radius: 0 8px 8px 0;
+    background: rgba(0, 194, 232, 0.09);
+    color: #cfe4f5;
+    font-size: 0.795rem;
+    line-height: 1.5;
+}
+.face-note i { color: #4dd8f0; margin-top: 2px; flex-shrink: 0; }
+
+/* Input: beri napas lebih dan fokus yang jelas. */
+.rs-portal-page #formResellerRegister input,
+.rs-portal-page #formResellerRegister select,
+.rs-portal-page #formResellerRegister textarea {
+    font-size: 0.875rem;
+}
+
+.rs-portal-page #formResellerRegister input::placeholder,
+.rs-portal-page #formResellerRegister textarea::placeholder {
+    color: #9aa7bd;
+    opacity: 1;
+}
+
+/* Kotak info "akun portal terpisah" — kontrasnya dinaikkan karena
+   teks abu-biru di atas biru gelap sulit dibaca. */
+.rs-portal-page #authPaneRegister .tv-auth-notice,
+.rs-portal-page #authPaneRegister .tv-portal-separate-note {
+    color: #cfe4f5 !important;
+}
+
+@media (max-width: 640px) {
+    .reg-group { margin-bottom: 18px; }
+    .reg-group-hint { display: block; width: 100%; }
+}
