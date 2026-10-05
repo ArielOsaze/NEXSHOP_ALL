@@ -537,3 +537,54 @@ main p, main li, main dd, main dt, main figcaption, main cite {
 [class*="btn"], button, [class*="button"] {
     border-radius: var(--pr-r-md) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   29. NETRALKAN RADIUS DARI style.css & marketplace-theme.css
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: sisa radius di luar token berasal dari DUA berkas global yang
+   dimuat SEMUA halaman:
+       style.css             41 kecocokan (4px, 14px, 20px, ...)
+       marketplace-theme.css 22 kecocokan (10px, 11px, 18px, 24px, ...)
+
+   Kedua berkas itu TIDAK disentuh — mengubahnya berisiko merusak seluruh
+   situs (marketplace, berita, topup, dll).
+
+   Sebagai gantinya, radius dinetralkan DI HALAMAN INI saja lewat aturan
+   yang lebih spesifik.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Semua elemen yang masih memakai radius non-token di halaman ini */
+[class*="nexbot"],
+[class*="cookie"],
+[class*="consent"],
+[class*="mkt-"],
+[class*="nx-"] {
+    --mkt-radius: var(--pr-r-md);
+}
+
+/* Widget chatbot */
+[class*="nexbot"][class*="float"],
+[class*="nexbot"][class*="btn"],
+[class*="nexbot"][class*="bubble"] {
+    border-radius: var(--pr-r-pill) !important;
+}
+
+[class*="nexbot"][class*="card"],
+[class*="nexbot"][class*="panel"],
+[class*="nexbot"][class*="window"],
+[class*="nexbot"][class*="box"] {
+    border-radius: var(--pr-r-lg) !important;
+}
+
+/* Widget cookie */
+[class*="cookie"][class*="banner"],
+[class*="cookie"][class*="card"],
+[class*="cookie"][class*="panel"] {
+    border-radius: var(--pr-r-lg) !important;
+}
+
+[class*="cookie"] button,
+[class*="consent"] button {
+    border-radius: var(--pr-r-md) !important;
+}

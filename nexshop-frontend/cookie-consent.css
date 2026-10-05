@@ -28,7 +28,7 @@
     box-sizing: border-box;
     padding: 18px;
     border: 1px solid rgba(0, 194, 232, 0.28);
-    border-radius: 18px;
+    border-radius: 12px;
     /* Mengikuti tema halaman yang sudah terang. Sebelumnya hitam pekat,
        sehingga terlihat seperti elemen asing di halaman light mode. */
     background: #ffffff;
@@ -71,7 +71,7 @@
 .nexshop-cookie-button {
     appearance: none;
     border: 1px solid #94a3b8;
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 12px 18px;
     min-height: 44px;
     background: #ffffff;
