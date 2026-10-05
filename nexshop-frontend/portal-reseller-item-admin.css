@@ -533,3 +533,53 @@
         margin-left: auto !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. TAB KATEGORI PRODUK "KEGEDEAN" -- SAMAKAN DENGAN ADMIN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR:
+     .tv-cat-tab-btn  tinggi 44px  font 15px  radius 7px  padding 9px 16px
+     ADMIN .btn       tinggi 38px  font 13px  radius 7px
+
+   Pemilik toko bilang "di kategori produk jadi gede banget" -- benar,
+   tab kategori 6px lebih tinggi dan fontnya 2px lebih besar dari tombol
+   admin. Radius sudah sama (7px = token --pr-r-sm).
+
+   Perbaikan: tinggi 38px + font 13px (0.8125rem) persis admin.
+   13px masih di atas standar minimum pemilik toko (12,8px).
+   Padding 8px 14px supaya lebar tidak ikut membengkak.
+
+   SCROLL: baris ini memang bisa di-scroll (scrollWidth 1442 > clientWidth
+   1276). Ditambah penanda gradien di kanan supaya mitra TAHU masih ada
+   kategori lain -- tanpa penanda, tab terakhir terlihat "terpotong".
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-cat-tab-btn {
+    min-height: 38px !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    border-radius: var(--pr-r-sm, 7px) !important;
+}
+
+/* Penanda bisa di-scroll: gradien halus di tepi kanan baris kategori */
+.rs-portal-page .tv-prod-category-tabs-scroll {
+    position: relative !important;
+    padding-right: 28px !important;
+    background-image: linear-gradient(to right,
+        rgba(255, 255, 255, 0) calc(100% - 28px),
+        rgba(255, 255, 255, 0.96) 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 28px 100% !important;
+    background-position: right center !important;
+    scrollbar-width: thin !important;
+}
+
+.rs-portal-page .tv-prod-category-tabs-scroll::-webkit-scrollbar {
+    height: 6px !important;
+}
+
+.rs-portal-page .tv-prod-category-tabs-scroll::-webkit-scrollbar-thumb {
+    background: var(--pr-line, #cbd5e1) !important;
+    border-radius: 999px !important;
+}
