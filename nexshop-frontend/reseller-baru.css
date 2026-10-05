@@ -1696,3 +1696,66 @@ html[data-theme="dark"] body.rs-page {
     border-radius: var(--pr-r-md) !important;
     transform: none !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   28. AKAR SEBENARNYA: <html class="dark"> DARI theme-init.js
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN DENGAN MEMBACA PIKSEL PNG (bukan getComputedStyle):
+
+     getComputedStyle(body).backgroundColor = rgb(245, 248, 252)  <- TERANG
+     tapi 68% piksel di screenshot = GELAP (lum 11-14 dari 255)
+
+   Kenapa? theme-init.js menetapkan <html class="dark">, dan
+   marketplace-theme.css punya aturan `html.dark` yang menetapkan latar GELAP
+   pada html/body. Aturan itu menang atas `body.rs-page` milikku karena
+   selektornya lebih spesifik (html.dark body vs body.rs-page).
+
+   PELAJARAN: getComputedStyle pada SATU elemen tidak membuktikan apa yang
+   TERLIHAT. Kalau ada elemen leluhur dengan latar gelap, warna efektifnya
+   berbeda. SELALU verifikasi dengan sampel piksel screenshot.
+
+   PERBAIKAN: matikan tema gelap untuk halaman ini di SEMUA tingkat.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Semua kombinasi selektor yang mungkin dipakai berkas lain */
+html.dark,
+html.dark body.rs-page,
+html[data-theme="dark"],
+html[data-theme="dark"] body.rs-page,
+html[data-bs-theme="dark"],
+html[data-bs-theme="dark"] body.rs-page {
+    background-color: #f5f8fc !important;
+    background-image: none !important;
+    color-scheme: light !important;
+}
+
+html.dark body.rs-page,
+html[data-theme="dark"] body.rs-page,
+html[data-bs-theme="dark"] body.rs-page {
+    color: #0f172a !important;
+}
+
+/* marketplace-theme.css mungkin menetapkan variabelnya sendiri */
+html.dark,
+html[data-theme="dark"] {
+    --mkt-bg: #f5f8fc;
+    --mkt-surface: #ffffff;
+    --mkt-text: #0f172a;
+    --mkt-muted: #64748b;
+    --mkt-border: #e2e8f0;
+    --bs-body-bg: #f5f8fc;
+    --bs-body-color: #0f172a;
+}
+
+/* Semua section di halaman ini: pastikan latarnya dari token kita */
+.rs-page main,
+.rs-page section,
+.rs-page .rs-hero,
+.rs-page .rs-section {
+    background-color: transparent !important;
+}
+
+.rs-page .rs-header { background-color: rgba(255, 255, 255, 0.92) !important; }
+.rs-page .rs-trust-strip { background-color: #ffffff !important; }
+.rs-page .rs-footer { background-color: #ffffff !important; }
