@@ -105,3 +105,66 @@ html.dark #tickerTrack .text-brand-indigo,
 html[data-theme="dark"] #tickerTrack .text-brand-indigo {
     color: #38bdf8;
 }
+
+/* ============================================================================
+   SASARAN SENTUH DI DRAWER & MENU: MINIMAL 44px
+   ============================================================================
+   Terukur di produksi, beberapa tombol di dalam drawer akun dan menu ponsel
+   hanya 28-38px tingginya:
+     .drawer-wallet-topup-btn      84x32
+     .nx-wallet-nav-btn            93x41
+     .modal-close                  33x33
+     tombol drawer ("Pesanan Saya", "Keamanan Akun", "Keluar", dll) 200x38
+
+   Ini sasaran yang SERING ditekan (menu akun, tombol tutup), jadi ukurannya
+   penting. Tombol menu di dalam drawer dibuat selebar drawer dan setinggi 44px
+   supaya nyaman dijempol.
+
+   Indikator carousel (8x8, 24x8) sengaja TIDAK disentuh — itu penanda posisi,
+   bukan tombol, dan memperbesarnya akan merusak tampilannya.
+   ============================================================================ */
+
+/* Tombol menu di dalam drawer akun & menu ponsel */
+#mobileMenuOverlay .nx-drawer-btn,
+#mobileMenuOverlay .nx-account-btn,
+#mobileMenuOverlay [class*="drawer"] button:not(.modal-close),
+#mobileMenuOverlay [class*="account"] button {
+    min-height: 44px;
+}
+
+/* Tombol "Top Up" di kartu saldo dalam drawer */
+.drawer-wallet-topup-btn {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Tombol saldo di bilah navigasi */
+.nx-wallet-nav-btn {
+    min-height: 44px;
+}
+
+/* Tombol tutup modal: 44x44 supaya mudah ditekan, termasuk di ponsel */
+.modal-close {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Di ponsel, tombol tutup boleh sedikit lebih besar lagi */
+@media (max-width: 640px) {
+    .modal-close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* Tautan menu di dalam drawer: beri tinggi sentuh yang layak */
+#mobileMenuOverlay a.text-left,
+#mobileMenuOverlay button.text-left {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
