@@ -66,6 +66,8 @@ function hashDariHalaman(berkas) {
     while ((m = re.exec(isi))) {
         // Blok kosong tidak dijalankan peramban, jadi tidak butuh hash.
         if (!m[2].trim()) continue;
+        // Tanda kutip tunggal WAJIB: CSP mensyaratkan 'sha256-...'.
+        // Tanpa kutip, peramban mengabaikan sumbernya dan blok tetap diblokir.
         hasil.add("sha256-" + crypto.createHash("sha256").update(m[2], "utf8").digest("base64"));
     }
     return hasil;
@@ -95,8 +97,11 @@ function utama() {
 
     // Hash bisa ada di script-src (blok <script>) atau style-src-elem
     // (blok <style>). Keduanya dikumpulkan supaya tidak tertukar.
-    const hashSkripAda = new Set((cspLama.match(/script-src [^;]*/)[0].match(/sha256-[A-Za-z0-9+/=]+/g) || []));
-    const hashGayaAda = new Set((cspLama.match(/style-src-elem [^;]*/)[0].match(/sha256-[A-Za-z0-9+/=]+/g) || []));
+    // Kenali hash dengan maupun tanpa kutip: berkas lama bisa berisi
+    // campuran keduanya, dan perbandingan harus tetap benar.
+    const ambilHash = (teks) => (teks.match(/'?sha256-[A-Za-z0-9+/=]+'?/g) || []).map((h) => h.replace(/'/g, ""));
+    const hashSkripAda = new Set(ambilHash(cspLama.match(/script-src [^;]*/)[0]));
+    const hashGayaAda = new Set(ambilHash(cspLama.match(/style-src-elem [^;]*/)[0]));
 
     // Tentukan tiap hash termasuk gaya atau skrip dengan membaca ulang
     // halaman: hash dari <style> masuk style-src-elem, sisanya script-src.
@@ -127,9 +132,20 @@ function utama() {
     console.log("  hash kurang       : " + (kurangSkrip.length + kurangGaya.length) +
         " (" + kurangSkrip.length + " skrip, " + kurangGaya.length + " gaya)");
 
-    if (!basiSkrip.length && !basiGaya.length && !kurangSkrip.length && !kurangGaya.length) {
+    // Hash yang tidak dibungkus kutip diabaikan peramban. Berkas lama bisa
+    // berisi campuran, jadi ini kesalahan yang wajib diperbaiki walaupun
+    // daftar hash-nya sudah "lengkap".
+    const tanpaKutip = [
+        ...(cspLama.match(/script-src [^;]*/)[0].match(/(?<!')sha256-[A-Za-z0-9+/=]+/g) || []),
+        ...(cspLama.match(/style-src-elem [^;]*/)[0].match(/(?<!')sha256-[A-Za-z0-9+/=]+/g) || [])
+    ];
+
+    if (!basiSkrip.length && !basiGaya.length && !kurangSkrip.length && !kurangGaya.length && !tanpaKutip.length) {
         console.log("\n  CSP sudah sinkron. Panjang: " + cspLama.length + " / " + BATAS_NGINX + " karakter.");
         return;
+    }
+    if (tanpaKutip.length) {
+        console.log("\n  " + tanpaKutip.length + " hash TANPA kutip — peramban mengabaikannya, blok tetap diblokir");
     }
 
     if (kurangSkrip.length || kurangGaya.length) {
@@ -151,10 +167,12 @@ function utama() {
         const re = new RegExp(direktif + " ([^;]*)");
         const m = csp.match(re);
         if (!m) return csp;
-        const nonHash = m[1].replace(/\s*sha256-[A-Za-z0-9+/=]+/g, " ").replace(/\s+/g, " ").trim();
+        const nonHash = m[1].replace(/\s*'?sha256-[A-Za-z0-9+/=]+'?/g, " ").replace(/\s+/g, " ").trim();
         // Buang sisa tanda kutip tunggal yang menggantung (bekas hash kosong).
         const bersih = nonHash.split(" ").filter((x) => x && x !== "''" && x !== "'").join(" ");
-        const hasil = direktif + " " + bersih + (daftar.length ? " " + daftar.join(" ") : "");
+        // CSP mensyaratkan setiap hash dibungkus tanda kutip tunggal.
+        const berkutip = daftar.map((h) => "'" + h.replace(/'/g, "") + "'");
+        const hasil = direktif + " " + bersih + (berkutip.length ? " " + berkutip.join(" ") : "");
         return csp.replace(re, () => hasil);
     };
 
