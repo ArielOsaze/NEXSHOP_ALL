@@ -640,3 +640,37 @@
 .rs-portal-page #sectionAuth .pw-wrap input {
     padding-right: 96px !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   21. TOMBOL "Tampilkan" TERPOTONG 4px
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIBUKTIKAN DENGAN PENGUKURAN (canvas measureText):
+       teks "Tampilkan" butuh 64px
+       tersedia = 84px lebar - 12px padding kiri - 12px padding kanan = 60px
+       -> KURANG 4px -> teks terpotong
+
+   Vision sudah menandai ini ("teks Tampilkan terlihat sedikit terpotong di
+   sisi kanan atau terlalu mepet dengan batas tombol") dan kali ini BENAR.
+
+   PERBAIKAN: kurangi padding horizontal, dan beri min-width yang cukup.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth #sakelarPasswordLogin,
+.rs-portal-page #sectionAuth #sakelarPasswordDaftar,
+.rs-portal-page #sectionAuth #sakelarPassword,
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth .pw-wrap button,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+    /* 64px teks + 2x10px padding + 2x1px border = 86px minimum */
+    min-width: 88px !important;
+    width: auto !important;
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+    overflow: visible !important;
+}
+
+/* Ruang kanan kolom password menyesuaikan tombol yang lebih lebar */
+.rs-portal-page #sectionAuth .pw-wrap > input,
+.rs-portal-page #sectionAuth .pw-wrap input {
+    padding-right: 100px !important;
+}
