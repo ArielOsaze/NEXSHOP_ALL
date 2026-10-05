@@ -25,27 +25,27 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-143">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-144">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261005-ui-143"></script>
-    <script defer src="/clean-url.js?v=20261005-ui-143"></script>
-    <script defer src="/cookie-consent.js?v=20261005-ui-143"></script>
-    <link rel="stylesheet" href="/style.css?v=20261005-ui-143">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-143">
+<script src="/theme-init.js?v=20261005-ui-144"></script>
+    <script defer src="/clean-url.js?v=20261005-ui-144"></script>
+    <script defer src="/cookie-consent.js?v=20261005-ui-144"></script>
+    <link rel="stylesheet" href="/style.css?v=20261005-ui-144">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-144">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-143">
-    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-143">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-143">
-    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261005-ui-143">
-    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261005-ui-143">
-    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261005-ui-143">
-    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261005-ui-143">
-    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261005-ui-143">
-<script src="/csp-display.js?v=20261005-ui-143"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-143"></script>
-<script defer src="/portal-reseller-ui.js?v=20261005-ui-143"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-144">
+    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-144">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-144">
+    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261005-ui-144">
+    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261005-ui-144">
+    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261005-ui-144">
+    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261005-ui-144">
+    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261005-ui-144">
+<script src="/csp-display.js?v=20261005-ui-144"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-144"></script>
+<script defer src="/portal-reseller-ui.js?v=20261005-ui-144"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -1339,17 +1339,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261005-ui-143"></script>
-    <script src="/auth-security.js?v=20261005-ui-143"></script>
+    <script src="/portal-password-reset.js?v=20261005-ui-144"></script>
+    <script src="/auth-security.js?v=20261005-ui-144"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261005-ui-143"></script>
+    <script src="/face-verification.js?v=20261005-ui-144"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261005-ui-143"></script>
+    <script src="/ktp-camera.js?v=20261005-ui-144"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -1743,13 +1743,24 @@
         // Sekarang: tombol benar-benar membuka/menutup submenu, dengan
         // aria-expanded yang jujur dan dukungan keyboard (Enter/Space
         // otomatis karena ini <button>).
+        //
+        // CATATAN: versi pertama memakai addEventListener di dalam
+        // DOMContentLoaded. TERUKUR: listener TIDAK pernah aktif (klik
+        // terdeteksi oleh pendeteksi capture, tapi tidak ada mutasi atribut
+        // sama sekali). Menelusuri kenapa listener gagal lebih rapuh daripada
+        // menghindari ketergantungan itu sendiri.
+        //
+        // Sekarang memakai EVENT DELEGATION di document: satu listener yang
+        // bekerja untuk elemen apa pun, kapan pun, bahkan kalau sidebar
+        // dirender ulang. Tidak bergantung pada urutan inisialisasi.
         function pasangSakelarLainnya() {
-            const tombol = document.querySelector(".tv-nav-more");
-            const submenu = document.getElementById("tvNavSecondary");
-            if (!tombol || !submenu) return;
+            if (window.__sakelarLainnyaTerpasang) return;   // jangan pasang dua kali
+            window.__sakelarLainnyaTerpasang = true;
 
-            // Mulai dari kondisi tertutup supaya perilakunya jelas.
             const setTerbuka = (terbuka) => {
+                const tombol = document.querySelector(".tv-nav-more");
+                const submenu = document.getElementById("tvNavSecondary");
+                if (!tombol || !submenu) return;
                 tombol.setAttribute("aria-expanded", terbuka ? "true" : "false");
                 if (terbuka) {
                     submenu.removeAttribute("hidden");
@@ -1760,23 +1771,25 @@
                 }
             };
 
-            setTerbuka(false);
-
-            tombol.addEventListener("click", () => {
-                const sekarang = tombol.getAttribute("aria-expanded") === "true";
-                setTerbuka(!sekarang);
+            // Delegation: tangkap klik pada tombol "Lainnya" di mana pun.
+            document.addEventListener("click", (ev) => {
+                const tombol = ev.target.closest && ev.target.closest(".tv-nav-more");
+                if (tombol) {
+                    ev.preventDefault();
+                    const submenu = document.getElementById("tvNavSecondary");
+                    const terbukaSekarang = submenu && !submenu.hasAttribute("hidden");
+                    setTerbuka(!terbukaSekarang);
+                    return;
+                }
+                // Klik item di dalam submenu -> tutup setelah memilih.
+                const item = ev.target.closest && ev.target.closest("#tvNavSecondary [data-view]");
+                if (item) setTerbuka(false);
             });
 
-            // Kalau mitra memilih salah satu item di dalamnya, tutup kembali
-            // supaya sidebar tidak penuh dan posisi scroll tidak melompat.
-            submenu.querySelectorAll("[data-view]").forEach((item) => {
-                item.addEventListener("click", () => setTerbuka(false));
-            });
-
-            // Saat halaman dibuka dengan view di dalam submenu (mis. dari
-            // tautan langsung), buka submenu supaya item aktif terlihat.
-            const aktif = submenu.querySelector(".tv-nav-link.active, .tv-nav-link.is-active");
-            if (aktif) setTerbuka(true);
+            // Kondisi awal: tertutup, kecuali view aktif ada di dalam submenu.
+            const submenu = document.getElementById("tvNavSecondary");
+            const aktif = submenu && submenu.querySelector(".tv-nav-link.active, .tv-nav-link.is-active");
+            setTerbuka(Boolean(aktif));
         }
 
         function switchConsoleView(viewId) {
