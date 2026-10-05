@@ -10953,27 +10953,29 @@ html:not(.dark) .home-glass-badge {
     min-width: 88px;
     height: 34px;
     padding: 0 10px;
-    border: 0;
+    border: 1px solid #a5e8f5;
     border-radius: 8px;
-    background: transparent;
-    color: #38bdf8;
+    background: #ecfeff;
+    color: #0e7490;
     font: 700 0.78rem/1 Inter, "Plus Jakarta Sans", system-ui, sans-serif;
     cursor: pointer;
     transition: background 120ms ease, color 120ms ease;
 }
 
 .pw-lihat:hover {
-    background: rgba(56, 189, 248, 0.12);
+    background: #e0f7fd;
+    border-color: #0891b2;
 }
 
 /* Keadaan terlihat: diberi latar, bukan hanya ganti warna teks — perubahan
    warna saja mudah terlewat di layar ponsel. */
 .pw-lihat[aria-pressed="true"] {
-    background: rgba(56, 189, 248, 0.16);
+    background: #e0f7fd;
+    border-color: #0891b2;
 }
 
 .pw-lihat:focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid #0891b2;
     outline-offset: 2px;
 }
 
