@@ -182,8 +182,15 @@ const apiLimiter = rateLimit({
     // kalau enggak, request dashboard kehitung DUA KALI (di limiter admin
     // DAN di limiter publik) dan tetap mentok di 300.
     skip: (req) =>
-        WEBHOOK_PATHS.includes(req.path) || isAdminApiPath(req.path)
+        WEBHOOK_PATHS.includes(req.path) || isAdminApiPath(req.path) || CONFIG_PUBLIK_PATHS.includes(req.path)
 });
+
+// Endpoint konfigurasi publik: dibutuhkan SETIAP halaman agar bisa dimuat.
+// Dipisahkan dari jatah umum supaya satu halaman bermasalah tidak pernah
+// menghabiskan kuota seluruh situs (pernah terjadi: halaman login memuat
+// ulang tanpa henti sampai 10.779 permintaan, lalu Turnstile dan katalog
+// gagal dimuat untuk SEMUA pengunjung).
+const CONFIG_PUBLIK_PATHS = ["/auth/public-config", "/security/config", "/config/public", "/health"];
 
 const WEBHOOK_PATHS = ["/orders/notification", "/topup/notification", "/topup/tokovoucher-webhook", "/wallet/notification"];
 

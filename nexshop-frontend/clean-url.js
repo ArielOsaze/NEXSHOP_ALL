@@ -58,6 +58,20 @@
     // kanoniknya", bukan "halaman ini salah alamat". Diam adalah pilihan
     // yang aman.
     if (canonicalPath && canonicalPath !== path) {
+        // Jaring pengaman: kalau pemuatan ulang ini sudah pernah dicoba di
+        // sesi yang sama, JANGAN ulangi. Tanpa batas ini, satu kekeliruan
+        // canonical bisa membuat halaman memuat ulang tanpa henti dan
+        // menghabiskan kuota server untuk semua orang.
+        let sudahPernah = false;
+        try {
+            sudahPernah = sessionStorage.getItem("nx-clean-url-dialihkan") === path;
+        } catch (_) {
+            sudahPernah = false;
+        }
+        if (sudahPernah) return;
+        try {
+            sessionStorage.setItem("nx-clean-url-dialihkan", path);
+        } catch (_) { /* mode privat: abaikan */ }
         window.location.replace(fallbackFile + window.location.search + window.location.hash);
     }
 })();
