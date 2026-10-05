@@ -342,6 +342,20 @@
     gap: 10px;
 }
 
+/* Sakelar: jangan sampai menyusut sampai labelnya terpotong. */
+.rs-portal-page #formResellerRegister .pr-switch { flex-shrink: 0; }
+.rs-portal-page #formResellerRegister .pr-switch__teks { min-width: 74px; text-align: left; }
+
+@media (max-width: 480px) {
+    /* Di layar sempit, teks label disembunyikan — sakelar sudah
+       menunjukkan keadaannya lewat posisi tombol, jadi teks hanya
+       memakan ruang yang dibutuhkan bidang isian. */
+    .rs-portal-page #formResellerRegister .pr-switch__teks { display: none; }
+    .rs-portal-page #formResellerRegister .pr-switch__track { width: 42px; height: 24px; }
+    .rs-portal-page #formResellerRegister .pr-switch__thumb { width: 18px; height: 18px; }
+    .rs-portal-page #formResellerRegister .pr-switch[aria-pressed="true"] .pr-switch__thumb { transform: translateX(18px); }
+}
+
 .rs-portal-page #formResellerRegister .pw-wrap input { flex: 1; min-width: 0; }
 
 .rs-portal-page #formResellerRegister .pw-strength {

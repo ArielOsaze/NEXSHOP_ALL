@@ -255,7 +255,9 @@
     margin: 12px 0 0;
     font-size: 0.76rem;
     line-height: 1.55;
-    color: var(--pr-muted);
+    /* Dinaikkan dari --pr-muted: di atas putih, abu itu terlalu muda
+       untuk teks sekecil ini. */
+    color: var(--pr-ink-2);
     text-align: center;
 }
 
