@@ -3886,3 +3886,126 @@ body.pr-kunci-gulir {
         width: 280px;
     }
 }
+
+/* ============================================================================
+   48. KEADAAN BELUM MASUK: JANGAN TERLIHAT SEPERTI HALAMAN RUSAK
+   ============================================================================
+
+   TEMUAN dari pemeriksaan: saat belum login, dashboard menampilkan
+   "Memuat…" dan "..." di beberapa tempat, dan itu TERLIHAT SEPERTI BUG —
+   seolah halaman gagal mengambil data, padahal memang belum ada data
+   yang bisa diambil karena pengguna belum masuk.
+
+   Perbaikan: keadaan belum-masuk diberi tampilan yang jelas (rangka
+   abu-abu / skeleton) dan teks yang jujur, supaya bedanya jelas antara
+   "sedang memuat" dan "belum masuk".
+
+   CATATAN: ini memperbaiki TAMPILAN. Data tetap hanya muncul setelah
+   login — memang begitu seharusnya.
+   ============================================================================ */
+
+/* ── Skeleton untuk nilai yang belum ada ── */
+.pr-skeleton {
+    display: inline-block;
+    min-width: 92px;
+    height: 1em;
+    border-radius: var(--pr-r-sm);
+    background: linear-gradient(
+        90deg,
+        var(--pr-surface-3) 0%,
+        var(--pr-line) 50%,
+        var(--pr-surface-3) 100%
+    );
+    background-size: 200% 100%;
+    animation: pr-skeleton-geser 1.5s var(--pr-ease) infinite;
+    color: transparent;
+    vertical-align: middle;
+}
+
+@keyframes pr-skeleton-geser {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pr-skeleton { animation: none; background: var(--pr-surface-3); }
+}
+
+/* ── Nama pengguna & email: potong rapi, jangan sampai merusak tata letak ── */
+.rs-portal-page .tv-user-name,
+.rs-portal-page .tv-widget-user-name,
+.rs-portal-page .tv-widget-user-email {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.rs-portal-page .tv-user-details,
+.rs-portal-page .tv-widget-user-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+/* ── Brand: "Partner Portal" tidak boleh terpotong ── */
+.rs-portal-page .tv-brand-sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+/* Brand logo wrap adalah tautan: jangan biarkan teksnya meluber */
+.rs-portal-page .tv-brand-logo-wrap {
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.rs-portal-page .tv-sidebar-brand > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ── Avatar pengguna saat belum ada inisial ── */
+.rs-portal-page .tv-user-avatar,
+.rs-portal-page .tv-widget-avatar-box {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================================
+   49. AREA GRAFIK KOSONG: BERI KEADAAN KOSONG YANG JELAS
+   ============================================================================
+   Diukur: area grafik tingginya 260px dan benar-benar kosong saat belum
+   ada transaksi. Pengguna tidak bisa membedakan "sedang memuat",
+   "belum ada data", atau "rusak".
+
+   Keadaan kosong ditulis lewat ::after supaya tidak perlu mengubah HTML
+   (dan tidak perlu menambah hash CSP).
+   ============================================================================ */
+.rs-portal-page .tv-chart-container:empty::after,
+.rs-portal-page .tv-chart-container[data-kosong="1"]::after {
+    content: "Belum ada transaksi pada rentang ini. Grafik akan muncul setelah ada pesanan masuk.";
+    display: grid;
+    place-items: center;
+    height: 100%;
+    min-height: 200px;
+    padding: var(--pr-gap-lg);
+    color: var(--pr-muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Tabel tanpa baris: beri keterangan yang jelas */
+.rs-portal-page .tv-data-table td[colspan]:empty::after {
+    content: "Belum ada data untuk ditampilkan.";
+    color: var(--pr-muted);
+}
