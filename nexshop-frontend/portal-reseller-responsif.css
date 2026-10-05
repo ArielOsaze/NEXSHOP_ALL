@@ -1473,11 +1473,28 @@
     transition: background var(--pr-fast, 120ms) var(--pr-ease, ease), color var(--pr-fast, 120ms) var(--pr-ease, ease);
 }
 
-.rs-portal-page .tv-auth-tabs > .active,
-.rs-portal-page .tv-auth-tabs > .is-active {
-    background: var(--pr-surface, #ffffff);
-    color: var(--pr-accent-strong, #0e7490);
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+/* Tab aktif. WAJIB memakai ID: tombolnya punya data-csp-style (gaya
+   inline) yang spesifisitasnya mengalahkan aturan kelas, sehingga
+   `.tv-auth-tabs > .active` tidak pernah menang dan tab aktif tidak
+   terlihat berbeda dari yang tidak aktif. */
+.rs-portal-page #tabBtnLogin.active,
+.rs-portal-page #tabBtnRegister.active,
+.rs-portal-page .tv-auth-tab.active,
+.rs-portal-page .tv-auth-tabs > .active {
+    background: var(--pr-surface, #ffffff) !important;
+    color: var(--pr-accent-strong, #0e7490) !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12) !important;
+}
+
+.rs-portal-page #tabBtnLogin.active svg,
+.rs-portal-page #tabBtnRegister.active svg {
+    stroke: var(--pr-accent-strong, #0e7490);
+}
+
+.rs-portal-page #tabBtnLogin:not(.active),
+.rs-portal-page #tabBtnRegister:not(.active) {
+    color: var(--pr-muted, #64748b);
+    background: transparent;
 }
 
 .rs-portal-page .tv-auth-tabs svg {
