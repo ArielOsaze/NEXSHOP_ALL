@@ -2851,7 +2851,11 @@ html.pr-light .nexshop-theme-toggle {
 .rs-portal-page .tv-portal-tier-card + .tv-portal-tier-card { margin-top: var(--pr-gap); }
 
 /* Panel keamanan: item tidak berdempetan */
-.rs-portal-page .tv-security-link-item { min-height: 62px; }
+/* Baris indikator keamanan: 62px -> 38px.
+   TERUKUR: 4 baris x 62px = 248px membuat kartu keamanan 322px, lalu grid
+   menyamakan tinggi sehingga kartu profil & saldo (isi 2 baris) ikut 322px
+   -> banyak ruang kosong. 38px cukup untuk ikon 26px + padding. */
+.rs-portal-page .tv-security-link-item { min-height: 38px; }
 
 /* Grafik: beri ruang agar label tidak terpotong */
 .rs-portal-page .tv-chart-container { padding: var(--pr-gap-lg); }
