@@ -297,3 +297,29 @@
         line-height: 1.4 !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. BARIS TERAKHIR -- ATURAN :last-child DARI dashboard.css MENANG
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: baris [0][1][2] tinggi 40px, baris [3] tinggi 38px.
+   Baris terakhir: minH=0px pad=9px/9px border-bot=0px.
+
+   AKAR: portal-reseller-dashboard.css punya aturan
+       .rs-portal-page #tvSecurityList .tv-security-link-item:last-child
+   yang lebih spesifik daripada aturanku (ada :last-child). Padding
+   9px/9px + min-height 0 -> tingginya 38px, bukan 40px.
+
+   Perbaikan: tulis selektor dengan :last-child yang SAMA + !important,
+   supaya spesifisitasnya setara dan berkas yang lebih akhir menang.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page #tvSecurityList .tv-security-link-item:last-child,
+.rs-portal-page #tvSecurityList .tv-security-link-item:first-child {
+    min-height: 40px !important;
+    padding: 0 !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-link-item:last-child {
+    border-bottom: 0 !important;
+}
