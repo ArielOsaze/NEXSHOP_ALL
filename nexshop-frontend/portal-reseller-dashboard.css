@@ -572,3 +572,167 @@
 .rs-portal-page .tv-chart-container:has(canvas[width]) {
     border-style: solid !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   13. BANNER: RINGKAS DENGAN TATA LETAK, BUKAN DENGAN MEMOTONG
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR — struktur banner:
+       .tv-pending-banner (1166px)
+         ├─ .tv-pending-badge-icon              22x22
+         └─ div                                 1078x187   <- pembungkus isi
+              ├─ div (judul + ikon)                423x19
+              ├─ .tv-pending-text                  685x101  <- paragraf panjang
+              └─ div (tombol)                      467x40
+
+   Tinggi 187px datang dari 19 + 101 + 40 + gap. Paragraf 101px karena
+   satu blok teks panjang di lebar penuh.
+
+   PERBAIKAN: tata ulang jadi DUA KOLOM — teks di kiri, tombol di kanan,
+   sejajar. Tinggi turun ke ~100px tanpa menghilangkan satu kata pun.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-pending-banner {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+    padding: 13px 16px !important;
+}
+
+/* Pembungkus isi: dua kolom — teks | tombol */
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas:
+        "judul  tombol"
+        "teks   tombol" !important;
+    align-items: start !important;
+    gap: 4px 18px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Baris judul */
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) > div:first-child {
+    grid-area: judul !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+}
+
+/* Teks penjelasan */
+.rs-portal-page .tv-pending-banner .tv-pending-text {
+    grid-area: teks !important;
+    min-width: 0 !important;
+    max-width: 78ch !important;
+}
+
+/* Tombol: sejajar kanan, satu baris */
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) > div:last-child {
+    grid-area: tombol !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+/* Teks: rapatkan supaya tidak 101px */
+.rs-portal-page .tv-pending-banner .tv-pending-text,
+.rs-portal-page .tv-pending-banner .tv-pending-text * {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page .tv-pending-banner .tv-pending-text strong {
+    display: inline !important;
+    font-weight: 700 !important;
+    color: #92400e !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   14. KARTU WIDGET: RINGKAS DENGAN TATA LETAK
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: kartu 382x161px, isi 1 pembungkus yang bertumpuk vertikal.
+   Ringkas dengan menaruh label dan nilai SEJAJAR (baris), bukan bertumpuk.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-widget-user-wrap,
+.rs-portal-page .tv-widget-balance-wrap,
+.rs-portal-page .tv-widget-security-wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 6px 12px !important;
+    width: 100% !important;
+}
+
+/* Anak pertama (judul/label): kolom 1 */
+.rs-portal-page .tv-widget-user-wrap > *:first-child,
+.rs-portal-page .tv-widget-balance-wrap > *:first-child,
+.rs-portal-page .tv-widget-security-wrap > *:first-child {
+    grid-column: 1 !important;
+    min-width: 0 !important;
+}
+
+/* Nilai/badge: kolom 2, sejajar kanan */
+.rs-portal-page .tv-widget-balance-wrap > *:nth-child(2),
+.rs-portal-page .tv-widget-security-wrap > *:nth-child(2) {
+    grid-column: 2 !important;
+    justify-self: end !important;
+}
+
+/* Tombol: kolom 2 juga, di baris berikutnya */
+.rs-portal-page .tv-widget-balance-wrap > *:nth-child(n+3),
+.rs-portal-page .tv-widget-user-wrap > *:nth-child(n+2) {
+    grid-column: 2 !important;
+    justify-self: end !important;
+}
+
+/* Nilai saldo: besar, sejajar kanan */
+.rs-portal-page .tv-widget-balance-wrap strong,
+.rs-portal-page .tv-widget-balance-wrap .tv-widget-value {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    color: var(--pr-ink) !important;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* Tombol Deposit: kecil, sejajar kanan */
+.rs-portal-page .tv-widget-balance-wrap .tv-btn-deposit-action,
+.rs-portal-page .tv-widget-balance-wrap button,
+.rs-portal-page .tv-widget-balance-wrap a[class*="btn"] {
+    width: auto !important;
+    min-height: 32px !important;
+    padding: 6px 12px !important;
+    font-size: 12.8px !important;
+    white-space: nowrap !important;
+}
+
+/* ══════════ 15. RESPONSIF ══════════ */
+@media (max-width: 1023.98px) {
+    .rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas: "judul" "teks" "tombol" !important;
+        gap: 8px !important;
+    }
+    .rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) > div:last-child {
+        flex-wrap: wrap !important;
+        width: 100% !important;
+    }
+    .rs-portal-page .tv-pending-banner button,
+    .rs-portal-page .tv-pending-banner a[class*="btn"] { flex: 1 1 auto !important; }
+}
+
+@media (max-width: 767.98px) {
+    .rs-portal-page .tv-pending-banner { padding: 12px 13px !important; gap: 10px !important; }
+    .rs-portal-page .tv-widget-user-wrap,
+    .rs-portal-page .tv-widget-balance-wrap,
+    .rs-portal-page .tv-widget-security-wrap { gap: 4px 10px !important; }
+}
