@@ -25,1344 +25,26 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-light-9">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-2">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-    <script src="/theme-init.js?v=20261005-light-9"></script>
-    <script defer src="/clean-url.js?v=20261005-light-9"></script>
-    <script defer src="/cookie-consent.js?v=20261005-light-9"></script>
-    <link rel="stylesheet" href="/style.css?v=20261005-light-9">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-light-9">
-
-    <style>
-        :root {
-            --tv-navy-dark: #070c18;
-            --tv-navy-sidebar: #090e1c;
-            --tv-navy-hover: #151f33;
-            --tv-navy-active: #1e293b;
-            --tv-bg-main: #070c18;
-            --tv-card-bg: rgba(13, 20, 36, 0.75);
-            --tv-card-border: rgba(16, 24, 40, 0.08);
-            --tv-text-dark: #f8fafc;
-            --tv-text-muted: #475467;
-            --tv-primary-blue: #3b82f6;
-            --tv-accent-gold: #f59e0b;
-            --tv-accent-green: #10b981;
-            --tv-border-color: rgba(16, 24, 40, 0.08);
-            --tv-radius-md: 16px;
-            --tv-radius-lg: 20px;
-            --tv-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(16, 24, 40, 0.06);
-            --tv-shadow-hover: 0 15px 35px -5px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(59, 130, 246, 0.35);
-        }
-
-        body.tv-distributor-portal {
-            background-color: var(--tv-bg-main);
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.18) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(0, 194, 232, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.6) 0%, transparent 100%);
-            color: var(--tv-text-dark);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-        }
-
-        /* ── Label Alignment Reset ── */
-        .tv-distributor-portal label,
-        .tv-distributor-portal .form-label {
-            display: block !important;
-            text-align: left !important;
-            justify-content: flex-start !important;
-            font-size: 0.82rem !important;
-            font-weight: 700 !important;
-            color: #344054 !important;
-            margin-bottom: 0.45rem !important;
-        }
-
-        /* ── Layout Shell ── */
-        .tv-console-layout {
-            display: flex;
-            min-height: 100vh;
-            width: 100%;
-            position: relative;
-        }
-
-        /* ── Left Sidebar ── */
-        .tv-sidebar {
-            width: 260px;
-            background-color: var(--tv-navy-sidebar);
-            color: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            z-index: 50;
-            transition: transform 0.25s ease, width 0.25s ease;
-            border-right: 1px solid rgba(16, 24, 40, 0.08);
-            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
-        }
-
-        .tv-sidebar-brand {
-            padding: 1.35rem 1.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(16, 24, 40, 0.07);
-        }
-
-        .tv-brand-logo-wrap {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: #ffffff;
-        }
-
-        .tv-brand-text {
-            line-height: 1.15;
-        }
-
-        .tv-brand-title {
-            font-size: 1.1rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .tv-brand-tag {
-            font-size: 0.65rem;
-            font-weight: 800;
-            color: #fbbf24;
-            background: rgba(245, 158, 11, 0.2);
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            padding: 2px 6px;
-            border-radius: 5px;
-            text-transform: uppercase;
-        }
-
-        .tv-brand-sub {
-            font-size: 0.72rem;
-            color: #475467;
-            font-weight: 500;
-        }
-
-        .tv-sidebar-toggle {
-            background: transparent;
-            border: none;
-            color: #475467;
-            cursor: pointer;
-            padding: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 6px;
-        }
-
-        .tv-sidebar-toggle:hover {
-            color: #ffffff;
-            background: rgba(16, 24, 40, 0.08);
-        }
-
-        /* ── Sidebar Navigation Menu ── */
-        .tv-sidebar-menu {
-            flex: 1;
-            padding: 1rem 0.75rem;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .tv-nav-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0.72rem 0.95rem;
-            border-radius: 12px;
-            color: var(--portal-nav, #475467);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            transition: all 0.15s ease;
-            cursor: pointer;
-            border: 1px solid transparent;
-            position: relative;
-            width: 100%;
-            background: transparent;
-            font-family: inherit;
-            text-align: left;
-        }
-
-        .tv-nav-link > i[class*='fa-'] {
-            font-size: 1.25rem;
-            color: var(--portal-nav-icon, #64748b);
-            transition: color 0.15s ease;
-        }
-
-        .tv-nav-link:hover {
-            background-color: var(--tv-navy-hover);
-            color: var(--portal-nav-active, #0c4a6e);
-        }
-
-        .tv-nav-link:hover > i[class*='fa-'] {
-            color: var(--portal-nav-active-icon, #075fd3);
-        }
-
-        .tv-nav-link.active {
-            background: var(--portal-nav-active-bg, rgba(8, 145, 178, 0.18));
-            color: var(--portal-nav-active, #0c4a6e);
-            font-weight: 700;
-            border-color: rgba(34, 211, 238, 0.35);
-            box-shadow: none;
-        }
-
-        .tv-nav-link.active > i[class*='fa-'] {
-            color: var(--portal-nav-active-icon, #60a5fa);
-        }
-
-        .tv-nav-pill-tag {
-            margin-left: auto;
-            font-size: 0.68rem;
-            padding: 2px 6px;
-            border-radius: 6px;
-            font-weight: 700;
-        }
-
-        .tv-nav-pill-gold {
-            background: #f59e0b;
-            color: #000000;
-        }
-
-        /* ── Sidebar User Card (Bottom) ── */
-        .tv-sidebar-user {
-            padding: 1rem 0.95rem;
-            background: #060a14;
-            border-top: 1px solid rgba(16, 24, 40, 0.08);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .tv-user-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #d97706, #f59e0b);
-            color: #ffffff;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.88rem;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
-        }
-
-        .tv-user-details {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .tv-user-name {
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: #f8fafc;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .tv-user-badges {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            margin-top: 2px;
-        }
-
-        .tv-badge-role {
-            font-size: 0.62rem;
-            padding: 1px 5px;
-            background: rgba(16, 24, 40, 0.12);
-            color: #e2e8f0;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-
-        .tv-badge-tier {
-            font-size: 0.62rem;
-            padding: 1px 5px;
-            background: rgba(245, 158, 11, 0.2);
-            color: #fbbf24;
-            border-radius: 4px;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-        }
-
-        .tv-btn-logout-icon {
-            color: #475467;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 6px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .tv-btn-logout-icon:hover {
-            color: #ef4444;
-            background: rgba(239, 68, 68, 0.15);
-        }
-
-        /* ── Main Console Content ── */
-        .tv-console-main {
-            flex: 1;
-            padding: 1.75rem 2.25rem 5rem;
-            width: 100%;
-            max-width: none;
-            min-width: 0;
-            box-sizing: border-box;
-        }
-
-        /* ── Top Header Widgets ── */
-        .tv-top-widgets-grid {
-            display: grid;
-            grid-template-columns: 1.25fr 1fr 1.2fr;
-            gap: 1.35rem;
-            margin-bottom: 1.5rem;
-            width: 100%;
-        }
-
-        .tv-card-widget {
-            background-color: var(--tv-card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: var(--tv-radius-md);
-            padding: 1.25rem 1.45rem;
-            box-shadow: var(--tv-shadow);
-            border: 1px solid var(--tv-card-border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 90px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .tv-card-widget:hover {
-            box-shadow: var(--tv-shadow-hover);
-        }
-
-        .tv-widget-user-wrap {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            width: 100%;
-        }
-
-        .tv-widget-avatar-box {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(30, 58, 138, 0.6), rgba(15, 23, 42, 0.8));
-            color: #fbbf24;
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            flex-shrink: 0;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-        }
-
-        .tv-widget-user-meta {
-            min-width: 0;
-            flex: 1;
-        }
-
-        .tv-widget-user-name {
-            font-size: 0.98rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin: 0 0 3px;
-            line-height: 1.2;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .tv-widget-user-email {
-            font-size: 0.78rem;
-            color: #475467;
-            margin-bottom: 5px;
-        }
-
-        .tv-widget-member-code {
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: #60a5fa;
-            font-family: 'Fira Code', monospace;
-            background: rgba(16, 24, 40, 0.06);
-            border: 1px solid rgba(16, 24, 40, 0.08);
-            padding: 3px 8px;
-            border-radius: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .tv-widget-balance-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-        }
-
-        .tv-widget-balance-label {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #475467;
-            margin-bottom: 4px;
-        }
-
-        .tv-widget-balance-amount {
-            font-size: 1.55rem;
-            font-weight: 900;
-            color: #075fd3;
-            letter-spacing: -0.02em;
-            line-height: 1;
-            text-shadow: 0 0 24px rgba(56, 189, 248, 0.3);
-        }
-
-        .tv-btn-deposit-action {
-            background: rgba(16, 24, 40, 0.06);
-            color: #f8fafc;
-            border: 1px solid rgba(16, 24, 40, 0.12);
-            padding: 0.5rem 1rem;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.15s ease;
-        }
-
-        .tv-btn-deposit-action:hover {
-            background: #2563eb;
-            color: #ffffff;
-            border-color: #3b82f6;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-        }
-
-        .tv-widget-security-wrap {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            width: 100%;
-        }
-
-        .tv-widget-shield-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
-            background: rgba(245, 158, 11, 0.15);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            color: #fbbf24;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .tv-security-title {
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
-
-        .tv-security-links {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .tv-security-link-item {
-            font-size: 0.76rem;
-            color: #60a5fa;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-weight: 600;
-        }
-
-        .tv-security-link-item:hover {
-            color: #93c5fd;
-            text-decoration: underline;
-        }
-
-        /* ── Pending KYC Alert Banner ── */
-        .tv-pending-banner {
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            border-radius: var(--tv-radius-md);
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--tv-shadow);
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            backdrop-filter: blur(16px);
-        }
-
-        .tv-pending-badge-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: #f59e0b;
-            color: #000000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-weight: 900;
-        }
-
-        /* ── Main Dashboard 2-Column Grid ── */
-        .tv-main-grid-row {
-            display: grid;
-            grid-template-columns: 2.2fr 1fr;
-            gap: 1.35rem;
-            align-items: start;
-            width: 100%;
-        }
-
-        .tv-section-card {
-            background-color: var(--tv-card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: var(--tv-radius-lg);
-            padding: 1.45rem 1.65rem;
-            box-shadow: var(--tv-shadow);
-            border: 1px solid var(--tv-card-border);
-            color: #f8fafc;
-        }
-
-        .tv-section-title {
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin: 0 0 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .tv-transaksi-stats-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid rgba(16, 24, 40, 0.08);
-            margin-bottom: 1.25rem;
-        }
-
-        .tv-stat-metric-col {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .tv-stat-metric-date {
-            font-size: 0.76rem;
-            color: #475467;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .tv-stat-metric-values {
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-        }
-
-        .tv-stat-count {
-            font-size: 1.25rem;
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        .tv-stat-nominal-pill {
-            font-size: 0.74rem;
-            font-weight: 800;
-            color: #93c5fd;
-            background: rgba(37, 99, 235, 0.2);
-            border: 1px solid rgba(59, 130, 246, 0.3);
-            padding: 2px 7px;
-            border-radius: 6px;
-        }
-
-        .tv-chart-controls-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1.15rem;
-        }
-
-        .tv-date-range-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(16, 24, 40, 0.05);
-            border: 1px solid rgba(16, 24, 40, 0.08);
-            padding: 0.45rem 0.85rem;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #344054;
-        }
-
-        .tv-chart-container {
-            position: relative;
-            width: 100%;
-            height: 260px;
-        }
-
-        #tvTransactionChart {
-            width: 100% !important;
-            height: 100% !important;
-        }
-
-        .tv-news-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
-        }
-
-        .tv-news-item {
-            padding: 0.95rem 1.1rem;
-            border: 1px solid rgba(16, 24, 40, 0.06);
-            border-radius: 14px;
-            background: rgba(16, 24, 40, 0.03);
-            transition: all 0.15s ease;
-            position: relative;
-        }
-
-        .tv-news-item:hover {
-            background: rgba(16, 24, 40, 0.07);
-            border-color: rgba(56, 189, 248, 0.3);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-        }
-
-        .tv-news-top-flex {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 5px;
-        }
-
-        .tv-news-item-title {
-            font-size: 0.86rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin: 0;
-            line-height: 1.3;
-        }
-
-        .tv-news-blue-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #075fd3;
-            box-shadow: 0 0 8px #075fd3;
-            flex-shrink: 0;
-        }
-
-        .tv-news-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.74rem;
-            color: #475467;
-            margin-top: 6px;
-        }
-
-        /* ── TOKOVOUCHER PRODUCT MATRIX STYLES ── */
-        .tv-prod-category-tabs-scroll {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 1.25rem;
-            scrollbar-width: thin;
-        }
-
-        .tv-cat-tab-btn {
-            padding: 0.55rem 1.15rem;
-            border-radius: 10px;
-            border: 1px solid rgba(16, 24, 40, 0.08);
-            background: rgba(16, 24, 40, 0.04);
-            color: #475467;
-            font-size: 0.84rem;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .tv-cat-tab-btn:hover {
-            background: rgba(16, 24, 40, 0.08);
-            color: #ffffff;
-        }
-
-        .tv-cat-tab-btn.active {
-            background: #2563eb;
-            color: #ffffff;
-            border-color: #3b82f6;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-        }
-
-        .tv-operator-grid-box {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-            gap: 8px;
-            margin-bottom: 1.25rem;
-            max-height: 280px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-
-        .tv-operator-pill {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0.5rem 0.85rem;
-            background: rgba(16, 24, 40, 0.03);
-            border: 1px solid rgba(16, 24, 40, 0.08);
-            border-radius: 12px;
-            color: #344054;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            text-align: left;
-        }
-
-        .tv-operator-pill:hover {
-            background: rgba(16, 24, 40, 0.08);
-            border-color: rgba(56, 189, 248, 0.3);
-            color: #ffffff;
-        }
-
-        .tv-operator-pill.active {
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(30, 64, 175, 0.65));
-            border-color: #075fd3;
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-        }
-
-        .tv-operator-thumb {
-            width: 26px;
-            height: 26px;
-            border-radius: 8px;
-            object-fit: cover;
-            background: #0f172a;
-            flex-shrink: 0;
-        }
-
-        .tv-subvariant-tabs-scroll {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 1.25rem;
-        }
-
-        .tv-subvariant-btn {
-            padding: 0.45rem 0.95rem;
-            border-radius: 8px;
-            border: 1px solid rgba(16, 24, 40, 0.08);
-            background: rgba(16, 24, 40, 0.04);
-            color: #475467;
-            font-size: 0.78rem;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .tv-subvariant-btn:hover {
-            background: rgba(16, 24, 40, 0.08);
-            color: #ffffff;
-        }
-
-        .tv-subvariant-btn.active {
-            background: rgba(56, 189, 248, 0.2);
-            color: #075fd3;
-            border-color: rgba(56, 189, 248, 0.4);
-        }
-
-        .tv-product-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.15rem;
-        }
-
-        .tv-product-card-item {
-            background: rgba(16, 24, 40, 0.03);
-            border: 1px solid rgba(16, 24, 40, 0.08);
-            border-radius: 16px;
-            padding: 1.2rem;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        .tv-product-card-item:hover {
-            background: rgba(16, 24, 40, 0.06);
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .tv-prod-photo-wrap {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 0.95rem;
-        }
-
-        .tv-product-photo {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            object-fit: cover;
-            background: #0f172a;
-            border: 1px solid rgba(16, 24, 40, 0.12);
-            flex-shrink: 0;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        /* ── Floating Help Action Button ── */
-        .tv-fab-help {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: #0e7490;
-            color: #ffffff;
-            border: none;
-            padding: 0.65rem 1.25rem;
-            border-radius: 50px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            box-shadow: 0 8px 25px rgba(8, 145, 178, 0.28);
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            cursor: pointer;
-            z-index: 100;
-            text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .tv-fab-help:hover {
-            background: #0e7490;
-            box-shadow: 0 10px 28px rgba(8, 145, 178, 0.36);
-            color: #ffffff;
-        }
-
-        .tv-fab-dot {
-            width: 8px;
-            height: 8px;
-            background: #22c55e;
-            border-radius: 50%;
-            display: inline-block;
-            border: 2px solid #ffffff;
-        }
-
-        /* ── Views Switching ── */
-        .tv-console-view {
-            display: none;
-            width: 100%;
-        }
-
-        .tv-console-view.active {
-            display: block;
-        }
-
-        /* ── Table Styling ── */
-        .tv-table-card {
-            background-color: var(--tv-card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: var(--tv-radius-lg);
-            border: 1px solid var(--tv-card-border);
-            box-shadow: var(--tv-shadow);
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .tv-table-header-bar {
-            padding: 1.25rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(16, 24, 40, 0.08);
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .tv-search-input-wrap {
-            position: relative;
-            max-width: 360px;
-            width: 100%;
-        }
-
-        .tv-search-input-wrap input {
-            width: 100%;
-            padding: 0.55rem 0.95rem 0.55rem 2.3rem;
-            border-radius: 10px;
-            border: 1px solid rgba(16, 24, 40, 0.12);
-            background: rgba(9, 14, 26, 0.85);
-            color: #ffffff;
-            font-size: 0.84rem;
-            outline: none;
-            box-sizing: border-box;
-        }
-
-        .tv-search-input-wrap input:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
-        }
-
-        /* Pasangan tombol unduh (CSV + JSON) yang menempel jadi satu
-           kontrol. Dibuat flex-wrap supaya di layar sempit dia turun rapi,
-           bukan mendorong tombol lain keluar dari kartu. */
-        .tv-dl-split {
-            display: inline-flex;
-            align-items: stretch;
-            gap: 0;
-        }
-
-        .tv-dl-split > button:first-child {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-        }
-
-        .tv-dl-split > button.tv-dl-split-alt {
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-            border-left-width: 0;
-            padding-left: 0.7rem;
-            padding-right: 0.7rem;
-        }
-
-        .tv-dl-split > button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .tv-search-input-wrap > i[class*='fa-'] {
-            position: absolute;
-            left: 9px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #64748b;
-            font-size: 1.15rem;
-        }
-
-        .tv-data-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.86rem;
-        }
-
-        .tv-data-table th {
-            background: rgba(16, 24, 40, 0.03);
-            color: #475467;
-            font-weight: 700;
-            padding: 0.85rem 1.25rem;
-            border-bottom: 1px solid rgba(16, 24, 40, 0.08);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .tv-data-table td {
-            padding: 0.95rem 1.25rem;
-            border-bottom: 1px solid rgba(16, 24, 40, 0.04);
-            color: #e2e8f0;
-        }
-
-        .tv-data-table tr:hover td {
-            background-color: rgba(16, 24, 40, 0.04);
-        }
-
-        .tv-badge-status {
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .tv-badge-sukses {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-        }
-
-        .tv-badge-pending {
-            background: rgba(245, 158, 11, 0.15);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.3);
-        }
-
-        .tv-badge-gagal {
-            background: rgba(239, 68, 68, 0.15);
-            color: #b42318;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-        }
-
-        /* Form Controls Dark Theme */
-        .tv-distributor-portal input.form-control,
-        .tv-distributor-portal select,
-        .tv-distributor-portal textarea {
-            background: rgba(9, 14, 26, 0.85) !important;
-            border: 1px solid rgba(16, 24, 40, 0.12) !important;
-            color: #ffffff !important;
-        }
-
-        .tv-distributor-portal input.form-control:focus,
-        .tv-distributor-portal select:focus,
-        .tv-distributor-portal textarea:focus {
-            border-color: #3b82f6 !important;
-            box-shadow: 0 0 12px rgba(59, 130, 246, 0.25) !important;
-        }
-
-        /* ── Guest / Auth Overlay Modal ── */
-        .tv-guest-auth-wrap {
-            max-width: 580px;
-            margin: 3rem auto;
-            background: rgba(13, 20, 36, 0.85);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border-radius: 24px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(16, 24, 40, 0.1);
-            padding: 2.5rem 2.2rem;
-            color: #ffffff;
-        }
-
-        /* Polishing portal: satu aksen cyan, focus state terlihat, dan kontrol
-           kerja tetap tenang tanpa efek glow/gerak berlebihan. */
-        .tv-cat-tab-btn.active {
-            background: #0e7490;
-            border-color: #22d3ee;
-            box-shadow: none;
-        }
-
-        .tv-operator-pill.active {
-            background: rgba(8, 145, 178, 0.18);
-            border-color: #22d3ee;
-            box-shadow: none;
-        }
-
-        .tv-distributor-portal button:focus-visible,
-        .tv-distributor-portal a:focus-visible,
-        .tv-distributor-portal input:focus-visible,
-        .tv-distributor-portal select:focus-visible {
-            outline: 2px solid #22d3ee;
-            outline-offset: 2px;
-        }
-
-        .tv-product-actions {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 0.55rem;
-        }
-
-        .tv-btn-buy {
-            min-height: 44px;
-            justify-content: center;
-            border-color: #0e7490 !important;
-            background: #0e7490 !important;
-            color: #ffffff !important;
-        }
-
-        .tv-purchase-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 500;
-            display: grid;
-            place-items: center;
-            padding: 1rem;
-            background: rgba(2, 6, 23, 0.78);
-        }
-
-        .tv-purchase-overlay[hidden] { display: none; }
-
-        .tv-purchase-dialog {
-            width: min(31rem, 100%);
-            max-height: calc(100vh - 2rem);
-            overflow-y: auto;
-            padding: 1.25rem;
-            border: 1px solid rgba(34, 211, 238, 0.3);
-            border-radius: 16px;
-            background: #0b1220;
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-        }
-
-        .tv-purchase-head,
-        .tv-purchase-summary,
-        .tv-purchase-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .tv-purchase-head { margin-bottom: 1rem; }
-        .tv-purchase-head h2 { margin: 0; font-size: 1.1rem; color: #fff; }
-        .tv-purchase-summary {
-            align-items: flex-start;
-            padding: 0.9rem;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(16,24,40,.09);
-            border-radius: 12px;
-            background: rgba(16,24,40,.035);
-        }
-        .tv-purchase-summary strong { display: block; color: #fff; }
-        .tv-purchase-summary span { color: #67e8f9; font-weight: 800; white-space: nowrap; }
-        .tv-purchase-form-row { margin-bottom: 0.9rem; }
-        .tv-purchase-form-row input {
-            width: 100%;
-            min-height: 44px;
-            box-sizing: border-box;
-            padding: 0.7rem 0.85rem;
-            border: 1px solid rgba(16,24,40,.14);
-            border-radius: 10px;
-            background: #111827;
-            color: #fff;
-        }
-        .tv-purchase-help { margin: 0.35rem 0 0; color: #475467; font-size: 0.76rem; line-height: 1.5; }
-        .tv-purchase-error { min-height: 1.25rem; margin: 0 0 0.7rem; color: #b42318; font-size: 0.8rem; }
-        .tv-purchase-close {
-            width: 44px;
-            height: 44px;
-            border: 1px solid rgba(16,24,40,.1);
-            border-radius: 10px;
-            background: transparent;
-            color: #344054;
-            cursor: pointer;
-        }
-        .tv-mobile-menu-button { display: none; }
-
-        @media (prefers-reduced-motion: reduce) {
-            .tv-distributor-portal *, .tv-distributor-portal *::before, .tv-distributor-portal *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-            }
-        }
-
-        /* Responsive Mobile Styles */
-        @media (max-width: 992px) {
-            .tv-sidebar {
-                position: fixed;
-                left: -270px;
-                top: 0;
-                bottom: 0;
-            }
-
-            .tv-sidebar.open {
-                left: 0;
-            }
-
-            .tv-console-main {
-                padding: 5rem 1rem 5rem;
-            }
-
-            .tv-mobile-menu-button {
-                position: fixed;
-                top: 1rem;
-                left: 1rem;
-                z-index: 45;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                width: 44px;
-                height: 44px;
-                border: 1px solid rgba(34, 211, 238, 0.35);
-                border-radius: 12px;
-                background: #0b1220;
-                color: #67e8f9;
-                box-shadow: 0 10px 28px rgba(0,0,0,.35);
-                cursor: pointer;
-            }
-
-            .tv-top-widgets-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .tv-main-grid-row {
-                grid-template-columns: 1fr;
-            }
-
-            .tv-transaksi-stats-row {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .tv-product-cards-grid {
-                grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-            }
-        }
-
-        /* ── Portal Pro: restrained Linear-inspired design system ── */
-        :root {
-            --tv-surface-base: #08090a;
-            --tv-surface-panel: #0f1011;
-            --tv-surface-elevated: #191a1b;
-            --tv-text-primary: #f7f8f8;
-            --tv-text-secondary: #d0d6e0;
-            --tv-text-tertiary: #8a8f98;
-            --tv-accent-indigo: #22d3ee;
-            --tv-accent-indigo-strong: #0891b2;
-            --tv-accent-cyan: #0891b2;
-            --tv-accent-cyan-terang: #22d3ee;
-            --tv-focus-ring: rgba(113, 112, 255, 0.42);
-            --tv-bg-main: var(--tv-surface-base);
-            --tv-navy-sidebar: var(--tv-surface-panel);
-            --tv-card-bg: rgba(16, 24, 40, 0.026);
-            --tv-card-border: rgba(16, 24, 40, 0.08);
-            --tv-text-dark: var(--tv-text-primary);
-            --tv-text-muted: var(--tv-text-tertiary);
-            --tv-primary-blue: var(--tv-accent-indigo-strong);
-            --tv-radius-md: 12px;
-            --tv-radius-lg: 16px;
-            --tv-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(16, 24, 40, 0.035);
-            --tv-shadow-hover: 0 0 0 1px rgba(113, 112, 255, 0.55), inset 0 1px 0 rgba(16, 24, 40, 0.05);
-        }
-
-        .tv-distributor-portal {
-            color-scheme: dark;
-            font-feature-settings: "cv01", "ss03";
-        }
-
-        body.tv-distributor-portal {
-            background-image: radial-gradient(circle at 14% 0%, rgba(34,211,238,0.12), transparent 32%), radial-gradient(circle at 90% 100%, rgba(25,26,27,0.85), transparent 38%);
-        }
-
-        .tv-sidebar { border-right-color: rgba(16,24,40,0.055); box-shadow: none; }
-        .tv-sidebar-brand, .tv-sidebar-user { border-color: rgba(16,24,40,0.055); }
-        .tv-nav-link { border-radius: 8px; color: var(--portal-nav) !important; font-weight: 510; }
-        .tv-nav-link:hover { background: var(--portal-nav-hover-bg) !important; color: var(--portal-nav-active) !important; }
-        .tv-nav-link.active { background: var(--portal-nav-active-bg) !important; border-color: rgba(34,211,238,0.45) !important; color: var(--portal-nav-active) !important; }
-        body.rs-portal-page #sectionDashboard .tv-sidebar-menu .tv-nav-link,
-        body.rs-portal-page #sectionDashboard .tv-sidebar-menu .tv-nav-more { color: var(--portal-nav) !important; }
-        body.rs-portal-page #sectionDashboard .tv-sidebar-menu .tv-nav-link > span,
-        body.rs-portal-page #sectionDashboard .tv-sidebar-menu .tv-nav-more > span { color: inherit !important; }
-        body.rs-portal-page #sectionDashboard .tv-sidebar-menu .tv-nav-link > i[class*='fa-'],
-        body.rs-portal-page #sectionDashboard .tv-sidebar-menu .tv-nav-more > i[class*='fa-'] { color: var(--portal-nav-icon) !important; }
-        body.rs-portal-page #sectionDashboard .tv-sidebar-menu .tv-nav-link.active { background: var(--portal-nav-active-bg) !important; color: var(--portal-nav-active) !important; }
-        body.rs-portal-page #sectionDashboard .tv-sidebar-menu .tv-nav-link.active > span { color: inherit !important; }
-        body.rs-portal-page #sectionDashboard .tv-sidebar-menu .tv-nav-link.active > i[class*='fa-'] { color: var(--portal-nav-active-icon) !important; }
-        .tv-card-widget, .tv-section-card, .tv-table-card { background: var(--tv-card-bg); box-shadow: var(--tv-shadow); }
-        .tv-card-widget:hover, .tv-section-card:hover { box-shadow: var(--tv-shadow-hover); }
-        .tv-btn-deposit-action { border-radius: 7px; background: rgba(16,24,40,0.035); color: var(--tv-text-secondary); }
-        .tv-btn-deposit-action:hover { background: var(--tv-accent-indigo-strong); border-color: var(--tv-accent-indigo); box-shadow: none; }
-        .tv-distributor-portal :is(button, a, input, select, textarea):focus-visible {
-            outline: 2px solid var(--tv-focus-ring);
-            outline-offset: 2px;
-            box-shadow: 0 0 0 4px rgba(34,211,238,0.14);
-        }
-        .tv-nav-link:focus-visible { background: rgba(34,211,238,0.14); color: var(--tv-text-primary); }
-
-        /* Guest portal gets its own product-quality entry point, while every
-           existing auth ID and handler remains stable for the JS controller. */
-        #sectionAuth { display: none; min-height: 100vh; padding: clamp(1rem, 3vw, 2.5rem) !important; box-sizing: border-box; }
-        .tv-auth-layout { max-width: 1120px; margin: 0 auto; min-height: calc(100vh - 5rem); display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(390px, 0.74fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; }
-        .tv-auth-intro { padding: clamp(0.5rem, 2vw, 2rem); }
-        .tv-auth-kicker { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.38rem 0.7rem; border: 1px solid rgba(34,211,238,0.3); border-radius: 999px; color: #a5f3fc; background: rgba(34,211,238,0.09); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
-        .tv-auth-intro h1 { max-width: 700px; margin: 1.1rem 0 0.9rem; color: var(--tv-text-primary); font-size: clamp(2.1rem, 5vw, 4.55rem); font-weight: 590; line-height: 0.98; letter-spacing: -0.065em; }
-        .tv-auth-intro > p { max-width: 590px; margin: 0; color: var(--tv-text-secondary); font-size: 1rem; line-height: 1.7; }
-        .tv-auth-trust-list { display: grid; gap: 0.8rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-        .tv-auth-trust-list li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; align-items: start; color: var(--tv-text-secondary); font-size: 0.87rem; line-height: 1.55; }
-        .tv-auth-trust-icon { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 8px; color: #67e8f9; background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.18); }
-        .tv-auth-trust-list strong { display: block; color: var(--tv-text-primary); font-weight: 590; margin-bottom: 0.08rem; }
-        .tv-auth-card { margin: 0; max-width: none; min-width: 0; container-type: inline-size; background: rgba(15,16,17,0.86); border: 1px solid rgba(16,24,40,0.09); box-shadow: 0 22px 60px rgba(0,0,0,0.34), inset 0 1px rgba(16,24,40,0.045); border-radius: 18px; padding: clamp(1.15rem, 3vw, 2rem); }
-        .tv-auth-card-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.55rem; }
-        .tv-auth-card-logo { width: 2.8rem; height: 2.8rem; object-fit: contain; filter: drop-shadow(0 6px 16px rgba(34,211,238,0.28)); }
-        .tv-auth-card-title { margin: 0; color: var(--tv-text-primary); font-size: 1.1rem; font-weight: 590; letter-spacing: -0.02em; }
-        .tv-auth-card-subtitle { margin: 0.18rem 0 0; color: var(--tv-text-tertiary); font-size: 0.78rem; }
-        .tv-auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; margin-bottom: 1.15rem; padding: 0.3rem; border-radius: 9px; background: rgba(16,24,40,0.045); border: 1px solid rgba(16,24,40,0.055); }
-        .tv-auth-tabs button { min-height: 42px; padding: 0.58rem 0.7rem !important; border-radius: 6px !important; font-size: 0.78rem !important; }
-        .tv-auth-separation-note { margin: 0 0 1.2rem; padding: 0.8rem 0.9rem; border: 1px solid rgba(34,211,238,0.24); border-radius: 9px; background: rgba(34,211,238,0.07); color: #cfe4f5; font-size: 0.78rem; line-height: 1.55; }
-        .tv-auth-card .form-control, .tv-auth-card select, .tv-auth-card textarea { border-color: rgba(16,24,40,0.11) !important; background: rgba(16,24,40,0.035) !important; border-radius: 7px !important; }
-        .tv-auth-card .form-control:focus, .tv-auth-card select:focus, .tv-auth-card textarea:focus { border-color: rgba(34,211,238,0.75) !important; box-shadow: 0 0 0 3px rgba(34,211,238,0.14) !important; outline: none; }
-        .tv-auth-primary { background: var(--tv-accent-cyan, #0891b2) !important; box-shadow: none !important; border-radius: 10px !important; }
-        .tv-auth-primary:hover { background: var(--tv-accent-cyan-terang, #22d3ee) !important; }
-        .tv-security-panel { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid rgba(16,24,40,0.07); }
-        .tv-form-grid, .tv-split-grid { display: grid; gap: 1.15rem; }
-        .tv-form-grid { grid-template-columns: 1fr 1fr; margin-bottom: 1.15rem; }
-        .tv-split-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-        .tv-register-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-        .tv-register-grid > div { min-width: 0; }
-        .tv-register-grid input, .tv-register-grid select { min-width: 0; }
-        .tv-auth-error-message { display: none; min-width: 0; overflow-wrap: anywhere; }
-
-        @container (max-width: 560px) {
-            .tv-auth-tabs { grid-template-columns: 1fr; }
-            .tv-register-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 760px) {
-            .tv-auth-layout { min-height: auto; width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr) !important; gap: 1.3rem; }
-            .tv-auth-intro, .tv-auth-card { width: 100%; min-width: 0; box-sizing: border-box; }
-            .tv-auth-intro { padding: 0.5rem 0.1rem; }
-            .tv-auth-intro h1 { font-size: clamp(2.15rem, 12vw, 3.25rem); overflow-wrap: anywhere; }
-        }
-
-        @media (max-width: 640px) {
-            #sectionAuth { padding: 0.85rem !important; }
-            .tv-auth-card { padding: 1rem; border-radius: 14px; }
-            .tv-auth-tabs { grid-template-columns: 1fr; }
-            .tv-form-grid, .tv-split-grid, .tv-register-grid, .tv-distributor-portal [style*="grid-template-columns:1fr 1fr"], .tv-distributor-portal [style*="grid-template-columns:1.2fr 1fr"] { grid-template-columns: 1fr !important; }
-            .tv-distributor-portal [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
-            .tv-console-main { padding: 1rem 0.85rem 5rem; }
-            .tv-top-widgets-grid, .tv-main-grid-row { grid-template-columns: 1fr; }
-            .tv-section-card, .tv-table-header-bar { padding: 1rem; }
-        }
-    </style>
-<link rel="stylesheet" href="/inline-styles.css?v=20261005-light-9">
-<link rel="stylesheet" href="/portal-reseller.css?v=20261005-light-9">
-    <link rel="stylesheet" href="/portal-reseller-light.css?v=20261005-light-9">
-    <link rel="stylesheet" href="/portal-reseller-desain.css?v=20261005-light-9">
-    <link rel="stylesheet" href="/portal-reseller-halaman.css?v=20261005-light-9">
-<script defer src="/csp-legacy-handlers.js?v=20261005-light-9"></script>
-<script defer src="/portal-reseller-ui.js?v=20261005-light-9"></script>
+    <script src="/theme-init.js?v=20261005-ui-2"></script>
+    <script defer src="/clean-url.js?v=20261005-ui-2"></script>
+    <script defer src="/cookie-consent.js?v=20261005-ui-2"></script>
+    <link rel="stylesheet" href="/style.css?v=20261005-ui-2">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-2">
+
+<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-2">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-2">
+<script defer src="/csp-legacy-handlers.js?v=20261005-ui-2"></script>
+<script defer src="/portal-reseller-ui.js?v=20261005-ui-2"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
+    <!-- Latar aurora (efek SoftAurora ReactBits, versi CSS). Dekoratif saja. -->
+    <div class="pr-aurora" aria-hidden="true"></div>
 
     <!-- =============================================================== -->
     <!-- AUTH SECTION (GUEST / LOGIN / REGISTER)                         -->
@@ -1390,10 +72,10 @@
 
             <!-- Tab Switcher (Masuk vs Daftar) -->
             <div class="tv-auth-tabs">
-                <button type="button" id="tabBtnLogin" data-csp-onclick="h9499b9134d8993" data-csp-style="s6127fc805b9a59">
+                <button type="button" id="tabBtnLogin" data-csp-onclick="h9499b9134d8993" class="tv-auth-tab"data-csp-style="s6127fc805b9a59">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 4.8h3.2a1.6 1.6 0 0 1 1.6 1.6v11.2a1.6 1.6 0 0 1-1.6 1.6h-3.2"/><path d="M9.6 12h9"/><path d="m13 8.4 3.6 3.6-3.6 3.6"/><path d="M4.8 4.8v14.4"/></svg> Masuk Portal Reseller
                 </button>
-                <button type="button" id="tabBtnRegister" data-csp-onclick="h565fef13a99a44" data-csp-style="sc07d4979c47463">
+                <button type="button" id="tabBtnRegister" data-csp-onclick="h565fef13a99a44" class="tv-auth-tab"data-csp-style="sc07d4979c47463">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8.4" r="3.6"/><path d="M4.2 19.2c0-3.2 2.6-5.2 5.8-5.2 1.4 0 2.6.4 3.6 1"/><path d="m14.8 17.4 1.7 1.7 3.3-3.4"/></svg> Daftar Baru &amp; KYC
                 </button>
             </div>
@@ -1457,15 +139,15 @@
             </div>
 
             <div id="portalTwoFactorChallenge" hidden data-csp-style="sd77065eea06b50">
-                <h3 data-csp-style="s01664af0749b9f">Verifikasi 2FA</h3>
+                <h3 class="tv-auth-subtitle"data-csp-style="s01664af0749b9f">Verifikasi 2FA</h3>
                 <p data-csp-style="s4711d3e95e641d">Masukkan kode 6 digit dari aplikasi authenticator. Kamu juga bisa memakai satu recovery code.</p>
                 <form id="formTwoFactorVerify">
                     <label class="form-label" for="twoFactorCode">Kode authenticator / recovery code</label>
-                    <input id="twoFactorCode" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456 atau XXXXX-XXXXX" data-csp-style="s4f4f7f6fe122a9">
+                    <input id="twoFactorCode" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456 atau XXXXX-XXXXX" class="form-control"data-csp-style="s4f4f7f6fe122a9">
                     <p id="twoFactorError" role="alert" aria-live="polite" data-csp-style="s6ac9f57d01db90"></p>
-                    <button type="submit" id="btnTwoFactorVerify" data-csp-style="s2011cd47c9f282">Verifikasi &amp; Masuk</button>
+                    <button type="submit" id="btnTwoFactorVerify" class="tv-auth-primary"data-csp-style="s2011cd47c9f282">Verifikasi &amp; Masuk</button>
                 </form>
-                <button type="button" id="btnTwoFactorBack" data-csp-style="s8aa9d14f1a601d">Kembali ke login</button>
+                <button type="button" id="btnTwoFactorBack" class="tv-auth-secondary"data-csp-style="s8aa9d14f1a601d">Kembali ke login</button>
             </div>
 
             <!-- TAB 2: FORM DAFTAR MITRA & KYC -->
@@ -1495,7 +177,7 @@
                         <div class="tv-register-grid">
                             <div class="reg-span-2">
                                 <label class="form-label" for="regEmail">Email <span class="reg-wajib">*</span></label>
-                                <input type="email" id="regEmail" required placeholder="mitra@domain.com" autocomplete="email" data-csp-style="s366a3e19b27d65">
+                                <input type="email" id="regEmail" required placeholder="mitra@domain.com" autocomplete="email" class="form-control"data-csp-style="s366a3e19b27d65">
                                 <small class="reg-hint">Boleh berbeda dari email akun belanja kamu.</small>
                             </div>
                         </div>
@@ -1503,7 +185,7 @@
                             <div>
                                 <label class="form-label" for="regPassword">Password <span class="reg-wajib">*</span></label>
                                 <div class="pw-wrap">
-                                    <input type="password" id="regPassword" required minlength="8" placeholder="Minimal 8 karakter" autocomplete="new-password" data-csp-style="s366a3e19b27d65">
+                                    <input type="password" id="regPassword" required minlength="8" placeholder="Minimal 8 karakter" autocomplete="new-password" class="form-control"data-csp-style="s366a3e19b27d65">
                                     <button type="button" class="pr-switch" id="sakelarPassword1" aria-pressed="false" aria-controls="regPassword" aria-label="Tampilkan password">
                                         <span class="pr-switch__track">
                                             <span class="pr-switch__thumb"></span>
@@ -1519,7 +201,7 @@
                             <div>
                                 <label class="form-label" for="regPassword2">Ulangi Password <span class="reg-wajib">*</span></label>
                                 <div class="pw-wrap">
-                                    <input type="password" id="regPassword2" required minlength="8" placeholder="Ketik ulang password" autocomplete="new-password" data-csp-style="s366a3e19b27d65">
+                                    <input type="password" id="regPassword2" required minlength="8" placeholder="Ketik ulang password" autocomplete="new-password" class="form-control"data-csp-style="s366a3e19b27d65">
                                     <button type="button" class="pr-switch" id="sakelarPassword2" aria-pressed="false" aria-controls="regPassword2" aria-label="Tampilkan password">
                                         <span class="pr-switch__track">
                                             <span class="pr-switch__thumb"></span>
@@ -1540,22 +222,22 @@
                         <div class="tv-register-grid">
                             <div>
                                 <label class="form-label" for="regFullname">Nama Lengkap <span class="reg-wajib">*</span></label>
-                                <input type="text" id="regFullname" required placeholder="Sesuai KTP" data-csp-style="s366a3e19b27d65">
+                                <input type="text" id="regFullname" required placeholder="Sesuai KTP" class="form-control"data-csp-style="s366a3e19b27d65">
                             </div>
                             <div>
                                 <label class="form-label" for="regWhatsapp">No. WhatsApp <span class="reg-wajib">*</span></label>
-                                <input type="tel" id="regWhatsapp" required placeholder="08xxxxxxxxxx" data-csp-style="s366a3e19b27d65">
+                                <input type="tel" id="regWhatsapp" required placeholder="08xxxxxxxxxx" class="form-control"data-csp-style="s366a3e19b27d65">
                                 <small class="reg-hint">Dipakai untuk kabar persetujuan.</small>
                             </div>
                         </div>
                         <div class="tv-register-grid">
                             <div>
                                 <label class="form-label" for="regNik">NIK (16 digit) <span class="reg-wajib">*</span></label>
-                                <input type="text" id="regNik" required maxlength="16" inputmode="numeric" placeholder="16 angka pada KTP" data-csp-style="s366a3e19b27d65">
+                                <input type="text" id="regNik" required maxlength="16" inputmode="numeric" placeholder="16 angka pada KTP" class="form-control"data-csp-style="s366a3e19b27d65">
                             </div>
                             <div>
                                 <label class="form-label" for="regStoreName">Nama Toko <span class="reg-opsional">opsional</span></label>
-                                <input type="text" id="regStoreName" placeholder="Contoh: Rex Topup" data-csp-style="s366a3e19b27d65">
+                                <input type="text" id="regStoreName" placeholder="Contoh: Rex Topup" class="form-control"data-csp-style="s366a3e19b27d65">
                             </div>
                         </div>
                     </fieldset>
@@ -1619,7 +301,7 @@
                         <div class="tv-register-grid reg-mt">
                             <div class="reg-span-2">
                                 <label class="form-label" for="regMonthly">Perkiraan Omzet / Bulan <span class="reg-opsional">opsional</span></label>
-                                <select id="regMonthly" data-csp-style="s562c5b18e8fe04">
+                                <select id="regMonthly" class="form-control"data-csp-style="s562c5b18e8fe04">
                                     <option value="Rp 5 - 20 Juta / Bulan">Rp 5 - 20 juta</option>
                                     <option value="Rp 20 - 50 Juta / Bulan">Rp 20 - 50 juta</option>
                                     <option value="> Rp 50 Juta / Bulan">Di atas Rp 50 juta</option>
@@ -1752,7 +434,7 @@
 
                     <div data-csp-style="se13d3bb5fe5799">
                         <label class="form-label" for="regNote">Catatan untuk Verifikator <span class="reg-opsional">opsional</span></label>
-                        <textarea id="regNote" rows="2" placeholder="Ada hal yang perlu kami tahu?" data-csp-style="s366a3e19b27d65"></textarea>
+                        <textarea id="regNote" rows="2" placeholder="Ada hal yang perlu kami tahu?" class="form-control"data-csp-style="s366a3e19b27d65"></textarea>
                     </div>
 
                     <div id="resellerRegisterTurnstile" class="auth-turnstile" hidden></div>
@@ -1896,7 +578,7 @@
                             </div>
                             <div class="tv-widget-user-email" id="topWidgetEmail">...</div>
                             <div class="tv-widget-member-code">
-                                <span data-csp-style="sca33e64018152d">Member Code</span>
+                                <span class="tv-widget-member-label"data-csp-style="sca33e64018152d">Member Code</span>
                                 <span id="topWidgetMemberCode" data-csp-style="s2b7e55d4fb8569">...</span>
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.6" y="8.6" width="11" height="11" rx="2"/><path d="M15.4 8.6V6.4a2 2 0 0 0-2-2H6.4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2.2"/></svg>
                             </div>
@@ -1953,7 +635,7 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6 20.4 19H3.6Z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/></svg>
                         <span>Akun Belum Diverifikasi oleh Admin (Maksimal 3x24 Jam Kerja)</span>
                     </div>
-                    <div data-csp-style="sbe0deb3f9b02a8">
+                    <div class="tv-pending-text"data-csp-style="sbe0deb3f9b02a8">
                         Pendaftaran kemitraan Anda telah diterima dan saat ini sedang menunggu tinjauan berkas KYC KTP oleh tim admin NexShop. <strong>Notifikasi ini akan otomatis hilang setelah pengajuan Anda disetujui (ACC) oleh admin</strong>. Selama masa peninjauan, Anda tetap dapat melihat seluruh katalog harga modal reseller dan mempelajari dokumentasi REST API.
                     </div>
                     <div data-csp-style="sdefeae6db5822b">
@@ -2600,17 +1282,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261005-light-9"></script>
-    <script src="/auth-security.js?v=20261005-light-9"></script>
+    <script src="/portal-password-reset.js?v=20261005-ui-2"></script>
+    <script src="/auth-security.js?v=20261005-ui-2"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261005-light-9"></script>
+    <script src="/face-verification.js?v=20261005-ui-2"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261005-light-9"></script>
+    <script src="/ktp-camera.js?v=20261005-ui-2"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
