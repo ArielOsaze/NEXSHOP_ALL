@@ -177,7 +177,7 @@
     .rs-portal-page .tv-page-subtitle {
         font-size: 0.72rem;
         display: -webkit-box;
-        -webkit-line-clamp: 1;
+        -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
@@ -2089,11 +2089,13 @@
         line-height: 1.2;
     }
 
-    /* Subjudul: satu baris saja, tidak dua */
+    /* Subjudul: DUA baris maksimum — satu baris membuat teks informatif
+       terpotong dan isinya hilang (mis. "Isi saldo modal reseller melalui
+       metode pembayaran yang tersedia" -> "...melalui metode..."). */
     .rs-portal-page .tv-page-subtitle {
         font-size: 0.68rem;
-        -webkit-line-clamp: 1;
-        line-clamp: 1;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
     }
 
     /* Isi utama: jarak antar kartu lebih rapat */
