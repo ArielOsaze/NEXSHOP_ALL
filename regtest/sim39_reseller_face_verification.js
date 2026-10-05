@@ -390,8 +390,12 @@ test("form dipecah dua langkah dengan penanda kemajuan", () => {
 
 test("perpindahan langkah memvalidasi isian lebih dulu", () => {
     assert.ok(portalHtml.includes("function lanjutStep2"), "harus ada fungsi lanjut");
-    assert.ok(portalHtml.includes("checkValidity()"), "harus memakai validasi peramban");
-    assert.ok(portalHtml.includes("reportValidity()"), "kesalahan harus ditunjukkan di field terkait");
+    // Sebelumnya memakai reportValidity(), tapi fungsi itu TIDAK menampilkan
+    // pesan di iOS Safari — tombolnya terasa mati tanpa keterangan. Sekarang
+    // memakai pesan sendiri yang ditulis ke bawah tiap field.
+    assert.ok(portalHtml.includes("periksaStep1"), "harus ada pemeriksaan isian");
+    assert.ok(portalHtml.includes("pesanField"), "kesalahan harus ditunjukkan di field terkait");
+    assert.ok(!/\.reportValidity\(\)/.test(portalHtml), "reportValidity() bisu di iOS Safari — jangan dipakai");
 });
 
 test("ada tombol kembali dari langkah verifikasi", () => {
