@@ -2666,3 +2666,41 @@
         gap: 6px;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   91. TOMBOL BANNER VERIFIKASI: 2 KOLOM 152px MENJEPIT LABEL PANJANG
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN LEWAT PEMERIKSAAN MATA (vision), BUKAN lewat audit otomatis —
+   auditku memakai ambang 55px dan tombol ini 58px, hampir lolos.
+
+   TERUKUR di view-deposit, ponsel 390px:
+
+       <div csp="sdefeae6db5822b">  grid 2 kolom: 152px 152px, gap 8px
+         ├─ [Konfirmasi via WhatsApp]        ~152px  -> muat
+         └─ [Cek Status Verifikasi Terkini]   152px
+              teks butuh 158px + ikon + gap + padding 20px = ~186px
+              tersedia 132px  ->  KURANG 26px  ->  membungkus 2 baris (58px)
+
+   Bahkan FONTNYA mengecil sendiri jadi 12.48px (dari 13.44px) — tanda
+   wadahnya menjepit dan browser mencoba menyesuaikan.
+
+   PERBAIKAN: di ponsel, grid dua kolom ini jadi SATU kolom. Tombolnya jadi
+   lebar penuh dan labelnya muat satu baris. Ini juga memperbaiki keterbacaan:
+   12.48px terlalu kecil untuk tombol utama.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 767.98px) {
+
+    .rs-portal-page .tv-console-view [data-csp-style="sdefeae6db5822b"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    /* Tombol di dalamnya: lebar penuh, font normal, label satu baris */
+    .rs-portal-page .tv-console-view [data-csp-style="sdefeae6db5822b"] > * {
+        width: 100%;
+        font-size: 13.44px !important;
+        white-space: nowrap;
+        min-width: 0;
+    }
+}
