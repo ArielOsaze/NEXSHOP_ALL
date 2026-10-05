@@ -129,53 +129,32 @@ nginx utuh (`nginx -t` valid, gateway health 200).
 
 ---
 
-## 6. ⚠️ YANG PERLU KAMU JALANKAN — MIGRATION 037
+## 6. ✅ MIGRATION 037 — SUDAH DIJALANKAN & TERVERIFIKASI
 
-**Ini satu-satunya hal yang belum selesai, dan hanya kamu yang bisa.**
+Dijalankan oleh user. Hasil verifikasi:
 
-Tanpa ini: pendaftaran **tetap berhasil** (sudah diuji), tapi **skor wajah,
-status liveness, dan foto selfie tidak tersimpan** — admin tidak bisa melihat
-hasil verifikasi wajahnya.
+| Yang diuji | Hasil |
+|---|---|
+| 4 kolom terbaca (skor, liveness, waktu, selfie) | ✅ |
+| Tulis-baca data wajah | ✅ skor 87, liveness true |
+| Skor 150 ditolak constraint | ✅ DITOLAK |
+| Skor -5 ditolak constraint | ✅ DITOLAK |
+| Skor NULL diterima (pendaftar lama) | ✅ DITERIMA |
+| Query admin (yang tadinya error) | ✅ BERHASIL |
+| Baca ulang seperti admin | ✅ data lengkap |
 
-Jalankan di: <https://supabase.com/dashboard/project/cauklmkpjwsdwqoazqlx/sql/new>
-
-```sql
-ALTER TABLE public.reseller_applications
-    ADD COLUMN IF NOT EXISTS face_match_score INTEGER,
-    ADD COLUMN IF NOT EXISTS face_liveness_passed BOOLEAN,
-    ADD COLUMN IF NOT EXISTS face_verified_at TIMESTAMPTZ,
-    ADD COLUMN IF NOT EXISTS selfie_url TEXT;
-
-DO $$ BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'reseller_applications_face_match_score_check') THEN
-        ALTER TABLE public.reseller_applications
-            ADD CONSTRAINT reseller_applications_face_match_score_check
-            CHECK (face_match_score IS NULL OR (face_match_score >= 0 AND face_match_score <= 100));
-    END IF;
-END $$;
-
-CREATE INDEX IF NOT EXISTS idx_reseller_applications_face_score
-    ON public.reseller_applications (face_match_score);
-```
-
-Setelah dijalankan, bilang ke aku — aku verifikasi ulang.
+**Pendaftar lama tidak terpengaruh** — skor wajah mereka `NULL` dan tetap
+dianggap "belum ada verifikasi wajah", bukan "gagal".
 
 ---
 
-## 7. CATATAN: MIGRATION 036 JUGA BELUM JALAN
+## 7. ✅ MIGRATION 036 (MODE TEST TOPUP) — SUDAH DIJALANKAN
 
-Kalau kamu memakai **Mode Test** di wizard topup, itu akan ditolak **503**
-sampai ini dijalankan:
-
-```sql
-ALTER TABLE public.topup_orders ADD COLUMN IF NOT EXISTS order_mode TEXT NOT NULL DEFAULT 'live';
-DO $$ BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'topup_orders_order_mode_check') THEN
-        ALTER TABLE public.topup_orders ADD CONSTRAINT topup_orders_order_mode_check CHECK (order_mode IN ('live', 'test'));
-    END IF;
-END $$;
-CREATE INDEX IF NOT EXISTS idx_topup_orders_order_mode_created ON public.topup_orders (order_mode, created_at DESC);
-```
+| Yang diuji | Hasil |
+|---|---|
+| Tulis `order_mode = 'test'` | ✅ BERHASIL |
+| Nilai ngawur (`'ngawur'`) | ✅ DITOLAK constraint |
+| Tanpa mode (bawaan) | ✅ jadi `'live'` |
 
 ---
 
