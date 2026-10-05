@@ -482,3 +482,12 @@ body.reseller-docs-page::after {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* Pengganti atribut style= yang diblokir CSP (style-src-attr 'none').
+   Atribut style pada elemen TIDAK pernah terpasang, jadi ikon dan tombol
+   ini sebelumnya tampil tanpa warna maupun ukuran yang dimaksud. */
+.docs-ikon-poin {
+    color: var(--mkt-accent);
+    font-size: 1.05rem;
+}
+.docs-tombol-inline { display: inline-flex; }
