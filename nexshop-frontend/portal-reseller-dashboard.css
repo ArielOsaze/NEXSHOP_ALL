@@ -861,3 +861,39 @@
 .rs-portal-page .tv-pending-badge-icon {
     border-radius: 999px !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   22. PERBAIKAN BUG: KOLOM GRID 0px DI BANNER KREDENSIAL API
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 1024px pada #apiPendingNotice:
+     <div> w=682  display=grid  grid-template-columns: 0px 1706.55px
+       <div> w=0      <- JUDUL BANNER JADI 0px (tidak terlihat!)
+       <div> w=1707   <- teks meluber 1025px keluar layar
+
+   Akar: aturan 19 (grid 2 kolom) yang aku tulis, tapi wadahnya masih
+   memakai grid 2 kolom dari aturan LAIN dengan proporsi berbeda —
+   sehingga kolom pertama dihitung 0px.
+
+   Perbaikan: paksa grid jadi SATU kolom kalau ruangnya sempit, dan
+   pastikan kolom pertama tidak pernah 0px.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Kolom grid tidak boleh 0px — judul harus selalu terlihat */
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) {
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Di layar >= 1200px, baru boleh 2 kolom (teks kiri, tombol kanan) */
+@media (min-width: 1200px) {
+    .rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) {
+        grid-template-columns: 1fr auto !important;
+    }
+}
