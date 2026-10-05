@@ -1953,12 +1953,34 @@
     white-space: normal;
 }
 
-/* Di ponsel, kartu keamanan diberi lebar penuh supaya teksnya lega.
-   Dua kolom membuat kolomnya terlalu sempit untuk kalimat status. */
-@media (max-width: 640px) {
+/* Kartu keamanan tetap dua kolom (hemat ~130px tinggi) — yang salah
+   sebelumnya adalah `overflow-wrap: anywhere`, BUKAN lebar kolomnya.
+   Dengan `break-word` kalimatnya membungkus rapi dalam beberapa baris.
+   Di bawah 400px baru dilebarkan penuh karena kolomnya terlalu sempit. */
+@media (max-width: 400px) {
     .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
         grid-column: 1 / -1;
     }
+}
+
+/* Ikon + teks keamanan: beri ruang supaya kalimatnya tidak terjepit */
+.rs-portal-page .tv-security-links {
+    gap: 6px;
+}
+
+.rs-portal-page .tv-security-link-item {
+    gap: 6px;
+}
+
+.rs-portal-page .tv-security-link-item svg {
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+}
+
+.rs-portal-page .tv-security-link-item span {
+    font-size: 0.72rem;
+    line-height: 1.35;
 }
 
 .rs-portal-page .tv-security-link-item svg {
