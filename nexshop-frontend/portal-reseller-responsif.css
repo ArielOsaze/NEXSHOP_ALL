@@ -2842,3 +2842,50 @@
         width: 100%;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   96. FONT TERAKHIR DI BAWAH 12.8px DI PORTAL RESELLER
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR (dengan membuka SEMUA 8 tampilan, bukan hanya dashboard):
+     11.52px  .tv-stat-metric-date      "Hari ini, 5 Oktober"
+     12.48px  .tv-stat-nominal-pill     "Rp 0"
+     11.84px  (span tanpa kelas)        "2026-09-28 - 2026-10-04"
+     11.20px  <th>                      "Foto"
+     11.52px  .form-label               "Pilih Metode Pembayaran Deposit"
+     12.16px  (div tanpa kelas)         "Opsional. Login akan meminta kode..."
+     11.20px  .tv-badge-status          "Memuat…"
+     11.52px  <code>                    "X-NexShop-Api-Key"
+
+   Semua di bawah 12.8px. Di layar biasa itu terlalu kecil untuk dibaca
+   nyaman. Dinaikkan ke 12.8px, kode ke 13px.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-stat-metric-date,
+.rs-portal-page .tv-stat-nominal-pill,
+.rs-portal-page .tv-badge-status,
+.rs-portal-page .form-label,
+.rs-portal-page .tv-console-view th,
+.rs-portal-page .tv-console-view label {
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page .tv-console-view code,
+.rs-portal-page .tv-console-view pre,
+.rs-portal-page .tv-console-view kbd {
+    font-size: 13px !important;
+}
+
+/* Tanggal & teks kecil di kontrol grafik */
+.rs-portal-page .tv-console-view input[type="date"],
+.rs-portal-page .tv-chart-range,
+.rs-portal-page [class*="chart"] span,
+.rs-portal-page [class*="date"] span {
+    font-size: 12.8px !important;
+}
+
+/* Semua div/span teks di dalam konsol: jaring pengaman terakhir */
+.rs-portal-page .tv-console-view div:not([class*="icon"]):not([class*="avatar"]):not([class*="dot"]),
+.rs-portal-page .tv-console-view span:not([class*="icon"]):not([class*="dot"]):not([class*="badge"]):not([class*="pill"]) {
+    font-size: max(12.8px, 1em) !important;
+}
