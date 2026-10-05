@@ -1,0 +1,151 @@
+{
+  "as_of": "2026-09-28",
+  "status": "local_drafts_only",
+  "editorial_note": "Delapan topik baru yang berbeda dari lima kandidat lolos audit 27 September, lima kandidat tambahan disetujui, dan 90 artikel publik. Tanggal sumber diverifikasi dari Published Time halaman artikel melalui Jina Reader; kutipan evidence_quote cocok verbatim dengan teks halaman. Berita tanpa tanggal terbit asli, hasil pada halaman jadwal dinamis saja, kandidat tambahan yang sebelumnya ditahan, dan hasil dengan skor sumber saling bertentangan tidak dimasukkan. Draf perlu tinjauan editor; tidak dipublikasikan atau dideploy. Jangan mengisi published_at NexShop dari tanggal sumber atau memakai gambar pihak ketiga tanpa izin. Cakupan MPL ID/MY 26–28 September terbatas karena jeda jadwal; tidak memecah satu hasil yang telah disetujui menjadi berita baru.",
+  "entries": [
+    {
+      "id": "MLBB-THIRD-20260928-01",
+      "article": {
+        "title": "AP.Bren Sapu Twisted Minds PH di Pekan Keenam MPL PH S18",
+        "excerpt": "AP.Bren menang dua game langsung pada 25 September, sementara Twisted Minds belum meraih kemenangan seri.",
+        "content": "<p>AP.Bren mengalahkan Twisted Minds PH tanpa kehilangan game dalam lanjutan MPL Philippines Season 18 pada 25 September. Laporan pertandingan bertanggal 25 September mencatat ini kemenangan seri ketiga AP.Bren pada musim reguler.</p><p>Twisted Minds mencatat kekalahan seri kesembilan dalam laporan tersebut. Skor dan catatan tim ini merupakan potret setelah pertandingan, bukan posisi akhir musim.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MPL PH S18", "AP.Bren", "Twisted Minds PH"]
+      },
+      "sources": [{
+        "source_name": "bo3.gg",
+        "source_title": "ONIC PH Secures Seventh Win, AP.Bren Achieves Third at MPL Philippines Season 18",
+        "source_url": "https://bo3.gg/mlbb/news/onic-ph-seventh-win-apbren-third-win-mpl-philippines-season-18",
+        "source_published_at": "2026-09-25",
+        "evidence_quote": "AP.Bren won the series against Twisted Minds PH in two maps.",
+        "notes": "Jina Reader Published Time 2026-09-25; hasil TWIS 0 : 2 APBR pada 25 September juga diperiksa di ph-mpl.com/schedule, tetapi tanggal terbit halaman jadwal dinamis tidak dipakai sebagai tanggal sumber."
+      }]
+    },
+    {
+      "id": "MLBB-THIRD-20260928-02",
+      "article": {
+        "title": "ONIC PH Kalahkan Smart Omega 2-0 pada 25 September",
+        "excerpt": "ONIC PH merebut kemenangan seri ketujuh di MPL PH S18 lewat sapuan atas Omega.",
+        "content": "<p>ONIC Philippines menang 2-0 atas Smart Omega pada laga MPL PH Season 18 tanggal 25 September. Laporan pertandingan bertanggal pada hari itu menyebut hasil tersebut sebagai kemenangan seri ketujuh ONIC.</p><p>ONIC tercatat di urutan ketiga saat laporan itu ditulis. Peringkat tersebut dapat berubah setelah pertandingan-pertandingan berikutnya; hasil ini tidak sama dengan tiket final atau gelar juara.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MPL PH S18", "ONIC PH", "Smart Omega"]
+      },
+      "sources": [{
+        "source_name": "bo3.gg",
+        "source_title": "ONIC PH Secures Seventh Win, AP.Bren Achieves Third at MPL Philippines Season 18",
+        "source_url": "https://bo3.gg/mlbb/news/onic-ph-seventh-win-apbren-third-win-mpl-philippines-season-18",
+        "source_published_at": "2026-09-25",
+        "evidence_quote": "ONIC PH finished the match against Omega Esports with a score of 2:0.",
+        "notes": "Jina Reader Published Time 2026-09-25; skor OMG 0 : 2 ONIC juga tampak pada jadwal resmi PH 25 September, tetapi halaman jadwal tidak mempunyai tanggal terbit hasil."
+      }]
+    },
+    {
+      "id": "MLBB-THIRD-20260928-03",
+      "article": {
+        "title": "ONIC PH dan Falcons Pastikan Tempat di Playoff MPL PH S18",
+        "excerpt": "Laporan konferensi pers 26 September menyebut dua tim sudah lolos sebelum laga mereka dimulai.",
+        "content": "<p>ONIC Philippines dan Team Falcons PH telah mengamankan tempat di playoff MPL PH Season 18 sebelum keduanya bertanding pada 26 September, menurut laporan Dugout Philippines bertanggal hari yang sama.</p><p>Kepastian tiket playoff berbeda dari penentuan posisi unggulan: persaingan menuju dua besar masih berlangsung saat laporan itu terbit. Berita ini mencatat status kelolosan, bukan menulis ulang hasil pertandingan Falcons versus ONIC yang sudah menjadi kandidat lain.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MPL PH S18", "Playoff", "ONIC PH", "Team Falcons PH"]
+      },
+      "sources": [{
+        "source_name": "Dugout Philippines",
+        "source_title": "Here's how Moonton, PSC agreed to hold MPL PH Playoffs in PhilSports",
+        "source_url": "https://www.dugout.ph/2026/09/heres-how-moonton-psc-agreed-to-hold.html",
+        "source_published_at": "2026-09-26T20:02:00+08:00",
+        "evidence_quote": "Following Aurora Gaming Philippines' win against AP Bren, Team Falcons and Onic Philippines also clinched playoff spots.",
+        "notes": "Jina Reader Published Time 2026-09-26T20:02:00+08:00; status tiket playoff sebelum laga kedua tim. Jangan ulangi topik playoff Aurora atau skor Falcons-ONIC dari kandidat tambahan disetujui."
+      }]
+    },
+    {
+      "id": "MLBB-THIRD-20260928-04",
+      "article": {
+        "title": "Aurevia Team Sapu Rune Eaters 2-0 di MCC Season 8",
+        "excerpt": "Aurevia meraih tiga poin pada pertandingan 27 September untuk mendekati papan atas kompetisi.",
+        "content": "<p>Aurevia Team mengalahkan Rune Eaters 2-0 pada hari ke-11 musim reguler MLBB Continental Championships Season 8. Laporan bertanggal 27 September mencatat kedua game selesai sekitar menit ke-12.</p><p>Hasil itu menambah tiga poin bagi Aurevia. Pertandingan ini belum menentukan juara turnamen ataupun wakil M8.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "Aurevia Team", "Rune Eaters"]
+      },
+      "sources": [{
+        "source_name": "Offstage",
+        "source_title": "Aurevia Team defeated Rune Eaters on Day 11 of the regular season of the MLBB Continental Championships Season 8",
+        "source_url": "https://www.offstage.gg/mlbb/news/aurevia-team-defeated-rune-eaters-on-day-11-of-the-regular-season-of-the-mlbb-continental-championships-season-8",
+        "source_published_at": "2026-09-27T12:01:31.000Z",
+        "evidence_quote": "Aurevia Team defeated Rune Eaters 2-0 on the eleventh day of the MLBB Continental Championships Season 8 regular season.",
+        "notes": "Jina Reader Published Time 2026-09-27T12:01:31.000Z; laporan pertandingan bertanggal, bukan halaman hasil dinamis."
+      }]
+    },
+    {
+      "id": "MLBB-THIRD-20260928-05",
+      "article": {
+        "title": "Team Yandex Menang 2-0 atas Omnix, Jaga Puncak MCC S8",
+        "excerpt": "Kemenangan pada 27 September memperlebar keunggulan Yandex atas Team Spirit menjadi tiga poin saat itu.",
+        "content": "<p>Team Yandex mengalahkan Omnix 2-0 pada hari ke-11 musim reguler MLBB Continental Championships Season 8. Menurut laporan pertandingan bertanggal 27 September, Yandex unggul cepat pada game pertama dan juga memenangi game kedua.</p><p>Hasil tersebut memperlebar jarak Yandex atas Team Spirit menjadi tiga poin pada saat laporan terbit. Yandex dan Spirit telah mendapat tempat di playoff, tetapi belum ada penentuan juara dari hasil ini.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "Team Yandex", "Omnix", "Playoff"]
+      },
+      "sources": [{
+        "source_name": "Offstage",
+        "source_title": "Team Yandex defeated Omnix on Day 11 of the MLBB Continental Championships Season 8 regular season",
+        "source_url": "https://www.offstage.gg/mlbb/news/team-yandex-defeated-omnix-on-day-11-of-the-mlbb-continental-championships-season-8-regular-season",
+        "source_published_at": "2026-09-27T15:23:03.000Z",
+        "evidence_quote": "Thanks to this victory, Yandex solidified its lead in the standings and opened up a three-point lead over its closest pursuer, Team Spirit.",
+        "notes": "Jina Reader Published Time 2026-09-27T15:23:03.000Z; isi artikel menyebut skor pertandingan 2-0 dan tempat playoff Yandex/Spirit."
+      }]
+    },
+    {
+      "id": "MLBB-THIRD-20260928-06",
+      "article": {
+        "title": "Team Spirit Hentikan RAKUZAN 2-0 pada Hari ke-11 MCC S8",
+        "excerpt": "Spirit menyapu RAKUZAN pada 27 September; posisi playoff RAKUZAN belum dipastikan.",
+        "content": "<p>Team Spirit menundukkan RAKUZAN 2-0 pada hari ke-11 MLBB Continental Championships Season 8, menurut rekap pertandingan bertanggal 27 September.</p><p>Rekap itu menempatkan Yandex dan Spirit di papan atas, sementara RAKUZAN masih mengejar tempat playoff. Skor dari laporan bertanggal dipakai; data di halaman skor pertandingan dinamis tanpa tanggal terbit asli tidak dipakai sebagai satu-satunya bukti.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "Team Spirit", "RAKUZAN"]
+      },
+      "sources": [{
+        "source_name": "Offstage",
+        "source_title": "Results of Day 11 of the MCC Season 8 regular season: RAKUZAN is close to the playoffs",
+        "source_url": "https://www.offstage.gg/mlbb/news/results-of-day-11-of-the-mcc-season-8-regular-season-rakuzan-is-close-to-the-playoffs",
+        "source_published_at": "2026-09-27T16:37:26.000Z",
+        "evidence_quote": "RAKUZAN 0–2 Team Spirit.",
+        "notes": "Jina Reader Published Time 2026-09-27T16:37:26.000Z; rekap hari ke-11 bertanggal, pertandingan berbeda dari draf RAKUZAN melawan Level UP sehari sebelumnya."
+      }]
+    },
+    {
+      "id": "MLBB-THIRD-20260928-07",
+      "article": {
+        "title": "RAKUZAN Balikkan Keadaan dan Kalahkan Level UP 2-1 di MCC S8",
+        "excerpt": "Level UP sempat unggul besar pada game penentu, tetapi RAKUZAN bangkit dalam laga hari ke-10.",
+        "content": "<p>RAKUZAN mengalahkan Level UP 2-1 pada hari ke-10 musim reguler MLBB Continental Championships Season 8. Laporan pertandingan bertanggal 26 September menyebut Level UP pernah unggul lebih dari 9.000 gold pada game ketiga sebelum RAKUZAN membalik keadaan.</p><p>Sesudah seri itu, RAKUZAN naik ke peringkat ketiga pada potret klasemen di laporan tersebut. Peringkat itu bisa berubah setelah hasil hari-hari berikutnya; kemenangan ini belum memastikan gelar.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "RAKUZAN", "Level UP"]
+      },
+      "sources": [{
+        "source_name": "Offstage",
+        "source_title": "RAKUZAN defeated Level UP on Day 10 of the MLBB Continental Championships Season 8 regular season",
+        "source_url": "https://www.offstage.gg/mlbb/news/rakuzan-defeated-level-up-on-day-10-of-the-mlbb-continental-championships-season-8-regular-season",
+        "source_published_at": "2026-09-26T12:46:47.000Z",
+        "evidence_quote": "In the decisive game, Level UP held a lead of over 9,000, but RAKUZAN managed to stage a comeback.",
+        "notes": "Jina Reader Published Time 2026-09-26T12:46:47.000Z; artikel menyebut skor 2-1 dan comeback game ketiga."
+      }]
+    },
+    {
+      "id": "MLBB-THIRD-20260928-08",
+      "article": {
+        "title": "Tiga Tim Lain Ikuti Yangon Galacticos ke Play-in MSL Myanmar S4",
+        "excerpt": "Falcon Esports, TEC BG, dan Team Secret disebut telah lolos berdasarkan laporan pekan keempat.",
+        "content": "<p>Laporan bertanggal 27 September tentang pekan keempat MLBB Super League Myanmar Season 4 menyebut Falcon Esports, TEC BG, dan Team Secret telah menyusul Yangon Galacticos ke babak play-in.</p><p>Penentuan peserta lain masih berlangsung ketika laporan itu ditulis. Ini status kelolosan sementara dari sumber bertanggal, bukan klaim empat tim tersebut telah menjuarai musim atau lolos langsung ke M8.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MSL Myanmar S4", "Play-in", "Falcon Esports", "TEC BG", "Team Secret"]
+      },
+      "sources": [{
+        "source_name": "Offstage",
+        "source_title": "Team Secret, Falcon Esports, and TEC BG Advance to the Play-Ins — Results of Week 4 of MSL Myanmar Season 4",
+        "source_url": "https://www.offstage.gg/mlbb/news/team-secret-falcon-esports-and-tec-bg-advance-to-the-play-ins-results-of-week-4-of-msl-myanmar-season-4",
+        "source_published_at": "2026-09-27T10:55:25.000Z",
+        "evidence_quote": "According to preliminary results, in addition to Yangon Galacticos, Falcon Esports, TEC BG, and Team Secret have also advanced to the play-ins.",
+        "notes": "Jina Reader Published Time 2026-09-27T10:55:25.000Z; sumber membatasi klaim sebagai preliminary results."
+      }]
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+  "as_of": "2026-09-28",
+  "status": "editorial_review_pending",
+  "editorial_note": "19 kandidat pra-impor hasil audit; bukan persetujuan impor atau publikasi. Sumber dan tanggal terbit sumber dipertahankan; tidak ada tanggal terbit NexShop atau gambar baru. Editor wajib memeriksa ulang duplikasi terhadap draf/terjadwal di admin dan kesesuaian sumber sebelum persetujuan terpisah.",
+  "entries": [
+    {
+      "article": {
+        "title": "EVOS Kalahkan Team Liquid ID 2-1 pada Pekan Keenam MPL ID S18",
+        "excerpt": "EVOS menutup pekan keenam dengan mengalahkan pemimpin klasemen sementara, Team Liquid ID, 2-1.",
+        "content": "<p>EVOS menutup pekan keenam MPL ID Season 18 dengan kemenangan 2-1 atas Team Liquid ID pada 20 September. Seri ini memberi konteks baru pada papan atas: lawannya tetap memimpin klasemen dalam rekap 21 September, tetapi tidak menutup pekan tanpa kekalahan. Hasil itu sekaligus memberi EVOS kemenangan atas tim yang berada di urutan pertama dalam rekap pekan keenam.</p><p>Dalam rekap yang sama, EVOS menempati urutan keempat. Mereka juga menang 2-0 atas Dewa United pada pekan itu, sehingga kemenangan atas Liquid bukan satu-satunya hasil positif EVOS. Peringkat tersebut adalah potret setelah pekan keenam, bukan jaminan posisi akhir musim reguler.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL ID S18",
+          "EVOS",
+          "Team Liquid ID"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "detikInet",
+          "source_title": "Hasil dan Klasemen MPL ID S18 Week 6: Evos dan RRQ Beda Nasib",
+          "source_url": "https://inet.detik.com/esport/d-8672221/hasil-dan-klasemen-mpl-id-s18-week-6-evos-dan-rrq-beda-nasib",
+          "source_published_at": "2026-09-21T13:45:03+07:00",
+          "notes": "Daftar hasil 20 September: Evos (2) vs (1) Team Liquid ID; klasemen EVOS urutan empat dan TLID pertama."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-2026-09-27.json",
+        "entry_index": 1,
+        "source_review": "SOURCE_REVIEW_2026-09-27.md"
+      }
+    },
+    {
+      "article": {
+        "title": "Dewa United Menang 2-0 atas Alter Ego di MPL ID S18",
+        "excerpt": "Dewa meraih kemenangan dua game langsung atas tim peringkat kedua pada 20 September.",
+        "content": "<p>Dewa United Esports mengalahkan Alter Ego Esports 2-0 pada 20 September dalam pekan keenam MPL ID Season 18. Hasilnya menarik karena Alter Ego berada di papan atas sebelum laga, sementara Dewa tengah berusaha memperbaiki posisinya. Rekap hasil memperlihatkan dua game langsung untuk Dewa, bukan sekadar kemenangan tipis pada seri penentu.</p><p>Namun klasemen setelah pekan itu masih menempatkan Alter Ego di posisi kedua dan Dewa di posisi ketujuh. Satu kemenangan atas tim yang lebih tinggi tidak otomatis menukar tempat keduanya. Laga ini layak dicatat sebagai hasil spesifik Dewa, bukan bukti bahwa persaingan papan atas telah selesai. Angka klasemen merujuk rekap 21 September.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL ID S18",
+          "Dewa United",
+          "Alter Ego"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "detikInet",
+          "source_title": "Hasil dan Klasemen MPL ID S18 Week 6: Evos dan RRQ Beda Nasib",
+          "source_url": "https://inet.detik.com/esport/d-8672221/hasil-dan-klasemen-mpl-id-s18-week-6-evos-dan-rrq-beda-nasib",
+          "source_published_at": "2026-09-21T13:45:03+07:00",
+          "notes": "Daftar hasil 20 September: Alter Ego Esports (0) vs (2) Dewa United Esports; urutan kedua dan ketujuh."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-2026-09-27.json",
+        "entry_index": 3,
+        "source_review": "SOURCE_REVIEW_2026-09-27.md"
+      }
+    },
+    {
+      "article": {
+        "title": "ONIC Balas Kekalahan dari Bigetron dengan Kemenangan 2-0",
+        "excerpt": "ONIC menyapu Bigetron pada 20 September setelah kalah 1-2 dalam pertemuan Agustus.",
+        "content": "<p>Pertemuan kedua ONIC dan Bigetron by Vitality di MPL ID Season 18 menghasilkan arah berbeda dari duel pertama. Pada 23 Agustus, Bigetron menang 2-1 menurut laporan prapertandingan detikInet. Pada 20 September, tabel hasil pekan keenam mencatat ONIC membalasnya dengan kemenangan 2-0. Perubahan skor antarpertemuan itulah titik utama laga ini, bukan klaim bahwa salah satu tim sudah menguasai musim.</p><p>Rekap klasemen setelah pekan keenam masih menempatkan Bigetron pada urutan kelima dan ONIC keenam. Kemenangan langsung ini belum menghapus jarak posisi dalam potret klasemen tersebut. Kedua hasil berasal dari tanggal pertandingan berbeda; urutan setelah pekan keenam bukan hasil akhir musim reguler.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL ID S18",
+          "ONIC",
+          "Bigetron"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "detikInet",
+          "source_title": "Hasil dan Klasemen MPL ID S18 Week 6: Evos dan RRQ Beda Nasib",
+          "source_url": "https://inet.detik.com/esport/d-8672221/hasil-dan-klasemen-mpl-id-s18-week-6-evos-dan-rrq-beda-nasib",
+          "source_published_at": "2026-09-21T13:45:03+07:00",
+          "notes": "Hasil 20 September: Bigetron (0) vs (2) Onic; klasemen kelima dan keenam."
+        },
+        {
+          "source_name": "detikInet",
+          "source_title": "Jadwal MPL ID S18 Hari Ini: Bigetron by Vitality Vs Onic",
+          "source_url": "https://inet.detik.com/esport/d-8670702/jadwal-mpl-id-s18-hari-ini-bigetron-by-vitality-vs-onic",
+          "source_published_at": "2026-09-20T10:00:06+07:00",
+          "notes": "Pertemuan 23 Agustus dimenangkan Bigetron 2-1."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-2026-09-27.json",
+        "entry_index": 4,
+        "source_review": "SOURCE_REVIEW_2026-09-27.md"
+      }
+    },
+    {
+      "article": {
+        "title": "RRQ Kalah dari Alter Ego; Favian Tercatat pada Laga Dewa",
+        "excerpt": "RRQ kalah 1-2 pada 19 September; laporan soal Favian merujuk laga sebelumnya, bukan duel Alter Ego.",
+        "content": "<p>RRQ Hoshi kalah 1-2 dari Alter Ego Esports pada 19 September di pekan keenam MPL ID Season 18. Laporan sebelum pertandingan menyebut jungler Favian telah dimainkan RRQ saat menghadapi Dewa United, laga sebelumnya yang juga berakhir dengan kekalahan 1-2. Catatan itu tidak membuktikan siapa yang bermain melawan Alter Ego; karena itu kehadirannya tidak dikaitkan dengan seri ini.</p><p>Dua kekalahan pada pekan tersebut membuat RRQ tetap di posisi kedelapan menurut rekap 21 September. Sorotan utamanya ialah hasil yang belum membaik, bukan penilaian bahwa satu pergantian personel menyebabkan kekalahan. Angka dan posisi ini terbatas pada rekap pekan keenam.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL ID S18",
+          "RRQ Hoshi",
+          "Alter Ego"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "detikInet",
+          "source_title": "Hasil dan Klasemen MPL ID S18 Week 6: Evos dan RRQ Beda Nasib",
+          "source_url": "https://inet.detik.com/esport/d-8672221/hasil-dan-klasemen-mpl-id-s18-week-6-evos-dan-rrq-beda-nasib",
+          "source_published_at": "2026-09-21T13:45:03+07:00",
+          "notes": "Hasil RRQ (1) vs (2) Alter Ego pada 19 September, RRQ urutan delapan."
+        },
+        {
+          "source_name": "detikInet",
+          "source_title": "Jadwal MPL ID S18 Hari Ini: RRQ Hoshi Vs Alter Ego",
+          "source_url": "https://inet.detik.com/esport/d-8669622/jadwal-mpl-id-s18-hari-ini-rrq-hoshi-vs-alter-ego",
+          "source_published_at": "2026-09-19T10:45:34+07:00",
+          "notes": "Favian dimainkan pada pertandingan RRQ melawan Dewa United."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-2026-09-27.json",
+        "entry_index": 5,
+        "source_review": "SOURCE_REVIEW_2026-09-27.md"
+      }
+    },
+    {
+      "article": {
+        "title": "Team Liquid ID Kembali Sapu Bigetron 2-0 di MPL ID S18",
+        "excerpt": "Liquid mencatat skor 2-0 atas Bigetron pada dua pertemuan beruntun, 12 dan 19 September.",
+        "content": "<p>Team Liquid ID kembali mengalahkan Bigetron by Vitality 2-0 dalam laga 19 September di MPL ID Season 18. Hasil itu mengulangi skor pertemuan mereka pada 12 September, yang dicatat dalam laporan pekan kelima 16score. Dua tanggal tersebut penting: ini bukan satu hasil pertandingan yang dilaporkan dua kali, melainkan dua seri dengan pemenang dan skor sama.</p><p>Setelah pekan keenam, rekap detikInet masih menempatkan Liquid di puncak klasemen dan Bigetron di urutan kelima. Keunggulan Liquid dalam dua duel ini tidak otomatis menentukan apa yang akan terjadi pada sisa musim. Berita ini mencatat pola pertemuan langsung, sementara posisi klasemen dibatasi pada rekap 21 September.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL ID S18",
+          "Team Liquid ID",
+          "Bigetron"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "detikInet",
+          "source_title": "Hasil dan Klasemen MPL ID S18 Week 6: Evos dan RRQ Beda Nasib",
+          "source_url": "https://inet.detik.com/esport/d-8672221/hasil-dan-klasemen-mpl-id-s18-week-6-evos-dan-rrq-beda-nasib",
+          "source_published_at": "2026-09-21T13:45:03+07:00",
+          "notes": "Hasil 19 September Bigetron (0) vs (2) Liquid; klasemen Liquid pertama, Bigetron kelima."
+        },
+        {
+          "source_name": "16score",
+          "source_title": "MPL Indonesia Season 18 Week 5: Team Liquid ID Stretch Lead as Bigetron, ONIC Stumble",
+          "source_url": "https://www.16score.com/esports-news/mpl-indonesia-season-18-week-5-team-liquid-id-stretch-lead-as-bigetron-onic-stumble",
+          "source_published_at": "2026-09-15T04:19:00Z",
+          "notes": "Pekan kelima: Liquid menang 2-0 atas Bigetron pada 12 September."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-2026-09-27.json",
+        "entry_index": 6,
+        "source_review": "SOURCE_REVIEW_2026-09-27.md"
+      }
+    },
+    {
+      "article": {
+        "title": "Playoff MPL PH S18 Dijadwalkan di PhilSports Arena 21–25 Oktober",
+        "excerpt": "MOONTON mengumumkan lokasi di Pasig City, jalur ke M8, dan harga awal tiket PHP 200.",
+        "content": "<p>Babak playoff MPL Philippines Season 18 dijadwalkan berlangsung 21–25 Oktober 2026 di PhilSports Arena, Pasig City. Menurut pengumuman MOONTON Games, kompetisi ini akan menentukan wakil Filipina menuju M8 World Championship. Pemilihan arena menandai perpindahan sorotan dari hasil musim reguler ke panggung penentu tempat internasional, tanpa menyebut tim mana yang sudah menjadi wakil.</p><p>Pengumuman tersebut menyebut tiket mulai PHP 200 dan penjualan melalui situs resmi MPL PH. Harga awal tidak berarti semua kategori atau tanggal pertandingan tersedia pada harga itu. Calon penonton perlu memeriksa ketersediaan, kategori tiket, dan jadwal terkini langsung di kanal resmi sebelum membeli.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL PH S18",
+          "Playoff",
+          "M8"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "MOONTON Games",
+          "source_title": "MPL Philippines Season 18 Playoffs heads to PhilSports Arena, marking a major milestone in MLBB's 10th anniversary",
+          "source_url": "https://en.moonton.com/news/377.html",
+          "source_published_at": "2026-09-26",
+          "evidence_quote": "The Mobile Legends: Bang Bang (MLBB) Professional League Philippines (MPL PH) Season 18 Playoffs will take centre stage at PhilSports Arena in Pasig City, from 21-25 October 2026.",
+          "notes": "Pengumuman resmi bertanggal 26 September; tiket mulai Php 200.00 di ph-mpl.com/tickets."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-additional-2026-09-28.json",
+        "entry_index": 1,
+        "source_review": "SOURCE_REVIEW_ADDITIONAL_2026-09-28.md"
+      }
+    },
+    {
+      "article": {
+        "title": "Falcons PH Menang 2-1 atas ONIC PH, Owgwen Jadi MVP Seri",
+        "excerpt": "ONIC sempat menyamakan kedudukan, tetapi Falcons mengambil game penentu pada pekan keenam.",
+        "content": "<p>Team Falcons PH mengalahkan ONIC Philippines 2-1 pada pekan keenam MPL PH Season 18. Falcons merebut game pertama, lalu ONIC membalas pada game kedua dengan catatan kill 7-0 menurut laporan pertandingan Rebanse. Game ketiga kembali dikuasai Falcons, yang mengambil tiga Turtle awal sebelum menuntaskan seri. Hasil ini bukan sapuan dua game; momentum sempat berpindah tangan sebelum penentuan.</p><p>Rebanse memilih Owgwen sebagai MVP keseluruhan seri, dengan kontribusi Masha pada game pertama dan Marcel pada game ketiga. Laporan itu mencatat Falcons menjadi 8-1 setelah laga melawan ONIC. Angka tersebut adalah potret seusai pertandingan ini, bukan klasemen akhir pekan; laga Falcons melawan Aurora berikutnya dibahas terpisah.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL PH S18",
+          "Team Falcons PH",
+          "ONIC PH"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "Rebanse",
+          "source_title": "Team Falcons Strike Twice, Brings Down ONIC Again in MPL PH S18 Week 6 Thriller",
+          "source_url": "https://www.rebanse.ph/team-falcons-strike-twice-vs-onic-mpl-ph/",
+          "source_published_at": "2026-09-27T18:25:42+08:00",
+          "evidence_quote": "securing a statement 2‑1 victory in Week 6 of",
+          "notes": "Isi laporan menyebut Owgwen overall match MVP; laga berlangsung Sabtu 26 September."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-additional-2026-09-28.json",
+        "entry_index": 3,
+        "source_review": "SOURCE_REVIEW_ADDITIONAL_2026-09-28.md"
+      }
+    },
+    {
+      "article": {
+        "title": "Falcons PH Sapu Aurora 2-0, Pimpin Klasemen Usai Pekan Keenam",
+        "excerpt": "Kemenangan 27 September membawa Falcons ke catatan seri 9-1 pada akhir pekan keenam.",
+        "content": "<p>Sehari setelah menundukkan ONIC, Team Falcons PH mengalahkan Aurora Gaming PH 2-0 pada 27 September di MPL PH Season 18. Laporan ALL-STAR mencatat SuperMarco memakai Aulus dan menutup game pertama dengan statistik 7-0-6. Game kedua juga dimenangi Falcons, sehingga mereka mengakhiri pekan keenam dengan catatan seri 9-1.</p><p>Angka itu membawa Falcons ke puncak klasemen pada akhir pekan tersebut, bukan mengunci unggulan akhir musim reguler. Berbeda dari laga tiga game melawan ONIC, duel ini berakhir tanpa game untuk Aurora. Perbandingan dua hasil itu menjelaskan perubahan catatan Falcons dari 8-1 menjadi 9-1 tanpa mencampurkan urutan waktunya.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL PH S18",
+          "Team Falcons PH",
+          "Aurora Gaming PH"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "ALL-STAR",
+          "source_title": "Team Falcons Sweep Aurora to Claim MPL PH Season 18 Top Seed",
+          "source_url": "https://all-starmagazine.com/news-and-updates/team-falcons-sweep-aurora-to-claim-top-seed/",
+          "source_published_at": "2026-09-27T13:32:27+00:00",
+          "evidence_quote": "Team Falcons PH swept M7 World Champion Aurora Gaming PH, 2-0, to seize the top spot in the MPL Philippines Season 18 standings with a stellar 9-1 match record on Sunday of Week 6 at Victoria Sports Tower in Quezon City.",
+          "notes": "Laga berbeda dari Falcons versus ONIC sehari sebelumnya; rekor 9-1 berlaku pada akhir pekan keenam."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-additional-2026-09-28.json",
+        "entry_index": 4,
+        "source_review": "SOURCE_REVIEW_ADDITIONAL_2026-09-28.md"
+      }
+    },
+    {
+      "article": {
+        "title": "Aurora PH Amankan Playoff lewat Kemenangan 2-0 atas AP.Bren",
+        "excerpt": "Aurora naik ke catatan 6-4 setelah menyapu AP.Bren pada 26 September.",
+        "content": "<p>Aurora Gaming PH mengalahkan AP.Bren 2-0 pada 26 September di MPL Philippines Season 18. Menurut TechBeatPH, hasil itu mengangkat catatan seri Aurora menjadi 6-4 sekaligus memastikan tempat mereka di playoff. Pada game pertama, Nathzz tampil dengan Minotaur; game kedua menghadirkan kontribusi Yue memakai Zhuxin, yang dicatat dengan tujuh kill dan 11 assist.</p><p>AP.Bren turun ke 3-8 dalam laporan seusai pertandingan. Tiket playoff Aurora harus dibedakan dari posisi unggulan akhirnya, yang masih bergantung pada sisa musim. Kemenangan ini juga bukan laga Aurora melawan Falcons sehari setelahnya; hasil tersebut punya lawan dan konsekuensi klasemen berbeda.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL PH S18",
+          "Aurora Gaming PH",
+          "AP.Bren"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "TechBeatPH",
+          "source_title": "Team Falcons PH beats ONIC anew to move 8-1; Aurora, TNC boost playoff bids",
+          "source_url": "https://www.techbeatph.com/falcons-onic-tnc-aurora-mpl-ph-season-18/",
+          "source_published_at": "2026-09-27T01:05:06+00:00",
+          "evidence_quote": "Aurora picked up its third consecutive win by sweeping AP.Bren 2-0, improving to 6-4.",
+          "notes": "Artikel sama juga menyatakan kemenangan ini menjamin tiket playoff Aurora; jadwal resmi PH mengonfirmasi skor 26 September."
+        },
+        {
+          "source_name": "MPL Philippines",
+          "source_title": "Schedule - Mobile Legends: Bang Bang Professional League Philippines",
+          "source_url": "https://ph-mpl.com/schedule",
+          "source_published_at": null,
+          "evidence_quote": "Saturday, 26 September 2026",
+          "notes": "Halaman hasil resmi dinamis: APBR 0 : 2 RORA pada 26 September; waktu publikasi halaman tidak dipastikan."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-additional-2026-09-28.json",
+        "entry_index": 7,
+        "source_review": "SOURCE_REVIEW_ADDITIONAL_2026-09-28.md"
+      }
+    },
+    {
+      "article": {
+        "title": "TNC Sapu Twisted Minds 2-0, Masih Bersaing untuk Playoff",
+        "excerpt": "TNC menjadi 4-6 seusai kemenangan 26 September; Twisted Minds belum menang seri.",
+        "content": "<p>TNC Pro Team mengalahkan Twisted Minds PH 2-0 pada 26 September di MPL PH Season 18. TechBeatPH mencatat TNC membaik ke rekor seri 4-6 dan masih memiliki peluang bersaing menuju playoff. Fokus hasil ini bukan tiket yang sudah diamankan, melainkan kesempatan yang tetap terbuka setelah meraih dua game tanpa balas.</p><p>Di sisi lain, Twisted Minds turun ke 0-10 dan menurut laporan itu belum memenangi satu map dalam empat pertandingan terakhirnya. Kondisi kedua tim berbeda dari laga Aurora melawan AP.Bren, meski tercakup dalam artikel sumber yang sama. Catatan tersebut adalah potret seusai laga 26 September, bukan hasil akhir musim reguler.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL PH S18",
+          "TNC Pro Team",
+          "Twisted Minds PH"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "TechBeatPH",
+          "source_title": "Team Falcons PH beats ONIC anew to move 8-1; Aurora, TNC boost playoff bids",
+          "source_url": "https://www.techbeatph.com/falcons-onic-tnc-aurora-mpl-ph-season-18/",
+          "source_published_at": "2026-09-27T01:05:06+00:00",
+          "evidence_quote": "TNC Pro Team also kept its playoff hopes alive with a 2-0 sweep of Twisted Minds PH, moving to 4-6.",
+          "notes": "Laga terpisah dari Aurora versus AP.Bren, tercakup dalam laporan hari yang sama; jadwal resmi mengonfirmasi."
+        },
+        {
+          "source_name": "MPL Philippines",
+          "source_title": "Schedule - Mobile Legends: Bang Bang Professional League Philippines",
+          "source_url": "https://ph-mpl.com/schedule",
+          "source_published_at": null,
+          "evidence_quote": "Saturday, 26 September 2026",
+          "notes": "Halaman dinamis menunjukkan TNC 2 : 0 TWIS; waktu publikasi halaman tidak dipastikan."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-additional-2026-09-28.json",
+        "entry_index": 8,
+        "source_review": "SOURCE_REVIEW_ADDITIONAL_2026-09-28.md"
+      }
+    },
+    {
+      "article": {
+        "title": "AP.Bren Kalahkan Twisted Minds 2-0 di Pekan Keenam MPL PH",
+        "excerpt": "Kemenangan 25 September menjadi kemenangan seri ketiga AP.Bren dalam musim reguler.",
+        "content": "<p>AP.Bren menundukkan Twisted Minds PH dalam dua game pada 25 September di MPL Philippines Season 18. Laporan pertandingan bo3.gg menyebut hasil ini sebagai kemenangan seri ketiga AP.Bren, membawa catatan mereka ke 3-7 saat itu. Dengan demikian, nilai laga ini terletak pada tambahan kemenangan AP.Bren, bukan pada klaim mereka telah memastikan tempat playoff.</p><p>Twisted Minds tercatat menelan kekalahan kesembilan dan belum memiliki kemenangan seri saat laporan terbit. Potret 25 September tersebut berbeda dari pertandingan Twisted Minds melawan TNC pada 26 September, ketika catatan kekalahan mereka bertambah lagi. Kedua laga tidak boleh dilebur menjadi satu seri atau memakai angka klasemen yang sama.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL PH S18",
+          "AP.Bren",
+          "Twisted Minds PH"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "bo3.gg",
+          "source_title": "ONIC PH Secures Seventh Win, AP.Bren Achieves Third at MPL Philippines Season 18",
+          "source_url": "https://bo3.gg/mlbb/news/onic-ph-seventh-win-apbren-third-win-mpl-philippines-season-18",
+          "source_published_at": "2026-09-25",
+          "evidence_quote": "AP.Bren won the series against Twisted Minds PH in two maps.",
+          "notes": "Jina Reader Published Time 2026-09-25; hasil TWIS 0 : 2 APBR pada 25 September juga diperiksa di ph-mpl.com/schedule, tetapi tanggal terbit halaman jadwal dinamis tidak dipakai sebagai tanggal sumber."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-third-2026-09-28.json",
+        "entry_index": 1,
+        "source_review": "SOURCE_REVIEW_THIRD_2026-09-28.md",
+        "id": "MLBB-THIRD-20260928-01"
+      }
+    },
+    {
+      "article": {
+        "title": "Aurevia Sapu Rune Eaters 2-0, Tambah Tiga Poin di MCC S8",
+        "excerpt": "Dua game sekitar 12 menit memberi Aurevia kemenangan pada hari ke-11 musim reguler.",
+        "content": "<p>Aurevia Team menyapu Rune Eaters 2-0 pada hari ke-11 musim reguler MLBB Continental Championships Season 8. Laporan Offstage mencatat Aurevia unggul 11.800 gold dan meraih 14 kill pada game pertama, lalu menutupnya pada menit ke-12. Game kedua juga berlangsung sekitar 12 menit dan kembali dimenangi Aurevia.</p><p>Hasil itu menambah tiga poin serta mendekatkan Aurevia ke papan atas menurut laporan saat pertandingan. Durasi kedua game dan selisih gold game pertama memberi gambaran lebih konkret daripada sekadar menyebut skor akhir. Namun tambahan poin ini bukan penetapan juara MCC atau tiket M8 bagi Aurevia. Klasemen yang disebut sumber adalah potret hari ke-11.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MCC Season 8",
+          "Aurevia Team",
+          "Rune Eaters"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Aurevia Team defeated Rune Eaters on Day 11 of the regular season of the MLBB Continental Championships Season 8",
+          "source_url": "https://www.offstage.gg/mlbb/news/aurevia-team-defeated-rune-eaters-on-day-11-of-the-regular-season-of-the-mlbb-continental-championships-season-8",
+          "source_published_at": "2026-09-27T12:01:31.000Z",
+          "evidence_quote": "Aurevia Team defeated Rune Eaters 2-0 on the eleventh day of the MLBB Continental Championships Season 8 regular season.",
+          "notes": "Jina Reader Published Time 2026-09-27T12:01:31.000Z; laporan pertandingan bertanggal, bukan halaman hasil dinamis."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-third-2026-09-28.json",
+        "entry_index": 4,
+        "source_review": "SOURCE_REVIEW_THIRD_2026-09-28.md",
+        "id": "MLBB-THIRD-20260928-04"
+      }
+    },
+    {
+      "article": {
+        "title": "Yandex Sapu Omnix 2-0 pada Hari ke-11 MCC Season 8",
+        "excerpt": "Laporan hari ke-11 mencatat selisih tiga poin atas Spirit pada saat pertandingan Yandex.",
+        "content": "<p>Team Yandex mengalahkan Omnix 2-0 pada hari ke-11 musim reguler MLBB Continental Championships Season 8. Di game pertama, Yandex menang pada menit ke-12 dengan skor kill 13-1 menurut Offstage; game kedua juga berakhir untuk Yandex. Dua game tanpa balas menjaga posisi mereka di papan atas saat laga itu dilaporkan.</p><p>Laporan pertandingan menyebut Yandex unggul tiga poin atas Team Spirit pada saat itu. Angka tersebut adalah snapshot seusai seri melawan Omnix, bukan selisih yang berlaku terus setelah pertandingan lain dimainkan. Kedua tim telah mengamankan playoff menurut laporan yang sama. Tiket playoff dan kemenangan satu seri belum berarti Yandex sudah menjuarai Season 8.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MCC Season 8",
+          "Team Yandex",
+          "Omnix",
+          "Playoff"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Team Yandex defeated Omnix on Day 11 of the MLBB Continental Championships Season 8 regular season",
+          "source_url": "https://www.offstage.gg/mlbb/news/team-yandex-defeated-omnix-on-day-11-of-the-mlbb-continental-championships-season-8-regular-season",
+          "source_published_at": "2026-09-27T15:23:03.000Z",
+          "evidence_quote": "Thanks to this victory, Yandex solidified its lead in the standings and opened up a three-point lead over its closest pursuer, Team Spirit.",
+          "notes": "Jina Reader Published Time 2026-09-27T15:23:03.000Z; isi artikel menyebut skor pertandingan 2-0 dan tempat playoff Yandex/Spirit."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-third-2026-09-28.json",
+        "entry_index": 5,
+        "source_review": "SOURCE_REVIEW_THIRD_2026-09-28.md",
+        "id": "MLBB-THIRD-20260928-05"
+      }
+    },
+    {
+      "article": {
+        "title": "RAKUZAN Balikkan Defisit Besar, Menang 2-1 atas Level UP",
+        "excerpt": "RAKUZAN membalik game ketiga meski Level UP sempat unggul lebih dari 9.000 gold.",
+        "content": "<p>RAKUZAN mengalahkan Level UP 2-1 pada hari ke-10 musim reguler MLBB Continental Championships Season 8. Mereka merebut game pertama dengan skor kill 8-0 dalam 11 menit, lalu Level UP menyamakan kedudukan pada game kedua. Pusat cerita ada di game penentu: Level UP sempat memimpin lebih dari 9.000 gold, tetapi RAKUZAN berhasil membalikkan pertandingan.</p><p>Game ketiga berlangsung 25 menit dan berakhir dengan skor kill 15-13 menurut Offstage. Laporan 26 September menempatkan RAKUZAN di urutan ketiga sesudah seri ini, tetapi posisi tersebut bukan klasemen setelah laga-laga hari berikutnya. Kemenangan comeback ini tidak sama dengan kepastian gelar atau tiket playoff.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MCC Season 8",
+          "RAKUZAN",
+          "Level UP"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "RAKUZAN defeated Level UP on Day 10 of the MLBB Continental Championships Season 8 regular season",
+          "source_url": "https://www.offstage.gg/mlbb/news/rakuzan-defeated-level-up-on-day-10-of-the-mlbb-continental-championships-season-8-regular-season",
+          "source_published_at": "2026-09-26T12:46:47.000Z",
+          "evidence_quote": "In the decisive game, Level UP held a lead of over 9,000, but RAKUZAN managed to stage a comeback.",
+          "notes": "Jina Reader Published Time 2026-09-26T12:46:47.000Z; artikel menyebut skor 2-1 dan comeback game ketiga."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-third-2026-09-28.json",
+        "entry_index": 7,
+        "source_review": "SOURCE_REVIEW_THIRD_2026-09-28.md",
+        "id": "MLBB-THIRD-20260928-07"
+      }
+    },
+    {
+      "article": {
+        "title": "Smart Omega Sapu TNC 2-0, Catat Kemenangan Kelima di MPL PH S18",
+        "excerpt": "Omega menutup pekan keenam dengan rekor seri 5-6 setelah mengalahkan TNC pada 27 September.",
+        "content": "<p>Smart Omega mengalahkan TNC Pro Team 2-0 pada 27 September di MPL Philippines Season 18. Laporan bo3.gg yang terbit pada hari itu mencatat kemenangan tersebut sebagai kemenangan seri kelima Omega di musim reguler.</p><p>Catatan Omega menjadi 5-6, sedangkan TNC turun ke 4-7 setelah pertandingan. Angka itu adalah potret saat laporan terbit, bukan klasemen akhir atau kepastian lolos playoff. Laga ini berbeda dari kemenangan Team Falcons atas Aurora pada hari yang sama.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MPL PH S18",
+          "Smart Omega",
+          "TNC Pro Team"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "bo3.gg",
+          "source_title": "Team Falcons PH Extend Lead as Omega Esports Secure Victory in MPL Philippines Season 18",
+          "source_url": "https://bo3.gg/mlbb/news/team-falcons-ph-extend-lead-mpl-philippines-season-18",
+          "source_published_at": "2026-09-27",
+          "evidence_quote": "Omega Esports secured their fifth victory of the regular season by defeating TNC Pro Team with a score of 2:0. Following the result, Omega Esports improved to a 5–6 record, while TNC Pro Team dropped to 4–7.",
+          "notes": "Tanggal Published Time 2026-09-27 terverifikasi lewat Jina Reader dan datePublished pada halaman asli. Kutipan evidence_quote diverifikasi verbatim dengan grounded-citations. Skor 27 September juga cocok dengan ph-mpl.com/schedule, tetapi halaman jadwal dinamis tidak digunakan sebagai tanggal sumber. Entri tambahan #9 pernah ditahan karena hanya bersumber halaman skor dinamis; laporan bertanggal ini menambahkan konteks kemenangan kelima dan rekor kedua tim. Sumber yang sama juga memuat Falcons–Aurora, tetapi hasil itu sudah disetujui dan tidak ditulis ulang."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-fifth-2026-09-28.json",
+        "id": "MLBB-FIFTH-20260928-01"
+      }
+    },
+    {
+      "article": {
+        "title": "Aurevia Team Amankan Playoff MCC S8, Tiga Tempat Masih Diperebutkan",
+        "excerpt": "Rekap pekan kelima 27 September memastikan Aurevia mengikuti Yandex dan Spirit ke babak playoff.",
+        "content": "<p>Aurevia Team telah memastikan tempat di playoff MLBB Continental Championships Season 8, menurut rekap pekan kelima yang terbit 27 September. Team Yandex dan Team Spirit juga telah mengamankan tiket, sedangkan nasib peserta lain masih bergantung pada pertandingan tersisa.</p><p>Pekan penutup musim reguler dijadwalkan 2–4 Oktober. Tempat di playoff belum berarti mendapat tiket M8: tiga undangan M8 akan diperebutkan pada babak berikutnya, dua di antaranya untuk Wild Card.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MCC Season 8",
+          "Aurevia Team",
+          "Playoff"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Results of Week 5 of the MLBB Continental Championships Season 8: Team Spirit and Team Yandex each have 29 points",
+          "source_url": "https://www.offstage.gg/mlbb/news/results-of-week-5-of-the-mlbb-continental-championships-season-8-team-spirit-and-team-yandex-each-have-29-points",
+          "source_published_at": "2026-09-27T16:37:46.000Z",
+          "evidence_quote": "In addition to them, Aurevia Team has secured a spot in the playoffs, while the fate of the remaining teams will be decided in the upcoming matches.",
+          "notes": "Laporan pekan kelima bertanggal 27 September; bagian jadwal mencantumkan 2–4 Oktober dan penutup menyebut tiga undangan M8, dua Wildcard. Fokus status playoff, bukan mengulang laga Aurevia–Rune Eaters yang sudah menjadi kandidat lain."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-sixth-2026-09-28.json",
+        "id": "MLBB-SIXTH-20260928-02"
+      }
+    },
+    {
+      "article": {
+        "title": "Aurevia Uji Aulus di Dua Lane Berbeda saat Hadapi OMNIX di MCC S8",
+        "excerpt": "Pada dua game 26 September, Aurevia menempatkan Aulus bergantian di gold lane dan EXP lane; laga berakhir 2-0.",
+        "content": "<p>Aurevia Team memakai Aulus pada kedua game melawan OMNIX di hari ke-10 MLBB Continental Championships Season 8, 26 September. Menurut laporan Offstage, hero itu dimainkan di gold lane pada satu game dan di experience lane pada game lainnya. Aurevia memenangi seri 2-0.</p><p>Variasi posisi Aulus menjadi sorotan dari kedua game tersebut. Laporan mencatat skor kill 8-1 pada game pertama dan 13-16 pada game kedua; 13-16 adalah jumlah kill game kedua, bukan skor seri. Aurevia tetap memenangi game kedua meski kill lebih sedikit. Laporan tidak merinci alasan pemilihan Aulus maupun menyatakan strategi itu akan diulang pada pertandingan lain.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MCC Season 8",
+          "Aurevia Team",
+          "OMNIX",
+          "Aulus"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Aurevia Team defeated OMNIX on Day 10 of the MLBB Continental Championships Season 8 regular season",
+          "source_url": "https://www.offstage.gg/mlbb/news/aurevia-team-defeated-omnix-on-day-10-of-the-mlbb-continental-championships-season-8-regular-season",
+          "source_published_at": "2026-09-26T14:55:01.000Z",
+          "evidence_quote": "On both maps, Aurevia Team used Aulus but played him in different roles—on the gold lane and the experience lane, respectively.",
+          "notes": "Published Time Jina Reader 26 September; sumber menyebut kemenangan 2-0, kill 8-1 dan 13-16. Fokus perbedaan peran Aulus, bukan draf Aurevia–Rune Eaters tanggal 27 September atau tiket playoff Aurevia di sixth. Tafsir implikasi draft adalah analisis editorial, bukan kutipan klaim pemain."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-seventh-2026-09-28.json",
+        "id": "MLBB-SEVENTH-20260928-01"
+      }
+    },
+    {
+      "article": {
+        "title": "Solitude Jelaskan Peran Coach Lil dalam Persiapan RAKUZAN di MCC S8",
+        "excerpt": "Mid laner RAKUZAN mengungkap kerja analisis replay, prioritas gerak peta, dan perubahan sikap tim terhadap setiap lawan.",
+        "content": "<p>Muhammad “Solitude” Asadov, mid laner RAKUZAN, menjelaskan pekerjaan coach Ruslan “Lil” Dyogteev dalam wawancara yang dimuat Offstage pada 27 September. Menurut Solitude, Lil menonton ulang pertandingan, menunjukkan kesalahan, dan memberi masukan tentang pergerakan di peta serta prioritas saat bermain. Pekerjaan itu, katanya, menghemat waktu tim.</p><p>Menurut Solitude, pada awal musim RAKUZAN belum menyiapkan lawan dengan cukup serius. Kini tim menyiapkan diri untuk setiap lawan secara terpisah, bukan hanya tim papan atas. Ini penjelasan pemain mengenai proses latihan, bukan jaminan hasil pertandingan berikutnya.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "MCC Season 8",
+          "RAKUZAN",
+          "Solitude",
+          "Coach Lil"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Solitude on Coach Lil: “He gives me a lot of specific advice on plays: how to move around the map, what to prioritize.”",
+          "source_url": "https://www.offstage.gg/mlbb/news/solitude-on-coach-lil-he-gives-me-a-lot-of-specific-advice-on-plays-how-to-move-around-the-map-what-to-prioritize",
+          "source_published_at": "2026-09-27T07:40:24.000Z",
+          "evidence_quote": "It turns out we save time because he watches all the replays, explains things to us, suggests ideas on how to do things differently, and points out our mistakes.",
+          "notes": "Published Time Jina Reader 27 September; bagian 'On preparing for opponents at the MCC' mendukung perubahan sikap. Wawancara proses kerja pelatih, bukan rekap kemenangan RAKUZAN–Level UP ataupun kekalahan dari Spirit."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-seventh-2026-09-28.json",
+        "id": "MLBB-SEVENTH-20260928-02"
+      }
+    },
+    {
+      "article": {
+        "title": "Pelatih Sibol Akui Minim Latihan Lintas Region Jelang Debut MLBB Asian Games",
+        "excerpt": "Allec Alvarado menyebut tim Filipina belum berlatih tanding dengan region di luar Asia Tenggara sebelum menghadapi lawan baru.",
+        "content": "<p>Pelatih Sibol untuk Mobile Legends: Bang Bang, Allec Alvarado, mengungkap tantangan persiapan Filipina menjelang debut nomor ini di Asian Games Aichi-Nagoya 2026. Dalam laporan ABS-CBN News yang terbit 28 September, Alvarado mengatakan tim belum sempat berlatih tanding dengan region di luar Asia Tenggara. Karena itu, pilihan hero dan gaya bermain lawan dari Yordania serta Kazakhstan mungkin menuntut penyesuaian langsung. ABS-CBN News menyebut Sibol favorit utama untuk meraih emas; itu penilaian media, bukan kepastian hasil.</p><p>Skuad menjalani pemusatan latihan dua hari di Tokyo bersama pelatih pendukung Duckey, Arcadia, dan Yeb sebelum menuju Aichi. Alvarado juga mengakui tekanan ekspektasi emas, tetapi menekankan kemajuan harian. Ini pernyataan persiapan, bukan hasil pertandingan atau jaminan medali.</p>",
+        "category": "Esports",
+        "tags": [
+          "MLBB",
+          "Asian Games 2026",
+          "Sibol",
+          "Filipina",
+          "Allec Alvarado"
+        ]
+      },
+      "sources": [
+        {
+          "source_name": "ABS-CBN News",
+          "source_title": "Sibol MLBB hopes to turn golden expectations into reality in Asiad debut",
+          "source_url": "https://news.abs-cbn.com/sports/esports/2026/9/28/sibol-mlbb-hopes-to-turn-golden-expectations-into-reality-in-asiad-debut-1652",
+          "source_published_at": "2026-09-28T08:52:33.000Z",
+          "evidence_quote": "Against Jordan and Kazakhstan, there could be new heroes that fit the meta, unfamiliarity with playstyles and heroes that we have to face and adapt to on the go, especially since we haven't been able to scrim with different regions outside of SEA,",
+          "notes": "Jina Reader Published Time 2026-09-28T08:52:33.000Z; halaman menampilkan Published September 28, 2026 04:52 PM PHT dan Updated 05:10 PM PHT. Kutipan pelatih diverifikasi verbatim pada isi artikel. Artikel juga menyebut dua hari kamp di Tokyo serta Duckey, Arcadia, Yeb sebagai support coaches. Sumber asli menolak akses langsung HTTP 403; teks diakses melalui Jina Reader. Tidak mengklaim hasil Asian Games."
+        }
+      ],
+      "ref_origin": {
+        "file": "mlbb-news-eighth-2026-09-28.json",
+        "id": "MLBB-EIGHTH-20260928-01"
+      }
+    }
+  ]
+}

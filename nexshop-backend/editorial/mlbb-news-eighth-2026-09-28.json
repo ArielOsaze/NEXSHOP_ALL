@@ -1,0 +1,27 @@
+{
+  "as_of": "2026-09-28",
+  "status": "local_drafts_only",
+  "editorial_note": "Satu wawancara bertanggal 28 September tentang keterbatasan latihan lintas region tim MLBB Filipina di Asian Games; berbeda dari 16 kandidat terdahulu, tiga entri seventh, dan 90 artikel publik NexShop yang diperiksa. Kutipan dan tanggal sumber diperiksa pada teks Jina Reader; tanggal juga tercantum pada halaman artikel. Bukan prakiraan hasil atau berita jadwal. Periksa lagi draf/terjadwal admin sebelum impor; jangan terbitkan otomatis atau gunakan gambar pihak ketiga.",
+  "entries": [
+    {
+      "id": "MLBB-EIGHTH-20260928-01",
+      "article": {
+        "title": "Pelatih Sibol Akui Minim Latihan Lintas Region Jelang Debut MLBB Asian Games",
+        "excerpt": "Allec Alvarado menyebut tim Filipina belum berlatih tanding dengan region di luar Asia Tenggara sebelum menghadapi lawan baru.",
+        "content": "<p>Pelatih Sibol untuk Mobile Legends: Bang Bang, Allec Alvarado, mengungkap tantangan persiapan Filipina menjelang debut nomor ini di Asian Games Aichi-Nagoya 2026. Dalam wawancara yang dimuat ABS-CBN News pada 28 September, ia mengatakan tim belum sempat berlatih tanding melawan region di luar Asia Tenggara. Karena itu, pilihan hero dan gaya bermain lawan dari Yordania serta Kazakhstan mungkin menuntut penyesuaian langsung.</p><p>Skuad menjalani pemusatan latihan dua hari di Tokyo bersama pelatih pendukung Duckey, Arcadia, dan Yeb sebelum menuju Aichi. Alvarado juga mengakui tekanan ekspektasi emas, tetapi menekankan kemajuan harian. Ini pernyataan persiapan, bukan hasil pertandingan atau jaminan medali.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "Asian Games 2026", "Sibol", "Filipina", "Allec Alvarado"]
+      },
+      "sources": [
+        {
+          "source_name": "ABS-CBN News",
+          "source_title": "Sibol MLBB hopes to turn golden expectations into reality in Asiad debut",
+          "source_url": "https://news.abs-cbn.com/sports/esports/2026/9/28/sibol-mlbb-hopes-to-turn-golden-expectations-into-reality-in-asiad-debut-1652",
+          "source_published_at": "2026-09-28T08:52:33.000Z",
+          "evidence_quote": "Against Jordan and Kazakhstan, there could be new heroes that fit the meta, unfamiliarity with playstyles and heroes that we have to face and adapt to on the go, especially since we haven't been able to scrim with different regions outside of SEA,",
+          "notes": "Jina Reader Published Time 2026-09-28T08:52:33.000Z; halaman menampilkan Published September 28, 2026 04:52 PM PHT dan Updated 05:10 PM PHT. Kutipan pelatih diverifikasi verbatim pada isi artikel. Artikel juga menyebut dua hari kamp di Tokyo serta Duckey, Arcadia, Yeb sebagai support coaches. Sumber asli menolak akses langsung HTTP 403; teks diakses melalui Jina Reader. Tidak mengklaim hasil Asian Games."
+        }
+      ]
+    }
+  ]
+}

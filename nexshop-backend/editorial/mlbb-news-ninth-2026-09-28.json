@@ -1,0 +1,27 @@
+{
+  "as_of": "2026-09-28",
+  "status": "local_drafts_only",
+  "editorial_note": "Satu pengumuman perekrutan divisi perempuan MLBB bertanggal 28 September; bukan berita pertandingan atau playoff divisi Aurevia di MCC S8. Berbeda dari 14 reviewed, fifth #1, sixth #2, seventh #1 dan #2, serta eighth Sibol. Judul 90 artikel publik pada GET https://nexshop.cloud/api/news/articles diperiksa (90 ID unik dari 8 halaman); tidak ada topik skuad perempuan Aurevia. Sumber Offstage diperiksa lewat Jina Reader, termasuk waktu publikasi dan kutipan verbatim. Belum diperiksa terhadap draft/scheduled admin. Hanya draf lokal; jangan impor, deploy, atau terbitkan otomatis.",
+  "entries": [
+    {
+      "id": "MLBB-NINTH-20260928-01",
+      "article": {
+        "title": "Aurevia Team Rekrut Skuad Perempuan MLBB, Eks Aurora Avalanche",
+        "excerpt": "Lima pemain eks Aurora Avalanche kini memperkuat divisi perempuan Aurevia Team dan tampil di Rising Queens.",
+        "content": "<p>Aurevia Team mengumumkan perekrutan skuad perempuan Mobile Legends: Bang Bang, menurut laporan Offstage yang terbit 28 September. Lima pemainnya ialah FILLECHKA di EXP lane, Renn sebagai jungler, everyy di mid lane, ahikii? di gold lane, dan dvoechka sebagai roamer. Snegiryao menjadi pelatih, sementara mai bertugas sebagai analis.</p><p>Sebelum bergabung, para pemain tampil dengan nama Aurora Avalanche dan finis kedua di Lady MVP Season 10. Offstage juga mencatat sebagian anggota pernah bermain bersama Seirin High pada kompetisi perempuan sebelumnya. Kini skuad itu mengikuti Rising Queens; babak playoff dimulai pada 28 September. Perekrutan ini menyangkut divisi perempuan, berbeda dari tim Aurevia yang berlaga di MCC Season 8.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "Aurevia Team", "Esports perempuan", "Rising Queens", "Aurora Avalanche"]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Aurevia Team подписала женский ростер по Mobile Legends: Bang Bang",
+          "source_url": "https://www.offstage.ru/mlbb/news/aurevia-team-podpisala-zhenskij-roster-po-mobile-legends-bang-bang",
+          "source_published_at": "2026-09-28T13:41:57.000Z",
+          "evidence_quote": "Киберспортивный клуб Aurevia Team в официальном Telegram-канале объявила о подписании одноимённого женского состава по Mobile Legends: Bang Bang.",
+          "notes": "Jina Reader menunjukkan Published Time 2026-09-28T13:41:57.000Z dan halaman menampilkan 28 сент. 2026 г., 16:41. Kutipan muncul verbatim pada badan laporan. Daftar pemain, peran, staf, riwayat Aurora Avalanche/Lady MVP S10, dan Rising Queens juga tercantum pada artikel. Tautan pengumuman Telegram dari sumber: https://t.me/Aurevia_MLBB/257; teks Telegram tidak dijadikan bukti terpisah karena Jina tidak menampilkan isi post. Tidak memakai gambar pihak ketiga."
+        }
+      ]
+    }
+  ]
+}

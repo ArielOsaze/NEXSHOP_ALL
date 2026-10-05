@@ -1,0 +1,83 @@
+{
+  "as_of": "2026-09-28",
+  "status": "local_drafts_only",
+  "editorial_note": "Tiga topik MCC Season 8 yang berbeda dari 14 kandidat disetujui pada tiga putaran dan 90 artikel publik. Berita laga 26–27 September dan status playoff Aurevia berdasarkan laporan bertanggal 27 September. Tidak ada berita MSL baru yang memenuhi verifikasi tanggal dan independensi topik; status play-in Myanmar yang bersifat preliminary sudah menjadi kandidat lama. Skor CyberHero–Level UP pada laporan laga Offstage keliru (2-0) dan bertentangan dengan narasi tiga game; hanya rekap akhir hari Offstage dan papan skor GosuGamers yang sepakat 2-1 digunakan sebagai bukti skor. Tanggal source_published_at ialah waktu publikasi sumber, bukan tanggal terbit NexShop. Kandidat perlu tinjauan editor dan pengecekan ulang sebelum terbit; tidak ada impor, publikasi, atau gambar pihak ketiga.",
+  "entries": [
+    {
+      "id": "MLBB-SIXTH-20260928-01",
+      "article": {
+        "title": "CyberHero Menang 2-1 atas Level UP di MCC S8, Persaingan Enam Besar Berlanjut",
+        "excerpt": "CyberHero merebut seri 27 September, tetapi masih berada di zona rawan menjelang pekan terakhir.",
+        "content": "<p>CyberHero mengalahkan Level UP 2-1 pada 27 September dalam musim reguler MLBB Continental Championships Season 8. Rekap hari ke-11 mencatat hasil itu sebagai salah satu dari empat pertandingan pada hari tersebut.</p><p>Meski menang, CyberHero dan Omnix masih berada di zona rawan pada potret klasemen seusai laga. Dua dari delapan peserta akan tersingkir setelah musim reguler berakhir; kemenangan ini belum memastikan CyberHero masuk playoff.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "CyberHero", "Level UP"]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Results of Day 11 of the MCC Season 8 regular season: RAKUZAN is close to the playoffs",
+          "source_url": "https://www.offstage.gg/mlbb/news/results-of-day-11-of-the-mcc-season-8-regular-season-rakuzan-is-close-to-the-playoffs",
+          "source_published_at": "2026-09-27T16:37:26.000Z",
+          "evidence_quote": "Level UP 1–2 CyberHero;",
+          "notes": "Laporan penutup hari ke-11 juga menyebut CyberHero dan Omnix di zona rawan serta dua dari delapan tim akan tersingkir. Artikel pertandingan awal Offstage menyebut skor 2-0 tetapi narasi tiga game; jangan gunakan skor awal itu."
+        },
+        {
+          "source_name": "GosuGamers",
+          "source_title": "CyberHero vs Level UP Live Score on 2026-09-27 of Mobile Legends MLBB Continental Championships Season 8",
+          "source_url": "https://www.gosugamers.net/mobile-legends/tournaments/63121-mlbb-continental-championships-season-8/matches/660133-cyberhero-vs-level-up",
+          "source_published_at": null,
+          "evidence_quote": "2:1",
+          "notes": "Papan skor dinamis menampilkan CyberHero di atas, Level UP di bawah, tanggal laga 27 Sept 2026; tanggal terbit papan skor tidak tersedia. Verifikasi silang saja, bukan dasar tanggal terbit sumber utama."
+        }
+      ]
+    },
+    {
+      "id": "MLBB-SIXTH-20260928-02",
+      "article": {
+        "title": "Aurevia Team Amankan Playoff MCC S8, Tiga Tempat Masih Diperebutkan",
+        "excerpt": "Rekap pekan kelima 27 September memastikan Aurevia mengikuti Yandex dan Spirit ke babak playoff.",
+        "content": "<p>Aurevia Team telah memastikan tempat di playoff MLBB Continental Championships Season 8, menurut rekap pekan kelima yang terbit 27 September. Team Yandex dan Team Spirit juga telah mengamankan tiket, sedangkan nasib peserta lain masih bergantung pada pertandingan tersisa.</p><p>Pekan penutup musim reguler dijadwalkan 2–4 Oktober. Tempat di playoff belum berarti mendapat tiket M8: tiga undangan M8 akan diperebutkan pada babak berikutnya, dua di antaranya untuk Wild Card.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "Aurevia Team", "Playoff"]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Results of Week 5 of the MLBB Continental Championships Season 8: Team Spirit and Team Yandex each have 29 points",
+          "source_url": "https://www.offstage.gg/mlbb/news/results-of-week-5-of-the-mlbb-continental-championships-season-8-team-spirit-and-team-yandex-each-have-29-points",
+          "source_published_at": "2026-09-27T16:37:46.000Z",
+          "evidence_quote": "In addition to them, Aurevia Team has secured a spot in the playoffs, while the fate of the remaining teams will be decided in the upcoming matches.",
+          "notes": "Laporan pekan kelima bertanggal 27 September; bagian jadwal mencantumkan 2–4 Oktober dan penutup menyebut tiga undangan M8, dua Wildcard. Fokus status playoff, bukan mengulang laga Aurevia–Rune Eaters yang sudah menjadi kandidat lain."
+        }
+      ]
+    },
+    {
+      "id": "MLBB-SIXTH-20260928-03",
+      "article": {
+        "title": "Team Spirit Sapu Rune Eaters 2-0 di Pekan Kelima MCC S8",
+        "excerpt": "Spirit memenangi seri 26 September; akhir pekan ditutup dengan Spirit dan Yandex sama-sama 29 poin.",
+        "content": "<p>Team Spirit mengalahkan Rune Eaters 2-0 pada 26 September dalam musim reguler MLBB Continental Championships Season 8. Rekap pekan kelima yang terbit sehari kemudian mencantumkan hasil tersebut secara terpisah dari laga Spirit melawan RAKUZAN pada 27 September.</p><p>Setelah seluruh pertandingan pekan kelima, laporan itu menyebut Spirit dan Team Yandex sama-sama mengoleksi 29 poin. Keduanya sudah mendapat tempat di playoff, tetapi angka tersebut bukan penentuan juara atau unggulan akhir musim reguler.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "Team Spirit", "Rune Eaters"]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Results of Week 5 of the MLBB Continental Championships Season 8: Team Spirit and Team Yandex each have 29 points",
+          "source_url": "https://www.offstage.gg/mlbb/news/results-of-week-5-of-the-mlbb-continental-championships-season-8-team-spirit-and-team-yandex-each-have-29-points",
+          "source_published_at": "2026-09-27T16:37:46.000Z",
+          "evidence_quote": "Team Spirit 2–0 Rune Eaters;",
+          "notes": "Pertandingan 26 September; rekap bertanggal 27 September juga menyebut Spirit dan Yandex 29 poin. Ini bukan pertandingan Spirit–RAKUZAN tanggal 27 September yang ada di kandidat sebelumnya."
+        },
+        {
+          "source_name": "GosuGamers",
+          "source_title": "Team Spirit vs Rune Eaters Live Score on 2026-09-26 of Mobile Legends MLBB Continental Championships Season 8",
+          "source_url": "https://www.gosugamers.net/mobile-legends/tournaments/63121-mlbb-continental-championships-season-8/matches/660112-team-spirit-vs-rune-eaters",
+          "source_published_at": null,
+          "evidence_quote": "2:0",
+          "notes": "Papan skor dinamis menampilkan Spirit di atas, Rune Eaters di bawah, tanggal 26 Sept 2026; tanggal terbit laman tidak diketahui. Verifikasi silang hasil saja."
+        }
+      ]
+    }
+  ]
+}

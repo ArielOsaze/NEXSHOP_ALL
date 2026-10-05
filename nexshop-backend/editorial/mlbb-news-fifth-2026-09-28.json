@@ -1,0 +1,27 @@
+{
+  "as_of": "2026-09-28",
+  "status": "local_drafts_only",
+  "editorial_note": "Hanya satu topik MPL PH S18 lolos syarat sumber bertanggal 26–28 September dan tidak mengulang 14 kandidat disetujui atau 90 artikel publik. MPL ID S18 sedang jeda pada rentang ini; temuan lain berupa jadwal/klasemen dinamis, sponsor, atau pecahan hasil yang sudah disetujui. Sumber bo3.gg adalah artikel bertanggal 27 September, bukan halaman skor dinamis; klaim Omega–TNC dikutip dari paragraf pertandingan tersendiri. Naskah untuk tinjauan editor, tidak diterbitkan. Jangan mengisi published_at NexShop dari tanggal sumber atau memakai gambar pihak ketiga tanpa izin.",
+  "entries": [
+    {
+      "id": "MLBB-FIFTH-20260928-01",
+      "article": {
+        "title": "Smart Omega Sapu TNC 2-0, Catat Kemenangan Kelima di MPL PH S18",
+        "excerpt": "Omega menutup pekan keenam dengan rekor seri 5-6 setelah mengalahkan TNC pada 27 September.",
+        "content": "<p>Smart Omega mengalahkan TNC Pro Team 2-0 pada 27 September di MPL Philippines Season 18. Laporan bo3.gg yang terbit pada hari itu mencatat kemenangan tersebut sebagai kemenangan seri kelima Omega di musim reguler.</p><p>Catatan Omega menjadi 5-6, sedangkan TNC turun ke 4-7 setelah pertandingan. Angka itu adalah potret saat laporan terbit, bukan klasemen akhir atau kepastian lolos playoff. Laga ini berbeda dari kemenangan Team Falcons atas Aurora pada hari yang sama.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MPL PH S18", "Smart Omega", "TNC Pro Team"]
+      },
+      "sources": [
+        {
+          "source_name": "bo3.gg",
+          "source_title": "Team Falcons PH Extend Lead as Omega Esports Secure Victory in MPL Philippines Season 18",
+          "source_url": "https://bo3.gg/mlbb/news/team-falcons-ph-extend-lead-mpl-philippines-season-18",
+          "source_published_at": "2026-09-27",
+          "evidence_quote": "Omega Esports secured their fifth victory of the regular season by defeating TNC Pro Team with a score of 2:0. Following the result, Omega Esports improved to a 5–6 record, while TNC Pro Team dropped to 4–7.",
+          "notes": "Tanggal Published Time 2026-09-27 terverifikasi lewat Jina Reader dan datePublished pada halaman asli. Kutipan evidence_quote diverifikasi verbatim dengan grounded-citations. Skor 27 September juga cocok dengan ph-mpl.com/schedule, tetapi halaman jadwal dinamis tidak digunakan sebagai tanggal sumber. Entri tambahan #9 pernah ditahan karena hanya bersumber halaman skor dinamis; laporan bertanggal ini menambahkan konteks kemenangan kelima dan rekor kedua tim. Sumber yang sama juga memuat Falcons–Aurora, tetapi hasil itu sudah disetujui dan tidak ditulis ulang."
+        }
+      ]
+    }
+  ]
+}

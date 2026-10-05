@@ -1,0 +1,67 @@
+{
+  "as_of": "2026-09-28",
+  "status": "local_drafts_only",
+  "editorial_note": "Tiga topik baru bertanggal 26–27 September dan berbeda dari 14 kandidat approved, Smart Omega, Aurevia playoff, seluruh draf fifth/sixth, serta 90 artikel publik NexShop. Fokus dua wawancara pemain dan satu keputusan taktis dalam pertandingan, bukan pecahan rekap skor. Sumber diverifikasi pada teks halaman dan Published Time melalui Jina Reader; kutipan evidence_quote verbatim. Kandidat tetap memerlukan tinjauan editor serta pemeriksaan draft/scheduled admin sebelum impor. Tidak ada published_at artikel, gambar pihak ketiga, impor, atau publikasi. Pencarian MPL ID/PH periode yang diminta tidak menghasilkan empat topik tambahan yang sama-sama memenuhi batas sumber bertanggal, kebaruan, dan perbedaan substansi; jangan menambah angka dengan rekap duplikatif.",
+  "entries": [
+    {
+      "id": "MLBB-SEVENTH-20260928-01",
+      "article": {
+        "title": "Aurevia Uji Aulus di Dua Lane Berbeda saat Hadapi OMNIX di MCC S8",
+        "excerpt": "Pada dua game 26 September, Aurevia menempatkan Aulus bergantian di gold lane dan EXP lane; laga berakhir 2-0.",
+        "content": "<p>Aurevia Team memakai Aulus pada kedua game melawan OMNIX di hari ke-10 MLBB Continental Championships Season 8, 26 September. Menurut laporan Offstage, hero itu dimainkan di gold lane pada satu game dan di experience lane pada game lainnya. Aurevia memenangi seri 2-0.</p><p>Variasi posisi tersebut menjadi sisi taktis yang lebih menarik daripada skor semata: lawan harus membaca peran Aulus dari susunan permainan, bukan menganggapnya terkunci pada satu lane. Sumber mencatat 8-1 untuk jumlah kill di game pertama dan 13-16 di game kedua; angka kedua menunjukkan Aurevia tetap menang meski kill lebih sedikit. Laporan tidak merinci alasan pemilihan Aulus maupun menyatakan strategi itu akan diulang pada pertandingan lain.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "Aurevia Team", "OMNIX", "Aulus"]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Aurevia Team defeated OMNIX on Day 10 of the MLBB Continental Championships Season 8 regular season",
+          "source_url": "https://www.offstage.gg/mlbb/news/aurevia-team-defeated-omnix-on-day-10-of-the-mlbb-continental-championships-season-8-regular-season",
+          "source_published_at": "2026-09-26T14:55:01.000Z",
+          "evidence_quote": "On both maps, Aurevia Team used Aulus but played him in different roles—on the gold lane and the experience lane, respectively.",
+          "notes": "Published Time Jina Reader 26 September; sumber menyebut kemenangan 2-0, kill 8-1 dan 13-16. Fokus perbedaan peran Aulus, bukan draf Aurevia–Rune Eaters tanggal 27 September atau tiket playoff Aurevia di sixth. Tafsir implikasi draft adalah analisis editorial, bukan kutipan klaim pemain."
+        }
+      ]
+    },
+    {
+      "id": "MLBB-SEVENTH-20260928-02",
+      "article": {
+        "title": "Solitude Jelaskan Peran Coach Lil dalam Persiapan RAKUZAN di MCC S8",
+        "excerpt": "Mid laner RAKUZAN mengungkap kerja analisis replay, prioritas gerak peta, dan perubahan sikap tim terhadap setiap lawan.",
+        "content": "<p>Muhammad “Solitude” Asadov, mid laner RAKUZAN, menjelaskan pekerjaan coach Ruslan “Lil” Dyogteev dalam wawancara yang dimuat Offstage pada 27 September. Menurut Solitude, Lil menonton ulang pertandingan, menunjukkan kesalahan, dan memberi masukan tentang pergerakan di peta serta prioritas saat bermain. Pekerjaan itu, katanya, menghemat waktu tim.</p><p>Solitude juga mengakui bahwa pada awal musim mereka belum menyiapkan lawan dengan cukup serius. Setelah mendapat pelajaran dari hasil awal tersebut, RAKUZAN menyiapkan diri untuk setiap lawan secara terpisah, tanpa hanya mengistimewakan tim papan atas. Ini penjelasan dari pemain mengenai proses latihan, bukan jaminan hasil pertandingan berikutnya.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "RAKUZAN", "Solitude", "Coach Lil"]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "Solitude on Coach Lil: “He gives me a lot of specific advice on plays: how to move around the map, what to prioritize.”",
+          "source_url": "https://www.offstage.gg/mlbb/news/solitude-on-coach-lil-he-gives-me-a-lot-of-specific-advice-on-plays-how-to-move-around-the-map-what-to-prioritize",
+          "source_published_at": "2026-09-27T07:40:24.000Z",
+          "evidence_quote": "It turns out we save time because he watches all the replays, explains things to us, suggests ideas on how to do things differently, and points out our mistakes.",
+          "notes": "Published Time Jina Reader 27 September; bagian 'On preparing for opponents at the MCC' mendukung perubahan sikap. Wawancara proses kerja pelatih, bukan rekap kemenangan RAKUZAN–Level UP ataupun kekalahan dari Spirit."
+        }
+      ]
+    },
+    {
+      "id": "MLBB-SEVENTH-20260928-03",
+      "article": {
+        "title": "FIRSTAAAB Bawa Gaya Bermain Sendiri untuk Bangun Kerja Sama CyberHero",
+        "excerpt": "Jungler CyberHero bercerita soal pengaruh Tienzy, K1NGKONG, dan KarlTzy serta target menyatukan permainan tim.",
+        "content": "<p>Samad “FIRSTAAAB” Zeynalov membicarakan pendekatannya sebagai jungler CyberHero dalam wawancara yang dimuat Offstage pada 27 September. Ia menyebut Tienzy dan K1NGKONG sebagai contoh mekanik permainan yang ia sukai, sementara untuk permainan makro ia paling banyak menonton KarlTzy.</p><p>Targetnya di tim baru adalah membawa gaya bermain sendiri tanpa mengabaikan kekompakan: ia ingin para pemain bekerja sebagai satu kesatuan dan berkembang bersama. Pernyataan tersebut adalah harapan FIRSTAAAB, bukan bukti bahwa persoalan koordinasi CyberHero telah selesai atau kepastian lolos playoff MCC Season 8.</p>",
+        "category": "Esports",
+        "tags": ["MLBB", "MCC Season 8", "CyberHero", "FIRSTAAAB", "Jungler"]
+      },
+      "sources": [
+        {
+          "source_name": "Offstage",
+          "source_title": "FIRSTAAAB on CyberHero: “I want to bring my own playstyle so that we can function as a single, cohesive unit.”",
+          "source_url": "https://www.offstage.gg/mlbb/news/firstaaab-on-cyberhero-i-want-to-bring-my-own-playstyle-so-that-we-can-function-as-a-single-cohesive-unit",
+          "source_published_at": "2026-09-27T10:09:26.000Z",
+          "evidence_quote": "I want to bring my own playstyle so that we can function as a single, cohesive unit.",
+          "notes": "Published Time Jina Reader 27 September; bagian pengaruh pemain menyebut Tienzy, K1NGKONG, KarlTzy. Sumber mengutip wawancara organisasi CyberHero; berita ini bukan rekap laga CyberHero–Level UP dari sixth."
+        }
+      ]
+    }
+  ]
+}

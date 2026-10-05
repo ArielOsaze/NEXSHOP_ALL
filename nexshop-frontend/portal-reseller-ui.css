@@ -4151,3 +4151,17 @@ body.pr-kunci-gulir {
 .rs-portal-page .tv-portal-tier-card.is-silver .tv-portal-tier-discount { color: #475569; }
 .rs-portal-page .tv-portal-tier-card.is-gold .tv-portal-tier-discount { color: #b45309; }
 .rs-portal-page .tv-portal-tier-card.is-platinum .tv-portal-tier-discount { color: #0e7490; }
+
+/* ============================================================================
+   61. PETUNJUK DI BAWAH KOLOM ISIAN
+   ============================================================================
+   Beberapa kolom punya syarat yang tidak terlihat dari labelnya (misalnya
+   nomor WhatsApp harus yang belum pernah dipakai). Petunjuk kecil di
+   bawahnya mencegah pendaftar menebak-nebak.
+   ============================================================================ */
+.rs-portal-page .reg-bantuan {
+    margin: 6px 0 0;
+    color: var(--pr-muted);
+    font-size: 0.74rem;
+    line-height: 1.45;
+}

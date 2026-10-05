@@ -384,6 +384,35 @@ exports.resellerRegister = async (req, res) => {
             });
         }
 
+        // ---------------------------------------------------------------
+        // NOMOR WHATSAPP JUGA UNIK DI TABEL users (constraint users_phone_key)
+        //
+        // Sebelumnya hanya EMAIL yang diperiksa lebih dulu. Akibatnya, kalau
+        // nomor WhatsApp-nya sudah terpakai, insert gagal dengan kode 23505
+        // dan pesan yang dikembalikan berbunyi "Email tersebut baru saja
+        // dipakai akun lain" — PESAN YANG SALAH. Pendaftar lalu mengganti
+        // emailnya berulang kali dan SELALU gagal, tanpa pernah tahu bahwa
+        // yang bentrok adalah nomor WhatsApp-nya. Pengajuan tidak pernah
+        // masuk ke dashboard admin.
+        //
+        // Sekarang nomornya diperiksa lebih dulu, dan pesannya menyebut
+        // nomor WhatsApp supaya pendaftar tahu apa yang harus diubah.
+        // ---------------------------------------------------------------
+        const { data: nomorTerpakai, error: cekNomorErr } = await supabase
+            .from("users")
+            .select("id, email")
+            .eq("phone", whatsapp)
+            .maybeSingle();
+        if (cekNomorErr && !isMissingTableError(cekNomorErr)) {
+            throw cekNomorErr;
+        }
+        if (nomorTerpakai) {
+            return res.status(409).json({
+                message: "Nomor WhatsApp ini sudah terdaftar di NexShop. Gunakan nomor WhatsApp lain, atau masuk ke akun yang sudah ada.",
+                code: "PORTAL_PHONE_ALREADY_USED"
+            });
+        }
+
         const internalPassword = await bcrypt.hash(crypto.randomBytes(32).toString("base64url"), 10);
         const { data: newUser, error: insertUserErr } = await supabase
             .from("users")
@@ -403,8 +432,20 @@ exports.resellerRegister = async (req, res) => {
         if (insertUserErr) {
             console.error("resellerRegister insert portal identity error:", insertUserErr);
             if (insertUserErr.code === "23505") {
+                // Pesannya HARUS menyebut kolom yang benar-benar bentrok.
+                // Sebelumnya selalu berbunyi "Email tersebut baru saja dipakai
+                // akun lain" — padahal bisa jadi yang bentrok adalah nomor
+                // WhatsApp. Pendaftar lalu mengganti email berulang kali dan
+                // selalu gagal tanpa tahu sebabnya.
+                const rinci = String(insertUserErr.details || insertUserErr.message || "");
+                if (/phone/i.test(rinci)) {
+                    return res.status(409).json({
+                        message: "Nomor WhatsApp ini sudah terdaftar di NexShop. Gunakan nomor WhatsApp lain, atau masuk ke akun yang sudah ada.",
+                        code: "PORTAL_PHONE_ALREADY_USED"
+                    });
+                }
                 return res.status(409).json({
-                    message: "Email tersebut baru saja dipakai akun lain. Gunakan email Portal Reseller yang berbeda.",
+                    message: "Email tersebut sudah terdaftar. Gunakan email Portal Reseller yang berbeda.",
                     code: "PORTAL_EMAIL_MUST_BE_SEPARATE"
                 });
             }
