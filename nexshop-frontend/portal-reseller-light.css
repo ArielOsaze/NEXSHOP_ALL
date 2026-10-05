@@ -297,3 +297,140 @@ body.rs-portal-page > * { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
     .pr-tip__isi { transition-duration: 1ms; }
 }
+
+/* ===========================================================
+   TIMPA VARIABEL GELAP DARI portal-reseller.css
+   ===========================================================
+   portal-reseller.css mendefinisikan --portal-* bernilai GELAP di dalam
+   blok `html.dark body.rs-portal-page`, dan beberapa aturan memakainya
+   dengan !important. Akibatnya kartu auth tetap gelap walau tema halaman
+   sudah dipaksa terang.
+
+   Blok ini menimpa variabel itu untuk SEMUA keadaan (html.dark, data-theme,
+   maupun tanpa kelas) supaya tidak ada jalur yang tersisa menuju gelap.
+   =========================================================== */
+html body.rs-portal-page,
+html.dark body.rs-portal-page,
+html[data-theme="dark"] body.rs-portal-page,
+html[data-theme="light"] body.rs-portal-page {
+    --portal-bg: #f6f9fd !important;
+    --portal-surface: #ffffff !important;
+    --portal-surface-soft: #f8fafc !important;
+    --portal-surface-blue: #e0f7fd !important;
+    --portal-ink: #0f172a !important;
+    --portal-ink-soft: #334155 !important;
+    --portal-muted: #64748b !important;
+    --portal-faint: #94a3b8 !important;
+    --portal-line: #e2e8f0 !important;
+    --portal-line-strong: #cbd5e1 !important;
+    --portal-blue: #0891b2 !important;
+    --portal-blue-dark: #0e7490 !important;
+    --portal-cyan: #0891b2 !important;
+    --portal-nav: #475569 !important;
+    --portal-nav-icon: #64748b !important;
+    --portal-nav-active: #0e7490 !important;
+    --portal-nav-active-icon: #0891b2 !important;
+    --portal-nav-active-bg: #e0f7fd !important;
+    --portal-nav-hover-bg: #f1f5f9 !important;
+
+    background: var(--pr-bg) !important;
+    color: var(--pr-ink) !important;
+    color-scheme: light !important;
+}
+
+/* Kartu, panel, dan tabel yang memakai variabel itu dengan !important
+   juga harus ikut terang. Ditulis eksplisit supaya tidak bergantung pada
+   urutan pemuatan berkas. */
+html body.rs-portal-page .tv-auth-card,
+html.dark body.rs-portal-page .tv-auth-card,
+html[data-theme="dark"] body.rs-portal-page .tv-auth-card {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+html body.rs-portal-page .tv-auth-card h1,
+html body.rs-portal-page .tv-auth-card h2,
+html body.rs-portal-page .tv-auth-card h3,
+html.dark body.rs-portal-page .tv-auth-card h1,
+html.dark body.rs-portal-page .tv-auth-card h2,
+html.dark body.rs-portal-page .tv-auth-card h3 {
+    color: #0f172a !important;
+}
+
+html body.rs-portal-page .tv-auth-card p,
+html body.rs-portal-page .tv-auth-card label,
+html.dark body.rs-portal-page .tv-auth-card p,
+html.dark body.rs-portal-page .tv-auth-card label {
+    color: #334155 !important;
+}
+
+/* Bidang isian di dalam portal: putih, apa pun temanya. */
+html body.rs-portal-page #formResellerRegister input,
+html body.rs-portal-page #formResellerRegister select,
+html body.rs-portal-page #formResellerRegister textarea,
+html.dark body.rs-portal-page #formResellerRegister input,
+html.dark body.rs-portal-page #formResellerRegister select,
+html.dark body.rs-portal-page #formResellerRegister textarea {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+/* Kartu cara jual: putih dengan teks gelap. */
+html body.rs-portal-page #formResellerRegister .channel-card,
+html.dark body.rs-portal-page #formResellerRegister .channel-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+}
+
+html body.rs-portal-page #formResellerRegister .channel-card.is-aktif,
+html.dark body.rs-portal-page #formResellerRegister .channel-card.is-aktif {
+    background: linear-gradient(160deg, #e0f7fd, #ffffff 70%) !important;
+}
+
+html body.rs-portal-page #formResellerRegister .channel-teks strong,
+html.dark body.rs-portal-page #formResellerRegister .channel-teks strong {
+    color: #0f172a !important;
+}
+
+html body.rs-portal-page #formResellerRegister .channel-teks small,
+html.dark body.rs-portal-page #formResellerRegister .channel-teks small {
+    color: #64748b !important;
+}
+
+/* Penanda langkah & kotak catatan. */
+html body.rs-portal-page #formResellerRegister .reg-step,
+html.dark body.rs-portal-page #formResellerRegister .reg-step {
+    background: #ffffff !important;
+    color: #64748b !important;
+    border-color: #e2e8f0 !important;
+}
+
+html body.rs-portal-page #formResellerRegister .reg-step.is-active,
+html.dark body.rs-portal-page #formResellerRegister .reg-step.is-active {
+    background: linear-gradient(150deg, #e0f7fd, #ffffff) !important;
+    color: #0f172a !important;
+    border-color: #00c2e8 !important;
+}
+
+html body.rs-portal-page #formResellerRegister .reg-group,
+html.dark body.rs-portal-page #formResellerRegister .reg-group {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+}
+
+html body.rs-portal-page #formResellerRegister .reg-group-title,
+html.dark body.rs-portal-page #formResellerRegister .reg-group-title {
+    color: #0f172a !important;
+}
+
+html body.rs-portal-page #formResellerRegister .reg-group-hint,
+html.dark body.rs-portal-page #formResellerRegister .reg-group-hint {
+    color: #64748b !important;
+}
+
+html body.rs-portal-page #formResellerRegister .form-label,
+html.dark body.rs-portal-page #formResellerRegister .form-label {
+    color: #334155 !important;
+}
