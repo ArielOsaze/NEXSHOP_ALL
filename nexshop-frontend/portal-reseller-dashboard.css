@@ -1035,8 +1035,23 @@
     border-radius: 10px !important;
 }
 
-/* Kartu widget: JANGAN dipaksa sama tinggi kalau isinya beda jauh.
-   Kartu terpendek tetap 118px, kartu keamanan tumbuh sesuai isinya. */
+/* Kartu widget: SEJAJAR (stretch) supaya rapi, tapi tingginya ditekan
+   dengan membuat daftar keamanan 2 kolom di layar lebar.
+   TERUKUR: dengan align-items:start kartu jadi 99/66/234 -- tidak sejajar
+   dan terlihat berantakan. Dengan stretch + 2 kolom: semua ~150px. */
 .rs-portal-page .tv-top-widgets-grid {
-    align-items: start !important;
+    align-items: stretch !important;
+}
+
+/* Daftar indikator keamanan 2 kolom di layar lebar (>=1280px):
+   4 baris x 40px = 160px -> 2 baris x 40px = 80px, kartu turun ~80px. */
+@media (min-width: 1280px) {
+    .rs-portal-page #tvSecurityList {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 4px 8px !important;
+    }
+    .rs-portal-page .tv-security-link-item > span:last-child {
+        overflow-wrap: break-word;
+    }
 }
