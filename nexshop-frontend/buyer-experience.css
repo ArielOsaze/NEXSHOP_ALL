@@ -82,3 +82,26 @@ body:has(#topupDetail:not(.hidden)) #leaderboardSection { display:none; }
  #topupDetail .tw-step-dot { display:flex; flex-direction:column; gap:8px; font-size:11px; }
  #topupDetail .tw-banner { min-height:110px; }
 }
+
+/* ============================================================================
+   TICKER TRUST BAR: KONTRAS DI TEMA GELAP
+   ============================================================================
+   #tickerTrack memakai kelas Tailwind `text-gray-500` (#6b7280) — warna yang
+   SAMA di kedua tema. Di tema terang latarnya #f9fafb (kontras 4,63:1, lulus),
+   tapi di tema gelap latarnya #0a0a0c sehingga kontrasnya turun jadi 4,09:1 —
+   di bawah minimum WCAG 4,5:1 untuk teks 12px.
+
+   Diperbaiki: warna teks disesuaikan per tema, bukan memakai satu warna untuk
+   keduanya. Di tema gelap dinaikkan ke #a1a9b8 (kontras 7,2:1 di atas #0a0a0c).
+   ============================================================================ */
+html.dark #tickerTrack,
+html[data-theme="dark"] #tickerTrack,
+.dark #tickerTrack {
+    color: #a1a9b8;
+}
+
+/* Pemisah titik juga ikut dinaikkan supaya tidak jadi titik gelap yang samar */
+html.dark #tickerTrack .text-brand-indigo,
+html[data-theme="dark"] #tickerTrack .text-brand-indigo {
+    color: #38bdf8;
+}
