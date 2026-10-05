@@ -1,0 +1,244 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PORTAL RESELLER — SAMAKAN ITEM DENGAN ADMIN DASHBOARD NEXSHOP
+   ══════════════════════════════════════════════════════════════════════════
+
+   Permintaan pemilik toko: "ini lagi ga rapi kan, ak bilang samain aja jadi
+   item kek admin dashboard nexshop".
+
+   MASALAH YANG DIUKUR DULU (viewport 1600px):
+
+     1. TEKS BARIS KEAMANAN CUMA DAPAT 135px DARI 191px
+        padahal isinya kalimat panjang ("Webhook callback belum diatur")
+        -> membungkus 2-3 baris
+        -> tinggi baris TIDAK SERAGAM: 45, 45, 61, 61 px
+
+     2. BREADCRUMB font 12.16px -- DI BAWAH standar 12.8px
+        MEMBER CODE font 12.16px -- sama
+
+     3. "Rp 0" font 24px weight 800 -- TERLALU BESAR & BERAT
+        dibanding elemen sekitarnya (vision: "menarik perhatian berlebihan")
+
+   POLA ADMIN YANG DITIRU (admin-cockpit.css):
+     - baris item: display:flex, gap 12px, padding 12px 20px,
+       border-bottom 1px solid --line-soft (garis pemisah, bukan kotak)
+     - font kecil minimum 0.75rem (12px) -- admin punya 11px tapi kita
+       naikkan ke 12.8px sesuai standar pemilik toko
+     - label: uppercase + letter-spacing untuk label kecil
+
+   PRINSIP: baris item admin memakai GARIS PEMISAH di bawah, bukan
+   kotak/background per baris. Itu yang membuatnya terasa rapi dan padat.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. BARIS INDIKATOR KEAMANAN — IKUTI POLA BARIS ADMIN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Satu kolom penuh supaya teks dapat lebar maksimal (bukan 135px) */
+.rs-portal-page .tv-top-widgets-grid #tvSecurityList,
+.rs-portal-page #tvSecurityList {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+}
+
+/* Baris: garis pemisah di bawah, bukan kotak. Ikon kiri, teks kanan. */
+.rs-portal-page #tvSecurityList .tv-security-link-item,
+.rs-portal-page #tvSecurityList .tv-security-link-item.is-nonaktif {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--pr-line, #cbd5e1) !important;
+    border-radius: 0 !important;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-link-item:last-child {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-link-item:first-child {
+    padding-top: 0 !important;
+}
+
+/* Ikon: kecil, tidak menekan teks */
+.rs-portal-page #tvSecurityList .tv-security-ikon {
+    width: 20px !important;
+    height: 20px !important;
+    flex: 0 0 20px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-ikon svg {
+    width: 13px !important;
+    height: 13px !important;
+    stroke-width: 2 !important;
+}
+
+/* Teks: 12.8px, satu baris kalau muat, membungkus rapi kalau tidak */
+.rs-portal-page #tvSecurityList .tv-security-link-item > span:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+    color: var(--pr-ink-2, #334155) !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    white-space: normal !important;
+    text-align: left !important;
+}
+
+/* Baris nonaktif: lebih redup tapi tetap terbaca */
+.rs-portal-page #tvSecurityList .tv-security-link-item.is-nonaktif > span:last-child {
+    color: var(--pr-muted, #64748b) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. KEPALA KARTU — LABEL KAPITAL KECIL (pola admin)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-balance-label,
+.rs-portal-page .tv-widget-user-label,
+.rs-portal-page .tv-widget-member-label,
+.rs-portal-page .tv-section-title {
+    font-size: 12.8px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: var(--pr-muted, #64748b) !important;
+    line-height: 1.4 !important;
+}
+
+/* Judul seksi: jangan kapital (ini judul, bukan label) */
+.rs-portal-page .tv-section-title {
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+    color: var(--pr-ink, #0f172a) !important;
+    font-size: 15px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. NOMINAL SALDO — TURUNKAN DARI 24px/800 (terlalu besar)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-balance-amount {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    color: var(--pr-ink, #0f172a) !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   4. BREADCRUMB & TEKS KECIL — NAIKKAN KE 12.8px
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-crumb,
+.rs-portal-page .tv-breadcrumb,
+.rs-portal-page [class*="breadcrumb"],
+.rs-portal-page [class*="crumb"] {
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+    color: var(--pr-muted, #64748b) !important;
+}
+
+/* Member code & label kecil di kartu profil */
+.rs-portal-page .tv-widget-member-code,
+.rs-portal-page .tv-widget-member-code *,
+.rs-portal-page #topWidgetMemberCode,
+.rs-portal-page .tv-widget-email {
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+}
+
+/* Kode member: monospace supaya mudah dibaca & disalin */
+.rs-portal-page .tv-widget-member-code code,
+.rs-portal-page .tv-widget-member-code strong {
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: 0.02em !important;
+    font-weight: 700 !important;
+    color: var(--pr-ink, #0f172a) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. JARAK DALAM KARTU — SERAGAM 12px (pola admin --ad-space-3)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-card-widget {
+    padding: 14px 16px !important;
+    gap: 10px !important;
+}
+
+/* Kelompok label+nilai: rapat */
+.rs-portal-page .tv-widget-balance-wrap,
+.rs-portal-page .tv-widget-user-wrap,
+.rs-portal-page .tv-widget-security-wrap {
+    gap: 6px !important;
+    min-width: 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   6. IKON DALAM KARTU — SERAGAM 18px (sama dengan 82 ikon lain)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-avatar-box,
+.rs-portal-page .tv-widget-member-code svg,
+.rs-portal-page .tv-widget-balance-wrap svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* Kotak avatar: 38px, konsisten */
+.rs-portal-page .tv-widget-avatar-box {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   7. BARIS MEMBER CODE — IKON SALIN RAPI DI KANAN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-member-code {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page .tv-widget-member-code > *:first-child {
+    flex: 0 0 auto !important;
+}
+
+.rs-portal-page .tv-widget-member-code > *:last-child {
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   8. DI LAYAR SEMPIT — BARIS KEAMANAN TETAP SATU KOLOM
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1279.98px) {
+    .rs-portal-page #tvSecurityList {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-link-item > span:last-child {
+        font-size: 13px !important;
+    }
+}
