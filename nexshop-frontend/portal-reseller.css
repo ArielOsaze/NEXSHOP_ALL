@@ -3181,13 +3181,15 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 .pw-strength.is-sangat .pw-strength-text { color: #86efac; }
 
 /* ── Pesan kesalahan di bawah field ── */
+/* PENTING: display harus lewat [hidden] — tanpa itu atribut hidden
+   ditimpa dan pesan kesalahan selalu terlihat walau belum ada kesalahan. */
 .reg-error-inline {
-    display: block;
     margin-top: 6px;
     color: #fca5a5;
     font-size: 0.74rem;
     font-weight: 500;
 }
+.reg-error-inline[hidden] { display: none !important; }
 .reg-hint.is-salah { color: #fca5a5; }
 .reg-hint.is-ok { color: #86efac; }
 
