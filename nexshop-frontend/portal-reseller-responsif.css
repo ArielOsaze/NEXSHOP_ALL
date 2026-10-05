@@ -1953,12 +1953,55 @@
     white-space: normal;
 }
 
-/* Kartu keamanan TETAP dua kolom di semua ukuran ponsel.
-   Yang salah sebelumnya adalah `overflow-wrap: anywhere` — BUKAN lebar
-   kolomnya. Setelah diganti `break-word`, teks statusnya muat dalam SATU
-   baris (166px pada kartu 188px), jadi tidak perlu dilebarkan penuh.
-   Melebarkannya justru menambah ~130px tinggi dan mendorong isi utama
-   dashboard kembali ke bawah layar. */
+/* Kartu keamanan LEBAR PENUH di ponsel.
+   Terukur: dengan dua kolom, kartunya hanya 186px dan teks status di
+   dalamnya cuma dapat 45px -> 5 baris, praktis tidak terbaca. Isinya
+   kalimat status, bukan angka pendek, jadi ia butuh lebar.
+
+   Tinggi tambahannya dikompensasi dengan memadatkan kartu saldo dan
+   kartu profil (lihat di bawah), supaya isi utama tetap terlihat. */
+@media (max-width: 1023.98px) {
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Kartu saldo: rapatkan supaya tidak terlalu tinggi saat berdampingan */
+.rs-portal-page .tv-widget-balance-wrap {
+    gap: 8px;
+}
+
+.rs-portal-page .tv-widget-balance-amount {
+    font-size: 1.5rem;
+    line-height: 1.15;
+}
+
+.rs-portal-page .tv-btn-deposit-action {
+    min-height: 44px;
+    padding: 10px 14px;
+}
+
+/* Kartu profil mitra: rapatkan */
+.rs-portal-page .tv-widget-user-wrap {
+    gap: 10px;
+    align-items: center;
+}
+
+.rs-portal-page .tv-widget-avatar-box {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+/* Judul kartu: jangan memakan 3 baris */
+.rs-portal-page .tv-card-widget h2,
+.rs-portal-page .tv-card-widget h3,
+.rs-portal-page .tv-card-widget h4,
+.rs-portal-page .tv-card-widget .tv-card-widget-title {
+    font-size: 0.84rem;
+    line-height: 1.3;
+    margin-bottom: 6px;
+}
 
 /* Ikon + teks keamanan: beri ruang supaya kalimatnya tidak terjepit */
 .rs-portal-page .tv-security-links {
