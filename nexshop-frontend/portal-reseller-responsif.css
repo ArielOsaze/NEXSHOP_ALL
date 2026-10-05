@@ -893,3 +893,62 @@
     max-width: 100%;
     overflow: hidden;
 }
+
+/* ============================================================================
+   62. SASARAN SENTUH: SEMUA TOMBOL MINIMAL 44px
+   ============================================================================
+   Terukur di produksi: beberapa tombol hanya 36–38px tingginya, dan satu
+   tombol topbar hanya 20px LEBARNYA di ponsel. Jari tidak nyaman mengenai
+   sasaran sekecil itu — apalagi tombol keluar yang justru paling sering
+   salah tekan.
+
+   Diukur, bukan dikira-kira:
+     .tv-btn-logout-icon   46x36  -> 44x44
+     .tv-topbar-link       20x44  -> 44x44 (ponsel), tinggi 44 (desktop)
+     .tv-brand-logo-wrap  203x38  -> tinggi 44
+     link "Reseller" (footer sidebar)  47x19 -> tinggi 44
+   ============================================================================ */
+
+.rs-portal-page .tv-btn-logout-icon {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.rs-portal-page .tv-brand-logo-wrap {
+    min-height: 44px;
+    align-items: center;
+}
+
+/* Tautan di bilah samping (footer): beri tinggi sentuh yang layak */
+.rs-portal-page .tv-sidebar-foot a,
+.rs-portal-page .tv-sidebar-foot button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.rs-portal-page .tv-topbar-link {
+    min-height: 44px;
+}
+
+@media (max-width: 1023.98px) {
+    /* Di ponsel tautan topbar hanya ikon — harus tetap 44px LEBAR */
+    .rs-portal-page .tv-topbar-link {
+        min-width: 44px;
+        justify-content: center;
+    }
+}
+
+/* ============================================================================
+   63. BREADCRUMB: SASARAN SENTUH 24px (WCAG 2.5.8)
+   ============================================================================
+   Tautan breadcrumb tingginya 19px. Bukan sasaran utama, jadi tidak perlu
+   44px (itu akan merusak tampilannya) — tapi tetap harus memenuhi ukuran
+   minimum WCAG 2.5.8 (AA): 24x24 CSS px.
+   ============================================================================ */
+.rs-portal-page .tv-portal-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 2px;
+}
