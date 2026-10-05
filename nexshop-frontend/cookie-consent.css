@@ -104,9 +104,9 @@
 /* Sengaja TIDAK diberi warna berbeda supaya setara dengan pilihan menolak.
    Pembedaannya hanya lewat huruf tebal yang sama dan urutan. */
 .nexshop-cookie-button--primary {
-    border-color: #64748b;
+    border-color: #94a3b8;
     background: #ffffff;
-    color: #0f172a;
+    color: #1e293b;
 }
 
 @media (max-width: 520px) {
