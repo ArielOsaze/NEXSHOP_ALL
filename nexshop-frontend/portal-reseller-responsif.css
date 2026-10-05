@@ -2615,3 +2615,54 @@
         white-space: nowrap;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   90. GRID METODE DEPOSIT: 3 KOLOM SEMPIT DI 1024px + TOMBOL KURANG 5px DI 320px
+   ══════════════════════════════════════════════════════════════════════════
+
+   MASALAH 1 — 1024px (tablet lanskap):
+   Perbaikan bagian 87 dibatasi `max-width: 1023.98px`, jadi di 1024px grid
+   metode deposit MASIH 3 kolom sempit:
+
+       s5d40a7605a1b80: repeat(3,1fr) di wadah 347px -> 109px per kolom
+       "QRIS Instan" butuh: 82px teks + 18px ikon + 8px gap + 28px padding = 136px
+       tersedia 109px -> KURANG 27px -> membungkus 2 baris (70px)
+
+   Di 1024px sidebar memakan 264px dan konten dibagi 2 kolom (397px + 331px),
+   sehingga kartu deposit hanya dapat 347px. Tiga kolom tidak muat.
+
+   PERBAIKAN: jangan pakai breakpoint — pakai `auto-fit` supaya gridnya
+   SENDIRI yang memutuskan berapa kolom yang muat. Kalau hanya muat 2, jadi 2.
+   Kalau hanya muat 1, jadi 1.
+
+   PENTING (peringatan dari skill saas-design-standards):
+   `minmax(136px, 1fr)` adalah OVERFLOW LATEN — kolom tidak boleh lebih
+   sempit dari 136px, jadi di wadah 300px gridnya meluber. Bentuk amannya
+   `minmax(min(136px, 100%), 1fr)`.
+
+   MASALAH 2 — 320px:
+   Tombol "Buka Dokumentasi REST API Lengkap" (284px) butuh:
+       235px teks + 18px ikon + 8px gap + 28px padding = 289px
+   tersedia 284px -> KURANG 5px -> membungkus (57px).
+   Perbaikan: di layar sangat sempit, rapatkan gap ikonnya.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── MASALAH 1: berlaku di SEMUA lebar, tanpa breakpoint ── */
+.rs-portal-page .tv-console-view [data-csp-style="s5d40a7605a1b80"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr)) !important;
+    gap: 8px !important;
+}
+
+.rs-portal-page .tv-console-view [data-csp-style="s5d40a7605a1b80"] > * {
+    white-space: nowrap;
+    min-width: 0;
+}
+
+/* ── MASALAH 2: layar sangat sempit (320-359px) ── */
+@media (max-width: 359.98px) {
+    .rs-portal-page .tv-console-view .tv-btn-deposit-action {
+        padding-left: 11px;
+        padding-right: 11px;
+        gap: 6px;
+    }
+}
