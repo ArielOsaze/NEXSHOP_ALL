@@ -46,7 +46,18 @@
         canonicalPath = "";
     }
 
-    if (canonicalPath !== path) {
+    // JANGAN memuat ulang kalau halaman tidak punya canonical sama sekali.
+    //
+    // Sebelumnya canonical yang kosong dianggap "tidak cocok" sehingga
+    // halaman yang lupa memasang canonical memuat ulang tanpa henti:
+    //   /login -> replace("/login.html") -> nginx 301 -> /login -> ...
+    // Terukur 997 muat ulang dalam 10 detik; halaman tidak pernah selesai
+    // dimuat dan widget verifikasi keamanan tidak pernah muncul.
+    //
+    // Canonical yang kosong berarti "halaman ini tidak menyatakan versi
+    // kanoniknya", bukan "halaman ini salah alamat". Diam adalah pilihan
+    // yang aman.
+    if (canonicalPath && canonicalPath !== path) {
         window.location.replace(fallbackFile + window.location.search + window.location.hash);
     }
 })();
