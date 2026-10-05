@@ -1443,3 +1443,102 @@ body.rs-page {
 
 /* Sembunyikan elemen dekoratif yang tidak informatif */
 .rs-page .rs-story-loop { animation: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   20. PENYEDERHANAAN MOCKUP HERO — KELUHAN "suka banget menggunakan card
+       card padahal isinya kecil"
+   ══════════════════════════════════════════════════════════════════════════
+
+   KRITIK: "Mockup Dashboard yang Terlalu Ramai: Card-card kecil yang
+   bertumpuk di sisi kanan membuat desain terlihat penuh sesak"
+
+   TERUKUR: mockup hero punya 8 card bertumpuk:
+     1. .rs-command-stats > div (Saldo contoh)
+     2. .rs-command-stats > div (Produk aktif)
+     3. .rs-command-flow (Pilih/Proses/Sukses)
+     4. .rs-portal-cards > div (Transaksi)
+     5. .rs-portal-cards > div (Integrasi)
+     6. .rs-network-card
+     7-8. .rs-network-node (Game, Pulsa, E-wallet, API NexShop)
+
+   PERBAIKAN: sisakan yang benar-benar menunjukkan produk:
+     - baris statistik (saldo + produk) — ini bukti konkret
+     - alur transaksi (Pilih -> Proses -> Sukses) — ini yang menjelaskan
+   HAPUS: 2 mini-card, network card, dan 4 node-nya. Semuanya dekoratif.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-page .rs-portal-cards,
+.rs-page .rs-network-card { display: none !important; }
+
+/* Mockup jadi lebih ringkas dan fokus */
+.rs-page .rs-portal-content { gap: 14px !important; }
+.rs-page .rs-command-stats strong { font-size: 23px !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   21. RADIUS: HANYA 5 NILAI DARI TOKEN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: masih ada 6 nilai radius — 999px, 12px, 8px, 16px, 50%, 14px.
+   `50%` dan `14px` bukan dari token, artinya ada elemen yang belum tersentuh
+   sistem baru (kemungkinan dari reseller.css lama yang masih dimuat).
+
+   Semua elemen BULAT harus pakai --pr-r-pill (999px), bukan 50%.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-page [style*="border-radius: 50%"],
+.rs-page .rs-hero-panel-titik i,
+.rs-page .rs-status-dot,
+.rs-page .rs-command-health i,
+.rs-page .rs-transaction-status i,
+.rs-page .rs-faq-icon,
+.rs-page .rs-discount {
+    border-radius: var(--pr-r-pill) !important;
+}
+
+/* Semua elemen yang masih 14px -> 12px atau 16px dari token */
+.rs-page .rs-step-number,
+.rs-page .rs-showcase-meta > span:first-child,
+.rs-page .rs-universe-center-icon,
+.rs-page .rs-simulator-icon,
+.rs-page .rs-transaction-product > i,
+.rs-page .rs-mini-icon,
+.rs-page .rs-brand-mark,
+.rs-page .rs-fitur-ikon {
+    border-radius: var(--pr-r-md) !important;
+}
+
+.rs-page .rs-faq-trigger,
+.rs-page .rs-trust-item,
+.rs-page .rs-bill-step,
+.rs-page .rs-wallet-node,
+.rs-page .rs-wallet-funding span,
+.rs-page .rs-api-tags span,
+.rs-page .rs-bill-categories span {
+    border-radius: var(--pr-r-md) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   22. TEMA: <html data-theme="dark"> TAPI HALAMAN TERANG
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: document.documentElement.getAttribute('data-theme') === 'dark'
+   padahal latar body rgb(245,248,252) = TERANG.
+
+   Ini tidak konsisten dan bisa menyebabkan:
+     - scrollbar gelap di beberapa browser
+     - color-scheme gelap -> kontrol form native jadi gelap
+     - flash gelap saat muat
+
+   Halaman ini TERANG-ONLY. Paksa color-scheme terang.
+   ══════════════════════════════════════════════════════════════════════════ */
+html:has(body.rs-page),
+html[data-theme] body.rs-page {
+    color-scheme: light !important;
+}
+body.rs-page { color-scheme: light !important; }
+
+/* Kalau theme-init.js menetapkan class dark di <html>, netralkan untuk
+   halaman ini — desain barunya terang-only. */
+html.dark body.rs-page,
+html[data-theme="dark"] body.rs-page {
+    background: var(--pr-bg) !important;
+    color: var(--pr-ink) !important;
+}
