@@ -1542,3 +1542,76 @@ html[data-theme="dark"] body.rs-page {
     background: var(--pr-bg) !important;
     color: var(--pr-ink) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   23. SISA RADIUS DARI reseller.css LAMA + BERKAS LAIN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: 11 elemen masih memakai radius di luar token —
+     28px  .rs-universe-stage      (reseller.css lama)
+     30px  .rs-faq-shell           (reseller.css lama)
+     15px  .rs-simulator-picker    (reseller.css lama)
+     14px  .rs-bill-number         (reseller.css lama)
+      9px  img                     (gambar logo di brand)
+      7px  .is-current             (tab simulator)
+      6px  b                       (di dalam bill-number)
+     10px  .nexshop-cookie-button  (cookie-consent.css)
+     18px  .nexbot-speech-bubble   (nexbot.js)
+     32px  .nexbot-float-btn       (nexbot.js)
+
+   Semua diseragamkan ke 5 token. Elemen bulat -> pill.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-page .rs-universe-stage,
+.rs-page .rs-faq-shell,
+.rs-page .rs-faq-layout { border-radius: var(--pr-r-lg) !important; }
+
+.rs-page .rs-simulator-picker { border-radius: 0 !important; }
+.rs-page .rs-bill-number,
+.rs-page .rs-bill-amount,
+.rs-page .rs-bill-head { border-radius: var(--pr-r-md) !important; }
+.rs-page .rs-bill-number b { border-radius: var(--pr-r-sm) !important; }
+.rs-page .rs-simulator-tabs button.is-current { border-radius: var(--pr-r-md) !important; }
+.rs-page .rs-brand-mark img,
+.rs-page .rs-sidebar-logo img { border-radius: var(--pr-r-sm) !important; }
+
+/* Widget dari berkas lain yang muncul di halaman ini */
+.rs-page .nexshop-cookie-button { border-radius: var(--pr-r-md) !important; }
+.rs-page .nexbot-float-btn,
+.rs-page .nexbot-speech-bubble { border-radius: var(--pr-r-pill) !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   24. MOCKUP HERO: KURANGI LAGI — 10 elemen bertepi masih terlalu banyak
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: 10 elemen bertepi + berlatar di dalam mockup hero.
+   Target: maksimal 4 (panel utama, baris statistik, alur, satu aksen).
+
+   Yang dihapus:
+     - sidebar tiruan (4 kotak abu-abu tanpa makna) -> ganti garis tipis
+     - border pada tiap sel statistik (cukup pemisah di antaranya)
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-page .rs-portal-sidebar {
+    background: transparent !important;
+    border-right: 1px solid var(--pr-line) !important;
+    padding: 12px 8px !important;
+    width: 44px !important;
+}
+.rs-page .rs-portal-sidebar > span:not(.rs-sidebar-logo) {
+    background: var(--pr-line) !important;
+    border: 0 !important;
+    height: 3px !important;
+    border-radius: var(--pr-r-pill) !important;
+    margin: 4px 0;
+}
+.rs-page .rs-portal-sidebar > span.is-active {
+    background: var(--pr-accent) !important;
+    border: 0 !important;
+}
+
+/* Statistik: hapus border dalam, cukup satu garis pemisah */
+.rs-page .rs-command-stats { border: 0 !important; background: transparent !important; }
+.rs-page .rs-command-stats > div { padding: 0 0 0 0 !important; }
+.rs-page .rs-command-stats > div + div { border-left: 1px solid var(--pr-line) !important; padding-left: 16px !important; }
+
+/* Kartu mini: hapus border, cukup latar */
+.rs-page .rs-portal-cards > div { border: 0 !important; }
