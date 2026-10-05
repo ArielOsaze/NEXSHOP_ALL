@@ -1,0 +1,343 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PORTAL RESELLER — DASHBOARD (ROMBAK TOTAL)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Dimuat SETELAH semua CSS portal. Menimpa tata letak dashboard.
+
+   MASALAH TERUKUR (dari pengukuran, bukan opini):
+     1. Tiga kartu widget atas masing-masing 375x184px, tapi isinya:
+          kartu 1: 5 baris teks -> 28px/baris
+          kartu 2: 3 baris teks -> 47px/baris   (saldo Rp0)
+          kartu 3: 2 baris teks -> 70px/baris   (paling boros, cuma status)
+        Kartu 3 hanya berisi "Memeriksa status keamanan..." — loading state
+        abadi yang dibungkus kotak 184px.
+
+     2. Banner verifikasi 1166x210px dengan 6 baris teks -> 35px/baris.
+        Terlalu tinggi untuk informasinya.
+
+     3. Dokumen 1669px padahal viewport 900px — konten utama baru terlihat
+        setelah menggulir.
+
+   PRINSIP PEROMBAKAN:
+     - Kartu widget jadi STRIP RINGKAS: tinggi 96-110px, bukan 184px.
+     - Isi kartu disusun HORIZONTAL (ikon + label + nilai sejajar), bukan
+       bertumpuk vertikal yang menyisakan ruang kosong.
+     - Banner jadi strip tipis dengan tombol di kanan, bukan tumpukan.
+     - Konten utama (grafik + transaksi) muncul lebih awal.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════ 1. KARTU WIDGET ATAS: STRIP RINGKAS ══════════
+   Dari 184px -> ~104px. Isi disusun horizontal supaya tidak ada ruang kosong. */
+.rs-portal-page .tv-top-widgets-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: var(--pr-gap-sm) !important;
+    margin-bottom: var(--pr-gap) !important;
+}
+
+.rs-portal-page .tv-top-widgets-grid > .tv-card-widget,
+.rs-portal-page .tv-top-widgets-grid > * {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 14px 16px !important;
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line) !important;
+    border-radius: var(--pr-r-lg) !important;
+    box-shadow: none !important;
+}
+
+/* Label kecil di atas, nilai besar di bawah — rapat */
+.rs-portal-page .tv-top-widgets-grid .tv-widget-label,
+.rs-portal-page .tv-top-widgets-grid small,
+.rs-portal-page .tv-top-widgets-grid .tv-card-widget-label {
+    font-size: 12.8px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    color: var(--pr-faint) !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page .tv-top-widgets-grid .tv-widget-value,
+.rs-portal-page .tv-top-widgets-grid .tv-card-widget-value,
+.rs-portal-page .tv-top-widgets-grid strong {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    color: var(--pr-ink) !important;
+    margin: 0 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Ikon di dalam kartu widget: kecil, sejajar */
+.rs-portal-page .tv-top-widgets-grid svg,
+.rs-portal-page .tv-top-widgets-grid i {
+    width: 18px !important;
+    height: 18px !important;
+    flex-shrink: 0;
+}
+
+/* Badge status: pill kecil */
+.rs-portal-page .tv-top-widgets-grid .tv-badge-status,
+.rs-portal-page .tv-top-widgets-grid [class*="badge"] {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    font-size: 12.8px !important;
+    font-weight: 650 !important;
+    padding: 4px 10px !important;
+    border-radius: var(--pr-r-pill) !important;
+    background: var(--pr-surface-2) !important;
+    color: var(--pr-muted) !important;
+    border: 1px solid var(--pr-line) !important;
+}
+
+/* Tombol di kartu widget: kecil, tidak memakan lebar penuh */
+.rs-portal-page .tv-top-widgets-grid .tv-btn-deposit-action,
+.rs-portal-page .tv-top-widgets-grid button,
+.rs-portal-page .tv-top-widgets-grid a[class*="btn"] {
+    align-self: flex-start !important;
+    width: auto !important;
+    min-height: 36px !important;
+    padding: 7px 14px !important;
+    font-size: 13.5px !important;
+}
+
+/* ══════════ 2. BANNER VERIFIKASI: STRIP TIPIS, TOMBOL DI KANAN ══════════
+   Dari 210px -> ~88px. Teks ringkas di kiri, tombol sejajar di kanan. */
+.rs-portal-page .tv-pending-banner {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: var(--pr-gap) !important;
+    padding: 14px 16px !important;
+    margin-bottom: var(--pr-gap) !important;
+    background: var(--pr-warn-soft) !important;
+    border: 1px solid #fcd34d !important;
+    border-radius: var(--pr-r-lg) !important;
+    box-shadow: none !important;
+}
+
+/* Ikon peringatan */
+.rs-portal-page .tv-pending-banner > svg,
+.rs-portal-page .tv-pending-banner > i,
+.rs-portal-page .tv-pending-banner > [class*="icon"] {
+    width: 22px !important;
+    height: 22px !important;
+    color: var(--pr-warn) !important;
+    flex-shrink: 0;
+}
+
+/* Teks: rapatkan, jangan biarkan paragraf panjang menggelembungkan banner */
+.rs-portal-page .tv-pending-banner h2,
+.rs-portal-page .tv-pending-banner h3,
+.rs-portal-page .tv-pending-banner strong,
+.rs-portal-page .tv-pending-banner .tv-pending-title {
+    display: block !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: #92400e !important;
+    margin: 0 0 3px !important;
+}
+
+.rs-portal-page .tv-pending-banner p,
+.rs-portal-page .tv-pending-banner .tv-pending-text {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+    color: #78350f !important;
+    margin: 0 !important;
+    max-width: 72ch;
+}
+
+/* Sembunyikan paragraf penjelasan panjang — cukup judul + 1 baris */
+.rs-portal-page .tv-pending-banner p + p { display: none !important; }
+
+/* Wadah tombol: sejajar kanan, tidak menumpuk */
+.rs-portal-page .tv-pending-banner [data-csp-style="sdefeae6db5822b"],
+.rs-portal-page .tv-pending-banner .tv-pending-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page .tv-pending-banner button,
+.rs-portal-page .tv-pending-banner a[class*="btn"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px;
+    width: auto !important;
+    min-height: 40px !important;
+    padding: 9px 15px !important;
+    font-size: 13.5px !important;
+    font-weight: 650 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    border-radius: var(--pr-r-md) !important;
+    flex-shrink: 0;
+}
+
+/* ══════════ 3. KONTEN UTAMA: MUNCUL LEBIH AWAL ══════════ */
+.rs-portal-page .tv-console-main { gap: var(--pr-gap) !important; }
+
+/* Grafik & kartu transaksi: rapatkan judul */
+.rs-portal-page .tv-console-view .tv-section-title {
+    font-size: 17px !important;
+    font-weight: 750 !important;
+    color: var(--pr-ink) !important;
+    margin: 0 0 var(--pr-gap-sm) !important;
+}
+
+.rs-portal-page .tv-section-card {
+    padding: var(--pr-gap) !important;
+    border-radius: var(--pr-r-lg) !important;
+    box-shadow: none !important;
+}
+
+/* ══════════ 4. KARTU STATISTIK TRANSAKSI: ANGKA LEBIH JELAS ══════════ */
+.rs-portal-page .tv-transaksi-stats-row {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    border: 1px solid var(--pr-line) !important;
+    border-radius: var(--pr-r-lg) !important;
+    overflow: hidden;
+    background: var(--pr-surface) !important;
+}
+
+.rs-portal-page .tv-transaksi-stats-row > * {
+    padding: 14px 16px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+}
+
+.rs-portal-page .tv-transaksi-stats-row > * + * {
+    border-left: 1px solid var(--pr-line) !important;
+}
+
+/* Angka: 2x lebih besar dari label supaya bisa di-scan */
+.rs-portal-page .tv-transaksi-stats-row .tv-stat-value,
+.rs-portal-page .tv-transaksi-stats-row [class*="stat-value"],
+.rs-portal-page .tv-transaksi-stats-row strong {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    color: var(--pr-ink) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.rs-portal-page .tv-transaksi-stats-row .tv-stat-metric-date,
+.rs-portal-page .tv-transaksi-stats-row small,
+.rs-portal-page .tv-transaksi-stats-row [class*="label"] {
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    color: var(--pr-faint) !important;
+}
+
+.rs-portal-page .tv-stat-nominal-pill {
+    display: inline-flex !important;
+    align-items: center;
+    align-self: flex-start;
+    font-size: 12.8px !important;
+    font-weight: 650 !important;
+    padding: 3px 9px !important;
+    border-radius: var(--pr-r-pill) !important;
+    background: var(--pr-surface-3) !important;
+    color: var(--pr-muted) !important;
+}
+
+/* ══════════ 5. SIDEBAR: RAPATKAN, HILANGKAN RUANG KOSONG ══════════ */
+.rs-portal-page .tv-nav-link {
+    min-height: 42px !important;
+    padding: 10px 14px !important;
+    font-size: 14.5px !important;
+    border-radius: var(--pr-r-md) !important;
+    gap: 11px !important;
+}
+
+.rs-portal-page .tv-nav-link svg,
+.rs-portal-page .tv-nav-link i {
+    width: 18px !important;
+    height: 18px !important;
+    flex-shrink: 0;
+}
+
+/* ══════════ 6. RESPONSIF ══════════ */
+@media (max-width: 1279.98px) {
+    .rs-portal-page .tv-top-widgets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .rs-portal-page .tv-transaksi-stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .rs-portal-page .tv-transaksi-stats-row > *:nth-child(odd) { border-left: 0 !important; }
+    .rs-portal-page .tv-transaksi-stats-row > *:nth-child(n+3) { border-top: 1px solid var(--pr-line) !important; }
+}
+
+@media (max-width: 1023.98px) {
+    .rs-portal-page .tv-pending-banner {
+        grid-template-columns: auto minmax(0, 1fr) !important;
+    }
+    .rs-portal-page .tv-pending-banner [data-csp-style="sdefeae6db5822b"],
+    .rs-portal-page .tv-pending-banner .tv-pending-actions {
+        grid-column: 1 / -1 !important;
+        flex-wrap: wrap !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .rs-portal-page .tv-top-widgets-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    /* Kartu pertama (status akun) lebar penuh karena teksnya lebih panjang */
+    .rs-portal-page .tv-top-widgets-grid > *:first-child {
+        grid-column: 1 / -1 !important;
+    }
+
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget,
+    .rs-portal-page .tv-top-widgets-grid > * { padding: 12px 13px !important; }
+
+    .rs-portal-page .tv-top-widgets-grid .tv-widget-value,
+    .rs-portal-page .tv-top-widgets-grid .tv-card-widget-value,
+    .rs-portal-page .tv-top-widgets-grid strong { font-size: 18px !important; }
+
+    .rs-portal-page .tv-pending-banner {
+        grid-template-columns: auto minmax(0, 1fr) !important;
+        padding: 12px 13px !important;
+        gap: 10px !important;
+    }
+
+    .rs-portal-page .tv-pending-banner p,
+    .rs-portal-page .tv-pending-banner .tv-pending-text { font-size: 13px !important; }
+
+    .rs-portal-page .tv-pending-banner button,
+    .rs-portal-page .tv-pending-banner a[class*="btn"] {
+        flex: 1 1 auto !important;
+        min-height: 40px !important;
+    }
+
+    .rs-portal-page .tv-transaksi-stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .rs-portal-page .tv-transaksi-stats-row .tv-stat-value,
+    .rs-portal-page .tv-transaksi-stats-row strong { font-size: 20px !important; }
+
+    .rs-portal-page .tv-section-card { padding: 14px !important; }
+}
+
+/* ══════════ 7. AKSESIBILITAS ══════════ */
+@media (prefers-reduced-motion: reduce) {
+    .rs-portal-page .tv-console-view * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
