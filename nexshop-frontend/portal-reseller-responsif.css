@@ -1574,7 +1574,12 @@
      - elemen punya [hidden]        -> tersembunyi (.pr-d-*[hidden] menang,
                                        karena aturan itu lebih spesifik)
    ============================================================================ */
-.rs-portal-page [data-csp-style="sd0466aa33fa806"]:not([hidden]) {
+/* Hanya untuk elemen yang TIDAK dikendalikan JS (:not(.pr-tampil)).
+   Tanpa pengecualian ini, aturannya menimpa tata letak grid dashboard —
+   spesifisitasnya sama dan letaknya lebih akhir, jadi ia menang, dan
+   sidebar + konten jadi bertumpuk vertikal (topbar terdorong 900px ke
+   bawah layar). */
+.rs-portal-page [data-csp-style="sd0466aa33fa806"]:not([hidden]):not(.pr-tampil) {
     display: block;
 }
 
