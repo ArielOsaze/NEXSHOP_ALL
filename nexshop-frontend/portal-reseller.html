@@ -25,25 +25,25 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-121">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-122">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261005-ui-121"></script>
-    <script defer src="/clean-url.js?v=20261005-ui-121"></script>
-    <script defer src="/cookie-consent.js?v=20261005-ui-121"></script>
-    <link rel="stylesheet" href="/style.css?v=20261005-ui-121">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-121">
+<script src="/theme-init.js?v=20261005-ui-122"></script>
+    <script defer src="/clean-url.js?v=20261005-ui-122"></script>
+    <script defer src="/cookie-consent.js?v=20261005-ui-122"></script>
+    <link rel="stylesheet" href="/style.css?v=20261005-ui-122">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-122">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-121">
-    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-121">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-121">
-    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261005-ui-121">
-    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261005-ui-121">
-    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261005-ui-121">
-<script src="/csp-display.js?v=20261005-ui-121"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-121"></script>
-<script defer src="/portal-reseller-ui.js?v=20261005-ui-121"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-122">
+    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-122">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-122">
+    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261005-ui-122">
+    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261005-ui-122">
+    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261005-ui-122">
+<script src="/csp-display.js?v=20261005-ui-122"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-122"></script>
+<script defer src="/portal-reseller-ui.js?v=20261005-ui-122"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -1337,17 +1337,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261005-ui-121"></script>
-    <script src="/auth-security.js?v=20261005-ui-121"></script>
+    <script src="/portal-password-reset.js?v=20261005-ui-122"></script>
+    <script src="/auth-security.js?v=20261005-ui-122"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261005-ui-121"></script>
+    <script src="/face-verification.js?v=20261005-ui-122"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261005-ui-121"></script>
+    <script src="/ktp-camera.js?v=20261005-ui-122"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -3443,12 +3443,13 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
                 return;
             }
 
+            let data = null;   // di luar try: supaya bisa dibaca di finally
             try {
                 const res = await fetch(`${API_BASE}/reseller/portal/overview`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
 
-                const data = await res.json().catch(() => ({}));
+                data = await res.json().catch(() => ({}));
 
                 if (res.status === 401) {
                     clearResellerSession();
@@ -3597,13 +3598,28 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
                     // Indikator keamanan: status sebenarnya, bukan
                     // centang hijau permanen seperti versi sebelumnya.
                     renderSecurityIndicator(data.security_indicator || {}, isApproved);
-
-                    // Update Real News
-                    renderNewsFeed(data.news || []);
                 }
             } catch (err) {
-                console.error("loadPortalOverview error:", err);
+                console.error("loadPortalOverview error:", err.message);
                 showPortalAuth(err.message || "Portal reseller sedang tidak dapat diakses. Silakan coba lagi.");
+            } finally {
+                // ── BERITA: SELALU dirender, apa pun yang terjadi ──────────
+                //
+                // SEBELUMNYA: renderNewsFeed() dipanggil di AKHIR blok try.
+                // Kalau ada satu error di baris mana pun sebelum itu (mis.
+                // renderSecurityIndicator gagal karena field baru), berita
+                // TIDAK PERNAH dirender dan teks "Memuat berita terbaru..."
+                // dari HTML menggantung SELAMANYA — terlihat seperti loading
+                // abadi padahal backend sudah menjawab.
+                //
+                // Sekarang: dijalankan di `finally` supaya empty state yang
+                // jujur selalu tampil, bahkan saat bagian lain gagal.
+                try {
+                    renderNewsFeed((typeof data !== "undefined" && data && data.news) || []);
+                } catch (e) {
+                    console.error("renderNewsFeed gagal:", e.message);
+                    renderNewsFeed([]);   // tetap tampilkan empty state jujur
+                }
             }
         }
 
