@@ -1,0 +1,178 @@
+#!/usr/bin/env node
+/**
+ * SINKRONKAN HASH CSP DENGAN SEMUA HALAMAN
+ * =========================================
+ *
+ * MASALAH YANG DISELESAIKAN
+ * -------------------------
+ * Nginx punya batas keras: satu parameter tidak boleh lebih dari ~4096
+ * karakter. Directive `add_header Content-Security-Policy "..."` dihitung
+ * sebagai SATU parameter.
+ *
+ * CSP kita menyimpan hash setiap blok <script>/<style> inline. Setiap kali
+ * halaman diubah, hash baru ditambahkan — tapi hash lama TIDAK PERNAH
+ * dibuang. Akibatnya daftar itu tumbuh terus sampai menembus batas nginx,
+ * dan gejalanya membingungkan:
+ *
+ *   nginx: [emerg] too long parameter, probably missing terminating """ ...
+ *
+ * Yang lebih berbahaya: kalau hash sebuah halaman tidak ada di CSP, blok
+ * inline halaman itu DIBLOKIR peramban — halamannya rusak tanpa pesan yang
+ * jelas di server.
+ *
+ * Script ini menghitung ulang daftar hash dari SELURUH halaman HTML:
+ * yang dibuang hanya hash yang benar-benar tidak dipakai lagi, dan hash
+ * yang hilang ditambahkan. Hasilnya selalu sepanjang yang diperlukan,
+ * tidak lebih.
+ *
+ * PEMAKAIAN
+ * ---------
+ *   node scripts/csp-sync.js            # periksa saja (tidak mengubah berkas)
+ *   node scripts/csp-sync.js --tulis    # tulis hasilnya ke nginx-nexshop.conf
+ */
+
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+
+const AKAR = path.resolve(__dirname, "..");
+const FRONTEND = path.join(AKAR, "nexshop-frontend");
+const CONF = path.join(AKAR, "nginx-nexshop.conf");
+
+// Batas nginx: satu parameter maksimum ~4096 byte. Sisakan margin supaya
+// perubahan directive lain tidak langsung menabrak batas.
+const BATAS_NGINX = 4096;
+const MARGIN = 200;
+
+function cariHtml(dir, keluar = []) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (["node_modules", ".git", "vendor", "tmp"].includes(e.name)) continue;
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) cariHtml(p, keluar);
+        else if (e.name.endsWith(".html")) keluar.push(p);
+    }
+    return keluar;
+}
+
+/** Hitung hash tiap blok <script>/<style> inline di sebuah berkas HTML. */
+function hashDariHalaman(berkas) {
+    const isi = fs.readFileSync(berkas, "utf8");
+    const hasil = new Set();
+    // Hanya blok TANPA atribut src/href — blok eksternal tidak butuh hash.
+    const re = /<(script|style)(?![^>]*\ssrc=)(?![^>]*\shref=)[^>]*>([\s\S]*?)<\/\1>/gi;
+    let m;
+    while ((m = re.exec(isi))) {
+        // Blok kosong tidak dijalankan peramban, jadi tidak butuh hash.
+        if (!m[2].trim()) continue;
+        hasil.add("sha256-" + crypto.createHash("sha256").update(m[2], "utf8").digest("base64"));
+    }
+    return hasil;
+}
+
+function utama() {
+    const tulis = process.argv.includes("--tulis");
+
+    // 1. Kumpulkan hash yang benar-benar dibutuhkan, beserta asalnya.
+    const butuh = new Map(); // hash -> Set(nama berkas)
+    for (const berkas of cariHtml(FRONTEND)) {
+        for (const h of hashDariHalaman(berkas)) {
+            if (!butuh.has(h)) butuh.set(h, new Set());
+            butuh.get(h).add(path.relative(FRONTEND, berkas));
+        }
+    }
+
+    // 2. Baca CSP yang ada sekarang.
+    const conf = fs.readFileSync(CONF, "utf8");
+    const mCsp = conf.match(/add_header Content-Security-Policy "([^"]+)" always;/);
+    if (!mCsp) {
+        console.error("CSP tidak ditemukan di " + CONF);
+        process.exitCode = 1;
+        return;
+    }
+    const cspLama = mCsp[1];
+
+    // Hash bisa ada di script-src (blok <script>) atau style-src-elem
+    // (blok <style>). Keduanya dikumpulkan supaya tidak tertukar.
+    const hashSkripAda = new Set((cspLama.match(/script-src [^;]*/)[0].match(/sha256-[A-Za-z0-9+/=]+/g) || []));
+    const hashGayaAda = new Set((cspLama.match(/style-src-elem [^;]*/)[0].match(/sha256-[A-Za-z0-9+/=]+/g) || []));
+
+    // Tentukan tiap hash termasuk gaya atau skrip dengan membaca ulang
+    // halaman: hash dari <style> masuk style-src-elem, sisanya script-src.
+    const gayaButuh = new Set();
+    const skripButuh = new Set();
+    for (const berkas of cariHtml(FRONTEND)) {
+        const isi = fs.readFileSync(berkas, "utf8");
+        for (const jenis of ["script", "style"]) {
+            const re = new RegExp("<" + jenis + "(?![^>]*\\ssrc=)[^>]*>([\\s\\S]*?)<\\/" + jenis + ">", "gi");
+            let m;
+            while ((m = re.exec(isi))) {
+                if (!m[1].trim()) continue;
+                const h = "sha256-" + crypto.createHash("sha256").update(m[1], "utf8").digest("base64");
+                (jenis === "style" ? gayaButuh : skripButuh).add(h);
+            }
+        }
+    }
+
+    const basiSkrip = [...hashSkripAda].filter((h) => !skripButuh.has(h));
+    const basiGaya = [...hashGayaAda].filter((h) => !gayaButuh.has(h));
+    const kurangSkrip = [...skripButuh].filter((h) => !hashSkripAda.has(h));
+    const kurangGaya = [...gayaButuh].filter((h) => !hashGayaAda.has(h));
+
+    console.log("  halaman diperiksa : " + cariHtml(FRONTEND).length);
+    console.log("  hash dibutuhkan   : " + skripButuh.size + " skrip, " + gayaButuh.size + " gaya");
+    console.log("  hash basi         : " + (basiSkrip.length + basiGaya.length) +
+        " (" + basiSkrip.length + " skrip, " + basiGaya.length + " gaya)");
+    console.log("  hash kurang       : " + (kurangSkrip.length + kurangGaya.length) +
+        " (" + kurangSkrip.length + " skrip, " + kurangGaya.length + " gaya)");
+
+    if (!basiSkrip.length && !basiGaya.length && !kurangSkrip.length && !kurangGaya.length) {
+        console.log("\n  CSP sudah sinkron. Panjang: " + cspLama.length + " / " + BATAS_NGINX + " karakter.");
+        return;
+    }
+
+    if (kurangSkrip.length || kurangGaya.length) {
+        console.log("\n  hash yang DITAMBAHKAN (halaman ini sebelumnya diblokir):");
+        kurangSkrip.forEach((h) => console.log("    + " + h + "  <- " + [...butuh.get(h)].join(", ")));
+        kurangGaya.forEach((h) => console.log("    + " + h + "  <- " + [...butuh.get(h)].join(", ")));
+    }
+    if (basiSkrip.length || basiGaya.length) {
+        console.log("\n  hash BASI yang dibuang: " + (basiSkrip.length + basiGaya.length) + " buah");
+    }
+
+    // 3. Susun CSP baru: urutan direktif dipertahankan, hanya daftar hash
+    //    di script-src dan style-src-elem yang diganti.
+    let cspBaru = cspLama;
+    cspBaru = cspBaru.replace(/script-src ([^;]*)/, (_, isi) => {
+        const nonHash = isi.replace(/\s*sha256-[A-Za-z0-9+/=]+/g, "").trim();
+        return "script-src " + nonHash + (skripButuh.size ? " " + [...skripButuh].join(" ") : "");
+    });
+    cspBaru = cspBaru.replace(/style-src-elem ([^;]*)/, (_, isi) => {
+        const nonHash = isi.replace(/\s*sha256-[A-Za-z0-9+/=]+/g, "").trim();
+        return "style-src-elem " + nonHash + (gayaButuh.size ? " " + [...gayaButuh].join(" ") : "");
+    });
+
+    console.log("\n  panjang CSP lama  : " + cspLama.length);
+    console.log("  panjang CSP baru  : " + cspBaru.length + " / " + BATAS_NGINX +
+        (cspBaru.length <= BATAS_NGINX - MARGIN ? "  (aman)" : "  TERLALU PANJANG"));
+
+    if (cspBaru.length > BATAS_NGINX - MARGIN) {
+        console.error("\n  MASIH TERLALU PANJANG. Pindahkan blok inline terbesar ke berkas eksternal,");
+        console.error("  lalu jalankan ulang script ini.");
+        process.exitCode = 1;
+        return;
+    }
+
+    if (!tulis) {
+        console.log("\n  (periksa saja — jalankan dengan --tulis untuk menerapkan)");
+        return;
+    }
+
+    fs.writeFileSync(CONF, conf.replace(mCsp[0], 'add_header Content-Security-Policy "' + cspBaru + '" always;'), "utf8");
+    console.log("\n  nginx-nexshop.conf diperbarui.");
+    console.log("  Salin ke server lalu reload nginx:");
+    console.log("    nginx -t && systemctl reload nginx");
+}
+
+utama();
