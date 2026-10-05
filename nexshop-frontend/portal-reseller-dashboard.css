@@ -736,3 +736,76 @@
     .rs-portal-page .tv-widget-balance-wrap,
     .rs-portal-page .tv-widget-security-wrap { gap: 4px 10px !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. WADAH TOMBOL BANNER 1098px PADAHAL TOMBOLNYA LEBIH KECIL
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: wadah tombol 1098px (kiri=315, kanan=1413), padahal isinya hanya
+   2 tombol (~467px). Grid `auto` membuat kolom tombol mengisi sisa ruang.
+
+   Akibatnya area besar di kanan banner tidak terpakai, dan tombolnya
+   terdorong jauh dari tepi.
+
+   PERBAIKAN: kolom tombol pakai `max-content` supaya hanya selebar isinya.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) {
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+}
+
+.rs-portal-page .tv-pending-banner > div:not(.tv-pending-badge-icon) > div:last-child {
+    width: max-content !important;
+    max-width: 100% !important;
+    justify-self: end !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   17. KARTU "MEMUAT" TERLALU BANYAK — SAMAKAN GAYA LOADING
+   ══════════════════════════════════════════════════════════════════════════
+
+   Vision: "Terlalu banyak elemen yang masih dalam status Memuat (kartu kiri,
+   kartu kanan, sidebar bawah). Ini membuat dashboard terasa setengah jadi."
+
+   Catatan: ini karena belum login (tidak ada token), BUKAN bug. Tapi
+   tampilannya bisa lebih rapi: skeleton yang menyerupai konten asli,
+   bukan teks "Memuat..." berulang.
+
+   PERBAIKAN: beri gaya konsisten pada semua teks loading.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-top-widgets-grid [class*="loading"],
+.rs-portal-page .tv-top-widgets-grid [class*="memuat"],
+.rs-portal-page .tv-top-widgets-grid .tv-badge-status {
+    font-size: 12.8px !important;
+    font-weight: 650 !important;
+    color: var(--pr-muted) !important;
+    opacity: 1 !important;
+}
+
+/* Ikon spinner: ukuran konsisten */
+.rs-portal-page .tv-top-widgets-grid [class*="spinner"],
+.rs-portal-page .tv-top-widgets-grid [class*="loading"] svg,
+.rs-portal-page .tv-top-widgets-grid [class*="loader"] {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   18. AREA GRAFIK: KETERANGAN YANG JELAS
+   ══════════════════════════════════════════════════════════════════════════
+
+   Vision: "Area grafik kosong dengan border putus-putus terlihat kurang
+   estetis. Sebaiknya beri pesan 'Belum ada data transaksi' di tengahnya."
+
+   Catatan: kanvas sudah punya tulisan "Belum ada transaksi pada rentang ini"
+   yang digambar DI DALAM kanvas. Border putus-putus dari aturanku sendiri
+   membuatnya terlihat seperti placeholder rusak.
+
+   PERBAIKAN: border solid, bukan putus-putus.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-chart-container,
+.rs-portal-page [class*="chart-container"] {
+    border: 1px solid var(--pr-line) !important;
+    background: var(--pr-surface) !important;
+    min-height: 220px !important;
+}
