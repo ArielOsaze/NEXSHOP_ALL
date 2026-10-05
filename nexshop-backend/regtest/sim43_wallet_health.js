@@ -51,10 +51,17 @@ const TANDA = "SIM43";
 (async () => {
     console.log("\n=== sim43: kesehatan sistem saldo ===\n");
 
-    // ── 1. Skema: kolom cermin & constraint jenis ────────────────────
+    // ── 0. Skema ideal (butuh migrasi 038) ───────────────────────────
+    // Pemeriksaan ini SENGAJA dilaporkan terpisah dari uji fungsional,
+    // supaya jelas bedanya: sistem saldo bisa HIDUP tanpa ini (lewat
+    // jalur cadangan), tapi keadaan IDEALnya baru tercapai setelah
+    // migrasi 038 dijalankan.
     const { error: eKolom } = await supabase.from("users").select("balance").limit(1);
-    cek("kolom users.balance ADA (bug 42703 sudah diperbaiki)",
-        !eKolom, eKolom ? eKolom.message.slice(0, 70) : "kolom ada");
+    console.log("  ── SKEMA IDEAL (butuh migrasi 038) ──");
+    cek("kolom cermin users.balance ada",
+        !eKolom, eKolom ? "BELUM ADA — jalankan migrasi 038" : "ada");
+    // Jenis khusus diperiksa dari hasil potongBiayaCek di bawah (satu-
+    // satunya cara sahih: menulis baris sungguhan ke DB).
 
     // Cari user uji yang sudah punya dompet; kalau tidak ada, buat baru.
     const { data: userUji } = await supabase
@@ -98,21 +105,27 @@ const TANDA = "SIM43";
             // Ini yang tadinya ditolak CHECK constraint (23514).
             const refBiaya = `RSL-CEK-${uid}-mobile-legends-sim43-${Date.now()}`;
             let gagalBiaya = null;
+            let jenisDipakai = null;
             try {
-                await walletService.debitWallet({
+                const r = await fee.potongBiayaCek(walletService, {
                     userId: uid,
-                    type: fee.JENIS_TRANSAKSI,
                     amount: fee.BIAYA_CEK_NICKNAME,
                     referenceId: refBiaya,
-                    description: "Uji biaya cek ID",
                     metadata: { uji: true }
                 });
+                jenisDipakai = r.jenisDipakai;
             } catch (e) {
                 gagalBiaya = e;
             }
-            cek("jenis 'check_nickname_fee' DITERIMA DB (bug 23514 sudah diperbaiki)",
+            cek("biaya cek ID BISA DIPOTONG lewat jalur produksi",
                 !gagalBiaya,
-                gagalBiaya ? `${gagalBiaya.code}: ${gagalBiaya.message.slice(0, 80)}` : "diterima");
+                gagalBiaya ? `${gagalBiaya.code}: ${gagalBiaya.message.slice(0, 80)}` : `jenis=${jenisDipakai}`);
+            console.log(`  (catatan: jenis tercatat = ${jenisDipakai}${jenisDipakai === fee.JENIS_TRANSAKSI_CADANGAN ? " — migrasi 038 belum jalan, memakai cadangan" : ""})`);
+            cek("jenis khusus 'check_nickname_fee' diizinkan database",
+                jenisDipakai === fee.JENIS_TRANSAKSI,
+                jenisDipakai === fee.JENIS_TRANSAKSI
+                    ? "diizinkan (migrasi 038 sudah jalan)"
+                    : "BELUM DIIZINKAN — jalankan migrasi 038 (fitur tetap jalan via cadangan)");
 
             const setelahBiaya = await walletService.getWalletBalance(uid);
             cek("biaya terpotong tepat Rp50", setelahBiaya === setelahMasuk - 50,
@@ -120,12 +133,10 @@ const TANDA = "SIM43";
 
             // ── 4. Idempotency: kunci sama tidak memotong dua kali ──────
             try {
-                await walletService.debitWallet({
+                await fee.potongBiayaCek(walletService, {
                     userId: uid,
-                    type: fee.JENIS_TRANSAKSI,
                     amount: fee.BIAYA_CEK_NICKNAME,
                     referenceId: refBiaya,
-                    description: "Uji biaya cek ID (ulang)",
                     metadata: { uji: true }
                 });
             } catch (ulangErr) {
@@ -138,12 +149,20 @@ const TANDA = "SIM43";
             // ── 5. Catatan pembukuan benar ──────────────────────────────
             const { data: mutasi } = await supabase
                 .from("wallet_transactions")
-                .select("type, amount, direction")
+                .select("type, amount, direction, metadata")
                 .eq("reference_id", refBiaya)
                 .maybeSingle();
+            const jenisSah = mutasi?.type === fee.JENIS_TRANSAKSI
+                || mutasi?.type === fee.JENIS_TRANSAKSI_CADANGAN;
             cek("mutasi tercatat dengan jenis & arah benar",
-                mutasi?.type === fee.JENIS_TRANSAKSI && mutasi?.direction === "OUT",
+                jenisSah && mutasi?.direction === "OUT",
                 mutasi ? `${mutasi.type} ${mutasi.direction} Rp${mutasi.amount}` : "TIDAK ADA");
+            cek("kalau pakai cadangan, jejak audit asli tetap ada",
+                mutasi?.type !== fee.JENIS_TRANSAKSI_CADANGAN
+                || mutasi?.metadata?.jenis_asli === fee.JENIS_TRANSAKSI,
+                mutasi?.type === fee.JENIS_TRANSAKSI
+                    ? "jenis khusus dipakai (migrasi sudah jalan)"
+                    : `cadangan + penanda: ${JSON.stringify(mutasi?.metadata || {}).slice(0, 70)}`);
 
             // ── 6. Saldo kurang ditolak dengan pesan jelas ──────────────
             let tolakPesan = "";
