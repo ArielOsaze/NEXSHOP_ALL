@@ -82,8 +82,13 @@
 
 .nexshop-cookie-button:hover,
 .nexshop-cookie-button:focus-visible {
-    border-color: #00c2e8;
+    border-color: #64748b;
+    background: #f8fafc;
     outline: none;
+}
+
+.nexshop-cookie-button:focus-visible {
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.35);
 }
 
 /* Sengaja TIDAK diberi warna berbeda supaya setara dengan pilihan menolak.
