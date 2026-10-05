@@ -645,3 +645,70 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-side"] h2 {
     color: #F0F0F0 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   17. JUDUL ".pr-shiny" -- GRADIENT TEKS MEMAKAI WARNA INK GELAP
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dari kritik vision: "judul utama 'Jualan top-up dengan harga
+   modal' praktis tidak terlihat, menyatu dengan latar gelap".
+
+   AKAR: .pr-shiny (portal-reseller-light.css:119) memakai
+       background: linear-gradient(... var(--pr-ink) ... );
+       background-clip: text;  -webkit-text-fill-color: transparent;
+
+   --pr-ink di tema terang = #0f172a (HITAM). Jadi teksnya di-render
+   sebagai GRADIENT HITAM yang tidak terlihat di latar #0F0F0F.
+   getComputedStyle(el).color melaporkan rgb(240,240,240) -- menyesatkan,
+   karena warna sebenarnya datang dari background-clip, bukan dari color.
+
+   PELAJARAN: teks dengan background-clip:text TIDAK bisa diperiksa lewat
+   getComputedStyle().color. Harus dilihat background-nya.
+
+   Perbaikan: matikan gradient, pakai warna solid terang.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pr-shiny,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pr-shiny {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #F0F0F0 !important;
+    color: #F0F0F0 !important;
+    animation: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   18. WADAH FORM -- LATAR PUTIH DI TENGAH DARK MODE ("flashbang")
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dari kritik vision: "kolom form duduk di atas latar sangat
+   terang, menciptakan efek flashbang dan merusak estetika dark mode".
+
+   TERUKUR: <form> punya background rgb(255, 255, 255) -- PUTIH PENUH.
+
+   Perbaikan: samakan dengan permukaan kartu (#181818).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) form,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-form,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #formResellerLogin,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #formResellerRegister {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Setiap wadah di dalam #sectionAuth yang masih berlatar terang */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth > div,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth > div > div {
+    background-color: transparent !important;
+}
+
+/* Kecuali kartu yang memang harus punya permukaan */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneRegister {
+    background-color: #181818 !important;
+}
