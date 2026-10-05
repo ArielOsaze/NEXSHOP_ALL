@@ -588,3 +588,76 @@ main p, main li, main dd, main dt, main figcaption, main cite {
 [class*="consent"] button {
     border-radius: var(--pr-r-md) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   18. PONSEL: TAB KODE & CTA MELUBER KELUAR LAYAR
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di /docs-reseller, layar 390px — dokumen jadi 475px (85px lebih
+   lebar dari layar), dan 4 elemen keluar:
+
+     1. <button class="docs-tab-btn">Python (FastAPI)  152px, kanan=475 (+85px)
+        Rantai: button.docs-tab-btn < div.docs-tabs < section#webhook-verify
+        -> 4 tab kode berjajar TIDAK BISA membungkus.
+
+     2. <div class="docs-cta-actions">  365px, kanan=426 (+36px)
+        Rantai: .docs-cta-actions < .docs-cta-banner < section#kontak
+        -> 2 tombol (WhatsApp Admin + Daftar Reseller) berjajar, total 365px
+           padahal wadahnya hanya ~330px setelah padding.
+
+   PERBAIKAN: keduanya boleh membungkus di ponsel, dan tab kode jadi
+   bisa digulir horizontal di wadahnya SENDIRI (bukan melebarkan halaman).
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 767.98px) {
+
+    /* Tab kode: gulir di dalam wadahnya sendiri, jangan melebarkan halaman */
+    .docs-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        padding-bottom: 4px;
+    }
+
+    .docs-tab-btn {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        min-width: 0 !important;
+    }
+
+    /* CTA: tumpuk vertikal, tombol lebar penuh */
+    .docs-cta-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: var(--pr-gap-sm) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .docs-cta-actions > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        justify-content: center;
+    }
+
+    .docs-cta-banner {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+}
+
+/* Jaring pengaman: semua wadah di halaman ini tidak boleh melebihi layar */
+.docs-content, .docs-section, .docs-tabs, .docs-cta-banner,
+.docs-cta-actions, main, section, article, div {
+    min-width: 0;
+}
+
+/* Semua tabel & blok kode: gulir di dalam wadahnya */
+table, pre, .docs-code, [class*="code-block"], [class*="snippet"] {
+    max-width: 100% !important;
+}
