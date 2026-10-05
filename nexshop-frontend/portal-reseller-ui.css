@@ -4110,3 +4110,44 @@ body.pr-kunci-gulir {
 .rs-portal-page .tv-chart-container {
     min-height: 300px;
 }
+
+/* ============================================================================
+   52. NILAI MUTASI SALDO (MASUK / KELUAR)
+   ============================================================================
+   Sebelumnya diwarnai lewat gaya inline, yang DIBLOKIR CSP sehingga
+   angkanya tidak pernah berwarna. Diganti kelas.
+   ============================================================================ */
+.rs-portal-page .pr-nilai-mutasi {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.rs-portal-page .pr-nilai-mutasi.is-masuk { color: #067647; }
+.rs-portal-page .pr-nilai-mutasi.is-keluar { color: #b42318; }
+
+/* ============================================================================
+   53. KARTU TINGKATAN RESELLER
+   ============================================================================
+   Warna aksen per tingkatan (silver/gold/platinum) sebelumnya lewat gaya
+   inline yang diblokir CSP. Sekarang lewat kelas dari `visual.className`.
+   ============================================================================ */
+.rs-portal-page .tv-portal-tier-card {
+    border-top: 4px solid var(--pr-line-2);
+}
+
+.rs-portal-page .tv-portal-tier-card.is-tingkatanku {
+    box-shadow: 0 0 0 1px var(--pr-accent);
+}
+
+.rs-portal-page .tv-portal-tier-discount {
+    color: var(--pr-accent-strong);
+}
+
+/* Warna per tingkatan: kelasnya datang dari data, jadi didaftarkan di sini */
+.rs-portal-page .tv-portal-tier-card.is-silver { border-top-color: #94a3b8; }
+.rs-portal-page .tv-portal-tier-card.is-gold { border-top-color: #d97706; }
+.rs-portal-page .tv-portal-tier-card.is-platinum { border-top-color: #0891b2; }
+
+.rs-portal-page .tv-portal-tier-card.is-silver .tv-portal-tier-discount { color: #475569; }
+.rs-portal-page .tv-portal-tier-card.is-gold .tv-portal-tier-discount { color: #b45309; }
+.rs-portal-page .tv-portal-tier-card.is-platinum .tv-portal-tier-discount { color: #0e7490; }

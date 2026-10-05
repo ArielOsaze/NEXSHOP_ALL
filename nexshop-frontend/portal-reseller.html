@@ -25,22 +25,23 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-16">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-17">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261005-ui-16"></script>
-    <script defer src="/clean-url.js?v=20261005-ui-16"></script>
-    <script defer src="/cookie-consent.js?v=20261005-ui-16"></script>
-    <link rel="stylesheet" href="/style.css?v=20261005-ui-16">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-16">
+<script src="/theme-init.js?v=20261005-ui-17"></script>
+    <script defer src="/clean-url.js?v=20261005-ui-17"></script>
+    <script defer src="/cookie-consent.js?v=20261005-ui-17"></script>
+    <link rel="stylesheet" href="/style.css?v=20261005-ui-17">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-17">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-16">
-    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-16">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-16">
-<script src="/csp-display.js?v=20261005-ui-16"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-16"></script>
-<script defer src="/portal-reseller-ui.js?v=20261005-ui-16"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-17">
+    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-17">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-17">
+    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261005-ui-17">
+<script src="/csp-display.js?v=20261005-ui-17"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-17"></script>
+<script defer src="/portal-reseller-ui.js?v=20261005-ui-17"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -1050,7 +1051,7 @@
                             </thead>
                             <tbody id="tvMutationsTableBody">
                                 <tr>
-                                    <td colspan="5" data-csp-style="sd2b55713109ca5">Belum ada mutasi saldo tercatat.</td>
+                                    <td colspan="5" data-csp-style="sd2b55713109ca5" data-label="Waktu">Belum ada mutasi saldo tercatat.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1088,7 +1089,7 @@
                             </thead>
                             <tbody id="tvOrdersTableBody">
                                 <tr>
-                                    <td colspan="7" data-csp-style="sd2b55713109ca5">Memuat riwayat transaksi...</td>
+                                    <td colspan="7" data-csp-style="sd2b55713109ca5" data-label="Order ID">Memuat riwayat transaksi...</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1331,17 +1332,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261005-ui-16"></script>
-    <script src="/auth-security.js?v=20261005-ui-16"></script>
+    <script src="/portal-password-reset.js?v=20261005-ui-17"></script>
+    <script src="/auth-security.js?v=20261005-ui-17"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261005-ui-16"></script>
+    <script src="/face-verification.js?v=20261005-ui-17"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261005-ui-16"></script>
+    <script src="/ktp-camera.js?v=20261005-ui-17"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -2203,17 +2204,17 @@
                 const photo = getProductPhoto(p);
                 return `
                     <tr>
-                            <td><img src="${escapeHtml(photo)}" class="pr-avatar-kecil" data-table-product-image alt=""></td>
-                        <td><code class="pr-nilai-aksen">${p.kode_produk}</code></td>
-                        <td class="pr-nilai-terang">${p.nama}</td>
-                        <td><span class="tv-stat-nominal-pill">${p.operator || p.kategori}</span></td>
-                        <td class="pr-teks-coret">Rp ${(p.harga_normal || 0).toLocaleString("id-ID")}</td>
-                        <td class="pr-nilai-utama">Rp ${(p.harga_modal_reseller || 0).toLocaleString("id-ID")}</td>
-                        <td>${Number(p.diskon_persen)> 0
+                            <td data-label="Foto"><img src="${escapeHtml(photo)}" class="pr-avatar-kecil" data-table-product-image alt=""></td>
+                        <td data-label="Kode"><code class="pr-nilai-aksen">${p.kode_produk}</code></td>
+                        <td data-label="Produk" class="pr-nilai-terang">${p.nama}</td>
+                        <td data-label="Operator"><span class="tv-stat-nominal-pill">${p.operator || p.kategori}</span></td>
+                        <td data-label="Harga umum" class="pr-teks-coret">Rp ${(p.harga_normal || 0).toLocaleString("id-ID")}</td>
+                        <td data-label="Harga modal" class="pr-nilai-utama">Rp ${(p.harga_modal_reseller || 0).toLocaleString("id-ID")}</td>
+                        <td data-label="Diskon">${Number(p.diskon_persen)> 0
                             ? `<span class="tv-badge-status tv-badge-sukses">-${Number(p.diskon_persen)}%</span>`
                             : '<span class="tv-badge-status">Harga umum</span>'}</td>
-                        <td><span class="tv-badge-status tv-badge-sukses">Tersedia</span></td>
-                        <td>
+                        <td data-label="Status"><span class="tv-badge-status tv-badge-sukses">Tersedia</span></td>
+                        <td data-label="Aksi">
                             <button type="button" class="tv-btn-deposit-action tv-btn-buy" data-product-index="${index}" data-product-action="buy">
                                 Beli
                             </button>
@@ -3593,12 +3594,12 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
                     const requirement = t.eligibility?.requirement || fallbackRequirements[kode] || "Syarat ditentukan oleh admin berdasarkan riwayat transaksi.";
 
                     return `
-                <div class="tv-section-card tv-portal-tier-card ${visual.className}" style="border-top:4px solid ${warna};${ini ? "box-shadow:0 0 0 1px " + warna + ";" : ""}">
+                <div class="tv-section-card tv-portal-tier-card ${visual.className}${ini ? " is-tingkatanku" : ""}">
                     <div class="tv-portal-tier-heading">
                         <h4 class="tv-portal-tier-title">${escapeHtml(t.name || t.code || "-")}</h4>
                         ${ini ? '<span class="tv-badge-status tv-badge-sukses">Tingkatan kamu</span>' : ""}
                     </div>
-                    <div class="tv-portal-tier-discount" style="color:${warna};">Diskon ${diskon}%</div>
+                    <div class="tv-portal-tier-discount">Diskon ${diskon}%</div>
                     <p class="tv-portal-tier-description">
                         ${escapeHtml(t.description || "Potongan otomatis di seluruh katalog NexShop.")}
                     </p>
@@ -3908,13 +3909,13 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
 
             tbody.innerHTML = orders.map(o => `
                 <tr>
-                    <td><code class="pr-nilai-aksen">${escapeHtml(o.ref_id || o.id)}</code></td>
-                    <td class="pr-teks-bantu">${new Date(o.created_at).toLocaleString("id-ID")}</td>
-                    <td class="pr-nilai-terang">${escapeHtml(o.produk)}</td>
-                    <td class="pr-teks-utama">${escapeHtml(o.tujuan)}${o.server_id ? ` (${escapeHtml(o.server_id)})` : ''}</td>
-                    <td class="pr-nilai-utama">Rp ${(o.total || 0).toLocaleString("id-ID")}</td>
-                    <td><span class="tv-badge-status ${o.status === 'success' ? 'tv-badge-sukses' : (o.status === 'pending' ? 'tv-badge-pending' : 'tv-badge-gagal')}">${escapeHtml(o.status)}</span></td>
-                    <td><code class="pr-teks-bantu">${escapeHtml(o.sn || '-')}</code></td>
+                    <td data-label="Ref ID"><code class="pr-nilai-aksen">${escapeHtml(o.ref_id || o.id)}</code></td>
+                    <td data-label="Waktu" class="pr-teks-bantu">${new Date(o.created_at).toLocaleString("id-ID")}</td>
+                    <td data-label="Produk" class="pr-nilai-terang">${escapeHtml(o.produk)}</td>
+                    <td data-label="Tujuan" class="pr-teks-utama">${escapeHtml(o.tujuan)}${o.server_id ? ` (${escapeHtml(o.server_id)})` : ''}</td>
+                    <td data-label="Total" class="pr-nilai-utama">Rp ${(o.total || 0).toLocaleString("id-ID")}</td>
+                    <td data-label="Status"><span class="tv-badge-status ${o.status === 'success' ? 'tv-badge-sukses' : (o.status === 'pending' ? 'tv-badge-pending' : 'tv-badge-gagal')}">${escapeHtml(o.status)}</span></td>
+                    <td data-label="SN"><code class="pr-teks-bantu">${escapeHtml(o.sn || '-')}</code></td>
                 </tr>
             `).join("");
         }
@@ -4288,11 +4289,11 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
 
                 tbody.innerHTML = mutations.map(m => `
                     <tr>
-                        <td class="pr-teks-bantu">${new Date(m.created_at).toLocaleString("id-ID")}</td>
-                        <td><span class="tv-badge-status ${m.direction === 'IN' ? 'tv-badge-sukses' : 'tv-badge-gagal'}">${escapeHtml(m.type)}</span></td>
-                        <td style="font-weight:800;color:${m.direction === 'IN' ? '#067647' : '#b42318'};">${m.direction === 'IN' ? '+' : '-'} Rp ${Number(m.amount).toLocaleString("id-ID")}</td>
-                        <td class="pr-nilai-utama">Rp ${Number(m.balance_after).toLocaleString("id-ID")}</td>
-                        <td class="pr-teks-bantu">${escapeHtml(m.description || m.reference_id)}</td>
+                        <td data-label="Waktu" class="pr-teks-bantu">${new Date(m.created_at).toLocaleString("id-ID")}</td>
+                        <td data-label="Jenis"><span class="tv-badge-status ${m.direction === 'IN' ? 'tv-badge-sukses' : 'tv-badge-gagal'}">${escapeHtml(m.type)}</span></td>
+                        <td data-label="Nominal" class="pr-nilai-mutasi ${m.direction === 'IN' ? 'is-masuk' : 'is-keluar'}">${m.direction === 'IN' ? '+' : '-'} Rp ${Number(m.amount).toLocaleString("id-ID")}</td>
+                        <td data-label="Saldo" class="pr-nilai-utama">Rp ${Number(m.balance_after).toLocaleString("id-ID")}</td>
+                        <td data-label="Keterangan" class="pr-teks-bantu">${escapeHtml(m.description || m.reference_id)}</td>
                     </tr>
                 `).join("");
             } catch (e) {

@@ -1,0 +1,633 @@
+/* ============================================================================
+   PORTAL RESELLER — DUA DESAIN TERPISAH
+   ============================================================================
+
+   MENGAPA DIPISAH
+   ---------------
+   Sebelumnya satu tata letak dipakai untuk semua ukuran layar, dengan
+   beberapa media query tambalan. Hasilnya: di ponsel terlalu rapat dan
+   di desktop terlalu banyak ruang kosong. Keduanya tidak optimal.
+
+   Sekarang ada DUA tata letak yang dirancang terpisah:
+
+     MOBILE  (< 1024px)  — untuk ponsel & tablet
+       · Sidebar jadi laci yang bisa dibuka-tutup
+       · Topbar ringkas dengan tombol menu
+       · Kartu bertumpuk satu kolom, penuh lebar
+       · Aksi utama jadi bilah melekat di bawah (mudah dijangkau jempol)
+       · Tabel jadi daftar kartu (tidak perlu gulir ke samping)
+       · Sasaran sentuh minimal 44px
+
+     DESKTOP (>= 1024px) — untuk laptop & monitor
+       · Sidebar tetap terlihat, tidak bisa ditutup
+       · Topbar dengan judul + aksi sejajar
+       · Kartu dalam grid beberapa kolom
+       · Tabel penuh dengan kolom
+       · Lebar isi dibatasi supaya tidak melebar di monitor besar
+
+   ATURAN PENULISAN
+   ----------------
+   Setiap aturan WAJIB berada di dalam salah satu dari dua blok media di
+   bawah, kecuali token & dasar yang berlaku untuk keduanya. Jangan
+   menulis aturan tata letak di luar blok — itu yang membuat tambalan
+   menumpuk seperti sebelumnya.
+   ============================================================================ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DASAR — berlaku untuk kedua desain
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Sasaran sentuh: dipakai kedua desain supaya jari tetap nyaman */
+.rs-portal-page .tv-nav-link,
+.rs-portal-page .tv-cat-tab-btn,
+.rs-portal-page .tv-subvariant-btn,
+.rs-portal-page .tv-operator-pill,
+.rs-portal-page .tv-auth-primary,
+.rs-portal-page .tv-btn-deposit-action {
+    min-height: 44px;
+}
+
+/* Teks panjang: potong rapi di kedua desain */
+.rs-portal-page .tv-nav-link > span,
+.rs-portal-page .tv-user-name,
+.rs-portal-page .tv-widget-user-email,
+.rs-portal-page .tv-widget-user-name,
+.rs-portal-page .tv-page-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+/* Tabel: wadah gulir tidak boleh melebarkan halaman */
+.rs-portal-page .tv-table-card,
+.rs-portal-page .tv-table-card > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DESAIN MOBILE  ( < 1024px )
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+
+    /* ── Tata letak utama: satu kolom ── */
+    .rs-portal-page .tv-console-layout,
+    .rs-portal-page .tv-console-layout.pr-d-flex,
+    .rs-portal-page .tv-console-layout.pr-d-block {
+        display: block;
+    }
+
+    .rs-portal-page .tv-console-main {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* ── Sidebar: laci melayang ── */
+    .rs-portal-page .tv-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 60;
+        width: min(300px, 86vw);
+        height: 100vh;
+        height: 100dvh;
+        transform: translateX(-102%);
+        transition: transform 260ms var(--pr-ease);
+        box-shadow: none;
+        border-right: 1px solid var(--pr-line);
+        padding: 18px 14px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .rs-portal-page .tv-sidebar.open,
+    .rs-portal-page .tv-sidebar.is-open {
+        transform: translateX(0);
+        box-shadow: var(--pr-shadow-4);
+    }
+
+    /* Scrim: area gelap di luar laci untuk menutup */
+    .rs-portal-page .tv-sidebar-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 59;
+        display: none;
+        border: 0;
+        background: rgba(15, 23, 42, 0.48);
+        backdrop-filter: blur(2px);
+    }
+
+    .rs-portal-page .tv-sidebar-scrim.is-active { display: block; }
+
+    /* Tombol menu: selalu terlihat di mobile */
+    .rs-portal-page .tv-mobile-menu-button,
+    .rs-portal-page .tv-sidebar-toggle {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--pr-line);
+        border-radius: var(--pr-r-md);
+        background: var(--pr-surface);
+        color: var(--pr-ink);
+        flex-shrink: 0;
+    }
+
+    /* ── Topbar: ringkas, judul tidak terpotong ── */
+    .rs-portal-page .tv-portal-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        min-height: 64px;
+    }
+
+    /* Baris judul: mengecil dengan benar, tidak mendorong tombol keluar */
+    .rs-portal-page .tv-portal-title-row {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .rs-portal-page .tv-page-title {
+        font-size: 1.06rem;
+        line-height: 1.25;
+    }
+
+    .rs-portal-page .tv-page-subtitle {
+        font-size: 0.72rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .rs-portal-page .tv-portal-eyebrow { display: none; }
+
+    /* Aksi topbar: hanya ikon supaya tidak memakan lebar */
+    .rs-portal-page .tv-portal-topbar-actions {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .rs-portal-page .tv-topbar-status,
+    .rs-portal-page .tv-topbar-link {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        justify-content: center;
+        border-radius: var(--pr-r-md);
+    }
+
+    .rs-portal-page .tv-topbar-status span:not(.tv-topbar-status-dot),
+    .rs-portal-page .tv-topbar-link span {
+        display: none;
+    }
+
+    .rs-portal-page .tv-portal-breadcrumb { display: none; }
+
+    /* ── Isi: satu kolom, penuh lebar ── */
+    .rs-portal-page .tv-main-grid-row {
+        display: block;
+        padding: 14px;
+    }
+
+    .rs-portal-page .tv-main-grid-row > * + * {
+        margin-top: 14px;
+    }
+
+    /* ── Kartu: bertumpuk, tidak ada grid beberapa kolom ── */
+    .rs-portal-page .tv-top-widgets-grid,
+    .rs-portal-page .tv-transaksi-stats-row,
+    .rs-portal-page .tv-form-grid,
+    .rs-portal-page .tv-register-grid,
+    .rs-portal-page .tv-operator-grid-box,
+    .rs-portal-page .channel-grid {
+        display: block;
+    }
+
+    .rs-portal-page .tv-top-widgets-grid > * + *,
+    .rs-portal-page .tv-transaksi-stats-row > * + *,
+    .rs-portal-page .tv-form-grid > * + *,
+    .rs-portal-page .tv-register-grid > * + *,
+    .rs-portal-page .channel-grid > * + * {
+        margin-top: 10px;
+    }
+
+    .rs-portal-page .tv-register-grid .reg-span-2 { grid-column: auto; }
+
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    /* ── Statistik: 2 kolom supaya tidak terlalu panjang ── */
+    .rs-portal-page .tv-transaksi-stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rs-portal-page .tv-transaksi-stats-row > * + * { margin-top: 0; }
+
+    /* ── Tabel: jadi daftar kartu, tidak perlu gulir ke samping ── */
+    .rs-portal-page .tv-data-table thead { display: none; }
+
+    .rs-portal-page .tv-data-table,
+    .rs-portal-page .tv-data-table tbody,
+    .rs-portal-page .tv-data-table tr,
+    .rs-portal-page .tv-data-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .rs-portal-page .tv-data-table tr {
+        margin-bottom: 10px;
+        padding: 14px;
+        border: 1px solid var(--pr-line);
+        border-radius: var(--pr-r-md);
+        background: var(--pr-surface);
+    }
+
+    .rs-portal-page .tv-data-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        border: 0;
+        text-align: right;
+    }
+
+    /* Label kolom diambil dari data-label supaya konteks tetap ada */
+    .rs-portal-page .tv-data-table td::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        color: var(--pr-muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-align: left;
+    }
+
+    .rs-portal-page .tv-data-table td:not([data-label])::before { content: none; }
+
+    .rs-portal-page .tv-table-header-bar {
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .rs-portal-page .tv-search-input-wrap { width: 100%; min-width: 0; }
+
+    /* ── Grafik: lebih pendek di layar kecil ── */
+    .rs-portal-page .tv-chart-container {
+        min-height: 220px;
+        padding: 12px;
+    }
+
+    .rs-portal-page .tv-chart-controls-bar {
+        display: block;
+    }
+
+    .rs-portal-page .tv-chart-controls-bar > * + * { margin-top: 8px; }
+
+    /* ── Aksi utama: bilah melekat di bawah, mudah dijangkau jempol ── */
+    .rs-portal-page .reg-step2-actions,
+    .rs-portal-page .tv-purchase-footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 30;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin: 16px -14px -14px;
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--pr-line);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+    }
+
+    /* Tombol utama selalu di atas tombol sekunder saat bertumpuk */
+    .rs-portal-page .reg-step2-actions .tv-auth-primary { order: -1; }
+
+    /* ── Kartu auth: penuh lebar, tanpa bayangan besar ── */
+    .rs-portal-page .tv-auth-layout {
+        display: block;
+        padding: 16px 14px 96px;
+    }
+
+    .rs-portal-page .tv-auth-intro {
+        padding-top: 0;
+        margin-bottom: 24px;
+    }
+
+    .rs-portal-page .tv-auth-intro h1 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+    }
+
+    .rs-portal-page .tv-auth-intro > p { font-size: 0.88rem; }
+
+    .rs-portal-page .tv-auth-trust-list {
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .rs-portal-page .tv-guest-auth-wrap {
+        padding: 18px 14px;
+        border-radius: var(--pr-r-lg);
+        box-shadow: var(--pr-shadow-2);
+    }
+
+    .rs-portal-page .tv-auth-tabs { margin-bottom: 16px; }
+
+    /* ── Langkah pendaftaran: bertumpuk, bukan dua kolom ── */
+    .rs-portal-page .reg-steps {
+        display: block;
+        margin-bottom: 16px;
+    }
+
+    .rs-portal-page .reg-steps > * + * { margin-top: 8px; }
+
+    /* ── Kamera: penuh lebar supaya wajah jelas ── */
+    .rs-portal-page .pr-wajah-panggung,
+    .rs-portal-page .pr-ktp-panggung,
+    .rs-portal-page .face-video-wrap,
+    .rs-portal-page .ktp-cam-wrap {
+        max-width: 100%;
+    }
+
+    /* ── Sakelar password: sembunyikan label, sakelar cukup ── */
+    .rs-portal-page .pr-switch__teks { display: none; }
+
+    /* ── Dialog: dari bawah seperti lembar ── */
+    .rs-portal-page .tv-purchase-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .rs-portal-page .tv-purchase-dialog {
+        width: 100%;
+        max-height: 92vh;
+        border-radius: var(--pr-r-xl) var(--pr-r-xl) 0 0;
+        padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    /* ── Tombol bantuan: jangan menutupi aksi utama ── */
+    .rs-portal-page .tv-fab-help {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .rs-portal-page .tv-fab-help span { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DESAIN DESKTOP  ( >= 1024px )
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 1024px) {
+
+    /* ── Tata letak utama: sidebar tetap + konten ── */
+    .rs-portal-page .tv-console-layout,
+    .rs-portal-page .tv-console-layout.pr-d-flex,
+    .rs-portal-page .tv-console-layout.pr-d-block {
+        display: grid;
+        grid-template-columns: 264px minmax(0, 1fr);
+        min-height: 100vh;
+    }
+
+    /* ── Sidebar: tetap terlihat, tidak bisa ditutup ── */
+    .rs-portal-page .tv-sidebar {
+        position: sticky;
+        top: 0;
+        left: auto;
+        transform: none;
+        width: 264px;
+        height: 100vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 22px 16px;
+        border-right: 1px solid var(--pr-line);
+        box-shadow: none;
+    }
+
+    /* Di desktop, laci & scrim tidak berlaku */
+    .rs-portal-page .tv-sidebar-scrim { display: none; }
+    .rs-portal-page .tv-mobile-menu-button { display: none; }
+    .rs-portal-page .tv-sidebar-toggle { display: none; }
+
+    /* ── Topbar: judul kiri, aksi kanan ── */
+    .rs-portal-page .tv-portal-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 24px;
+        min-height: 68px;
+    }
+
+    .rs-portal-page .tv-portal-title-row {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .rs-portal-page .tv-portal-topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .rs-portal-page .tv-topbar-status,
+    .rs-portal-page .tv-topbar-link {
+        width: auto;
+        height: auto;
+        padding: 8px 14px;
+    }
+
+    /* ── Isi: dibatasi supaya tidak melebar di monitor besar ── */
+    .rs-portal-page .tv-main-grid-row {
+        display: grid;
+        gap: 24px;
+        padding: 24px;
+        align-content: start;
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* ── Kartu: grid beberapa kolom ── */
+    .rs-portal-page .tv-top-widgets-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    .rs-portal-page .tv-transaksi-stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+    }
+
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget {
+        min-height: 168px;
+        padding: 22px;
+    }
+
+    /* ── Tabel: penuh dengan kolom ── */
+    .rs-portal-page .tv-data-table {
+        display: table;
+        width: 100%;
+    }
+
+    .rs-portal-page .tv-table-header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .rs-portal-page .tv-search-input-wrap {
+        min-width: 260px;
+        max-width: 380px;
+        flex: 1;
+    }
+
+    /* ── Grafik: lebih tinggi, ada ruang ── */
+    .rs-portal-page .tv-chart-container {
+        min-height: 320px;
+        padding: 20px;
+    }
+
+    /* ── Aksi: sejajar mendatar, bukan melekat ── */
+    .rs-portal-page .reg-step2-actions,
+    .rs-portal-page .tv-purchase-footer {
+        position: static;
+        display: flex;
+        gap: 10px;
+        margin: 24px 0 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        backdrop-filter: none;
+    }
+
+    /* ── Kartu auth: dua kolom, kartu form di kanan ── */
+    .rs-portal-page .tv-auth-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: clamp(28px, 4vw, 60px);
+        align-items: start;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: clamp(32px, 5vw, 72px) 40px 80px;
+    }
+
+    .rs-portal-page .tv-auth-intro { padding-top: 10px; }
+
+    .rs-portal-page .tv-auth-intro h1 {
+        font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+        line-height: 1.14;
+    }
+
+    .rs-portal-page .tv-guest-auth-wrap {
+        padding: 32px;
+        border-radius: var(--pr-r-xl);
+        box-shadow: var(--pr-shadow-3);
+    }
+
+    /* ── Langkah pendaftaran: dua kolom ── */
+    .rs-portal-page .reg-steps {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+
+    /* ── Dialog: di tengah layar ── */
+    .rs-portal-page .tv-purchase-overlay {
+        align-items: center;
+        padding: 16px;
+    }
+
+    .rs-portal-page .tv-purchase-dialog {
+        width: min(480px, 100%);
+        max-height: 90vh;
+        border-radius: var(--pr-r-xl);
+        padding: 24px;
+    }
+
+    /* ── Tombol bantuan: dengan teks ── */
+    .rs-portal-page .tv-fab-help {
+        right: 22px;
+        bottom: 22px;
+        width: auto;
+        height: auto;
+        padding: 12px 18px;
+        border-radius: var(--pr-r-pill);
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TABLET  ( 640px – 1023px )
+   ══════════════════════════════════════════════════════════════════════════
+   Di antara ponsel dan desktop, ada satu keadaan yang perlu perlakuan
+   sendiri: cukup lebar untuk dua kolom kartu, tapi belum cukup untuk
+   sidebar tetap.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+
+    .rs-portal-page .tv-top-widgets-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .rs-portal-page .tv-top-widgets-grid > * + * { margin-top: 0; }
+
+    /* Kartu ketiga melebar penuh supaya tidak menggantung sendirian */
+    .rs-portal-page .tv-top-widgets-grid > :last-child:nth-child(odd) {
+        grid-column: span 2;
+    }
+
+    .rs-portal-page .tv-transaksi-stats-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .rs-portal-page .tv-form-grid,
+    .rs-portal-page .tv-register-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .rs-portal-page .tv-form-grid > * + *,
+    .rs-portal-page .tv-register-grid > * + * { margin-top: 0; }
+
+    .rs-portal-page .reg-step2-actions {
+        grid-template-columns: auto 1fr;
+    }
+}
