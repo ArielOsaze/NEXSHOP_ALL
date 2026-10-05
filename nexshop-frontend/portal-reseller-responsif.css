@@ -1520,3 +1520,24 @@
     font-size: 0.84rem;
     line-height: 1.55;
 }
+
+/* ============================================================================
+   72. #sectionAuth PUNYA PADDING SENDIRI — ITU SISA RUANGNYA
+   ============================================================================
+   Kartu sudah dibuat rata penuh, tapi tetap menyisakan 20px di kiri dan
+   kanan. Ternyata #sectionAuth sendiri ber-padding `32px 20px`, jadi isinya
+   hanya selebar 380-40 = 340px. Padding itu harus dihapus di ponsel;
+   jarak tepi diatur oleh padding kartunya sendiri.
+   ============================================================================ */
+@media (max-width: 1023.98px) {
+    .rs-portal-page #sectionAuth,
+    .rs-portal-page #sectionAuth.pr-tampil {
+        padding: 0;
+        max-width: 100%;
+    }
+
+    /* Jarak atas tetap ada supaya judul tidak menempel tepi layar */
+    .rs-portal-page .tv-auth-intro {
+        padding-top: 22px;
+    }
+}
