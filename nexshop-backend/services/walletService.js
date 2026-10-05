@@ -391,7 +391,32 @@ async function fallbackMutateWallet({
 
         // users.balance cuma cermin buat tampilan cepat; sumber kebenarannya
         // tetap tabel wallets. Ditulis setelah ledger aman.
-        await supabase.from("users").update({ balance: balanceAfter }).eq("id", userId);
+        //
+        // PENTING: kegagalan di sini TIDAK BOLEH membatalkan transaksi.
+        // Kolom ini opsional — kalau belum ada (mis. migrasi belum jalan),
+        // ledger sudah tercatat dengan benar dan uang sudah berpindah.
+        // Melempar error di sini membuat pemanggil mengira transaksinya
+        // gagal padahal berhasil, lalu mencoba ulang dan membingungkan
+        // reseller. Karena itu kegagalannya hanya dicatat sebagai
+        // peringatan.
+        try {
+            const { error: cerminErr } = await supabase
+                .from("users")
+                .update({ balance: balanceAfter })
+                .eq("id", userId);
+            if (cerminErr) {
+                console.warn(
+                    `[walletService] Gagal menyinkronkan cermin users.balance (user ${userId}):`,
+                    cerminErr.message,
+                    "— saldo di tabel wallets TETAP benar, ini hanya kolom tampilan."
+                );
+            }
+        } catch (cerminErr) {
+            console.warn(
+                `[walletService] Cermin users.balance tidak bisa ditulis (user ${userId}):`,
+                cerminErr.message
+            );
+        }
 
         return {
             success: true,
