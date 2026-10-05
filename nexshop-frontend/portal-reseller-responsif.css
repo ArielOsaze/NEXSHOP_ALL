@@ -2475,3 +2475,70 @@
         min-width: 0;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   87. SEMUA GRID 2+ KOLOM YANG MENJEPIT KONTEN DI PONSEL
+   ══════════════════════════════════════════════════════════════════════════
+
+   Diukur ulang: 4 grid di konsol punya kolom < 240px pada layar 390px.
+
+   1. .tv-transaksi-stats-row          158+158   (2 kolom)
+   2. s5d40a7605a1b80 (metode deposit) 113+113+113
+   3. s8f0eccf5687f63 (.tv-pending-banner) 32+312   <- ikon 32px + teks 312px, INI BENAR
+   4. s56aff50eaf4b65 (api/deposit)    195+163   <- perbaikan bagian 86 hanya di view-deposit
+
+   MASALAH #4: perbaikan bagian 86 dibatasi `#view-deposit`, tapi grid yang sama
+   dipakai juga di `#view-api` — di sana kolomnya masih 195+163 dan menjepit
+   tombol "Buka Dokumentasi REST API Lengkap" sampai membungkus 4 baris (90px).
+
+   PELAJARAN: jangan batasi perbaikan tata letak ke SATU tampilan kalau
+   gridnya dipakai di beberapa tampilan. Perbaiki di tingkat KOMPONEN.
+
+   MASALAH #1: kartu statistik transaksi 158px per kolom — angka "Rp 0" dan
+   label "Hari ini, 5 Oktober" harus muat. Perlu diperiksa apakah cukup.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+
+    /* ── #4 (generalisir bagian 86): grid 2 kolom lebar tetap di SEMUA
+       tampilan konsol, bukan hanya view-deposit. Grid ini membagi layar
+       jadi 2 kolom yang tidak masuk akal di ponsel. ── */
+    .rs-portal-page .tv-console-view [data-csp-style="s56aff50eaf4b65"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    /* ── Grid metode pembayaran di SEMUA tampilan, bukan hanya view-deposit ── */
+    .rs-portal-page .tv-console-view [data-csp-style="s5d40a7605a1b80"] {
+        grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .rs-portal-page .tv-console-view [data-csp-style="s5d40a7605a1b80"] > * {
+        white-space: nowrap;
+        min-width: 0;
+    }
+
+    /* ── #1: kartu statistik transaksi — 158px per kolom.
+       Angka & label harus muat tanpa membungkus aneh. Kalau tidak muat,
+       jadikan 1 kolom. Kita beri ruang: minmax(0,1fr) supaya boleh mengecil,
+       dan pastikan teksnya tidak membungkus per kata. ── */
+    .rs-portal-page .tv-transaksi-stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .rs-portal-page .tv-transaksi-stats-row > * {
+        min-width: 0;
+        padding: 12px 10px;
+    }
+
+    /* Angka statistik: jangan membungkus, boleh mengecil */
+    .rs-portal-page .tv-transaksi-stats-row .tv-stat-value,
+    .rs-portal-page .tv-transaksi-stats-row [class*="stat-value"],
+    .rs-portal-page .tv-transaksi-stats-row strong {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ── #3 .tv-pending-banner: 32px ikon + 312px teks. Ini SUDAH BENAR —
+       ikon memang kecil dan teksnya mengisi sisa. Tidak diubah. ── */
+}
