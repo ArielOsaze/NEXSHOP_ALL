@@ -1960,7 +1960,29 @@
 
    Tinggi tambahannya dikompensasi dengan memadatkan kartu saldo dan
    kartu profil (lihat di bawah), supaya isi utama tetap terlihat. */
+/* Kartu keamanan berdampingan dengan kartu saldo. Sebelumnya ia dilebarkan
+   penuh karena teksnya terjepit — tapi penyebabnya adalah padding item
+   15px 17px, bukan lebar kolomnya. Setelah padding dirapatkan (6px 0),
+   teksnya dapat ruang yang cukup di kolom 186px. Berdampingan menghemat
+   ~120px tinggi. Diverifikasi: teks status tetap satu baris. */
 @media (max-width: 1023.98px) {
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
+        grid-column: auto;
+    }
+
+    /* Kartu saldo: rapatkan supaya tidak lebih tinggi dari pasangannya */
+    .rs-portal-page .tv-widget-balance-wrap {
+        gap: 6px;
+    }
+
+    .rs-portal-page .tv-widget-balance-amount {
+        font-size: 1.35rem;
+        line-height: 1.1;
+    }
+}
+
+/* Di bawah 360px, kolomnya terlalu sempit — lebar penuh lagi */
+@media (max-width: 359.98px) {
     .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
         grid-column: 1 / -1;
     }
