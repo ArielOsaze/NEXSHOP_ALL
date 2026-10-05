@@ -523,10 +523,14 @@
 .tv-nav-secondary-group {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    padding-left: 10px;
-    margin-top: 3px;
-    border-left: 2px solid var(--pr-line);
+    gap: 6px;
+    /* Tanpa padding kiri dan garis kiri: sub-menu sudah punya garis
+       pemisah di ATAS (lihat aturan .tv-sidebar-menu > .tv-nav-secondary-group).
+       Lekukan ganda hanya mempersempit label sampai membungkus dua baris,
+       sehingga tingginya 68px sementara menu lain 44px. */
+    padding-left: 0;
+    margin-top: 6px;
+    border-left: 0;
 }
 
 .tv-nav-secondary-group.hidden { display: none; }
@@ -3811,4 +3815,22 @@ body.pr-kunci-gulir {
 
 .rs-portal-page .tv-sidebar-menu {
     margin-bottom: 4px;
+}
+
+/* ============================================================================
+   46. LABEL MENU SIDEBAR: SATU BARIS
+   ============================================================================
+   Diukur: "Integrasi API" dan "Tingkatan Reseller" setinggi 68px karena
+   teksnya membungkus dua baris, sementara menu lain 44px. Label dibuat
+   satu baris dengan elipsis supaya semua item seragam tingginya.
+   ============================================================================ */
+.rs-portal-page .tv-nav-link > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.rs-portal-page .tv-nav-link {
+    flex-wrap: nowrap;
 }
