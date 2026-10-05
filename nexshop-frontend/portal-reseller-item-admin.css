@@ -58,13 +58,16 @@
     color: inherit !important;
 }
 
+/* Padding SERAGAM di semua baris -- jangan hilangkan padding atas baris
+   pertama atau padding bawah baris terakhir, karena itu membuat tinggi
+   baris jadi 30px & 29px sementara yang lain 39px (tidak seragam).
+   Terukur sebelumnya: 30, 39, 39, 29 px. */
 .rs-portal-page #tvSecurityList .tv-security-link-item:last-child {
     border-bottom: 0 !important;
-    padding-bottom: 0 !important;
 }
 
 .rs-portal-page #tvSecurityList .tv-security-link-item:first-child {
-    padding-top: 0 !important;
+    padding-top: 9px !important;
 }
 
 /* Ikon: kecil, tidak menekan teks */
