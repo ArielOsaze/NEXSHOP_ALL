@@ -2803,7 +2803,7 @@ html[data-theme="dark"] body.rs-portal-page .portal-deposit-va-number {
 }
 .face-status { text-align: center; font-size: 0.88rem; color: var(--tv-text, #e2e8f0); margin: 0 0 0.6rem; min-height: 1.3em; }
 .face-progress { height: 5px; background: rgba(255, 255, 255, 0.12); border-radius: 100px; overflow: hidden; margin: 0 auto 0.85rem; max-width: 380px; }
-.face-progress > span { display: block; height: 100%; width: 0; background: var(--tv-accent-indigo, #6366f1); transition: width 0.25s ease; }
+.face-progress > span { display: block; height: 100%; width: 0; background: var(--tv-accent-cyan, #22d3ee); transition: width 0.25s ease; }
 .face-btn-cancel {
     display: block; margin: 0 auto;
     background: transparent; border: 1px solid rgba(255, 255, 255, 0.22);

@@ -1,48 +1,78 @@
 /* ===========================================================
-   PENYEMPURNAAN VISUAL — menghilangkan kesan templat generik
+   FORM PENDAFTARAN RESELLER — SATU PALET: CYAN NEXSHOP
    ===========================================================
-   Keluhan: "AI slop, ikon generik, font biasa, warna tidak berubah".
-   Yang dikerjakan di sini bukan sekadar ganti warna, tapi memperbaiki
-   hal-hal yang membuat tampilan terasa buatan mesin:
+   KENAPA DITULIS ULANG
+   --------------------
+   Sebelumnya halaman ini memakai DUA palet yang bertabrakan: cyan/biru
+   lama lalu ditimpa ungu-indigo yang ditambahkan belakangan. Hasilnya
+   terlihat tidak nyambung — sebagian elemen cyan, sebagian ungu, tanpa
+   alasan yang bisa dibaca pengguna.
 
-   1. Ikon generik FontAwesome diganti ikon SVG buatan sendiri yang
-      menggambarkan konsepnya, bukan ikon stok.
-   2. Palet cyan "startup" yang klise diganti aksen indigo-violet yang
-      lebih khas, sementara hijau tetap untuk status berhasil.
-   3. Kartu cara jual diberi kedalaman nyata: gradasi halus, sorotan
-      tepi, dan bayangan berlapis — bukan kotak datar.
-   4. Label memakai huruf kapital kecil dengan jarak antar huruf, pola
-      yang lazim di produk keuangan serius.
-   5. Detail: garis aksen pada kelompok, penanda langkah bergaya pil,
-      dan kekuatan password beruas.
+   Palet di sini diambil dari warna yang MEMANG SUDAH menjadi identitas
+   NexShop di seluruh situs (dihitung dari style.css, marketplace-theme.css,
+   dan portal-reseller.css):
+
+     #38bdf8  42x   aksen utama  (paling sering dipakai)
+     #0891b2  25x   cyan gelap
+     #22d3ee  23x   cyan terang
+     #00c2e8  12x   cyan merek
+     #0ea5e9  11x   cyan langit
+
+   ATURAN SATU WARNA
+   -----------------
+   Semua yang bisa DITEKAN atau DIPILIH memakai cyan yang sama:
+   tombol, kartu terpilih, penanda langkah aktif, ikon, garis fokus,
+   kotak catatan. Tidak ada aksen kedua.
+
+   Warna lain HANYA dipakai untuk status — dan itu bukan pilihan gaya,
+   melainkan makna yang harus bisa dibaca cepat:
+
+     hijau  #34d399   berhasil / cocok / selesai
+     kuning #fbbf24   perlu perhatian / syarat wajib
+     merah  #f87171   salah / gagal
+
+   Jadi kalau ada kuning atau merah di layar, itu SELALU berarti ada yang
+   perlu ditindaklanjuti — bukan sekadar hiasan.
    =========================================================== */
 
 .rs-portal-page #formResellerRegister {
-    --aksen: #7c6cf5;          /* indigo-violet — lebih khas dari cyan */
-    --aksen-terang: #a99cff;
-    --aksen-redup: rgba(124, 108, 245, 0.14);
+    /* ── Aksen tunggal: cyan NexShop ── */
+    --aksen: #22d3ee;
+    --aksen-terang: #67e8f9;
+    --aksen-gelap: #0891b2;
+    --aksen-redup: rgba(34, 211, 238, 0.14);
+    --aksen-garis: rgba(34, 211, 238, 0.45);
+    --aksen-tinta: #04141c;   /* teks di atas cyan: harus gelap, bukan putih */
+
+    /* ── Status: warna ini punya arti ── */
     --berhasil: #34d399;
     --peringatan: #fbbf24;
     --bahaya: #f87171;
-    --permukaan: rgba(17, 24, 39, 0.62);
-    --garis: rgba(148, 163, 184, 0.16);
-    --garis-kuat: rgba(148, 163, 184, 0.3);
-    --teks: #e9edf5;
-    --teks-redup: #94a3b8;
+
+    /* ── Permukaan ── */
+    --permukaan: rgba(13, 21, 38, 0.66);
+    --permukaan-dalam: rgba(9, 15, 28, 0.74);
+    --garis: rgba(148, 163, 184, 0.15);
+    --garis-kuat: rgba(148, 163, 184, 0.26);
+
+    /* ── Teks ── */
+    --teks: #e8eefc;
+    --teks-redup: #93a2b8;
+    --teks-samar: #7d8ba3;
 }
 
-/* ── Label: huruf kapital kecil + jarak huruf ──
-   Membaca lebih tenang dan terasa seperti produk keuangan serius,
-   bukan formulir templat. */
+/* ===========================================================
+   LABEL
+   =========================================================== */
 .rs-portal-page #formResellerRegister .form-label {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.705rem;
+    font-size: 0.71rem;
     font-weight: 600;
     letter-spacing: 0.055em;
     text-transform: uppercase;
-    color: #b9c4d6;
+    color: #b6c2d4;
     margin-bottom: 8px;
 }
 
@@ -57,23 +87,33 @@
     letter-spacing: 0;
     font-size: 0.62rem;
     font-weight: 500;
-    color: #7c8aa0;
+    color: var(--teks-samar);
     padding: 2px 7px;
     border: 1px solid var(--garis);
     border-radius: 100px;
 }
 
-/* ── Kelompok: garis aksen di tepi kiri ── */
+.rs-portal-page #formResellerRegister .reg-hint {
+    font-size: 0.73rem;
+    color: var(--teks-samar);
+}
+.rs-portal-page #formResellerRegister .reg-hint.is-ok { color: var(--berhasil); }
+.rs-portal-page #formResellerRegister .reg-hint.is-salah { color: var(--bahaya); }
+
+/* ===========================================================
+   KELOMPOK
+   =========================================================== */
 .rs-portal-page #formResellerRegister .reg-group {
     position: relative;
     border: 1px solid var(--garis);
     border-radius: 14px;
     background:
-        linear-gradient(180deg, rgba(124, 108, 245, 0.045), rgba(124, 108, 245, 0) 42%),
+        linear-gradient(180deg, rgba(34, 211, 238, 0.04), rgba(34, 211, 238, 0) 40%),
         var(--permukaan);
     padding: 18px 18px 20px 20px;
 }
 
+/* Garis aksen kiri: cyan, sama seperti semua elemen terpilih lain. */
 .rs-portal-page #formResellerRegister .reg-group::before {
     content: "";
     position: absolute;
@@ -82,8 +122,8 @@
     bottom: 16px;
     width: 2px;
     border-radius: 0 2px 2px 0;
-    background: linear-gradient(180deg, var(--aksen), rgba(124, 108, 245, 0));
-    opacity: 0.75;
+    background: linear-gradient(180deg, var(--aksen), rgba(34, 211, 238, 0));
+    opacity: 0.7;
 }
 
 .rs-portal-page #formResellerRegister .reg-group-title {
@@ -91,7 +131,7 @@
     font-size: 0.92rem;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: #f1f5fb;
+    color: #f1f6fd;
     margin-bottom: 4px;
 }
 
@@ -101,90 +141,135 @@
     font-weight: 400;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--teks-redup);
+    color: #9dabc0;
     margin-top: 3px;
 }
 
-/* ── Input: kedalaman nyata, bukan kotak datar ── */
+/* Syarat wajib: kuning, karena ini PERINGATAN — bukan aksen. */
+.rs-portal-page #formResellerRegister .reg-group-hint.is-wajib {
+    color: var(--peringatan);
+    font-weight: 600;
+}
+
+/* ===========================================================
+   INPUT
+   =========================================================== */
 .rs-portal-page #formResellerRegister input,
 .rs-portal-page #formResellerRegister select,
 .rs-portal-page #formResellerRegister textarea {
-    background:
-        linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.78)) !important;
+    background: linear-gradient(180deg, var(--permukaan-dalam), rgba(9, 15, 28, 0.86)) !important;
     border: 1px solid var(--garis-kuat) !important;
     color: var(--teks) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.035),
-        0 1px 2px rgba(0, 0, 0, 0.22) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        0 1px 2px rgba(0, 0, 0, 0.2) !important;
     transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.rs-portal-page #formResellerRegister input::placeholder,
+.rs-portal-page #formResellerRegister textarea::placeholder {
+    color: var(--teks-samar) !important;
 }
 
 .rs-portal-page #formResellerRegister input:hover,
 .rs-portal-page #formResellerRegister select:hover,
 .rs-portal-page #formResellerRegister textarea:hover {
-    border-color: rgba(148, 163, 184, 0.42) !important;
+    border-color: rgba(148, 163, 184, 0.38) !important;
 }
 
+/* Fokus: cyan, sama dengan aksen. */
 .rs-portal-page #formResellerRegister input:focus,
 .rs-portal-page #formResellerRegister select:focus,
 .rs-portal-page #formResellerRegister textarea:focus {
     border-color: var(--aksen) !important;
     box-shadow:
         0 0 0 3px var(--aksen-redup),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
 }
 
-/* ── Kartu cara jual: gradasi + sorotan tepi ── */
+/* Dropdown: panah sendiri supaya setara dengan ikon kartu di bawahnya. */
+.rs-portal-page #formResellerRegister select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image:
+        linear-gradient(180deg, var(--permukaan-dalam), rgba(9, 15, 28, 0.86)),
+        url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2367e8f9' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-position: 0 0, right 13px center !important;
+    background-size: 100% 100%, 15px 15px !important;
+    padding-right: 38px !important;
+}
+
+.rs-portal-page #formResellerRegister select option {
+    background: #0b1424;
+    color: var(--teks);
+}
+
+/* ===========================================================
+   KARTU CARA JUAL
+   =========================================================== */
 .rs-portal-page #formResellerRegister .channel-grid { gap: 11px; }
 
 .rs-portal-page #formResellerRegister .channel-card {
     position: relative;
     overflow: hidden;
+    align-items: flex-start;
     border: 1px solid var(--garis-kuat);
     border-radius: 13px;
     background:
-        linear-gradient(160deg, rgba(148, 163, 184, 0.085), rgba(148, 163, 184, 0.025) 55%),
-        rgba(15, 23, 42, 0.5);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        linear-gradient(160deg, rgba(148, 163, 184, 0.075), rgba(148, 163, 184, 0.02) 55%),
+        rgba(11, 20, 36, 0.5);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
     padding: 14px 15px;
     transition: border-color 160ms ease, background 160ms ease, transform 130ms ease, box-shadow 160ms ease;
 }
 
-/* Sorotan tepi atas — memberi kesan permukaan yang menangkap cahaya. */
+/* Sorotan tepi atas: memberi kesan permukaan yang menangkap cahaya. */
 .rs-portal-page #formResellerRegister .channel-card::before {
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
 }
 
 .rs-portal-page #formResellerRegister .channel-card:hover {
-    border-color: rgba(124, 108, 245, 0.55);
+    border-color: var(--aksen-garis);
     background:
-        linear-gradient(160deg, rgba(124, 108, 245, 0.13), rgba(124, 108, 245, 0.03) 55%),
-        rgba(15, 23, 42, 0.5);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+        linear-gradient(160deg, rgba(34, 211, 238, 0.1), rgba(34, 211, 238, 0.02) 55%),
+        rgba(11, 20, 36, 0.5);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
 }
 
 .rs-portal-page #formResellerRegister .channel-card:active { transform: translateY(1px) scale(0.99); }
 
+.rs-portal-page #formResellerRegister .channel-card:focus-visible {
+    outline: none;
+    border-color: var(--aksen);
+    box-shadow: 0 0 0 3px var(--aksen-redup);
+}
+
 .rs-portal-page #formResellerRegister .channel-card.is-aktif {
     border-color: var(--aksen);
     background:
-        linear-gradient(160deg, rgba(124, 108, 245, 0.26), rgba(124, 108, 245, 0.07) 60%),
-        rgba(15, 23, 42, 0.5);
+        linear-gradient(160deg, rgba(34, 211, 238, 0.2), rgba(34, 211, 238, 0.05) 60%),
+        rgba(11, 20, 36, 0.5);
     box-shadow:
         0 0 0 3px var(--aksen-redup),
-        0 6px 20px rgba(76, 60, 190, 0.22);
+        0 6px 18px rgba(8, 145, 178, 0.2);
+}
+
+.rs-portal-page #formResellerRegister .channel-card.is-salah {
+    border-color: rgba(248, 113, 113, 0.7);
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
 }
 
 .rs-portal-page #formResellerRegister .channel-ikon {
     width: 38px;
     height: 38px;
     border-radius: 11px;
-    background: linear-gradient(150deg, rgba(124, 108, 245, 0.22), rgba(124, 108, 245, 0.07));
-    border: 1px solid rgba(124, 108, 245, 0.22);
+    background: linear-gradient(150deg, rgba(34, 211, 238, 0.18), rgba(34, 211, 238, 0.05));
+    border: 1px solid rgba(34, 211, 238, 0.2);
     color: var(--aksen-terang);
     display: inline-flex;
     align-items: center;
@@ -203,15 +288,24 @@
 }
 
 .rs-portal-page #formResellerRegister .channel-card.is-aktif .channel-ikon {
-    background: linear-gradient(150deg, rgba(124, 108, 245, 0.42), rgba(124, 108, 245, 0.16));
-    border-color: rgba(169, 156, 255, 0.42);
+    background: linear-gradient(150deg, rgba(34, 211, 238, 0.38), rgba(34, 211, 238, 0.14));
+    border-color: rgba(103, 232, 249, 0.4);
     color: #ffffff;
+}
+
+.rs-portal-page #formResellerRegister .channel-teks {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding-top: 1px;
+    padding-right: 20px;
 }
 
 .rs-portal-page #formResellerRegister .channel-teks strong {
     font-size: 0.815rem;
     font-weight: 600;
-    color: #eef2f9;
+    color: #eef4fb;
     letter-spacing: -0.005em;
 }
 
@@ -221,54 +315,83 @@
     line-height: 1.4;
 }
 
+/* Tanda centang pada kartu terpilih. */
 .rs-portal-page #formResellerRegister .channel-cek {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
     background: var(--aksen);
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(76, 60, 190, 0.45);
+    color: var(--aksen-tinta);
+    font-size: 0.6rem;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 170ms ease, transform 170ms ease;
+    box-shadow: 0 2px 8px rgba(8, 145, 178, 0.45);
 }
 
-/* ── Penanda langkah: pil ── */
+.rs-portal-page #formResellerRegister .channel-card.is-aktif .channel-cek {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ===========================================================
+   PENANDA LANGKAH
+   =========================================================== */
 .rs-portal-page #formResellerRegister .reg-steps { gap: 10px; margin-bottom: 22px; }
 
 .rs-portal-page #formResellerRegister .reg-step {
     position: relative;
     border: 1px solid var(--garis);
     border-radius: 11px;
-    background: rgba(15, 23, 42, 0.42);
+    background: rgba(11, 20, 36, 0.44);
     color: #8d9bb0;
     padding: 10px 13px;
     font-size: 0.755rem;
     font-weight: 600;
     letter-spacing: 0.005em;
+    transition: border-color 200ms ease, background 200ms ease, color 200ms ease;
 }
 
 .rs-portal-page #formResellerRegister .reg-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 21px;
     height: 21px;
     border-radius: 7px;
-    background: rgba(148, 163, 184, 0.14);
+    background: rgba(148, 163, 184, 0.13);
     color: #a9b6c8;
     font-size: 0.7rem;
     font-weight: 700;
+    flex-shrink: 0;
+    transition: background 200ms ease, color 200ms ease;
 }
 
+/* Langkah aktif: cyan — sama dengan semua yang bisa dipilih. */
 .rs-portal-page #formResellerRegister .reg-step.is-active {
-    border-color: rgba(124, 108, 245, 0.6);
-    background: linear-gradient(150deg, rgba(124, 108, 245, 0.2), rgba(124, 108, 245, 0.05));
-    color: #f1f5fb;
-    box-shadow: 0 3px 12px rgba(76, 60, 190, 0.2);
+    border-color: var(--aksen-garis);
+    background: linear-gradient(150deg, rgba(34, 211, 238, 0.16), rgba(34, 211, 238, 0.04));
+    color: #f1f6fd;
+    box-shadow: 0 3px 12px rgba(8, 145, 178, 0.18);
 }
 
 .rs-portal-page #formResellerRegister .reg-step.is-active .reg-step-num {
     background: var(--aksen);
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(76, 60, 190, 0.45);
+    color: var(--aksen-tinta);
+    box-shadow: 0 2px 8px rgba(8, 145, 178, 0.45);
 }
 
+/* Langkah selesai: hijau, karena ini status BERHASIL. */
 .rs-portal-page #formResellerRegister .reg-step.is-done {
-    border-color: rgba(52, 211, 153, 0.42);
+    border-color: rgba(52, 211, 153, 0.4);
     color: #6ee7b7;
-    background: rgba(52, 211, 153, 0.07);
+    background: rgba(52, 211, 153, 0.06);
 }
 
 .rs-portal-page #formResellerRegister .reg-step.is-done .reg-step-num {
@@ -276,14 +399,53 @@
     color: #6ee7b7;
 }
 
-/* ── Kekuatan password: beruas, bukan satu garis datar ── */
+/* ===========================================================
+   PASSWORD
+   =========================================================== */
+.rs-portal-page #formResellerRegister .pw-wrap { position: relative; }
+
+.rs-portal-page #formResellerRegister .pw-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #8593a8;
+    cursor: pointer;
+    transition: color 160ms ease, background 160ms ease;
+}
+
+.rs-portal-page #formResellerRegister .pw-toggle:hover,
+.rs-portal-page #formResellerRegister .pw-toggle:focus-visible {
+    color: var(--aksen-terang);
+    background: var(--aksen-redup);
+    outline: none;
+}
+
+.rs-portal-page #formResellerRegister .pw-toggle:focus-visible {
+    box-shadow: 0 0 0 2px var(--aksen-garis);
+}
+
+.rs-portal-page #formResellerRegister .pw-strength {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 8px;
+}
+
 .rs-portal-page #formResellerRegister .pw-strength-bar {
     display: flex;
     gap: 3px;
+    flex: 1;
     height: 5px;
     background: transparent;
-    border-radius: 0;
-    overflow: visible;
 }
 
 .rs-portal-page #formResellerRegister .pw-strength-bar i {
@@ -291,68 +453,68 @@
     flex: 1;
     height: 100%;
     border-radius: 3px;
-    background: rgba(148, 163, 184, 0.16);
+    background: rgba(148, 163, 184, 0.15);
     transition: background 220ms ease;
 }
 
-.rs-portal-page #formResellerRegister .pw-strength.is-lemah .pw-strength-bar i:nth-child(-n+1) { background: var(--bahaya); }
-.rs-portal-page #formResellerRegister .pw-strength.is-cukup .pw-strength-bar i:nth-child(-n+2) { background: var(--peringatan); }
-.rs-portal-page #formResellerRegister .pw-strength.is-kuat .pw-strength-bar i:nth-child(-n+3) { background: var(--berhasil); }
+/* Ruas terisi memakai warna STATUS: artinya kekuatan, bukan aksen. */
+.rs-portal-page #formResellerRegister .pw-strength.is-lemah  .pw-strength-bar i:nth-child(-n+1) { background: var(--bahaya); }
+.rs-portal-page #formResellerRegister .pw-strength.is-cukup  .pw-strength-bar i:nth-child(-n+2) { background: var(--peringatan); }
+.rs-portal-page #formResellerRegister .pw-strength.is-kuat   .pw-strength-bar i:nth-child(-n+3) { background: var(--berhasil); }
 .rs-portal-page #formResellerRegister .pw-strength.is-sangat .pw-strength-bar i { background: var(--berhasil); }
 
 .rs-portal-page #formResellerRegister .pw-strength-text {
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.01em;
+    color: var(--teks-samar);
+    white-space: nowrap;
 }
 
-.rs-portal-page #formResellerRegister .pw-strength.is-lemah .pw-strength-text { color: var(--bahaya); }
-.rs-portal-page #formResellerRegister .pw-strength.is-cukup .pw-strength-text { color: var(--peringatan); }
-.rs-portal-page #formResellerRegister .pw-strength.is-kuat .pw-strength-text,
+.rs-portal-page #formResellerRegister .pw-strength.is-lemah  .pw-strength-text { color: var(--bahaya); }
+.rs-portal-page #formResellerRegister .pw-strength.is-cukup  .pw-strength-text { color: var(--peringatan); }
+.rs-portal-page #formResellerRegister .pw-strength.is-kuat   .pw-strength-text,
 .rs-portal-page #formResellerRegister .pw-strength.is-sangat .pw-strength-text { color: var(--berhasil); }
 
-/* ── Tombol mata ── */
-.rs-portal-page #formResellerRegister .pw-toggle {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    color: #8593a8;
-}
-.rs-portal-page #formResellerRegister .pw-toggle:hover,
-.rs-portal-page #formResellerRegister .pw-toggle:focus-visible {
-    color: var(--aksen-terang);
-    background: var(--aksen-redup);
-}
-.rs-portal-page #formResellerRegister .pw-toggle:focus-visible {
-    box-shadow: 0 0 0 2px rgba(124, 108, 245, 0.45);
-}
-
-/* ── Tombol utama ── */
+/* ===========================================================
+   TOMBOL
+   =========================================================== */
 .rs-portal-page #formResellerRegister .tv-auth-primary {
-    border: 1px solid rgba(124, 108, 245, 0.5);
-    background: linear-gradient(135deg, #6d5cf0, #8b7bff);
-    color: #ffffff;
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    background: linear-gradient(135deg, #0891b2, #22d3ee);
+    color: var(--aksen-tinta);
     font-weight: 700;
     letter-spacing: 0.01em;
-    box-shadow: 0 6px 20px rgba(76, 60, 190, 0.3);
+    box-shadow: 0 6px 18px rgba(8, 145, 178, 0.28);
     transition: box-shadow 160ms ease, transform 130ms ease, filter 160ms ease;
 }
+
 .rs-portal-page #formResellerRegister .tv-auth-primary:hover {
-    filter: brightness(1.07);
-    box-shadow: 0 8px 26px rgba(76, 60, 190, 0.4);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 24px rgba(8, 145, 178, 0.38);
 }
+
 .rs-portal-page #formResellerRegister .tv-auth-primary:active { transform: translateY(1px); }
 
-/* ── Pesan kesalahan ── */
+.rs-portal-page #formResellerRegister .tv-auth-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--aksen-redup), 0 6px 18px rgba(8, 145, 178, 0.28);
+}
+
+/* ===========================================================
+   PESAN KESALAHAN
+   =========================================================== */
 .rs-portal-page #formResellerRegister .reg-error-inline {
     display: flex;
     align-items: center;
     gap: 6px;
+    margin-top: 6px;
     font-size: 0.735rem;
     font-weight: 500;
     color: var(--bahaya);
     letter-spacing: 0.005em;
 }
+
 .rs-portal-page #formResellerRegister .reg-error-inline::before {
     content: "";
     width: 3px;
@@ -361,43 +523,36 @@
     background: currentColor;
     flex-shrink: 0;
 }
+
+/* PENTING: display harus lewat [hidden] — tanpa itu atribut hidden
+   ditimpa dan pesan kesalahan selalu terlihat walau belum ada kesalahan. */
 .rs-portal-page #formResellerRegister .reg-error-inline[hidden] { display: none !important; }
 
-.rs-portal-page #formResellerRegister .reg-hint.is-ok { color: var(--berhasil); }
-.rs-portal-page #formResellerRegister .reg-hint.is-salah { color: var(--bahaya); }
-
-/* ── Rapikan sisa detail kecil ── */
-
-/* Dropdown omzet: panah bawaan peramban terlihat kasar dibanding ikon kartu
-   di atasnya. Diganti panah sendiri supaya setara. */
-.rs-portal-page #formResellerRegister select {
-    appearance: none;
-    -webkit-appearance: none;
-    background-image:
-        linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.78)),
-        url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a99cff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat, no-repeat !important;
-    background-position: 0 0, right 13px center !important;
-    background-size: 100% 100%, 15px 15px !important;
-    padding-right: 38px !important;
+/* Field yang salah: merah, karena ini status. */
+.rs-portal-page #formResellerRegister input.is-salah,
+.rs-portal-page #formResellerRegister select.is-salah,
+.rs-portal-page #formResellerRegister textarea.is-salah {
+    border-color: rgba(248, 113, 113, 0.7) !important;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12) !important;
 }
 
-.rs-portal-page #formResellerRegister select option {
-    background: #0f172a;
-    color: #e9edf5;
+/* ===========================================================
+   KOTAK CATATAN (info & peringatan)
+   =========================================================== */
+.rs-portal-page #formResellerRegister .face-note {
+    border-left-color: var(--aksen);
+    background: rgba(34, 211, 238, 0.07);
+    color: #cfe4f5;
 }
 
-/* Keterangan kelompok: sedikit lebih terbaca, karena sebelumnya terlalu
-   redup sehingga mudah terlewat. */
-.rs-portal-page #formResellerRegister .reg-group-hint {
-    color: #9dabc0;
-}
+.rs-portal-page #formResellerRegister .face-note i { color: var(--aksen-terang); }
 
-/* Kartu cara jual: pastikan tinggi isi sejajar walau teksnya panjang. */
-.rs-portal-page #formResellerRegister .channel-card {
-    align-items: flex-start;
-}
-.rs-portal-page #formResellerRegister .channel-teks {
-    padding-top: 1px;
-    padding-right: 22px;
+/* ===========================================================
+   LAYAR SEMPIT
+   =========================================================== */
+@media (max-width: 560px) {
+    .rs-portal-page #formResellerRegister .channel-grid { grid-template-columns: 1fr; }
+    .rs-portal-page #formResellerRegister .channel-card { padding: 12px; }
+    .rs-portal-page #formResellerRegister .reg-group { padding: 16px 14px 18px 16px; }
+    .rs-portal-page #formResellerRegister .reg-step { padding: 9px 10px; font-size: 0.72rem; }
 }
