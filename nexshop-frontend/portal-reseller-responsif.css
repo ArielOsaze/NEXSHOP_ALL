@@ -1772,34 +1772,76 @@
    ============================================================================ */
 @media (max-width: 1023.98px) {
 
-    /* Banner: ikon + teks BERDAMPINGAN, bukan bertumpuk.
-       Sebelumnya ikon (34px) di baris sendiri, lalu judul, lalu paragraf —
-       total 357px. Dengan ikon di samping teks, hemat ~45px. */
+    /* Banner: ikon di samping, isi dirapatkan.
+       Sebelumnya 374px karena judul (2 baris), teks panjang, dan dua tombol
+       bertumpuk — semuanya di dalam satu pembungkus tanpa kelas. */
     .rs-portal-page #tvPendingBanner,
     .rs-portal-page .tv-pending-banner {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
         align-items: start;
-        gap: 8px 10px;
+        gap: 10px;
         padding: 12px;
     }
 
     .rs-portal-page .tv-pending-badge-icon {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         margin: 0;
     }
 
-    /* Teks menempati kolom kanan */
-    .rs-portal-page .tv-pending-text {
-        grid-column: 2;
+    /* Pembungkus isi (anak kedua) */
+    .rs-portal-page #tvPendingBanner > div:nth-child(2) {
         min-width: 0;
-        margin: 0;
     }
 
-    /* Tombol melebar penuh di baris bawah */
-    .rs-portal-page .tv-pending-text > div:last-child {
-        grid-column: 1 / -1;
+    /* Judul: rapatkan, jangan 2 baris kalau bisa 1 */
+    .rs-portal-page #tvPendingBanner > div:nth-child(2) > div:first-child {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 6px;
+    }
+
+    .rs-portal-page #tvPendingBanner > div:nth-child(2) > div:first-child svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .rs-portal-page #tvPendingBanner > div:nth-child(2) > div:first-child span {
+        font-size: 0.84rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    /* Isi teks: rapatkan jarak barisnya */
+    .rs-portal-page .tv-pending-text {
+        min-width: 0;
+        margin: 0 0 8px;
+        font-size: 0.76rem;
+        line-height: 1.45;
+    }
+
+    .rs-portal-page .tv-pending-text strong {
+        display: inline;
+        font-weight: 700;
+    }
+
+    /* Tombol: dua kolom berdampingan, masing-masing 44px */
+    .rs-portal-page #tvPendingBanner > div:nth-child(2) > div:last-child {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .rs-portal-page #tvPendingBanner .tv-btn-deposit-action {
+        min-height: 44px;
+        width: 100%;
+        justify-content: center;
+        font-size: 0.78rem;
+        padding: 8px 10px;
     }
 
     .rs-portal-page .tv-pending-text {
