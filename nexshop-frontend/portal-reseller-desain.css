@@ -52,8 +52,8 @@
     /* ── Permukaan ── */
     --permukaan: rgba(13, 21, 38, 0.66);
     --permukaan-dalam: rgba(9, 15, 28, 0.74);
-    --garis: rgba(148, 163, 184, 0.15);
-    --garis-kuat: rgba(148, 163, 184, 0.26);
+    --garis: rgba(148, 163, 184, 0.2);
+    --garis-kuat: rgba(148, 163, 184, 0.38);
 
     /* ── Teks ── */
     --teks: #e8eefc;
