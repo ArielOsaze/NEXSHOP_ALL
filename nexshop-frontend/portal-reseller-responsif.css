@@ -2168,3 +2168,60 @@
         gap: 6px;
     }
 }
+
+/* ============================================================================
+   81. SATU KELAS DIPAKAI DUA PERAN: .tv-brand-logo-wrap
+   ============================================================================
+
+   Di portal-reseller-ui.css, `.tv-brand-logo-wrap` didefinisikan sebagai
+   KOTAK LOGO 38x38 dengan latar cyan:
+
+       .tv-brand-logo-wrap {
+           display: grid; place-items: center;
+           width: 38px; height: 38px;
+           background: var(--pr-accent);
+       }
+
+   Tapi di HTML, kelas itu dipakai oleh <a> PEMBUNGKUS yang berisi logo DAN
+   teks (203px lebar):
+
+       <a class="tv-brand-logo-wrap">
+           <img src="...">
+           <div class="tv-brand-text">NexShop MITRA / Partner Portal</div>
+       </a>
+
+   Jadi <a>-nya dipaksa 38x38 dan isinya meluber keluar — itulah yang membuat
+   tata letak brand terlihat aneh dan tidak simetris.
+
+   Perbaikan: <a> dibuat sebagai baris flex yang mengisi lebar, dan KOTAK
+   cyan dipindahkan ke <img> (yang memang elemen visualnya).
+   ============================================================================ */
+.rs-portal-page .tv-sidebar-brand .tv-brand-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    text-decoration: none;
+}
+
+/* Kotak cyan dipindahkan ke gambarnya */
+.rs-portal-page .tv-sidebar-brand .tv-brand-logo-wrap > img {
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: var(--pr-r-md, 10px);
+    background: var(--pr-accent);
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Teks mengisi sisa ruang */
+.rs-portal-page .tv-sidebar-brand .tv-brand-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
