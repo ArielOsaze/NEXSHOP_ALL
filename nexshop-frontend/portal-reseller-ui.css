@@ -3744,3 +3744,71 @@ body.pr-kunci-gulir {
 .rs-portal-page .tv-widget-balance-label {
     color: #0e7490;
 }
+
+/* ============================================================================
+   43. PEMISAH MENU UTAMA vs SUB-MENU SIDEBAR
+   ============================================================================
+
+   Diukur: ada celah 49px antara "Transaksi" (menu utama) dan "Pengaturan"
+   (sub-menu). Celah itu memang disengaja sebagai pemisah, tapi 49px
+   terlalu besar sehingga terlihat seperti ruang kosong yang salah.
+
+   Dirapikan: jarak 14px + garis pemisah tipis supaya jelas bahwa
+   sub-menu adalah kelompok terpisah, bukan menu yang hilang.
+   ============================================================================ */
+.rs-portal-page .tv-sidebar-menu > .tv-nav-secondary-group {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--pr-line);
+    gap: 6px;
+}
+
+/* Tombol "Lainnya" yang membuka sub-menu: beri jarak yang sama */
+.rs-portal-page .tv-sidebar-menu > .tv-nav-more + .tv-nav-secondary-group {
+    margin-top: 6px;
+}
+
+/* Saat sub-menu terbuka, "Lainnya" tidak perlu garis pemisah lagi */
+.rs-portal-page .tv-nav-more[aria-expanded="true"] {
+    margin-bottom: 0;
+}
+
+/* ============================================================================
+   44. IKON 2.4px DI TEMPAT YANG TIDAK PERLU
+   ============================================================================
+   Diukur: masih ada 2 ketebalan (1.8px dan 2.4px). Yang 2.4px seharusnya
+   HANYA untuk ikon kecil di dalam lingkaran/pil. Kalau muncul di tempat
+   lain, berarti ada elemen yang salah kelas. Diseragamkan ke 1.8px
+   kecuali daftar putih di bawah.
+   ============================================================================ */
+.rs-portal-page svg {
+    stroke-width: 1.8;
+}
+
+.rs-portal-page .pr-syarat-ikon svg,
+.rs-portal-page .pr-wajah-gerak-pil svg,
+.rs-portal-page .pr-wajah-panah svg,
+.rs-portal-page .tv-pending-badge-icon svg {
+    stroke-width: 2.4;
+}
+
+/* ============================================================================
+   45. SIDEBAR: PEMISAH SEBELUM KARTU PENGGUNA
+   ============================================================================
+   Kartu pengguna di bawah sidebar diberi pemisah supaya terlihat sebagai
+   bagian terpisah dari menu navigasi.
+   ============================================================================ */
+.rs-portal-page .tv-sidebar-user {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--pr-line);
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.rs-portal-page .tv-sidebar-menu {
+    margin-bottom: 4px;
+}
