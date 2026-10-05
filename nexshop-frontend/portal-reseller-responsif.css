@@ -2225,3 +2225,53 @@
     flex: 1 1 auto;
     min-width: 0;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   82. PENJAGA: ATRIBUT `hidden` HARUS SELALU MENANG
+   ══════════════════════════════════════════════════════════════════════════
+
+   BUG BESAR YANG DIPERBAIKI DI SINI
+   ---------------------------------
+   KELUHAN PEMILIK TOKO: "ga sesuai mana muncul terus di kategori lain"
+
+   TERUKUR: kartu widget atas (profil / saldo / keamanan) MUNCUL DI SEMUA
+   TAMPILAN — Produk, Deposit, Mutasi Saldo, Transaksi, Tingkatan, Pengaturan,
+   Integrasi API. Padahal kartu itu hanya untuk Dashboard.
+
+   JS-nya SUDAH BENAR:
+       prAtur(widgets, viewId === "view-dashboard", "grid");
+   dan prSembunyi() memasang atribut `hidden` dengan benar.
+
+   Tapi di berkas ini ada **19 aturan** yang menetapkan `display: grid/block`
+   pada .tv-top-widgets-grid — dan TIDAK SATU PUN menghormati `[hidden]`.
+   Spesifisitasnya mengalahkan `.pr-d-grid[hidden]` dari csp-display.css,
+   sehingga `prSembunyi()` tidak pernah berhasil.
+
+   POLA INI SUDAH TERJADI EMPAT KALI di proyek ini:
+     1. #authPaneRegister  -> form login + form daftar terbuka bersamaan
+     2. #sectionDashboard  -> sidebar & konten bertumpuk vertikal
+     3. #tvPendingBanner   -> banner tidak bisa disembunyikan
+     4. .tv-top-widgets-grid -> kartu muncul di semua kategori (INI)
+
+   KARENA ITU PENJAGANYA DITULIS SEKALI DI SINI, untuk SEMUA elemen yang
+   dikendalikan JS. Ditempatkan di akhir berkas supaya menang, dan memakai
+   `!important` supaya tidak bisa dikalahkan aturan mana pun — termasuk
+   aturan yang mungkin ditambahkan nanti tanpa sadar.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Elemen apa pun yang punya atribut `hidden` TIDAK BOLEH tampil, apa pun
+   kelas atau aturan tata letak yang mengenainya. */
+.rs-portal-page [hidden] {
+    display: none !important;
+}
+
+/* Khusus kartu widget: selain disembunyikan, jangan biarkan ia memakan
+   ruang tata letak (grid gap) saat hidden. */
+.rs-portal-page .tv-top-widgets-grid[hidden] {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
