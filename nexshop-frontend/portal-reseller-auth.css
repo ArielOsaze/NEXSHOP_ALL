@@ -579,3 +579,64 @@
 .rs-portal-page #sectionAuth div:not([class*="icon"]):not([class*="step-number"]):not([class*="badge"]) {
     font-size: max(12.8px, 1em);
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   20. TOMBOL "Tampilkan" PASSWORD: SELEKTOR KELAS KALAH OLEH ID
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: tombol punya kelas `.pw-lihat` TAPI juga `id="sakelarPasswordLogin"`.
+   Saat aku tanya CSSOM "aturan mana yang cocok?", hasilnya **0 aturan** —
+   artinya aturan lamaku memakai selektor yang tidak ada di halaman ini.
+
+   Warnanya tetap rgb(15,23,42) gelap dengan latar putih, padahal maksudku
+   cyan. Akar: aturan lama di berkas lain memakai `#sakelarPasswordLogin`
+   (ID, spesifisitas 1,0,0) yang mengalahkan `.pw-lihat` (0,1,0).
+
+   PERBAIKAN: pakai ID + atribut, dengan !important.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth #sakelarPasswordLogin,
+.rs-portal-page #sectionAuth #sakelarPasswordDaftar,
+.rs-portal-page #sectionAuth #sakelarPassword,
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth .pw-wrap button,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+    position: absolute !important;
+    right: 6px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    color: #0e7490 !important;
+    background-color: #ecfeff !important;
+    background-image: none !important;
+    border: 1px solid #a5e8f5 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    z-index: 2 !important;
+}
+
+.rs-portal-page #sectionAuth #sakelarPasswordLogin:hover,
+.rs-portal-page #sectionAuth #sakelarPasswordDaftar:hover,
+.rs-portal-page #sectionAuth #sakelarPassword:hover,
+.rs-portal-page #sectionAuth button.pw-lihat:hover {
+    background-color: #e0f7fd !important;
+    border-color: #0891b2 !important;
+    color: #0e7490 !important;
+}
+
+/* Beri ruang kanan di kolom password supaya teks tidak tertutup */
+.rs-portal-page #sectionAuth .pw-wrap > input,
+.rs-portal-page #sectionAuth .pw-wrap input {
+    padding-right: 96px !important;
+}
