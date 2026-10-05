@@ -105,7 +105,18 @@
 
         function showBanner() {
             banner.hidden = false;
-            banner.querySelector("[data-cookie-choice='all']").focus({ preventScroll: true });
+            // Fokuskan BANNER-nya, bukan tombol tertentu.
+            //
+            // Sebelumnya tombol "Terima Semua" difokuskan otomatis, sehingga
+            // ia terlihat lebih menonjol daripada "Hanya Esensial" — bukan
+            // karena gayanya, tapi karena menerima fokus. Itu mendorong
+            // pengguna memilih "terima semua" hanya karena tombolnya menyala.
+            // Pilihan menolak harus sama mudahnya.
+            //
+            // tabindex="-1" membuat banner bisa difokuskan tanpa masuk urutan
+            // Tab, jadi pengguna keyboard tetap tahu banner muncul.
+            banner.setAttribute("tabindex", "-1");
+            banner.focus({ preventScroll: true });
         }
 
         function hideBanner() {
