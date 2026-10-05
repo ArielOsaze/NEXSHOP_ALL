@@ -124,11 +124,18 @@ html[data-theme="dark"] #tickerTrack .text-brand-indigo {
    bukan tombol, dan memperbesarnya akan merusak tampilannya.
    ============================================================================ */
 
-/* Tombol menu di dalam drawer akun & menu ponsel */
-#mobileMenuOverlay .nx-drawer-btn,
-#mobileMenuOverlay .nx-account-btn,
-#mobileMenuOverlay [class*="drawer"] button:not(.modal-close),
-#mobileMenuOverlay [class*="account"] button {
+/* Tombol menu di dalam dropdown akun. Kelasnya `.dropdown-item` — ditemukan
+   dengan memeriksa elemen yang benar-benar terukur 38px, bukan menebak. */
+.account-dropdown .dropdown-item,
+#accountDropdown .dropdown-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+/* Menu ponsel */
+#mobileMenuOverlay button:not(.modal-close),
+#mobileMenuOverlay .dropdown-item {
     min-height: 44px;
 }
 
