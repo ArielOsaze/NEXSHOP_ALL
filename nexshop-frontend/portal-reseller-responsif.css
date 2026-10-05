@@ -1772,14 +1772,34 @@
    ============================================================================ */
 @media (max-width: 1023.98px) {
 
-    .rs-portal-page #tvPendingBanner {
+    /* Banner: ikon + teks BERDAMPINGAN, bukan bertumpuk.
+       Sebelumnya ikon (34px) di baris sendiri, lalu judul, lalu paragraf —
+       total 357px. Dengan ikon di samping teks, hemat ~45px. */
+    .rs-portal-page #tvPendingBanner,
+    .rs-portal-page .tv-pending-banner {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+        gap: 8px 10px;
         padding: 12px;
-        gap: 10px;
     }
 
     .rs-portal-page .tv-pending-badge-icon {
         width: 34px;
         height: 34px;
+        margin: 0;
+    }
+
+    /* Teks menempati kolom kanan */
+    .rs-portal-page .tv-pending-text {
+        grid-column: 2;
+        min-width: 0;
+        margin: 0;
+    }
+
+    /* Tombol melebar penuh di baris bawah */
+    .rs-portal-page .tv-pending-text > div:last-child {
+        grid-column: 1 / -1;
     }
 
     .rs-portal-page .tv-pending-text {
@@ -1823,5 +1843,35 @@
     .rs-portal-page .tv-pending-text > div:last-child,
     .rs-portal-page #tvPendingBanner > div > div:last-child {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ============================================================================
+   77. PARAGRAF BANNER: RINGKAS DI PONSEL
+   ============================================================================
+   Banner punya 3 paragraf penjelasan (173px). Di ponsel, pengguna tidak
+   perlu membaca semuanya sekaligus — statusnya jelas dari judul. Paragraf
+   ketiga (yang paling kurang penting) disembunyikan di ponsel; informasinya
+   tetap ada di halaman dokumentasi dan bisa dibaca di layar lebar.
+   ============================================================================ */
+@media (max-width: 640px) {
+    /* Sembunyikan paragraf penjelasan terakhir saja (paling tidak penting) */
+    .rs-portal-page .tv-pending-text > p:nth-of-type(3),
+    .rs-portal-page .tv-pending-text > p:last-of-type {
+        display: none;
+    }
+
+    .rs-portal-page .tv-pending-text p {
+        margin: 0 0 5px;
+        font-size: 0.78rem;
+        line-height: 1.45;
+    }
+
+    /* Judul banner */
+    .rs-portal-page .tv-pending-text strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 0.86rem;
+        line-height: 1.35;
     }
 }
