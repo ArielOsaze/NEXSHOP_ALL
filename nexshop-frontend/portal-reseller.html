@@ -25,23 +25,22 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-6">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261005-ui-7">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-    <script src="/theme-init.js?v=20261005-ui-6"></script>
-    <script defer src="/clean-url.js?v=20261005-ui-6"></script>
-    <script defer src="/cookie-consent.js?v=20261005-ui-6"></script>
-    <link rel="stylesheet" href="/style.css?v=20261005-ui-6">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-6">
+<script src="/theme-init.js?v=20261005-ui-7"></script>
+    <script defer src="/clean-url.js?v=20261005-ui-7"></script>
+    <script defer src="/cookie-consent.js?v=20261005-ui-7"></script>
+    <link rel="stylesheet" href="/style.css?v=20261005-ui-7">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261005-ui-7">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-6">
-    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-6">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-6">
-<script src="/csp-display.js?v=20261005-ui-6"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-6"></script>
-<script defer src="/portal-reseller-ui.js?v=20261005-ui-6"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261005-ui-7">
+    <link rel="stylesheet" href="/csp-display.css?v=20261005-ui-7">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261005-ui-7">
+<script src="/csp-display.js?v=20261005-ui-7"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261005-ui-7"></script>
+<script defer src="/portal-reseller-ui.js?v=20261005-ui-7"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -411,12 +410,43 @@
                         </div>
 
                         <div id="faceCameraPanel" class="face-panel" hidden>
-                            <div class="face-video-wrap">
+                            <!-- Panggung kamera gaya Shopee: lingkaran panduan di
+                                 tengah, panah isyarat arah, dan bilah kemajuan
+                                 gerakan. Video TIDAK dicerminkan di sini karena
+                                 gambar yang disimpan harus sesuai kenyataan. -->
+                            <div class="pr-wajah-panggung">
                                 <video id="faceVideo" playsinline autoplay muted></video>
-                                <div id="faceGuide" class="face-guide" aria-hidden="true"></div>
+                                <div id="faceGuide" class="pr-wajah-lingkaran" aria-hidden="true"></div>
+                                <div id="facePanahKiri" class="pr-wajah-panah is-kiri" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M14.4 6.6 9 12l5.4 5.4"/></svg>
+                                </div>
+                                <div id="facePanahKanan" class="pr-wajah-panah is-kanan" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M9.6 6.6 15 12l-5.4 5.4"/></svg>
+                                </div>
+                                <p id="facePerintah" class="pr-wajah-perintah" role="status" aria-live="polite">Posisikan wajah di dalam lingkaran</p>
+                                <div class="pr-wajah-gerak" aria-hidden="true">
+                                    <div class="pr-wajah-gerak-bilah"><span id="faceProgressBar" class="pr-wajah-gerak-isi"></span></div>
+                                    <span id="faceGerakTeks" class="pr-wajah-gerak-teks">Menyiapkan…</span>
+                                </div>
                             </div>
+
+                            <!-- Daftar gerakan yang harus dilakukan -->
+                            <div class="pr-wajah-daftar-gerak" id="faceDaftarGerak">
+                                <span class="pr-wajah-gerak-pil" data-gerak="tengah">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="2.4"/></svg>
+                                    Wajah di tengah
+                                </span>
+                                <span class="pr-wajah-gerak-pil" data-gerak="kiri">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 6.6 9 12l5.4 5.4"/></svg>
+                                    Tengok kiri
+                                </span>
+                                <span class="pr-wajah-gerak-pil" data-gerak="kanan">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 6.6 15 12l-5.4 5.4"/></svg>
+                                    Tengok kanan
+                                </span>
+                            </div>
+
                             <p id="faceStatus" class="face-status" role="status" aria-live="polite">Menyiapkan kamera…</p>
-                            <div class="face-progress" aria-hidden="true"><span id="faceProgressBar"></span></div>
                             <button type="button" id="btnBatalFaceScan" class="face-btn-cancel" data-csp-onclick="hcancelFaceScan">Batalkan</button>
                         </div>
 
@@ -440,13 +470,32 @@
                     <div id="resellerRegisterTurnstile" class="auth-turnstile" hidden></div>
                     <p id="resellerRegisterTurnstileStatus" class="auth-error hidden" role="alert" aria-live="polite"></p>
 
+                    <!-- Syarat yang harus dipenuhi sebelum bisa kirim.
+                         Ditampilkan supaya pengguna tahu APA yang kurang,
+                         bukan menekan tombol lalu tidak terjadi apa-apa. -->
+                    <div class="pr-syarat" id="syaratKirim" aria-live="polite">
+                        <span class="pr-syarat-judul">Syarat sebelum kirim</span>
+                        <div class="pr-syarat-item is-belum" id="syaratKtp">
+                            <span class="pr-syarat-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.6 12.4 4.4 4.4 8.4-9.6"/></svg></span>
+                            <span class="pr-syarat-teks">Foto KTP sudah dipotret</span>
+                        </div>
+                        <div class="pr-syarat-item is-belum" id="syaratWajah">
+                            <span class="pr-syarat-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.6 12.4 4.4 4.4 8.4-9.6"/></svg></span>
+                            <span class="pr-syarat-teks">Verifikasi wajah berhasil</span>
+                        </div>
+                        <div class="pr-syarat-item is-belum" id="syaratCaptcha">
+                            <span class="pr-syarat-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.6 12.4 4.4 4.4 8.4-9.6"/></svg></span>
+                            <span class="pr-syarat-teks">Verifikasi keamanan selesai</span>
+                        </div>
+                    </div>
+
                     <div class="reg-step2-actions">
                         <button type="button" id="btnKembaliStep1" class="face-btn-cancel" data-csp-onclick="hkembaliStep1">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-14"/><path d="M11 6.5 5.5 12l5.5 5.5"/></svg> Kembali
                         </button>
-                        <button type="submit" id="btnRegisterSubmit" class="tv-auth-primary" data-csp-style="s8ace4e6d67ca68">
+                        <button type="submit" id="btnRegisterSubmit" class="tv-auth-primary" aria-disabled="true" data-csp-style="s8ace4e6d67ca68">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8.4" r="3.6"/><path d="M4.2 19.2c0-3.2 2.6-5.2 5.8-5.2 1.4 0 2.6.4 3.6 1"/><path d="m14.8 17.4 1.7 1.7 3.3-3.4"/></svg>
-                            <span>Kirim Pengajuan</span>
+                            <span id="btnRegisterSubmitTeks">Lengkapi syarat di atas</span>
                         </button>
                     </div>
                     <p class="reg-footnote">Kami tinjau dalam 1×24 jam kerja. Hasilnya dikabari lewat WhatsApp yang kamu isi di langkah pertama.</p>
@@ -487,11 +536,11 @@
             <!-- Sidebar Navigation Menu Items -->
             <nav class="tv-sidebar-menu" aria-label="Partner Portal">
                 <button type="button" class="tv-nav-link active" data-view="view-dashboard" data-csp-onclick="h6df6860044a3f8">
-                    <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 18.4a8.4 8.4 0 1 1 15.2 0"/><path d="m12 13.6 3.6-3.6"/><circle cx="12" cy="14.4" r="1.4"/></svg>
                     <span>Dashboard</span>
                 </button>
                 <button type="button" class="tv-nav-link" data-view="view-products" data-csp-onclick="h4309e6fbb968ac">
-                    <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.2 12 4.4l8.4 3.8-8.4 3.8z"/><path d="M3.6 12.2 12 16l8.4-3.8"/><path d="M3.6 16.2 12 20l8.4-3.8"/></svg>
                     <span>Produk</span>
                 </button>
                 <button type="button" class="tv-nav-link" data-view="view-deposit" data-csp-onclick="h0a767897a96027">
@@ -499,7 +548,7 @@
                     <span>Deposit</span>
                 </button>
                 <button type="button" class="tv-nav-link" data-view="view-mutations" data-csp-onclick="hdbaed16f27aecb">
-                    <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 3.6h12.8v16.8l-2.6-1.6-2.6 1.6-2.6-1.6-2.6 1.6-2.4-1.5z"/><path d="M9 8.4h6"/><path d="M9 12h6"/><path d="M9 15.6h3.6"/></svg>
                     <span>Mutasi Saldo</span>
                 </button>
                 <button type="button" class="tv-nav-link" data-view="view-transactions" data-csp-onclick="hff03fa2c1bdaf8">
@@ -507,13 +556,13 @@
                     <span>Transaksi</span>
                 </button>
                 <button type="button" class="tv-nav-more" aria-expanded="false" aria-controls="tvNavSecondary">
-                    <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>
                     <span>Lainnya</span>
-                    <i class="fa-solid fa-chevron-down tv-nav-more-chevron" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="tv-nav-more-chevron"><path d="m6 9.6 6 6 6-6"/></svg>
                 </button>
                 <div id="tvNavSecondary" class="tv-nav-secondary-group">
                 <button type="button" class="tv-nav-link" data-view="view-settings" data-csp-onclick="heb24272fa8d33c">
-                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.2 14.4a1.6 1.6 0 0 0 .32 1.76l.06.06a1.9 1.9 0 1 1-2.7 2.7l-.06-.06a1.6 1.6 0 0 0-1.76-.32 1.6 1.6 0 0 0-1 1.46v.18a1.9 1.9 0 1 1-3.8 0v-.1a1.6 1.6 0 0 0-1.04-1.46 1.6 1.6 0 0 0-1.76.32l-.06.06a1.9 1.9 0 1 1-2.7-2.7l.06-.06a1.6 1.6 0 0 0 .32-1.76 1.6 1.6 0 0 0-1.46-1H3.4a1.9 1.9 0 1 1 0-3.8h.1a1.6 1.6 0 0 0 1.46-1.04 1.6 1.6 0 0 0-.32-1.76l-.06-.06a1.9 1.9 0 1 1 2.7-2.7l.06.06a1.6 1.6 0 0 0 1.76.32h.08a1.6 1.6 0 0 0 1-1.46V3.4a1.9 1.9 0 1 1 3.8 0v.1a1.6 1.6 0 0 0 1 1.46 1.6 1.6 0 0 0 1.76-.32l.06-.06a1.9 1.9 0 1 1 2.7 2.7l-.06.06a1.6 1.6 0 0 0-.32 1.76v.08a1.6 1.6 0 0 0 1.46 1h.18a1.9 1.9 0 1 1 0 3.8h-.1a1.6 1.6 0 0 0-1.46 1z"/></svg>
                     <span>Pengaturan</span>
                 </button>
                 <button type="button" class="tv-nav-link" data-view="view-api" data-csp-onclick="ha6a778a50133b9">
@@ -538,7 +587,7 @@
                     </div>
                 </div>
                 <button type="button" class="tv-btn-logout-icon" data-csp-onclick="hcce0dd2284e2f5" title="Keluar">
-                    <i class="fa-solid fa-right-from-bracket" data-csp-style="s6783001e682c5c" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 4.8h3.2a1.6 1.6 0 0 1 1.6 1.6v11.2a1.6 1.6 0 0 1-1.6 1.6h-3.2"/><path d="M9.6 12h9.6"/><path d="m13.2 8.4 3.6 3.6-3.6 3.6"/><path d="M4.8 4.8v14.4"/></svg>
                 </button>
             </div>
         </aside>
@@ -640,10 +689,10 @@
                     </div>
                     <div data-csp-style="sdefeae6db5822b">
                         <a data-wa-pesan="Halo Admin NexShop, saya sudah mendaftar reseller dan sedang menunggu verifikasi KYC." target="_blank" rel="noopener noreferrer" class="tv-btn-deposit-action" data-csp-style="s2ef32fd5d4fb51">
-                            <i class="fa-brands fa-whatsapp" data-csp-style="s61bae81a14ad2d" aria-hidden="true"></i> Konfirmasi via WhatsApp
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 20.2l1.3-4.4a8.2 8.2 0 1 1 3.2 3.1z"/><path d="M8.6 8.4c.3-.7.6-.7 1-.7h.5c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .7a6 6 0 0 0 2.7 2.4c.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.4.2.5.3.5.5v.6c0 .6-.5 1.2-1.1 1.3-.5.1-1.2.1-2-.2a10 10 0 0 1-4.6-4c-.5-.8-.8-1.6-.8-2.3 0-.7.2-1.3.5-1.7z"/></svg> Konfirmasi via WhatsApp
                         </a>
                         <button type="button" class="tv-btn-deposit-action" data-csp-onclick="hba2dd665f04b3a">
-                            <i class="fa-solid fa-rotate" data-csp-style="s1521f41034cec4" aria-hidden="true"></i> Cek Status Verifikasi Terkini
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 1 0-2.4 5.6"/><path d="M20 4.8v6.8h-6.8"/></svg> Cek Status Verifikasi Terkini
                         </button>
                     </div>
                 </div>
@@ -696,12 +745,12 @@
                         <!-- Chart Date Picker Bar -->
                         <div class="tv-chart-controls-bar">
                             <div class="tv-date-range-badge">
-                                <i class="fa-regular fa-calendar" data-csp-style="s8fd626ff55e47c" aria-hidden="true"></i>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.6" width="16" height="14.4" rx="2"/><path d="M4 10h16"/><path d="M8.4 3.6v3.6"/><path d="M15.6 3.6v3.6"/></svg>
                                 <span id="chartDateRangeLabel">7 Hari Terakhir</span>
                             </div>
                             <div data-csp-style="sccc58d95e35d92">
                                 <button type="button" class="tv-btn-deposit-action" data-csp-style="sa80179ab74b9f5" data-csp-onclick="hba2dd665f04b3a" title="Perbarui Grafik">
-                                    <i class="fa-solid fa-rotate" data-csp-style="s1521f41034cec4" aria-hidden="true"></i>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 1 0-2.4 5.6"/><path d="M20 4.8v6.8h-6.8"/></svg>
                                 </button>
                             </div>
                         </div>
@@ -748,7 +797,7 @@
                                 <span>Request Produk</span>
                             </button>
                             <button type="button" class="tv-btn-deposit-action" data-csp-onclick="he6a7823da8b7b4" data-csp-style="sad2de5f62fc3ae">
-                                <i class="fa-solid fa-file-arrow-down" data-csp-style="s9c527edffcab84" aria-hidden="true"></i>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 3.6H7.2a1.6 1.6 0 0 0-1.6 1.6v13.6a1.6 1.6 0 0 0 1.6 1.6h9.6a1.6 1.6 0 0 0 1.6-1.6V8.4z"/><path d="M13.6 3.6v4.8h4.8"/><path d="M12 11.4v5"/><path d="m9.8 14.4 2.2 2.2 2.2-2.2"/></svg>
                                 <span>Unduh Harga Tier Saya</span>
                             </button>
                             <!-- Unduhan rincian harga untuk SEMUA level.
@@ -758,7 +807,7 @@
                             <div class="tv-dl-split">
                                 <button type="button" id="btnDownloadPriceList" class="tv-btn-deposit-action" data-csp-onclick="h8a13282b7d814a"
                                     title="Unduh rincian harga untuk semua level reseller (CSV siap dibuka di Excel)" data-csp-style="sa4234d0ef12da2">
-                                    <i class="fa-solid fa-table-list" data-csp-style="s9c527edffcab84" aria-hidden="true"></i>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.4" width="16" height="15.2" rx="2"/><path d="M4 9.2h16"/><path d="M9.6 9.2v10.4"/><path d="M4 14h16"/></svg>
                                     <span>Rincian Harga Semua Level</span>
                                 </button>
                                 <button type="button" class="tv-btn-deposit-action tv-dl-split-alt" data-csp-onclick="h18ee31b2a3e36d"
@@ -790,7 +839,7 @@
                     <!-- 3. Operator Search Bar -->
                     <div data-csp-style="s5d6e5a9c918513">
                         <div class="tv-search-input-wrap" data-csp-style="s000d7b68ecb970">
-                            <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 8.4h8.8a5.2 5.2 0 0 1 0 10.4H7.6a5.2 5.2 0 0 1 0-10.4Z"/><path d="M8.4 12v2.4"/><path d="M7.2 13.2h2.4"/><circle cx="15.6" cy="13.2" r=".9"/></svg>
                             <input aria-label="Cari Operator / Game (misal: Free Fire, Mobile Legends, Telkomsel, PLN, DANA)..." type="text" id="inputSearchOperator" placeholder="Cari Operator / Game (misal: Free Fire, Mobile Legends, Telkomsel, PLN, DANA)..." data-csp-oninput="h0c43c7b8e4d7cc">
                         </div>
                     </div>
@@ -810,15 +859,15 @@
                         <div data-csp-style="s68443324e11c71">
                             <span data-csp-style="scd824982a2ef64">Tampilan:</span>
                             <button type="button" id="btnViewGrid" class="tv-btn-deposit-action" data-csp-style="sc660a4208159e6" data-csp-onclick="h941a242d6ca3d5">
-                                <i class="fa-solid fa-table-cells-large" data-csp-style="s1521f41034cec4" aria-hidden="true"></i> Grid Foto
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.4" width="16" height="15.2" rx="2"/><path d="M4 12h16"/><path d="M12 4.4v15.2"/></svg> Grid Foto
                             </button>
                             <button type="button" id="btnViewTable" class="tv-btn-deposit-action" data-csp-style="s4a72685d2f82e2" data-csp-onclick="h33f66a62c3a2a2">
-                                <i class="fa-solid fa-list" data-csp-style="s1521f41034cec4" aria-hidden="true"></i> Tabel Rinci
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 6.4h11.2"/><path d="M8.4 12h11.2"/><path d="M8.4 17.6h11.2"/><path d="M4.8 6.4h.01"/><path d="M4.8 12h.01"/><path d="M4.8 17.6h.01"/></svg> Tabel Rinci
                             </button>
                             <span id="labelTotalFilteredProducts" data-csp-style="s7ba512e43750d3">0 Produk</span>
                         </div>
                         <div class="tv-search-input-wrap" data-csp-style="s85b149ccc5f308">
-                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
                             <input aria-label="Cari Kode SKU / Denom..." type="text" id="inputSearchProduct" placeholder="Cari Kode SKU / Denom..." data-csp-oninput="h0d946258cf7080">
                         </div>
                     </div>
@@ -868,7 +917,7 @@
                                 <label class="form-label">Pilih Metode Pembayaran Deposit</label>
                                 <div data-csp-style="s5d40a7605a1b80">
                                     <button type="button" class="tv-btn-deposit-action tv-deposit-method-option is-selected" data-deposit-method="qris" aria-pressed="true" data-csp-style="s43a0ebe61b9298" data-csp-onclick="h373653e602c3e6">
-                                        <i class="fa-solid fa-qrcode" data-csp-style="s628542215071ba" aria-hidden="true"></i> QRIS Instan
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.4" height="6.4" rx="1.2"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.2"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.2"/><path d="M13.6 13.6h2.8v2.8h-2.8z"/><path d="M19.2 19.2h.8"/><path d="M13.6 19.6h2.4"/></svg> QRIS Instan
                                     </button>
                                     <button type="button" class="tv-btn-deposit-action tv-deposit-method-option" data-deposit-method="bca" aria-pressed="false" data-csp-style="s4421161b980868" data-csp-onclick="he620e4e5448e33">
                                         BCA VA
@@ -894,7 +943,7 @@
 
                             <button type="submit" id="btnSubmitDeposit" data-csp-style="sbe479bf8a2cd51">
                                 <span>Lanjutkan Pembayaran Deposit</span>
-                                <i class="fa-solid fa-arrow-right" data-csp-style="s9c527edffcab84" aria-hidden="true"></i>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12h14.4"/><path d="m14.4 6.4 5.6 5.6-5.6 5.6"/></svg>
                             </button>
                         </form>
                     </div>
@@ -913,7 +962,7 @@
                             <code id="resellerQrisTokenValue"></code>
                         </div>
                         <div data-csp-style="sb116fe9a5e28aa">
-                            <i class="fa-solid fa-hourglass-half mkt-spin" data-csp-style="s9c527edffcab84" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 4.6h9.2"/><path d="M7.4 19.4h9.2"/><path d="M8.4 4.6c0 3.4 3.6 4.6 3.6 7.4s-3.6 4-3.6 7.4"/><path d="M15.6 4.6c0 3.4-3.6 4.6-3.6 7.4s3.6 4 3.6 7.4"/></svg>
                             <span>Menunggu Pembayaran...</span>
                         </div>
                         <div data-csp-style="s01a5b72d932c8b">
@@ -945,7 +994,7 @@
                     <!-- CARD 3: DEPOSIT SUCCESS -->
                     <div class="tv-section-card" id="depositSuccessCard" data-csp-style="s9ad551cc058417">
                         <div data-csp-style="s77cd3b205120c5">
-                            <i class="fa-solid fa-check"></i>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.6 12.4 4.4 4.4 8.4-9.6"/></svg>
                         </div>
                         <h3 data-csp-style="s9b1a65bcf84596">Deposit Berhasil!</h3>
                         <p data-csp-style="s5662ea9eb34763" id="resellerDepositSuccessMsg">Saldo deposit modal berhasil ditambahkan ke akun reseller kamu.</p>
@@ -1020,7 +1069,7 @@
                             <p data-csp-style="s52a348caf63411">Seluruh status pesanan produk yang diproses melalui sistem NexShop.</p>
                         </div>
                         <div class="tv-search-input-wrap">
-                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
                             <input aria-label="Cari Order ID / No. Tujuan..." type="text" id="inputSearchTrx" placeholder="Cari Order ID / No. Tujuan..." data-csp-oninput="h1f582852b261cb">
                         </div>
                     </div>
@@ -1145,7 +1194,7 @@
                         <div class="tv-section-title">
                             <span>Kredensial REST API Mitra</span>
                             <button type="button" id="btnRotateApiKey" class="tv-btn-deposit-action">
-                                <i class="fa-solid fa-arrows-rotate" data-csp-style="s232f9fa6107ec3" aria-hidden="true"></i>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 1 0-2.4 5.6"/><path d="M20 4.8v6.8h-6.8"/><path d="M4 12.4a8 8 0 0 0 2.4 5.6"/><path d="M4 19.2v-6.8h6.8"/></svg>
                                 <span>Rotate / Buat Key Baru</span>
                             </button>
                         </div>
@@ -1234,7 +1283,7 @@
                     <p class="tv-purchase-help">Harga dihitung ulang oleh server sesuai tier akunmu.</p>
                 </div>
                 <button type="button" class="tv-purchase-close" data-csp-onclick="h612421649f1dc7" aria-label="Tutup form pembelian">
-                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 6.4 11.2 11.2"/><path d="m17.6 6.4-11.2 11.2"/></svg>
                 </button>
             </div>
             <div class="tv-purchase-summary">
@@ -1272,7 +1321,7 @@
     <!-- ── Floating Help Button ── -->
     <a data-wa-pesan="Halo Admin NexShop, saya butuh bantuan mengenai Partner Portal." target="_blank" rel="noopener noreferrer" class="tv-fab-help" data-csp-style="sd0466aa33fa806">
         <span class="tv-fab-dot"></span>
-        <i class="fa-solid fa-headset" data-csp-style="s564fd1833f7401" aria-hidden="true"></i>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 14v-2a7.6 7.6 0 0 1 15.2 0v2"/><rect x="3.2" y="13.6" width="3.6" height="5.6" rx="1.6"/><rect x="17.2" y="13.6" width="3.6" height="5.6" rx="1.6"/><path d="M19 19.2v.8a2 2 0 0 1-2 2h-3.2"/></svg>
         <span>Bantuan</span>
     </a>
 
@@ -1282,17 +1331,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261005-ui-6"></script>
-    <script src="/auth-security.js?v=20261005-ui-6"></script>
+    <script src="/portal-password-reset.js?v=20261005-ui-7"></script>
+    <script src="/auth-security.js?v=20261005-ui-7"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261005-ui-6"></script>
+    <script src="/face-verification.js?v=20261005-ui-7"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261005-ui-6"></script>
+    <script src="/ktp-camera.js?v=20261005-ui-7"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -1457,7 +1506,9 @@
             if (!el) return;
             el.textContent = message || "";
             prAtur(el, message, "block");
-            el.style.color = success ? "#067647" : "#b42318";
+            // Kelas, bukan gaya inline (style= diblokir CSP).
+            el.classList.toggle("pr-pesan-berhasil", !!success);
+            el.classList.toggle("pr-pesan-gagal", !success);
         }
 
         function portalJsonHeaders() {
@@ -1822,7 +1873,7 @@
                     else if (progressEl) progressEl.textContent = `${allProducts.length.toLocaleString("id-ID")} produk NexShop tersedia`;
                 } catch (e) {
                     if (progressEl) progressEl.textContent = "Katalog belum dapat dimuat";
-                    gridView.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#ef4444;padding:2rem;">Gagal memuat produk: ${escapeHtml(e.message)}</div>`;
+                    gridView.innerHTML = `<div class="pr-teks-kosong is-gagal">Gagal memuat produk: ${escapeHtml(e.message)}</div>`;
                 }
             })();
 
@@ -1884,15 +1935,15 @@
             const operators = Object.values(opMap).sort((a, b) => b.count - a.count);
 
             if (!operators.length) {
-                gridBox.innerHTML = `<div style="grid-column:1/-1;color:#475467;font-size:0.84rem;padding:1rem;">Tidak ada operator pada kategori ini.</div>`;
+                gridBox.innerHTML = `<div class="pr-teks-kosong">Tidak ada operator pada kategori ini.</div>`;
                 return;
             }
 
             let html = `
                 <button type="button" class="tv-operator-pill ${activeOperator === 'all' ? 'active' : ''}" data-operator-index="0">
                         <img src="/images/nexshop-logo.webp" class="tv-operator-thumb" alt="Semua">
-                    <span style="flex:1;">Semua Operator</span>
-                    <span style="font-size:0.7rem;opacity:0.7;">(${filteredByCat.length})</span>
+                    <span class="pr-lentur">Semua Operator</span>
+                    <span class="pr-teks-kecil">(${filteredByCat.length})</span>
                 </button>
             `;
 
@@ -1901,8 +1952,8 @@
                 html += `
                     <button type="button" class="tv-operator-pill ${isActive}" data-operator-index="${index + 1}">
                                 <img src="${escapeHtml(op.logo)}" class="tv-operator-thumb" alt="${escapeHtml(op.name)}" data-operator-image>
-                        <span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(op.name)}</span>
-                        <span style="font-size:0.7rem;opacity:0.7;">(${op.count})</span>
+                        <span class="pr-potong-teks">${escapeHtml(op.name)}</span>
+                        <span class="pr-teks-kecil">(${op.count})</span>
                     </button>
                 `;
             });
@@ -2001,17 +2052,13 @@
             const tableView = document.getElementById("tvProductsTableView");
 
             if (mode === "grid") {
-                btnGrid.style.background = "rgba(37,99,235,0.25)";
-                btnGrid.style.borderColor = "#3b82f6";
-                btnTable.style.background = "rgba(16,24,40,0.06)";
-                btnTable.style.borderColor = "rgba(16,24,40,0.12)";
+                btnGrid.classList.add("is-aktif");
+                btnTable.classList.remove("is-aktif");
                 prTampil(gridView, "grid");
                 prSembunyi(tableView);
             } else {
-                btnTable.style.background = "rgba(37,99,235,0.25)";
-                btnTable.style.borderColor = "#3b82f6";
-                btnGrid.style.background = "rgba(16,24,40,0.06)";
-                btnGrid.style.borderColor = "rgba(16,24,40,0.12)";
+                btnTable.classList.add("is-aktif");
+                btnGrid.classList.remove("is-aktif");
                 prSembunyi(gridView);
                 prTampil(tableView);
             }
@@ -2078,7 +2125,7 @@
             if (!gridView) return;
 
             if (!products.length) {
-                gridView.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:#475467;">Tidak ada produk yang cocok dengan filter.</div>`;
+                gridView.innerHTML = `<div class="pr-teks-kosong">Tidak ada produk yang cocok dengan filter.</div>`;
                 return;
             }
 
@@ -2095,7 +2142,7 @@
                     <div class="tv-product-card-item">
                         <div class="tv-prod-photo-wrap">
                             <img src="${escapeHtml(photo)}" class="tv-product-photo" alt="${productName}" data-product-image>
-                            <div style="min-width:0;flex:1;">
+                            <div class="pr-isi-lentur">
                                 <div class="tv-product-meta-row">
                                     <code>${productCode}</code>
                                     ${Number(p.diskon_persen)> 0
@@ -2116,7 +2163,7 @@
 
                         <div class="tv-product-actions">
                             <button type="button" class="tv-btn-deposit-action tv-btn-buy" data-product-index="${index}" data-product-action="buy">
-                                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.6" cy="19.2" r="1.4"/><circle cx="17.6" cy="19.2" r="1.4"/><path d="M3.2 4.4h2.8l2 10.4h9.6l2-7.6H6.4"/></svg>
                                 <span>Beli</span>
                             </button>
                             <button type="button" class="tv-btn-deposit-action" aria-label="Salin SKU ${productCode}" data-product-index="${index}" data-product-action="copy">
@@ -2148,7 +2195,7 @@
             if (!tbody) return;
 
             if (!products.length) {
-                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:2rem;color:#475467;">Tidak ada produk ditemukan.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="pr-teks-kosong">Tidak ada produk ditemukan.</td></tr>`;
                 return;
             }
 
@@ -2156,12 +2203,12 @@
                 const photo = getProductPhoto(p);
                 return `
                     <tr>
-                            <td><img src="${escapeHtml(photo)}" style="width:32px;height:32px;border-radius:8px;object-fit:cover;background:#0f172a;" data-table-product-image alt=""></td>
-                        <td><code style="font-weight:700;color:#60a5fa;">${p.kode_produk}</code></td>
-                        <td style="font-weight:700;color:#ffffff;">${p.nama}</td>
+                            <td><img src="${escapeHtml(photo)}" class="pr-avatar-kecil" data-table-product-image alt=""></td>
+                        <td><code class="pr-nilai-aksen">${p.kode_produk}</code></td>
+                        <td class="pr-nilai-terang">${p.nama}</td>
                         <td><span class="tv-stat-nominal-pill">${p.operator || p.kategori}</span></td>
-                        <td style="color:#475467;text-decoration:line-through;">Rp ${(p.harga_normal || 0).toLocaleString("id-ID")}</td>
-                        <td style="font-weight:800;color:#075fd3;">Rp ${(p.harga_modal_reseller || 0).toLocaleString("id-ID")}</td>
+                        <td class="pr-teks-coret">Rp ${(p.harga_normal || 0).toLocaleString("id-ID")}</td>
+                        <td class="pr-nilai-utama">Rp ${(p.harga_modal_reseller || 0).toLocaleString("id-ID")}</td>
                         <td>${Number(p.diskon_persen)> 0
                             ? `<span class="tv-badge-status tv-badge-sukses">-${Number(p.diskon_persen)}%</span>`
                             : '<span class="tv-badge-status">Harga umum</span>'}</td>
@@ -2352,13 +2399,13 @@
             document.getElementById("portalPurchaseServer").required = !!selectedPortalProduct.butuh_server_id;
             document.getElementById("portalPurchaseError").textContent = "";
             document.getElementById("portalPurchaseOverlay").hidden = false;
-            document.body.style.overflow = "hidden";
+            document.body.classList.add("pr-kunci-gulir");
             setTimeout(() => document.getElementById("portalPurchaseTarget").focus(), 0);
         }
 
         function closePortalPurchase() {
             document.getElementById("portalPurchaseOverlay").hidden = true;
-            document.body.style.overflow = "";
+            document.body.classList.remove("pr-kunci-gulir");
             selectedPortalProduct = null;
         }
 
@@ -2466,6 +2513,7 @@
 
             ktpBersihkanPreview();
             ktpFileHasil = null;
+            if (window.perbaruiSyaratKirim) perbaruiSyaratKirim();
             ktpPanel("ktpCamPanel");
             const tombol = ktpEl("btnAmbilKtp");
             if (tombol) tombol.disabled = true;
@@ -2509,6 +2557,7 @@
             }
 
             ktpFileHasil = hasil.file;
+            if (window.perbaruiSyaratKirim) perbaruiSyaratKirim();
             ktpBersihkanPreview();
             ktpPreviewUrl = URL.createObjectURL(hasil.file);
             ktpEl("ktpHasilImg").src = ktpPreviewUrl;
@@ -2579,9 +2628,47 @@
             el.classList.remove("hidden");
         }
 
+        // Bilah kemajuan: JANGAN pakai bar.style.width (diblokir CSP).
+        // Pakai variabel CSS + kelas, keduanya tidak dibatasi CSP.
         function faceSetProgress(persen) {
+            const angka = Math.max(0, Math.min(100, Math.round(persen)));
             const bar = faceEl("faceProgressBar");
-            if (bar) bar.style.width = `${Math.max(0, Math.min(100, persen))}%`;
+            if (bar) bar.style.setProperty("--pr-maju", angka + "%");
+            const teks = faceEl("faceGerakTeks");
+            if (teks) teks.textContent = angka >= 100 ? "Selesai" : angka + "%";
+        }
+
+        // Tampilkan isyarat arah (gaya Shopee): panah menyala + lingkaran
+        // bergeser sesuai gerakan yang diminta.
+        function faceSetArah(arah) {
+            const lingkaran = faceEl("faceGuide");
+            const kiri = faceEl("facePanahKiri");
+            const kanan = faceEl("facePanahKanan");
+            const perintah = faceEl("facePerintah");
+            if (lingkaran) {
+                lingkaran.classList.toggle("is-kiri", arah === "kiri");
+                lingkaran.classList.toggle("is-kanan", arah === "kanan");
+                lingkaran.classList.toggle("is-pas", arah === "tengah");
+            }
+            if (kiri) kiri.classList.toggle("is-tampil", arah === "kiri");
+            if (kanan) kanan.classList.toggle("is-tampil", arah === "kanan");
+            if (perintah) {
+                perintah.textContent = arah === "kiri" ? "Tengok ke KIRI perlahan"
+                    : arah === "kanan" ? "Tengok ke KANAN perlahan"
+                    : "Posisikan wajah di dalam lingkaran";
+            }
+            // Tandai pil gerakan yang sedang aktif
+            document.querySelectorAll("#faceDaftarGerak .pr-wajah-gerak-pil").forEach((pil) => {
+                const cocok = pil.dataset.gerak === arah;
+                pil.classList.toggle("is-aktif", cocok);
+                if (cocok) pil.classList.remove("is-selesai");
+            });
+        }
+
+        // Tandai satu gerakan selesai
+        function faceTandaiGerakSelesai(arah) {
+            const pil = document.querySelector(`#faceDaftarGerak .pr-wajah-gerak-pil[data-gerak="${arah}"]`);
+            if (pil) { pil.classList.remove("is-aktif"); pil.classList.add("is-selesai"); }
         }
 
         function faceStopKamera() {
@@ -2596,9 +2683,15 @@
         function resetFaceVerification() {
             faceStopKamera();
             faceHasil = null;
+            if (window.perbaruiSyaratKirim) perbaruiSyaratKirim();
             faceSedangJalan = false;
             facePesanError("");
             faceSetProgress(0);
+            // Kembalikan penanda gerakan ke keadaan awal
+            document.querySelectorAll("#faceDaftarGerak .pr-wajah-gerak-pil").forEach((pil) => {
+                pil.classList.remove("is-aktif", "is-selesai");
+            });
+            faceSetArah("tengah");
             faceTampilkanPanel("faceIdlePanel");
         }
 
@@ -2622,6 +2715,7 @@
 
             faceSedangJalan = true;
             faceHasil = null;
+            if (window.perbaruiSyaratKirim) perbaruiSyaratKirim();
             faceTampilkanPanel("faceCameraPanel");
             faceSetProgress(8);
             const statusEl = faceEl("faceStatus");
@@ -2637,6 +2731,7 @@
                 await video.play().catch(() => {});
 
                 faceSetProgress(20);
+            faceSetArah("tengah");
 
                 const hasil = await window.NexShopFaceVerification.verifikasiWajah({
                     video,
@@ -2654,7 +2749,17 @@
                         }
                         if (tahap === "memuat") faceSetProgress(75);
                         if (tahap === "ktp") faceSetProgress(80);
-                        if (tahap === "liveness") faceSetProgress(88);
+                        if (tahap === "liveness") {
+                            faceSetProgress(88);
+                            // Isyarat arah gaya Shopee: panah menyala dan
+                            // lingkaran bergeser sesuai gerakan yang diminta.
+                            const arahDiminta = /kiri/i.test(pesan) ? "kiri"
+                                : /kanan/i.test(pesan) ? "kanan"
+                                : "tengah";
+                            faceSetArah(arahDiminta);
+                            if (arahDiminta === "tengah") faceTandaiGerakSelesai("tengah");
+                            else faceTandaiGerakSelesai(arahDiminta === "kiri" ? "kanan" : "kiri");
+                        }
                         if (tahap === "selfie") faceSetProgress(94);
                     }
                 });
@@ -2670,7 +2775,10 @@
                 }
 
                 faceHasil = hasil;
+                if (window.perbaruiSyaratKirim) perbaruiSyaratKirim();
                 faceSetProgress(100);
+                ["tengah", "kiri", "kanan"].forEach(faceTandaiGerakSelesai);
+                faceSetArah("tengah");
                 faceTampilkanPanel("faceDonePanel");
 
                 const badge = faceEl("faceResultBadge");
@@ -2916,7 +3024,8 @@
             if (wadah) {
                 wadah.className = "pw-strength " + (pw ? k.kelas : "");
                 const isi = wadah.querySelector(".pw-strength-bar i");
-                if (isi) isi.style.width = (pw ? (k.skor / 4) * 100 : 0) + "%";
+                // Variabel CSS, bukan gaya inline (diblokir CSP).
+            if (isi) isi.style.setProperty("--pr-maju", (pw ? (k.skor / 4) * 100 : 0) + "%");
             }
             if (teks) teks.textContent = k.teks;
         }
@@ -3030,6 +3139,47 @@
         window.hpilihChannel = (ev) => { pilihChannel(ev.currentTarget || ev.target.closest(".channel-card")); };
 
         // ── Submit Register ──
+        // ===========================================================
+// SYARAT KIRIM: tampilkan APA yang masih kurang
+// ===========================================================
+// Pengguna sebelumnya menekan "Kirim Pengajuan", tidak terjadi apa-apa,
+// lalu mengira halamannya rusak. Sekarang daftar syarat ini mencentang
+// dirinya sendiri, dan tombol kirim menampilkan keadaannya dengan jujur.
+function perbaruiSyaratKirim() {
+    const ktpSiap = !!ktpFileHasil;
+    const wajahSiap = !!faceHasil;
+    const captchaSiap = !!window.__captchaRegisterSiap;
+
+    const atur = (id, siap, proses) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle("is-selesai", siap);
+        el.classList.toggle("is-proses", !siap && !!proses);
+        el.classList.toggle("is-belum", !siap && !proses);
+    };
+    atur("syaratKtp", ktpSiap, false);
+    atur("syaratWajah", wajahSiap, ktpSiap && !wajahSiap);
+    atur("syaratCaptcha", captchaSiap, false);
+
+    const btn = document.getElementById("btnRegisterSubmit");
+    const teks = document.getElementById("btnRegisterSubmitTeks");
+    if (!btn) return;
+
+    const semuaSiap = ktpSiap && wajahSiap && captchaSiap;
+    btn.setAttribute("aria-disabled", semuaSiap ? "false" : "true");
+    if (teks) {
+        teks.textContent = semuaSiap
+            ? "Kirim Pengajuan"
+            : (!ktpSiap ? "Potret KTP dulu"
+                : (!wajahSiap ? "Verifikasi wajah dulu"
+                    : "Selesaikan verifikasi keamanan"));
+    }
+}
+window.perbaruiSyaratKirim = perbaruiSyaratKirim;
+
+document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
+        perbaruiSyaratKirim();
+
         document.getElementById("formResellerRegister").addEventListener("submit", async (e) => {
             e.preventDefault();
             const errEl = document.getElementById("regErrorMsg");
@@ -3063,7 +3213,7 @@
             }
 
             btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner mkt-spin" style="font-size:1.1rem;" aria-hidden="true"></i> Memproses...`;
+            btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" class="pr-spin"><circle cx="12" cy="12" r="8.4" stroke-dasharray="34 14"/></svg> Memproses...`;
 
             try {
                 const captcha_token = window.NexShopAuthSecurity
@@ -3079,13 +3229,13 @@
                     throw new Error("Verifikasi wajah belum selesai. Klik \"Mulai Verifikasi Wajah\" lalu ikuti instruksinya.");
                 }
 
-                btn.innerHTML = `<i class="fa-solid fa-spinner mkt-spin" style="font-size:1.1rem;" aria-hidden="true"></i> Mengunggah selfie...`;
+                btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" class="pr-spin"><circle cx="12" cy="12" r="8.4" stroke-dasharray="34 14"/></svg> Mengunggah selfie...`;
                 const selfieUrl = await uploadSelfie(faceHasil.selfie);
                 if (!selfieUrl) {
                     throw new Error("Gagal mengunggah foto selfie. Coba ulangi verifikasi wajah.");
                 }
 
-                btn.innerHTML = `<i class="fa-solid fa-spinner mkt-spin" style="font-size:1.1rem;" aria-hidden="true"></i> Memproses...`;
+                btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" class="pr-spin"><circle cx="12" cy="12" r="8.4" stroke-dasharray="34 14"/></svg> Memproses...`;
 
                 const payload = {
                     email: document.getElementById("regEmail").value.trim(),
@@ -3149,7 +3299,7 @@
             prSembunyi(errEl);
 
             btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner mkt-spin" style="font-size:1.1rem;" aria-hidden="true"></i> Masuk...`;
+            btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" class="pr-spin"><circle cx="12" cy="12" r="8.4" stroke-dasharray="34 14"/></svg> Masuk...`;
 
             try {
                 const payload = {
@@ -3324,7 +3474,7 @@
                     const statusChip = document.getElementById("topWidgetStatusChip");
                     if (statusChip) {
                         statusChip.innerHTML = isApproved 
-                            ? `<span class="tv-badge-status tv-badge-sukses"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Akun Terverifikasi</span>` 
+                            ? `<span class="tv-badge-status tv-badge-sukses"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="m8.4 12.4 2.4 2.4 4.8-5.2"/></svg> Akun Terverifikasi</span>` 
                             : `<span class="tv-badge-status tv-badge-pending"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 4.6h9.2"/><path d="M7.4 19.4h9.2"/><path d="M8.4 4.6c0 3.4 3.6 4.6 3.6 7.4s-3.6 4-3.6 7.4"/><path d="M15.6 4.6c0 3.4-3.6 4.6-3.6 7.4s3.6 4 3.6 7.4"/></svg> Menunggu Verifikasi</span>`;
                     }
 
@@ -3411,8 +3561,8 @@
 
                 if (!Array.isArray(tiers) || !tiers.length) {
                     grid.innerHTML = `
-                <div class="tv-section-card" style="color:#475467;font-size:0.86rem;">
-                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <div class="tv-section-card" class="pr-teks-bantu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.8h.01"/></svg>
                     Tingkatan reseller belum dikonfigurasi admin.
                 </div>`;
                     return;
@@ -3458,10 +3608,10 @@
             } catch (err) {
                 console.error("loadTiers:", err);
                 grid.innerHTML = `
-            <div class="tv-section-card" style="color:#b42318;font-size:0.86rem;">
+            <div class="tv-section-card" class="pr-pesan-gagal">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6 20.4 19H3.6Z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/></svg>
                 Gagal memuat tingkatan reseller.
-                <button type="button" class="tv-btn-deposit-action" style="margin-top:0.75rem;" data-tier-retry>Coba lagi</button>
+                <button type="button" class="tv-btn-deposit-action" class="pr-jarak-atas" data-tier-retry>Coba lagi</button>
             </div>`;
                 const retryButton = grid.querySelector("[data-tier-retry]");
                 if (retryButton) retryButton.addEventListener("click", loadTiers);
@@ -3508,30 +3658,42 @@
                 }
             ];
 
+        // Ikon SVG untuk daftar keamanan akun. Diletakkan di sini supaya
+        // tidak ada string ikon FontAwesome yang tersisa di kode.
+        const IkonKeamanan = {
+            aktif: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="m8.4 12.4 2.4 2.4 4.8-5.2"/></svg>',
+            perhatian: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 8v4.4"/><path d="M12 15.8h.01"/></svg>',
+            kosong: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/></svg>'
+        };
+
             wrap.innerHTML = baris.map((b) => {
-                let ikon, warna;
+                // Ikon SVG sendiri (FontAwesome sudah tidak dipakai) dan
+                // kelas warna, BUKAN gaya inline -- style="..." diblokir
+                // CSP style-src-attr 'none' sehingga warnanya tidak akan
+                // pernah terpakai.
+                let ikon, kelasWarna;
                 if (!b.tersedia) {
-                    ikon = "fa-regular fa-circle";
-                    warna = "#64748b";
+                    ikon = IkonKeamanan.kosong;
+                    kelasWarna = "is-netral";
                 } else if (b.aktif) {
-                    ikon = "fa-solid fa-circle-check";
-                    warna = "#10b981";
+                    ikon = IkonKeamanan.aktif;
+                    kelasWarna = "is-aktif";
                 } else {
-                    ikon = "fa-solid fa-circle-exclamation";
-                    warna = "#f59e0b";
+                    ikon = IkonKeamanan.perhatian;
+                    kelasWarna = "is-perhatian";
                 }
 
                 // Baris untuk fitur yang belum ada tidak dibuat bisa diklik --
                 // menautkannya ke halaman pengaturan cuma bikin mitra mencari
                 // tombol yang memang tidak pernah ada di sana.
                 if (!b.tersedia) {
-                    return `<span class="tv-security-link-item" style="cursor:default;opacity:0.72;">
-                        <i class="${ikon}" style="font-size:0.85rem;color:${warna};" aria-hidden="true"></i>
+                    return `<span class="tv-security-link-item is-nonaktif">
+                        <span class="tv-security-ikon ${kelasWarna}">${ikon}</span>
                         <span>${escapeHtml(b.label)}</span>
                     </span>`;
                 }
                 return `<a href="#" data-security-view="${b.view}" class="tv-security-link-item">
-                    <i class="${ikon}" style="font-size:0.85rem;color:${warna};" aria-hidden="true"></i>
+                    <span class="tv-security-ikon ${kelasWarna}">${ikon}</span>
                     <span>${escapeHtml(b.label)}</span>
                 </a>`;
             }).join("");
@@ -3663,7 +3825,7 @@
             const listEl = document.getElementById("tvNewsFeedList");
             if (!listEl) return;
             if (!newsList || !newsList.length) {
-                listEl.innerHTML = `<div style="color:#475467;font-size:0.84rem;padding:1rem;">Belum ada pengumuman terbaru.</div>`;
+                listEl.innerHTML = `<div class="pr-teks-kosong">Belum ada pengumuman terbaru.</div>`;
                 return;
             }
             listEl.innerHTML = newsList.map(n => `
@@ -3693,7 +3855,7 @@
                 allOrders = await res.json().catch(() => ([]));
                 renderOrdersTable(allOrders);
             } catch (e) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#ef4444;padding:1.5rem;">Gagal memuat transaksi: ${escapeHtml(e.message)}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="pr-teks-kosong is-gagal">Gagal memuat transaksi: ${escapeHtml(e.message)}</td></tr>`;
             }
         }
 
@@ -3702,19 +3864,19 @@
             if (!tbody) return;
 
             if (!orders || !orders.length) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:2rem;color:#475467;">Belum ada riwayat transaksi.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="pr-teks-kosong">Belum ada riwayat transaksi.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = orders.map(o => `
                 <tr>
-                    <td><code style="color:#60a5fa;">${escapeHtml(o.ref_id || o.id)}</code></td>
-                    <td style="font-size:0.78rem;color:#475467;">${new Date(o.created_at).toLocaleString("id-ID")}</td>
-                    <td style="font-weight:700;color:#ffffff;">${escapeHtml(o.produk)}</td>
-                    <td style="color:#344054;">${escapeHtml(o.tujuan)}${o.server_id ? ` (${escapeHtml(o.server_id)})` : ''}</td>
-                    <td style="font-weight:800;color:#075fd3;">Rp ${(o.total || 0).toLocaleString("id-ID")}</td>
+                    <td><code class="pr-nilai-aksen">${escapeHtml(o.ref_id || o.id)}</code></td>
+                    <td class="pr-teks-bantu">${new Date(o.created_at).toLocaleString("id-ID")}</td>
+                    <td class="pr-nilai-terang">${escapeHtml(o.produk)}</td>
+                    <td class="pr-teks-utama">${escapeHtml(o.tujuan)}${o.server_id ? ` (${escapeHtml(o.server_id)})` : ''}</td>
+                    <td class="pr-nilai-utama">Rp ${(o.total || 0).toLocaleString("id-ID")}</td>
                     <td><span class="tv-badge-status ${o.status === 'success' ? 'tv-badge-sukses' : (o.status === 'pending' ? 'tv-badge-pending' : 'tv-badge-gagal')}">${escapeHtml(o.status)}</span></td>
-                    <td><code style="font-size:0.75rem;color:#344054;">${escapeHtml(o.sn || '-')}</code></td>
+                    <td><code class="pr-teks-bantu">${escapeHtml(o.sn || '-')}</code></td>
                 </tr>
             `).join("");
         }
@@ -3962,7 +4124,7 @@
             const submitBtn = document.getElementById("btnSubmitDeposit");
             const origText = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner mkt-spin" style="font-size:1.1rem;" aria-hidden="true"></i> Menyiapkan Tagihan...`;
+            submitBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" class="pr-spin"><circle cx="12" cy="12" r="8.4" stroke-dasharray="34 14"/></svg> Menyiapkan Tagihan...`;
 
             try {
                 const res = await fetch(`${API_BASE}/wallet/topup`, {
@@ -4082,21 +4244,21 @@
                 const mutations = data.transactions || [];
 
                 if (!mutations.length) {
-                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:2rem;color:#475467;">Belum ada mutasi saldo tercatat.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="5" class="pr-teks-kosong">Belum ada mutasi saldo tercatat.</td></tr>`;
                     return;
                 }
 
                 tbody.innerHTML = mutations.map(m => `
                     <tr>
-                        <td style="font-size:0.78rem;color:#475467;">${new Date(m.created_at).toLocaleString("id-ID")}</td>
+                        <td class="pr-teks-bantu">${new Date(m.created_at).toLocaleString("id-ID")}</td>
                         <td><span class="tv-badge-status ${m.direction === 'IN' ? 'tv-badge-sukses' : 'tv-badge-gagal'}">${escapeHtml(m.type)}</span></td>
                         <td style="font-weight:800;color:${m.direction === 'IN' ? '#067647' : '#b42318'};">${m.direction === 'IN' ? '+' : '-'} Rp ${Number(m.amount).toLocaleString("id-ID")}</td>
-                        <td style="font-weight:700;color:#075fd3;">Rp ${Number(m.balance_after).toLocaleString("id-ID")}</td>
-                        <td style="color:#344054;font-size:0.82rem;">${escapeHtml(m.description || m.reference_id)}</td>
+                        <td class="pr-nilai-utama">Rp ${Number(m.balance_after).toLocaleString("id-ID")}</td>
+                        <td class="pr-teks-bantu">${escapeHtml(m.description || m.reference_id)}</td>
                     </tr>
                 `).join("");
             } catch (e) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#ef4444;padding:1.5rem;">Gagal memuat mutasi: ${escapeHtml(e.message)}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="pr-teks-kosong is-gagal">Gagal memuat mutasi: ${escapeHtml(e.message)}</td></tr>`;
             }
         }
 

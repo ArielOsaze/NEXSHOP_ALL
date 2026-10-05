@@ -620,10 +620,24 @@
         kanvas.height = Math.round(tinggiAsli * skala);
 
         const ctx = kanvas.getContext("2d");
-        // Cermin: kamera depan menampilkan gambar terbalik, dan pendaftar
-        // terbiasa melihat dirinya seperti di cermin.
-        ctx.translate(kanvas.width, 0);
-        ctx.scale(-1, 1);
+        // JANGAN membalik gambar di sini.
+        //
+        // BUG YANG DIPERBAIKI: sebelumnya gambar selfie dibalik horizontal
+        // (translate + scale(-1,1)) dengan alasan "pendaftar terbiasa
+        // melihat dirinya seperti di cermin". Itu keliru, dan akibatnya
+        // nyata:
+        //
+        //   1. Foto selfie yang diterima admin dan disimpan sebagai bukti
+        //      KYC tampil TERBALIK — teks di latar belakang jadi terbalik
+        //      dan wajah tidak sesuai kenyataan.
+        //   2. Perbandingan wajah dengan foto KTP bisa terganggu, karena
+        //      fitur wajah (jarak mata, posisi tahi lalat, bentuk rahang)
+        //      tidak simetris — mencerminkan gambar menggeser titik-titik
+        //      itu ke sisi yang salah.
+        //
+        // Efek cermin sebaiknya hanya pada TAMPILAN pratinjau video (CSS),
+        // bukan pada gambar yang disimpan. Sekarang gambar diambil apa
+        // adanya, sesuai yang ditangkap kamera.
         ctx.drawImage(video, 0, 0, kanvas.width, kanvas.height);
 
         return new Promise((resolve) => {

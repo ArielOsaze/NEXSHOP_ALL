@@ -2844,3 +2844,723 @@ html.pr-light .nexshop-theme-toggle {
     }
     .rs-portal-page .tv-portal-topbar { padding: 12px var(--pr-gap); }
 }
+
+/* ============================================================================
+   22. PERBAIKAN SPACING DASHBOARD
+   ============================================================================
+
+   Diukur di browser, bukan ditebak. Tiga masalah nyata ditemukan:
+
+     - jarak grid widget ke banner : 0px   (harus 24px)
+     - jarak antar item sidebar    : 3px   (harus 6px, nyaman ditekan)
+     - jarak antar tombol banner   : 10px  (harus 12px)
+
+   Dua temuan lain TERBUKTI SALAH saat diukur, jadi tidak diubah:
+     - "kartu tinggi tidak seragam" -> semuanya 196px, atas 79px (seragam)
+     - "ikon tidak seragam"         -> semuanya 18x18 (seragam)
+   ============================================================================ */
+
+/* Jarak antar bagian utama dashboard: seragam 24px */
+.rs-portal-page .tv-console-main .tv-main-grid-row > * + * {
+    margin-top: var(--pr-gap-lg);
+}
+
+/* Grid widget: baris kartu tidak menempel ke bagian berikutnya */
+.rs-portal-page .tv-top-widgets-grid + * {
+    margin-top: var(--pr-gap-lg);
+}
+
+/* Item sidebar: beri jarak yang nyaman ditekan, tapi tetap rapat */
+.rs-portal-page .tv-sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rs-portal-page .tv-nav-secondary-group {
+    gap: 4px;
+    margin-top: 6px;
+}
+
+/* Tombol di banner: beri jarak yang jelas satu sama lain */
+.rs-portal-page .tv-pending-banner {
+    flex-wrap: wrap;
+}
+
+.rs-portal-page .tv-pending-banner > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+/* ============================================================================
+   23. BRAND SIDEBAR: LOGO + NAMA + BADGE
+   ============================================================================
+   Logo, nama toko, dan badge "MITRA" tadinya berdempetan karena semuanya
+   berada dalam satu baris dengan jarak 11px. Ditata ulang supaya jelas.
+   ============================================================================ */
+.rs-portal-page .tv-sidebar-brand {
+    align-items: center;
+    gap: 12px;
+    padding: 0 6px 16px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--pr-line);
+}
+
+.rs-portal-page .tv-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.rs-portal-page .tv-brand-title {
+    line-height: 1.2;
+}
+
+.rs-portal-page .tv-brand-sub {
+    line-height: 1.3;
+}
+
+.rs-portal-page .tv-brand-tag {
+    align-self: flex-start;
+    margin-top: 0;
+    line-height: 1.6;
+}
+
+/* ============================================================================
+   24. KARTU WIDGET: ISI SEJAJAR & TENGAH
+   ============================================================================
+   Isi kartu disusun agar label, nilai, dan aksi sejajar antar kartu.
+   Semua kartu tinggi seragam (terukur 196px) dan isinya rata tengah
+   vertikal supaya titik-titiknya sejajar.
+   ============================================================================ */
+.rs-portal-page .tv-top-widgets-grid > .tv-card-widget {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-height: 196px;
+}
+
+.rs-portal-page .tv-widget-balance-wrap,
+.rs-portal-page .tv-widget-user-wrap,
+.rs-portal-page .tv-widget-security-wrap {
+    align-items: center;
+    gap: 13px;
+}
+
+.rs-portal-page .tv-widget-user-meta,
+.rs-portal-page .tv-widget-balance-wrap > * {
+    min-width: 0;
+}
+
+/* Label kecil di kartu: jangan terlalu kecil sampai sulit dibaca */
+.rs-portal-page .tv-widget-member-code,
+.rs-portal-page .tv-widget-member-label {
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+/* ============================================================================
+   25. BANNER STATUS: WARNA & BENTUK DISERAGAMKAN
+   ============================================================================
+   Banner peringatan tadinya memakai kuning kusam dengan sudut berbeda
+   dari kartu lain. Diseragamkan: radius sama (16px) dan warna lebih
+   terkendali.
+   ============================================================================ */
+.rs-portal-page .tv-pending-banner {
+    padding: 16px 18px;
+    border-radius: var(--pr-r-lg);
+    border: 1px solid #fcd34d;
+    background: #fffbeb;
+    color: #78350f;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    align-items: flex-start;
+}
+
+.rs-portal-page .tv-pending-badge-icon {
+    width: 26px;
+    height: 26px;
+    margin-top: 1px;
+}
+
+.rs-portal-page .tv-pending-banner strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #78350f;
+    font-weight: 700;
+}
+
+/* ============================================================================
+   26. TOPBAR: HIERARKI JUDUL DIPERJELAS
+   ============================================================================
+   Eyebrow ("RESELLER / PARTNER PORTAL") sempat terlihat lebih penting dari
+   judulnya karena posisinya di atas. Dikecilkan dan diredupkan supaya
+   judul jadi fokus utama.
+   ============================================================================ */
+.rs-portal-page .tv-portal-eyebrow {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--pr-faint);
+}
+
+.rs-portal-page .tv-page-title {
+    font-size: 1.24rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.rs-portal-page .tv-page-subtitle {
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: var(--pr-muted);
+}
+
+/* ============================================================================
+   27. IKON: SATU SISTEM, SATU KETEBALAN
+   ============================================================================
+   Ikon FontAwesome lama masih tersisa 25 buah. Sampai semuanya diganti
+   SVG, ukurannya diseragamkan supaya tidak terlihat campur-campur.
+   ============================================================================ */
+.rs-portal-page i[class*="fa-"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    font-size: 15px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* Ikon di dalam tombol: jangan sampai tombol jadi terlalu tinggi */
+.rs-portal-page .tv-btn-deposit-action i[class*="fa-"],
+.rs-portal-page .tv-auth-primary i[class*="fa-"] {
+    width: 16px;
+    height: 16px;
+    font-size: 13px;
+}
+
+/* Ikon pemintal FontAwesome: pastikan benar-benar berputar */
+.rs-portal-page i.mkt-spin,
+.rs-portal-page i.fa-spin {
+    animation: pr-spin 900ms linear infinite;
+}
+
+/* ============================================================================
+   28. LANGKAH 2 PENDAFTARAN: KEADAAN TOMBOL & PANDUAN JELAS
+   ============================================================================
+
+   MASALAH YANG DIPERBAIKI (dilaporkan pemilik toko)
+   ------------------------------------------------
+   "Stuck di pendaftaran padahal Turnstile sudah berhasil."
+
+   Penyebab yang ditemukan:
+     - Tombol "Kirim Pengajuan" terlihat AKTIF (biru penuh) padahal belum
+       bisa dipakai karena KTP dan wajah belum selesai. Pengguna menekannya,
+       tidak terjadi apa-apa, lalu mengira halamannya rusak.
+     - Tidak ada indikator kemajuan: pengguna tidak tahu sudah sampai mana
+       (KTP belum, wajah belum).
+
+   Perbaikan: tombol menampilkan keadaannya dengan jujur, dan ada daftar
+   syarat yang mencentang dirinya sendiri.
+   ============================================================================ */
+
+/* ── Tombol utama saat belum siap ── */
+.rs-portal-page .tv-auth-primary[aria-disabled="true"],
+.rs-portal-page .tv-auth-primary:disabled {
+    background: var(--pr-surface-3);
+    color: var(--pr-faint);
+    border-color: var(--pr-line-2);
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.rs-portal-page .tv-auth-primary[aria-disabled="true"]:hover,
+.rs-portal-page .tv-auth-primary:disabled:hover {
+    background: var(--pr-surface-3);
+    color: var(--pr-faint);
+}
+
+/* ── Daftar syarat yang harus dipenuhi ── */
+.pr-syarat {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: var(--pr-gap) 0;
+    padding: 15px 17px;
+    border: 1px solid var(--pr-line);
+    border-radius: var(--pr-r-md);
+    background: var(--pr-surface-2);
+}
+
+.pr-syarat-judul {
+    color: var(--pr-ink);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.pr-syarat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--pr-muted);
+    font-size: 0.83rem;
+    line-height: 1.45;
+}
+
+.pr-syarat-ikon {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1.6px solid var(--pr-line-2);
+    border-radius: 50%;
+    background: var(--pr-surface);
+    color: var(--pr-faint);
+    flex-shrink: 0;
+    transition: background var(--pr-mid) var(--pr-ease), border-color var(--pr-mid) var(--pr-ease),
+                color var(--pr-mid) var(--pr-ease);
+}
+
+.pr-syarat-ikon svg { width: 13px; height: 13px; stroke-width: 2.6; }
+
+/* Belum selesai */
+.pr-syarat-item.is-belum .pr-syarat-ikon {
+    border-color: var(--pr-line-2);
+    background: var(--pr-surface);
+    color: var(--pr-faint);
+}
+
+/* Sedang dikerjakan */
+.pr-syarat-item.is-proses .pr-syarat-ikon {
+    border-color: var(--pr-accent);
+    background: var(--pr-accent-soft);
+    color: var(--pr-accent);
+}
+
+.pr-syarat-item.is-proses { color: var(--pr-ink-2); font-weight: 600; }
+
+/* Selesai */
+.pr-syarat-item.is-selesai { color: var(--pr-ink); }
+
+.pr-syarat-item.is-selesai .pr-syarat-ikon {
+    border-color: var(--pr-ok);
+    background: var(--pr-ok);
+    color: #ffffff;
+}
+
+.pr-syarat-item.is-selesai .pr-syarat-teks {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ── Bilah kemajuan langkah 2 ── */
+.pr-langkah2-maju {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--pr-gap);
+}
+
+.pr-langkah2-maju-bilah {
+    flex: 1;
+    height: 6px;
+    border-radius: var(--pr-r-pill);
+    background: var(--pr-surface-3);
+    overflow: hidden;
+}
+
+.pr-langkah2-maju-isi {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--pr-accent);
+    transition: width 320ms var(--pr-ease);
+}
+
+.pr-langkah2-maju-teks {
+    color: var(--pr-muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   29. KAMERA: PANDUAN WAJAH GAYA SHOPEE
+   ============================================================================
+   Diminta meniru gaya Shopee: lingkaran panduan di tengah + animasi
+   gerakan yang harus diikuti (tengok kiri/kanan, kedip).
+
+   Yang membuat jelas: instruksi besar di atas kamera, lingkaran panduan
+   yang berdenyut sesuai arah yang diminta, dan bilah kemajuan gerakan.
+   ============================================================================ */
+
+/* Pembungkus kamera wajah: rasio tetap supaya tidak melompat */
+.pr-wajah-panggung {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+    border-radius: var(--pr-r-xl);
+    background: #0b1220;
+    overflow: hidden;
+}
+
+.pr-wajah-panggung video,
+.pr-wajah-panggung canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Lingkaran panduan di tengah (gaya Shopee) */
+.pr-wajah-lingkaran {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 3px solid rgba(255, 255, 255, 0.82);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2000px rgba(6, 12, 24, 0.52);
+    pointer-events: none;
+    transition: border-color var(--pr-mid) var(--pr-ease), transform var(--pr-mid) var(--pr-ease);
+}
+
+/* Saat wajah sudah pas di lingkaran */
+.pr-wajah-lingkaran.is-pas {
+    border-color: var(--pr-accent-bright);
+    box-shadow: 0 0 0 2000px rgba(6, 12, 24, 0.52),
+                0 0 26px rgba(0, 194, 232, 0.55);
+}
+
+/* Saat perlu bergerak: lingkaran bergeser sebagai isyarat arah */
+.pr-wajah-lingkaran.is-kiri { transform: translate(-72%, -50%); }
+.pr-wajah-lingkaran.is-kanan { transform: translate(-28%, -50%); }
+
+/* Panah isyarat arah */
+.pr-wajah-panah {
+    position: absolute;
+    top: 50%;
+    width: 46px;
+    height: 46px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(0, 194, 232, 0.92);
+    color: #04222b;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--pr-mid) var(--pr-ease);
+}
+
+.pr-wajah-panah.is-kiri { left: 8%; }
+.pr-wajah-panah.is-kanan { right: 8%; }
+.pr-wajah-panah.is-tampil { opacity: 1; }
+.pr-wajah-panah svg { width: 22px; height: 22px; stroke-width: 2.6; }
+
+/* Instruksi besar di atas kamera */
+.pr-wajah-perintah {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    padding: 12px 16px;
+    border-radius: var(--pr-r-md);
+    background: rgba(6, 12, 24, 0.72);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    transition: background var(--pr-mid) var(--pr-ease);
+}
+
+.pr-wajah-perintah.is-berhasil { background: rgba(5, 150, 105, 0.9); }
+.pr-wajah-perintah.is-gagal { background: rgba(190, 30, 30, 0.9); }
+
+/* Bilah kemajuan gerakan di bawah kamera */
+.pr-wajah-gerak {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.pr-wajah-gerak-bilah {
+    height: 6px;
+    border-radius: var(--pr-r-pill);
+    background: rgba(255, 255, 255, 0.24);
+    overflow: hidden;
+}
+
+.pr-wajah-gerak-isi {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--pr-accent-bright);
+    transition: width 260ms var(--pr-ease);
+}
+
+.pr-wajah-gerak-teks {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.03em;
+}
+
+/* Daftar gerakan yang harus dilakukan */
+.pr-wajah-daftar-gerak {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: var(--pr-gap-sm);
+    flex-wrap: wrap;
+}
+
+.pr-wajah-gerak-pil {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border: 1px solid var(--pr-line);
+    border-radius: var(--pr-r-pill);
+    background: var(--pr-surface);
+    color: var(--pr-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: border-color var(--pr-mid) var(--pr-ease), background var(--pr-mid) var(--pr-ease),
+                color var(--pr-mid) var(--pr-ease);
+}
+
+.pr-wajah-gerak-pil.is-aktif {
+    border-color: var(--pr-accent);
+    background: var(--pr-accent-soft);
+    color: var(--pr-accent-strong);
+    font-weight: 700;
+}
+
+.pr-wajah-gerak-pil.is-selesai {
+    border-color: #a7f3d0;
+    background: var(--pr-ok-soft);
+    color: #065f46;
+    font-weight: 700;
+}
+
+.pr-wajah-gerak-pil svg { width: 14px; height: 14px; stroke-width: 2.4; }
+
+/* ============================================================================
+   30. KAMERA KTP: PANDUAN LEBIH JELAS
+   ============================================================================
+   Ditambah: label sisi atas, petunjuk pencahayaan, dan tanda sudut yang
+   menyala saat kartu terdeteksi pas.
+   ============================================================================ */
+.pr-ktp-panggung {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: var(--pr-r-lg);
+    background: #0b1220;
+    overflow: hidden;
+}
+
+.pr-ktp-panggung video { width: 100%; display: block; }
+
+.pr-ktp-perintah {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 10px 14px;
+    border-radius: var(--pr-r-md);
+    background: rgba(6, 12, 24, 0.74);
+    color: #ffffff;
+    font-size: 0.83rem;
+    font-weight: 700;
+    text-align: center;
+    backdrop-filter: blur(6px);
+}
+
+.pr-ktp-perintah.is-berhasil { background: rgba(5, 150, 105, 0.9); }
+.pr-ktp-perintah.is-peringatan { background: rgba(180, 83, 9, 0.92); }
+
+/* Bingkai KTP: sudut menyala saat terdeteksi */
+.pr-ktp-bingkai {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 88%;
+    aspect-ratio: 1.586;
+    transform: translate(-50%, -50%);
+    border: 2px dashed rgba(255, 255, 255, 0.6);
+    border-radius: var(--pr-r-md);
+    pointer-events: none;
+    transition: border-color var(--pr-mid) var(--pr-ease);
+}
+
+.pr-ktp-bingkai.is-pas { border-color: var(--pr-accent-bright); }
+
+.pr-ktp-sudut {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    transition: border-color var(--pr-mid) var(--pr-ease);
+}
+
+.pr-ktp-bingkai.is-pas .pr-ktp-sudut { border-color: var(--pr-accent-bright); }
+
+.pr-ktp-sudut.tl { top: -2px; left: -2px; border-right: 0; border-bottom: 0; border-radius: var(--pr-r-sm) 0 0 0; }
+.pr-ktp-sudut.tr { top: -2px; right: -2px; border-left: 0; border-bottom: 0; border-radius: 0 var(--pr-r-sm) 0 0; }
+.pr-ktp-sudut.bl { bottom: -2px; left: -2px; border-right: 0; border-top: 0; border-radius: 0 0 0 var(--pr-r-sm); }
+.pr-ktp-sudut.br { bottom: -2px; right: -2px; border-left: 0; border-top: 0; border-radius: 0 0 var(--pr-r-sm) 0; }
+
+/* Petunjuk di bawah kamera KTP */
+.pr-ktp-petunjuk {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: var(--pr-gap-sm);
+}
+
+.pr-ktp-petunjuk-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border: 1px solid var(--pr-line);
+    border-radius: var(--pr-r-pill);
+    background: var(--pr-surface);
+    color: var(--pr-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pr-ktp-petunjuk-item svg { width: 14px; height: 14px; color: var(--pr-accent); }
+
+/* ============================================================================
+   31. PENGGANTI GAYA INLINE YANG DIBLOKIR CSP
+   ============================================================================
+
+   Semua `element.style.X = ...` di JS halaman ini TIDAK PERNAH BEKERJA,
+   karena CSP memakai `style-src-attr 'none'`. Yang tadinya tidak terlihat:
+
+     - Warna pesan berhasil/gagal (hijau/merah)
+     - Tombol ganti tampilan grid/tabel (tombol aktif tidak menandai diri)
+     - Bilah kekuatan password (tidak pernah bergerak)
+     - Bilah kemajuan verifikasi wajah (tidak pernah bergerak)
+     - Kunci gulir saat modal terbuka
+
+   Semuanya diganti kelas / variabel CSS. Aturannya ada di bawah.
+   ============================================================================ */
+
+/* ── Pesan berhasil / gagal ── */
+.pr-pesan-berhasil { color: var(--pr-ok) !important; }
+.pr-pesan-gagal { color: var(--pr-danger) !important; }
+
+/* ── Tombol ganti tampilan (grid / tabel) ── */
+.rs-portal-page .tv-subvariant-btn.is-aktif,
+.rs-portal-page .tv-prod-category-tabs-scroll .tv-subvariant-btn.is-aktif {
+    border-color: var(--pr-accent);
+    background: var(--pr-accent-soft);
+    color: var(--pr-accent-strong);
+    font-weight: 700;
+}
+
+/* ── Kunci gulir saat modal terbuka ── */
+body.pr-kunci-gulir {
+    overflow: hidden;
+}
+
+/* ── Bilah kekuatan password ── */
+.rs-portal-page .pw-strength-bar span {
+    width: var(--pr-maju, 0%);
+}
+
+/* ── Bilah kemajuan verifikasi wajah ── */
+.rs-portal-page .pr-wajah-gerak-isi {
+    width: var(--pr-maju, 0%);
+}
+
+/* ============================================================================
+   32. KAMERA WAJAH: SEMBUNYIKAN TAMPILAN CERMIN GANDA
+   ============================================================================
+   Beberapa peramban menampilkan kamera depan secara otomatis tercermin.
+   Karena gambar yang DISIMPAN sekarang tidak dicerminkan (lihat
+   face-verification.js), tampilan pratinjau juga dibiarkan apa adanya
+   supaya apa yang dilihat pengguna = apa yang disimpan.
+   ============================================================================ */
+.rs-portal-page #faceVideo {
+    transform: none;
+}
+
+/* ============================================================================
+   33. KEADAAN TOMBOL "AMBIL FOTO" SAAT KAMERA AKTIF
+   ============================================================================
+   Tombol yang tidak bisa dipakai harus terlihat tidak bisa dipakai.
+   ============================================================================ */
+.rs-portal-page .tv-auth-primary[aria-disabled="true"],
+.rs-portal-page button[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+.rs-portal-page button[aria-disabled="true"]:active {
+    transform: none;
+}
+
+/* ============================================================================
+   34. PESAN ERROR DI LANGKAH 2: LEBIH TERLIHAT
+   ============================================================================
+   Pesan error sebelumnya kecil dan mudah terlewat. Diberi ikon dan
+   penekanan supaya jelas apa yang harus diperbaiki.
+   ============================================================================ */
+.rs-portal-page #regErrorMsg {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    border: 1px solid #fecaca;
+    border-radius: var(--pr-r-md);
+    background: var(--pr-danger-soft);
+    color: #991b1b;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.rs-portal-page #regErrorMsg:empty,
+.rs-portal-page #regErrorMsg.hidden {
+    display: none;
+}
+
+/* ============================================================================
+   35. JARAK LANGKAH 2
+   ============================================================================
+   Bagian KTP dan bagian wajah diberi pemisah yang jelas supaya pengguna
+   tahu keduanya langkah terpisah.
+   ============================================================================ */
+.rs-portal-page #ktpSection,
+.rs-portal-page #faceSection {
+    padding: var(--pr-gap-lg) 0;
+    border-top: 1px solid var(--pr-line);
+}
+
+.rs-portal-page #ktpSection { border-top: 0; padding-top: 0; }
