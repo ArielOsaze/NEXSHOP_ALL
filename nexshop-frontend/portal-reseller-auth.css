@@ -437,3 +437,84 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   15. BUG: TEKS KOTAK INFO BERTUMPUK (flex row dengan 2 anak)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN LEWAT PEMERIKSAAN MATA (vision: "Teks 'Akun portal terpisah.'
+   dan penjelasannya saling menempel/bertumpuk. Ini bug tampilan yang harus
+   segera diperbaiki")
+
+   TERUKUR: .tv-auth-separation-note = flex, arah=row, 430x91px, 2 anak:
+       <strong> "Akun portal terpisah."       57px lebar -> membungkus 3 BARIS
+       <span>   "Partner Portal memakai..."  332px lebar
+
+   Karena `flex-direction: row`, <strong> hanya dapat 57px dan teksnya
+   terpecah jadi 3 baris sementara penjelasannya di sebelahnya. Hasilnya
+   terlihat bertumpuk dan tidak terbaca.
+
+   PERBAIKAN: judul di ATAS, penjelasan di BAWAH (column), dan judulnya
+   TIDAK membungkus.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-auth-separation-note {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 13px 16px !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: var(--pr-ink-2) !important;
+    background: var(--pr-surface-accent) !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-left: 3px solid var(--pr-accent) !important;
+    border-radius: 0 var(--pr-r-md) var(--pr-r-md) 0 !important;
+    margin: var(--pr-gap) 0 !important;
+}
+
+.rs-portal-page .tv-auth-separation-note > strong {
+    display: block !important;
+    width: 100% !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: var(--pr-ink) !important;
+    white-space: normal !important;
+}
+
+.rs-portal-page .tv-auth-separation-note > span {
+    display: block !important;
+    width: 100% !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: var(--pr-ink-2) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. JARAK TOMBOL -> LINK LUPA PASSWORD (vision: "terlalu jauh")
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth .tv-auth-links,
+.rs-portal-page #sectionAuth .tv-auth-footer,
+.rs-portal-page #sectionAuth [class*="forgot"],
+.rs-portal-page #sectionAuth [class*="lupa"] {
+    margin-top: var(--pr-gap-sm) !important;
+    text-align: center;
+}
+
+.rs-portal-page #sectionAuth button[type="submit"] + * {
+    margin-top: var(--pr-gap-sm) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   17. IKON DI DALAM TOMBOL: SEJAJAR SEMPURNA
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth button svg,
+.rs-portal-page #sectionAuth button i,
+.rs-portal-page #sectionAuth .tv-auth-primary svg {
+    flex-shrink: 0 !important;
+    width: 18px !important;
+    height: 18px !important;
+    align-self: center;
+}
