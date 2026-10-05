@@ -118,7 +118,7 @@
     padding: 14px 16px !important;
     margin-bottom: var(--pr-gap) !important;
     background: var(--pr-warn-soft) !important;
-    border: 1px solid #fcd34d !important;
+    border: 1px solid var(--pr-warn-line, #fcd34d) !important;
     border-radius: var(--pr-r-lg) !important;
     box-shadow: none !important;
 }
@@ -174,7 +174,7 @@
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 7px;
+    gap: 8px;
     width: auto !important;
     min-height: 40px !important;
     padding: 9px 15px !important;
@@ -221,7 +221,7 @@
     border-radius: 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 3px !important;
+    gap: 4px !important;
 }
 
 .rs-portal-page .tv-transaksi-stats-row > * + * {
@@ -265,7 +265,7 @@
     padding: 10px 14px !important;
     font-size: 14.5px !important;
     border-radius: var(--pr-r-md) !important;
-    gap: 11px !important;
+    gap: 12px !important;
 }
 
 .rs-portal-page .tv-nav-link svg,
@@ -388,7 +388,7 @@
 .rs-portal-page .tv-widget-security-wrap > *:first-child {
     display: flex !important;
     align-items: center !important;
-    gap: 7px !important;
+    gap: 8px !important;
 }
 
 /* Kartu saldo: nominal + tombol dalam SATU baris, bukan bertumpuk */
@@ -532,7 +532,7 @@
 .rs-portal-page .tv-widget-user-wrap,
 .rs-portal-page .tv-widget-balance-wrap,
 .rs-portal-page .tv-widget-security-wrap {
-    gap: 5px !important;
+    gap: 6px !important;
 }
 
 .rs-portal-page .tv-widget-user-wrap > *,
@@ -617,7 +617,7 @@
     grid-area: judul !important;
     display: flex !important;
     align-items: center !important;
-    gap: 7px !important;
+    gap: 8px !important;
     min-width: 0 !important;
 }
 

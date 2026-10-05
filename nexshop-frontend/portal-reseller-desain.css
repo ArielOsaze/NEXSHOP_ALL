@@ -95,7 +95,7 @@
 .rs-portal-page #formResellerRegister .reg-group-hint.is-wajib {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     color: var(--pr-warn);
     font-weight: 600;
     padding: 3px 9px;
@@ -163,7 +163,7 @@
 }
 
 /* ── Kartu cara jual ── */
-.rs-portal-page #formResellerRegister .channel-grid { gap: 11px; }
+.rs-portal-page #formResellerRegister .channel-grid { gap: 12px; }
 
 .rs-portal-page #formResellerRegister .channel-card {
     position: relative;
@@ -361,13 +361,13 @@
 .rs-portal-page #formResellerRegister .pw-strength {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     margin-top: 8px;
 }
 
 .rs-portal-page #formResellerRegister .pw-strength-bar {
     display: flex;
-    gap: 3px;
+    gap: 4px;
     flex: 1;
     height: 5px;
 }
@@ -461,7 +461,7 @@
 .rs-portal-page #formResellerRegister .face-note {
     display: flex;
     align-items: flex-start;
-    gap: 9px;
+    gap: 8px;
     border: 1px solid var(--pr-accent-line);
     border-radius: var(--pr-radius-sm);
     background: var(--pr-accent-soft);

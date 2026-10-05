@@ -383,14 +383,14 @@
     margin: var(--pr-gap-sm) 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 9px !important;
+    gap: 8px !important;
 }
 
 .rs-portal-page #authPaneRegister li,
 .rs-portal-page #sectionAuth li {
     display: flex !important;
     align-items: flex-start;
-    gap: 9px;
+    gap: 8px;
     font-size: 14px !important;
     line-height: 1.6 !important;
     color: var(--pr-ink-2) !important;
