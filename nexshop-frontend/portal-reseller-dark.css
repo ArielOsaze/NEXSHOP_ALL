@@ -2593,3 +2593,42 @@
         background-position: 0 0 !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   37. PESAN "TIDAK ADA OPERATOR" JADI KOTAK TIPIS 23px
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR di halaman Produk (kategori tanpa produk):
+
+     .tv-operator-grid-box   1116x23   display: flex
+     teks: "Tidak ada operator pada kategori ini"
+
+   Wadahnya selebar 1116px tapi TINGGI HANYA 23px -- kotak sangat gepeng
+   yang terbaca sebagai pil panjang. Wadah itu dirancang untuk GRID KARTU
+   OPERATOR, tapi saat isinya cuma satu baris pesan, tingginya runtuh jadi
+   setinggi teks.
+
+   Perbaikan: saat tidak ada isi kartu, jadikan pesan biasa tanpa kotak.
+   Tinggi minimum 56px supaya proporsional kalau tetap ingin terlihat
+   sebagai area kosong. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box:not(:has(.tv-operator-thumb)) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 96px !important;
+    padding: 16px !important;
+    border: 1px dashed var(--dk-line-2) !important;
+    border-radius: var(--dk-r-md) !important;
+    background: none !important;
+    color: var(--dk-ink-3) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+}
+
+/* Grid kartu produk/operator: kalau kosong, jangan sisakan kotak tipis */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-cards-grid:empty,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box:empty {
+    display: none !important;
+}
