@@ -2003,3 +2003,55 @@
         max-width: none !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   25. SISA 2px DI 1366x768
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: dokumen 770px di layar 768px -- kurang 2px saja.
+   Layout 32-770, kartu 686px.
+
+   Perbaikan: di tinggi layar 700-820px, padding vertikal layout dikurangi
+   2px lagi supaya benar-benar muat. Tidak mengubah apa pun yang terlihat.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (min-height: 701px) and (max-height: 820px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   26. 1024x768: NARASI DI BAWAH FORM (SUDAH BENAR) -- RAPATKAN SEDIKIT
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 1024x768: dokumen 1151px, scroll 383px.
+   Tata letaknya sudah BENAR: kartu di atas (top=42), narasi di bawah
+   (top=756). Jadi scroll-nya karena narasi 353px -- itu konten tambahan,
+   bukan bug. Tapi bisa dirapatkan supaya tidak terlalu panjang.
+
+   Perbaikan: di lebar 981-1080px, jarak kartu->narasi dikecilkan dan
+   narasi dipadatkan. */
+@media (min-width: 981px) and (max-width: 1080px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        gap: 22px !important;
+        padding-bottom: 24px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro > p {
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+        margin-bottom: 16px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-list > li {
+        padding: 10px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+        font-size: 26px !important;
+        margin-bottom: 10px !important;
+    }
+}
