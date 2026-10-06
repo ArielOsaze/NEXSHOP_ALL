@@ -2214,3 +2214,108 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-table-card select {
     background: var(--dk-surface-2) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   33. KOTAK BERSARANG DI PANEL KEAMANAN (temuan: 6 lapis)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Diukur jalur tombol "Aktifkan 2FA" di Pengaturan:
+
+     1. BUTTON                       bg solid, garis 1px     <- kotak
+     2. DIV (tanpa kelas)            bg transparan           <- bukan kotak
+     3. DIV (tanpa kelas)            bg rgba(255,255,255,.03)
+                                     garis rgba(255,255,255,.08)  <- KOTAK
+     4. DIV (tanpa kelas)            bg transparan           <- bukan kotak
+     5. SECTION .tv-security-panel   garis 1px               <- KOTAK
+     6. DIV .tv-section-card         bg solid, garis 1px     <- KOTAK
+
+   Jadi ada TIGA kotak bersarang: kartu utama -> panel keamanan -> kotak
+   langkah 2FA -> tombol. Yang di tengah (langkah 3) tidak perlu ada:
+   isinya sudah dipisahkan oleh jarak dan judul.
+
+   Kotak itu tidak punya kelas, jadi tidak bisa diseleksi lewat kelas.
+   Cara yang andal: seleksi lewat ATRIBUT `data-csp-style` yang menandai
+   kotak 2FA, lalu buka bingkainya jadi baris biasa.
+
+   Prinsip: satu tingkat kedalaman saja. Kotak dalam dibuka jadi baris. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #twoFactorActionArea,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #twoFactorSetupResult,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #twoFactorActionArea > div,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #twoFactorSetupResult > div {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Panel keamanan: jangan jadi kotak di dalam kartu -- cukup pemisah */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-panel {
+    border: 0 !important;
+    border-top: 1px solid var(--dk-line) !important;
+    border-radius: 0 !important;
+    background: none !important;
+}
+
+/* Kotak hasil setup 2FA (QR + secret): satu kotak saja, dengan garis tipis */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #twoFactorSetupResult {
+    border: 1px solid var(--dk-line) !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;
+    padding: 12px !important;
+}
+
+/* Isian di dalam panel keamanan: cukup satu kotak (isiannya sendiri) */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-panel input,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #formTwoFactorSetup input {
+    background: var(--dk-surface) !important;
+    border: 1px solid var(--dk-line-2) !important;
+}
+
+/* Baris tombol di dalam form: jangan jadi kotak */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #formTwoFactorSetup > div {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #formTwoFactorSetup > div input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+/* Panel API: sama -- kotak di dalam kotak dibuka */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-api .tv-section-card > div > div {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-api input {
+    background: var(--dk-surface) !important;
+}
+
+/* Tombol ikon keluar di sidebar: jangan kotak bergaris di dalam kartu
+   pengguna -- cukup ikon tanpa bingkai sampai disorot */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon {
+    border: 0 !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon:hover {
+    border: 1px solid var(--dk-line-2) !important;
+    background: var(--dk-surface-2) !important;
+}
+
+/* Bar kepala tabel: jangan kotak di dalam kartu */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-table-header-bar {
+    border: 0 !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+    border-radius: 0 !important;
+    background: none !important;
+}
