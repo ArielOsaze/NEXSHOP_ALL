@@ -3855,3 +3855,45 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap .tv-btn-deposit-action {
     margin-top: 0 !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   49. DIV DALAM BAR SALDO MELUBER 3px (akar jarak tombol jadi 5px)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR pada bar saldo:
+
+     label   atas=162  bawah=179   h=17
+     nominal atas=181  bawah=211   h=30
+     DIV pembungkus keduanya  h=46   <- seharusnya 17+2+30 = 49px
+     tombol  atas=216  bawah=254   h=38
+
+   Gap wadahnya SUDAH 8px (DIV bawah 208 -> tombol atas 216). Tapi jarak
+   yang TERLIHAT cuma 5px (nominal bawah 211 -> tombol atas 216), karena
+   nominal MELUBER 3px keluar dari DIV-nya.
+
+   Jadi masalahnya bukan jaraknya, tapi DIV pembungkus yang lebih pendek
+   dari isinya. Itu membuat jarak visual tidak sesuai yang ditulis, dan
+   `overflow: hidden` di elemen mana pun bisa MEMOTONG nominal.
+
+   Perbaikan: DIV pembungkus dibuat setinggi isinya (`height: auto`,
+   `min-height: 0`), lalu gap dinaikkan ke 12px supaya jaraknya jelas
+   terlihat. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap > div {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap {
+    gap: 12px !important;
+    overflow: visible !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-label,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-amount {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
