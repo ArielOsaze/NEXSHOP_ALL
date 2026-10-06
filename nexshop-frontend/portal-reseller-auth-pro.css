@@ -1304,3 +1304,84 @@
         max-width: 560px !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. HAPUS SEMUA BENTUK PIL DI HALAMAN AKSES
+   ══════════════════════════════════════════════════════════════════════════
+
+   Pemilik toko: "gausa pake pil klo ga benr benr penting".
+
+   TERUKUR masih ada 3 bentuk pil (border-radius 999px):
+     .reg-step-num     x2  (lingkaran nomor langkah "1" dan "2")
+     .pw-strength-bar      (bar kekuatan password)
+
+   Perbaikan: nomor langkah jadi KOTAK BERSUDUT (radius 7px) -- ini lebih
+   terbaca sebagai penanda urutan, bukan tombol bulat. Bar kekuatan password
+   jadi batang bersudut 2px (bar 4px tinggi, radius 999px tidak ada bedanya
+   secara visual dengan 2px, tapi tokennya jadi konsisten).
+
+   CATATAN: `reg-hidden-select` juga dilaporkan "lebar 1430px" oleh audit --
+   itu POSITIF PALSU. Elemennya sengaja disembunyikan dengan teknik
+   clip 1x1 (position absolute, width 1px, clip rect(0,0,0,0)), dan lebar
+   terukurnya memang tetap lebar induknya. Bukan bug, tidak diapa-apakan.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: var(--ax-r-sm) !important;   /* kotak bersudut, bukan lingkaran */
+    font-size: 12.8px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+    flex: 0 0 22px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength-bar {
+    border-radius: 2px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength-bar i {
+    border-radius: 2px !important;
+}
+
+/* Nomor langkah: warna token, bukan #00c2e8 mentah */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active .reg-step-num {
+    background: var(--ax-accent) !important;
+    color: #05242C !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-done .reg-step-num {
+    background: rgba(52, 211, 153, 0.22) !important;
+    color: #6EE7B7 !important;
+}
+
+/* Langkah: garis pemisah, bukan kotak penuh */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step {
+    border-radius: var(--ax-r-sm) !important;
+    min-height: 44px !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-label {
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+}
+
+/* Panel langkah: lebar penuh kartu, tidak menjorok */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-panel {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-steps {
+    margin: 0 0 16px 0 !important;
+    padding: 0 !important;
+    gap: 8px !important;
+}
+
+/* Tombol "Lanjut ke Verifikasi" & tombol sekunder di form daftar */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+}
