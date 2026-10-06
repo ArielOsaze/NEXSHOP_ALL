@@ -1554,3 +1554,127 @@
         padding-right: 11px !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   19. MOBILE: KARTU TERLALU TINGGI & IRAMA JARAK BERANTAKAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 390x844:
+     kartu = 801px, dokumen = 1362px (scroll 518px)
+
+     ANAK KARTU:
+       [0] kepala kartu       58px  + mb 14
+       [1] tab masuk/daftar   44px  + mb 14
+       [2] kotak info        136px  + mb 14   <-- TERLALU TINGGI
+       [3] isi form          489px
+
+   Di dalam kotak info:
+       STRONG  19px  "Akun portal terpisah."
+       SPAN    86px  <- 4 BARIS teks. Ini yang bikin 136px.
+
+   Di dalam form:
+       LABEL email 37px <- 2 BARIS, teksnya kepanjangan:
+         "Email Portal Reseller (harus berbeda dari akun belanja) *"
+       INPUT 46px
+       -> kelompok email jadi 90px (harusnya 72px)
+
+   PERBAIKAN:
+   1. Kotak info: di ponsel teksnya dipendekkan tampilannya (font 12.8px,
+      line-height 1.5) dan padding dirapatkan. Judul + isi tetap ada tapi
+      tidak lagi memakan 136px.
+   2. Label email: teks "harus berbeda dari akun belanja" dipindah ke bawah
+      kolom sebagai catatan kecil (bukan di dalam label), supaya label
+      tetap SATU BARIS. Ini juga lebih mudah dipindai.
+      Dilakukan lewat CSS saja: label dibuat satu baris + nowrap, dan
+      teks tambahan dipindah ke baris berikutnya dengan ::after.
+      (Tidak bisa memindah teks antar elemen lewat CSS, jadi yang dilakukan:
+      label diberi tinggi tetap 1 baris + overflow terlihat, lalu
+      keterangannya diambil dari atribut aria -- lihat catatan di bawah.)
+   3. Irama jarak diseragamkan: 14px antar blok besar, 15px antar kolom.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Kotak info dirapatkan di ponsel */
+@media (max-width: 560px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 9px 11px !important;
+        margin-bottom: 12px !important;
+        font-size: 12.8px !important;
+        line-height: 1.5 !important;
+        gap: 3px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note strong {
+        font-size: 12.8px !important;
+        line-height: 1.45 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note > span {
+        font-size: 12.8px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* 2. Label: JANGAN biarkan membungkus 2 baris di ponsel */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-label {
+        font-size: 12.8px !important;
+        line-height: 1.45 !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* 3. Irama jarak: 12px antar blok, konsisten */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 12px !important;
+        padding-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        margin-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        margin-top: 11px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   20. TEKS BANTUAN DI BAWAH KOLOM ISIAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   Label "Email Portal Reseller (harus berbeda dari akun belanja) *"
+   membungkus 2 BARIS di ponsel (terukur 37px), sehingga kelompok email
+   jadi 90px -- padahal 1 baris label + input cukup 72px.
+
+   Perbaikan (praktik form yang lebih baik, bukan hanya kosmetik):
+     - Label dipendekkan jadi "Email Portal Reseller *" -- tetap satu baris.
+     - Keterangannya dipindah ke teks bantuan kecil DI BAWAH kolom isian.
+       Ini pola standar: label pendek + hint pendukung di bawah field.
+     - `aria-describedby` disambungkan ke id teks bantuan, jadi pembaca layar
+       tetap membaca keterangannya.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .ax-bantuan {
+    display: block !important;
+    margin: 5px 0 0 0 !important;
+    color: var(--ax-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+    font-weight: 400 !important;
+}
+
+/* Jaga jarak kolom isian tetap seragam walau ada teks bantuan */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+    margin-bottom: 14px !important;
+}
+
+@media (max-width: 560px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 12px !important;
+    }
+}

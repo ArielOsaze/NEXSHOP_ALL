@@ -25,29 +25,29 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261006-ax9">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261006-ax11">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261006-ax9"></script>
-    <script defer src="/clean-url.js?v=20261006-ax9"></script>
-    <script defer src="/cookie-consent.js?v=20261006-ax9"></script>
-    <link rel="stylesheet" href="/style.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261006-ax9">
+<script src="/theme-init.js?v=20261006-ax11"></script>
+    <script defer src="/clean-url.js?v=20261006-ax11"></script>
+    <script defer src="/cookie-consent.js?v=20261006-ax11"></script>
+    <link rel="stylesheet" href="/style.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261006-ax11">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/csp-display.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/portal-reseller-auth-pro.css?v=20261006-ax9">
-    <link rel="stylesheet" href="/portal-reseller-item-admin.css?v=20261006-ax9">
-<script src="/csp-display.js?v=20261006-ax9"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261006-ax9"></script>
-<script defer src="/portal-reseller-ui.js?v=20261006-ax9"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/csp-display.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/portal-reseller-auth-pro.css?v=20261006-ax11">
+    <link rel="stylesheet" href="/portal-reseller-item-admin.css?v=20261006-ax11">
+<script src="/csp-display.js?v=20261006-ax11"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261006-ax11"></script>
+<script defer src="/portal-reseller-ui.js?v=20261006-ax11"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -96,14 +96,15 @@
                     <div id="loginErrorMsg" class="tv-auth-error-message" role="alert" aria-live="polite" data-csp-style="sc6479dc91a2daf"></div>
 
                     <div data-csp-style="se7da744a288024">
-                        <label class="form-label" for="loginEmail">Email Portal Reseller (harus berbeda dari akun belanja) <span data-csp-style="sc0b89d302c9562">*</span></label>
-                        <input type="email" id="loginEmail" required autocomplete="email" inputmode="email" class="form-control" placeholder="nama@domain.com" aria-describedby="loginErrorMsg" data-csp-style="sf3d0ebe3e343fd">
+                        <label class="form-label" for="loginEmail">Email Portal Reseller <span data-csp-style="sc0b89d302c9562">*</span></label>
+                        <input type="email" id="loginEmail" required autocomplete="email" inputmode="email" class="form-control" placeholder="nama@domain.com" aria-describedby="loginErrorMsg loginEmailBantuan" data-csp-style="sf3d0ebe3e343fd">
+                        <small class="ax-bantuan" id="loginEmailBantuan">Harus berbeda dari email akun belanja kamu.</small>
                     </div>
 
                     <div data-csp-style="se12e213489f747">
                         <label class="form-label" for="loginPassword">Password <span data-csp-style="sc0b89d302c9562">*</span></label>
                         <div class="pw-wrap">
-                            <input type="password" id="loginPassword" required autocomplete="current-password" class="form-control" placeholder="••••••••" aria-describedby="loginErrorMsg" data-csp-style="sf3d0ebe3e343fd">
+                            <input type="password" id="loginPassword" required autocomplete="current-password" class="form-control" placeholder="••••••••" aria-describedby="loginErrorMsg loginEmailBantuan" data-csp-style="sf3d0ebe3e343fd">
                             <button type="button" class="pw-lihat" id="sakelarPasswordLogin" aria-pressed="false" aria-controls="loginPassword" aria-label="Tampilkan password">
                                 <span class="pw-lihat__teks">Tampilkan</span>
                             </button>
@@ -1341,17 +1342,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261006-ax9"></script>
-    <script src="/auth-security.js?v=20261006-ax9"></script>
+    <script src="/portal-password-reset.js?v=20261006-ax11"></script>
+    <script src="/auth-security.js?v=20261006-ax11"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261006-ax9"></script>
+    <script src="/face-verification.js?v=20261006-ax11"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261006-ax9"></script>
+    <script src="/ktp-camera.js?v=20261006-ax11"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
