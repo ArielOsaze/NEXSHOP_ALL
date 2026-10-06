@@ -25,30 +25,30 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261006-dk10">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261006-dk11">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261006-dk10"></script>
-    <script defer src="/clean-url.js?v=20261006-dk10"></script>
-    <script defer src="/cookie-consent.js?v=20261006-dk10"></script>
-    <link rel="stylesheet" href="/style.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261006-dk10">
+<script src="/theme-init.js?v=20261006-dk11"></script>
+    <script defer src="/clean-url.js?v=20261006-dk11"></script>
+    <script defer src="/cookie-consent.js?v=20261006-dk11"></script>
+    <link rel="stylesheet" href="/style.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261006-dk11">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/csp-display.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/portal-reseller-auth-pro.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/portal-reseller-item-admin.css?v=20261006-dk10">
-    <link rel="stylesheet" href="/portal-reseller-dark.css?v=20261006-dk10">
-<script src="/csp-display.js?v=20261006-dk10"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261006-dk10"></script>
-<script defer src="/portal-reseller-ui.js?v=20261006-dk10"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/csp-display.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/portal-reseller-auth-pro.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/portal-reseller-item-admin.css?v=20261006-dk11">
+    <link rel="stylesheet" href="/portal-reseller-dark.css?v=20261006-dk11">
+<script src="/csp-display.js?v=20261006-dk11"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261006-dk11"></script>
+<script defer src="/portal-reseller-ui.js?v=20261006-dk11"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -1343,17 +1343,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261006-dk10"></script>
-    <script src="/auth-security.js?v=20261006-dk10"></script>
+    <script src="/portal-password-reset.js?v=20261006-dk11"></script>
+    <script src="/auth-security.js?v=20261006-dk11"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261006-dk10"></script>
+    <script src="/face-verification.js?v=20261006-dk11"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261006-dk10"></script>
+    <script src="/ktp-camera.js?v=20261006-dk11"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -3978,7 +3978,7 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
             const rawMax = Math.max(...list.map(d => Number(d.count) || 0));
             const maxVal = rawMax> 0 ? (rawMax % 2 === 0 ? rawMax : rawMax + 1) : 4;
 
-            ctx.strokeStyle = "rgba(16, 24, 40, 0.08)";
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
             ctx.lineWidth = 1;
             for (let i = 0; i <= 4; i++) {
                 const y = padding.top + (plotH / 4) * i;
@@ -3987,7 +3987,7 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
                 ctx.lineTo(w - padding.right, y);
                 ctx.stroke();
 
-                ctx.fillStyle = "#667085";
+                ctx.fillStyle = "#8B8B93";
                 ctx.font = "11px 'Plus Jakarta Sans', sans-serif";
                 ctx.textAlign = "right";
                 const valLabel = Math.round(maxVal - (maxVal / 4) * i);
@@ -4034,9 +4034,9 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
                 const mx = (p0.x + p1.x) / 2;
                 ctx.bezierCurveTo(mx, p0.y, mx, p1.y, p1.x, p1.y);
             }
-            ctx.strokeStyle = "#075fd3";
+            ctx.strokeStyle = "#22D3EE";
             ctx.lineWidth = 3;
-            ctx.shadowColor = "rgba(7, 95, 211, 0.16)";
+            ctx.shadowColor = "rgba(34, 211, 238, 0.30)";
             ctx.shadowBlur = 6;
             ctx.stroke();
             ctx.shadowBlur = 0;
@@ -4044,9 +4044,9 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
             points.forEach(p => {
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
-                ctx.fillStyle = "#ffffff";
+                ctx.fillStyle = "#0E0E10";
                 ctx.fill();
-                ctx.strokeStyle = "#00a8c7";
+                ctx.strokeStyle = "#22D3EE";
                 ctx.lineWidth = 2.5;
                 ctx.stroke();
             });
@@ -4056,12 +4056,12 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
             // 0-4 dan terlihat seperti RUSAK, bukan seperti "belum ada data".
             if (dataKosong) {
                 ctx.save();
-                ctx.fillStyle = "#334155";
+                ctx.fillStyle = "#A1A1AA";
                 ctx.font = "700 14px 'Plus Jakarta Sans', sans-serif";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillText("Belum ada transaksi pada rentang ini", padding.left + plotW / 2, padding.top + plotH / 2 - 11);
-                ctx.fillStyle = "#64748b";
+                ctx.fillStyle = "#8B8B93";
                 ctx.font = "12px 'Plus Jakarta Sans', sans-serif";
                 ctx.fillText("Grafik akan terisi setelah transaksi pertama masuk.", padding.left + plotW / 2, padding.top + plotH / 2 + 13);
                 ctx.restore();
