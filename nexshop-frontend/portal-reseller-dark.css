@@ -1973,3 +1973,51 @@
     padding: 1px 6px !important;
     min-height: 19px !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   30. RADIUS LABEL KECIL -- 6px masih terlihat membulat di label pendek
+   ══════════════════════════════════════════════════════════════════════════
+
+   Label pendek seperti "MITRA" tingginya hanya 19-23px. Dengan radius 6px,
+   perbandingannya 6/19 = 32% -- secara matematis BUKAN pil (pil itu radius
+   >= setengah tinggi = 9,5px), tapi secara VISUAL masih terbaca membulat.
+
+   Untuk label setinggi ini, radius harus di bawah 25% tinggi supaya
+   terbaca sebagai kotak bersudut. Ditambah token `--dk-r-2xs: 4px` khusus
+   label kecil, dipakai juga oleh lencana status supaya konsisten.
+
+   Prinsip pemilik toko: "gausa pake pil klo ga benr benr penting". */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    --dk-r-2xs: 4px;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-tag,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-status,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-role,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-tier,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-sukses,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-pending,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-gagal,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-pending-badge-icon,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .reg-opsional,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .ktp-preview-badge,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .face-result-badge {
+    border-radius: var(--dk-r-2xs) !important;
+}
+
+/* Titik status: kotak kecil, bukan bulatan */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-status-dot,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-fab-dot,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-blue-dot {
+    border-radius: 2px !important;
+}
+
+/* Tombol ikon kecil: sudut tegas */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-copy,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-refresh,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-icon-btn,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-purchase-close {
+    border-radius: var(--dk-r-2xs) !important;
+}
