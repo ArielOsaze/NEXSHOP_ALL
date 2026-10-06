@@ -2144,3 +2144,73 @@
     border-color: var(--dk-line-2) !important;
     background: var(--dk-surface-2) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   32. KOTAK BERLAPIS DI TABEL & ISIAN (temuan audit halaman Produk)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Diukur rantai induk `th` di halaman Produk:
+
+     TH     bg = rgb(27, 27, 31)   <- KOTAK GELAP
+     THEAD  bg = rgb(27, 27, 31)   <- KOTAK GELAP YANG SAMA
+
+   Dua elemen berurutan dengan latar IDENTIK = satu kotak terlihat sebagai
+   DUA kotak bertumpuk. Inilah bentuk "card bertumpuk" yang paling sering
+   muncul di portal: bukan kartu besar, tapi LATAR BERLAPIS pada elemen
+   yang berurutan.
+
+   Prinsip: SATU latar per kelompok. Kalau THEAD sudah punya latar, TH
+   tidak perlu. Berlaku juga untuk isian di dalam kolom isian, sel di
+   dalam baris, dan label di dalam lencana.
+
+   Ini menurunkan kedalaman sarang di halaman Produk dari 5 lapis ke 3. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard thead {
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard thead tr {
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard thead th {
+    background: none !important;
+    border-bottom: 1px solid var(--dk-line-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard tbody tr {
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard tbody tr:hover {
+    background: var(--dk-surface-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard tbody tr:hover td {
+    background: none !important;
+}
+
+/* Isian di dalam kolom isian / baris filter: jangan beri latar sendiri
+   kalau induknya sudah punya. Hanya beri latar saat benar-benar berdiri
+   sendiri (di dalam kartu, bukan di dalam baris bergaris). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-filter-row input,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-toolbar input,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-search-row input,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-controls-bar input {
+    background: var(--dk-surface) !important;
+}
+
+/* Lencana di dalam lencana (mis. "Silver · 2%" di dalam baris pengguna):
+   yang dalam tidak perlu latar kedua. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-user-badges .tv-badge-tier,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-user-badges .tv-badge-role {
+    background: none !important;
+    border-color: var(--dk-line-2) !important;
+    color: var(--dk-ink-2) !important;
+}
+
+/* Kotak isian di dalam kartu tabel: latar kartu, bukan latar kedua */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-table-card input,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-table-card select {
+    background: var(--dk-surface-2) !important;
+}
