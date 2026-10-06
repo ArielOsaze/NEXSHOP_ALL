@@ -3233,11 +3233,17 @@
 /* ── 2. Ketiga kartu atas: dasar rata, TANPA ruang kosong besar ──
    `min-height` dipasang setelah kartu keamanan dipadatkan, jadi angkanya
    kecil (tidak kembali ke masalah 258px). */
+/* Angka 126px dipilih dari pengukuran: isi kartu keamanan (yang tertinggi)
+   = 93px isi + 32px padding = 125px, jadi 126px membuat KETIGA kartu
+   benar-benar rata tanpa memaksa ruang kosong tambahan.
+   Diverifikasi: tinggi isi 93px, padding 16+16. */
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-top-widgets-grid > .tv-card-widget {
-    min-height: 124px !important;
+    min-height: 126px !important;
+    max-height: 126px !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
+    box-sizing: border-box !important;
 }
 
 /* ── 3. Kartu berita: padatkan, jangan 105px untuk 1 baris ── */
