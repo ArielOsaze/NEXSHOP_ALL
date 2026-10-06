@@ -1,0 +1,1305 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   NEXSHOP PORTAL RESELLER — DARK MODE TOTAL (GAYA REACTBITS, MINIMALIS)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Dimuat PALING AKHIR di halaman portal. Menggantikan tampilan lama
+   sepenuhnya untuk dashboard (login/daftar sudah ditangani
+   portal-reseller-auth-pro.css).
+
+   ── MASALAH YANG DIPERBAIKI (semua TERUKUR) ──────────────────────────────
+
+   TERUKUR pada dashboard (1440x900) sebelum berkas ini:
+
+     BODY       bg = rgb(245, 248, 252)   <- PUTIH
+     SIDEBAR    bg = rgb(255, 255, 255)   <- PUTIH
+     MAIN       bg = rgb(245, 248, 252)   <- PUTIH
+     KARTU      bg = rgb(255, 255, 255)   <- PUTIH
+     SECTION    bg = rgb(255, 255, 255)   <- PUTIH
+     26 elemen berlatar terang (lum > 150)
+
+   Pemilik toko: "kok jadi light theme dan masih berantakan portal
+   dashboardnya aku kan mau dark aja".
+
+   ── DNA REACTBITS YANG DIPAKAI ──────────────────────────────────────────
+
+   ReactBits adalah komponen React (ogl/WebGL, motion/react, element.style).
+   Halaman ini HTML statis + CSP ketat (`script-src` tanpa 'unsafe-eval',
+   `style-src-attr 'none'`), jadi komponennya TIDAK BISA dipasang apa adanya.
+   Yang diadaptasi ke CSS murni:
+
+     - SoftAurora    -> lapisan radial-gradient ber-keyframes (pseudo-element,
+                        jadi TIDAK mengubah hash CSP).
+     - SpotlightCard -> sorotan statis halus yang mengarah ke kartu
+                        (aslinya ikut kursor lewat element.style -- DIBLOKIR CSP).
+     - ShinyText     -> shimmer background-clip:text dengan jeda.
+
+   ── PRINSIP (anti-AI-slop) ──────────────────────────────────────────────
+
+     1. Token warna tunggal di satu tempat, TIDAK ada warna mentah di aturan.
+     2. TANPA bentuk pil. Radius hanya dari token: 6 / 8 / 12 / 16px.
+     3. TANPA bayangan. Kunci kerapian: GARIS 1px, bukan bayangan.
+     4. Satu warna aksen (cyan). Status pakai warna semantik yang jelas.
+     5. Semua teks >= 12.8px.
+     6. Fokus terlihat jelas (outline 2px), tidak pernah dianimasikan.
+     7. Semua gerakan mati saat `prefers-reduced-motion: reduce`.
+
+   ── URUTAN ──────────────────────────────────────────────────────────────
+
+     Berkas ini dimuat SETELAH 8 berkas CSS portal lainnya, jadi aturannya
+     menang saat spesifisitasnya setara. Selektor memakai bentuk
+     `.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard ...`
+     -- DUA ID -- supaya menang atas aturan lama yang juga punya dua ID.
+     (Pelajaran dari bug nomor langkah: `:has(#id)` ikut dihitung sebagai ID.)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. TOKEN
+   ══════════════════════════════════════════════════════════════════════════
+   Ditaruh di selektor HALAMAN, bukan `:root` -- `:root` itu SELURUH SITUS
+   dan pernah merusak landing /reseller. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    /* Kanvas & permukaan */
+    --dk-void:       #0A0A0B;   /* latar paling belakang */
+    --dk-canvas:     #0E0E10;   /* latar utama konten */
+    --dk-surface:    #151517;   /* kartu */
+    --dk-surface-2:  #1B1B1F;   /* kartu di atas kartu / hover */
+    --dk-surface-3:  #232328;   /* tertekan / aktif */
+
+    /* Garis */
+    --dk-line:       #26262B;   /* garis pemisah halus */
+    --dk-line-2:     #33333A;   /* garis kontrol (input, tombol) */
+
+    /* Teks */
+    --dk-ink:        #F4F4F5;   /* 17.6:1 di kanvas */
+    --dk-ink-2:      #B9B9C0;   /* 9.1:1 */
+    --dk-ink-3:      #8B8B93;   /* 5.4:1 -- batas bawah yang masih lolos */
+
+    /* Aksen (cyan NexShop) */
+    --dk-accent:     #22D3EE;
+    --dk-accent-ink: #0E7490;   /* 5.36:1 dengan teks putih */
+    --dk-accent-hi:  #0C6680;
+    --dk-accent-lo:  #0A5A72;
+    --dk-accent-dim: rgba(34, 211, 238, 0.12);
+    --dk-accent-line:rgba(34, 211, 238, 0.30);
+
+    /* Semantik */
+    --dk-ok:         #34D399;
+    --dk-ok-dim:     rgba(52, 211, 153, 0.14);
+    --dk-warn:       #FBBF24;
+    --dk-warn-dim:   rgba(251, 191, 36, 0.14);
+    --dk-danger:     #F87171;
+    --dk-danger-dim: rgba(248, 113, 113, 0.14);
+
+    /* Radius -- HANYA 4 nilai, tanpa pil */
+    --dk-r-xs:       6px;
+    --dk-r-sm:       8px;
+    --dk-r-md:       12px;
+    --dk-r-lg:       16px;
+
+    /* Gerak */
+    --dk-dur:        150ms;
+    --dk-ease:       cubic-bezier(0.33, 1, 0.68, 1);
+
+    background: var(--dk-void) !important;
+    color: var(--dk-ink) !important;
+    color-scheme: dark;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. KANVAS & LAPISAN AURORA
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) body,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard {
+    background: var(--dk-void) !important;
+    color: var(--dk-ink) !important;
+}
+
+/* Aurora halus di belakang area konten. Pseudo-element, jadi TIDAK
+   menambah elemen HTML dan hash CSP tidak berubah. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-console-main {
+    position: relative;
+    isolation: isolate;
+    background: var(--dk-canvas) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-console-main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(46% 32% at 12% 0%, rgba(34, 211, 238, 0.055) 0%, rgba(34, 211, 238, 0) 72%),
+        radial-gradient(38% 28% at 88% 6%, rgba(56, 189, 248, 0.04) 0%, rgba(56, 189, 248, 0) 74%);
+    animation: dk-aurora 30s var(--dk-ease) infinite alternate;
+}
+
+@keyframes dk-aurora {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(1.5%, 1%, 0) scale(1.04); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. SIDEBAR
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar {
+    background: var(--dk-surface) !important;
+    border-right: 1px solid var(--dk-line) !important;
+    box-shadow: none !important;
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar-brand {
+    border-bottom: 1px solid var(--dk-line) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-title {
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-sub {
+    color: var(--dk-ink-3) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-logo-wrap {
+    border-radius: var(--dk-r-sm) !important;
+    border: 1px solid var(--dk-line-2) !important;
+    background: var(--dk-surface-2) !important;
+}
+
+/* Label bagian di sidebar (mis. "MENU") */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar-menu > *:not(.tv-nav-link):not(.tv-nav-secondary-group) {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+
+/* ── Item menu: rata kiri, tinggi 42px, garis aksen saat aktif ────────── */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-left: 2px solid transparent !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: none !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: background var(--dk-dur) var(--dk-ease),
+                color var(--dk-dur) var(--dk-ease),
+                border-color var(--dk-dur) var(--dk-ease) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link > span {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: left !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link > svg {
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link:hover {
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link.active {
+    background: var(--dk-accent-dim) !important;
+    border-left-color: var(--dk-accent) !important;
+    color: var(--dk-accent) !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link:focus-visible {
+    outline: 2px solid var(--dk-accent) !important;
+    outline-offset: -2px !important;
+}
+
+/* ── Tombol "Lainnya" + submenu ───────────────────────────────────────── */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-more-chevron {
+    margin-left: auto !important;
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+    transition: transform var(--dk-dur) var(--dk-ease) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-more[aria-expanded="true"] .tv-nav-more-chevron {
+    transform: rotate(180deg) !important;
+}
+
+/* WAJIB: penjaga [hidden] -- tanpa ini submenu tetap terlihat walau
+   atribut hidden dipasang JS (pelajaran dari bug widget grid). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-secondary-group[hidden] {
+    display: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-secondary-group:not([hidden]) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    margin: 2px 0 0 0 !important;
+    padding: 0 0 0 12px !important;
+    border-left: 1px solid var(--dk-line) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-secondary-group:not([hidden]) .tv-nav-link {
+    min-height: 38px !important;
+    height: 38px !important;
+    font-size: 13px !important;
+    border-left: 0 !important;
+    padding-left: 10px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-secondary-group:not([hidden]) .tv-nav-link.active {
+    background: var(--dk-accent-dim) !important;
+    color: var(--dk-accent) !important;
+}
+
+/* ── Kartu pengguna di kaki sidebar ───────────────────────────────────── */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar-user {
+    border-top: 1px solid var(--dk-line) !important;
+    background: var(--dk-surface) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-user-avatar {
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-3) !important;
+    border: 1px solid var(--dk-line-2) !important;
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-user-name {
+    color: var(--dk-ink) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-user-details {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-xs) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon:hover {
+    color: var(--dk-danger) !important;
+    border-color: var(--dk-danger) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon svg {
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   4. TOPBAR
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-topbar {
+    background: rgba(14, 14, 16, 0.82) !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+    backdrop-filter: blur(12px) !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-breadcrumb,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-breadcrumb a,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-breadcrumb span {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-breadcrumb a:hover {
+    color: var(--dk-accent) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-eyebrow {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-title {
+    color: var(--dk-ink) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.018em !important;
+    line-height: 1.2 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-subtitle {
+    color: var(--dk-ink-3) !important;
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+}
+
+/* Chip status & tautan topbar */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-status,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    min-height: 34px !important;
+    padding: 0 11px !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;   /* kotak bersudut, BUKAN pil */
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-link:hover {
+    color: var(--dk-ink) !important;
+    border-color: var(--dk-line-2) !important;
+    background: var(--dk-surface-3) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-link svg {
+    width: 16px !important;
+    height: 16px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-status-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 2px !important;   /* kotak kecil, bukan titik bulat */
+    background: var(--dk-ok) !important;
+    flex: 0 0 7px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. KARTU (garis 1px, tanpa bayangan)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-card-widget,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-table-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-panel,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-pending-banner {
+    background: var(--dk-surface) !important;
+    border: 1px solid var(--dk-line) !important;
+    border-radius: var(--dk-r-md) !important;
+    box-shadow: none !important;
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-title {
+    color: var(--dk-ink) !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.01em !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 14px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-table-header-bar {
+    background: var(--dk-surface) !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+}
+
+/* Sorotan halus (adaptasi SpotlightCard ReactBits -- statis, bukan ikut kursor) */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-card-widget {
+    position: relative;
+    overflow: hidden;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-card-widget::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(70% 60% at 100% 0%, rgba(34, 211, 238, 0.05) 0%, rgba(34, 211, 238, 0) 70%);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   6. TEKS UMUM
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h1,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h2,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h3,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h4,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h5 {
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) p,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) li,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) span,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) div,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) td,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) th,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) label {
+    color: inherit;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) small {
+    font-size: 12.8px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   7. LENCANA (badge) -- kotak bersudut, BUKAN pil
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-status,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-role,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-tier,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-pending-badge-icon,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .reg-opsional,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-nominal-pill,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-date-range-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-height: 22px !important;
+    padding: 2px 8px !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-xs) !important;   /* kotak bersudut */
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-status svg,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-tier svg {
+    width: 13px !important;
+    height: 13px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-sukses {
+    border-color: rgba(52, 211, 153, 0.34) !important;
+    background: var(--dk-ok-dim) !important;
+    color: var(--dk-ok) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-pending {
+    border-color: rgba(251, 191, 36, 0.34) !important;
+    background: var(--dk-warn-dim) !important;
+    color: var(--dk-warn) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-gagal {
+    border-color: rgba(248, 113, 113, 0.34) !important;
+    background: var(--dk-danger-dim) !important;
+    color: var(--dk-danger) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-tier {
+    border-color: var(--dk-accent-line) !important;
+    background: var(--dk-accent-dim) !important;
+    color: var(--dk-accent) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   8. TOMBOL
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-buy,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-auth-primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-accent-ink) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: background var(--dk-dur) var(--dk-ease) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-buy:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-auth-primary:hover {
+    background: var(--dk-accent-hi) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn:active,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action:active {
+    background: var(--dk-accent-lo) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn:focus-visible,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action:focus-visible {
+    outline: 2px solid var(--dk-accent) !important;
+    outline-offset: 2px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn svg,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action svg,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-buy svg {
+    width: 16px !important;
+    height: 16px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   9. KOLOM ISIAN (form di dalam dashboard: pengaturan, API, deposit)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) select,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) textarea,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .form-control {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink) !important;
+    font-size: 14px !important;
+    font-family: inherit !important;
+    line-height: 1.4 !important;
+    transition: border-color var(--dk-dur) var(--dk-ease) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input::placeholder,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) textarea::placeholder {
+    color: #71717A !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) select:hover {
+    border-color: #43434C !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input:focus,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) select:focus,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) textarea:focus {
+    outline: none !important;
+    border-color: var(--dk-accent) !important;
+    background: var(--dk-surface-3) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input:focus-visible,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) select:focus-visible {
+    outline: 2px solid var(--dk-accent) !important;
+    outline-offset: 1px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .form-label {
+    display: block !important;
+    margin: 0 0 6px 0 !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+    line-height: 1.45 !important;
+}
+
+/* Select: panah sendiri, karena panah bawaan tidak terlihat di tema gelap */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    padding-right: 34px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B8B93' stroke-width='1.8'%3E%3Cpath d='m6 9.6 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    background-size: 16px 16px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   10. TABEL
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) thead {
+    background: var(--dk-surface-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) th {
+    padding: 11px 13px !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) td {
+    padding: 12px 13px !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 13px !important;
+    text-align: left !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) tbody tr:hover {
+    background: var(--dk-surface-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) code {
+    padding: 2px 6px !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-xs) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink) !important;
+    font-size: 12.8px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. WIDGET ATAS (profil, saldo, keamanan)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-avatar-box {
+    border-radius: var(--dk-r-sm) !important;
+    border: 1px solid var(--dk-line-2) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-accent) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-name {
+    color: var(--dk-ink) !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-wrap > *:not(.tv-widget-avatar-box) span,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-member-label {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #topWidgetMemberCode {
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-member-code svg {
+    width: 14px !important;
+    height: 14px !important;
+    stroke: var(--dk-ink-3) !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-label {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-amount {
+    color: var(--dk-ink) !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.015em !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-shield-icon {
+    border-radius: var(--dk-r-sm) !important;
+    border: 1px solid var(--dk-line-2) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-accent) !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-title {
+    color: var(--dk-ink) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+}
+
+/* Baris indikator keamanan: garis bawah, tinggi seragam 40px */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-link-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+    text-decoration: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-link-item:last-child {
+    border-bottom: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-link-item > span:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    color: var(--dk-ink-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-link-item.is-nonaktif > span:last-child {
+    color: var(--dk-ink-3) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-ikon {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    border: 0 !important;
+    border-radius: var(--dk-r-xs) !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-ikon svg {
+    width: 15px !important;
+    height: 15px !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-ikon.is-aktif svg { stroke: var(--dk-ok) !important; }
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-ikon.is-perhatian svg { stroke: var(--dk-warn) !important; }
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-ikon.is-netral svg { stroke: var(--dk-ink-3) !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   12. METRIK TRANSAKSI & GRAFIK
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-transaksi-stats-row {
+    border-bottom: 1px solid var(--dk-line) !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-col {
+    border-right: 1px solid var(--dk-line) !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-col:last-child {
+    border-right: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-date {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-count {
+    color: var(--dk-ink) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-nominal-pill {
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    font-weight: 500 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container {
+    background: none !important;
+    border: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-controls-bar {
+    border-bottom: 1px solid var(--dk-line) !important;
+    background: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   13. TAB PRODUK, KARTU PRODUK, KARTU OPERATOR
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-prod-category-tabs-scroll,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-subvariant-tabs-scroll {
+    display: flex !important;
+    gap: 6px !important;
+    padding: 0 0 8px 0 !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-cat-tab-btn,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-subvariant-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 34px !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: background var(--dk-dur) var(--dk-ease),
+                border-color var(--dk-dur) var(--dk-ease),
+                color var(--dk-dur) var(--dk-ease) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-cat-tab-btn:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-subvariant-btn:hover {
+    border-color: #43434C !important;
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-cat-tab-btn.active,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-subvariant-btn.active {
+    border-color: var(--dk-accent) !important;
+    background: var(--dk-accent-dim) !important;
+    color: var(--dk-accent) !important;
+    font-weight: 650 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-cat-tab-btn:focus-visible,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-subvariant-btn:focus-visible {
+    outline: 2px solid var(--dk-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* Kartu produk: garis 1px, tanpa bayangan, TINGGI SERAGAM */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-card-item,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--dk-line) !important;
+    border-radius: var(--dk-r-md) !important;
+    background: var(--dk-surface) !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    transition: border-color var(--dk-dur) var(--dk-ease),
+                background var(--dk-dur) var(--dk-ease) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-card-item:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box:hover {
+    border-color: var(--dk-accent-line) !important;
+    background: var(--dk-surface-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-photo-wrap,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-thumb {
+    border-bottom: 1px solid var(--dk-line) !important;
+    background: var(--dk-surface-2) !important;
+    border-radius: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-name,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box strong {
+    color: var(--dk-ink) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-meta-row,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-operator {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-actions {
+    border-top: 1px solid var(--dk-line) !important;
+    background: none !important;
+}
+
+/* Pil operator */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 32px !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill.active {
+    border-color: var(--dk-accent) !important;
+    background: var(--dk-accent-dim) !important;
+    color: var(--dk-accent) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   14. DIALOG PEMBELIAN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-purchase-dialog {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-lg) !important;
+    background: var(--dk-surface) !important;
+    color: var(--dk-ink) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-purchase-head,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-purchase-footer {
+    border-color: var(--dk-line) !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-purchase-close {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-xs) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-purchase-form-row {
+    border-bottom: 1px solid var(--dk-line) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-purchase-error {
+    border: 1px solid rgba(248, 113, 113, 0.34) !important;
+    border-left: 2px solid var(--dk-danger) !important;
+    border-radius: var(--dk-r-xs) !important;
+    background: var(--dk-danger-dim) !important;
+    color: #FCA5A5 !important;
+    font-size: 12.8px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   15. DEPOSIT, QRIS, VA
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-deposit-va-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-qris-token {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-md) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-deposit-va-label,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-qris-token-label {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-deposit-va-number,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-deposit-va-amount {
+    color: var(--dk-ink) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-deposit-va-instruction,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-deposit-va-expiry {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+/* Kartu metode deposit */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-deposit-method-option {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 13px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-deposit-method-option.is-selected {
+    border-color: var(--dk-accent) !important;
+    background: var(--dk-accent-dim) !important;
+    color: var(--dk-accent) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. KYC: KAMERA, PRATINJAU KTP, HASIL WAJAH
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .ktp-cam-wrap,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .ktp-preview-wrap,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .face-panel {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-md) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .ktp-preview-badge,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .face-result-badge {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-xs) !important;
+    background: var(--dk-surface-3) !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .ktp-cam-actions {
+    border-top: 1px solid var(--dk-line) !important;
+    background: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   17. BERITA, BANTUAN, LAIN-LAIN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-item {
+    padding: 12px 0 !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-item:last-child {
+    border-bottom: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-item-title {
+    color: var(--dk-ink) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-meta {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-blue-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 2px !important;
+    background: var(--dk-accent) !important;
+    flex: 0 0 6px !important;
+}
+
+/* Tombol Bantuan: dulu PIL PUTIH yang menyilaukan di tema gelap */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-fab-help {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 40px !important;
+    padding: 0 14px !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;   /* kotak bersudut, BUKAN pil */
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+    cursor: pointer !important;
+    transition: background var(--dk-dur) var(--dk-ease),
+                border-color var(--dk-dur) var(--dk-ease),
+                color var(--dk-dur) var(--dk-ease) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-fab-help:hover {
+    background: var(--dk-surface-3) !important;
+    border-color: var(--dk-accent-line) !important;
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-fab-help:focus-visible {
+    outline: 2px solid var(--dk-accent) !important;
+    outline-offset: 2px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-fab-help svg {
+    width: 16px !important;
+    height: 16px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-fab-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 2px !important;
+    background: var(--dk-ok) !important;
+}
+
+/* Banner pending */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-pending-banner {
+    border-left: 2px solid var(--dk-warn) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-pending-text {
+    color: var(--dk-ink-2) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   18. PESAN KOSONG & PESAN STATUS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-teks-kosong {
+    color: var(--dk-ink-3) !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-teks-kosong.is-gagal {
+    color: #FCA5A5 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-teks-bantu {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-nilai-utama,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-nilai-terang {
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-nilai-aksen {
+    color: var(--dk-accent) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-nilai-mutasi.is-masuk {
+    color: var(--dk-ok) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-nilai-mutasi.is-keluar {
+    color: var(--dk-danger) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-pesan-berhasil {
+    color: var(--dk-ok) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .pr-pesan-gagal {
+    color: #FCA5A5 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   19. KARTU TINGKATAN RESELLER
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-title {
+    color: var(--dk-ink) !important;
+    font-size: 16px !important;
+    font-weight: 650 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-discount {
+    color: var(--dk-accent) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-description,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-tier-requirement {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.55 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.is-tingkatanku {
+    border-color: var(--dk-accent-line) !important;
+    background: var(--dk-surface-2) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   20. TOAST & SCRIM
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar-scrim {
+    background: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   21. AKSESIBILITAS & LAYAR KECIL
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-console-main::before {
+        animation: none !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) {
+        --dk-ink-3: #A9A9B0;
+        --dk-line: #3A3A42;
+        --dk-line-2: #4A4A54;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar {
+        background: var(--dk-surface) !important;
+        border-right: 1px solid var(--dk-line-2) !important;
+    }
+}

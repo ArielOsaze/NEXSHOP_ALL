@@ -25,29 +25,30 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261006-ax21">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261006-dk1">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261006-ax21"></script>
-    <script defer src="/clean-url.js?v=20261006-ax21"></script>
-    <script defer src="/cookie-consent.js?v=20261006-ax21"></script>
-    <link rel="stylesheet" href="/style.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261006-ax21">
+<script src="/theme-init.js?v=20261006-dk1"></script>
+    <script defer src="/clean-url.js?v=20261006-dk1"></script>
+    <script defer src="/cookie-consent.js?v=20261006-dk1"></script>
+    <link rel="stylesheet" href="/style.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261006-dk1">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/csp-display.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/portal-reseller-auth-pro.css?v=20261006-ax21">
-    <link rel="stylesheet" href="/portal-reseller-item-admin.css?v=20261006-ax21">
-<script src="/csp-display.js?v=20261006-ax21"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261006-ax21"></script>
-<script defer src="/portal-reseller-ui.js?v=20261006-ax21"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/csp-display.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/portal-reseller-auth-pro.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/portal-reseller-item-admin.css?v=20261006-dk1">
+    <link rel="stylesheet" href="/portal-reseller-dark.css?v=20261006-dk1">
+<script src="/csp-display.js?v=20261006-dk1"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261006-dk1"></script>
+<script defer src="/portal-reseller-ui.js?v=20261006-dk1"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -1342,17 +1343,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261006-ax21"></script>
-    <script src="/auth-security.js?v=20261006-ax21"></script>
+    <script src="/portal-password-reset.js?v=20261006-dk1"></script>
+    <script src="/auth-security.js?v=20261006-dk1"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261006-ax21"></script>
+    <script src="/face-verification.js?v=20261006-dk1"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261006-ax21"></script>
+    <script src="/ktp-camera.js?v=20261006-dk1"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -1784,9 +1785,33 @@
                     setTerbuka(!terbukaSekarang);
                     return;
                 }
-                // Klik item di dalam submenu -> tutup setelah memilih.
+                // PENTING: JANGAN menutup submenu setelah item dipilih.
+                //
+                // Versi sebelumnya menulis `if (item) setTerbuka(false)` --
+                // akibatnya pemilik toko melaporkan: "sub kategori ga jelas
+                // dibkin hover satu kategori dipencet langsung ketutup".
+                // Mitra mengklik sub-kategori, submenu langsung menutup
+                // sebelum dia sempat melihat halaman mana yang aktif.
+                //
+                // Perilaku yang benar: submenu TETAP terbuka setelah memilih,
+                // dan item yang aktif ditandai. Submenu hanya menutup kalau
+                // tombol "Lainnya" ditekan lagi. Ini juga menjaga konteks
+                // navigasi -- mitra selalu bisa melihat di mana dia berada.
+                //
+                // Saat submenu terbuka, item aktif di-scroll ke tampilan
+                // supaya terlihat walau daftarnya panjang.
                 const item = ev.target.closest && ev.target.closest("#tvNavSecondary [data-view]");
-                if (item) setTerbuka(false);
+                if (item) {
+                    const sub = document.getElementById("tvNavSecondary");
+                    if (sub) {
+                        requestAnimationFrame(() => {
+                            const aktif = sub.querySelector(".tv-nav-link.active, .tv-nav-link.is-active");
+                            if (aktif && aktif.scrollIntoView) {
+                                aktif.scrollIntoView({ block: "nearest", behavior: "smooth" });
+                            }
+                        });
+                    }
+                }
             });
 
             // Kondisi awal: tertutup, kecuali view aktif ada di dalam submenu.
