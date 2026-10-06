@@ -1740,7 +1740,9 @@
         // SEBELUMNYA tombol ini TIDAK PUNYA handler sama sekali. Atribut
         // aria-expanded di HTML hanya statis, dan submenu selalu terlihat
         // (display: flex dari portal-reseller-ui.css:526 menimpa
-        // display: contents di portal-reseller.css:723). Jadi:
+        // display: contents yang dulu ada di portal-reseller.css sudah tidak
+        // relevan -- berkas itu DIHAPUS TOTAL (desain lama) dan submenu kini
+        // ditata penuh oleh portal-reseller-dark.css bagian 3). Jadi:
         //   - mitra klik -> tidak ada perubahan visual apa pun
         //   - aria-expanded berubah jadi "true" tapi tidak ada yang dibuka
         //
