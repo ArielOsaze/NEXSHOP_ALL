@@ -2549,3 +2549,47 @@
     background: var(--dk-surface-2) !important;
     color: var(--dk-ink-3) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   36. SHIMMER JUDUL LOGIN TIDAK TERLIHAT (temuan regresi)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR pada judul halaman akses:
+
+     background-clip        : text          <- BENAR
+     animation              : ax-shimmer 7s <- JALAN
+     background-position    : 100% 0 -> 49,3% setelah 2 detik  <- BERGERAK
+     -webkit-text-fill-color: rgb(184, 184, 184)   <- SALAH, harus transparent
+
+   Efek shimmer bekerja dengan membuat TEKS TEMBUS PANDAng lalu
+   memperlihatkan gradien di belakangnya. Karena `-webkit-text-fill-color`
+   masih berisi WARNA SOLID (bukan `transparent`), teks tergambar solid
+   abu-abu dan gradien yang sudah dianimasikan itu TIDAK PERNAH TERLIHAT.
+   Animasi jalan sia-sia.
+
+   Penyebabnya aturan lawan yang memakai `!important`, sementara aturan
+   shimmer di `portal-reseller-auth-pro.css` tidak memakai `!important`.
+   Disamakan di sini -- berkas ini dimuat paling akhir, jadi menang.
+
+   CATATAN PENTING: `-webkit-text-fill-color: transparent` HANYA aman
+   kalau `background-clip: text` benar-benar bekerja. Keduanya dipaksa
+   bersamaan di sini supaya teks tidak pernah jadi tak terlihat. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1#portalAuthHeadline > span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline.pr-shiny > span {
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    animation: ax-shimmer 7s cubic-bezier(0.45, 0, 0.55, 1) infinite !important;
+}
+
+/* Kalau pengguna meminta gerakan dikurangi, hentikan animasi tapi JANGAN
+   biarkan teks transparan -- kalau animasinya mati, gradiennya statis dan
+   teks tetap terbaca lewat potongan pertama gradien (warna ink penuh). */
+@media (prefers-reduced-motion: reduce) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1#portalAuthHeadline > span,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline.pr-shiny > span {
+        animation: none !important;
+        background-position: 0 0 !important;
+    }
+}
