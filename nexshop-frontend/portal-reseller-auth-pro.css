@@ -1144,3 +1144,163 @@
         max-width: 560px !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   15. LAYAR SANGAT PENDEK (<= 740px) & TABLET 1024x768
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR setelah perbaikan bagian 14:
+     1366x768  lupa 699-743  layar 768  -> TERLIHAT ✅
+     1280x800  lupa 699-743  layar 800  -> TERLIHAT ✅
+     1280x720  lupa 699-743  layar 720  -> masih 23px di bawah
+     1024x768  lupa 727-771  layar 768  -> masih 3px di bawah
+
+   Dua sebab:
+   1. Media query bagian 14 mensyaratkan `min-width: 1080px`, sehingga
+      TIDAK kena di 1024x768. Di 1024 tata letaknya sudah satu kolom
+      (media query max-width 1079.98px), jadi masalahnya beda: narasi
+      ada DI BAWAH form sehingga tidak menambah tinggi di atas, tapi
+      padding kartunya masih besar.
+   2. Di 1280x720 ruangnya memang sangat sempit -- perlu dipadatkan lagi.
+
+   Perbaikan:
+   a. Longgarkan syarat lebar bagian 14: 1080px -> 900px, supaya tablet
+      1024x768 ikut terpadatkan.
+   b. Tambah blok untuk tinggi <= 740px yang memadatkan lebih agresif
+      (turnstile 0.76, kartu 12px, input 40px, judul 24px).
+
+   CATATAN: di 1024x768 lebar 1024 sudah masuk tata letak SATU KOLOM,
+   jadi yang dipadatkan adalah kartunya -- narasi di bawah form tidak
+   mempengaruhi posisi link "Lupa".
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (max-height: 800px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 16px 18px 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 11px !important;
+        padding-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+        min-height: 38px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 9px 11px !important;
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input {
+        min-height: 42px !important;
+        height: 42px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        transform: scale(0.86) !important;
+        transform-origin: left center !important;
+        margin: -5px 0 5px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary {
+        min-height: 42px !important;
+        height: 42px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        margin-top: 8px !important;
+    }
+}
+
+@media (min-width: 900px) and (max-height: 740px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 12px 16px 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 9px !important;
+        padding-bottom: 9px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-logo {
+        width: 30px !important;
+        height: 30px !important;
+        flex: 0 0 30px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-title {
+        font-size: 15.5px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 9px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+        min-height: 34px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 8px 10px !important;
+        margin-bottom: 9px !important;
+        font-size: 12.8px !important;
+        line-height: 1.4 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 9px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input {
+        min-height: 40px !important;
+        height: 40px !important;
+        font-size: 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .form-label {
+        margin-bottom: 4px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        transform: scale(0.76) !important;
+        margin: -9px 0 0 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary {
+        min-height: 40px !important;
+        height: 40px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        margin-top: 5px !important;
+    }
+
+    /* Narasi kiri: sembunyikan di layar sangat pendek walau lebar besar,
+       karena scroll tidak bisa dihindari kalau narasi tetap ada dan form
+       adalah hal terpenting. */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 560px !important;
+    }
+}
