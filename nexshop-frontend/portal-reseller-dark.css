@@ -2319,3 +2319,152 @@
     border-radius: 0 !important;
     background: none !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   34. SEMUA KOTAK data-csp-style DI DALAM DASHBOARD
+   ══════════════════════════════════════════════════════════════════════════
+
+   Gaya inline halaman ini disimpan sebagai ATRIBUT `data-csp-style` yang
+   didefinisikan di `inline-styles.css` (377 aturan, tidak bisa disentuh
+   langsung karena hash CSP-nya sudah terkunci). Di dalam #sectionDashboard
+   saja ada 89 atribut, dan 21 di antaranya punya LATAR + GARIS -- artinya
+   masing-masing adalah satu kotak.
+
+   Kotak-kotak itu tidak punya kelas, jadi cara paling andal menatanya
+   adalah menimpa lewat ATRIBUTNYA. Satu blok ini menangkap semuanya,
+   termasuk yang belum sempat kuseleksi manual satu per satu.
+
+   Pengelompokan (dibaca dari nilai gayanya, bukan ditebak):
+
+     KOTAK ISI    latar gelap + garis tipis -> kotak dalam, dibuka jadi baris
+                  s8e34c5f632cecc  s60ffbd0c2bb0e1  s60dace206fb0d1
+                  s956db22dfc65d8  sa4234d0ef12da2  sad2de5f62fc3ae
+
+     KOLOM ISIAN  input/select di dalam dashboard -> satu kotak saja
+                  s3af0c34fd5567a  s49da26d5025e7f  sa55019b7d4b031
+                  sbdc08cd465cb93  sc51778d8240167  sf2644808982644
+                  sf97e73641f9b4e
+
+     TOMBOL       -> disamakan ke tombol utama (aksen cyan gelap, 5,36:1)
+                  s6e07a330028fb1  sbe479bf8a2cd51  sfa02f27bf61583
+                  s43a0ebe61b9298  sc660a4208159e6  s2ef32fd5d4fb51
+
+     KHUSUS       s77cd3b205120c5  ikon lingkaran 64px -> kotak bersudut
+                  sad14f7b3412f07  kotak QR PUTIH  -> dibiarkan putih (QR
+                                   harus putih supaya bisa dipindai kamera) */
+
+/* ── KOTAK ISI: buka jadi baris ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s8e34c5f632cecc"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s60ffbd0c2bb0e1"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s60dace206fb0d1"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s956db22dfc65d8"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sa4234d0ef12da2"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sad2de5f62fc3ae"] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ── KOLOM ISIAN: satu kotak, garis token ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s3af0c34fd5567a"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s49da26d5025e7f"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sa55019b7d4b031"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sbdc08cd465cb93"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sc51778d8240167"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sf2644808982644"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sf97e73641f9b4e"] {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink) !important;
+    font-size: 14px !important;
+    padding: 0 12px !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s3af0c34fd5567a"]::placeholder,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sa55019b7d4b031"]::placeholder,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sc51778d8240167"]::placeholder {
+    color: #71717A !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s3af0c34fd5567a"]:focus,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s49da26d5025e7f"]:focus,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sa55019b7d4b031"]:focus,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sc51778d8240167"]:focus {
+    outline: 2px solid var(--dk-accent) !important;
+    outline-offset: 1px !important;
+    border-color: var(--dk-accent) !important;
+}
+
+/* ── TOMBOL: satu bahasa visual, aksen cyan gelap (5,36:1) ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s6e07a330028fb1"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sbe479bf8a2cd51"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sfa02f27bf61583"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s43a0ebe61b9298"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sc660a4208159e6"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s2ef32fd5d4fb51"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-accent-ink) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s6e07a330028fb1"]:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sbe479bf8a2cd51"]:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sfa02f27bf61583"]:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s43a0ebe61b9298"]:hover {
+    background: var(--dk-accent-hi) !important;
+}
+
+/* ── Ikon lingkaran 64px -> kotak bersudut (tanpa pil) ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s77cd3b205120c5"] {
+    border-radius: var(--dk-r-sm) !important;
+    border-width: 1px !important;
+    border-color: rgba(52, 211, 153, 0.34) !important;
+    background: var(--dk-ok-dim) !important;
+}
+
+/* ── Kotak QR: TETAP PUTIH. QR butuh latar terang supaya bisa dipindai
+      kamera; ini satu-satunya putih yang memang harus ada. ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="sad14f7b3412f07"] {
+    background: #FFFFFF !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    padding: 10px !important;
+}
+
+/* Kolom isian di dalam panel keamanan & API: latar kanvas supaya tidak
+   jadi kotak kedua di dalam kartu */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-settings input,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-api input,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-settings .form-control,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-api .form-control {
+    background: var(--dk-surface) !important;
+}
+
+/* Panel keamanan & bagian API: jangan kotak di dalam kartu */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-settings .tv-security-panel,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-api .tv-security-panel {
+    border: 0 !important;
+    border-top: 1px solid var(--dk-line) !important;
+    border-radius: 0 !important;
+    background: none !important;
+}
