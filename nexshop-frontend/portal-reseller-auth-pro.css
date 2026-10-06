@@ -1960,3 +1960,46 @@
         margin-bottom: 10px !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   24. LAYAR PENDEK LEBAR (1280x720): NARASI HILANG TAPI KARTU TERJEPIT
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 1280x720: kartu = 921px (LEBIH BESAR dari 1366x768 yang 686px!)
+   dan grid terhitung = 180.266px  259.438px.
+
+   AKAR: media query `max-height: 700px` sudah menyembunyikan narasi kiri
+   dan menulis `grid-template-columns: minmax(0, 1fr)`. TAPI aturan lain
+   `@media (min-width: 1200px) { ... 0.82fr 1.18fr }` dimuat LEBIH AKHIR
+   di berkas yang sama dan spesifisitasnya SETARA -- jadi ia menang.
+
+   Akibatnya: narasi sudah `display: none`, tapi grid masih 2 kolom ->
+   kolom ke-1 (kosong) mengambil 180px, kartu hanya dapat 259px -> isinya
+   membungkus -> kartu jadi 921px.
+
+   Perbaikan: tulis aturan untuk layar pendek SETELAH aturan 1200px, dengan
+   selektor yang sama, dan tambahkan `max-width: none` supaya batas 560px
+   tidak bentrok dengan lebar kartu yang baru.
+
+   Pelajaran: dalam SATU berkas, aturan yang ditulis belakangan menang
+   saat spesifisitasnya setara -- termasuk antar media query yang berbeda.
+   Urutan blok di berkas itu penting, bukan hanya isinya.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (max-height: 740px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 620px !important;
+        width: 100% !important;
+        gap: 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card {
+        max-width: none !important;
+    }
+}
