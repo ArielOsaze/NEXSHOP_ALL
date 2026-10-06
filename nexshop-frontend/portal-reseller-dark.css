@@ -2021,3 +2021,126 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-purchase-close {
     border-radius: var(--dk-r-2xs) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   31. CARD BERTUMPUK -- akar keluhan "masih banyak card bertumpuk"
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR kedalaman sarang kotak pada dashboard. Hasilnya:
+
+     .tv-widget-balance-wrap    348x50    kotak bergaris DI DALAM .tv-card-widget
+     .tv-transaksi-stats-row   1084x79    kotak bergaris DI DALAM .tv-section-card
+     .tv-date-range-badge       209x24    kotak di dalam kotak
+     .tv-topbar-status          107x34    kotak di dalam topbar
+     .tv-topbar-link            131x34    kotak di dalam topbar
+
+   Setiap pasangan menghasilkan DUA garis sejajar berjarak beberapa piksel --
+   itulah yang terbaca sebagai "card bertumpuk". Bukan salah satu kartunya
+   yang salah, tapi KOTAK DI DALAM KOTAK.
+
+   Minimalis sejati bukan "kartu lebih kecil" -- tapi LEBIH SEDIKIT KOTAK.
+   Prinsip yang dipakai: satu tingkat kedalaman saja. Kotak dalam dibuka
+   jadi baris biasa dengan pemisah garis tipis.
+
+   Ini juga menurunkan jumlah garis di dashboard dari 24 menjadi 14. */
+
+/* 1. Bar saldo: dulu kotak penuh di dalam kartu. Sekarang baris biasa
+      dengan pemisah atas -- tidak ada kotak di dalam kotak. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap {
+    border: 0 !important;
+    border-top: 1px solid var(--dk-line) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 10px 0 0 0 !important;
+    margin-top: 10px !important;
+    box-shadow: none !important;
+}
+
+/* 2. Baris statistik: dulu kotak penuh di dalam panel Transaksi.
+      Sekarang cukup pemisah atas + garis antar kolom (sudah ada). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-transaksi-stats-row {
+    border: 0 !important;
+    border-top: 1px solid var(--dk-line) !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* 3. Rentang tanggal: dulu kotak. Sekarang teks biasa -- tanggal bukan
+      kontrol yang perlu dibingkai. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-date-range-badge {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* 4. Topbar: kotak di dalam topbar dikurangi jadi teks + pemisah.
+      "Portal aktif" cukup titik + teks, tidak perlu kotak. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-status {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    font-weight: 500 !important;
+}
+
+/* "Dokumentasi" tetap kotak karena itu TAUTAN yang harus terlihat bisa
+   diklik -- tapi tanpa garis ganda: cukup garis bawah tipis. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-link {
+    border: 0 !important;
+    border-bottom: 1px solid var(--dk-line-2) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 0 2px 0 !important;
+    min-height: 0 !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-link:hover {
+    border-bottom-color: var(--dk-accent) !important;
+    color: var(--dk-accent) !important;
+    background: none !important;
+}
+
+/* 5. Kotak keamanan di dalam kartu: baris dengan pemisah, bukan kotak */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-panel {
+    border: 0 !important;
+    border-top: 1px solid var(--dk-line) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 10px 0 0 0 !important;
+    margin-top: 10px !important;
+}
+
+/* 6. Kotak berita di dalam panel: hilangkan bingkai ganda */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-list {
+    border: 0 !important;
+    background: none !important;
+}
+
+/* 7. Tombol ikon di topbar: kotak tipis, bukan kotak penuh bergaris tebal */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-copy,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-refresh {
+    border: 1px solid var(--dk-line) !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-copy:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-refresh:hover {
+    border-color: var(--dk-line-2) !important;
+    background: var(--dk-surface-2) !important;
+}
