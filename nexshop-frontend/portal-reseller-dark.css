@@ -112,8 +112,16 @@
 
 .rs-portal-page:has(#sectionDashboard:not([hidden])) body,
 .rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard {
-    background: var(--dk-void) !important;
     color: var(--dk-ink) !important;
+}
+
+/* PENTING: `#sectionDashboard` TIDAK diberi latar sendiri.
+   `.rs-portal-page` (akar halaman) sudah punya latar --dk-void, dan body
+   juga. Memberi latar KETIGA di sini menghasilkan dua lapis latar identik
+   yang terbaca sebagai "kotak di dalam kotak" oleh pemeriksaan kedalaman
+   sarang, tanpa satu pun piksel yang berbeda. Satu latar per halaman. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard {
+    background: none !important;
 }
 
 /* Aurora halus di belakang area konten. Pseudo-element, jadi TIDAK
