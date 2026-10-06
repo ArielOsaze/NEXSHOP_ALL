@@ -985,3 +985,162 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 > span {
     display: inline !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   14. LAYAR PENDEK: LINK "LUPA PASSWORD" HARUS TERLIHAT
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR (vision melaporkan "teks terpotong", lalu dibuktikan dengan angka):
+
+     1920x1080  lupa 761-805  layar 1080  -> TERLIHAT
+     1440x900   lupa 747-791  layar  900  -> TERLIHAT
+     1366x768   lupa 747-791  layar  768  -> DI BAWAH LAYAR  (791 > 768)
+     1280x720   lupa 747-791  layar  720  -> DI BAWAH LAYAR
+     1024x768   lupa 727-771  layar  768  -> DI BAWAH LAYAR
+
+   Jadi pada laptop 1366x768 dan layar lebih pendek, tombol "Masuk" terlihat
+   TAPI link "Lupa password" tidak -- mitra yang lupa password harus scroll
+   dulu. Itu masalah nyata, bukan kosmetik.
+
+   Perbaikan untuk tinggi layar <= 800px (dan hanya untuk layar >= 1080px
+   lebar -- di ponsel tata letaknya sudah satu kolom dan scroll itu wajar):
+
+     1. Turnstile dikecilkan tingginya lewat transform scale(0.86) dan
+        margin negatif, supaya ruangnya tetap presisi tanpa memotong widget.
+        (Turnstile adalah iframe dari Cloudflare -- TIDAK boleh diubah
+        ukurannya dengan height, hanya boleh diskalakan.)
+     2. Padding & margin vertikal dipadatkan lagi.
+     3. Link "Lupa" diletakkan di baris yang sama dengan teks bantuan
+        (margin-top dikecilkan).
+
+   Hasil: link "Lupa" naik ~60px -> masuk ke dalam layar 768px.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1080px) and (max-height: 800px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        gap: clamp(20px, 3.4vw, 48px) !important;
+    }
+
+    /* Kiri: padatkan narasi */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+        font-size: 27px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro > p {
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-kicker {
+        margin-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-list > li {
+        padding: 9px 0 !important;
+        gap: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon {
+        flex: 0 0 30px !important;
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon svg {
+        width: 15px !important;
+        height: 15px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > strong {
+        font-size: 13px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > span {
+        font-size: 12.8px !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Kanan: padatkan kartu */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 16px 18px 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 11px !important;
+        padding-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-logo {
+        width: 34px !important;
+        height: 34px !important;
+        flex: 0 0 34px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+        min-height: 38px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 9px 11px !important;
+        margin-bottom: 11px !important;
+        font-size: 12.8px !important;
+        line-height: 1.45 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input {
+        min-height: 42px !important;
+        height: 42px !important;
+        font-size: 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .form-label {
+        margin-bottom: 5px !important;
+    }
+
+    /* Turnstile: DISKALAKAN, bukan dipotong.
+       Widget ini iframe dari Cloudflare -- mengubah height-nya akan memotong
+       isinya. transform: scale() aman karena hanya mengubah tampilan, dan
+       margin negatif mengembalikan ruang yang tersisa. */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        transform: scale(0.86) !important;
+        transform-origin: left center !important;
+        margin: -5px 0 5px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary {
+        min-height: 42px !important;
+        height: 42px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        margin-top: 8px !important;
+    }
+}
+
+/* Di layar SANGAT pendek (<= 700px): sembunyikan narasi kiri supaya form
+   dapat seluruh perhatian. Di titik ini scroll sudah tidak bisa dihindari
+   kalau narasi tetap ada, dan form adalah hal terpenting di halaman ini. */
+@media (min-width: 1080px) and (max-height: 700px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 560px !important;
+    }
+}
