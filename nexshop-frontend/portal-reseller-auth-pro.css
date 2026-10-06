@@ -1546,12 +1546,26 @@
     text-align: left !important;
 }
 
+/* PENTING: JANGAN paksa 1 kolom di sini!
+   `.channel-grid` ASLINYA 2 kolom (portal-reseller.css:3209,
+   `repeat(2, minmax(0,1fr))`). Versi pertama aturan ini memaksa 1 kolom
+   untuk memperbaiki ponsel 320px -- TANPA media query, sehingga juga kena
+   DESKTOP. Akibatnya 4 kartu pilihan menumpuk vertikal (222px) padahal
+   bisa 2x2 (~110px). Itu bagian dari "anomali panjang" di desktop.
+   Sekarang: 2 kolom di desktop, 1 kolom di ponsel. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-grid {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 8px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
     width: 100% !important;
     min-width: 0 !important;
+}
+
+@media (max-width: 699.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
 }
 
 /* 4. Semua kolom isian & select: tidak boleh melebihi induk */
