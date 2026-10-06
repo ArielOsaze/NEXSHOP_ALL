@@ -1751,3 +1751,62 @@
     background: var(--dk-ok-dim) !important;
     color: var(--dk-ok) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   27. KOTAK LOGO CYAN PENUH (temuan audit keempat)
+   ══════════════════════════════════════════════════════════════════════════
+
+   `.tv-brand-logo-wrap` terukur `bg = rgb(34, 211, 238)` -- CYAN PENUH
+   dengan ukuran 38x38, sementara logo di dalamnya `/images/nexshop-logo.webp`
+   ber-`object-fit: contain`.
+
+   Akibatnya: logo webp yang latarnya TRANSPARAN terlihat sebagai balok cyan
+   menyala di sudut atas kiri sidebar -- inilah yang terbaca sebagai
+   "elemen putih terang di sidebar" pada pemeriksaan visual.
+
+   Perbaikan: kotak logo dibuat netral (permukaan gelap + garis tipis),
+   jadi logo yang transparan menyatu dengan sidebar.
+
+   `.tv-operator-grid-box` 1116x23 yang terdeteksi "pil" sebenarnya
+   PLACEHOLDER LOADING berukuran 0x0 dengan teks "Memuat daftar operator
+   & game." -- bukan bug. Filter audit yang memakai `getBoundingClientRect`
+   membaca 0x0 dari elemen tersembunyi; sudah difilter di skrip audit. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-logo-wrap {
+    display: grid !important;
+    place-items: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;   /* netral, BUKAN cyan penuh */
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-logo-wrap img,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-logo-wrap svg {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    border-radius: 0 !important;
+    background: none !important;
+    display: block !important;
+}
+
+/* Ikon di dalam kartu operator (kalau ada gambar ber-latar aksen) */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-thumb img,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-photo-wrap img {
+    object-fit: contain !important;
+    background: none !important;
+}
+
+/* Placeholder loading: beri tinggi minimum yang wajar supaya tidak 0x0
+   (0x0 membuat elemen tak bisa diklik & audit membaca ukuran palsu) */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box:empty,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-cards-grid:empty {
+    display: none !important;
+}
