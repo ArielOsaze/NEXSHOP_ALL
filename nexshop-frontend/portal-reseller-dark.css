@@ -3442,3 +3442,86 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-widget-balance-amount {
     overflow-wrap: anywhere !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   43. HALAMAN AKSES DI 320x700 (4 temuan)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Audit halaman akses di 8 ukuran layar: 1920, 1440, 1366, 1280, 1024,
+   768, 390 -- semuanya OK. Hanya 320x700 yang punya temuan:
+
+     tv-auth-tabs        scrollW=266  clientW=260   lebih 6px
+     tv-auth-tab active  scrollW=146  clientW=128   lebih 18px
+     tv-auth-tab         scrollW=135  clientW=128   lebih 7px
+     auth-turnstile      scrollW=264  clientW=228   lebih 36px
+
+   Penyebabnya: 320px adalah lebar terkecil yang didukung, dan pada lebar
+   itu teks tab ("Masuk Portal Reseller" / "Daftar Baru & KYC") serta
+   widget Turnstile (lebar tetap 300px dari Cloudflare) tidak muat.
+
+   Perbaikan:
+     - Tab: teks diperkecil dan padding dirapatkan, jadi muat tanpa
+       memotong kata.
+     - Turnstile: wadahnya dibuat bisa menggeser sendiri (bukan dipaksa
+       muat) karena lebar widget ditentukan Cloudflare dan tidak bisa
+       dikecilkan dari CSS. Ini lebih baik daripada memotongnya.
+
+   CATATAN: 320px adalah lebar iPhone SE generasi pertama / perangkat
+   paling kecil yang masih dipakai. Di 360px (mayoritas ponsel) semua OK. */
+
+@media (max-width: 359.98px) {
+    /* Tab: rapatkan supaya muat */
+    .rs-portal-page .tv-auth-tabs {
+        gap: 2px !important;
+        padding: 3px !important;
+    }
+
+    .rs-portal-page .tv-auth-tab {
+        font-size: 12.8px !important;
+        padding: 0 8px !important;
+        min-width: 0 !important;
+        white-space: normal !important;
+        text-align: center !important;
+        line-height: 1.25 !important;
+    }
+
+    /* Wadah Turnstile: boleh menggeser sendiri, jangan dipaksa muat.
+       Lebar widget ditentukan Cloudflare (300px tetap) dan tidak bisa
+       dikecilkan dari CSS luar. */
+    .rs-portal-page .auth-turnstile {
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: thin !important;
+    }
+
+    /* Kartu akses: kurangi padding supaya isinya dapat ruang lebih */
+    .rs-portal-page .tv-auth-card {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    /* Semua isian: penuh lebar kartu */
+    .rs-portal-page .tv-auth-card input,
+    .rs-portal-page .tv-auth-card select,
+    .rs-portal-page .tv-auth-primary,
+    .rs-portal-page .tv-auth-secondary {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Judul & teks: kecilkan sedikit supaya tidak meluber */
+    .rs-portal-page .tv-auth-card-title,
+    .rs-portal-page #portalAuthHeadline {
+        font-size: 19px !important;
+        line-height: 1.25 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .rs-portal-page .tv-auth-card-subtitle,
+    .rs-portal-page .tv-auth-intro > p {
+        font-size: 12.8px !important;
+        overflow-wrap: anywhere !important;
+    }
+}
