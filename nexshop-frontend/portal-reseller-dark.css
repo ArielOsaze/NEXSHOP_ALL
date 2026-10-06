@@ -3597,3 +3597,74 @@
         padding-right: 13px !important;
     }
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   45. EMPTY STATE GRAFIK LEBIH BERGUNA
+   ══════════════════════════════════════════════════════════════════════════
+
+   Setelah bagian 40, area grafik saat kosong turun dari 534px ke 132px
+   (13% tinggi halaman -- vision sempat bilang "40%", itu salah).
+
+   Yang masih kurang: 132px itu masih menampilkan KERANGKA GRAFIK (grid,
+   sumbu Y 0-4, sumbu X 7 tanggal) yang tidak ada gunanya kalau tidak ada
+   data. Untuk akun baru, yang lebih berguna adalah AJAKAN BERTINDAK.
+
+   Perbaikan: saat kosong, area grafik disembunyikan dan diganti baris
+   ajakan yang memakai ruang jauh lebih sedikit.
+
+   CATATAN PENTING: teks "Belum ada transaksi" ditulis ke KANVAS oleh JS,
+   jadi tidak bisa disembunyikan CSS tanpa menyembunyikan kanvasnya juga.
+   Karena itu pendekatannya: kanvas disembunyikan, lalu ditampilkan baris
+   ajakan lewat pseudo-element pada wadahnya. Teks aslinya tetap ada di
+   kanvas (untuk pembaca layar yang membaca DOM), tapi yang TERLIHAT
+   adalah baris ajakan yang lebih berguna.
+
+   Kalau nanti ada data, kelas `is-kosong` dilepas JS dan kanvas kembali
+   tampil seperti biasa. */
+
+/* Wadah grafik saat kosong: ringkas, tanpa kerangka grafik */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container.is-kosong {
+    position: relative !important;
+    max-height: 68px !important;
+    min-height: 68px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 16px !important;
+    overflow: hidden !important;
+    border-top: 1px solid var(--dk-line) !important;
+    background: none !important;
+}
+
+/* Kanvas disembunyikan saat kosong -- isinya (grid + sumbu) tidak berguna */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container.is-kosong canvas {
+    display: none !important;
+}
+
+/* Baris ajakan pengganti */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container.is-kosong::after {
+    content: "Belum ada transaksi. Grafik akan terisi otomatis setelah transaksi pertama masuk.";
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.5 !important;
+}
+
+/* Bar kontrol tanggal: saat kosong, jangan tampilkan kontrol yang tidak
+   ada gunanya (rentang tanggal untuk grafik yang belum ada). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-controls-bar:has(+ .tv-chart-container.is-kosong) {
+    border-bottom: 0 !important;
+}
+
+/* ── Empty state kartu berita: ringkas ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-list > .pr-teks-kosong {
+    padding: 0 !important;
+    font-size: 12.8px !important;
+    color: var(--dk-ink-3) !important;
+}
+
+/* ── Kartu transaksi: padding bawah tidak berlebih saat kosong ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:has(.tv-chart-container.is-kosong) {
+    padding-bottom: 16px !important;
+}
