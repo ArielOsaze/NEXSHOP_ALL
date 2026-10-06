@@ -1423,3 +1423,59 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action:hover {
     background: var(--dk-accent-hi) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   24. GARIS TERANG yang lolos (temuan pengukuran ketiga)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Setelah bagian 22, pengukuran ulang menemukan 4 elemen yang GARISNYA
+   masih terang walau latarnya sudah gelap:
+
+     .tv-widget-balance-wrap   border 1px rgb(165, 232, 245)  <- cyan pucat
+     .tv-transaksi-stats-row   border 1px rgb(203, 213, 225)  <- abu terang
+     .tv-chart-container       radius 14px
+     img logo                  radius 10px
+
+   `rgb(165, 232, 245)` itu biru muda nyaris putih -- DI SINILAH sumber
+   kesan "bar putih menyilaukan" pada kartu saldo. Diukur sebagai GARIS,
+   bukan latar, jadi tidak tertangkap pemeriksaan latar terang.
+
+   Semua garis disamakan ke token: --dk-line (halus) atau --dk-line-2
+   (kontrol). Radius disamakan ke 12px. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;
+    padding: 0 12px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-transaksi-stats-row {
+    border: 1px solid var(--dk-line) !important;
+    border-radius: var(--dk-r-md) !important;
+    background: var(--dk-surface-2) !important;
+    overflow: hidden !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container {
+    border-radius: var(--dk-r-md) !important;
+}
+
+/* Logo sidebar: dulu radius 10px (di luar token) */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-logo-wrap img,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar-brand img {
+    border-radius: var(--dk-r-sm) !important;
+}
+
+/* Pembatas antar kolom metrik: garis token, bukan abu terang */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-col {
+    border-right: 1px solid var(--dk-line) !important;
+}
+
+/* Garis abu terang lain yang mungkin muncul dari gaya lama */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-card-widget,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-table-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-panel {
+    border-color: var(--dk-line) !important;
+}
