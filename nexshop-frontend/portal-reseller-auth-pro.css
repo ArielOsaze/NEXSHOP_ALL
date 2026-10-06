@@ -949,3 +949,39 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
     margin: 0 0 13px 0 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   12. SISA 4px: TINGGI LAYAR 900px
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: dokumen 904px, layout top=32 bottom=872.
+   Penyebabnya padding atas+bawah layout (27px x2) + tinggi isi 786px.
+   Kurang 4px saja.
+
+   Perbaikan: padding vertikal layout dikurangi sedikit HANYA saat tinggi
+   layar terbatas, supaya tidak mengubah tampilan di layar besar. */
+
+@media (min-width: 1080px) and (max-height: 920px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 18px !important;
+        padding-bottom: 18px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   13. SHIMMER JUDUL — pakai <span> DI DALAM h1
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: h1 tidak punya elemen anak, jadi aturan `h1 > span` tidak pernah
+   kena dan shimmer tidak aktif. Judul dibungkus <span> di HTML (itu
+   mengubah hash CSP blok script, TAPI judul ada di HTML bukan <script>,
+   jadi hash TIDAK terpengaruh -- yang berubah hanya markup).
+
+   CATATAN: kalau nanti <span> dihapus dari HTML, h1 tetap putih solid
+   (aturan `-webkit-text-fill-color: var(--ax-ink)` di h1), jadi tidak ada
+   risiko judul jadi tak terlihat. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline > span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 > span {
+    display: inline !important;
+}
