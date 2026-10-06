@@ -1928,3 +1928,48 @@
     line-height: 1.3 !important;
     white-space: nowrap !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   29. LOGO: file-nya BERLATAR HITAM PEKAT -- kotak di sekelilingnya salah
+   ══════════════════════════════════════════════════════════════════════════
+
+   Piksel file `/images/nexshop-logo.webp` (1024x1024) DIUKUR langsung:
+
+     kiri-atas    rgba(1, 1, 1, 1.00)
+     kanan-atas   rgba(1, 1, 3, 1.00)
+     kiri-bawah   rgba(1, 1, 3, 1.00)
+     kanan-bawah  rgba(1, 0, 5, 1.00)
+     tengah       rgba(4, 193, 249, 1.00)   <- logo cyan
+
+   Jadi logo ini TIDAK transparan -- latarnya HITAM PEKAT (alpha 1.00).
+   `object-fit: contain` + kotak `rgb(27, 27, 31)` milikku menghasilkan
+   kotak abu lebih terang dari isi gambarnya, jadi terbaca sebagai
+   "kotak putih di sekeliling logo" pada pemeriksaan visual.
+
+   Perbaikan: jangan beri latar/garing pada gambarnya -- logo hitam
+   menyatu langsung dengan sidebar gelap. Ditambah `mix-blend-mode: lighten`
+   sebagai jaring pengaman supaya sisa hitam pekat melebur ke latar,
+   apa pun warna latar sidebar nanti. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-logo-wrap > img {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    mix-blend-mode: lighten !important;
+}
+
+/* Kalau logo ditampilkan di tempat lain (mis. halaman akses) */
+.rs-portal-page .tv-auth-card-logo img,
+.rs-portal-page .tv-auth-card-logo {
+    background: none !important;
+    border: 0 !important;
+    mix-blend-mode: lighten !important;
+}
+
+/* Lencana MITRA: jangan pakai garis pil */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-tag {
+    border-radius: var(--dk-r-xs) !important;
+    padding: 1px 6px !important;
+    min-height: 19px !important;
+}
