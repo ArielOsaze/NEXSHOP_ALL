@@ -3276,3 +3276,169 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-console-view > * + * {
     margin-top: 12px !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   42. TEMUAN AUDIT LENGKAP (28 temuan di 1280x720 & 390x844)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Audit 8 view x 3 ukuran layar x 2 keadaan data (kosong & berisi)
+   = 48 kombinasi. Hasil: 28 temuan, semuanya di DUA ukuran ini.
+
+   ── A. 1280x720: kartu profil meluber (4 temuan) ────────────────────────
+
+     tv-card-widget      scrollW=339  clientW=325   lebih 14px
+     tv-widget-user-wrap scrollW=323  clientW=293   lebih 30px
+     tv-widget-user-meta scrollW=265  clientW=235   lebih 30px
+     tv-widget-member-code scrollW=265 clientW=235  lebih 30px
+
+   Pada 1280px, kolom kartu jadi 325px. Isi kartu profil (avatar 46px +
+   teks) butuh 30px lebih banyak, dan `white-space: nowrap` pada member
+   code membuat teksnya tidak bisa membungkus.
+
+   Perbaikan: pada layar 1024-1366px, avatar diperkecil dan member code
+   boleh dibungkus.
+
+   ── B. 390x844: label "Portal aktif" meluber (8 temuan) ─────────────────
+
+     tv-topbar-status  scrollW=63  clientW=44   lebih 19px
+
+   Ini muncul di SEMUA view (8x) karena topbar ada di semua view. Di
+   ponsel, ruang topbar sempit sementara teks "Portal aktif" tidak bisa
+   dipotong.
+
+   Perbaikan: di bawah 480px, teksnya disembunyikan dan hanya titik status
+   yang tampil (dengan `aria-label` tetap ada untuk pembaca layar).
+
+   ── C. 390x844: label tanggal metrik meluber ────────────────────────────
+
+     tv-stat-metric-date  scrollW=136  clientW=126   lebih 10px
+
+   Label seperti "Bulan lalu, September" lebih panjang dari kolomnya di
+   ponsel. Perbaikan: boleh membungkus jadi 2 baris.
+
+   ── D. 390x844: kartu atas tidak rata (bawah=279/417/555) ───────────────
+
+   Ini BUKAN bug: di ponsel kartu memang menumpuk vertikal (1 kolom),
+   jadi bawahnya memang berbeda -- itu perilaku grid 1 kolom yang benar.
+   Audit perlu mengecualikan kasus ini: kerataan hanya relevan kalau
+   kartunya SEBARIS (grid > 1 kolom). */
+
+/* ── A. Kartu profil: jangan meluber di 1024-1366px ── */
+@media (min-width: 1024px) and (max-width: 1366px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-wrap {
+        grid-template-columns: 40px minmax(0, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-avatar-box {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-avatar-box svg {
+        width: 19px !important;
+        height: 19px !important;
+    }
+
+    /* Member code: boleh membungkus -- teksnya panjang dan kolomnya sempit */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-member-code {
+        flex-wrap: wrap !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-member-code > span {
+        overflow-wrap: anywhere !important;
+        white-space: normal !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-name,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-email {
+        overflow-wrap: anywhere !important;
+    }
+}
+
+/* Jaring pengaman untuk semua lebar: isi kartu profil tidak boleh meluber */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-meta,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-meta > *,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-member-code {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #topWidgetMemberCode {
+    overflow-wrap: anywhere !important;
+}
+
+/* ── B. Topbar di ponsel: hanya titik status, teks disembunyikan ── */
+@media (max-width: 480px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-status {
+        padding: 0 !important;
+        gap: 0 !important;
+        overflow: visible !important;
+    }
+
+    /* Sembunyikan TEKS-nya, titiknya tetap tampil. `font-size: 0` dipilih
+       supaya tata letaknya tidak berubah dan pembaca layar tetap membaca
+       teksnya (berbeda dengan `display: none` yang menghapus dari akses). */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-status {
+        font-size: 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-status .tv-topbar-status-dot {
+        width: 8px !important;
+        height: 8px !important;
+        margin: 0 !important;
+    }
+
+    /* Tautan Dokumentasi: cukup ikonnya */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-link {
+        font-size: 0 !important;
+        padding: 0 6px !important;
+        min-width: 34px !important;
+        justify-content: center !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-link svg {
+        width: 17px !important;
+        height: 17px !important;
+    }
+}
+
+/* ── C. Label tanggal metrik: boleh 2 baris di ponsel ── */
+@media (max-width: 600px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-date {
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        line-height: 1.35 !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-values {
+        gap: 3px 6px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-count {
+        font-size: 18px !important;
+    }
+}
+
+/* ── D. Kartu atas: kerataan hanya berlaku saat kartunya SEBARIS ──
+   Di ponsel kartu menumpuk vertikal, jadi tingginya memang berbeda.
+   `min-height` tetap dipasang supaya tiap kartu punya bidang yang sama
+   nyaman, tapi tidak dipaksa sama tinggi. */
+@media (max-width: 767.98px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-top-widgets-grid > .tv-card-widget {
+        max-height: none !important;
+        min-height: 0 !important;
+        padding: 14px !important;
+    }
+}
+
+/* ── E. Jaring pengaman: tidak ada elemen di dashboard yang meluber ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-card-widget,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-section-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-table-card {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-widget-balance-amount {
+    overflow-wrap: anywhere !important;
+}
