@@ -1409,30 +1409,42 @@
    spesifisitasnya setara, lalu paksa warnanya dengan !important.
    ══════════════════════════════════════════════════════════════════════════ */
 
-.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-num,
-.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-num * {
+/* PENTING: selektor lawannya punya DUA ID --
+       .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth > div span
+   (`:has(#sectionAuth)` + `#sectionAuth`). Aturan dengan 1 ID KALAH.
+   Jadi selektor di bawah memakai bentuk yang sama supaya spesifisitasnya
+   setara, lalu menang karena berkas ini dimuat lebih akhir. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num * {
     color: #05242C !important;
     -webkit-text-fill-color: #05242C !important;
 }
 
-.rs-portal-page #sectionAuth .reg-step.is-done .reg-step-num,
-.rs-portal-page #sectionAuth .reg-step.is-done .reg-step-num * {
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-done .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-done .reg-step-num span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-done .reg-step-num * {
     color: #6EE7B7 !important;
     -webkit-text-fill-color: #6EE7B7 !important;
 }
 
-/* Langkah yang belum aktif: pastikan juga kontrasnya cukup */
-.rs-portal-page #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-num {
+/* Langkah yang belum aktif: pastikan kontrasnya cukup juga */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-num * {
     color: #C3C3C8 !important;
     -webkit-text-fill-color: #C3C3C8 !important;
     background: #29292D !important;
 }
 
 /* Label langkah: warna token supaya konsisten dengan nomornya */
-.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-label {
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-label span {
     color: #F5F5F6 !important;
+    -webkit-text-fill-color: #F5F5F6 !important;
 }
 
-.rs-portal-page #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-label {
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-label span {
     color: #94949B !important;
+    -webkit-text-fill-color: #94949B !important;
 }
