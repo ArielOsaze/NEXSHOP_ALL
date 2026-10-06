@@ -1448,3 +1448,109 @@
     color: #94949B !important;
     -webkit-text-fill-color: #94949B !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   18. PONSEL 320px: 10 ELEMEN MELUBER
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 320x700 (tab Daftar): 10 elemen melewati tepi layar 18px.
+   Semuanya mulai di kiri=69px -- terlalu jauh ke kanan.
+
+   AKAR (dari menelusuri jalur DOM, bukan menebak):
+     .tv-auth-layout   pad 14px  -> 292px isi
+     .tv-auth-card     pad 22px  -> 248px isi
+     #formResellerRegister pad 16px -> 216px isi
+     .reg-group (fieldset) pad 16px -> 184px isi
+     #regStep1 (panel) -> 204px   <-- lebih lebar dari induknya 184px!
+
+   Jadi ada TIGA lapis padding yang menumpuk (22 + 16 + 16 = 54px per sisi),
+   dan `#regStep1` tidak menyusut mengikuti induknya.
+
+   Ditambah lagi `.channel-card` memakai `white-space: nowrap` sehingga
+   isinya memaksa lebar 226px dan tidak bisa membungkus.
+
+   Perbaikan:
+   1. Padding fieldset & form dinolkan di halaman akses (padding kartu
+      sudah cukup) -- hemat 32px per sisi.
+   2. `#regStep1`/`.reg-step-panel` dipaksa `width: 100%` + `min-width: 0`.
+   3. `.channel-card` boleh membungkus (`white-space: normal`) dan
+      `min-width: 0` supaya tidak memaksa lebar.
+   4. `#channelGrid` jadi satu kolom di ponsel.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Padding berlapis: fieldset & form tidak perlu padding sendiri */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth fieldset.reg-group {
+    padding: 0 !important;
+    margin: 0 0 18px 0 !important;
+    border: 0 !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth fieldset.reg-group > legend {
+    padding: 0 !important;
+    margin: 0 0 12px 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerRegister {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* 2. Panel langkah: ikut lebar induk, tidak boleh lebih lebar */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step-panel,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #regStep1,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #regStep2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 3. Kartu pilihan channel: boleh membungkus, jangan memaksa lebar */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-card {
+    white-space: normal !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* 4. Semua kolom isian & select: tidak boleh melebihi induk */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth select,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth textarea {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-register-grid,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-span-2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-label {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* 5. Di ponsel sempit, kurangi padding kartu lagi supaya isi dapat ruang */
+@media (max-width: 400px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 16px 13px 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-left: 11px !important;
+        padding-right: 11px !important;
+    }
+}
