@@ -2301,11 +2301,11 @@
     .pr-spin { animation-duration: 2.4s; }
 }
 
-/* Sakelar tema disembunyikan: halaman ini wajib terang, jadi tombolnya
-   hanya akan membingungkan pengguna. */
-html.pr-light .theme-toggle,
-html.pr-light [data-theme-toggle],
-html.pr-light .nexshop-theme-toggle {
+/* Sakelar tema disembunyikan: halaman ini WAJIB GELAP (permintaan pemilik
+   toko), jadi tombol pemilih tema hanya akan membingungkan pengguna. */
+html.pr-dark .theme-toggle,
+html.pr-dark [data-theme-toggle],
+html.pr-dark .nexshop-theme-toggle {
     display: none;
 }
 
