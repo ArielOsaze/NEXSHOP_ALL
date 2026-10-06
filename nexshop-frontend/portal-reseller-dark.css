@@ -3668,3 +3668,74 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:has(.tv-chart-container.is-kosong) {
     padding-bottom: 16px !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   46. "CARD NYA ITULOH APASI" -- kartu Berita & Pembaruan
+   ══════════════════════════════════════════════════════════════════════════
+
+   Keluhan pemilik toko: "card nya ituloh apasi".
+
+   Kartu yang dimaksud: **"Berita & Pembaruan"** di paling bawah.
+
+   DIUKUR: kartu 1118x112px, isinya HANYA satu baris
+   "Belum ada pengumuman terbaru." tanpa aksi apa pun. Untuk akun baru
+   yang belum punya pengumuman, kartu itu memakan ruang layar penuh tapi
+   tidak memberi nilai -- dan justru bikin halaman meluber dari 900px ke
+   972px (harus scroll 72px).
+
+   AKAR: komentar di HTML-nya sendiri berbunyi
+       <!-- Right: News & Updates ! -->
+   artinya kartu itu DIRANCANG sebagai kolom KANAN bersebelahan dengan
+   kartu Transaksi. Tapi `.tv-main-grid-row` TIDAK punya
+   `grid-template-columns` sama sekali, jadi gridnya 1 kolom dan kedua
+   kartu menumpuk vertikal -- Berita melebar penuh di bawah Transaksi.
+
+   Terbukti dari struktur: `.tv-main-grid-row` punya 2 anak langsung
+   (Transaksi 3608 karakter, Berita 406 karakter).
+
+   PERBAIKAN: dua kolom seperti yang dirancang -- Transaksi lebar,
+   Berita sempit di kanan. Halaman jadi lebih padat dan kartu Berita
+   berhenti jadi balok kosong selebar layar.
+
+   PENGAMAN: `minmax(0, ...)` pada kolom kiri supaya kanvas grafik tidak
+   memaksa kolomnya melebar (bug kolom implisit yang sudah pernah terjadi). */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-main-grid-row {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) !important;
+    align-items: start !important;
+}
+
+/* Kartu Berita: karena sekarang jadi kolom sempit, isinya ditata vertikal
+   dan tidak lagi melebar aneh. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-main-grid-row > .tv-section-card:last-child {
+    align-self: start !important;
+    height: auto !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-main-grid-row > .tv-section-card:last-child .tv-news-list {
+    min-width: 0 !important;
+}
+
+/* Di layar sedang & kecil: kembali 1 kolom supaya tidak sempit */
+@media (max-width: 1279.98px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-main-grid-row {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* ── Kartu Berita saat KOSONG: jangan jadi kartu besar berisi 1 baris ──
+   Kalau belum ada pengumuman, yang berguna adalah penjelasan singkat +
+   ruang yang tidak berlebihan. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-list > .pr-teks-kosong {
+    display: block !important;
+    padding: 0 !important;
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.55 !important;
+}
+
+/* Beri jarak wajar dari judul, tidak 105px kosong */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-main-grid-row > .tv-section-card:last-child .tv-section-title {
+    margin-bottom: 10px !important;
+    padding-bottom: 10px !important;
+}
