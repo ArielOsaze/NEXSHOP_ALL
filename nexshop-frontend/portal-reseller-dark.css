@@ -3525,3 +3525,75 @@
         overflow-wrap: anywhere !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   44. 320px: TAB & TURNSTILE MASIH MELUBER (perbaikan kedua)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Perbaikan bagian 43 TIDAK BEKERJA. Diukur di 320x700 setelahnya:
+
+     tv-auth-tabs   sw=266 cw=260   font-size=15px  (aturanku 12,8px KALAH)
+     tv-auth-tab    sw=146 cw=128   padding=0 16px  (aturanku 0 8px KALAH)
+     auth-turnstile sw=300 cw=228   overflowX=hidden (aturanku auto KALAH)
+
+   AKAR: aturan lawan memakai selektor dengan DUA ID --
+   `.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs`
+   -- sedangkan aturanku cuma SATU ID (`.rs-portal-page .tv-auth-tabs`).
+   `:has(#id)` IKUT DIHITUNG sebagai ID di spesifisitas CSS, jadi aturan
+   lawan menang telak walau sama-sama `!important`.
+
+   Ini pola yang SAMA dengan bug kontras nomor langkah sebelumnya. Pelajaran
+   yang sudah tercatat tapi belum kuterapkan di sini.
+
+   PERBAIKAN: selektornya disamakan -- 3 ID (`:has(#sectionAuth)` +
+   `#sectionAuth` + `#authPaneLogin`), dimuat paling akhir, jadi pasti menang.
+
+   Sekaligus: `min-height` tab 38px -> 34px supaya proporsional di 320px. */
+
+@media (max-width: 359.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #authPaneLogin .tv-auth-tabs,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs {
+        gap: 2px !important;
+        padding: 3px !important;
+        margin-bottom: 8px !important;
+        overflow: visible !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #authPaneLogin .tv-auth-tab,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab {
+        font-size: 12.8px !important;
+        padding: 0 7px !important;
+        gap: 5px !important;
+        min-width: 0 !important;
+        min-height: 34px !important;
+        white-space: normal !important;
+        text-align: center !important;
+        line-height: 1.2 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab svg {
+        width: 14px !important;
+        height: 14px !important;
+        flex: 0 0 14px !important;
+    }
+
+    /* Turnstile: wadah boleh menggeser sendiri. Lebar widget ditentukan
+       Cloudflare (300px tetap) dan TIDAK bisa dikecilkan dari CSS luar --
+       memaksanya `hidden` membuatnya terpotong tanpa bisa dijangkau. */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #resellerLoginTurnstile,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #resellerRegisterTurnstile {
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        max-width: 100% !important;
+    }
+
+    /* Kartu: padding lebih rapat supaya isi dapat ruang */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card {
+        padding-left: 13px !important;
+        padding-right: 13px !important;
+    }
+}
