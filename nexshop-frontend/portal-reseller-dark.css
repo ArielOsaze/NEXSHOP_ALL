@@ -1303,3 +1303,123 @@
         border-right: 1px solid var(--dk-line-2) !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   22. SISA ELEMEN TERANG & PIL (temuan pengukuran lanjutan)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Setelah bagian 1-21 terpasang, pengukuran ulang menemukan 5 elemen yang
+   MASIH putih terang dan berbentuk PIL `radius: 999px`:
+
+     SPAN.tv-brand-tag    bg=rgb(224, 247, 253) lum=243  53x19   <- di sidebar
+     SPAN.tv-stat-count   bg=rgb(224, 247, 253) lum=243  26x22   <- 4 buah
+
+   `tv-brand-tag` itu label kecil di bawah logo -- putih menyilaukan tepat
+   di sudut atas kiri, paling mengganggu di tema gelap. `tv-stat-count`
+   itu angka jumlah transaksi di kartu metrik.
+
+   Keduanya DIPAKSA jadi kotak bersudut dengan latar permukaan gelap.
+
+   Selain itu masih ada radius 14px dan 10px yang lolos dari token --
+   keduanya disamakan ke token terdekat (12px). */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 20px !important;
+    padding: 2px 7px !important;
+    border: 1px solid var(--dk-accent-line) !important;
+    border-radius: var(--dk-r-xs) !important;      /* kotak bersudut, BUKAN pil */
+    background: var(--dk-accent-dim) !important;
+    color: var(--dk-accent) !important;
+    -webkit-text-fill-color: var(--dk-accent) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+}
+
+/* Angka metrik (mis. "0" di kartu Hari ini / Kemarin / Bulan ini) --
+   dulu bulatan putih kecil. Sekarang angka polos tanpa latar. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-count {
+    display: inline-block !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    color: var(--dk-ink) !important;
+    -webkit-text-fill-color: var(--dk-ink) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.015em !important;
+}
+
+/* Sisa radius di luar token: 14px & 10px -> 12px */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-auth-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-auth-card-head,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-password-pane,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-prod-category-tabs-scroll,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-card-item,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-deposit-va-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .portal-qris-token,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .ktp-cam-wrap,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .ktp-preview-wrap,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .face-panel,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-purchase-dialog {
+    border-radius: var(--dk-r-md) !important;
+}
+
+/* Pil status di topbar: "Portal aktif" -- bulatan penuh -> kotak bersudut */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-status {
+    border-radius: var(--dk-r-sm) !important;
+}
+
+/* Tombol ikon kecil (salin kode, segarkan) -- bulat -> kotak bersudut */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-copy,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-refresh,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-icon-btn {
+    border-radius: var(--dk-r-xs) !important;
+    border: 1px solid var(--dk-line-2) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-copy:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-refresh:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-icon-btn:hover {
+    border-color: var(--dk-accent-line) !important;
+    color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-copy svg,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-refresh svg,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-icon-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   23. TOMBOL DEPOSIT -- jangan biru, pakai aksen cyan NexShop
+   ══════════════════════════════════════════════════════════════════════════
+
+   Tombol "Deposit" terukur `rgb(14, 116, 144)` -- itu cyan gelap, tapi
+   di sebelah tombol lain terlihat kebiruan. Disamakan ke aksen yang sama
+   dengan tombol utama lain supaya satu bahasa visual. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action {
+    background: var(--dk-accent-ink) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action:hover {
+    background: var(--dk-accent-hi) !important;
+}
