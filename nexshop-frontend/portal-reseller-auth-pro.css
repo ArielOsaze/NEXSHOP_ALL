@@ -1380,10 +1380,39 @@
 }
 
 /* Tombol "Lanjut ke Verifikasi" & tombol sekunder di form daftar */
+/* PENTING: JANGAN paksa 1 kolom di sini!
+   Grid ini PUNYA DUA kolom dengan `.reg-span-2 { grid-column: 1 / -1 }` untuk
+   kolom yang perlu lebar penuh (mis. "Cara Jualan").
+   Versi pertama aturan ini memaksa `grid-template-columns: minmax(0,1fr)`
+   untuk memperbaiki ponsel 320px -- tapi aturan itu juga kena DESKTOP,
+   sehingga kolom ke-2 kolaps jadi 0px dan SEMUA kolom isian menumpuk
+   vertikal. TERUKUR: `cols = 451.609px  0px`, form daftar jadi 1214px
+   tinggi di layar 900px -- itulah "anomali panjang" di desktop yang
+   dilaporkan pemilik toko.
+   Sekarang: 2 kolom di desktop, 1 kolom HANYA di ponsel. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-span-2 {
+    grid-column: 1 / -1 !important;
+}
+
+/* Di bawah 700px: satu kolom supaya kolom isian tetap nyaman diisi */
+@media (max-width: 699.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
