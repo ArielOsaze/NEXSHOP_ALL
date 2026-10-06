@@ -1810,3 +1810,121 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-cards-grid:empty {
     display: none !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   28. PERBAIKAN BUG BUATAN SENDIRI — bagian 27 salah menebak struktur
+   ══════════════════════════════════════════════════════════════════════════
+
+   Bagian 27 menganggap `.tv-brand-logo-wrap` itu KOTAK LOGO 38x38 dan
+   menulis `width: 100%` pada gambarnya. TERUKUR setelah itu:
+
+     .tv-brand-logo-wrap     219x44     <- seharusnya 38x38
+     .tv-brand-logo-wrap img 217x217    <- GAMBAR RAKSASA
+
+   Struktur HTML yang sebenarnya:
+
+     <a class="tv-brand-logo-wrap">          <- PEMBUNGKUS SELURUH BRAND
+         <img src="/images/nexshop-logo.webp">
+         <div class="tv-brand-text">
+             <div class="tv-brand-title">NexShop <span class="tv-brand-tag">MITRA</span></div>
+             <div class="tv-brand-sub">Partner Portal</div>
+         </div>
+     </a>
+
+   Jadi `.tv-brand-logo-wrap` adalah tautan flex berisi gambar + teks,
+   BUKAN kotak logo. Aturan 27 membuat gambarnya melebar 217x217 -- itu
+   sumber "kotak putih besar di sudut kiri atas" yang terlihat di
+   tangkapan layar.
+
+   PELAJARAN: periksa struktur DOM sebelum menata sebuah kelas.
+   `grep -A14 'nama-kelas' halaman.html` jauh lebih murah daripada
+   menebak lalu memperbaiki bug buatan sendiri.
+
+   Perbaikan: tautan brand jadi flex row (logo 38px + teks), gambar
+   dikunci 38x38 dan TIDAK boleh melebar. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-logo-wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    text-decoration: none !important;
+}
+
+/* Gambar logo: DIKUNCI 38x38 -- jangan pernah 100% di sini */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-logo-wrap > img {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    object-fit: contain !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;
+    border: 1px solid var(--dk-line-2) !important;
+    padding: 3px !important;
+    box-sizing: border-box !important;
+    display: block !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-logo-wrap > svg {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    color: var(--dk-accent) !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    color: var(--dk-ink) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-title > span:first-child {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* Lencana MITRA di judul: kotak bersudut kecil, BUKAN pil */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-tag {
+    flex: 0 0 auto !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.02em !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-sub {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+}
