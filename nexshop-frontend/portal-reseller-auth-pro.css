@@ -1385,3 +1385,54 @@
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 0 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   17. NOMOR LANGKAH "1" TIDAK TERBACA
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR (vision melaporkan "nomor 1 hilang", lalu dibuktikan dengan angka):
+
+     [0] teks="1"  bg=rgb(34, 211, 238)  color=rgb(184, 184, 184)
+         -> KONTRAS 1.14:1. Nomor "1" ADA di DOM tapi TIDAK TERBACA.
+     [1] teks="2"  bg=rgb(41, 41, 41)    color=rgb(184, 184, 184)
+         -> KONTRAS 5.3:1, aman.
+
+   AKAR: aturan `.reg-step.is-active .reg-step-num { color: #05242C }` di
+   bagian 16 KALAH oleh aturan lain yang menulis `color` dengan spesifisitas
+   lebih tinggi (`#sectionAuth .reg-step-num`, karena ada ID di selektornya).
+   Akibatnya teks tetap abu-abu di atas latar cyan terang.
+
+   Ini bug yang SAMA PERSIS dengan bug `.pw-lihat` beberapa sesi lalu:
+   "teks ada di DOM tapi tidak terlihat karena kontras gagal".
+
+   Perbaikan: tulis selektor dengan ID di depannya juga supaya
+   spesifisitasnya setara, lalu paksa warnanya dengan !important.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-num,
+.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-num * {
+    color: #05242C !important;
+    -webkit-text-fill-color: #05242C !important;
+}
+
+.rs-portal-page #sectionAuth .reg-step.is-done .reg-step-num,
+.rs-portal-page #sectionAuth .reg-step.is-done .reg-step-num * {
+    color: #6EE7B7 !important;
+    -webkit-text-fill-color: #6EE7B7 !important;
+}
+
+/* Langkah yang belum aktif: pastikan juga kontrasnya cukup */
+.rs-portal-page #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-num {
+    color: #C3C3C8 !important;
+    -webkit-text-fill-color: #C3C3C8 !important;
+    background: #29292D !important;
+}
+
+/* Label langkah: warna token supaya konsisten dengan nomornya */
+.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-label {
+    color: #F5F5F6 !important;
+}
+
+.rs-portal-page #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-label {
+    color: #94949B !important;
+}
