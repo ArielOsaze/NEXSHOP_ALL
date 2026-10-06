@@ -862,3 +862,90 @@
         --ax-line-2: #5A5A63;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. PADATKAN KARTU SUPAYA MUAT SATU LAYAR 900px
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR (1440x900) setelah perbaikan tata letak:
+     kartu = 820px, dokumen = 938px -> masih perlu scroll 38px.
+
+   Rincian anak kartu:
+     [0] kepala kartu     62px + mb 18
+     [1] tab masuk/daftar 44px + mb 18
+     [2] kotak info      120px + mb 18   <- TERLALU TINGGI
+     [3] isi form        488px
+     padding kartu        50px
+
+   Di dalam form:
+     turnstile  71px (dari Cloudflare, tidak bisa dikecilkan)
+     LINK "Lupa password Portal Reseller?" = 44px  <- link kok 44px
+
+   Perbaikan:
+   1. Kotak info: judul + isi jadi satu paragraf mengalir, bukan dua blok
+      bertumpuk. Hemat ~34px.
+   2. Link "Lupa": 44px -> 24px di perangkat dengan kursor presisi (desktop).
+      Di layar sentuh TETAP 44px supaya nyaman ditekan.
+   3. Padding kartu 26/24 -> 22/20. Hemat 8px.
+
+   Total hemat ~50px -> dokumen ~888px, muat di layar 900px.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Kotak info lebih ringkas: judul mengalir dengan isinya */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+    padding: 10px 12px !important;
+    margin-bottom: 14px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note strong {
+    display: inline !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note > span {
+    display: inline !important;
+    margin-top: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note strong::after {
+    content: " ";
+}
+
+/* 2. Jarak kartu lebih rapat */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+    padding: 22px 22px 20px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+    margin-bottom: 14px !important;
+    padding-bottom: 14px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+    margin-bottom: 14px !important;
+}
+
+/* 3. Link "Lupa password": tinggi wajar di desktop.
+   Di layar sentuh tetap 44px (target sentuh) -- lihat media query di bawah. */
+@media (pointer: fine) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        min-height: 0 !important;
+        height: auto !important;
+        margin-top: 11px !important;
+    }
+}
+
+/* Di layar sentuh: beri tinggi target sentuh yang nyaman */
+@media (pointer: coarse) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        min-height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* 4. Turnstile: bingkai lebih rapat, tidak memakan tinggi berlebih */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+    margin: 0 0 13px 0 !important;
+}
