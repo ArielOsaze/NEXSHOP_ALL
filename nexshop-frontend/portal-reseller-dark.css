@@ -2476,3 +2476,76 @@
     border-radius: 0 !important;
     background: none !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   35. HIERARKI TOMBOL (temuan audit: dua tombol utama berwarna sama)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR di halaman Pengaturan -- dua tombol dengan latar IDENTIK
+   `rgb(14, 116, 144)` duduk di dua baris berbeda:
+
+     y=394  "Aktifkan 2FA"      109x38   <- aksi SEKUNDER (opsional)
+     y=456  "Simpan Perubahan"  152x38   <- aksi UTAMA halaman
+
+   Dua tombol utama berwarna sama membuat mitra tidak tahu mana yang harus
+   ditekan lebih dulu. Aturan yang dipakai:
+
+     - TEPAT SATU tombol utama per layar (latar aksen penuh).
+     - Aksi sekunder -> garis tepi + latar transparan.
+     - Aksi berbahaya -> merah.
+
+   "Simpan Perubahan" tetap utama. "Aktifkan 2FA" jadi sekunder karena
+   2FA memang OPSIONAL -- lencananya sendiri berbunyi "Nonaktif (opsional)". */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnTwoFactorSetup {
+    background: none !important;
+    border: 1px solid var(--dk-line-2) !important;
+    color: var(--dk-ink) !important;
+    -webkit-text-fill-color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnTwoFactorSetup:hover {
+    border-color: var(--dk-accent) !important;
+    color: var(--dk-accent) !important;
+    -webkit-text-fill-color: var(--dk-accent) !important;
+    background: var(--dk-accent-dim) !important;
+}
+
+/* Tombol "Mulai Setup" di dalam form 2FA: juga sekunder -- formnya baru
+   terbuka setelah tombol pertama ditekan, jadi bukan aksi utama layar. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnTwoFactorSetupSubmit {
+    background: none !important;
+    border: 1px solid var(--dk-line-2) !important;
+    color: var(--dk-ink) !important;
+    -webkit-text-fill-color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnTwoFactorSetupSubmit:hover {
+    border-color: var(--dk-accent) !important;
+    color: var(--dk-accent) !important;
+    -webkit-text-fill-color: var(--dk-accent) !important;
+}
+
+/* Tombol di dalam view API: aksi baris (salin, buka, rotate) -- sekunder
+   supaya tidak bersaing dengan aksi utama halaman. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-api .tv-btn-deposit-action {
+    background: none !important;
+    border: 1px solid var(--dk-line-2) !important;
+    color: var(--dk-ink) !important;
+    -webkit-text-fill-color: var(--dk-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-api .tv-btn-deposit-action:hover {
+    border-color: var(--dk-accent) !important;
+    color: var(--dk-accent) !important;
+    -webkit-text-fill-color: var(--dk-accent) !important;
+    background: var(--dk-accent-dim) !important;
+}
+
+/* Lencana "Nonaktif (opsional)" dan status netral lain: jangan aksen --
+   status netral pakai warna netral supaya tidak terbaca sebagai "aktif". */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-status:not(.tv-badge-sukses):not(.tv-badge-pending):not(.tv-badge-gagal) {
+    border-color: var(--dk-line-2) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-3) !important;
+}
