@@ -1479,3 +1479,124 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-panel {
     border-color: var(--dk-line) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   25. TEMUAN AUDIT: overflow 14px, font 11.5px, kontras tombol
+   ══════════════════════════════════════════════════════════════════════════
+
+   Audit seluruh view menemukan:
+
+   1. `.tv-console-main` scrollWidth 1180 vs clientWidth 1166 = LEBER 14px.
+
+      Tidak ada satu pun elemen yang melewati tepi kanan (diperiksa semua
+      anak, hasil NOL). Pelakunya PSEUDO-ELEMENT AURORA YANG KUBUAT SENDIRI
+      di bagian 2: `transform: translate3d(1.5%, 1%, 0) scale(1.04)` --
+      pada elemen 1166px, scale 1.04 menambah 46px dan translate 1.5%
+      menambah 17px, jadi lapisan itu keluar dari kotaknya.
+
+      Memeriksa `getBoundingClientRect` semua elemen TIDAK akan menemukannya
+      karena pseudo-element tidak pernah muncul di DOM.
+
+      Perbaikan: `overflow-x: clip` pada wadah. DIPILIH `clip`, BUKAN
+      `hidden`, karena `hidden` membuat scroll container baru yang
+      MEMATIKAN `position: sticky` anak-anaknya. `clip` hanya memotong.
+
+   2. `.tv-brand-sub` "Partner Portal" 11.5px dan `.tv-widget-user-email`
+      11.5px -- di bawah standar 12.8px milik pemilik toko.
+
+   3. `.tv-pending-badge-icon` meluber: scrollWidth 26 vs clientWidth 20.
+
+   4. `#btnSaveSettings` kontras 3.68:1 (teks 15px) -- tombol ini TIDAK
+      punya kelas, jadi tidak tertangkap aturan tombol mana pun; warnanya
+      datang dari atribut `data-csp-style`. */
+
+/* 1. Aurora tidak boleh menggeser lebar halaman.
+      `clip` bukan `hidden` -- `hidden` mematikan position:sticky anak. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-console-main,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-console-layout {
+    overflow-x: clip !important;
+}
+
+/* 2. Font di bawah standar 12.8px */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-brand-sub {
+    font-size: 12.8px !important;
+    line-height: 1.4 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-email,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-user-email {
+    font-size: 12.8px !important;
+    line-height: 1.4 !important;
+    color: var(--dk-ink-3) !important;
+}
+
+/* 3. Lencana pending: ikon 26px di kotak 20px -> beri ruang */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-pending-badge-icon {
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border-radius: var(--dk-r-xs) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-pending-badge-icon svg {
+    width: 15px !important;
+    height: 15px !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+/* 4. Tombol tanpa kelas (mis. #btnSaveSettings) -- disamakan ke tombol utama.
+      Kontras lama 3.68:1 GAGAL; aksen gelap memberi 5.36:1. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard button:not([class]),
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard button[class=""] {
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-accent-ink) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: background var(--dk-dur) var(--dk-ease) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard button:not([class]):hover {
+    background: var(--dk-accent-hi) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard button:not([class]):focus-visible {
+    outline: 2px solid var(--dk-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* Tombol dengan data-csp-style (gaya inline lama) -- ditimpa */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard button[data-csp-style] {
+    border-radius: var(--dk-r-sm) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard #btnSaveSettings {
+    background: var(--dk-accent-ink) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--dk-r-sm) !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard #btnSaveSettings:hover {
+    background: var(--dk-accent-hi) !important;
+}
