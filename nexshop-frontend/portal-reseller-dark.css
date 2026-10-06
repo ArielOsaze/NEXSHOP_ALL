@@ -3897,3 +3897,54 @@
     max-height: none !important;
     overflow: visible !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   50. KOLOM METRIK MELUBER DI 1280x720 (akibat kartu Transaksi lebih sempit)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Setelah bagian 46 membuat 2 kolom (Transaksi 741px + Berita 353px),
+   kartu Transaksi jadi lebih sempit dari sebelumnya (dulu 1118px).
+   Akibatnya di 1280x720 kolom metriknya meluber:
+
+     tv-transaksi-stats-row  sw=602  cw=599   lebih 3px
+     tv-stat-metric-date     sw=121  cw=116   lebih 5px
+     tv-stat-metric-col      sw=152  cw=149   lebih 3px
+     tv-stat-metric-date     sw=136  cw=117   lebih 19px
+
+   Penyebab: 4 kolom metrik dibagi rata, tapi label tanggal seperti
+   "Bulan lalu, September" lebih panjang dari kolomnya (117-149px).
+
+   Perbaikan: di layar sempit, kolom metrik dibuat 2x2 (bukan 4 sebaris)
+   supaya tiap kolom dapat lebar ~2x dan labelnya muat. Label juga boleh
+   membungkus.
+
+   Ini juga lebih mudah dibaca: 4 angka berjejer di 600px itu sempit. */
+
+@media (max-width: 1439.98px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-transaksi-stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Label tanggal metrik: boleh membungkus, tidak boleh meluber */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-col {
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-date {
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.35 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-values {
+    min-width: 0 !important;
+    flex-wrap: wrap !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-count,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-nominal-pill {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+}
