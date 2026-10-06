@@ -3739,3 +3739,89 @@
     margin-bottom: 10px !important;
     padding-bottom: 10px !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   47. BAR SALDO: LABEL & NOMINAL BERDAMPINGAN, BUKAN BERTUMPUK
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR pada kartu saldo:
+
+     label   "Kredit / Saldo Modal"  kiri=736  kanan=897   atas=174
+     nominal "Rp 0"                  kiri=905  kanan=958   atas=168
+     jarak label->nominal = -23px
+
+   Jarak NEGATIF berarti keduanya berada di BARIS YANG SAMA (berdampingan),
+   bukan bertumpuk. Label dan nominal saling berebut ruang horizontal --
+   itu sebabnya terlihat "menempel" dan tidak rapi.
+
+   Yang benar untuk kartu saldo: label di ATAS, nominal besar di BAWAH,
+   lalu tombol Deposit. Hierarki vertikal yang jelas.
+
+   AKAR: `.tv-widget-balance-wrap` memakai `flex-direction: row` di berkas
+   lain, sehingga anak-anaknya berdampingan. Aturan bagian 39 sudah menulis
+   `flex-direction: column`, tapi ternyata KALAH -- perlu selektor lebih
+   kuat + `order` eksplisit supaya urutannya tidak bergantung pada urutan
+   elemen di HTML. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Label: baris pertama, kecil, huruf kapital */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-label {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    order: 1 !important;
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    white-space: normal !important;
+}
+
+/* Nominal: baris kedua, besar */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-amount {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    order: 2 !important;
+    color: var(--dk-ink) !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+    font-variant-numeric: tabular-nums !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Tombol Deposit: baris ketiga, jarak jelas dari nominal */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap .tv-btn-deposit-action {
+    order: 3 !important;
+    margin: 12px 0 0 0 !important;
+    align-self: flex-start !important;
+}
+
+/* Pembungkus di dalam bar saldo juga harus vertikal */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 2px !important;
+}
