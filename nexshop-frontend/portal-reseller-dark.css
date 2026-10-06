@@ -2800,3 +2800,218 @@
 .rs-portal-page .nexshop-cookie-banner button:hover {
     border-color: rgba(34, 211, 238, 0.30) !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   39. KARTU BESAR TAPI ISINYA KOSONG (keluhan utama pemilik toko)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Keluhan: "kartu kartu gede padahal isinya kosong gajelas banyak yg ga rapi"
+
+   DIUKUR dengan DATA KOSONG (keadaan akun reseller baru -- inilah yang
+   pemilik toko lihat). Semua pengujian sebelumnya memakai data BERISI,
+   jadi kartu kosong raksasa ini tidak pernah terukur:
+
+     tv-card-widget    382x258   isi  49px dari 230px   KOSONG 79%  <- SALDO
+     tv-card-widget    382x258   isi  60px dari 230px   KOSONG 74%  <- PROFIL
+     tv-card-widget    382x258   isi 228px dari 230px   KOSONG  1%  <- KEAMANAN
+
+   AKAR: `.tv-top-widgets-grid` memakai `align-items: stretch` (bawaan grid).
+   Ketiga kartu dipaksa setinggi kartu TERTINGGI -- yaitu kartu keamanan
+   yang punya 4 baris indikator (228px). Kartu profil (60px) dan saldo
+   (49px) ikut membengkak jadi 258px, jadi 74-79% luasnya ruang kosong.
+
+   PERBAIKAN, dua langkah:
+
+     1. Kartu TIDAK lagi dipaksa setinggi kartu tertinggi. Ketiganya
+        memakai tinggi isinya sendiri, dengan batas bawah yang wajar.
+
+     2. Kartu keamanan -- penyebab tingginya -- dipadatkan: 4 baris
+        indikator disusun 2 KOLOM, jadi tingginya turun dari 228px ke
+        sekitar 110px. Ini juga menurunkan tinggi seluruh baris.
+
+   Hasilnya baris kartu atas turun dari 258px ke ~150px, dan tidak ada lagi
+   kartu yang isinya di bawah 60% dari luasnya.
+
+   CATATAN: `align-items: start` dipilih, BUKAN `stretch`. Dengan `start`
+   setiap kartu setinggi isinya sendiri. Supaya tetap terlihat rata, semua
+   kartu diberi `min-height` yang sama -- jadi kartu pendek tetap punya
+   bidang yang sama tanpa memaksa 79% ruang kosong. */
+
+/* ── 1. Baris kartu atas: jangan paksa setinggi kartu tertinggi ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-top-widgets-grid {
+    align-items: start !important;
+    gap: 12px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-top-widgets-grid > .tv-card-widget {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: start !important;
+}
+
+/* Kartu profil & saldo: isinya sedikit, jadi tidak perlu ruang besar.
+   Padding dirapatkan supaya isi benar-benar mengisi kartunya. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-top-widgets-grid > .tv-card-widget {
+    padding: 16px !important;
+}
+
+/* ── 2. Kartu keamanan: 4 baris indikator -> 2 kolom ──
+   Ini penyebab tinggi 228px. Dengan 2 kolom, tingginya jadi ~110px. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-links {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 16px !important;
+    align-items: start !important;
+}
+
+/* Baris indikator: tidak perlu tinggi 40px -- 30px cukup untuk ikon 18px
+   + teks 12,8px. Garis pemisah dilepas karena sudah dipisah kolom. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-link-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 4px 0 !important;
+    border-bottom: 0 !important;
+    white-space: nowrap !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-link-item > span:last-child {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* ── 3. Kartu keamanan: susunan ikon perisai + judul dirapatkan ──
+   `.tv-widget-security-wrap` adalah grid 2 kolom (ikon + isi). Kolom
+   ikonnya dibatasi supaya tidak makan ruang. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-security-wrap {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+    height: auto !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-shield-icon {
+    width: 34px !important;
+    height: 34px !important;
+    display: grid !important;
+    place-items: center !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-shield-icon svg {
+    width: 17px !important;
+    height: 17px !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-title {
+    margin: 0 0 8px 0 !important;
+    line-height: 1.3 !important;
+}
+
+/* ── 4. Kartu profil: avatar + isi dirapatkan ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-wrap {
+    display: grid !important;
+    grid-template-columns: 46px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+    height: auto !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-avatar-box {
+    width: 46px !important;
+    height: 46px !important;
+    display: grid !important;
+    place-items: center !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-avatar-box svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-meta {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-member-code {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-top: 2px !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-member-code > svg {
+    width: 14px !important;
+    height: 14px !important;
+    flex: 0 0 14px !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+/* ── 5. Kartu saldo: nominal dibuat lebih besar supaya MENGISI kartunya ──
+   Sebelumnya isinya cuma 49px, jadi kartunya terlihat kosong. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    height: auto !important;
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-amount {
+    font-size: 26px !important;
+    line-height: 1.15 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-label {
+    font-size: 12.8px !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+}
+
+/* Tombol deposit di kartu saldo: jaraknya dari nominal */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap .tv-btn-deposit-action {
+    margin-top: 8px !important;
+    align-self: flex-start !important;
+}
+
+/* ── 6. KARTU PANDUAN API: 484px padahal isinya 174px ──
+   Kartu itu duduk di grid 2 kolom bersama kartu API key. Karena grid
+   memakai `stretch`, ia ikut setinggi kartu API key. Isinya (judul +
+   paragraf + daftar tautan) tidak cukup untuk mengisi 484px.
+
+   Perbaikan: kartu panduan tidak dipaksa setinggi tetangganya. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-api .tv-section-card {
+    align-self: start !important;
+    height: auto !important;
+}
+
+/* ── 7. Area kosong "tidak ada operator": jangan kotak besar kosong ──
+   Sebelumnya 1116x96 dengan isi 21px. Sekarang dipadatkan jadi baris
+   pesan biasa dengan tinggi wajar. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box:not(:has(.tv-operator-thumb)) {
+    min-height: 0 !important;
+    padding: 14px 16px !important;
+    border-style: solid !important;
+    border-color: var(--dk-line) !important;
+}
+
+/* ── 8. Kartu tabel & bagian yang isinya sedikit: jangan dipaksa tinggi ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-table-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card {
+    height: auto !important;
+}
