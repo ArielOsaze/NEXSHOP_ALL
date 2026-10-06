@@ -3825,3 +3825,33 @@
     min-width: 0 !important;
     gap: 2px !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   48. JARAK NOMINAL -> TOMBOL DEPOSIT (perbaikan kedua)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Setelah bagian 47, kartu saldo sudah benar susunannya (label di atas,
+   nominal di bawah, kiri sejajar 0px). Tapi jarak nominal->tombol hanya
+   5px, padahal aturan menulis `margin: 12px`.
+
+   AKAR: `portal-reseller-ui.css:2790` punya
+       .rs-portal-page .tv-card-widget > * + * { margin-top: var(--pr-gap); }
+   Aturan itu mengenai tombol (anak kedua di dalam kartu) dan menimpanya
+   dengan nilai `--pr-gap` yang lebih kecil. Margin 12px-ku kalah.
+
+   Perbaikan: pakai `gap` pada wadahnya, BUKAN `margin` pada tombolnya.
+   `gap` tidak bisa ditimpa oleh aturan `margin-top` di berkas lain. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap {
+    gap: 8px !important;
+}
+
+/* Netralkan margin yang datang dari aturan `> * + *` supaya `gap` yang
+   mengatur jarak, bukan margin yang nilainya tidak bisa diprediksi. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap > * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-wrap .tv-btn-deposit-action {
+    margin-top: 0 !important;
+}
