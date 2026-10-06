@@ -1746,3 +1746,144 @@
         grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr) !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   22. LAYAR PENDEK: RINGKAS 6 MEDIA QUERY BERLAPIS JADI SATU YANG JELAS
+   ══════════════════════════════════════════════════════════════════════════
+
+   MASALAH: ada ENAM blok `max-height` yang saling menimpa (baris 816, 964,
+   1019, 1137, 1177, 1231). Yang menang cuma sebagian, sehingga:
+     TERUKUR 1366x768  -> kartu 751px, dokumen 835px, scroll 67px
+     TERUKUR 1280x800  -> kartu 751px, dokumen 835px, scroll 35px
+   Padahal di 1600x900 sudah muat. Kartunya TIDAK menyesuaikan di layar
+   pendek -- angkanya persis sama (751px) di 768px maupun 800px tinggi.
+
+   Penyebab tinggi yang tersisa (dari mengukur ISI kartu):
+     Email field = 95px  (label 19 + input 46 + teks bantuan 19 + gap 11)
+     Link "Lupa" = 44px  <- link kok 44px, di desktop cukup ~24px
+
+   Perbaikan (satu blok yang jelas, menggantikan tumpukan sebelumnya):
+     1. Teks bantuan di layar pendek dibuat lebih rapat (margin 3px).
+     2. Link "Lupa" dikembalikan ke tinggi alami di desktop berkursor.
+     3. Padding & margin dipadatkan sekali dengan nilai final.
+
+   Sasaran: muat di 768px tinggi tanpa scroll.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (max-height: 820px) {
+    /* Kartu: padding & kepala lebih rapat */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 14px 18px 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+        min-height: 38px !important;
+    }
+
+    /* Kotak info: satu baris lebih rapat */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 8px 10px !important;
+        margin-bottom: 10px !important;
+        font-size: 12.8px !important;
+        line-height: 1.42 !important;
+    }
+
+    /* Kolom isian: rapatkan kelompok + tinggi 40px */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-label {
+        margin-bottom: 4px !important;
+        line-height: 1.35 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input {
+        min-height: 40px !important;
+        height: 40px !important;
+    }
+
+    /* Teks bantuan: rapatkan supaya tidak menambah 8px per kolom */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .ax-bantuan {
+        margin-top: 3px !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Turnstile: diskalakan sedikit (iframe Cloudflare -- JANGAN ubah height) */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        transform: scale(0.88) !important;
+        transform-origin: left center !important;
+        margin: -4px 0 4px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary {
+        min-height: 40px !important;
+        height: 40px !important;
+    }
+
+    /* Link "Lupa": tinggi alami, bukan 44px */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        min-height: 0 !important;
+        height: auto !important;
+        margin-top: 9px !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Narasi kiri: padatkan juga supaya kolomnya tidak lebih tinggi dari kartu */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+        font-size: 26px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro > p {
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-kicker {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-list > li {
+        padding: 8px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > strong {
+        font-size: 13px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > span {
+        font-size: 12.8px !important;
+        line-height: 1.42 !important;
+    }
+
+    /* Layout: padding vertikal minimal */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+}
+
+/* Di layar SANGAT pendek (<= 700px): sembunyikan narasi, form dapat semua */
+@media (min-width: 900px) and (max-height: 700px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 560px !important;
+    }
+}
