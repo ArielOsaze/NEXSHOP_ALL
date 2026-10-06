@@ -43,6 +43,19 @@ function ssh(perintah) {
     return jalankan(`ssh -o ConnectTimeout=30 -o BatchMode=yes nexshop ${JSON.stringify(perintah)}`);
 }
 
+// Ambil CSP dari HEADER YANG BENAR-BENAR DIKIRIM nginx, bukan dari berkasnya.
+//
+// Membandingkan berkas saja TIDAK CUKUP: berkas bisa sudah benar sementara
+// nginx masih melayani versi lama dari memori (kalau berkasnya diubah tanpa
+// reload). Itu pernah membuat seluruh JS portal diblokir selama 4 hari tanpa
+// terdeteksi. Header yang dikirim adalah SATU-SATUNYA sumber kebenaran.
+function headerDikirim() {
+    const keluaran = jalankan(
+        `curl -sI --max-time 30 "https://nexshop.cloud/portal-reseller" | grep -i "content-security-policy"`
+    );
+    return keluaran || "";
+}
+
 // ── 1. Ambil baris CSP dari repo ─────────────────────────────────────────
 if (!fs.existsSync(REPO_CONF)) {
     console.error("  GAGAL: nginx-nexshop.conf tidak ditemukan di repo");
@@ -86,7 +99,42 @@ const hilang = [...hr].filter((x) => !hs.has(x));
 const basi = [...hs].filter((x) => !hr.has(x));
 
 if (!hilang.length && !basi.length) {
-    console.log("\n  CSP server SUDAH SAMA dengan repo. Tidak ada yang perlu diubah.");
+    // PENTING: JANGAN keluar di sini.
+    //
+    // Berkas nginx bisa sudah benar sementara nginx MASIH MELAYANI versi
+    // lama dari memori -- kalau berkasnya diubah tanpa reload. Itu pernah
+    // terjadi: berkas nginx ditulis 7 Okt 00:54, nginx terakhir reload
+    // 3 Okt 01:49, jadi selama 4 hari CSP yang dikirim ke browser adalah
+    // hash LAMA dan seluruh JS portal diblokir. `csp-deploy` melaporkan
+    // "sudah sama" dan keluar tanpa reload, jadi masalahnya tidak pernah
+    // terdeteksi.
+    //
+    // Jadi: verifikasi lewat HEADER YANG BENAR-BENAR DIKIRIM, lalu reload
+    // kalau perlu. */
+    console.log("\n  Berkas server sudah sama dengan repo. Memeriksa header yang DIKIRIM nginx...");
+    const kirim = headerDikirim();
+    const hk = himpunan(kirim);
+    const kurangKirim = [...hr].filter((x) => !hk.has(x));
+    if (!kurangKirim.length) {
+        console.log("  Header yang dikirim sudah memuat semua hash repo. Tidak ada yang perlu diubah.");
+        process.exit(0);
+    }
+    console.log(`  BERKAS BENAR tapi HEADER masih kurang ${kurangKirim.length} hash — nginx belum reload.`);
+    kurangKirim.forEach((x) => console.log(`    kurang di header : ${x.slice(0, 44)}...`));
+    const ujiReload = ssh(`nginx -t 2>&1 | tail -2`);
+    if (!/successful|ok/i.test(ujiReload)) {
+        console.error("  GAGAL nginx -t:", ujiReload);
+        process.exit(1);
+    }
+    ssh("systemctl reload nginx");
+    const kirim2 = headerDikirim();
+    const hk2 = himpunan(kirim2);
+    const masihKurang = [...hr].filter((x) => !hk2.has(x));
+    if (masihKurang.length) {
+        console.error(`  GAGAL: setelah reload masih kurang ${masihKurang.length} hash di header.`);
+        process.exit(1);
+    }
+    console.log("  nginx direload. Header yang dikirim sekarang SUDAH memuat semua hash repo.");
     process.exit(0);
 }
 

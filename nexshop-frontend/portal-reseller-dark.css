@@ -3150,3 +3150,123 @@
     color: var(--dk-ink-2) !important;
     font-size: 12.8px !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   41. KARTU ATAS TIDAK RATA BAWAH + TANGGAL CAMPUR FORMAT
+   ══════════════════════════════════════════════════════════════════════════
+
+   Diukur setelah perbaikan bagian 39 (align-items: start):
+
+     kartu [0] profil    atas=145  bawah=248  tinggi=104
+     kartu [1] saldo     atas=145  bawah=258  tinggi=114
+     kartu [2] keamanan  atas=145  bawah=302  tinggi=158
+
+   ATAS ketiganya sejajar (145), tapi BAWAH-nya tidak (248 / 258 / 302).
+   Selisih 54px antara yang terpendek dan tertinggi. Garis bawah yang tidak
+   sejajar itu yang terbaca "tidak rapi" pada baris kartu.
+
+   Catatan: ini konsekuensi dari `align-items: start` di bagian 39 --
+   perbaikan itu menghilangkan 79% ruang kosong, tapi mengorbankan
+   kerataan bawah. Solusinya BUKAN kembali ke `stretch` (itu mengembalikan
+   masalah lama), tapi MENDATARKAN dasar ketiganya:
+
+     1. Kartu keamanan dipadatkan (penyebab tertinggi, 158px):
+        daftar indikatornya dibuat 2 kolom x 2 baris yang lebih rapat,
+        ikon perisai + judul disusun sebaris.
+
+     2. Ketiga kartu diberi `min-height` yang sama supaya garis bawahnya
+        benar-benar rata, tanpa memaksa ruang kosong besar.
+
+   ── TANGGAL CAMPUR FORMAT ────────────────────────────────────────────────
+
+     filter  : "2026-09-30 - 2026-10-06"   <- ISO, tidak ramah dibaca
+     metrik  : "Hari ini, 7 Oktober"       <- Indonesia
+
+   Format ISO dipakai karena JS menulis `full_date` apa adanya. Diganti ke
+   format Indonesia yang sama dengan bagian lain halaman.
+
+   ── KARTU BERITA TERLALU LEBAR UNTUK 1 BARIS ─────────────────────────────
+
+   Kartu "Berita & Pembaruan" 1118x105 hanya berisi satu baris
+   "Belum ada pengumuman terbaru." Dipadatkan. */
+
+/* ── 1. Kartu keamanan: padatkan supaya tingginya mendekati kartu lain ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-security-wrap {
+    grid-template-columns: 28px minmax(0, 1fr) !important;
+    gap: 10px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-shield-icon {
+    width: 28px !important;
+    height: 28px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-shield-icon svg {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-title {
+    margin: 0 0 6px 0 !important;
+    font-size: 13px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-links {
+    gap: 6px 12px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-link-item {
+    padding: 2px 0 !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-ikon {
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-ikon svg {
+    width: 13px !important;
+    height: 13px !important;
+}
+
+/* ── 2. Ketiga kartu atas: dasar rata, TANPA ruang kosong besar ──
+   `min-height` dipasang setelah kartu keamanan dipadatkan, jadi angkanya
+   kecil (tidak kembali ke masalah 258px). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-top-widgets-grid > .tv-card-widget {
+    min-height: 124px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+/* ── 3. Kartu berita: padatkan, jangan 105px untuk 1 baris ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:has(.tv-news-list) {
+    min-height: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-list {
+    min-height: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-item:only-child,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-news-list > .pr-teks-kosong:only-child {
+    padding: 4px 0 !important;
+}
+
+/* ── 4. Rentang tanggal: pakai format Indonesia, bukan ISO ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #chartDateRangeLabel {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* ── 5. Baris kartu atas: jarak antar kartu seragam ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-top-widgets-grid {
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+}
+
+/* ── 6. Blok utama dashboard: jarak seragam antar bagian ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-console-view > * + * {
+    margin-top: 12px !important;
+}

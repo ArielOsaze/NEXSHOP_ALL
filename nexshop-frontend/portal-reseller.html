@@ -25,30 +25,30 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261006-dk21">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261006-dk22">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261006-dk21"></script>
-    <script defer src="/clean-url.js?v=20261006-dk21"></script>
-    <script defer src="/cookie-consent.js?v=20261006-dk21"></script>
-    <link rel="stylesheet" href="/style.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/marketplace-theme.css?v=20261006-dk21">
+<script src="/theme-init.js?v=20261006-dk22"></script>
+    <script defer src="/clean-url.js?v=20261006-dk22"></script>
+    <script defer src="/cookie-consent.js?v=20261006-dk22"></script>
+    <link rel="stylesheet" href="/style.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/marketplace-theme.css?v=20261006-dk22">
 
-<link rel="stylesheet" href="/inline-styles.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/csp-display.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/portal-reseller-auth-pro.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/portal-reseller-item-admin.css?v=20261006-dk21">
-    <link rel="stylesheet" href="/portal-reseller-dark.css?v=20261006-dk21">
-<script src="/csp-display.js?v=20261006-dk21"></script>
-    <script defer src="/csp-legacy-handlers.js?v=20261006-dk21"></script>
-<script defer src="/portal-reseller-ui.js?v=20261006-dk21"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/csp-display.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/portal-reseller-ui.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/portal-reseller-responsif.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/portal-reseller-auth.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/portal-reseller-dashboard.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/portal-reseller-selaras-admin.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/portal-reseller-auth-dark.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/portal-reseller-auth-pro.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/portal-reseller-item-admin.css?v=20261006-dk22">
+    <link rel="stylesheet" href="/portal-reseller-dark.css?v=20261006-dk22">
+<script src="/csp-display.js?v=20261006-dk22"></script>
+    <script defer src="/csp-legacy-handlers.js?v=20261006-dk22"></script>
+<script defer src="/portal-reseller-ui.js?v=20261006-dk22"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -1343,17 +1343,17 @@
     <!-- =============================================================== -->
     <!-- JAVASCRIPT LOGIC & INTERACTIONS                                -->
     <!-- =============================================================== -->
-    <script src="/portal-password-reset.js?v=20261006-dk21"></script>
-    <script src="/auth-security.js?v=20261006-dk21"></script>
+    <script src="/portal-password-reset.js?v=20261006-dk22"></script>
+    <script src="/auth-security.js?v=20261006-dk22"></script>
     <!-- Verifikasi wajah (selfie + liveness). Perhitungannya jalan di HP
          pendaftar, bukan di server. Pustaka face-api baru diunduh saat
          pendaftar menekan "Mulai Verifikasi Wajah", jadi tidak memberatkan
          pemuatan halaman. -->
-    <script src="/face-verification.js?v=20261006-dk21"></script>
+    <script src="/face-verification.js?v=20261006-dk22"></script>
     <!-- Pemotretan KTP langsung dari kamera dengan bingkai seukuran kartu.
          Menggantikan unggah dari galeri supaya KTP fisiknya harus benar-benar
          ada di depan kamera. -->
-    <script src="/ktp-camera.js?v=20261006-dk21"></script>
+    <script src="/ktp-camera.js?v=20261006-dk22"></script>
     <script>
         const API_BASE = window.location.origin + "/api";
         const PORTAL_AUTH_REQUEST_TIMEOUT_MS = 15000;
@@ -3974,7 +3974,22 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
             }
 
             if (list.length>= 2 && document.getElementById("chartDateRangeLabel")) {
-                document.getElementById("chartDateRangeLabel").textContent = `${list[0].full_date || list[0].date} - ${list[list.length - 1].full_date || list[list.length - 1].date}`;
+                // Format Indonesia, BUKAN ISO. Sebelumnya label ini menulis
+                // "2026-09-30 - 2026-10-06" sementara bagian lain halaman
+                // memakai "7 Oktober" -- dua format berbeda dalam satu layar
+                // terbaca tidak konsisten.
+                const rapiTanggal = (nilai) => {
+                    const teks = String(nilai || "").trim();
+                    const cocok = teks.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                    if (!cocok) return teks;
+                    const bulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+                    const nomorBulan = Number(cocok[2]) - 1;
+                    if (nomorBulan < 0 || nomorBulan > 11) return teks;
+                    return `${Number(cocok[3])} ${bulan[nomorBulan]} ${cocok[1]}`;
+                };
+                const awal = rapiTanggal(list[0].full_date || list[0].date);
+                const akhir = rapiTanggal(list[list.length - 1].full_date || list[list.length - 1].date);
+                document.getElementById("chartDateRangeLabel").textContent = `${awal} - ${akhir}`;
             }
 
             const rawMax = Math.max(...list.map(d => Number(d.count) || 0));
