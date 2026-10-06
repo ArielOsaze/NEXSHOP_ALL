@@ -1887,3 +1887,76 @@
         max-width: 560px !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   23. LAYAR PENDEK: PAKSA TINGGI KOLOM ISIAN & LINK "LUPA"
+   ══════════════════════════════════════════════════════════════════════════
+
+   Setelah bagian 22, kartu hanya turun 751 -> 728px. Dua elemen TIDAK ikut
+   mengecil, dan setelah menelusuri semua stylesheet ketemu sebabnya:
+
+     LINK "Lupa"  minH=44px  dari portal-reseller-auth-dark.css
+     INPUT        minH=46px  dari portal-reseller-auth-dark.css
+
+   Keduanya ditulis dengan selektor `.rs-portal-page:has(#sectionAuth:not([hidden]))`
+   = DUA ID. Aturanku juga dua ID, TAPI auth-dark.css dimuat LEBIH AKHIR
+   untuk link (urutan: ui, responsif, auth, dashboard, selaras-admin,
+   auth-dark, auth-pro) -- jadi untuk properti yang sama, yang menang
+   adalah yang dimuat terakhir.
+
+   Ini pola yang SAMA dengan bug nomor langkah sebelumnya: selektor lawan
+   punya ID lebih banyak / urutan lebih akhir.
+
+   Perbaikan: tulis selektor dengan ID EKSPLISIT di depan (`#sectionAuth`
+   setelah `:has(...)`) + `!important` di KEDUA properti (min-height DAN
+   height), supaya tidak ada celah bagi aturan lain.
+
+   CATATAN: `height` ikut di-set karena `min-height` saja tidak cukup --
+   elemen flex bisa memaksa tinggi dari isinya.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (max-height: 820px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnPortalForgotPassword,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-portal-password-link {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin-top: 8px !important;
+        line-height: 1.4 !important;
+        display: block !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin input.form-control,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin input[type="email"],
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin input[type="password"] {
+        min-height: 40px !important;
+        height: 40px !important;
+        padding: 0 13px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary {
+        min-height: 40px !important;
+        height: 40px !important;
+    }
+
+    /* Kotak info & kepala: pastikan nilainya final juga */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-head {
+        margin-bottom: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs {
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note {
+        padding: 8px 10px !important;
+        margin-bottom: 10px !important;
+        line-height: 1.42 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin > div {
+        margin-bottom: 10px !important;
+    }
+}
