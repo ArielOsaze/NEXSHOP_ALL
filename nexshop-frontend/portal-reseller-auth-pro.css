@@ -2055,3 +2055,44 @@
         margin-bottom: 10px !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   27. OVERFLOW-X 3px DI MOBILE (390px & 360px)
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: klien=390, scrollWidth=393 -> selisih 3px.
+   Tapi saat menelusuri SEMUA elemen yang melewati tepi kanan, hasilnya
+   NOL. Artinya bukan elemen biasa -- pelakunya lapisan dekoratif.
+
+   AKAR: aurora di kolom kiri memakai `inset: -20px -10px -20px -20px`
+   (di media max-width 1079.98px) sehingga meluber 10px ke kanan dari
+   kotaknya. Karena `position: absolute` di dalam `.tv-auth-intro` yang
+   `position: relative`, ia memperpanjang area scroll dokumen.
+
+   Perbaikan:
+   1. `overflow-x: clip` pada html & body -- BUKAN `hidden`, karena
+      `hidden` pada html/body mematikan `position: sticky` dan bisa
+      memotong dropdown. `clip` tidak punya efek samping itu.
+   2. Aurora diberi `max-width: 100%` pada sumbu X supaya tidak meluber.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])),
+.rs-portal-page:has(#sectionAuth:not([hidden])) body {
+    overflow-x: clip !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::before,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::after {
+    max-width: 100% !important;
+}
+
+@media (max-width: 1079.98px) {
+    /* Di layar sempit, aurora TIDAK boleh keluar dari kotaknya sama sekali */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::before {
+        inset: -16px 0 -16px -16px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::after {
+        inset: -10px 0 -10px -10px !important;
+    }
+}
