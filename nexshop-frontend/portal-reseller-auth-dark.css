@@ -70,7 +70,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneRegister {
     background: #181818 !important;
     border: 1px solid #3D3D3D !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     box-shadow: none !important;
 }
 
@@ -210,7 +210,7 @@
     box-sizing: border-box !important;
     background: #202020 !important;
     border: 1px solid #3D3D3D !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     color: #F0F0F0 !important;
     font-size: 15px !important;
     font-family: inherit !important;
@@ -331,7 +331,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"] {
     background: #16302C !important;
     border: 1px solid #2A4A44 !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     color: #B8B8B8 !important;
     font-size: 13px !important;
     line-height: 1.55 !important;
@@ -355,7 +355,7 @@
     background: #0E7490 !important;
     background-image: none !important;
     border: 0 !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     color: #FFFFFF !important;
     font-size: 15px !important;
     font-weight: 700 !important;
@@ -380,7 +380,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) button[type="button"]:not(.pw-lihat):not([id^="sakelarPassword"]) {
     background: transparent !important;
     border: 1px solid #3D3D3D !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     color: #B8B8B8 !important;
     font-size: 14px !important;
     font-weight: 600 !important;
@@ -414,7 +414,7 @@
     background: #16302C !important;
     color: #4ECFB8 !important;
     border: 0 !important;
-    border-radius: 999px !important;
+    border-radius: 6px !important;
     font-size: 12.8px !important;
     font-weight: 700 !important;
     width: 22px !important;
@@ -453,7 +453,7 @@
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-alert,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="alert"] {
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     font-size: 13.5px !important;
     line-height: 1.55 !important;
     padding: 11px 13px !important;
@@ -781,7 +781,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="terpisah"] {
     background-color: #16302C !important;
     border: 1px solid #2A4A44 !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     color: #B8B8B8 !important;
     -webkit-text-fill-color: #B8B8B8 !important;
 }
@@ -791,7 +791,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"] {
     background-color: #16302C !important;
     border: 1px solid #2A4A44 !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     color: #B8B8B8 !important;
     -webkit-text-fill-color: #B8B8B8 !important;
 }
@@ -881,7 +881,7 @@
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-kicker {
     border: 1px solid rgba(34, 211, 238, 0.28) !important;
-    border-radius: 999px !important;
+    border-radius: 6px !important;
     color: #7DD3E8 !important;
     font-size: 12.8px !important;
     font-weight: 700 !important;
@@ -893,7 +893,7 @@
     background: #16302C !important;
     border: 1px solid #2A4A44 !important;
     border-left: 3px solid #22D3EE !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     color: #B8B8B8 !important;
     -webkit-text-fill-color: #B8B8B8 !important;
     padding: 11px 13px !important;
@@ -913,7 +913,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active {
     background: rgba(34, 211, 238, 0.10) !important;
     border: 1px solid rgba(34, 211, 238, 0.28) !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     padding: 6px 10px !important;
 }
 
@@ -926,13 +926,13 @@
 /* Bar kekuatan password */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength-bar {
     background: #292929 !important;
-    border-radius: 999px !important;
+    border-radius: 6px !important;
     height: 5px !important;
     overflow: hidden !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength-bar > * {
-    border-radius: 999px !important;
+    border-radius: 6px !important;
 }
 
 /* Lencana "opsional" */
@@ -940,7 +940,7 @@
     background: #292929 !important;
     color: #B8B8B8 !important;
     -webkit-text-fill-color: #B8B8B8 !important;
-    border-radius: 5px !important;
+    border-radius: 6px !important;
     font-size: 12.8px !important;
     font-weight: 600 !important;
     padding: 2px 7px !important;
@@ -950,7 +950,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .channel-card {
     background: #202020 !important;
     border: 1px solid #3D3D3D !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .channel-card.is-aktif {
@@ -1059,7 +1059,7 @@
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
     border: 0 !important;
-    border-radius: 7px !important;
+    border-radius: 8px !important;
     min-height: 46px !important;
     font-size: 15px !important;
     font-weight: 700 !important;

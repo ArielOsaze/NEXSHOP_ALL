@@ -78,9 +78,15 @@
     --ax-accent-ink:#0E7490;
     --ax-accent-soft: rgba(34, 211, 238, 0.10);
     --ax-danger:    #F87171;
-    --ax-r-sm:      7px;
-    --ax-r-md:      10px;
-    --ax-r-lg:      14px;
+    /* Satu skala radius untuk SELURUH portal: 6 / 8 / 12 / 16.
+       Sebelumnya 7 / 10 / 14 -- berbeda dari skala dashboard (6/8/12),
+       sehingga halaman login dan dashboard memakai bahasa bentuk yang
+       BERBEDA. Pemilik toko melihatnya sebagai "sudut tidak konsisten".
+       Tokennya disamakan supaya satu bahasa bentuk di semua halaman. */
+    --ax-r-xs:      6px;
+    --ax-r-sm:      8px;
+    --ax-r-md:      12px;
+    --ax-r-lg:      16px;
 
     background: var(--ax-void) !important;
     color: var(--ax-ink) !important;

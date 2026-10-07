@@ -3948,3 +3948,151 @@
     min-width: 0 !important;
     overflow-wrap: anywhere !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   51. TERLALU BANYAK KAPSUL & KOTAK (keluhan pemilik toko)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Keluhan: "login page terlalu banyak kapsul dan card".
+
+   DIUKUR di halaman login (1440x900):
+
+     radius 7px  dipakai 14x   <- di luar skala token (6/8/12/16)
+     radius 14px dipakai  2x
+     radius 10px dipakai  1x
+     + 4 aturan `border-radius: 999px` (PIL PENUH):
+         .reg-group-num / .reg-step-num  nomor langkah
+         .tv-auth-kicker                 label "NEXSHOP PARTNER PORTAL"
+         .pw-strength-bar + anaknya      bar kekuatan password
+
+   Kartu berbingkai: 5 buah
+     .tv-auth-separation-note   kotak notifikasi
+     input x2
+     .tv-fab-help               tombol Bantuan
+     .nexshop-cookie-banner     banner cookie
+
+   MASALAH:
+     A. Radius campur 4 tingkat -> bahasa bentuk tidak seragam.
+     B. Kotak notifikasi "Akun portal terpisah" berbingkai penuh, padahal
+        isinya cuma penjelasan -- cukup teks + garis pemisah.
+     C. Tab "Masuk"/"Daftar" masing-masing berbingkai, jadi terlihat
+        seperti 2 tombol terpisah, bukan 1 grup navigasi.
+     D. Tombol "Tampilkan" DI DALAM kolom password -> kotak di dalam kotak.
+
+   Prinsip: kurangi jumlah kotak, jangan tambah. Satu tingkat kedalaman. */
+
+/* ── A. Skala radius tunggal untuk halaman akses ──
+   Token --ax-* sudah disamakan (6/8/12/16). Di sini jaring pengaman untuk
+   elemen yang masih memakai angka langsung. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab,
+.rs-portal-page:has(#sectionAuth:not([hidden])) input,
+.rs-portal-page:has(#sectionAuth:not([hidden])) select,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .form-control,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-secondary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+    border-radius: 8px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+    border-radius: 12px !important;
+}
+
+/* ── B. Kotak notifikasi -> teks + garis, BUKAN kotak ──
+   Isinya penjelasan ("Akun portal terpisah..."), tidak butuh bingkai
+   penuh. Bingkai penuh membuatnya terlihat seperti kartu penting. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="separation-note"] {
+    border: 0 !important;
+    border-left: 2px solid rgba(34, 211, 238, 0.45) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 0 0 12px !important;
+    color: var(--ax-ink-2) !important;
+    font-size: 12.8px !important;
+    line-height: 1.55 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note strong {
+    color: var(--ax-ink) !important;
+    font-weight: 600 !important;
+}
+
+/* ── C. Tab: satu grup, bukan dua kotak terpisah ──
+   Wadah dapat garis + latar; tab AKTIF yang dapat latar. Tab non-aktif
+   tidak berbingkai -- jadi terlihat sebagai satu grup navigasi. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border: 1px solid var(--ax-line) !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: none !important;
+    color: var(--ax-ink-3) !important;
+    min-height: 38px !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab.active,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab.is-active {
+    background: rgba(34, 211, 238, 0.14) !important;
+    color: var(--ax-accent) !important;
+    font-weight: 650 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab:hover:not(.active):not(.is-active) {
+    color: var(--ax-ink) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* ── D. Tombol "Tampilkan" di dalam kolom password -> teks saja ──
+   Kotak di dalam kotak. Dibuat teks tanpa bingkai supaya kolom password
+   tidak terlihat bertumpuk dua kotak. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-toggle,
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="password-toggle"] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 8px !important;
+    min-height: 0 !important;
+    color: var(--ax-ink-3) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-toggle:hover {
+    color: var(--ax-accent) !important;
+    background: none !important;
+}
+
+/* ── E. Ikon fitur di kolom kiri: sejajarkan skalanya ──
+   Ikon 34px dengan teks 13px terlihat tidak seimbang. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--ax-line) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon svg {
+    width: 15px !important;
+    height: 15px !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+/* ── F. Tombol Bantuan: kotak bersudut, bukan kapsul ── */
+.rs-portal-page .tv-fab-help {
+    border-radius: 8px !important;
+}
