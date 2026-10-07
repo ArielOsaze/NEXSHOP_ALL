@@ -4454,12 +4454,17 @@
     line-height: 1.4 !important;
 }
 
-/* Form: jarak antar field 12 -> 10px */
+/* Form: jarak antar field.
+   CATATAN: di sini pernah ditulis `gap: 10px` waktu memadatkan kartu
+   dari 766px. Ternyata 10px terlalu rapat untuk form -- jarak nyaman
+   16px, dan ruang masih ada (konten 746px di layar 900px).
+   JANGAN dirapatkan lagi lewat aturan di sini; kalau perlu memadatkan
+   untuk layar pendek, pakai media query `max-height`. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerRegister,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #authPaneLogin form,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #authPaneRegister form {
-    gap: 10px !important;
+    gap: 16px !important;
     padding-top: 16px !important;
 }
 
