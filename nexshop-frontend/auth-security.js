@@ -85,9 +85,26 @@
         container.hidden = false;
         try {
             const turnstile = await turnstilePromise;
+            // Tema widget WAJIB gelap di portal reseller.
+            //
+            // `classList.contains("dark")` saja TIDAK CUKUP: widget di-render
+            // di dalam iframe, dan tema ditentukan SAAT RENDER. Kalau kelas
+            // "dark" belum terpasang saat itu (urutan skrip berubah, atau
+            // halaman memuat lebih dulu), widget terlanjur dirender TERANG
+            // dan tidak bisa diubah lagi dari CSS luar.
+            //
+            // Jadi: (1) paksa "dark" kalau halaman portal, (2) pastikan
+            // kelasnya benar-benar terpasang sebelum render.
+            const halamanPortal = document.documentElement.classList.contains("pr-dark")
+                || location.pathname.startsWith("/portal-reseller");
+            if (halamanPortal) {
+                document.documentElement.classList.add("dark");
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+            const temaGelap = document.documentElement.classList.contains("dark");
             const widgetId = turnstile.render(container, {
                 sitekey: config.turnstile_site_key,
-                theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+                theme: temaGelap ? "dark" : "light",
                 callback: (token) => {
                     const state = widgets.get(name);
                     if (state) state.token = token;
