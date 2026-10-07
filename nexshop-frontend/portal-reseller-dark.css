@@ -4096,3 +4096,40 @@
 .rs-portal-page .tv-fab-help {
     border-radius: 8px !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   52. SISA 3 RADIUS DI LUAR SKALA (halaman login)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR setelah bagian 51:
+
+     rad=10  DIV.tv-auth-tabs   541x53   wadah tab
+     rad=14  FORM.              480x504  formulir login
+     rad= 6  BUTTON.pw-lihat     88x30   tombol "Tampilkan"
+
+   Skalanya disamakan ke 6/8/12/16 supaya halaman login dan dashboard
+   memakai satu bahasa bentuk:
+
+     wadah tab      -> 10px jadi 12px (satu tingkat dengan kartu)
+     formulir       -> 14px jadi 12px
+     "Tampilkan"    -> 6px  jadi 8px  (tombol kecil pakai 8px) */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+    border-radius: 12px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #formResellerLogin,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #formResellerRegister,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneRegister form {
+    border-radius: 12px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat__teks {
+    border-radius: 8px !important;
+}
+
+/* Wadah tab: tab di dalamnya juga 8px supaya serasi */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+    border-radius: 8px !important;
+}
