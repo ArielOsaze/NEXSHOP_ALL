@@ -4385,8 +4385,13 @@
     padding-bottom: 0 !important;
 }
 
-/* Ruang aman: padding DI DALAM elemen terakhir, bukan margin di luar */
+/* Ruang aman: padding DI DALAM elemen terakhir, bukan margin di luar.
+   DIUKUR: 64px membuat dokumen 911px di layar 900px (masih scroll 11px).
+   Konten sudah punya padding 24px sendiri, dan tombol Bantuan hanya 40px
+   di sudut kanan bawah -- jadi 8px cukup untuk mencegahnya menutupi teks
+   terakhir. Ruang aman besar TIDAK diperlukan karena FAB tidak selebar
+   konten. */
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-main-grid-row {
     margin-bottom: 0 !important;
-    padding-bottom: 64px !important;
+    padding-bottom: 8px !important;
 }
