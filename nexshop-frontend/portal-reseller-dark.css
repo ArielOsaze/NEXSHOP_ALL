@@ -5467,3 +5467,53 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card {
     overflow: visible !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   66. JARAK FORM: 10px -> 16px + tombol "Tampilkan" sejajar padding
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR pada anak #formResellerLogin:
+     field email  384..475  (h=91)
+     field password 485..555 (h=70)   jarak 10px
+     turnstile    565..636  (h=71)   jarak 10px
+     CTA          646..692  (h=46)   jarak 10px
+     lupa password 702..746 (h=44)   jarak 10px
+
+   Jaraknya SERAGAM 10px -- tidak ada inkonsistensi. Tapi 10px antar field
+   itu RAPAT untuk form; standar yang nyaman 16px. Waktu menurunkan tinggi
+   kartu dari 766px, aku ikut merapatkan ini sampai terlalu rapat.
+
+   Ruang masih ada: konten berakhir 746px di layar 900px. Menambah
+   3 x 6px = 18px masih muat dengan sisa yang lega.
+
+   Tombol "Tampilkan": 12px dari tepi kanan input, sedangkan padding kiri
+   input 14px. Selisih 2px membuatnya terlihat "lebih mepet ke kanan".
+   Disamakan jadi 14px. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin {
+    gap: 16px !important;
+}
+
+/* Kalau form memakai margin (bukan gap), tangani keduanya supaya tidak
+   ada spacing ganda -- pelajaran dari "kegedean" sebelumnya. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin > * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Tombol "Tampilkan" sejajar dengan padding kiri input (14px) */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button#sakelarPasswordLogin.pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button#sakelarPasswordLogin {
+    right: 14px !important;
+}
+
+/* Input password: padding kanan disesuaikan supaya teks tidak menabrak */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #loginPassword {
+    padding-right: 86px !important;
+}
+
+/* Layar pendek: jangan paksa 16px, kembali rapat supaya tetap muat */
+@media (max-height: 760px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin {
+        gap: 12px !important;
+    }
+}
