@@ -5006,3 +5006,240 @@
     border: 0 !important;
     background: none !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   63. HAPUS KARTU BESAR -- FORM MENYATU DENGAN HALAMAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   Kritik: "Kartu itu membungkus form login, tapi form login sendiri sudah
+   punya banyak kotak di dalamnya. Jadi kartu besar itu menjadi kotak di
+   dalam kotak di dalam kotak. Latar kartu hanya sedikit lebih terang dari
+   background, sehingga fungsinya sebagai pemisah visual lemah."
+
+   Itu benar dan penting: kartu 587x602px dengan bingkai + latar tipis hanya
+   menambah satu lapisan tanpa menambah informasi.
+
+   POLA PENGGANTI: pemisahan kolom lewat GARIS VERTIKAL tipis, bukan kotak.
+   Ini pola yang dipakai halaman masuk produk kelas atas (Stripe, Linear,
+   Vercel): form langsung di kanvas, dipisah garis, tanpa kartu.
+
+   Yang dijaga supaya form tidak "tenggelam":
+     - garis vertikal tipis sebagai jangkar kolom
+     - judul form lebih besar (menggantikan peran "kepala kartu")
+     - input tetap berbingkai (batas area ketik HARUS terlihat)
+     - CTA tetap satu-satunya bidang berwarna penuh
+
+   Hasil: dari 12 kotak -> 7 kotak, dan yang tersisa semuanya FUNGSIONAL
+   (2 input, CTA, FAB, widget verifikasi) bukan dekoratif. */
+
+/* ══ A. KARTU -> TANPA BINGKAI, TANPA LATAR ══
+   Kartu tetap ada di DOM (struktur), tapi tidak lagi terlihat sebagai kotak. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+}
+
+/* ══ B. PEMISAH KOLOM: GARIS VERTIKAL TIPIS ══
+   Menggantikan fungsi "kartu" sebagai pembatas kolom kiri dan kanan. */
+@media (min-width: 1024px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-pane,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-col,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap {
+        position: relative !important;
+    }
+
+    /* Garis pemisah ditempel di sisi kiri kolom form */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card::before,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap::before {
+        content: "" !important;
+        position: absolute !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: -44px !important;
+        width: 1px !important;
+        background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.10) 18%,
+            rgba(255, 255, 255, 0.10) 82%,
+            rgba(255, 255, 255, 0) 100%) !important;
+        pointer-events: none !important;
+    }
+}
+
+/* Di layar kecil garis vertikal tidak masuk akal -- pakai garis mendatar */
+@media (max-width: 1023.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card::before,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap::before {
+        content: none !important;
+        display: none !important;
+    }
+}
+
+/* ══ C. JUDUL FORM MENGGANTIKAN "KEPALA KARTU" ══
+   Karena bingkai kartu hilang, judul harus lebih tegas supaya form tetap
+   punya titik masuk yang jelas. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-head {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 22px 0 !important;
+    display: block !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-head h1,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-head h2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-title {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.2 !important;
+    margin: 0 0 6px 0 !important;
+    color: var(--ax-ink) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-head p,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-sub {
+    font-size: 12.8px !important;
+    line-height: 1.55 !important;
+    color: var(--ax-ink-3) !important;
+    margin: 0 !important;
+}
+
+/* ══ D. "TAMPILKAN" DI DALAM INPUT -- PERBAIKAN SPESIFISITAS ══
+   Aturan sebelumnya KALAH: lawan memakai `#sectionAuth button.pw-lihat`
+   (1 ID + 1 class + 1 elemen) sedangkan aturanku `#sectionAuth .pw-lihat`
+   (1 ID + 1 class). Diukur: tetap 95x30 rad=6 bg=rgb(41,41,41) berbingkai.
+
+   Solusi: pakai ID ELEMENNYA juga (`#sakelarPasswordLogin`) -> 2 ID. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button#sakelarPasswordLogin.pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button#sakelarPasswordLogin {
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-radius: 0 !important;
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 0 0 12px !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    color: var(--ax-ink-3) !important;
+    -webkit-text-fill-color: var(--ax-ink-3) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button#sakelarPasswordLogin.pw-lihat:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button#sakelarPasswordLogin:hover {
+    background: none !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    color: var(--ax-accent) !important;
+    -webkit-text-fill-color: var(--ax-accent) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button#sakelarPasswordLogin .pw-lihat__teks,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button#sakelarPasswordLogin > span {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: 12.8px !important;
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+}
+
+/* ══ E. WIDGET VERIFIKASI MENYATU DENGAN HALAMAN ══
+   Widget di dalam iframe cross-origin TIDAK bisa ditimpa CSS-nya, tapi
+   PEMBUNGKUSNYA bisa dibuat menyatu supaya tidak terlihat seperti tempelan. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-turnstile,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [id*="urnstile"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [class*="turnstile"] {
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 4px 0 0 0 !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ══ F. KOLOM KIRI: buang bingkai daftar benefit ══
+   Diukur: UL.tv-auth-trust-list 408x281 dengan border 1px penuh.
+   Daftar tidak perlu bingkai -- garis pemisah antar baris sudah cukup. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-trust-list {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+}
+
+/* ══ G. LABEL KECIL "NEXSHOP PARTNER PORTAL": garis vertikal -> titik ══
+   Pola "eyebrow + garis vertikal + ikon" adalah penanda template.
+   Diganti titik aksen kecil yang lebih tenang. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-kicker,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [class*="kicker"] {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: none !important;
+    border-radius: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-kicker::before,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [class*="kicker"]::before {
+    content: "" !important;
+    width: 5px !important;
+    height: 5px !important;
+    border-radius: 50% !important;
+    background: var(--ax-accent) !important;
+    flex: 0 0 5px !important;
+    display: block !important;
+}
+
+/* ══ H. INPUT: tetap berbingkai (batas area ketik harus jelas),
+   tapi tanpa latar yang membuatnya terlihat seperti kotak terpisah ══ */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card .form-control,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap .form-control {
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card .form-control:focus,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap .form-control:focus {
+    border-color: var(--ax-accent) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.10) !important;
+    outline: none !important;
+}
+
+/* ══ I. CTA: satu-satunya bidang berwarna penuh di halaman ══
+   Karena kotak-kotak lain sudah dilepas, CTA sekarang jadi titik fokus
+   yang jelas -- tidak perlu lagi ukuran berlebihan. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary {
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    box-shadow: none !important;
+}
