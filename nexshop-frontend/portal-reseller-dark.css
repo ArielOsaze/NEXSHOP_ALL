@@ -4327,22 +4327,24 @@
     line-height: 1.4 !important;
 }
 
-/* ── B. Ruang aman FAB: pindah dari padding wadah ke elemen terakhir ── */
+/* ── B. Ruang aman FAB: HANYA sebagai padding DI DALAM elemen terakhir ──
+   CATATAN: versi pertama blok ini menulis `#sectionDashboard > *:last-child
+   { margin-bottom: 64px }`. Itu SALAH dan mengalahkan perbaikan berikutnya,
+   karena anak terakhir #sectionDashboard adalah `.tv-console-main` -- jadi
+   margin 64px menempel di WADAH dan menambah tinggi dokumen (964px di layar
+   900px). Margin di luar wadah = sama buruknya dengan padding.
+   Ruang aman sekarang HANYA dari padding di dalam elemen berisi konten. */
 .rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard {
     padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
 }
 
-.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard > *:last-child,
-.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-dashboard > *:last-child,
-.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-main-grid-row {
-    margin-bottom: 64px !important;
-}
-
-/* Wadah utama: jangan tambah padding bawah sendiri */
+/* Wadah utama: jangan tambah padding/margin bawah sendiri */
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-console-main,
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-console-view,
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-console-layout {
     padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
 }
 /* ══════════════════════════════════════════════════════════════════════════
    56. MARGIN DI WADAH = TINGGI DOKUMEN BERTAMBAH (perbaikan kedua)
