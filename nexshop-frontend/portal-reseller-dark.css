@@ -5243,3 +5243,123 @@
     font-weight: 650 !important;
     box-shadow: none !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   64. DUA SISA MENUJU 10/10
+   ══════════════════════════════════════════════════════════════════════════
+
+   ── A. HALAMAN "BERAT DI ATAS" ──────────────────────────────────────────
+
+   DIUKUR pada 1440x900: #sectionAuth 692px di dalam viewport 900px.
+   Konten berakhir y=692, sisa 208px kosong di bawah.
+   Sebelumnya konten dimulai y=50 (menempel atas), jadi seluruh kelebihan
+   ruang menumpuk di BAWAH -- itu yang membuat halaman terasa berat di atas.
+
+   Perbaikan: kolom dipusatkan vertikal. Ruang sisa dibagi rata atas-bawah,
+   jadi komposisinya seimbang di tinggi layar berapa pun.
+
+   CATATAN: pakai `min-height` pada wadah + `align-items: center`, BUKAN
+   `position: fixed` atau `top: 50%` yang akan memotong di layar pendek.
+   Kalau konten lebih tinggi dari viewport, ia harus tetap bisa digulir --
+   karena itu `min-height`, bukan `height`. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: calc(100vh - 0px) !important;
+    padding: 40px 24px !important;
+    box-sizing: border-box !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-layout {
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+/* Layar pendek: jangan paksa min-height penuh, biarkan konten yang menentukan
+   supaya tidak ada gulir kosong. */
+@media (max-height: 780px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth {
+        min-height: 0 !important;
+        padding: 28px 24px !important;
+    }
+}
+
+/* ── B. WIDGET VERIFIKASI "SEPERTI TEMPELAN" ─────────────────────────────
+
+   DIUKUR: pembungkus .auth-turnstile 480x71, tapi widget di dalamnya
+   hanya 300x71 -> sisa 180px kosong di kanan, sehingga tepi kanannya
+   tidak sejajar dengan input di atasnya (480px). Itu yang membuatnya
+   terlihat seperti tempelan.
+
+   Akar: Cloudflare merender widget dengan lebar KAKU 300px secara default.
+   Perbaikan utama ada di auth-security.js: `size: "flexible"` membuat
+   widget mengisi lebar wadah -> sejajar dengan input.
+
+   Di CSS: pastikan wadahnya benar-benar selebar kolom dan widget di
+   dalamnya memakai 100%. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    display: block !important;
+    margin: 4px 0 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+}
+
+/* Widget di dalam iframe tidak bisa ditimpa, tapi wadah div-nya bisa
+   dibuat memenuhi lebar kolom supaya tepinya sejajar dengan input. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile > div,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+}
+
+/* ── C. JARAK PASSWORD -> WIDGET VERIFIKASI TERLALU RENGGANG ─────────────
+
+   DIUKUR dari anak form:
+     password  bawah=451
+     turnstile atas =461   -> jarak 10px
+     turnstile bawah=532
+     tombol    atas =542   -> jarak 10px
+
+   Sebenarnya sudah seragam 10px, tapi secara VISUAL terasa lebih renggang
+   karena widget punya latar sendiri. Jaraknya dirapatkan sedikit supaya
+   widget terbaca sebagai bagian dari form, bukan elemen terpisah. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile {
+    margin-top: 6px !important;
+    margin-bottom: 2px !important;
+}
+
+/* ── D. KOLOM KIRI IKUT DIPUSATKAN ───────────────────────────────────────
+
+   Kalau hanya kolom kanan yang dipusatkan, keduanya bisa tidak sejajar.
+   Keduanya sudah berada di dalam .tv-auth-layout yang dipusatkan, jadi
+   pastikan keduanya mulai dari titik yang sama. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-layout {
+    align-items: center !important;
+}
+
+@media (max-width: 1023.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-layout {
+        align-items: stretch !important;
+    }
+}
+
+/* ── E. GARIS PEMISAH KOLOM: sejajar dengan konten, bukan setinggi kolom ─
+
+   Diukur: konten 592px, garis dipasang top:0 bottom:0 pada wadah yang
+   tingginya sama -> sudah benar. Tapi kalau wadahnya lebih tinggi dari
+   konten (karena align-items center), garis jadi lebih panjang dari isi.
+   Batasi tingginya supaya proporsional. */
+@media (min-width: 1024px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card::before,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap::before {
+        top: 8px !important;
+        bottom: 8px !important;
+    }
+}

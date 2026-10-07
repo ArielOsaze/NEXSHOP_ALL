@@ -105,6 +105,12 @@
             const widgetId = turnstile.render(container, {
                 sitekey: config.turnstile_site_key,
                 theme: temaGelap ? "dark" : "light",
+                // Ukuran widget: default Cloudflare 300px KAKU, padahal kolom
+                // form 480px -> sisa 180px kosong di kanan sehingga tepi
+                // widget tidak sejajar dengan input di atasnya dan terlihat
+                // seperti tempelan. "flexible" membuat widget MENGISI lebar
+                // wadah, jadi sejajar dengan input.
+                size: "flexible",
                 callback: (token) => {
                     const state = widgets.get(name);
                     if (state) state.token = token;
