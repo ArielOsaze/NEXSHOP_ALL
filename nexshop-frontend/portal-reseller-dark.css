@@ -5550,9 +5550,9 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
     display: flex !important;
     flex-direction: row !important;
-    flex-wrap: wrap !important;
+    flex-wrap: nowrap !important;
     align-items: flex-end !important;
-    column-gap: 24px !important;
+    column-gap: 20px !important;
     row-gap: 0 !important;
     padding: 0 !important;
     border: 0 !important;
@@ -5567,9 +5567,15 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs > .tv-auth-tab,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs > .tv-auth-tab {
     display: inline-flex !important;
-    flex: 0 0 auto !important;
+    /* PENTING: `flex: 0 0 auto` membuat tab tidak boleh menyusut, sehingga
+       saat total lebarnya 322px di wadah 320px mereka MEMBUNGKUS dan
+       bertumpuk. `flex: 0 1 auto` + `min-width: 0` mengizinkan menyusut
+       supaya tetap sebaris. */
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
     align-items: center !important;
-    gap: 7px !important;
+    justify-content: center !important;
+    gap: 6px !important;
     padding: 0 0 10px 0 !important;
     margin: 0 !important;
     border: 0 !important;
@@ -5580,20 +5586,42 @@
     height: auto !important;
     font-size: 13.5px !important;
     font-weight: 550 !important;
-    line-height: 1.4 !important;
-    white-space: nowrap !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
 }
 
-/* Layar sangat sempit: kalau dua tab tidak muat berdampingan, biarkan
-   membungkus TANPA celah vertikal yang aneh (row-gap 0 sudah di atas). */
-@media (max-width: 359.98px) {
+/* Layar sempit: kecilkan font + gap supaya dua tab PASTI muat sebaris */
+@media (max-width: 480px) {
     .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs,
     .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
-        column-gap: 16px !important;
+        column-gap: 14px !important;
     }
 
     .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs > .tv-auth-tab,
     .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs > .tv-auth-tab {
         font-size: 12.8px !important;
+        gap: 5px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs > .tv-auth-tab svg,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs > .tv-auth-tab svg {
+        width: 13px !important;
+        height: 13px !important;
+        flex: 0 0 13px !important;
+    }
+}
+
+@media (max-width: 339.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        column-gap: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs > .tv-auth-tab,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs > .tv-auth-tab {
+        font-size: 12.8px !important;
+        letter-spacing: -0.01em !important;
     }
 }
