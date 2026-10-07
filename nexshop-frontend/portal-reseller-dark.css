@@ -4205,3 +4205,56 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-trust-icon {
     border-radius: 8px !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   54. "LUPA PASSWORD" TERLALU BANYAK KOTAK (satu kotak berlebih lagi)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR:
+
+     tombol utama  : 432x46  kiri=735  bg=rgb(14,116,144)  border=0
+     lupa password : 432x44  kiri=735  bg=TRANSPARAN       border=1px
+     selisih kiri & lebar = 0px  (ukurannya sudah sama persis)
+
+   Jadi masalahnya BUKAN ukuran atau posisi -- melainkan BINGKAI.
+   "Lupa password" adalah tautan, bukan aksi utama. Dengan bingkai penuh
+   432px, ia terlihat seperti TOMBOL KEDUA yang bersaing dengan tombol
+   utama di atasnya. Itu satu kotak berlebih.
+
+   Perbaikan: jadikan tautan teks biasa, rata tengah, tanpa bingkai.
+   Tetap punya area klik 44px supaya nyaman disentuh di ponsel. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-portal-password-link,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnPortalForgotPassword {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    color: var(--ax-ink-3) !important;
+    -webkit-text-fill-color: var(--ax-ink-3) !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    text-decoration-color: rgba(255, 255, 255, 0.22) !important;
+    cursor: pointer !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-portal-password-link:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnPortalForgotPassword:hover {
+    color: var(--ax-accent) !important;
+    -webkit-text-fill-color: var(--ax-accent) !important;
+    text-decoration-color: var(--ax-accent) !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-portal-password-link:focus-visible,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnPortalForgotPassword:focus-visible {
+    outline: 2px solid var(--ax-accent) !important;
+    outline-offset: 2px !important;
+    border-radius: 6px !important;
+}
