@@ -5625,3 +5625,25 @@
         letter-spacing: -0.01em !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   68. TARGET SENTUH TAB TERLALU PENDEK DI MOBILE
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: di 390x844 tab hanya 29px tinggi; di 360/320 tab 47px (karena
+   teksnya membungkus dua baris -- bukan karena sengaja).
+   Rekomendasi target sentuh minimum 44px.
+
+   Perbaikan: beri tinggi minimum 44px pada tab di layar sentuh, dengan
+   isi dipusatkan. Karena tab juga punya garis bawah 2px sebagai indikator
+   aktif, garis itu ikut di dalam area 44px. */
+
+@media (max-width: 1023.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs > .tv-auth-tab,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs > .tv-auth-tab {
+        min-height: 44px !important;
+        align-items: center !important;
+        padding: 0 0 10px 0 !important;
+        box-sizing: border-box !important;
+    }
+}
