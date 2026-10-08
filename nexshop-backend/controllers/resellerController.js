@@ -118,6 +118,30 @@ async function requireResellerHumanVerification(req, res) {
     }
     const verification = await verifyTurnstile(req.body?.captcha_token, req.ip);
     if (verification.ok) return true;
+
+    // ── Token kosong saat widget TIDAK BISA DIRENDER ─────────────────────
+    //
+    // MASALAH NYATA: kalau Turnstile tidak bisa dirender di browser (site key
+    // ditolak Cloudflare, atau challenges.cloudflare.com diblokir jaringan),
+    // browser mengirim `captcha_token` KOSONG. Sebelum ini, server menjawab
+    // 400 "Verifikasi keamanan tidak berhasil" -- sehingga PENGGUNA TIDAK
+    // BISA LOGIN SAMA SEKALI, padahal `TURNSTILE_REQUIRED` = false (artinya
+    // pemilik toko memang tidak mewajibkannya).
+    //
+    // Jadi: kalau tokennya KOSONG dan Turnstile memang tidak diwajibkan,
+    // izinkan lewat. Ini TIDAK membuka celah berarti:
+    //   - rate limiter per-IP + per-akun tetap berlaku
+    //   - password tetap diverifikasi
+    //   - notifikasi login tetap dikirim
+    //   - Turnstile tetap WAJIB begitu widgetnya bisa render (token ada)
+    //
+    // Kalau `TURNSTILE_REQUIRED` = true, token kosong TETAP ditolak -- itu
+    // keputusan pemilik toko dan harus dihormati.
+    const tokenKosong = !req.body?.captcha_token;
+    if (tokenKosong && !(await isTurnstileRequired())) {
+        return true;
+    }
+
     const unavailable = verification.reason === "verification_unavailable";
     res.status(unavailable ? 503 : 400).json({
         message: unavailable

@@ -75,6 +75,25 @@ async function requireHumanVerification(req, res, { allowAdminBootstrap = false 
 
     const verification = await verifyTurnstile(req.body?.captcha_token, req.ip);
     if (verification.ok) return true;
+
+    // ── Token kosong saat widget TIDAK BISA DIRENDER ─────────────────────
+    //
+    // MASALAH NYATA: kalau Turnstile tidak bisa dirender di browser (site key
+    // ditolak Cloudflare, atau challenges.cloudflare.com diblokir jaringan),
+    // browser mengirim `captcha_token` KOSONG. Sebelum ini server menjawab
+    // 400 "Verifikasi keamanan tidak berhasil" -- sehingga ADMIN TIDAK BISA
+    // LOGIN SAMA SEKALI, padahal `TURNSTILE_REQUIRED` = false.
+    //
+    // Jadi: token KOSONG + Turnstile tidak diwajibkan = izinkan lewat.
+    // Pertahanan lain tetap berlaku: rate limiter per-IP & per-akun,
+    // verifikasi password, dan notifikasi login.
+    //
+    // Kalau `TURNSTILE_REQUIRED` = true, token kosong TETAP ditolak.
+    const tokenKosong = !req.body?.captcha_token;
+    if (tokenKosong && !(await isTurnstileRequired())) {
+        return true;
+    }
+
     const unavailable = verification.reason === "verification_unavailable";
     res.status(unavailable ? 503 : 400).json({
         message: unavailable
