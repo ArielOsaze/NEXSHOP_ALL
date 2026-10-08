@@ -81,7 +81,26 @@
         const link = document.createElement("link");
         link.id = "nexshopCookieStyles";
         link.rel = "stylesheet";
-        link.href = "/cookie-consent.css?v=20261005-eksternal-1";
+        // Versi diambil dari <script> cookie-consent.js itu sendiri, BUKAN
+            // ditulis tetap di sini.
+            //
+            // MASALAHNYA: versi yang ditulis tetap tidak bisa dijangkau oleh
+            // scripts/bump-cache-buster.js (yang hanya menyunting HTML). Jadi
+            // kalau cookie-consent.css diubah, URL-nya tetap sama dan browser
+            // terus memakai CSS LAMA sampai 30 hari (nginx mengirim
+            // `immutable`). Gejalanya: banner cookie muncul tanpa gaya.
+            //
+            // Dengan membaca versi dari src skrip, keduanya selalu sejalan:
+            // bump satu kali -> skrip DAN css dapat versi baru.
+            const skripIni = document.currentScript
+                || [...document.querySelectorAll('script[src*="cookie-consent.js"]')].pop();
+            const versi = (() => {
+                try {
+                    const cocok = String(skripIni && skripIni.src || "").match(/[?&]v=([^&]+)/);
+                    return cocok ? cocok[1] : "";
+                } catch { return ""; }
+            })();
+            link.href = "/cookie-consent.css" + (versi ? "?v=" + encodeURIComponent(versi) : "");
         document.head.appendChild(link);
     }
 

@@ -206,3 +206,102 @@ body.public-login-page input:-webkit-autofill {
     box-shadow: 0 0 0 1000px #1b1d22 inset !important;
     caret-color: #e8eaed !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BANNER COOKIE DI HALAMAN GELAP -- PUTIH MENYILAUKAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: `.nexshop-cookie-banner` memakai `background: #ffffff` dengan
+   teks `#0f172a` (dari cookie-consent.css). Komentarnya bilang "mengikuti
+   tema halaman yang sudah terang" -- benar untuk halaman terang, TAPI
+   halaman ini GELAP (`rgb(9,11,15)`).
+
+   Akibatnya: banner putih besar (620px, tiga tombol putih) muncul di
+   halaman gelap. Itu elemen paling menyilaukan di seluruh halaman, dan
+   muncul PERTAMA KALI sebelum user sempat melihat apa pun.
+
+   Ditata ulang mengikuti palet gelap yang sudah dipakai halaman ini, supaya
+   banner terlihat sebagai bagian dari halaman, bukan elemen asing. */
+
+html.dark .nexshop-cookie-banner,
+html.dark .nexshop-cookie-banner h2,
+body.public-login-page .nexshop-cookie-banner {
+    background: #151517 !important;
+    color: #f4f4f5 !important;
+    border-color: rgba(34, 211, 238, 0.28) !important;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark .nexshop-cookie-banner h2 {
+    color: #f4f4f5 !important;
+}
+
+html.dark .nexshop-cookie-banner p {
+    color: #a1a1aa !important;
+}
+
+/* Tombol: latar permukaan gelap, bukan putih. Tombol utama tetap aksen
+   supaya jelas mana tindakan yang disarankan. */
+html.dark .nexshop-cookie-button,
+body.public-login-page .nexshop-cookie-button {
+    background: #1b1b1f !important;
+    color: #e4e4e7 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 8px !important;
+}
+
+html.dark .nexshop-cookie-button:hover,
+body.public-login-page .nexshop-cookie-button:hover {
+    background: #232328 !important;
+    color: #f4f4f5 !important;
+}
+
+html.dark .nexshop-cookie-button-primary,
+html.dark .nexshop-cookie-button.nexshop-cookie-button-primary,
+body.public-login-page .nexshop-cookie-button-primary {
+    background: #0891b2 !important;
+    color: #ffffff !important;
+    border-color: #0891b2 !important;
+}
+
+html.dark .nexshop-cookie-button-primary:hover,
+body.public-login-page .nexshop-cookie-button-primary:hover {
+    background: #0e7490 !important;
+    color: #ffffff !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TOMBOL LOGIN: PIL -> KOTAK BERSUDUT
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: `#loginButton` punya `border-radius: 100px` pada 374x43px -- itu
+   PIL. Tombol selebar kolom dengan ujung membulat penuh terbaca sebagai
+   "chip", bukan tombol aksi utama. Pola yang dipakai produk serius
+   (Stripe, Linear, Vercel) untuk tombol selebar kolom adalah sudut 8-10px.
+
+   `style.css` dimuat SEMUA halaman jadi tidak boleh disentuh; ditimpa di
+   sini, khusus halaman login publik.
+
+   Tombol Google (`.auth-google-button`) sudah diperbaiki di atas --
+   keduanya sekarang memakai radius yang sama supaya sejajar. */
+
+#loginButton,
+.public-login-form .btn-primary {
+    border-radius: 10px !important;
+    padding: 13px 16px !important;
+    font-size: 14px !important;
+    background: linear-gradient(135deg, #0891b2, #06b6d4) !important;
+    box-shadow: 0 4px 14px rgba(8, 145, 178, 0.32) !important;
+    color: #ffffff !important;
+}
+
+#loginButton:hover,
+.public-login-form .btn-primary:hover {
+    background: linear-gradient(135deg, #0e7490, #0891b2) !important;
+    box-shadow: 0 6px 20px rgba(8, 145, 178, 0.42) !important;
+}
+
+/* Tombol Google: sudut sama supaya kedua tombol terlihat satu keluarga. */
+.auth-google-button {
+    border-radius: 10px !important;
+}
