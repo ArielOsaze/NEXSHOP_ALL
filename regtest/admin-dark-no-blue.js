@@ -6,7 +6,7 @@
 //      Permintaan pemilik: "tema gelap gabole warna biru". Yang menentukan
 //      bukan nilai token, tapi apa yang muncul di layar — termasuk warna
 //      hardcoded di style.css yang tidak lewat token.
-const puppeteer = require("../nexshop-backend/node_modules/puppeteer-core");
+const puppeteer = require("../node_modules/puppeteer-core");
 const { startFixtureServer } = require("./admin-redesign-fixture");
 
 // ── rumus WCAG ──

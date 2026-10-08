@@ -3,7 +3,7 @@
 // desktop + tablet + mobile). Read-only terhadap produksi.
 const fs = require("fs");
 const path = require("path");
-const puppeteer = require("../nexshop-backend/node_modules/puppeteer-core");
+const puppeteer = require("../node_modules/puppeteer-core");
 const { startFixtureServer } = require("./admin-redesign-fixture");
 const out = path.join(__dirname, "admin-redesign-artifacts", "cockpit");
 

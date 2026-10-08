@@ -14,7 +14,7 @@
 //   dikirim server. Kalau nama field di salah satu sisi berubah lagi, test
 //   ini gagal — bukan diam-diam menampilkan nol.
 const assert = require("assert");
-const puppeteer = require("../nexshop-backend/node_modules/puppeteer-core");
+const puppeteer = require("../node_modules/puppeteer-core");
 const { startFixtureServer } = require("./admin-redesign-fixture");
 
 (async () => {

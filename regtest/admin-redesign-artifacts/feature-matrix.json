@@ -1092,6 +1092,18 @@
           "id": "orderExportBtn",
           "label": "Ekspor CSV",
           "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Muat ulang",
+          "handler": "loadTestOrders()"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Verifikasi jejak audit",
+          "handler": "verifyTestOrderAudit()"
         }
       ],
       "forms": 0,

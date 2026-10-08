@@ -1,7 +1,7 @@
 "use strict";
 // Read-only fixture check: products must be reachable before maintenance actions.
 const assert=require('assert');
-const puppeteer=require('../nexshop-backend/node_modules/puppeteer-core');
+const puppeteer=require('../node_modules/puppeteer-core');
 const {startFixtureServer}=require('./admin-redesign-fixture');
 const path=require('path');
 (async()=>{

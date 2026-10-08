@@ -3,7 +3,7 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
-const puppeteer = require("../nexshop-backend/node_modules/puppeteer-core");
+const puppeteer = require("../node_modules/puppeteer-core");
 const { startFixtureServer } = require("./admin-redesign-fixture");
 const out = path.join(__dirname, "admin-redesign-artifacts");
 const chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";

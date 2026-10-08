@@ -1,6 +1,6 @@
 "use strict";
 const fs=require('fs'),path=require('path'),assert=require('assert'),crypto=require('crypto');
-const puppeteer=require('../nexshop-backend/node_modules/puppeteer-core');
+const puppeteer=require('../node_modules/puppeteer-core');
 const out=path.join(__dirname,'admin-redesign-artifacts');
 const phase=process.argv[2]||'after';
 (async()=>{

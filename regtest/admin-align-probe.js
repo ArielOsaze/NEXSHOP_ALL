@@ -1,6 +1,6 @@
 "use strict";
 // Verifikasi klaim alignment dengan ANGKA, bukan kesan visual.
-const puppeteer = require("../nexshop-backend/node_modules/puppeteer-core");
+const puppeteer = require("../node_modules/puppeteer-core");
 const { startFixtureServer } = require("./admin-redesign-fixture");
 
 (async () => {

@@ -7,7 +7,7 @@
 //   pembanding. Keduanya bisa rusak sendiri-sendiri — angka benar tapi
 //   meter 0% (mis. id salah) tetap terlihat "berisi" di mata.
 const assert = require("assert");
-const puppeteer = require("../nexshop-backend/node_modules/puppeteer-core");
+const puppeteer = require("../node_modules/puppeteer-core");
 const { startFixtureServer } = require("./admin-redesign-fixture");
 
 const PAIRS = [

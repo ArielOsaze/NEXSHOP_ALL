@@ -1,7 +1,7 @@
 "use strict";
 // Fixture-only dashboard layout. No production auth or writes.
 const assert = require('assert');
-const puppeteer = require('../nexshop-backend/node_modules/puppeteer-core');
+const puppeteer = require('../node_modules/puppeteer-core');
 const {startFixtureServer} = require('./admin-redesign-fixture');
 const path = require('path');
 const fixture = startFixtureServer({role:'admin'});
@@ -23,7 +23,17 @@ const fixture = startFixtureServer({role:'admin'});
       });
       assert.equal(x.feedCount,1); assert(x.overflow<=1,`overflow ${width}: ${x.overflow}`);
       assert(x.navOverflow<=1 && !x.navClipped,`sidebar clips ${width}: ${x.navOverflow}`);
-      assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-bs-theme')),'light','admin should open with the new light canvas');
+      // Dashboard admin sekarang GELAP sebagai bawaan (permintaan pemilik toko:
+      // "aku kan mau dark aja"). Sebelumnya asersi ini menuntut 'light'.
+      // Yang penting bukan warnanya, tapi bahwa tema DITERAPKAN secara
+      // eksplisit dan Bootstrap ikut menyesuaikan (data-bs-theme) -- tanpa itu
+      // utility bawaan Bootstrap tetap merender terang di atas panel gelap.
+      const tema = await page.evaluate(() => ({
+        dataBs: document.documentElement.getAttribute('data-bs-theme'),
+        dataTheme: document.documentElement.getAttribute('data-theme')
+      }));
+      assert.equal(tema.dataBs, tema.dataTheme, `data-bs-theme harus ikut tema (${JSON.stringify(tema)})`);
+      assert(['dark', 'light'].includes(tema.dataTheme), `tema harus eksplisit, dapat: ${tema.dataTheme}`);
       if (width<992) await page.click('#mobileMenuToggle');
       const groups=await page.$$eval('#sidebarNav .sidebar-nav-group', els=>els.map(el=>el.classList.contains('is-open')));
       assert(groups.every(open=>!open),'menu groups should be collapsed initially');

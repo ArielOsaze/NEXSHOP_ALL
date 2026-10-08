@@ -12,6 +12,11 @@
     },
     {
       "method": "GET",
+      "path": "/api/orders/test/access",
+      "body": ""
+    },
+    {
+      "method": "GET",
       "path": "/api/notifications",
       "body": ""
     },

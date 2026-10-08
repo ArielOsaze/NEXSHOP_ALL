@@ -1,6 +1,6 @@
 // Safe public read-only browser QA. LOCAL=1 overlays changed assets on the live origin.
 const fs = require('fs'), path = require('path'), assert = require('assert');
-const puppeteer = require('../nexshop-backend/node_modules/puppeteer-core');
+const puppeteer = require('../node_modules/puppeteer-core');
 const root = path.join(__dirname, '..', 'nexshop-frontend');
 const out = process.env.QA_OUTPUT;
 if (!out) throw Error('Set QA_OUTPUT to an existing artifact directory');

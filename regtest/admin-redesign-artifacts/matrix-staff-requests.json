@@ -7,6 +7,11 @@
     },
     {
       "method": "GET",
+      "path": "/api/orders/test/access",
+      "body": ""
+    },
+    {
+      "method": "GET",
       "path": "/api/notifications",
       "body": ""
     },
@@ -107,17 +112,17 @@
     },
     {
       "method": "GET",
+      "path": "/api/settings/wa-api/status",
+      "body": ""
+    },
+    {
+      "method": "GET",
       "path": "/api/reseller/admin/applications?status=pending",
       "body": ""
     },
     {
       "method": "GET",
       "path": "/api/reseller/admin/resellers",
-      "body": ""
-    },
-    {
-      "method": "GET",
-      "path": "/api/settings/wa-api/status",
       "body": ""
     },
     {

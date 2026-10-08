@@ -6,7 +6,7 @@
 // ditumpuk (termasuk alpha), bukan nilai token mentah. Ini menangkap kasus
 // "token-nya bagus tapi hasil render-nya tidak" — misalnya teks di atas latar
 // semi-transparan, atau teks di dalam kartu yang latarnya berbeda dari dugaan.
-const puppeteer = require("../nexshop-backend/node_modules/puppeteer-core");
+const puppeteer = require("../node_modules/puppeteer-core");
 const { startFixtureServer } = require("./admin-redesign-fixture");
 
 const VIEWS = ["dashboard", "settings", "products", "topup"];
