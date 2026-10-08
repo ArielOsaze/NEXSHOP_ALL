@@ -136,18 +136,32 @@
             }
             const temaGelap = document.documentElement.classList.contains("dark");
             // Ukuran widget: default Cloudflare 300px KAKU, padahal kolom form
-            // 480px -> sisa 180px kosong di kanan sehingga tepi widget tidak
-            // sejajar dengan input di atasnya dan terlihat seperti tempelan.
+            // 314px (admin) sampai 480px (portal) -> sisa ruang kosong di kanan
+            // sehingga tepi widget tidak sejajar dengan input di atasnya.
             // "flexible" membuat widget MENGISI lebar wadah.
             //
-            // TAPI "flexible" punya lebar MINIMUM 300px. Di layar 320px kolom
-            // form hanya 240px -> widget meluber 60px keluar. Karena itu di
-            // layar sempit dipakai "compact" (150px) yang selalu muat.
-            const kolomSempit = (container.clientWidth || window.innerWidth) < 320;
+            // TAPI "flexible" punya lebar MINIMUM 300px. Kalau wadahnya lebih
+            // sempit dari itu, widget akan MELUBER keluar.
+            //
+            // ⚠ BUG YANG PERNAH TERJADI: ambangnya ditulis `< 320` dengan
+            // alasan "di layar 320px kolom hanya 240px". Padahal yang harus
+            // dibandingkan adalah LEBAR WADAH, bukan lebar layar -- dan kolom
+            // admin login hanya 314px. Karena 314 < 320 selalu benar, halaman
+            // admin SELALU memakai "compact" (150px): widget kecil mengambang
+            // di tengah kolom 314px, tidak sejajar dengan input di atasnya.
+            // Pemilik toko melihatnya sebagai "widget tidak sejajar".
+            //
+            // Perbaikannya bukan sekadar menurunkan angka: kita UKUR dulu
+            // lebar wadah, lalu pilih ukuran dari hasil ukurannya. Dengan
+            // begitu tidak ada ambang ajaib yang bisa salah lagi -- kalau
+            // wadahnya muat 300px, pakai flexible; kalau tidak, compact.
+            const lebarWadah = container.clientWidth || window.innerWidth || 0;
+            const lebarFlexibleMinimum = 300; // batas Cloudflare untuk "flexible"
+            const pakaiCompact = lebarWadah > 0 && lebarWadah < lebarFlexibleMinimum;
             const widgetId = turnstile.render(container, {
                 sitekey: config.turnstile_site_key,
                 theme: temaGelap ? "dark" : "light",
-                size: kolomSempit ? "compact" : "flexible",
+                size: pakaiCompact ? "compact" : "flexible",
                 callback: (token) => {
                     const state = widgets.get(name);
                     if (state) state.token = token;
