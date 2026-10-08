@@ -97,3 +97,16 @@ body.public-login-page .public-login-divider span span,
     font-size: 12.8px !important;
     line-height: 1.4 !important;
 }
+
+/* ── E. PEMISAH "atau": kelas sebenarnya .auth-provider-divider ──────────
+   Aturan D menebak kelasnya `.public-login-divider`, padahal yang benar
+   `.auth-provider-divider`. DIUKUR: span di dalamnya tetap 11.52px.
+   Pelajaran: SALIN nama kelas dari DOM, jangan menebak dari pola nama. */
+.public-login-page .auth-provider-divider,
+.public-login-page .auth-provider-divider > span,
+.public-login-page .auth-provider-divider span,
+body.public-login-page .auth-provider-divider,
+body.public-login-page .auth-provider-divider span {
+    font-size: 12.8px !important;
+    line-height: 1.4 !important;
+}
