@@ -49,9 +49,30 @@ form.addEventListener("submit", async (event) => {
     button.disabled = true;
 
     try {
-        const captcha_token = window.NexShopAuthSecurity
-            ? await window.NexShopAuthSecurity.captchaToken("public-login")
-            : "";
+        // ── Token Turnstile: JANGAN sampai memblokir login ──────────────
+        //
+        // MASALAH NYATA: `captchaToken()` melempar "Selesaikan verifikasi
+        // keamanan terlebih dahulu." kalau tokennya kosong. Akibatnya, saat
+        // widget Turnstile gagal render (key ditolak Cloudflare, jaringan
+        // memblokir challenges.cloudflare.com, atau ekstensi privasi user),
+        // user TIDAK BISA LOGIN SAMA SEKALI -- padahal server dikonfigurasi
+        // `TURNSTILE_REQUIRED=false` yang artinya token kosong memang boleh.
+        //
+        // Jadi di sini: kalau token tidak tersedia, kirim string kosong dan
+        // BIARKAN SERVER memutuskan. Kalau server memang mewajibkan
+        // (TURNSTILE_REQUIRED=true), server yang menolak dengan pesan jelas --
+        // itu keputusan server, bukan kegagalan di sisi browser.
+        //
+        // Pola ini sama dengan yang dipakai halaman login admin & portal
+        // reseller, supaya perilakunya konsisten di seluruh situs.
+        let captcha_token = "";
+        if (window.NexShopAuthSecurity) {
+            try {
+                captcha_token = await window.NexShopAuthSecurity.captchaToken("public-login", { allowUnconfigured: true }) || "";
+            } catch (captchaErr) {
+                captcha_token = "";
+            }
+        }
         const response = await fetch(`${API_BASE}/auth/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
