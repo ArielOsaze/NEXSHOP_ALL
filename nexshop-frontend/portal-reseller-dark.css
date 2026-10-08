@@ -6439,3 +6439,98 @@
     display: block !important;
     border: 0 !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   77. DROPDOWN <option> & AUTOFILL MASIH BERLATAR PUTIH DI TEMA GELAP
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: tidak ada satu pun aturan untuk `option` atau `:-webkit-autofill`
+   di CSS portal.
+
+   Dua bug nyata yang ditemukan regtest sim40:
+
+   (1) DROPDOWN MENYALA PUTIH SAAT DIBUKA.
+       `<select>` sendiri sudah gelap, TAPI daftar `<option>` di dalamnya
+       dirender oleh SISTEM OPERASI, bukan oleh CSS elemennya. Tanpa aturan
+       eksplisit untuk `option`, daftar itu memakai warna bawaan browser =
+       PUTIH. Jadi saat user membuka dropdown di halaman gelap, tiba-tiba
+       muncul panel putih menyilaukan.
+
+   (2) AUTOFILL MENIMPA LATAR.
+       Saat Chrome mengisi otomatis email/password, ia menimpa latar input
+       dengan warna sistem (putih atau kuning muda) dan teksnya bisa jadi
+       tidak terbaca di tema gelap. Ini HANYA bisa ditangani lewat
+       `:-webkit-autofill` (tidak ada properti CSS standar untuk ini).
+
+   Keduanya berlaku untuk SEMUA tema, bukan cuma gelap: `option` yang tidak
+   ditata juga memakai warna sistem di tema terang, yang bisa tidak cocok
+   dengan warna teks yang kita set. */
+
+/* ── A. Daftar <option> mengikuti tema gelap ── */
+.rs-portal-page select option,
+.rs-portal-page .form-select option,
+.rs-portal-page select optgroup,
+#sectionAuth select option,
+#sectionDashboard select option {
+    background-color: var(--dk-surface-2, #1b1b1f) !important;
+    color: var(--dk-ink, #f4f4f5) !important;
+}
+
+/* Beberapa browser memakai latar <select> untuk daftarnya; pastikan
+   <select>-nya sendiri juga konsisten. */
+.rs-portal-page select,
+.rs-portal-page .form-select {
+    background-color: var(--dk-surface-2, #1b1b1f) !important;
+    color: var(--dk-ink, #f4f4f5) !important;
+    border-color: var(--dk-line-2, rgba(255, 255, 255, 0.14)) !important;
+}
+
+/* ── B. Autofill: pertahankan latar gelap + teks terang ──
+   Trik `box-shadow inset` dipakai karena Chrome mengabaikan
+   `background-color` pada keadaan autofill. */
+.rs-portal-page input:-webkit-autofill,
+.rs-portal-page input:-webkit-autofill:hover,
+.rs-portal-page input:-webkit-autofill:focus,
+.rs-portal-page input:-webkit-autofill:active,
+.rs-portal-page textarea:-webkit-autofill,
+.rs-portal-page select:-webkit-autofill,
+#sectionAuth input:-webkit-autofill,
+#sectionDashboard input:-webkit-autofill {
+    -webkit-text-fill-color: var(--dk-ink, #f4f4f5) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--dk-surface-2, #1b1b1f) inset !important;
+    box-shadow: 0 0 0 1000px var(--dk-surface-2, #1b1b1f) inset !important;
+    caret-color: var(--dk-ink, #f4f4f5) !important;
+    transition: background-color 9999s ease-in-out 0s !important;
+}
+
+/* ── C. Sama untuk halaman login admin (juga gelap) ── */
+.admin-turnstile ~ * select option,
+.login-page select option {
+    background-color: #16181d !important;
+    color: #e8eaed !important;
+}
+
+.login-page input:-webkit-autofill,
+.login-page input:-webkit-autofill:hover,
+.login-page input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #e8eaed !important;
+    -webkit-box-shadow: 0 0 0 1000px #1b1d22 inset !important;
+    box-shadow: 0 0 0 1000px #1b1d22 inset !important;
+    caret-color: #e8eaed !important;
+}
+
+/* ── D. Halaman login publik (tema gelap) ── */
+.public-login-page select option,
+body.public-login-page select option {
+    background-color: #16181d !important;
+    color: #e8eaed !important;
+}
+
+.public-login-page input:-webkit-autofill,
+.public-login-page input:-webkit-autofill:hover,
+.public-login-page input:-webkit-autofill:focus,
+body.public-login-page input:-webkit-autofill {
+    -webkit-text-fill-color: #e8eaed !important;
+    -webkit-box-shadow: 0 0 0 1000px #1b1d22 inset !important;
+    box-shadow: 0 0 0 1000px #1b1d22 inset !important;
+    caret-color: #e8eaed !important;
+}

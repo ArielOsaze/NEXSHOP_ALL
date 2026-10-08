@@ -79,7 +79,9 @@ function fail(message, state) { throw new Error(`${message}: ${JSON.stringify(st
                     dashboard: getComputedStyle(dashboard).display,
                     pageClass: body.classList.contains("rs-portal-page"),
                     pageTitle: document.getElementById("tvPageTitle")?.textContent.trim(),
-                    cssLoaded: [...document.styleSheets].some((sheet) => sheet.href?.includes("portal-reseller.css")),
+                    // Berkas portal-reseller.css sudah dihapus bersama desain lama.
+                    // Yang diuji: ADA CSS portal yang termuat (bukan nama berkas tertentu).
+                    cssLoaded: [...document.styleSheets].some((sheet) => (sheet.href || "").includes("portal-reseller")),
                     uiLoaded: [...document.scripts].some((script) => script.src.includes("portal-reseller-ui.js")),
                     bodyBg: getComputedStyle(body).backgroundColor,
                     mainBg: main ? getComputedStyle(main).backgroundColor : "",
@@ -90,7 +92,15 @@ function fail(message, state) { throw new Error(`${message}: ${JSON.stringify(st
                 };
             });
             if (!state.pageClass || !state.cssLoaded || !state.uiLoaded || state.dashboard !== "flex") fail(`shell ${viewport.name} tidak siap`, state);
-            if (state.bodyBg !== "rgb(247, 249, 252)" || state.mainBg !== "rgba(0, 0, 0, 0)" || state.sidebarBg !== "rgb(255, 255, 255)") fail(`palet ${viewport.name} tidak sesuai`, state);
+            // Portal reseller sekarang GELAP (permintaan pemilik toko). Yang diuji
+            // bukan nilai warna tertentu, tapi KONSISTENSI: kanvas utama harus
+            // transparan (satu latar per halaman, bukan berlapis) dan sidebar
+            // harus punya latar sendiri yang berbeda dari kanvas.
+            const __rgb = (v) => (String(v).match(/\d+/g) || []).slice(0, 3).map(Number);
+            const __lum = (v) => { const [r, g, b] = __rgb(v); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+            if (state.mainBg !== "rgba(0, 0, 0, 0)") fail(`kanvas utama harus transparan (satu latar per halaman), dapat ${state.mainBg}`, state);
+            if (__lum(state.bodyBg) > 120) fail(`portal harus bertema gelap, kanvas terang: ${state.bodyBg}`, state);
+            if (state.sidebarBg === state.bodyBg) fail(`sidebar harus punya latar berbeda dari kanvas (${state.sidebarBg})`, state);
             if (state.overflow > 0) fail(`horizontal overflow ${viewport.name}`, state);
             const mobile = viewport.width <= 992;
             if (mobile && (state.sidebarPosition !== "fixed" || state.menuDisplay === "none")) fail(`drawer mobile ${viewport.name} tidak aktif`, state);

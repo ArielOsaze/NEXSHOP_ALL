@@ -5,6 +5,25 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
+
+// ── Gabungan SEMUA CSS portal yang BENAR-BENAR dimuat halaman ─────────────
+// Regtest lama membaca satu berkas (portal-reseller.css) yang sudah dihapus
+// bersama desain lama. Membaca gabungan dari <link> di HTML membuat uji ini
+// tidak bergantung pada nama berkas tertentu, dan tetap menguji hal yang
+// sama: apakah aturannya ADA di CSS yang dikirim ke browser.
+function __bacaCssPortal() {
+    const html = fs.readFileSync(path.join(__dirname, "..", "nexshop-frontend", "portal-reseller.html"), "utf8");
+    const berkas = [...html.matchAll(/href="([^"]*portal-reseller[^"]*\.css)[^"]*"/g)]
+        .map((m) => m[1].replace(/^\//, ""))
+        .filter((v, i, a) => a.indexOf(v) === i);
+    return berkas
+        .map((f) => {
+            const p = path.join(__dirname, "..", "nexshop-frontend", f);
+            return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
+        })
+        .join("\n");
+}
+
 const read = (...parts) => fs.readFileSync(path.join(root, ...parts), "utf8");
 const migrationPath = path.join(root, "nexshop-backend", "migrations", "029_create_reseller_portal_password_reset.sql");
 const migration = fs.existsSync(migrationPath) ? read("nexshop-backend", "migrations", "029_create_reseller_portal_password_reset.sql") : "";
@@ -12,7 +31,7 @@ const controller = read("nexshop-backend", "controllers", "resellerController.js
 const routes = read("nexshop-backend", "routes", "resellerRoutes.js");
 const limiter = read("nexshop-backend", "middleware", "rateLimiter.js");
 const portal = read("nexshop-frontend", "portal-reseller.html");
-const portalCss = read("nexshop-frontend", "portal-reseller.css");
+const portalCss = __bacaCssPortal();
 const resetUiPath = path.join(root, "nexshop-frontend", "portal-password-reset.js");
 const resetUi = fs.existsSync(resetUiPath) ? read("nexshop-frontend", "portal-password-reset.js") : "";
 
