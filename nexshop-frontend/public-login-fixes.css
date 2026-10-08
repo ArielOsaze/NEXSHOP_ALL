@@ -74,3 +74,26 @@ body.public-login-page .public-login-divider span {
     font-size: 12.8px !important;
     line-height: 1.4 !important;
 }
+
+/* ── D. SISA TEKS KECIL ──────────────────────────────────────────────────
+   DIUKUR setelah perbaikan A-C: masih ada 2 elemen di bawah ambang 12.8px:
+     .eyebrow        12px    (label kecil di atas judul)
+     <span> kosong   11.52px (pemisah "atau" -- span dalam, bukan yang
+                               ditangani aturan C)
+
+   Ambang situs 12.8px. Dinaikkan supaya seragam dan nyaman dibaca. */
+.public-login-page .eyebrow,
+body.public-login-page .eyebrow,
+.public-login-page [class*="eyebrow"] {
+    font-size: 12.8px !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.04em !important;
+}
+
+.public-login-page .public-login-divider > span,
+.public-login-page .public-login-divider span span,
+body.public-login-page .public-login-divider span span,
+.public-login-page .public-login-form + * span {
+    font-size: 12.8px !important;
+    line-height: 1.4 !important;
+}
