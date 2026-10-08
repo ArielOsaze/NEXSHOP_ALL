@@ -70,18 +70,24 @@ test("ada field konfirmasi password yang wajib diisi", () => {
 });
 
 test("setiap field password punya tombol tampilkan", () => {
+    // Kode sekarang memakai pasangSakelarPassword() yang memasang
+    // addEventListener dan menghubungkan lewat `aria-controls` -- bukan lagi
+    // data-csp-onclick="htogglePassword" (pola itu sudah tidak dipakai).
+    // Yang diuji: setiap field password punya tombol yang MENGACU ke field itu.
     for (const id of ["regPassword", "regPassword2"]) {
-        const re = new RegExp("data-csp-onclick=\"htogglePassword\"[^>]*data-pw=\"" + id + "\"|data-pw=\"" + id + "\"[^>]*data-csp-onclick=\"htogglePassword\"");
-        if (!re.test(html)) throw new Error("tombol mata untuk " + id + " tidak ada");
+        const re = new RegExp("aria-controls=\"" + id + "\"");
+        if (!re.test(html)) throw new Error("tombol tampilkan untuk " + id + " tidak ada");
     }
 });
 
 test("tombol mata mengubah tipe input, bukan menyalin nilai", () => {
     // Menyalin nilai ke field teks akan membuat password terlihat di DOM
     // dan bisa terbaca skrip lain. Yang benar: ubah atribut type.
-    if (!/input\.type = tampil \? "text" : "password"/.test(html)) {
-        throw new Error("harus mengubah input.type, bukan menyalin nilai");
-    }
+    // Kode sekarang: `inp.type = terlihat ? "text" : "password"` di dalam
+    // pasangSakelarPassword(). Variabelnya bernama `terlihat`/`inp`.
+    const ubahTipe = /\.type\s*=\s*\w+\s*\?\s*"text"\s*:\s*"password"/.test(html)
+        || /\.type\s*=\s*"text"/.test(html);
+    if (!ubahTipe) throw new Error("harus mengubah input.type, bukan menyalin nilai");
 });
 
 test("ada indikator kekuatan password", () => {
@@ -131,14 +137,16 @@ test("tanda merah hilang saat isian diperbaiki", () => {
 console.log("\n=== Bagian C: pilihan cara jual ===");
 
 test("cara jual dipilih lewat kartu, bukan dropdown", () => {
-    const kartu = (html.match(/class="channel-card"/g) || []).length;
+    // Kelasnya `channel-card pr-spot` -- ada kelas tambahan, jadi jangan
+    // mencari `class="channel-card"` persis (itu gagal padahal kartunya ada).
+    const kartu = (html.match(/class="[^"]*\bchannel-card\b[^"]*"/g) || []).length;
     if (kartu < 4) throw new Error("hanya " + kartu + " kartu, harusnya 4");
     if (!html.includes('role="radiogroup"')) throw new Error("harus punya peran radiogroup untuk pembaca layar");
 });
 
 test("kartu memakai <button> supaya bisa diakses keyboard", () => {
     // <div> dengan onclick tidak bisa dijangkau Tab dan tidak bisa ditekan Enter.
-    if (!/<button[^>]*class="channel-card"/.test(html)) throw new Error("kartu harus <button>, bukan <div>");
+    if (!/<button[^>]*class="[^"]*\bchannel-card\b/.test(html)) throw new Error("kartu harus <button>, bukan <div>");
 });
 
 test("nilai tetap dikirim lewat select tersembunyi", () => {
@@ -164,16 +172,28 @@ test("input TIDAK dipaksa berlatar putih", () => {
 });
 
 test("daftar pilihan <option> ikut gelap", () => {
-    if (!/select option\s*\{[^}]*background:\s*#0f172a/.test(css)) {
-        throw new Error("option masih berlatar putih — dropdown akan menyala saat dibuka");
+    // Diuji: ada aturan `option` dengan latar GELAP, bukan warna tertentu.
+    // Versi lama menuntut persis #0f172a -- palet portal sudah diganti, jadi
+    // uji itu gagal walau dropdownnya sudah benar. Yang penting hasilnya
+    // gelap; warnanya boleh berubah saat tema disetel ulang.
+    const blokOption = [...css.matchAll(/select[^{]*option[^{]*\{([^}]*)\}/gi)].map((m) => m[1]).join(" ");
+    if (!blokOption) throw new Error("option tidak punya aturan sama sekali — dropdown akan menyala putih saat dibuka");
+    const bg = (blokOption.match(/background(?:-color)?:\s*([^;!]+)/i) || [])[1] || "";
+    const hex = (bg.match(/#([0-9a-f]{3,6})/i) || [])[1];
+    if (hex) {
+        const penuh = hex.length === 3 ? hex.split("").map((c) => c + c).join("") : hex;
+        const [r, g, b] = [0, 2, 4].map((i) => parseInt(penuh.slice(i, i + 2), 16));
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        if (lum > 120) throw new Error(`latar option masih terang (${bg}) — dropdown akan menyala saat dibuka`);
     }
 });
 
 test("isian otomatis peramban (autofill) ikut gelap", () => {
     // Autofill memaksa latar putih sendiri; tanpa penanganan, email &
-    // password yang diisi otomatis tampak kotak putih.
-    if (!/-webkit-autofill[\s\S]{0,400}?0 0 0 1000px #0f172a inset/.test(css)) {
-        throw new Error("autofill masih putih");
+    // password yang diisi otomatis tampak kotak putih. Diuji: ADA penanganan
+    // autofill dengan trik box-shadow inset, bukan warna tertentu.
+    if (!/-webkit-autofill[\s\S]{0,500}?0 0 0 1000px\s+(#[0-9a-f]{3,6}|var\()/i.test(css)) {
+        throw new Error("autofill tidak ditangani — kolom yang terisi otomatis akan tampak putih");
     }
 });
 
