@@ -132,7 +132,21 @@ const hr = himpunan(cspRepo);
 const hilang = [...hr].filter((x) => !hs.has(x));
 const basi = [...hs].filter((x) => !hr.has(x));
 
-if (!hilang.length && !basi.length) {
+// PENTING: membandingkan HASH saja tidak cukup.
+//
+// CSP memuat dua hal: daftar hash skrip/style, dan daftar DOMAIN yang
+// diizinkan (img-src, connect-src, dan seterusnya). Perubahan domain TIDAK
+// mengubah hash sama sekali.
+//
+// Akibatnya, waktu domain gambar Wikimedia ditambahkan ke img-src, alat ini
+// melaporkan "sudah sinkron" padahal nginx di server masih memakai daftar
+// domain LAMA -- dan semua foto berita tetap diblokir. Persis kejadian itu
+// yang membuat halaman berita menampilkan gambar rusak.
+//
+// Jadi sekarang: bandingkan ISI baris CSP-nya, bukan cuma hash-nya.
+const samaIsi = cspRepo.trim() === cspServer.trim();
+
+if (!hilang.length && !basi.length && samaIsi) {
     // PENTING: JANGAN keluar di sini.
     //
     // Berkas nginx bisa sudah benar sementara nginx MASIH MELAYANI versi
@@ -175,6 +189,15 @@ if (!hilang.length && !basi.length) {
 console.log(`\n  BERBEDA: ${hilang.length} hash hilang di server, ${basi.length} hash basi di server`);
 hilang.forEach((x) => console.log(`    hilang : ${x.slice(0, 44)}...`));
 basi.forEach((x) => console.log(`    basi   : ${x.slice(0, 44)}...`));
+if (!hilang.length && !basi.length && !samaIsi) {
+    // Hash sama tapi isi berbeda: biasanya daftar domain di img-src /
+    // connect-src. Ini tetap harus dikirim ke server.
+    const domainRepo = (cspRepo.match(/https:\/\/[a-z0-9.-]+/gi) || []);
+    const domainServer = new Set((cspServer.match(/https:\/\/[a-z0-9.-]+/gi) || []));
+    const domainBaru = [...new Set(domainRepo)].filter((d) => !domainServer.has(d));
+    console.log(`    isi CSP berbeda walau hash sama (${cspRepo.length} vs ${cspServer.length} karakter)`);
+    if (domainBaru.length) console.log(`    domain baru di repo : ${domainBaru.join(", ")}`);
+}
 
 if (!hilang.length && !TULIS) {
     console.log("\n  (hanya hash basi — tidak berbahaya, tapi sebaiknya dirapikan)");

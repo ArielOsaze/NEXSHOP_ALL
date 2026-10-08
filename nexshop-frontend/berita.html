@@ -49,14 +49,14 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261008-indeks-nyata">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261008-berita-live">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-    <script src="/theme-init.js?v=20261008-indeks-nyata"></script>
-    <script defer src="/clean-url.js?v=20261008-indeks-nyata"></script>
-    <script defer src="/legal-modal.js?v=20261008-indeks-nyata"></script>
-    <script defer src="/cookie-consent.js?v=20261008-indeks-nyata"></script>
-    <link rel="stylesheet" href="/style.css?v=20261008-indeks-nyata">
-    <link rel="stylesheet" href="/news-portal.css?v=20261008-indeks-nyata">
+    <script src="/theme-init.js?v=20261008-berita-live"></script>
+    <script defer src="/clean-url.js?v=20261008-berita-live"></script>
+    <script defer src="/legal-modal.js?v=20261008-berita-live"></script>
+    <script defer src="/cookie-consent.js?v=20261008-berita-live"></script>
+    <link rel="stylesheet" href="/style.css?v=20261008-berita-live">
+    <link rel="stylesheet" href="/news-portal.css?v=20261008-berita-live">
 </head>
 
 <body class="news-page">
@@ -144,22 +144,29 @@
     <main id="main-content">
 
         <!-- ══════════════════════════════════════════════════════════════════
+             STRIP INDEKS PASAR — angka NYATA dari penyedia data
+
+             Sebelumnya bagian ini memakai angka contoh. Sekarang diisi dari
+             /api/news/market-indices: USD/IDR (Bank Sentral Eropa lewat
+             Frankfurter), Bitcoin & Ethereum (CoinGecko), Emas & IHSG
+             (Yahoo Finance). Nama penyedia tertulis di tiap angka.
+
+             Diletakkan di ATAS berita utama supaya langsung terlihat tanpa
+             perlu menggulir. -->
+        <section class="nws-market" id="nwsMarket" aria-label="Indeks pasar" hidden>
+            <div class="nws-shell nws-market__inner">
+                <span class="nws-market__label" id="nwsMarketLabel">Indeks terkini</span>
+                <ul class="nws-market__list" id="nwsMarketList"></ul>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════════════
              PAKET UTAMA — satu berita besar di kiri, empat berita pendamping
              di kanan. Diisi dari API.
              ══════════════════════════════════════════════════════════════════ -->
         <section class="nws-shell nws-lead" aria-label="Berita utama">
             <div id="nwsLead" aria-live="polite"></div>
             <div class="nws-lead__side" id="nwsLeadSide"></div>
-        </section>
-
-        <!-- ══════════════════════════════════════════════════════════════════
-             STRIP INDEKS PASAR — data contoh, diberi tanda "contoh" di layar
-             ══════════════════════════════════════════════════════════════════ -->
-        <section class="nws-market" id="nwsMarket" aria-label="Indeks pasar" hidden>
-            <div class="nws-shell nws-market__inner">
-                <span class="nws-market__label" id="nwsMarketLabel">Indeks terkini</span>
-                <ul class="nws-market__list" id="nwsMarketList"></ul>
-            </div>
         </section>
 
         <!-- ══════════════════════════════════════════════════════════════════
@@ -263,10 +270,10 @@
         </div>
     </footer>
 
-    <link rel="stylesheet" href="/inline-styles.css?v=20261008-indeks-nyata">
-    <script defer src="/csp-legacy-handlers.js?v=20261008-indeks-nyata"></script>
-    <script defer src="/news-sample-data.js?v=20261008-indeks-nyata"></script>
-    <script defer src="/news-portal.js?v=20261008-indeks-nyata"></script>
+    <link rel="stylesheet" href="/inline-styles.css?v=20261008-berita-live">
+    <script defer src="/csp-legacy-handlers.js?v=20261008-berita-live"></script>
+    <script defer src="/news-sample-data.js?v=20261008-berita-live"></script>
+    <script defer src="/news-portal.js?v=20261008-berita-live"></script>
 </body>
 
 </html>
