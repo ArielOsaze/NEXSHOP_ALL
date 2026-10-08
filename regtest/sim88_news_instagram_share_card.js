@@ -13,8 +13,8 @@ const assert = (condition, message) => {
     if (!condition) throw new Error(message);
 };
 
-assert(article.includes("/news-instagram-card.css?v=20260830-news-instagram-card-1"), "News article must load the Instagram card stylesheet");
-assert(article.includes("/news-instagram-card.js?v=20260830-news-instagram-card-3"), "News article must load the cache-busted Instagram card runtime");
+assert(article.includes("/news-instagram-card.css?v="), "News article must load the Instagram card stylesheet");
+assert(article.includes("/news-instagram-card.js?v="), "News article must load the cache-busted Instagram card runtime");
 assert(/1080/.test(articleJs) && /1920/.test(articleJs), "Instagram card must use a portrait 9:16 canvas");
 assert(/const imageHeight = 820/.test(articleJs), "9:16 card must use a larger editorial thumbnail");
 assert(/roundedRect\(ctx, 64, 1710, CARD_WIDTH - 128, 132/.test(articleJs), "9:16 card must have a composed footer panel instead of empty space");

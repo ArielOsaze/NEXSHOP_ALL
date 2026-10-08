@@ -28,7 +28,7 @@ async function headImage(url) {
     const [{ response: homeResponse, body: home }, { response: adminResponse, body: admin }, { response: cssResponse, body: adminCss }, { response: cspResponse, body: csp }] = await Promise.all([
         get("/"),
         get("/admin/dashboard"),
-        get("/admin/css/style.css?v=20260829-visual-regression-1"),
+        get("/admin/css/style.css?v="),
         get("/", { method: "HEAD" })
     ]);
 

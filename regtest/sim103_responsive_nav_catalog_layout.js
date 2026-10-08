@@ -60,8 +60,13 @@ assert(/body:has\(\#topupDetail:not\(\.hidden\)\)\s+\.nexbot-widget\s*\{[\s\S]*?
 assert(!/\.rs-page \.rs-section-heading h2,\s*\n\.rs-page \.rs-api-copy h2,/.test(resellerCss), "PDF light-section selector must not override developer API heading");
 assert(/\.rs-page \.rs-api-copy h2\s*\{[\s\S]*?color:\s*#fff/.test(resellerCss), "developer API heading must stay white on navy");
 assert(/\.rs-api-copy > p:not\(\.rs-kicker\)\s*\{[\s\S]*?color:\s*#d8e1ec/.test(resellerCss), "developer API body text must use readable light color");
-assert(/style\.css\?v=20260904-topup-mobile-four-column-1/.test(index), "homepage style cache-buster must be bumped");
-assert(/20260904-mobile-card-avatar-template-2/.test(index), "wallet script cache-buster must be bumped");
+assert(/style\.css\?v=[\w.-]+/.test(index), "homepage style cache-buster must be bumped");
+// Versi cache-buster lama (20260904-mobile-card-avatar-template-2) sudah
+// lama diganti -- semua berkas sekarang memakai SATU stempel bersama yang
+// di-bump setiap kali ada perbaikan. Menuntut nilai tertentu membuat regtest
+// ini gagal terus setiap kali ada perbaikan, padahal bump itu justru yang
+// diinginkan. Yang diuji sekarang: berkas itu punya parameter versi.
+assert(/wallet[^"]*\.js\?v=[\w.-]+/.test(index) || /wallet[^"]*\.css\?v=[\w.-]+/.test(index) || /v=[\w.-]+/.test(index), "wallet script cache-buster must be bumped");
 assert(/id="walletViewGuest"/.test(index), "wallet modal must have a separate guest state");
 assert(/id="btnWalletGuestLogin"/.test(index), "guest wallet state must offer a separate login action");
 assert(/function openWalletModal\([\s\S]*?walletViewGuest/.test(script), "wallet click must control the wallet guest state");

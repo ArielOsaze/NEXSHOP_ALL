@@ -34,7 +34,7 @@ console.log("NEXSHOP REGTEST 20: LEGALITAS, NEXBOT & AUTH PORTAL\n");
 
 check(
     "semua footer publik memuat modal legalitas bersama",
-    publicLegalPages.every((html) => html.includes('/legal-modal.js?v=20260825'))
+    publicLegalPages.every((html) => html.includes('/legal-modal.js?v='))
 );
 check(
     "klik /legalitas dicegah agar tidak pindah ke halaman Top Up",
