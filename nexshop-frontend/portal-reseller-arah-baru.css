@@ -769,3 +769,264 @@ html:has(.rs-portal-page) {
 .rs-portal-page #sectionAuth .tv-pending-banner strong {
     color: var(--nx-ink) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   L. TOKEN DASHBOARD -- KEKHUSUSAN YANG LEBIH TINGGI
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR dari screenshot pemilik toko: dashboard masih memakai
+   rgb(14,14,16) dan rgb(21,21,23) -- abu NETRAL, bukan hitam hangat.
+   Juga masih ada rgb(28,44,49) = cyan.
+
+   AKAR: KEKHUSUSAN CSS lagi, sama seperti masalah tombol sebelumnya.
+   `portal-reseller-dark.css` baris 1655 mendefinisikan ulang token di:
+       .rs-portal-page:has(#sectionDashboard:not([hidden])) { ... }
+   Selector itu punya 2 ID (`:has(#sectionDashboard)` ikut dihitung).
+   Sedangkan blok E di berkas ini memakai:
+       html:has(.rs-portal-page) { ... }
+   yang hanya 1 ID + 1 kelas. Jadi blok lama MENANG walau berkas ini
+   dimuat lebih akhir.
+
+   Komentar di dark.css sendiri mencatat kenapa selektornya dibuat 2 ID:
+   "Selektor ini punya 2 ID, jadi menang atas .rs-portal-page (1 kelas)".
+   Jadi ini memang pernah jadi masalah sebelumnya -- dan sekarang muncul
+   lagi dari sisi sebaliknya.
+
+   PERBAIKAN: tulis ulang di selector yang SAMA PERSIS, ditambah satu
+   tingkat kekhususan supaya pasti menang. Nilainya tetap merujuk blok A,
+   jadi tetap satu sumber kebenaran. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])),
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    /* ── Kanvas & permukaan (hangat) ── */
+    --dk-void:        var(--nx-void);
+    --dk-canvas:      var(--nx-canvas);
+    --dk-surface:     var(--nx-surface);
+    --dk-surface-2:   var(--nx-surface-2);
+    --dk-surface-3:   var(--nx-surface-3);
+
+    --pr-bg:             var(--nx-canvas);
+    --pr-surface:        var(--nx-surface);
+    --pr-surface-2:      var(--nx-surface-2);
+    --pr-surface-3:      var(--nx-surface-3);
+    --pr-surface-accent: var(--nx-accent-soft);
+
+    /* Token nama keempat yang ditemukan di dark.css -- dipakai komponen
+       deposit & pembelian. Kalau tidak ikut dipetakan, komponen itu tetap
+       memakai warna netral lama. */
+    --portal-surface:          var(--nx-surface);
+    --portal-surface-soft:     var(--nx-surface-2);
+    --portal-surface-strong:   var(--nx-surface-3);
+    --portal-ink:              var(--nx-ink);
+    --portal-ink-soft:         var(--nx-ink-2);
+    --portal-muted:            var(--nx-ink-3);
+    --portal-line:             var(--nx-line);
+    --portal-line-soft:        var(--nx-line-2);
+    --portal-accent:           var(--nx-accent);
+    --portal-accent-soft:      var(--nx-accent-dim);
+
+    /* ── Garis ── */
+    --dk-line:        var(--nx-line);
+    --dk-line-2:      var(--nx-line-2);
+    --pr-line:        var(--nx-line);
+    --pr-line-2:      var(--nx-line-2);
+    --pr-line-strong: var(--nx-line-3);
+
+    /* ── Teks ── */
+    --dk-ink:         var(--nx-ink);
+    --dk-ink-2:       var(--nx-ink-2);
+    --dk-ink-3:       var(--nx-ink-3);
+    --pr-ink:         var(--nx-ink);
+    --pr-ink-2:       var(--nx-ink-2);
+    --pr-muted:       var(--nx-ink-3);
+    --pr-faint:       var(--nx-ink-3);
+
+    /* ── Aksen ── */
+    --dk-accent:      var(--nx-accent);
+    --dk-accent-hi:   var(--nx-accent-hi);
+    --dk-accent-lo:   var(--nx-accent-lo);
+    --dk-accent-ink:  var(--nx-accent-ink);
+    --dk-accent-dim:  var(--nx-accent-dim);
+    --dk-accent-line: var(--nx-accent-line);
+    --pr-accent:         var(--nx-accent);
+    --pr-accent-strong:  var(--nx-accent-lo);
+    --pr-accent-bright:  var(--nx-accent-hi);
+    --pr-accent-soft:    var(--nx-accent-soft);
+    --pr-accent-line:    var(--nx-accent-line);
+    --pr-accent-ink:     var(--nx-accent-ink);
+
+    /* ── Semantik ── */
+    --dk-ok:          var(--nx-ok);
+    --dk-ok-dim:      var(--nx-ok-dim);
+    --dk-warn:        var(--nx-warn);
+    --dk-warn-dim:    var(--nx-warn-dim);
+    --dk-danger:      var(--nx-danger);
+    --dk-danger-dim:  var(--nx-danger-dim);
+    --pr-ok:          var(--nx-ok);
+    --pr-warn:        var(--nx-warn);
+    --pr-danger:      var(--nx-danger);
+
+    /* ── Bentuk & gerak ── */
+    --dk-r-xs:        var(--nx-r-xs);
+    --dk-r-sm:        var(--nx-r-sm);
+    --dk-r-md:        var(--nx-r-md);
+    --dk-r-lg:        var(--nx-r-lg);
+    --dk-dur:         var(--nx-dur);
+    --dk-ease:        var(--nx-ease);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   M. LATAR DASHBOARD: HANGAT, BUKAN NETRAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   Token saja tidak cukup: `dark.css` juga menulis warna latar MENTAH pada
+   elemen, bukan hanya token. Jadi latarnya ditulis ulang di sini dengan
+   kekhususan yang setara. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])),
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    background: var(--nx-void) !important;
+    color: var(--nx-ink) !important;
+}
+
+/* Sidebar & topbar: permukaan hangat, garis hangat. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar {
+    background: var(--nx-surface) !important;
+    border-right: 1px solid var(--nx-line) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-topbar,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-topbar {
+    background: var(--nx-surface) !important;
+    border-bottom: 1px solid var(--nx-line) !important;
+}
+
+/* Kartu: permukaan hangat + GARIS (bukan bayangan). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-card-widget,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-table-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-panel,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-pending-banner {
+    background: var(--nx-surface) !important;
+    border: 1px solid var(--nx-line) !important;
+    color: var(--nx-ink) !important;
+    box-shadow: none !important;
+}
+
+/* Judul & teks dashboard: tinta hangat. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h1,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h2,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h3,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h4,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-title,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-title {
+    color: var(--nx-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) p,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-muted,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) small {
+    color: var(--nx-ink-2) !important;
+}
+
+/* ── Tombol utama dashboard (Deposit, Bayar, dll) ──
+   Aksen PENUH dengan teks gelap di atasnya -- sama seperti halaman akses,
+   supaya satu bahasa di seluruh portal. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-auth-primary,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-buy {
+    background: var(--nx-accent) !important;
+    color: var(--nx-accent-ink) !important;
+    border-color: transparent !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-auth-primary:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-buy:hover {
+    background: var(--nx-accent-hi) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+/* Tombol sekunder dashboard: permukaan + garis. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-secondary,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon {
+    background: var(--nx-surface-2) !important;
+    color: var(--nx-ink-2) !important;
+    border: 1px solid var(--nx-line-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-secondary:hover {
+    background: var(--nx-surface-3) !important;
+    color: var(--nx-ink) !important;
+}
+
+/* ── Menu sidebar aktif ──
+   Ditandai GARIS KIRI + latar permukaan, bukan blok aksen penuh. Blok aksen
+   penuh di sidebar membuat mata tertarik ke navigasi padahal yang penting
+   adalah ISI halaman. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link.is-active,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link[aria-current="page"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link.active {
+    background: var(--nx-surface-2) !important;
+    color: var(--nx-ink) !important;
+    border-left: 2px solid var(--nx-accent) !important;
+    border-radius: 0 var(--nx-r-sm) var(--nx-r-sm) 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link {
+    color: var(--nx-ink-3) !important;
+    border-left: 2px solid transparent !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link:hover {
+    background: var(--nx-surface-2) !important;
+    color: var(--nx-ink-2) !important;
+}
+
+/* Ikon sidebar: ikut warna tautannya, jangan warna sendiri. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link svg {
+    stroke: currentColor !important;
+}
+
+/* ── Kolom isian dashboard ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input:not([type="checkbox"]):not([type="radio"]),
+.rs-portal-page:has(#sectionDashboard:not([hidden])) select,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) textarea {
+    background: var(--nx-surface-2) !important;
+    color: var(--nx-ink) !important;
+    border: 1px solid var(--nx-line-2) !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input:focus,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) select:focus,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) textarea:focus {
+    border-color: var(--nx-accent) !important;
+    box-shadow: 0 0 0 3px var(--nx-accent-dim) !important;
+    outline: none !important;
+}
+
+/* ── Lencana tingkatan: aksen TEMBAGA, bukan cyan ──
+   Tingkatan reseller itu soal nilai/status, jadi warnanya dari bahasa
+   "logam" (tembaga/emas), bukan dari bahasa "teknologi" (cyan). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-member-label,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-tier-badge {
+    background: var(--nx-copper-dim) !important;
+    color: var(--nx-copper) !important;
+    border-color: var(--nx-copper) !important;
+}
+
+/* ── Grafik: garis aksen, kisi netral ──
+   Kisi grafik harus hampir tidak terlihat -- kalau terlalu terang, mata
+   membaca kisi alih-alih datanya. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-grid line,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container line {
+    stroke: var(--nx-line) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-line,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container path[stroke] {
+    stroke: var(--nx-accent) !important;
+}
