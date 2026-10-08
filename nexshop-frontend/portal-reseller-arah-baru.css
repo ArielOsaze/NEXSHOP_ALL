@@ -1030,3 +1030,214 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container path[stroke] {
     stroke: var(--nx-accent) !important;
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   L. HAPUS KOTAK YANG TIDAK PERLU — ISINYA CUMA TEKS
+
+   KELUHAN PEMILIK TOKO (verbatim):
+     "card card ga jelas spacing jelek card ga rapi kebanyakan maksa
+      dimasukin ke card. ga rapi tolong banget dirapiin jangan terlalu
+      dipaksa dibkin card smua"
+
+   DIUKUR di halaman Deposit (1440x900), kartu `.tv-section-card`:
+     [TEKS] "Petunjuk Pembayaran Saldo"  520x347px  latar+garis+radius
+     [TEKS] "Tingkatan Reseller"         isinya penjelasan saja
+   Keduanya TIDAK punya satu pun tombol, input, atau tautan di dalamnya.
+   Latarnya rgb(26,23,20), ada garis 1px, radius 12px, padding 16px --
+   semua itu cuma menambah garis dan bayangan tanpa menambah arti.
+
+   PERBEDAAN DENGAN KARTU LAIN yang tetap dibiarkan berbentuk kotak:
+     [TOMBOL] "Pengaturan Profil & Keamanan Mitra"  -> ada input & tombol
+     [TOMBOL] "Kredensial REST API Mitra"           -> ada tombol salin
+     [TOMBOL] "Panduan & Dokumentasi API"           -> ada tautan
+   Kartu-kartu itu MEMANG perlu kotak: kotaknya memisahkan kelompok kerja
+   yang berbeda (form, kredensial, panduan). Menghapus kotaknya justru
+   membuat batas antar-kelompok kabur.
+
+   ATURAN YANG DIPAKAI (bukan menebak per halaman):
+     Kartu yang isinya CUMA teks -> kotaknya dihapus, isinya jadi teks biasa
+     dengan judul tebal. Kartu yang punya tombol/input/tautan -> tetap kotak.
+
+   CARA MEMILIHNYA DI CSS: `:not(:has(...))` memilih HANYA kartu yang tidak
+   berisi elemen interaktif. Jadi satu aturan ini otomatis berlaku untuk
+   semua kartu teks -- sekarang maupun yang ditambahkan nanti -- tanpa
+   perlu menyebut nama kartunya satu per satu.
+
+   SPACING: kartu teks yang kotaknya dihapus diberi jarak atas yang tegas
+   supaya tetap terpisah jelas dari kartu di atasnya. Tanpa itu, teksnya
+   akan menempel ke kartu sebelumnya dan justru terlihat lebih berantakan.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Kartu teks: hapus kotaknya ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])),
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-top: 32px !important;
+}
+
+/* Judulnya jadi judul bagian biasa: tebal, ada garis pemisah tipis di bawah.
+   Garis ini menggantikan kotak sebagai penanda awal bagian -- lebih ringan
+   daripada kotak penuh tapi tetap memisahkan dengan jelas. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) .tv-section-title,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) .tv-section-title {
+    margin: 0 0 12px 0 !important;
+    padding: 0 0 10px 0 !important;
+    border-bottom: 1px solid var(--dk-line, rgba(255, 255, 255, 0.10)) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Daftar isinya diberi jarak baris yang nyaman & penanda butir yang rapi.
+   Sebelumnya menempel ke tepi kotak; tanpa kotak, jaraknya harus datang
+   dari sini. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) ul,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) ul {
+    margin: 0 !important;
+    padding: 0 0 0 20px !important;
+    display: grid !important;
+    gap: 10px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) li,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) li {
+    line-height: 1.65 !important;
+    color: var(--dk-ink-2, #c4baa8) !important;
+}
+
+/* Paragraf di dalam kartu teks juga diberi jarak yang layak dibaca. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) p,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) p {
+    margin: 0 0 10px 0 !important;
+    line-height: 1.65 !important;
+}
+/* ══════════════════════════════════════════════════════════════════════════
+   M. TEKS PENJELASAN JADI SATU KOLOM PENUH — BUKAN KOLOM SENDIRI
+
+   DIUKUR di halaman Deposit (1440x900):
+
+     wadah anak #view-deposit:
+       display: grid
+       grid-template-columns: 624px  520px      <- DUA kolom
+       ukuran: 1166x347
+
+     isinya:
+       [TOMBOL] "Form Pengisian Saldo Deposit Modal"   624x347px
+       [TEKS]   "Petunjuk Pembayaran Saldo"            520x315px
+
+   MASALAHNYA: kedua kolom ini disusun BERDAMPINGAN, dan tingginya
+   ditentukan yang PALING TINGGI. Form-nya 347px, teksnya 315px. Karena
+   grid memakai `align-items: stretch` bawaan, kolom teks dipaksa setinggi
+   347px -- jadi ada 32px ruang kosong di bawah teksnya. Di layar lebar,
+   ruang kosong itu terlihat sebagai BLOK HITAM BESAR di kanan bawah.
+
+   Yang lebih penting: teks penjelasan itu BUKAN pasangan form. Isinya
+   keterangan umum (biaya, minimum, cara verifikasi) yang berlaku untuk
+   SEMUA metode pembayaran. Menaruhnya berdampingan membuatnya terlihat
+   seperti bagian dari form -- padahal bukan.
+
+   PERBAIKANNYA: teks penjelasan dipindah ke BAWAH form, satu kolom penuh.
+     - Tidak ada lagi ruang kosong besar
+     - Teksnya dapat lebar penuh, jadi lebih enak dibaca (tidak terpotong
+       jadi banyak baris pendek)
+     - Batas antara "yang harus diisi" (form) dan "yang perlu dibaca"
+       (petunjuk) jadi jelas
+
+   Cara memilihnya: wadah yang punya DUA anak dan salah satunya berisi
+   form. `:has(> form)` atau `:has(input)` menandai wadah form; wadah itu
+   diubah jadi satu kolom.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Wadah grid dua kolom: jadikan SATU KOLOM di semua lebar layar ──
+
+   Wadahnya tidak punya kelas, tapi punya penanda `data-csp-style` yang
+   stabil: s56aff50eaf4b65. Penanda inilah yang SUDAH dipakai
+   portal-reseller-responsif.css baris 2453 untuk membuatnya satu kolom di
+   PONSEL -- tapi aturan itu berada di dalam media query, jadi di desktop
+   tetap dua kolom dan justru itu masalahnya.
+
+   Mencari lewat `:has(> form)` TIDAK BEKERJA: sudah diuji, form-nya
+   bersarang di dalam div, jadi selektor itu tidak cocok dan perubahannya
+   tidak berpengaruh sama sekali. Penanda data-csp-style adalah cara yang
+   tepat karena menunjuk langsung ke elemennya. */
+.rs-portal-page #view-deposit [data-csp-style="s56aff50eaf4b65"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 32px !important;
+    align-items: start !important;
+}
+
+/* Kartu di dalamnya: lebar penuh setelah jadi satu kolom. */
+.rs-portal-page #view-deposit [data-csp-style="s56aff50eaf4b65"] > .tv-section-card {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* ── Kartu petunjuk: teks penuh lebar, jarak baca nyaman ──
+   Karena sekarang selebar 1166px (bukan 520px), barisnya jadi panjang.
+   `max-width` pada ISI teks menjaga panjang baris tetap nyaman dibaca
+   (sekitar 75 karakter) tanpa mempersempit kotaknya. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) ul,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) > div {
+    max-width: 78ch !important;
+}
+
+/* ── Layar lebar: tetap satu kolom, tapi beri jarak lebih lega ──
+   Di layar sempit jarak 28px sudah cukup; di layar lebar 36px lebih enak. */
+@media (min-width: 1200px) {
+    .rs-portal-page #view-deposit [data-csp-style="s56aff50eaf4b65"] {
+        gap: 36px !important;
+    }
+}
+/* ══════════════════════════════════════════════════════════════════════════
+   N. "SEMUA OPERATOR" TERPOTONG DI PONSEL — KURANG 5px
+
+   DIUKUR di halaman Produk, layar 390px:
+     <span class="pr-lentur">"Semua Operator"
+       perlu 103px, ada 98px  -> KURANG 5px
+       overflow: hidden   text-overflow: ellipsis   white-space: nowrap
+
+   Teks ini adalah LABEL PILIHAN yang selalu tampil, bukan nama panjang
+   yang boleh dipotong. `text-overflow: ellipsis` di sini justru salah
+   tempat: pembaca melihat "Semua Operat…" dan tidak tahu itu pilihan apa.
+
+   PENYEBAB: pil operator memakai `minmax(176px, 1fr)` pada grid-nya, dan
+   di layar 390px sisa ruang setelah ikon + padding tinggal 98px -- tidak
+   cukup untuk 103px teks.
+
+   PERBAIKANNYA: jangan paksa teksnya muat di kotak sempit. Kecilkan
+   padding pil & beri ruang lebih untuk teksnya, lalu naikkan batas
+   minimum grid sedikit supaya labelnya selalu utuh. Label yang utuh lebih
+   penting daripada satu pil tambahan per baris.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Layar sempit: beri ruang lebih untuk label, kurangi padding ── */
+@media (max-width: 480px) {
+    /* Pil operator: padding kiri-kanan dikecilkan supaya teksnya dapat
+       ruang lebih. Padding tegak TIDAK diubah supaya tinggi sentuh tetap
+       nyaman (standar 40px). */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        gap: 6px !important;
+    }
+
+    /* Labelnya: jangan dipotong. Kalau benar-benar tidak muat, biarkan
+       membungkus ke baris kedua -- lebih baik tinggi bertambah sedikit
+       daripada labelnya tidak terbaca. */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill .pr-lentur,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill .pr-potong-teks {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.25 !important;
+    }
+
+    /* Grid operator: satu kolom penuh supaya setiap label dapat lebar
+       maksimal. Dua kolom sempit membuat label panjang selalu terpotong. */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}

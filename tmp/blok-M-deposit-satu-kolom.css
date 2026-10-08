@@ -1,0 +1,71 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   M. TEKS PENJELASAN JADI SATU KOLOM PENUH — BUKAN KOLOM SENDIRI
+
+   DIUKUR di halaman Deposit (1440x900):
+
+     wadah anak #view-deposit:
+       display: grid
+       grid-template-columns: 624px  520px      <- DUA kolom
+       ukuran: 1166x347
+
+     isinya:
+       [TOMBOL] "Form Pengisian Saldo Deposit Modal"   624x347px
+       [TEKS]   "Petunjuk Pembayaran Saldo"            520x315px
+
+   MASALAHNYA: kedua kolom ini disusun BERDAMPINGAN, dan tingginya
+   ditentukan yang PALING TINGGI. Form-nya 347px, teksnya 315px. Karena
+   grid memakai `align-items: stretch` bawaan, kolom teks dipaksa setinggi
+   347px -- jadi ada 32px ruang kosong di bawah teksnya. Di layar lebar,
+   ruang kosong itu terlihat sebagai BLOK HITAM BESAR di kanan bawah.
+
+   Yang lebih penting: teks penjelasan itu BUKAN pasangan form. Isinya
+   keterangan umum (biaya, minimum, cara verifikasi) yang berlaku untuk
+   SEMUA metode pembayaran. Menaruhnya berdampingan membuatnya terlihat
+   seperti bagian dari form -- padahal bukan.
+
+   PERBAIKANNYA: teks penjelasan dipindah ke BAWAH form, satu kolom penuh.
+     - Tidak ada lagi ruang kosong besar
+     - Teksnya dapat lebar penuh, jadi lebih enak dibaca (tidak terpotong
+       jadi banyak baris pendek)
+     - Batas antara "yang harus diisi" (form) dan "yang perlu dibaca"
+       (petunjuk) jadi jelas
+
+   Cara memilihnya: wadah yang punya DUA anak dan salah satunya berisi
+   form. `:has(> form)` atau `:has(input)` menandai wadah form; wadah itu
+   diubah jadi satu kolom.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Wadah yang memuat form: satu kolom penuh, bukan dua kolom ──
+   Dua selektor menangani dua kemungkinan struktur:
+     (a) wadah langsung memuat <form>
+     (b) wadah memuat div yang berisi input (form dibungkus div) */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit > div:has(> form),
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit > div:has(input):not(:has(.tv-section-card:not(:has(input)))) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 28px !important;
+    align-items: stretch !important;
+}
+
+/* Kartu form: lebar penuh setelah jadi satu kolom. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit > div:has(input) > .tv-section-card {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* ── Kartu petunjuk: teks penuh lebar, jarak baca nyaman ──
+   Karena sekarang selebar 1166px (bukan 520px), barisnya jadi panjang.
+   `max-width` pada ISI teks menjaga panjang baris tetap nyaman dibaca
+   (sekitar 75 karakter) tanpa mempersempit kotaknya. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) ul,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) > div {
+    max-width: 78ch !important;
+}
+
+/* ── Layar lebar: tetap satu kolom, tapi beri jarak lebih lega ──
+   Di layar sempit jarak 28px sudah cukup; di layar lebar 36px lebih enak. */
+@media (min-width: 1200px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit > div:has(input) {
+        gap: 36px !important;
+    }
+}

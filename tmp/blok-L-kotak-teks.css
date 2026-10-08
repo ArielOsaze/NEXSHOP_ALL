@@ -1,0 +1,84 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   L. HAPUS KOTAK YANG TIDAK PERLU — ISINYA CUMA TEKS
+
+   KELUHAN PEMILIK TOKO (verbatim):
+     "card card ga jelas spacing jelek card ga rapi kebanyakan maksa
+      dimasukin ke card. ga rapi tolong banget dirapiin jangan terlalu
+      dipaksa dibkin card smua"
+
+   DIUKUR di halaman Deposit (1440x900), kartu `.tv-section-card`:
+     [TEKS] "Petunjuk Pembayaran Saldo"  520x347px  latar+garis+radius
+     [TEKS] "Tingkatan Reseller"         isinya penjelasan saja
+   Keduanya TIDAK punya satu pun tombol, input, atau tautan di dalamnya.
+   Latarnya rgb(26,23,20), ada garis 1px, radius 12px, padding 16px --
+   semua itu cuma menambah garis dan bayangan tanpa menambah arti.
+
+   PERBEDAAN DENGAN KARTU LAIN yang tetap dibiarkan berbentuk kotak:
+     [TOMBOL] "Pengaturan Profil & Keamanan Mitra"  -> ada input & tombol
+     [TOMBOL] "Kredensial REST API Mitra"           -> ada tombol salin
+     [TOMBOL] "Panduan & Dokumentasi API"           -> ada tautan
+   Kartu-kartu itu MEMANG perlu kotak: kotaknya memisahkan kelompok kerja
+   yang berbeda (form, kredensial, panduan). Menghapus kotaknya justru
+   membuat batas antar-kelompok kabur.
+
+   ATURAN YANG DIPAKAI (bukan menebak per halaman):
+     Kartu yang isinya CUMA teks -> kotaknya dihapus, isinya jadi teks biasa
+     dengan judul tebal. Kartu yang punya tombol/input/tautan -> tetap kotak.
+
+   CARA MEMILIHNYA DI CSS: `:not(:has(...))` memilih HANYA kartu yang tidak
+   berisi elemen interaktif. Jadi satu aturan ini otomatis berlaku untuk
+   semua kartu teks -- sekarang maupun yang ditambahkan nanti -- tanpa
+   perlu menyebut nama kartunya satu per satu.
+
+   SPACING: kartu teks yang kotaknya dihapus diberi jarak atas yang tegas
+   supaya tetap terpisah jelas dari kartu di atasnya. Tanpa itu, teksnya
+   akan menempel ke kartu sebelumnya dan justru terlihat lebih berantakan.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Kartu teks: hapus kotaknya ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])),
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-top: 32px !important;
+}
+
+/* Judulnya jadi judul bagian biasa: tebal, ada garis pemisah tipis di bawah.
+   Garis ini menggantikan kotak sebagai penanda awal bagian -- lebih ringan
+   daripada kotak penuh tapi tetap memisahkan dengan jelas. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) .tv-section-title,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) .tv-section-title {
+    margin: 0 0 12px 0 !important;
+    padding: 0 0 10px 0 !important;
+    border-bottom: 1px solid var(--dk-line, rgba(255, 255, 255, 0.10)) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Daftar isinya diberi jarak baris yang nyaman & penanda butir yang rapi.
+   Sebelumnya menempel ke tepi kotak; tanpa kotak, jaraknya harus datang
+   dari sini. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) ul,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) ul {
+    margin: 0 !important;
+    padding: 0 0 0 20px !important;
+    display: grid !important;
+    gap: 10px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) li,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) li {
+    line-height: 1.65 !important;
+    color: var(--dk-ink-2, #c4baa8) !important;
+}
+
+/* Paragraf di dalam kartu teks juga diberi jarak yang layak dibaca. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) p,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) p {
+    margin: 0 0 10px 0 !important;
+    line-height: 1.65 !important;
+}

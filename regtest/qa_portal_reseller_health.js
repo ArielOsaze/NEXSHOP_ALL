@@ -19,7 +19,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const puppeteer = require(path.join(__dirname, "..", "nexshop-backend", "node_modules", "puppeteer-core"));
+const puppeteer = (() => { const k = [path.join(__dirname, "..", "node_modules", "puppeteer-core"), path.join(__dirname, "..", "nexshop-backend", "node_modules", "puppeteer-core")]; for (const x of k) { try { return require(x); } catch (e) { } } return require("puppeteer-core"); })();
 
 // Path Chrome dicari lintas platform. Sebelumnya hanya path Windows yang
 // didaftarkan, jadi di VPS `chrome` bernilai undefined dan kontrak ini GAGAL

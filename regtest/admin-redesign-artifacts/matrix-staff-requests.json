@@ -107,11 +107,6 @@
     },
     {
       "method": "GET",
-      "path": "/api/settings/wa-api/status",
-      "body": ""
-    },
-    {
-      "method": "GET",
       "path": "/api/reseller/admin/tiers",
       "body": ""
     },
@@ -123,6 +118,11 @@
     {
       "method": "GET",
       "path": "/api/reseller/admin/resellers",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/wa-api/status",
       "body": ""
     },
     {
