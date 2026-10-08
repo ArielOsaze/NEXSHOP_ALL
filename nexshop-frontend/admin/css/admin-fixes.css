@@ -1,102 +1,80 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   74. ANOMALI TURNSTILE LOGIN ADMIN -- RUANG KOSONG 146px
+   TURNSTILE LOGIN ADMIN -- PERBAIKAN
    ══════════════════════════════════════════════════════════════════════════
 
-   DIUKUR di /admin/login:
-     #adminLoginTurnstile  314 x 146px   padahal widget GAGAL dimuat
-     anak                  <div><div></div><input type="hidden" ...></div>
-                           -> cuma sisa wadah, TIDAK ADA iframe widget
-     .admin-turnstile      display:flex; min-height:65px; overflow:hidden
+   RIWAYAT KESALAHAN (penting, jangan diulang):
 
-   DUA AKAR:
+   Percobaan pertama mengukur `#adminLoginTurnstile 314x146px` tanpa iframe
+   di headless, lalu MENYIMPULKAN itu "ruang kosong" dan menulis:
 
-   (1) `hidden` DILANGGAR. HTML menulis
-         <div class="admin-turnstile" id="adminLoginTurnstile" hidden>
-       tapi CSS menulis `.admin-turnstile { display: flex; min-height: 65px }`.
-       Karena `display:flex` MENANG atas `display:none` bawaan `[hidden]`,
-       wadahnya tetap mengambil ruang 146px walau isinya kosong.
+       .admin-turnstile:not(:has(iframe)) > div { display: none !important }
 
-       Ini pelanggaran pelajaran wajib: setiap aturan `display:grid/flex/block`
-       pada komponen yang bisa disembunyikan WAJIB disertai penjaga
-       `[hidden] { display: none !important }`.
+   ITU SALAH BESAR DUA KALI:
 
-   (2) Widget gagal dimuat (401 + net::ERR_ABORTED dari Cloudflare), tapi
-       wadahnya tidak diciutkan. Jadi user melihat KOTAK KOSONG 314x146px
-       di bawah kolom password -- itulah "anomali turnstile admin".
+   1. Cloudflare Turnstile BUTUH elemen anaknya TERLIHAT untuk merender
+      widget ke dalamnya. Menyembunyikannya dengan `display:none` membuat
+      widget TIDAK PERNAH MUNCUL. Itu yang terjadi: "turnstile jadi ga muncul".
 
-   Perbaikan:
-   - Hormati `[hidden]` di semua komponen login admin.
-   - Saat wadah kosong (widget belum/gagal render), jangan ambil ruang.
-   - Saat widget berhasil render, barulah ambil tinggi yang wajar. */
+   2. `150x146` itu BUKAN ruang kosong -- itu UKURAN WIDGET COMPACT
+      (Turnstile compact = 150x140). Widget sedang menyiapkan ruangnya.
+      Iframe belum ada karena headless terdeteksi sebagai bot, BUKAN karena
+      widgetnya gagal.
 
-/* ── A. HORMATI `hidden` ── */
+   ATURAN YANG BENAR:
+
+   - Widget pihak ketiga mengelola tata letaknya SENDIRI. Jangan pernah
+     menyembunyikan atau mengunci ukuran elemen DI DALAM wadahnya.
+   - Yang boleh diatur hanya: wadahnya sendiri (posisi, jarak, perataan),
+     dan menghormati atribut `hidden` yang dipasang oleh kode kita sendiri.
+   - Jangan menyimpulkan "widget gagal" dari ketiadaan iframe saat diuji
+     dengan browser headless -- headless memang ditolak Cloudflare.
+
+   Yang dipertahankan dari perbaikan sebelumnya (ini benar):
+     - `[hidden]` dihormati: `.admin-turnstile[hidden] { display: none }`.
+       Tanpa ini, `display:flex` menang atas `display:none` bawaan `[hidden]`
+       dan wadah tetap mengambil ruang walau kode kita menyembunyikannya. */
+
+/* ── A. HORMATI `hidden` (dipasang auth-security.js saat config tak tersedia
+   atau site key kosong). Ini satu-satunya aturan yang menyembunyikan. ── */
 .admin-turnstile[hidden],
-.login-card .admin-turnstile[hidden],
 #adminLoginTurnstile[hidden] {
     display: none !important;
-    min-height: 0 !important;
-    height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
 }
 
-/* ── B. WADAH KOSONG JANGAN AMBIL RUANG ──
-   Cloudflare menyisipkan <div><div></div><input hidden></div>.
-   Kalau iframe widget belum ada, artinya belum ter-render.
-
-   DIUKUR: min-height:0 pada wadah TIDAK CUKUP -- tingginya 146px berasal
-   dari ANAK-nya (div 150x146), bukan dari wadah. Jadi anaknya juga harus
-   diciutkan. */
-.admin-turnstile:not(:has(iframe)) {
-    min-height: 0 !important;
-    height: auto !important;
-    margin-bottom: 0 !important;
+/* ── B. WADAH: beri ruang, JANGAN sembunyikan isinya ──
+   Cloudflare butuh elemen ini terlihat supaya bisa merender widget.
+   `min-height` memberi ruang supaya tidak ada lompatan tata letak saat
+   widget muncul, tapi TIDAK mengunci tinggi (widget boleh lebih tinggi). */
+.admin-turnstile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65px;
+    margin-bottom: 12px;
+    /* JANGAN `overflow: hidden` -- itu memotong widget yang lebih tinggi
+       dari 65px (mis. ukuran compact 140px). */
+    overflow: visible;
 }
 
-/* Anak wadah (sisipan Cloudflare) ikut diciutkan selama belum ada iframe.
-   Tanpa ini, div 150x146 kosong tetap mendorong tinggi wadah. */
-.admin-turnstile:not(:has(iframe)) > div,
-.admin-turnstile:not(:has(iframe)) > div > div {
-    height: 0 !important;
-    min-height: 0 !important;
-    max-height: 0 !important;
-    overflow: hidden !important;
-    display: none !important;
-}
-
-/* Kalau wadah sudah ditandai `hidden` oleh auth-security.js (config tidak
-   tersedia / site key kosong), jangan tampilkan sama sekali. */
-.admin-turnstile[hidden] {
-    display: none !important;
-}
-
-/* ── C. SAAT WIDGET BENAR-BENAR RENDER ── */
-.admin-turnstile:has(iframe) {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    min-height: 65px !important;
-    height: auto !important;
-    margin-bottom: 12px !important;
-    overflow: hidden !important;
+/* Anak wadah: BIARKAN apa adanya. Cloudflare yang mengaturnya.
+   Aturan `display:none` yang pernah ada di sini DIHAPUS karena merusak
+   rendering widget. */
+.admin-turnstile > div,
+.admin-turnstile iframe {
+    max-width: 100%;
 }
 
 .admin-turnstile iframe {
-    display: block !important;
-    max-width: 100% !important;
+    display: block;
 }
 
-/* ── D. PESAN STATUS: ikut hormati `hidden` ── */
+/* ── C. PESAN STATUS: ikut hormati `hidden` ── */
 #adminLoginTurnstileStatus.hidden,
-.login-card .hidden,
 #loginError.hidden {
     display: none !important;
 }
 
-/* ── E. Jaring pengaman: `[hidden]` di dalam kartu login admin ──
-   Kartu login admin memakai beberapa elemen yang bisa disembunyikan.
-   Tanpa penjaga ini, `display` dari aturan lain bisa membuatnya tetap
-   terlihat walau `hidden` sudah dipasang. */
+/* ── D. Jaring pengaman `[hidden]` di dalam kartu login admin ── */
 .login-card [hidden] {
     display: none !important;
 }

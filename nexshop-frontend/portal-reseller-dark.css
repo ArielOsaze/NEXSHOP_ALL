@@ -6361,68 +6361,81 @@
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 }
+
 /* ══════════════════════════════════════════════════════════════════════════
-   75. RUANG KOSONG TURNSTILE DI PORTAL -- sama seperti admin
+   75. TURNSTILE DI PORTAL -- PERBAIKAN (versi lama SALAH)
    ══════════════════════════════════════════════════════════════════════════
 
-   DIUKUR setelah perbaikan admin:
-     portal #resellerLoginTurnstile  480x71px  TANPA iframe  <- ruang kosong
-     admin  #adminLoginTurnstile     314x0px   sudah benar
+   RIWAYAT KESALAHAN (jangan diulang):
 
-   Penyebabnya sama: Cloudflare menyisipkan
-     <div><div></div><input type="hidden" name="cf-turnstile-response"></div>
-   dan anak itu punya tinggi sendiri (71px) walau widgetnya belum/gagal
-   render. Menciutkan wadah saja tidak cukup -- anaknya juga harus
-   diciutkan.
+   Versi pertama bagian ini mengukur `#resellerLoginTurnstile 480x71px`
+   tanpa iframe di headless, lalu menyimpulkan itu "ruang kosong" dan
+   menulis:
 
-   `:has(iframe)` dipakai sebagai penanda "widget benar-benar render".
-   Begitu iframe muncul, tinggi normal dikembalikan. */
+       .auth-turnstile:not(:has(iframe)) > div { display: none !important }
 
-/* ── A. Wadah + anak diciutkan selama belum ada iframe ── */
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile:not(:has(iframe)),
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [id*="urnstile"]:not(:has(iframe)) {
-    min-height: 0 !important;
-    height: auto !important;
-    max-height: none !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-}
+   ITU SALAH BESAR DUA KALI:
 
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile:not(:has(iframe)) > div,
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile:not(:has(iframe)) > div > div,
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [id*="urnstile"]:not(:has(iframe)) > div,
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [id*="urnstile"]:not(:has(iframe)) > div > div {
+   1. Cloudflare Turnstile BUTUH elemen anaknya TERLIHAT untuk merender
+      widget ke dalamnya. Menyembunyikannya dengan `display:none` membuat
+      widget TIDAK PERNAH MUNCUL.
+
+   2. Ukuran itu BUKAN ruang kosong -- itu UKURAN WIDGET yang sedang
+      disiapkan Cloudflare. Iframe belum ada karena headless terdeteksi
+      sebagai bot, BUKAN karena widgetnya gagal.
+
+   ATURAN YANG BENAR:
+
+   - Widget pihak ketiga mengelola tata letaknya SENDIRI. Jangan pernah
+     menyembunyikan atau mengunci ukuran elemen DI DALAM wadahnya.
+   - Yang boleh diatur hanya wadahnya (posisi, jarak, perataan) dan
+     menghormati `hidden` yang dipasang kode kita sendiri.
+   - Jangan menyimpulkan "widget gagal" dari ketiadaan iframe saat diuji
+     dengan browser headless -- headless memang ditolak Cloudflare.
+
+   Yang DIPERTAHANKAN (ini benar):
+     - `[hidden]` dihormati, karena `display:flex` menang atas `display:none`
+       bawaan `[hidden]`.
+     - Lebar widget diatur lewat opsi API (`size: "flexible"` di
+       auth-security.js), BUKAN lewat CSS. Itu sebabnya wadahnya tidak perlu
+       dikunci lebarnya. */
+
+/* ── A. HORMATI `hidden` (dipasang auth-security.js saat config tak
+   tersedia atau site key kosong). Satu-satunya aturan yang menyembunyikan. ── */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile[hidden],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #resellerLoginTurnstile[hidden],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #resellerRegisterTurnstile[hidden],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [id*="urnstile"][hidden] {
     display: none !important;
-    height: 0 !important;
-    min-height: 0 !important;
-    max-height: 0 !important;
-    overflow: hidden !important;
 }
 
-/* ── B. Saat widget benar-benar render: tinggi wajar ── */
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile:has(iframe) {
-    display: block !important;
-    width: 100% !important;
-    min-height: 65px !important;
-    height: auto !important;
-    margin: 4px 0 0 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: none !important;
-}
-
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile:has(iframe) iframe {
+/* ── B. WADAH: beri ruang, JANGAN sembunyikan isinya ──
+   `min-height` memberi ruang supaya tidak ada lompatan tata letak saat
+   widget muncul, tapi TIDAK mengunci tinggi (widget boleh lebih tinggi). */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
+    min-height: 65px !important;
+    height: auto !important;
+    margin: 6px 0 0 0 !important;
+    padding: 0 !important;
     border: 0 !important;
+    background: none !important;
+    /* JANGAN `overflow: hidden` -- itu memotong widget yang lebih tinggi
+       dari 65px. */
+    overflow: visible !important;
 }
 
-/* ── C. Sama untuk halaman pendaftaran ── */
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #resellerRegisterTurnstile:not(:has(iframe)) {
-    min-height: 0 !important;
-    height: auto !important;
-    margin: 0 !important;
+/* Anak wadah: BIARKAN apa adanya. Cloudflare yang mengaturnya.
+   Aturan `display:none` yang pernah ada di sini DIHAPUS karena merusak
+   rendering widget. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile > div,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile iframe {
+    max-width: 100% !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .auth-turnstile iframe {
+    display: block !important;
+    border: 0 !important;
 }
