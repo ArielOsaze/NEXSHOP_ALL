@@ -40,17 +40,27 @@ window.NEXSHOP_NEWS_SAMPLE = {
 
     /* ── Strip indeks pasar ───────────────────────────────────────────────
        Nilai dan perubahan contoh. `trend` hanya "up" atau "down". */
+    /* ── Indeks pasar ────────────────────────────────────────────────────
+       TIDAK ADA LAGI ANGKA DI SINI.
+
+       Sebelumnya bagian ini memuat angka karangan (IHSG 7.240,56 · USD/IDR
+       16.250 · Emas 1.325.400 · Bitcoin 681.000.000) yang ditandai
+       "contoh" di layar.
+
+       Sekarang angkanya diambil NYATA dari penyedia data lewat
+       /api/news/market-indices (lihat marketDataController.js):
+         · USD/IDR        : Frankfurter -- data Bank Sentral Eropa
+         · Bitcoin, Ethereum : CoinGecko
+         · Emas, IHSG     : Yahoo Finance
+
+       `enabled` tetap ada supaya bagian ini bisa dimatikan kalau perlu.
+       `items` sengaja TIDAK diisi: kalau pengambilan gagal, strip-nya
+       disembunyikan, bukan diisi angka karangan. */
     market: {
         enabled: true,
-        sample: true,
+        sample: false,
         label: "Indeks terkini",
-        items: [
-            { name: "IHSG", value: "7.240,56", change: "+0,42%", trend: "up" },
-            { name: "USD/IDR", value: "16.250", change: "-0,08%", trend: "down" },
-            { name: "EUR/IDR", value: "17.480", change: "+0,15%", trend: "up" },
-            { name: "Emas (gr)", value: "1.325.400", change: "+0,31%", trend: "up" },
-            { name: "Bitcoin", value: "681.000.000", change: "-1,20%", trend: "down" }
-        ]
+        items: []
     },
 
     /* ── Webinar ─────────────────────────────────────────────────────────

@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const articleController = require("../controllers/newsArticleController");
+const marketDataController = require("../controllers/marketDataController");
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
 
@@ -22,6 +23,14 @@ const adminMiddleware = require("../middleware/adminMiddleware");
 // ─────────────────────────────────────────────────────────────────────────────
 router.get("/articles",      articleController.getPublicArticles);
 router.get("/articles/:slug", articleController.getPublicArticleBySlug);
+
+// ── Indeks pasar NYATA ──────────────────────────────────────────────────────
+//
+// Dipakai strip indeks di portal berita. Angkanya diambil langsung dari
+// penyedia data (Bank Sentral Eropa lewat Frankfurter, CoinGecko, Yahoo
+// Finance) -- BUKAN data contoh. Yang gagal diambil dibuang, tidak diganti
+// angka karangan.
+router.get("/market-indices", marketDataController.getIndeksNyata);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // EDITORIAL Articles — Admin endpoints (butuh auth + admin role)

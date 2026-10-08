@@ -258,24 +258,78 @@
     function renderMarket() {
         var cfg = SAMPLE.market;
         if (!els.market) return;
-        if (!cfg || !cfg.enabled || !(cfg.items || []).length) {
+
+        // ── Data NYATA dari penyedia, bukan data contoh ──────────────────
+        //
+        // Pemilik toko: "data dummy ... diganti dengan real data terkini
+        // misal ada indeks terkini itu hrs bnr bnr pake real data
+        // terupdate". Jadi angka diambil dari /api/news/market-indices,
+        // yang meneruskannya dari penyedia resmi (Bank Sentral Eropa,
+        // CoinGecko, Yahoo Finance).
+        //
+        // Kalau pengambilan gagal, bagian ini DISEMBUNYIKAN -- bukan
+        // diisi angka contoh. Menampilkan angka pasar karangan jauh lebih
+        // buruk daripada tidak menampilkan apa pun.
+        if (!cfg || !cfg.enabled) {
             els.market.hidden = true;
-            return;
         }
-        els.market.hidden = false;
-        els.marketLabel.textContent = cfg.label || "Indeks terkini";
-        if (cfg.sample) {
-            els.marketLabel.insertAdjacentHTML("afterend", sampleFlag(true));
-        }
-        els.marketList.innerHTML = cfg.items.map(function (item) {
-            var trend = item.trend === "down" ? "is-down" : "is-up";
-            return '<li class="nws-market__item">'
-                + '<span class="nws-market__name">' + esc(item.name) + "</span>"
-                + '<span class="nws-market__value">'
-                + '<span class="nws-market__number">' + esc(item.value) + "</span>"
-                + '<span class="nws-market__change ' + trend + '">' + esc(item.change) + "</span>"
-                + "</span></li>";
-        }).join("");
+        ambilIndeksNyata();
+    }
+
+    /* Ambil & tampilkan indeks pasar nyata */
+    var indeksSedangDiambil = false;
+    function ambilIndeksNyata() {
+        if (indeksSedangDiambil) return;
+        indeksSedangDiambil = true;
+        els.market.hidden = true;
+
+        fetch(NEWS_API.replace(/\/articles$/, "") + "/market-indices", {
+            headers: { Accept: "application/json" }
+        })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) {
+                var d = j && j.success ? j.data : null;
+                var daftar = (d && d.indeks) || [];
+                if (!daftar.length) { els.market.hidden = true; return; }
+
+                els.market.hidden = false;
+                els.marketLabel.textContent = "Indeks terkini";
+                els.marketList.innerHTML = daftar.map(function (item) {
+                    var turun = typeof item.ubah === "number" && item.ubah < 0;
+                    var trend = turun ? "is-down" : "is-up";
+                    var angka = formatAngka(item.nilai, item.desimal);
+                    var tandaUbah = item.ubah === null || item.ubah === undefined ? ""
+                        : (turun ? "▼ " : "▲ ") + Math.abs(item.ubah).toFixed(2) + (item.satuanUbah || "%");
+                    // Judul memuat nama penyedia + waktu ambil: pembaca bisa
+                    // memverifikasi angkanya sendiri.
+                    var judul = "Sumber: " + item.penyedia
+                        + (item.waktu || item.tanggal ? " · " + waktuIndo(item.waktu || item.tanggal) : "");
+                    return '<li class="nws-market__item" title="' + esc(judul) + '">'
+                        + '<span class="nws-market__name">' + esc(item.label) + "</span>"
+                        + '<span class="nws-market__value">'
+                        + '<span class="nws-market__number">' + esc((item.satuan || "") + angka) + "</span>"
+                        + (tandaUbah ? '<span class="nws-market__change ' + trend + '">' + esc(tandaUbah) + "</span>" : "")
+                        + "</span></li>";
+                }).join("");
+            })
+            .catch(function () { els.market.hidden = true; })
+            .then(function () { indeksSedangDiambil = false; });
+    }
+
+    /* Angka dengan pemisah ribuan gaya Indonesia */
+    function formatAngka(nilai, desimal) {
+        if (typeof nilai !== "number" || !isFinite(nilai)) return "-";
+        var d = typeof desimal === "number" ? desimal : 2;
+        return nilai.toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    /* Waktu dari penyedia, ditulis dalam bahasa Indonesia */
+    function waktuIndo(waktu) {
+        try {
+            var t = new Date(waktu);
+            if (isNaN(t.getTime())) return String(waktu);
+            return t.toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+        } catch (e) { return String(waktu); }
     }
 
     function renderReport() {
