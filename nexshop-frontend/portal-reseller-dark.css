@@ -6816,3 +6816,158 @@ body.public-login-page input:-webkit-autofill {
     font-size: 12.8px !important;
     line-height: 1.55 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   85. FORM DAFTAR: KOLOM TIDAK SEJAJAR, LABEL MEMBUNGKUS, TOMBOL MAKAN LEBAR
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR di desktop 1440px (dan sama di 1024px & 768px):
+
+     1. KOLOM TIDAK SEJAJAR
+        regNik       y=841   label tinggi 19px   <- label 1 baris
+        regStoreName y=847   label tinggi 24px   <- label 2 baris
+        Selisih 6px. Penyebab: label "Nama Toko opsional" MEMBUNGKUS jadi
+        dua baris, sedangkan "NIK (16 digit) *" tidak. Karena setiap kolom
+        adalah grid-item yang tingginya mengikuti isinya, kolom yang
+        labelnya lebih tinggi mendorong input-nya turun -> kedua input tidak
+        sejajar, dan seluruh baris di bawahnya ikut terlihat miring.
+
+     2. LABEL MEMBUNGKUAS TANPA ALASAN
+        "Nama Toko opsional" membungkus padahal kolomnya 233px. Kata
+        "opsional" diletakkan sebagai elemen terpisah di dalam label, dan
+        tanpa `white-space: nowrap` ia turun ke baris berikutnya.
+
+     3. TOMBOL "TAMPILKAN" MAKAN 41% KOLOM
+        Kolom password 233px; tombol "Tampilkan" 95px = 41%. Sisa untuk teks
+        hanya 96px, sedangkan placeholder "Minimal 8 karakter" butuh 122px
+        dan "Ketik ulang password" butuh 146px -> KEDUANYA TERPOTONG.
+        Tombol ini juga yang membuat kolom password tidak bisa memakai lebar
+        penuh seperti kolom lain.
+
+     4. WADAH "Cara Jualan" 587px PADAHAL ISINYA 480px
+        Wadahnya memakai lebar panel (587px) sementara kolom isian di
+        dalamnya 480px -> ada 107px kosong yang membuat grid terlihat tidak
+        rata dengan kolom-kolom lain.
+
+   CATATAN PENTING: form pendaftaran ini paling padat di antara semua
+   formulir portal, jadi kesalahan tata letak di sini paling terlihat. */
+
+/* ── A. Label: JANGAN membungkus; penanda wajib/opsional menempel di kanan ──
+   `display: flex` + `flex-wrap: nowrap` membuat label utama dan penandanya
+   selalu satu baris. `min-width: 0` + `text-overflow` pada teks utama
+   menjaga label panjang tetap rapi tanpa mendorong penanda keluar. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-label {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: baseline !important;
+    gap: 6px !important;
+    min-height: 19px !important;
+    white-space: nowrap !important;
+}
+
+/* Penanda wajib (*) dan opsional: jangan ikut menyusut, dan jangan
+   membungkus ke baris sendiri. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-wajib,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-opsional {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+}
+
+/* ── B. Setiap sel grid: kolom isian SEJAJAR walau labelnya beda tinggi ──
+   `align-content: start` + label bermain `min-height` membuat semua label
+   menempati tinggi yang sama, sehingga input di bawahnya selalu sejajar.
+   `grid-auto-rows: auto` tidak cukup -- yang menentukan adalah tinggi label. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid > * {
+    align-content: start !important;
+    align-self: start !important;
+    min-width: 0 !important;
+}
+
+/* Label selalu 19px (satu baris) supaya input di bawahnya sejajar. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid > * > .form-label:first-child {
+    height: 19px !important;
+    line-height: 19px !important;
+    margin-bottom: 7px !important;
+    overflow: visible !important;
+}
+
+/* ── C. Tombol "Tampilkan" di dalam kolom password ──
+   Dibuat KOMPAK (bukan 95px) supaya kolom password dapat lebar penuh, dan
+   teks isian tidak lagi terpotong. Ikon mata dipakai kalau teksnya tidak
+   muat -- tapi karena ini tombol, teks tetap dipertahankan dan hanya
+   dikecilkan paddingnya. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-lihat {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 8px !important;
+    gap: 0 !important;
+    letter-spacing: -0.01em !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-lihat__teks {
+    white-space: nowrap !important;
+}
+
+/* Kolom isian password: sisakan ruang untuk tombol supaya placeholder
+   panjang ("Minimal 8 karakter" = 122px) benar-benar muat.
+   Padding kanan = lebar tombol (~72px) + jarak 8px. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input#regPassword,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input#regPassword2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input#loginPassword {
+    padding-right: 84px !important;
+}
+
+/* ── D. Di layar lebar: kolom password diberi porsi LEBIH BESAR ──
+   Dua kolom sama lebar (1fr 1fr) membuat kolom password sempit padahal
+   isinya lebih panjang (teks + tombol). Di >=768px, beri kolom kiri sedikit
+   lebih lebar supaya placeholder muat tanpa memotong. */
+@media (min-width: 768px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) !important;
+    }
+
+    /* Baris yang isinya hanya satu kolom tetap lebar penuh. */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid > .reg-span-2 {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* ── E. Wadah "Cara Jualan" disamakan dengan lebar kolom isian ──
+   Sebelumnya memakai lebar panel (587px) sementara isinya 480px. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #regChannel {
+    width: 100% !important;
+    max-width: 480px !important;
+}
+
+/* ── F. Grid "Cara Jualan" (4 kartu): jangan biarkan kartu terpotong ──
+   Diukur: "WhatsApp / bot" membungkus 2 baris sementara kartu lain 1 baris,
+   membuat barisnya tidak rata. `min-height` menyamakan tinggi semua kartu. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-card {
+    min-height: 76px !important;
+    align-content: center !important;
+}
+
+@media (max-width: 560px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-card {
+        min-height: 68px !important;
+    }
+}
+
+/* ── G. Jaring pengaman: semua isian tidak boleh lebih lebar dari kolomnya ── */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth select,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth textarea {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* ── H. Helper text: tinggi seragam supaya baris berikutnya tetap rata ──
+   Petunjuk seperti "Harus sama dengan password di atas." bisa 1 atau 2
+   baris; kalau tidak disamakan, kolom di sebelahnya ikut bergeser. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-help,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-text {
+    min-height: 18px !important;
+    line-height: 1.5 !important;
+    font-size: 12.8px !important;
+}
