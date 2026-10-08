@@ -6900,31 +6900,51 @@ body.public-login-page input:-webkit-autofill {
     flex: 0 0 auto !important;
     width: auto !important;
     min-width: 0 !important;
-    padding: 0 8px !important;
+    /* Padding 6px (dari 9px) + huruf sedikit rapat: 93px -> ~74px.
+       Ini yang memberi teks isian 139px -- cukup untuk
+       "Minimal 8 karakter" (122px) dan "Ulangi password" (~112px). */
+    padding: 0 6px !important;
     gap: 0 !important;
-    letter-spacing: -0.01em !important;
+    letter-spacing: -0.02em !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-lihat__teks {
     white-space: nowrap !important;
 }
 
-/* Kolom isian password: sisakan ruang untuk tombol supaya placeholder
-   panjang ("Minimal 8 karakter" = 122px) benar-benar muat.
-   Padding kanan = lebar tombol (~72px) + jarak 8px. */
+/* Kolom isian password: sisakan ruang untuk tombol "Tampilkan".
+   ⚠ KOREKSI: versi pertama memakai padding-right 84px -- itu SALAH, karena
+   padding MENAMBAH ruang yang dipakai, bukan mengurangi. Tombolnya
+   `position: absolute` sehingga TIDAK memakan ruang aliran; yang perlu
+   dilakukan justru memastikan teks berhenti SEBELUM tombol.
+
+   HITUNGAN (kolom 233px):
+     padding kiri 12px + tombol 93px + jarak 8px = 113px terpakai
+     -> teks terlihat hanya 120px, sedangkan "Minimal 8 karakter" butuh 122px
+     -> KURANG 2px, dan "Ketik ulang password" (146px) kurang 26px.
+
+   Jadi tombolnya yang harus lebih ramping. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input#regPassword,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input#regPassword2,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input#loginPassword {
-    padding-right: 84px !important;
+    /* Ruang untuk tombol: 74px + 8px jarak = 82px, TAPI padding kiri 12px
+       sudah dihitung di dalamnya. `padding-right` hanya menambah ruang
+       kanan; teks tetap dimulai dari kiri. */
+    padding-right: 82px !important;
+    text-overflow: ellipsis !important;
 }
 
 /* ── D. Di layar lebar: kolom password diberi porsi LEBIH BESAR ──
    Dua kolom sama lebar (1fr 1fr) membuat kolom password sempit padahal
    isinya lebih panjang (teks + tombol). Di >=768px, beri kolom kiri sedikit
    lebih lebar supaya placeholder muat tanpa memotong. */
+/* ⚠ KOREKSI: versi pertama memberi kolom kiri porsi 1.08fr -- itu SALAH,
+   karena membuat kolom TIDAK SAMA LEBAR (242px vs 224px) sehingga barisnya
+   terlihat tidak rata. Kolom harus tetap 1fr 1fr; yang diperbaiki adalah
+   tombol "Tampilkan" di dalamnya, bukan lebar kolomnya. */
 @media (min-width: 768px) {
     .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid {
-        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
     /* Baris yang isinya hanya satu kolom tetap lebar penuh. */
