@@ -66,7 +66,7 @@ window.NEXSHOP_NEWS_SAMPLE = {
     /* ── Webinar ─────────────────────────────────────────────────────────
        `dateLabel` ditulis apa adanya supaya tidak salah format. */
     webinar: {
-        enabled: true,
+        enabled: false,
         sample: true,
         badge: "Webinar",
         title: "Peran Pelaku E-Commerce Indonesia 2025–2030",
@@ -80,7 +80,7 @@ window.NEXSHOP_NEWS_SAMPLE = {
        Angka contoh. `bars` dipakai untuk grafik batang sederhana; nilainya
        0-100 dan hanya untuk perbandingan visual, bukan satuan tertentu. */
     report: {
-        enabled: true,
+        enabled: false,
         sample: true,
         kicker: "Data & riset",
         title: "Lanskap Efisiensi Logistik E-Commerce Nasional 2024–2025",
@@ -103,7 +103,7 @@ window.NEXSHOP_NEWS_SAMPLE = {
     /* ── Kolom opini pakar ───────────────────────────────────────────────
        `photo` boleh dikosongkan; inisial akan dipakai sebagai gantinya. */
     opinion: {
-        enabled: true,
+        enabled: false,
         sample: true,
         items: [
             {
@@ -135,7 +135,7 @@ window.NEXSHOP_NEWS_SAMPLE = {
        konfirmasi lokal dan TIDAK mengirim data ke mana pun. Ganti
        `endpoint` begitu API langganan tersedia. */
     subscribe: {
-        enabled: true,
+        enabled: false,
         sample: true,
         badge: "Ringkasan pagi",
         title: "Kuasai peta persaingan niaga digital setiap pukul 07.00 WIB",
