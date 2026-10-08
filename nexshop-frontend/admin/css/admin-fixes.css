@@ -210,3 +210,201 @@ body.public-login-page input:-webkit-autofill {
     box-shadow: 0 0 0 1000px #1b1d22 inset !important;
     caret-color: #e8eaed !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DIALOG KONFIRMASI SWEETALERT: PUTIH DI DASHBOARD GELAP
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: 10 pemanggilan `Swal.fire()` tersebar di 4 berkas admin
+   (dashboard.js 6x, webhookRelay.js 2x, catalogSync.js 1x, editorial.js 1x),
+   dan CSS-nya NOL aturan `.swal2*` di seluruh berkas admin.
+
+   Akibatnya dialog memakai gaya bawaan SweetAlert2 = PUTIH. Di dashboard
+   yang gelap, dialog putih 512px muncul di tengah layar -- elemen paling
+   menyilaukan di halaman, dan muncul tepat saat user hendak mengonfirmasi
+   tindakan penting.
+
+   Yang lebih buruk: sumber SweetAlert2 v11 memakai
+   `window.matchMedia("(prefers-color-scheme: dark)")` -- jadi tampilannya
+   BERGANTUNG SETELAN OS PENGGUNA, bukan tema aplikasi. Dua admin dengan
+   aplikasi yang sama bisa melihat dialog berbeda warna. Itu tidak bisa
+   diandalkan; temanya harus DITENTUKAN OLEH APLIKASI.
+
+   Ditulis eksplisit di sini supaya berlaku untuk SEMUA dialog, sekarang dan
+   yang ditambahkan nanti -- tanpa perlu mengubah satu pun pemanggilnya. */
+
+html.dark .swal2-popup,
+html[data-theme="dark"] .swal2-popup,
+html[data-bs-theme="dark"] .swal2-popup {
+    background: var(--bg-void, #0d0f13) !important;
+    color: var(--ink-1, #e8eaed) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+}
+
+html.dark .swal2-title,
+html[data-theme="dark"] .swal2-title,
+html[data-bs-theme="dark"] .swal2-title {
+    color: var(--ink-1, #e8eaed) !important;
+    /* 30px terlalu besar untuk dialog: judul panjang seperti
+       "Hitung ulang harga jual 9 produk?" bisa melewati lebar dialog dan
+       terpotong di tepi. 20px masih tegas tapi selalu muat. */
+    font-size: 20px !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+}
+
+html.dark .swal2-html-container,
+html[data-theme="dark"] .swal2-html-container,
+html[data-bs-theme="dark"] .swal2-html-container {
+    color: var(--ink-2, #a1a1aa) !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+
+/* Isi dialog sering memakai <b> untuk menegaskan angka -- pastikan terbaca. */
+html.dark .swal2-html-container b,
+html[data-theme="dark"] .swal2-html-container b {
+    color: var(--ink-1, #e8eaed) !important;
+}
+
+/* Ikon peringatan: SweetAlert memakai lingkaran berwarna terang. Di tema
+   gelap, kurangi intensitasnya supaya tidak menyilaukan tapi tetap jelas. */
+html.dark .swal2-icon.swal2-warning,
+html[data-theme="dark"] .swal2-icon.swal2-warning {
+    border-color: #f59e0b !important;
+    color: #f59e0b !important;
+}
+
+html.dark .swal2-icon.swal2-info,
+html[data-theme="dark"] .swal2-icon.swal2-info {
+    border-color: #38bdf8 !important;
+    color: #38bdf8 !important;
+}
+
+html.dark .swal2-icon.swal2-error,
+html[data-theme="dark"] .swal2-icon.swal2-error {
+    border-color: #f87171 !important;
+    color: #f87171 !important;
+}
+
+html.dark .swal2-icon.swal2-success,
+html[data-theme="dark"] .swal2-icon.swal2-success {
+    border-color: #34d399 !important;
+    color: #34d399 !important;
+}
+
+html.dark .swal2-icon.swal2-success [class^="swal2-success-line"],
+html[data-theme="dark"] .swal2-icon.swal2-success [class^="swal2-success-line"] {
+    background-color: #34d399 !important;
+}
+
+html.dark .swal2-icon.swal2-success .swal2-success-ring,
+html[data-theme="dark"] .swal2-icon.swal2-success .swal2-success-ring {
+    border-color: rgba(52, 211, 153, 0.4) !important;
+}
+
+/* ── Tombol ──
+   Tombol konfirmasi memakai warna aksen; tombol batal memakai permukaan
+   gelap. Tingginya dinaikkan ke 40px supaya nyaman ditekan (sebelumnya 38px
+   dan teksnya 14px). */
+html.dark .swal2-confirm,
+html[data-theme="dark"] .swal2-confirm,
+html[data-bs-theme="dark"] .swal2-confirm {
+    background: #0891b2 !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    min-height: 40px !important;
+    padding: 10px 18px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+html.dark .swal2-confirm:hover,
+html[data-theme="dark"] .swal2-confirm:hover {
+    background: #0e7490 !important;
+}
+
+html.dark .swal2-confirm:focus,
+html[data-theme="dark"] .swal2-confirm:focus {
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.35) !important;
+}
+
+html.dark .swal2-cancel,
+html[data-theme="dark"] .swal2-cancel,
+html[data-bs-theme="dark"] .swal2-cancel {
+    background: #232328 !important;
+    color: #e4e4e7 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 8px !important;
+    min-height: 40px !important;
+    padding: 10px 18px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+html.dark .swal2-cancel:hover,
+html[data-theme="dark"] .swal2-cancel:hover {
+    background: #2e2e34 !important;
+    color: #f4f4f5 !important;
+}
+
+/* Tombol tutup (X) di pojok. */
+html.dark .swal2-close,
+html[data-theme="dark"] .swal2-close {
+    color: #a1a1aa !important;
+}
+
+html.dark .swal2-close:hover,
+html[data-theme="dark"] .swal2-close:hover {
+    color: #f4f4f5 !important;
+}
+
+/* ── Layar sempit ──
+   Judul dan isi tidak boleh melewati lebar dialog. `overflow-wrap` memaksa
+   kata panjang (mis. nama produk atau angka besar) pindah baris, bukan
+   meluber keluar dan terpotong. */
+@media (max-width: 480px) {
+    html.dark .swal2-popup,
+    html[data-theme="dark"] .swal2-popup {
+        padding: 18px 16px !important;
+    }
+
+    html.dark .swal2-title,
+    html[data-theme="dark"] .swal2-title {
+        font-size: 17px !important;
+    }
+
+    html.dark .swal2-html-container,
+    html[data-theme="dark"] .swal2-html-container {
+        font-size: 12.8px !important;
+    }
+
+    /* Tombol menumpuk penuh lebar supaya mudah ditekan dengan jempol. */
+    html.dark .swal2-actions,
+    html[data-theme="dark"] .swal2-actions {
+        flex-direction: column-reverse !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    html.dark .swal2-confirm,
+    html.dark .swal2-cancel,
+    html[data-theme="dark"] .swal2-confirm,
+    html[data-theme="dark"] .swal2-cancel {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}
+
+/* Jaring pengaman: apa pun yang ada di dalam dialog tidak boleh lebih lebar
+   dari dialognya. Ini mencegah teks terpotong di tepi seperti yang terlihat
+   pada dialog "Hitung ulang harga jual". */
+html.dark .swal2-popup *,
+html[data-theme="dark"] .swal2-popup * {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+}
