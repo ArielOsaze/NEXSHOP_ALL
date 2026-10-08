@@ -54,6 +54,10 @@ function fixtureFor(url, method, role) {
     if (pathname === "/orders") return { status: 200, body: [{ id: "NSX-2409", customer: { name: "Dimas", email: "dimas@example.test" }, total: 125000, status: "paid", created_at: "2026-09-27T07:30:00.000Z", items: [] }] };
     if (pathname === "/promo/all" || pathname === "/marketplace-promos/all" || pathname === "/promo-codes") return { status: 200, body: [] };
     if (pathname === "/admin/approvals") return { status: 200, body: { requests: [] } };
+    // Dipakai dashboard untuk memutuskan apakah panel Test Order tampil.
+    // Bentuk jawaban disalin dari orderController.testOrderAccess:
+    // { allowed, mode, owner_emails_configured }.
+    if (pathname === "/orders/test/access") return { status: 200, body: { allowed: true, mode: "test", owner_emails_configured: true } };
     if (pathname === "/ratings/admin/summary") return { status: 200, body: { total: 0, average: 0, positive_percentage: 0, today_count: 0, distribution: {} } };
     if (pathname.startsWith("/ratings/admin/custom")) return { status: 200, body: [] };
     if (pathname.startsWith("/ratings/admin")) return { status: 200, body: { ratings: [], meta: { total: 0, page: 1, pages: 1 } } };

@@ -26,7 +26,7 @@
  */
 "use strict";
 
-const { execSync } = require("child_process");
+const { execSync, execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
@@ -68,6 +68,40 @@ const barisRepo = fs.readFileSync(REPO_CONF, "utf-8").split("\n")
 if (barisRepo.length !== 1) {
     console.error(`  GAGAL: diharapkan 1 baris CSP di repo, ditemukan ${barisRepo.length}`);
     process.exit(1);
+}
+
+// ── 1b. HITUNG ULANG HASH DARI HTML YANG SEKARANG ────────────────────────
+//
+// BUG ALAT: `csp-deploy.js` sebelumnya HANYA membandingkan baris CSP di repo
+// dengan baris CSP di server. Kalau REPO-NYA SENDIRI sudah basi (HTML berubah
+// tapi `csp-sync.js` belum dijalankan), kedua sisi sama-sama basi dan alat
+// ini melaporkan "sinkron" -- padahal browser tetap memblokir inline script.
+// Itu terjadi: `csp-deploy` bilang "Header sudah memuat semua hash repo"
+// sementara konsol browser menampilkan pelanggaran CSP.
+//
+// Jadi: jalankan `csp-sync.js --tulis` LEBIH DULU supaya baris CSP di repo
+// benar-benar cocok dengan HTML yang akan dikirim. Kalau sync mengubah
+// sesuatu, kita lanjutkan deploy (tidak keluar lebih awal).
+try {
+    const hasilSync = execFileSync(process.execPath, [path.join(__dirname, "csp-sync.js"), "--tulis"], {
+        encoding: "utf8",
+        timeout: 120000
+    });
+    const basi = (hasilSync.match(/hash BASI yang dibuang:\s*(\d+)/) || [])[1];
+    const kurang = (hasilSync.match(/hash KURANG yang ditambahkan:\s*(\d+)/) || [])[1];
+    if (Number(basi || 0) > 0 || Number(kurang || 0) > 0) {
+        console.log(`  csp-sync: ${kurang || 0} hash ditambahkan, ${basi || 0} hash basi dibuang (repo memang belum sinkron).`);
+    }
+} catch (e) {
+    console.log("  (csp-sync dilewati: " + String(e.message).slice(0, 90) + ")");
+}
+
+// Baca ULANG baris CSP repo setelah sync
+const barisRepoBaru = fs.readFileSync(REPO_CONF, "utf8")
+    .split("\n")
+    .filter((l) => l.includes("Content-Security-Policy") && l.includes("default-src"));
+if (barisRepoBaru.length) {
+    barisRepo[0] = barisRepoBaru[0];
 }
 
 const cspRepo = barisRepo[0];
