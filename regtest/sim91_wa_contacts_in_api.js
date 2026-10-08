@@ -11,7 +11,10 @@ const marketingController = read("nexshop-backend/controllers/waMarketingControl
 const marketingRoutes = read("nexshop-backend/routes/waCampaignRoutes.js");
 const marketingService = read("nexshop-backend/services/waMarketingService.js");
 
-const sidebar = adminHtml.match(/<ul class="nav flex-column" id="sidebarNav">([\s\S]*?)<\/ul>/)?.[1] || "";
+// Tag <ul> sekarang punya atribut tambahan (aria-label) -- mencari
+// id="sidebarNav"> persis akan gagal padahal sidebar-nya ada. Terima
+// atribut apa pun setelah id.
+const sidebar = adminHtml.match(/<ul[^>]*id="sidebarNav"[^>]*>([\s\S]*?)<\/ul>/)?.[1] || "";
 const settingsGroup = sidebar.match(/data-nav-group-wrap="settings-approval"([\s\S]*?)<\/li>/)?.[1] || "";
 const waApiView = adminHtml.match(/<section id="view-waApi"[\s\S]*?<\/section>/)?.[0] || "";
 

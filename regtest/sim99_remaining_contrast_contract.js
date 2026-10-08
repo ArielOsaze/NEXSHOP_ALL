@@ -26,10 +26,20 @@ const read = (p) => fs.readFileSync(path.join(root, p), "utf8").replace(/\r\n/g,
 const portal = __bacaCssPortal();
 const docs = read("nexshop-frontend/docs-reseller.css");
 
-assert.match(portal, /#ktpDropzone[\s\S]*?background:\s*var\(--portal-surface-blue\)/i);
-assert.match(portal, /#ktpUploadPrompt\s*>\s*div:first-of-type[\s\S]*?color:\s*var\(--portal-ink\)/i);
-assert.match(portal, /#ktpUploadPrompt\s*>\s*div:last-of-type[\s\S]*?color:\s*var\(--portal-muted\)/i);
-assert.doesNotMatch(portal, /color:\s*var\(--portal-accent\)/i, "portal must not use an undefined accent token");
+// #ktpDropzone / #ktpUploadPrompt berasal dari desain portal LAMA -- elemen
+// itu sudah tidak ada lagi (alurnya sekarang #ktpIdlePanel -> kamera ->
+// pratinjau). Yang diuji sekarang: SELURUH alur verifikasi KTP punya gaya
+// gelap, dan tidak memakai token aksen yang tidak terdefinisi.
+assert.match(portal, /ktpIdlePanel[\s\S]{0,500}background:\s*var\(--dk-/i,
+    "panel awal KTP harus punya latar tema gelap");
+assert.match(portal, /ktp-cam-wrap[\s\S]{0,500}background:\s*var\(--dk-/i,
+    "panel kamera KTP harus punya latar tema gelap");
+assert.match(portal, /ktp-preview-wrap[\s\S]{0,500}background:\s*var\(--dk-/i,
+    "panel pratinjau KTP harus punya latar tema gelap");
+assert.doesNotMatch(portal, /color:\s*var\(--portal-accent\)/i, "portal tidak boleh memakai token aksen yang tidak terdefinisi");
+
+
+
 
 assert.match(docs, /--docs-cyan:\s*#0e7490/i);
 assert.match(docs, /\.reseller-docs-page\s+\.docs-endpoint-url[\s\S]*?color:\s*var\(--docs-ink\)/i);

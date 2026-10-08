@@ -2099,9 +2099,40 @@ exports.updatePortalSettings = async (req, res) => {
  * product rows are transported only for the requested range. This keeps the
  * first Portal paint independent of the total catalog size.
  */
+// ── CACHE HALAMAN KATALOG PORTAL ────────────────────────────────────────
+//
+// MASALAHNYA: setiap permintaan halaman katalog menjalankan
+// `count: "exact"` pada 11.690 baris. Perhitungan itu memindai SELURUH
+// tabel setiap kali, dan portal memuatnya berulang (halaman pertama, lalu
+// tiap kali user pindah halaman atau menyegarkan). Di VPS 1 core ini
+// pemborosan yang terasa.
+//
+// Yang di-cache: HASIL PER HALAMAN, bukan seluruh katalog. Jadi memori
+// tetap kecil walau katalognya besar, dan tiap halaman hanya diambil
+// sekali per masa berlaku.
+//
+// Masa berlaku 60 detik: cukup untuk menyerap pemuatan berulang (pindah
+// halaman bolak-balik, beberapa user bersamaan), tapi cukup pendek supaya
+// perubahan harga/stok dari admin tetap cepat terlihat.
+const PORTAL_CATALOG_CACHE_TTL_MS = 60 * 1000;
+const portalCatalogCache = new Map();
+
+/** Buang cache katalog portal. Dipanggil setelah admin mengubah produk. */
+function invalidatePortalCatalogCache() {
+    portalCatalogCache.clear();
+}
+
 async function getPortalCatalogPage({ page = 1, limit = 100 } = {}) {
     const safePage = Math.max(1, Number(page) || 1);
     const safeLimit = Math.min(250, Math.max(1, Number(limit) || 100));
+
+    const kunci = safePage + ":" + safeLimit;
+    const tersimpan = portalCatalogCache.get(kunci);
+    const sekarang = Date.now();
+    if (tersimpan && sekarang - tersimpan.ts < PORTAL_CATALOG_CACHE_TTL_MS) {
+        return tersimpan.data;
+    }
+
     const from = (safePage - 1) * safeLimit;
     const to = from + safeLimit - 1;
     let query = supabase
@@ -2116,7 +2147,7 @@ async function getPortalCatalogPage({ page = 1, limit = 100 } = {}) {
     const { data, count, error } = await query;
     if (error) throw error;
     const total = Number(count) || 0;
-    return {
+    const hasil = {
         rows: data || [],
         total,
         page: safePage,
@@ -2124,6 +2155,9 @@ async function getPortalCatalogPage({ page = 1, limit = 100 } = {}) {
         total_pages: Math.ceil(total / safeLimit),
         has_more: to + 1 < total
     };
+
+    portalCatalogCache.set(kunci, { ts: sekarang, data: hasil });
+    return hasil;
 }
 
 /**

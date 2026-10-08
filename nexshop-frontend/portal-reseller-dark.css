@@ -6782,3 +6782,37 @@ body.public-login-page input:-webkit-autofill {
         gap: 14px !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   84. PANEL AWAL VERIFIKASI KTP TIDAK PUNYA GAYA GELAP
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: `.ktp-cam-wrap` (panel kamera) dan `.ktp-preview-wrap` (panel
+   pratinjau) sudah ditata untuk tema gelap, TAPI `#ktpIdlePanel` -- panel
+   yang user LIHAT PERTAMA KALI sebelum menekan "Mulai Kamera" -- tidak
+   punya aturan sama sekali.
+
+   Jadi user melihat panel pertama tanpa latar/border tema, lalu panel
+   berikutnya bergaya gelap: tampak seperti dua komponen berbeda dari dua
+   aplikasi berbeda. Padahal ini satu alur verifikasi.
+
+   Ditata dengan token yang sama seperti panel KTP lain supaya seluruh alur
+   terlihat konsisten. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #ktpIdlePanel {
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-md) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink) !important;
+    padding: 14px !important;
+}
+
+/* Keterangan di dalam panel (termasuk panel wajah) -- pastikan terbaca di
+   tema gelap; gaya dasarnya memakai token tema terang (--pr-muted). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #ktpIdlePanel .face-note,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .face-panel .face-note,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .ktp-cam-wrap .face-note {
+    color: var(--dk-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.55 !important;
+}

@@ -36,7 +36,10 @@ function testAdminNavigationMatchesDataOwnership() {
     assert.match(dashboard, /data-nav-group="orders"[\s\S]*data-view="topup"[^>]*>[\s\S]*Produk Topup/);
     assert.match(dashboard, /data-nav-group="catalog-sales"[\s\S]*data-view="products"[^>]*>[\s\S]*Produk Toko/);
     assert.doesNotMatch(dashboard, /data-view="products"[^>]*>[\s\S]*Produk Game\s*\/\s*Gamepass/);
-    assert.match(dashboard, /<h2>Orders Produk Topup<\/h2>/);
+    // Judul berubah dari "Orders Produk Topup" menjadi "Katalog Topup"
+    // (penamaan lebih jelas: ini katalog, bukan daftar pesanan).
+    // Yang diuji: ADA judul <h2> untuk bagian katalog topup.
+    assert.match(dashboard, /<h2[^>]*>[^<]*Katalog Topup[^<]*<\/h2>/);
 }
 
 function testCategoryIsCarriedAcrossCatalogAndAdminOrderFeed() {
