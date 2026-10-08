@@ -1,0 +1,129 @@
+BACKUP BERITA NEXSHOP
+waktu       : 2026-10-08T19:25:33.453Z
+jumlah      : 110
+gambar unik : 110
+
+KATEGORI:
+    41x  Esports
+    21x  Teknologi
+    15x  PC
+    12x  Gaming
+     9x  MPL Indonesia
+     4x  Mobile Legends
+     3x  Xbox
+     2x  Mobile
+     1x  Asian Games
+     1x  Update Game
+     1x  PlayStation
+
+JUDUL (110):
+    1. Nasib buruk RRQ harus menelan pil pahit setelah kalah 2-0 pada laga pembuka MPL ID S18
+    2. RRQ IS BACK? IS RILL?! Menang atas Dewa, Tapi Masih Belepotan!
+    3. Jadwal Lengkap MPL ID Season 18, dari Week 1 sampai Week 9
+    4. Bukan Jakarta Lagi! Playoff MPL ID S18 Resmi Menuju Surabaya, Ada Apa?
+    5. Bukan Cuma Trofi! Prize Pool MPL ID S18 Capai Rp4,86 Miliar, Juara Bawa Pulang Rp1,28 Miliar
+    6. Unggul 10 Ribu Gold tetapi Tumbang, ONIC Takluk 1–2 dari TLID di MPL ID S18
+    7. Ada Apa dengan ONIC? Sang Raja Langit Tumbang 0-2 dari NAVI di MPL ID S18
+    8. Klasemen MPL ID S18 Terbaru Usai Week 3: TLID Tempel BTR, NAVI Naik ke Tiga Besar
+    9. RRQ Bikin Geek Fam Makin Terpuruk! Sapu Bersih 2-0 di MPL ID S18
+   10. SayBot Resmi Diluncurkan, Satukan WhatsApp, Telegram, Email, Messenger, dan Website Chat dalam Satu Workspace
+   11. Asian Games 2026 Resmi Dibuka di Nagoya, Esports Ikut Meramaikan 16 Hari Kompetisi
+   12. Panduan Esports Asian Games 2026: 11 Nomor, 13 Game, dan Jadwal Pertandingan
+   13. Undian MLBB Asian Games 2026: Indonesia Satu Grup dengan Malaysia dan Arab Saudi
+   14. Rekap MPL ID S18 Week 5: TLID Kokoh, Alter Ego Mengganas, Dua Laga Dewa Ditunda
+   15. Jalan Menuju M8 Dimulai, Liga MLBB Turkiye Season 8 Resmi Bergulir
+   16. MLBB Rayakan Ulang Tahun ke-10 lewat ALL IN, Ada Skin dan Event Gratis
+   17. 20 Tim Berebut Gelar Rocket League World Championship 2026 dan Hadiah US$1,2 Juta
+   18. Tokyo Game Show 2026 Batalkan Hari Terakhir akibat Topan, Acara 20 September Tetap Jalan
+   19. Update 007 First Light Hadirkan Path Tracing dan DLSS Ray Reconstruction
+   20. Apple Perkenalkan iPhone Duo, Chip A20 Pro dan Pendingin Vapor Chamber Bidik Gamer
+   21. Alter Ego Calon Juara MPL ID S18? Modal Mereka Ternyata Selengkap Ini
+   22. RRQ Diam-Diam Punya Harapan Baru? Ini Sosok Excellent99 yang Jadi Sorotan
+   23. Wonderkid Baru MPL? NaVi Joshua Bikin Banyak Orang Mulai Percaya
+   24. Derby STM MPL Makin Liar: BTR dan Alter Ego Datang Pakai Seragam Sekolah
+   25. EVOS Belum Aman! Tiga Masalah Ini Bisa Jadi Bom Waktu di MPL ID S18
+   26. NaVi Ternyata Bukan Kejutan Semata: Tiga Kunci Ini Bikin ONIC Tak Berkutik
+   27. Build Miya Tanpa Trinity? Racikan NaVi Zeon Ini Bikin Publik Salah Fokus
+   28. Lima Hero Ini Diam-Diam Menguasai MPL ID S18, Ada yang Benar-Benar Rusak?
+   29. Banyak Tim Mengincar, Kenapa Muezza Justru Pilih EVOS? Jawabannya Bukan Cuma Nama Besar
+   30. Demonkite Akhirnya Buka Alasan Gabung RRQ: Adaptasinya di Indonesia Tak Semudah Dugaan
+   31. Xbox Bawa 17 Kejutan ke Tokyo: Satu Pengumuman Ini Paling Bikin Heboh
+   32. Kojima Simpan Kejutan Terakhir: Bill Skarsgård Jadi Wajah Utama PHYSINT
+   33. Minecraft Dungeons II Tinggal Hitungan Hari, Fitur Barunya Lebih Besar dari Dugaan
+   34. Game Pass September Mendadak Gila: Minecraft Dungeons II sampai Gears E-Day Masuk
+   35. DLSS 5 Akhirnya Turun ke Lapangan, Wajah Pemain NBA 2K27 Jadi Terlalu Nyata?
+   36. Tak Perlu Download? GeForce NOW Tambah 28 Game, NBA 2K27 Jadi Bintang Utama
+   37. Headset PS5 Baru Pakai AI, Suara Berisik di Belakang Bisa “Menghilang”
+   38. Fire Emblem Baru Resmi Rilis, Satu Mekanik Ini Bisa Menghukum Pemain Nekat
+   39. Diablo IV Akhirnya Masuk Switch 2, Isinya Langsung Paket Dua Ekspansi
+   40. Nintendo Direct Meledak: Metroid Baru, Persona 6, dan Final Fantasy VII Penutup Trilogi
+   41. ONIC Tumbang 0-2 dari Geek Fam, Alarm Keras Berbunyi di MPL ID S18
+   42. EVOS Menyapu Dewa United 2-0, Macan Putih Mulai Menemukan Taringnya
+   43. Dewa United Bikin RRQ Terdiam, Comeback 2-1 yang Mengubah Suasana Pekan Ini
+   44. NAVI Menang Telak 2-0 atas Geek Fam, Hasil yang Tak Banyak Diprediksi
+   45. Bigetron vs Team Liquid ID: Duel Panas yang Bisa Mengguncang Papan Atas MPL ID
+   46. RRQ vs Alter Ego Bukan Laga Biasa, Satu Kesalahan Bisa Jadi Pembeda
+   47. Alter Ego vs Dewa United: Ujian Konsistensi Setelah Kejutan Besar
+   48. Geek Fam vs Bigetron: Siapa yang Bangkit Lebih Cepat di MPL ID S18?
+   49. EVOS vs Team Liquid ID Jadi Big Match Penutup, Mental Juara Dipertaruhkan
+   50. MPL ID S18 Masuk Fase Genting, Ini Tim yang Tak Boleh Lagi Buang Poin
+   51. Android Drop September Bawa Fitur yang Diam-Diam Sangat Berguna
+   52. AI Google Mulai Menyentuh Sains dan Layanan Publik, Bukan Cuma Chatbot
+   53. Microsoft Bongkar Pelajaran dari Transformasi AI Internalnya
+   54. AI Masuk Kelas, Microsoft Pasang Lima Prinsip yang Tak Boleh Dilanggar
+   55. Microsoft Ubah Cara Mengawasi AI, Laporan 2026 Ungkap Tantangan Baru
+   56. Tangan Bionik Ini Belajar dari Penggunanya Berkat AI
+   57. Meta One Resmi Dikenalkan, Semua Fitur AI Dikumpulkan dalam Satu Langganan
+   58. Meta Punya Agen AI Baru Bernama Muse, Bedanya Bukan Sekadar Bisa Menjawab
+   59. iPhone 18 dan AirPods 5 Mulai Masuk Toko, Antrean Global Kembali Terlihat
+   60. Apple Tambah Pelindung Anak, Konten Sensitif Bisa Diblokir Lebih Awal
+   61. Siri AI Akhirnya Naik Kelas, Kini Mengerti Layar dan Konteks Pribadi
+   62. Pembaruan Besar Apple Resmi Tersedia, Bukan Cuma Ganti Tampilan
+   63. iPhone 18 Pro Resmi, Apple Menekan Kencang di Kamera dan Performa
+   64. AirPods 5 Hadir dengan ANC Open-Ear, Teknologi yang Dulu Terasa Mustahil
+   65. Apple Watch Terbaru Bukan Cuma Aksesori iPhone, Fokus Kesehatan Makin Serius
+   66. Predator Atlas 7 Muncul, Handheld Windows 7 Inci yang Serius Mengincar Gamer
+   67. Project DualPlay Mini Bisa Jadi Laptop dan Handheld, Konsepnya Nekat tapi Menarik
+   68. Monitor Predator 1000Hz Bukan Salah Ketik, Ini Sasaran Sebenarnya
+   69. Acer Pamer Monitor 5K 330Hz, Resolusi dan Kecepatan Akhirnya Bertemu
+   70. PC Mungil Acer Ini Diklaim Tembus 1 Petaflop untuk AI Lokal
+   71. Laptop 3D Tanpa Kacamata Kembali, Acer Taruh Ryzen AI Max+ di Dalamnya
+   72. Veriton RI110: Mini Workstation AI yang Tak Butuh Meja Besar
+   73. Swift Blade 14 Cuma 799 Gram, Laptop Ini Hampir Seringan Tablet
+   74. ROG Rayakan 20 Tahun dengan Deretan Perangkat yang Serba Ekstrem
+   75. ROG G1000 Edition20 Bisa Sedot Daya 1000W, Desktop Monster Resmi Hadir
+   76. ASUS Borong 10 Penghargaan Hardware Eropa, Ini Produk yang Jadi Sorotan
+   77. Project Zenith Ingin Membuat Windows Siap Ngoding Sejak Menit Pertama
+   78. IFA 2026 Jadi Panggung PC Windows Paling Beragam Tahun Ini
+   79. RTX Spark Membuka Babak Baru PC Windows untuk AI Lokal
+   80. Xbox App Kini Tersedia di PC Windows 11 Arm, Hambatan Gaming Mulai Runtuh
+   81. Metroid Ravenous Muncul di Nintendo Direct, Samus Kembali dalam Ancaman Baru
+   82. Mario Kart World Dapat Update Gratis, Lintasan SNES Ikut Masuk
+   83. Zelda Genap 40 Tahun, Nintendo Siapkan Perayaan Besar untuk Penggemar
+   84. Fire Emblem Heroes Kedatangan Karakter Baru Menjelang Fortunes Weave
+   85. Diskon Tokyo Game Show PlayStation Dimulai, Jangan Belanja Sebelum Cek Daftarnya
+   86. Crazy Taxi World Tour Resmi Ngebut Lagi, Kota Baru Jadi Arena Kekacauan
+   87. Faraday Blues Curi Perhatian di TGS, Dunia Misteriusnya Bikin Penasaran
+   88. Shape of Dreams Mendadak Dirilis, Kejutan Xbox Ini Langsung Bisa Dimainkan
+   89. Esports Asian Games 2026 Segera Dimulai, Indonesia Punya Panggung Besar di Jepang
+   90. Pokémon TCG Pocket Bahasa Indonesia Jadi Langkah Besar untuk Trainer Lokal
+   91. EVOS Kalahkan Team Liquid ID 2-1 pada Pekan Keenam MPL ID S18
+   92. Dewa United Menang 2-0 atas Alter Ego di MPL ID S18
+   93. ONIC Balas Kekalahan dari Bigetron dengan Kemenangan 2-0
+   94. RRQ Kalah dari Alter Ego; Favian Tercatat pada Laga Dewa
+   95. Team Liquid ID Kembali Sapu Bigetron 2-0 di MPL ID S18
+   96. Playoff MPL PH S18 Dijadwalkan di PhilSports Arena 21–25 Oktober
+   97. Falcons PH Menang 2-1 atas ONIC PH, Owgwen Jadi MVP Seri
+   98. Falcons PH Sapu Aurora 2-0, Pimpin Klasemen Usai Pekan Keenam
+   99. Aurora PH Amankan Playoff lewat Kemenangan 2-0 atas AP.Bren
+  100. TNC Sapu Twisted Minds 2-0, Masih Bersaing untuk Playoff
+  101. AP.Bren Kalahkan Twisted Minds 2-0 di Pekan Keenam MPL PH
+  102. Aurevia Sapu Rune Eaters 2-0, Tambah Tiga Poin di MCC S8
+  103. Yandex Sapu Omnix 2-0 pada Hari ke-11 MCC Season 8
+  104. RAKUZAN Balikkan Defisit Besar, Menang 2-1 atas Level UP
+  105. Smart Omega Sapu TNC 2-0, Catat Kemenangan Kelima di MPL PH S18
+  106. Aurevia Team Amankan Playoff MCC S8, Tiga Tempat Masih Diperebutkan
+  107. Aurevia Uji Aulus di Dua Lane Berbeda saat Hadapi OMNIX di MCC S8
+  108. Solitude Jelaskan Peran Coach Lil dalam Persiapan RAKUZAN di MCC S8
+  109. Pelatih Sibol Akui Minim Latihan Lintas Region Jelang Debut MLBB Asian Games
+  110. Aurevia Team Rekrut Skuad Perempuan MLBB, Eks Aurora Avalanche
