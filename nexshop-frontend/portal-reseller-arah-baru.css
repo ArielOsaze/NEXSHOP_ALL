@@ -594,3 +594,178 @@ html:has(.rs-portal-page) {
     color: var(--nx-ink-3) !important;
     opacity: 1 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   H. AURORA KEDUA -- LIMA RADIAL-GRADIENT CYAN YANG TERSISA
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: setelah `.pr-aurora` dimatikan, masih ada GLOW CYAN di belakang
+   kolom kiri halaman akses. Ternyata ada aurora KEDUA yang belum tersentuh:
+
+       .tv-auth-intro::before  -> 3 radial-gradient cyan (rgba(34,211,238),
+                                  rgba(56,189,248), rgba(14,116,144))
+                                  + animasi ax-aurora-drift 26s
+       .tv-auth-intro::after   -> 2 radial-gradient cyan
+                                  + animasi ax-aurora-drift-2 34s
+
+   Jadi halaman ini punya DUA sistem aurora yang ditulis di dua berkas
+   berbeda: `.pr-aurora` (elemen) dan `.tv-auth-intro::before/::after`
+   (pseudo-element). Mematikan yang satu tidak mematikan yang lain -- itulah
+   kenapa glow-nya masih terlihat.
+
+   KENAPA HARUS DIMATIKAN, bukan diganti warna:
+     - Dua animasi 26s + 34s yang berjalan terus-menerus membakar CPU tanpa
+       menghasilkan informasi apa pun. VPS ini 1 core.
+     - Aurora blob adalah salah satu pola AI-slop yang paling dikenali
+       (dari daftar anti-patterns: "Aurora-blob background ... audiences
+       pattern-match this in milliseconds: AI template").
+     - Latar hangat yang rata lebih menonjolkan ISI (harga, saldo, angka)
+       daripada DEKORASI.
+
+   `content: none` + `display: none` + `animation: none` dipakai bersama:
+   `display: none` saja tidak selalu mematikan pseudo-element yang punya
+   `content`, dan `animation: none` memastikan tidak ada keyframes yang
+   tetap dihitung peramban. */
+
+.rs-portal-page .tv-auth-intro::before,
+.rs-portal-page .tv-auth-intro::after,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::before,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    animation: none !important;
+    filter: none !important;
+}
+
+/* Matikan juga keyframes-nya di tingkat animasi, sebagai jaring pengaman
+   kalau ada elemen lain yang memakainya. */
+.rs-portal-page *,
+.rs-portal-page *::before,
+.rs-portal-page *::after {
+    animation-name: none;
+}
+
+/* ...lalu HIDUPKAN kembali animasi yang memang Fungsional (bukan dekoratif).
+   Tanpa ini, spinner pemuatan dan transisi status ikut mati. */
+.rs-portal-page .pr-spin,
+.rs-portal-page .pr-spin *,
+.rs-portal-page .spinner,
+.rs-portal-page .spinner *,
+.rs-portal-page [class*="loading"] svg,
+.rs-portal-page [class*="Loading"] svg,
+.rs-portal-page [aria-busy="true"] svg,
+.rs-portal-page .tv-loading svg,
+.rs-portal-page svg[class*="spin"],
+.rs-portal-page .pr-toast,
+.rs-portal-page .pr-toast *,
+.rs-portal-page [role="progressbar"] > *,
+.rs-portal-page .tv-progress-bar > * {
+    animation-name: revert !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   I. IKON: SATU BAHASA VISUAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: 4 nilai stroke-width berbeda di halaman yang sama (1.4 / 1.5 /
+   1.6 / 1.7). Ikon adalah tipografi -- kalau ketebalannya berbeda-beda,
+   halaman terbaca tidak selesai, walau setiap ikonnya bagus sendiri-sendiri.
+
+   Diseragamkan ke 1.6: cukup tebal untuk terbaca di layar biasa, cukup
+   tipis untuk terlihat presisi. Ukuran 18px dipilih supaya sejajar dengan
+   tinggi huruf teks 14px. */
+
+.rs-portal-page svg:not([class*="spin"]),
+.rs-portal-page .tv-auth-intro svg,
+.rs-portal-page .tv-auth-card svg,
+.rs-portal-page .tv-sidebar svg,
+.rs-portal-page .tv-portal-topbar svg {
+    stroke-width: 1.6 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+/* Ukuran ikon dalam teks/aliran. */
+.rs-portal-page p svg,
+.rs-portal-page li svg,
+.rs-portal-page .tv-auth-trust-list svg {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+}
+
+/* Ikon di dalam tombol: sedikit lebih kecil supaya tidak mendominasi label. */
+.rs-portal-page button svg,
+.rs-portal-page .tv-auth-primary svg,
+.rs-portal-page .tv-btn-deposit-action svg {
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   J. AKSEN DIPAKAI HEMAT
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR sebelum perbaikan: 40 pemakaian `--dk-accent` di satu berkas saja.
+   Kalau semua disorot, tidak ada yang tersorot -- aksen kehilangan maknanya
+   sebagai penunjuk "ini yang penting".
+
+   Aturan yang dipakai sekarang: aksen HANYA untuk
+     1. tindakan utama (satu per layar)
+     2. keadaan aktif yang harus terlihat (tab terpilih, langkah terpilih)
+     3. satu angka penting (saldo)
+
+   Ikon dekoratif, garis pemisah, dan label TIDAK memakai aksen. */
+
+/* Ikon di daftar fitur: netral, bukan aksen. */
+.rs-portal-page .tv-auth-trust-list svg,
+.rs-portal-page .tv-auth-trust-icon svg {
+    stroke: var(--nx-ink-3) !important;
+}
+
+/* Judul butir fitur: tinta biasa, bukan aksen. */
+.rs-portal-page .tv-auth-trust-text strong {
+    color: var(--nx-ink) !important;
+}
+
+.rs-portal-page .tv-auth-trust-text span {
+    color: var(--nx-ink-3) !important;
+}
+
+/* Garis pemisah: garis biasa, bukan garis aksen. */
+.rs-portal-page hr,
+.rs-portal-page .tv-divider,
+.rs-portal-page .tv-auth-divider {
+    border-color: var(--nx-line) !important;
+    background: var(--nx-line) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   K. KARTU INFO: GARIS KIRI, BUKAN KOTAK PENUH BERWARNA
+   ══════════════════════════════════════════════════════════════════════════
+
+   Kotak info ("Akun portal terpisah...") sebelumnya berupa bidang berwarna
+   penuh. Di antara kartu form, kotak seperti itu menambah satu lagi bidang
+   yang harus dibaca mata -- padahal isinya cuma satu kalimat.
+
+   Diganti: garis kiri 2px + latar permukaan. Tetap jelas ini catatan,
+   tanpa menambah bidang warna. */
+
+.rs-portal-page .tv-auth-notice,
+.rs-portal-page .tv-auth-info,
+.rs-portal-page #sectionAuth .tv-pending-banner {
+    background-color: var(--nx-surface) !important;
+    border: 0 !important;
+    border-left: 2px solid var(--nx-accent) !important;
+    border-radius: 0 var(--nx-r-sm) var(--nx-r-sm) 0 !important;
+    color: var(--nx-ink-2) !important;
+    padding: 10px 14px !important;
+}
+
+.rs-portal-page .tv-auth-notice strong,
+.rs-portal-page .tv-auth-info strong,
+.rs-portal-page #sectionAuth .tv-pending-banner strong {
+    color: var(--nx-ink) !important;
+}
