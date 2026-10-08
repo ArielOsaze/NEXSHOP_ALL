@@ -68,7 +68,27 @@ function fixtureFor(url, method, role) {
     if (pathname === "/wa-marketing/contacts") return { status: 200, body: { contacts: [] } };
     if (pathname === "/topup/admin/balance") return { status: 200, body: { data: { saldo: 750000 } } };
     if (pathname === "/topup/admin/sync-status") return { status: 200, body: { running: false, last_sync_at: "2026-09-27T07:00:00.000Z" } };
-    if (pathname === "/topup/admin/catalog-summary") return { status: 200, body: { total: 2, active: 2, inactive: 0, categories: [] } };
+    // Bentuk balasan HARUS sama dengan yang dibaca catalogSync.js baris
+    // 164-177: data.current.{total,active,inactive,foreign} dan
+    // data.sync.{completed_at,products_found,products_added,products_updated,products_skipped_foreign}.
+    //
+    // Angkanya sengaja BESAR seperti data nyata pemilik toko (5.675 produk,
+    // 11.583 ditarik, 10.973 update). Angka kecil menyembunyikan masalah tata
+    // letak: kalau isinya cuma "2", panel tidak akan pernah meluber.
+    if (pathname === "/topup/admin/catalog-summary") return {
+        status: 200,
+        body: {
+            current: { total: 5675, active: 2499, inactive: 1647, foreign: 1529 },
+            sync: {
+                completed_at: "2026-10-09T01:12:05.000Z",
+                products_found: 11583,
+                products_added: 0,
+                products_updated: 10973,
+                products_skipped_foreign: 1529
+            },
+            categories: {}
+        }
+    };
     if (pathname === "/topup/admin/products") return { status: 200, body: { products: [], total: 0, page: 1, totalPages: 1 } };
     if (pathname === "/topup/admin/category-map") return { status: 200, body: [] };
     if (pathname === "/topup/admin/orders") return { status: 200, body: [] };
