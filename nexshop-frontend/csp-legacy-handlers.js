@@ -368,34 +368,6 @@ openCmdKModal()
 "h9e4fe246a7997c": function(event) {
 editorialDebouncedLoad()
 },
-/* ── 4 handler yang HILANG dari daftar statis ────────────────────────────
-   Empat tombol di dashboard admin memakai `data-csp-onclick="namaFungsi()"`
-   (KODE MENTAH, bukan hash) padahal fungsinya ADA di dashboard.js:
-     - reseedKnowledgeBase()    -> Auto-Generate Knowledge
-     - generateProductFaqs()    -> Auto-Generate FAQ
-     - loadTestOrders()         -> Muat ulang (panel test order)
-     - verifyTestOrderAudit()   -> Verifikasi jejak audit
-   Dispatcher memanggil `globalThis.namaFungsi`, TAPI dashboard.js dimuat
-   sebagai modul/urutan yang membuat fungsi itu TIDAK selalu ada di
-   `globalThis` saat tombol diklik. Hasilnya tombol tidak bereaksi apa pun
-   -- tanpa pesan, tanpa error di UI. Itu "opsi lanjutnya gada".
-   Didaftarkan di sini supaya jalurnya pasti. */
-"reseedKnowledgeBase()": function(event) {
-  if (typeof reseedKnowledgeBase === "function") return reseedKnowledgeBase();
-  if (typeof globalThis.reseedKnowledgeBase === "function") return globalThis.reseedKnowledgeBase();
-},
-"generateProductFaqs()": function(event) {
-  if (typeof generateProductFaqs === "function") return generateProductFaqs();
-  if (typeof globalThis.generateProductFaqs === "function") return globalThis.generateProductFaqs();
-},
-"loadTestOrders()": function(event) {
-  if (typeof loadTestOrders === "function") return loadTestOrders();
-  if (typeof globalThis.loadTestOrders === "function") return globalThis.loadTestOrders();
-},
-"verifyTestOrderAudit()": function(event) {
-  if (typeof verifyTestOrderAudit === "function") return verifyTestOrderAudit();
-  if (typeof globalThis.verifyTestOrderAudit === "function") return globalThis.verifyTestOrderAudit();
-},
 "ha152c5410ba9df": function(event) {
 copySelectedSecret()
 },
