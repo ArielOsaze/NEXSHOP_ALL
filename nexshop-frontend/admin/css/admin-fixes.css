@@ -78,3 +78,52 @@
 .login-card [hidden] {
     display: none !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TOMBOL AKSI CEPAT TERPOTONG DI LAYAR SEMPIT (375px)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR oleh regtest/admin-redesign-browser.js di 375px:
+     "Tambah Produk"       fits=false  (scrollWidth > clientWidth)
+     "Topup TokoVoucher"   fits=false
+     "Buat Kode Promo"     fits=false
+
+   Artinya teks tombol TERPOTONG. Penyebabnya: `.dashboard-quick-actions`
+   memakai `display:flex; flex-wrap:wrap`, dan tombol `.btn` di dalamnya
+   TIDAK boleh menyusut (`min-width: auto` bawaan flex) sehingga teksnya
+   meluber keluar kotak tombol alih-alih membungkus atau mengecil.
+
+   Perbaikan: izinkan tombol menyusut & teksnya membungkus dengan rapi.
+   `min-width: 0` adalah kuncinya -- tanpa itu, item flex tidak pernah
+   boleh lebih kecil dari kontennya. */
+
+.dashboard-quick-actions .btn {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.25;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Ikon tidak boleh ikut menyusut sampai gepeng */
+.dashboard-quick-actions .btn i,
+.dashboard-quick-actions .btn svg {
+    flex: 0 0 auto;
+}
+
+/* Di layar sempit: tombol mengisi lebar supaya teks punya ruang penuh
+   dan tidak ada yang terpotong. */
+@media (max-width: 575.98px) {
+    .dashboard-quick-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard-quick-actions .btn {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
