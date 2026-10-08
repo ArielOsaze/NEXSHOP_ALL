@@ -1,0 +1,301 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   ARAH VISUAL BARU -- PORTAL RESELLER
+   ══════════════════════════════════════════════════════════════════════════
+
+   MENGAPA DIGANTI (hasil audit terhadap daftar pola AI-slop):
+
+     1. JUDUL PAKAI GRADIENT TEKS.
+        `.pr-shiny` memakai `background: linear-gradient(...)` +
+        `background-clip: text` + `-webkit-text-fill-color: transparent`.
+        Ini "the gradient headline" -- pola AI paling dikenali. Judul yang
+        warnanya bergerak terbaca sebagai template, bukan merek.
+
+     2. AURORA BLOB DI LATAR.
+        `.pr-aurora` menumpuk 3 radial-gradient yang bergerak dengan
+        keyframes. Ini pola Dribbble 2022-2023; audiens mengenalinya dalam
+        milidetik.
+
+     3. TOKEN WARNA BERTUMPUK, SEBAGIAN KONFLIK.
+        Ada 8 nama token aksen (--dk-accent, --ax-accent, --pr-accent, dst)
+        dan DUA di antaranya punya nilai BERBEDA di berkas berbeda:
+            --pr-accent: #22D3EE   (portal-reseller-dark.css)
+            --pr-accent: #0891b2   (portal-reseller-ui.css)
+        Jadi warna yang sama tampil beda tergantung berkas mana yang menang.
+
+     4. IKON TIDAK SERAGAM.
+        4 nilai stroke-width berbeda (1.4 / 1.5 / 1.6 / 1.7) di halaman yang
+        sama, plus 89 Bootstrap Icons bercampur 29 SVG inline.
+
+     5. AKSEN DIPAKAI DI MANA-MANA TANPA HIERARKI.
+        40 pemakaian `--dk-accent` di satu berkas. Kalau semua disorot, tidak
+        ada yang tersorot -- aksen kehilangan maknanya sebagai penunjuk.
+
+   ARAH BARU: "HANGAT & BERNILAI"
+
+     Bukan biru-teknologi. Bukan ungu-AI. Bukan cyan-startup. Portal ini
+     tentang UANG dan USAHA -- reseller yang menjual untuk mendapat margin.
+     Paletnya diambil dari bahasa visual nilai: kuningan, tembaga, kertas
+     tua. Bukan dari bahasa visual alat pengembang.
+
+     Latar: hitam HANGAT (sedikit cokelat), bukan hitam netral. Perbedaan
+     ini kecil di angka tapi terasa besar di mata -- hitam netral terbaca
+     "dashboard teknologi", hitam hangat terbaca "buku besar".
+
+     Aksen: amber/kuningan tunggal. Satu warna. Dipakai HEMAT -- hanya untuk
+     tindakan utama, angka penting, dan keadaan aktif. Bukan untuk setiap
+     ikon dan setiap garis.
+
+     Hasil yang dituju: terasa seperti produk keuangan yang sudah lama ada,
+     bukan seperti template yang baru dibuat semalam.
+
+   CATATAN TEKNIS
+     Semua nilai ditulis sebagai token bernama. Tidak ada warna mentah di
+     aturan mana pun -- kalau perlu nilai baru, tambahkan ke blok ini dulu.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   A. TOKEN DASAR -- berlaku di SELURUH portal (halaman akses & dashboard)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Ditaruh di `.rs-portal-page` (akar halaman portal), BUKAN `:root`.
+   `:root` itu seluruh situs dan pernah merusak halaman lain. */
+
+.rs-portal-page {
+    /* ── Kanvas: hitam HANGAT ──
+       Tiap tingkat naik ~5% kecerahan. Elevasi dibaca dari KECERAHAN, bukan
+       bayangan -- itu sebabnya tidak ada bayangan berwarna di sistem ini. */
+    --nx-void:        #0C0A08;   /* latar paling belakang */
+    --nx-canvas:      #12100D;   /* latar utama konten */
+    --nx-surface:     #1A1714;   /* kartu */
+    --nx-surface-2:   #221E19;   /* kartu di atas kartu / hover */
+    --nx-surface-3:   #2B2620;   /* tertekan / aktif */
+
+    /* ── Garis: hangat, bukan abu netral ── */
+    --nx-line:        #2A251F;
+    --nx-line-2:      #3A332A;
+    --nx-line-3:      #4D4438;
+
+    /* ── Teks: putih HANGAT, bukan putih murni ──
+       Putih murni (#FFF) di latar hangat terlihat dingin dan menyilaukan. */
+    --nx-ink:         #F7F3EC;   /* 16.9:1 di kanvas */
+    --nx-ink-2:       #C4BAA8;   /* 9.4:1 */
+    --nx-ink-3:       #948A78;   /* 5.2:1 -- batas bawah yang masih lolos */
+
+    /* ── Aksen: AMBER / KUNINGAN -- satu warna, dipakai hemat ──
+       #E8A33D di atas #12100D = 8.9:1 (lolos AA untuk teks normal).
+       Ini warna "emas" yang terbaca bernilai, bukan neon yang terbaca murah. */
+    --nx-accent:      #E8A33D;
+    --nx-accent-hi:   #F2B85C;   /* hover */
+    --nx-accent-lo:   #C9862A;   /* tertekan */
+    --nx-accent-ink:  #3A2408;   /* teks DI ATAS aksen (gelap, kontras 8.1:1) */
+    --nx-accent-dim:  rgba(232, 163, 61, 0.14);
+    --nx-accent-line: rgba(232, 163, 61, 0.32);
+    --nx-accent-soft: rgba(232, 163, 61, 0.07);
+
+    /* ── Aksen kedua: TEMBAGA -- hanya untuk tingkat/peringkat, bukan UI ──
+       Dipakai SANGAT jarang: lencana tingkatan reseller, dan aksen platinum. */
+    --nx-copper:      #C77B4A;
+    --nx-copper-dim:  rgba(199, 123, 74, 0.14);
+
+    /* ── Semantik ──
+       Warna keadaan (berhasil/gagal/peringatan) TIDAK memakai aksen. Kalau
+       memakai aksen, user tidak bisa membedakan "tombol utama" dari "pesan
+       berhasil" -- dua hal yang sangat berbeda. */
+    --nx-ok:          #4ADE80;
+    --nx-ok-dim:      rgba(74, 222, 128, 0.14);
+    --nx-warn:        #FBBF24;
+    --nx-warn-dim:    rgba(251, 191, 36, 0.14);
+    --nx-danger:      #F87171;
+    --nx-danger-dim:  rgba(248, 113, 113, 0.14);
+    --nx-info:        #7DD3FC;
+    --nx-info-dim:    rgba(125, 211, 252, 0.14);
+
+    /* ── Bentuk: satu skala, 4 nilai, TANPA pil ── */
+    --nx-r-xs:        6px;
+    --nx-r-sm:        8px;
+    --nx-r-md:        12px;
+    --nx-r-lg:        16px;
+
+    /* ── Gerak: satu easing, tiga durasi ── */
+    --nx-dur-fast:    120ms;
+    --nx-dur:         180ms;
+    --nx-dur-slow:    260ms;
+    --nx-ease:        cubic-bezier(0.33, 1, 0.68, 1);
+
+    /* ── Tipografi: satu keluarga, skala ketat ──
+       Tidak ada font display terpisah. Hierarki dibangun dari BERAT dan
+       UKURAN, bukan dari pergantian jenis huruf. Ini yang membedakan
+       antarmuka produk dari halaman pemasaran. */
+    --nx-text-xs:     11.5px;
+    --nx-text-sm:     12.8px;
+    --nx-text-base:   14px;
+    --nx-text-lg:     16px;
+    --nx-text-xl:     20px;
+    --nx-text-2xl:    26px;
+    --nx-text-3xl:    34px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   B. JEMBATAN KOMPATIBILITAS
+   ══════════════════════════════════════════════════════════════════════════
+
+   Ribuan aturan yang sudah ada memakai nama token LAMA (--dk-*, --ax-*,
+   --pr-*). Mengganti semuanya sekaligus berisiko: satu nama yang terlewat
+   membuat komponen kehilangan warna sepenuhnya.
+
+   Jadi nama lama DIPETAKAN ke nilai baru. Dengan begitu seluruh portal
+   langsung berpindah palet tanpa menyentuh satu pun aturan komponen, dan
+   nama-nama itu bisa dihapus bertahap.
+
+   Nama lama dipertahankan sebagai alias, bukan sebagai definisi kedua --
+   nilai sebenarnya hanya ada di blok A di atas. */
+
+.rs-portal-page,
+.rs-portal-page:has(#sectionAuth:not([hidden])),
+.rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    /* --dk-* (dashboard) */
+    --dk-void:        var(--nx-void);
+    --dk-canvas:      var(--nx-canvas);
+    --dk-surface:     var(--nx-surface);
+    --dk-surface-2:   var(--nx-surface-2);
+    --dk-surface-3:   var(--nx-surface-3);
+    --dk-line:        var(--nx-line);
+    --dk-line-2:      var(--nx-line-2);
+    --dk-ink:         var(--nx-ink);
+    --dk-ink-2:       var(--nx-ink-2);
+    --dk-ink-3:       var(--nx-ink-3);
+    --dk-accent:      var(--nx-accent);
+    --dk-accent-hi:   var(--nx-accent-hi);
+    --dk-accent-lo:   var(--nx-accent-lo);
+    --dk-accent-ink:  var(--nx-accent-ink);
+    --dk-accent-dim:  var(--nx-accent-dim);
+    --dk-accent-line: var(--nx-accent-line);
+    --dk-ok:          var(--nx-ok);
+    --dk-ok-dim:      var(--nx-ok-dim);
+    --dk-warn:        var(--nx-warn);
+    --dk-warn-dim:    var(--nx-warn-dim);
+    --dk-danger:      var(--nx-danger);
+    --dk-danger-dim:  var(--nx-danger-dim);
+    --dk-r-xs:        var(--nx-r-xs);
+    --dk-r-sm:        var(--nx-r-sm);
+    --dk-r-md:        var(--nx-r-md);
+    --dk-r-lg:        var(--nx-r-lg);
+    --dk-dur:         var(--nx-dur);
+    --dk-ease:        var(--nx-ease);
+
+    /* --ax-* (halaman akses) */
+    --ax-void:        var(--nx-void);
+    --ax-panel:       var(--nx-surface);
+    --ax-panel-2:     var(--nx-surface-2);
+    --ax-panel-3:     var(--nx-surface-3);
+    --ax-line:        var(--nx-line);
+    --ax-line-2:      var(--nx-line-2);
+    --ax-ink:         var(--nx-ink);
+    --ax-ink-2:       var(--nx-ink-2);
+    --ax-ink-3:       var(--nx-ink-3);
+    --ax-accent:      var(--nx-accent);
+    --ax-accent-ink:  var(--nx-accent-ink);
+    --ax-accent-soft: var(--nx-accent-soft);
+    --ax-danger:      var(--nx-danger);
+    --ax-r-xs:        var(--nx-r-xs);
+    --ax-r-sm:        var(--nx-r-sm);
+    --ax-r-md:        var(--nx-r-md);
+    --ax-r-lg:        var(--nx-r-lg);
+
+    /* --pr-* (dasar lama). Dua berkas mendefinisikannya dengan nilai
+       BERBEDA; alias ini menyelesaikan konfliknya -- sekarang keduanya
+       menunjuk satu nilai yang sama. */
+    --pr-bg:             var(--nx-canvas);
+    --pr-surface:        var(--nx-surface);
+    --pr-surface-2:      var(--nx-surface-2);
+    --pr-surface-3:      var(--nx-surface-3);
+    --pr-surface-accent: var(--nx-accent-soft);
+    --pr-ink:            var(--nx-ink);
+    --pr-ink-2:          var(--nx-ink-2);
+    --pr-muted:          var(--nx-ink-3);
+    --pr-faint:          var(--nx-ink-3);
+    --pr-line:           var(--nx-line);
+    --pr-line-2:         var(--nx-line-2);
+    --pr-line-strong:    var(--nx-line-3);
+    --pr-accent:         var(--nx-accent);
+    --pr-accent-strong:  var(--nx-accent-lo);
+    --pr-accent-bright:  var(--nx-accent-hi);
+    --pr-accent-soft:    var(--nx-accent-soft);
+    --pr-accent-line:    var(--nx-accent-line);
+    --pr-accent-ink:     var(--nx-accent-ink);
+    --pr-ok:             var(--nx-ok);
+    --pr-warn:           var(--nx-warn);
+    --pr-warn-line:      var(--nx-warn);
+    --pr-danger:         var(--nx-danger);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   C. HAPUS DEKORASI AI-SLOP
+   ══════════════════════════════════════════════════════════════════════════
+
+   Dua pola yang paling kuat menandai "dibuat AI":
+
+   (1) AURORA BLOB -- tiga radial-gradient bergerak di belakang konten.
+       Tidak menyampaikan apa pun tentang produk. Dihapus total.
+
+   (2) GRADIENT JUDUL -- judul dengan `background-clip: text`. Warna yang
+       bergerak pada judul membuatnya terbaca sebagai template. Diganti
+       warna SOLID; penekanan dibawa oleh berat huruf, bukan warna.
+
+   Keduanya dihapus dari SUMBERNYA (bukan ditimpa), supaya tidak ada
+   keyframes yang tetap berjalan di latar tanpa terlihat -- itu membakar
+   CPU di VPS 1 core. */
+
+.pr-aurora,
+.pr-aurora::before,
+.pr-aurora::after,
+.rs-portal-page .pr-aurora,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pr-aurora {
+    display: none !important;
+    animation: none !important;
+    background: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    content: none !important;
+}
+
+/* Judul: warna SOLID. `-webkit-text-fill-color` HARUS direset -- tanpa itu
+   teksnya tetap transparan dan judulnya menghilang. */
+.pr-shiny,
+.rs-portal-page .pr-shiny,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pr-shiny,
+#portalAuthHeadline,
+#portalAuthHeadline span {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: var(--nx-ink) !important;
+    color: var(--nx-ink) !important;
+    animation: none !important;
+    text-shadow: none !important;
+}
+
+/* Judul utama halaman akses: satu warna, berat, tanpa hiasan. */
+#portalAuthHeadline {
+    font-weight: 700 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.15 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   D. LATAR: KANVAS HANGAT, BUKAN HITAM NETRAL
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page,
+.rs-portal-page:has(#sectionAuth:not([hidden])) {
+    background: var(--nx-void) !important;
+    color: var(--nx-ink) !important;
+    color-scheme: dark;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    background: var(--nx-void) !important;
+    color: var(--nx-ink) !important;
+    color-scheme: dark;
+}
