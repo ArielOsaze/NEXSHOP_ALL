@@ -46,14 +46,39 @@ if (!stempel) {
 
 // Hanya aset lokal (diawali "/") yang boleh diberi versi. Aset dari CDN
 // tidak kita kendalikan dan URL-nya sudah berisi versi sendiri.
-const berkasHtml = fs.readdirSync(FRONTEND).filter((f) => f.endsWith(".html"));
+// Semua HTML, TERMASUK di subfolder (admin/, dan seterusnya).
+//
+// BUG YANG PERNAH TERJADI: dulu baris ini `readdirSync(FRONTEND)` saja --
+// TIDAK rekursif. Akibatnya `admin/login.html` dan `admin/dashboard.html`
+// TIDAK PERNAH ikut di-bump. Perbaikan CSS Turnstile di `admin-fixes.css`
+// jadi tidak pernah sampai ke browser pemilik toko: halamannya masih
+// menunjuk URL lama (?v=20261007-anomali-2), dan karena header nginx
+// memasang `immutable` 30 hari, browser terus memakai CSS LAMA yang berisi
+// bug `display:none` pada anak wadah Turnstile. Gejalanya persis seperti
+// yang dilaporkan: "turnstile admin jd ga muncul".
+//
+// Jadi: telusuri SEMUA subfolder.
+function semuaHtml(direktori) {
+    const keluar = [];
+    for (const entri of fs.readdirSync(direktori, { withFileTypes: true })) {
+        // Jangan sentuh node_modules / folder sampah.
+        if (entri.isDirectory()) {
+            if (entri.name === "node_modules" || entri.name.startsWith(".")) continue;
+            keluar.push(...semuaHtml(path.join(direktori, entri.name)));
+        } else if (entri.name.endsWith(".html")) {
+            keluar.push(path.join(direktori, entri.name));
+        }
+    }
+    return keluar;
+}
+
+const berkasHtml = semuaHtml(FRONTEND);
 
 let jumlahGanti = 0;
 let jumlahTambah = 0;
 const ringkas = [];
 
-for (const berkas of berkasHtml) {
-    const jalur = path.join(FRONTEND, berkas);
+for (const jalur of berkasHtml) {
     const asli = fs.readFileSync(jalur, "utf8");
     let isi = asli;
 
