@@ -5940,3 +5940,73 @@
         grid-template-columns: minmax(0, 1fr) !important;
     }
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   70. SISA LUBER DI 390px: kode produk & nama operator dalam kartu
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR di 390x844: `CODE` dan `.tv-product-operator` meluber keluar
+   kartu 173px. Penyebabnya keduanya `white-space: nowrap` di dalam baris
+   flex yang tidak mengizinkan penyusutan (`min-width` default = auto),
+   sehingga teks panjang mendorong keluar alih-alih terpotong.
+
+   Perbaikan: beri `min-width: 0` + `flex: 1 1 auto` supaya boleh menyusut,
+   lalu potong dengan elipsis. Badge diskon tetap `flex: 0 0 auto`. */
+
+@media (max-width: 640px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-meta-row {
+        min-width: 0 !important;
+        gap: 5px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-meta-row code {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-operator {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+
+    /* Nama produk 3 baris di layar sempit supaya tidak terpotong terlalu dini */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-card-item > .tv-product-name {
+        -webkit-line-clamp: 3 !important;
+    }
+
+    /* Baris harga: label & angka jangan saling mendorong */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-price-line {
+        min-width: 0 !important;
+        gap: 6px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-price-line > span,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-price-line > strong,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-price-line > s {
+        min-width: 0 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* Di layar sedang (768px) ada satu sisa: .tv-topbar-status meluber.
+   Itu bukan bagian dari kartu produk -- diperbaiki di sini karena
+   ketemu saat audit yang sama. */
+@media (max-width: 900px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-status,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-topbar-link {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+}
