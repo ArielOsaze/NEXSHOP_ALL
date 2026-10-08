@@ -55,6 +55,15 @@ function serve() {
         const j = (b, s = 200) => { res.writeHead(s, { "content-type": "application/json" }); res.end(JSON.stringify(b)); };
         if (url.pathname === "/api/reseller/portal/overview") return j(OVERVIEW);
         if (url.pathname === "/api/reseller/portal/products") return j({ products: PRODUK, total_products: PRODUK.length });
+                // Balasan HARUS ARRAY LANGSUNG. Kode di portal-reseller.html baris
+        // 3760 membaca: const tiers = await res.json();
+        //               if (!Array.isArray(tiers)) -> tampilkan "belum dikonfigurasi"
+        // Jadi { tiers: [...] } TIDAK dikenali dan halaman selalu kosong.
+        if (url.pathname === "/reseller/tiers" || url.pathname === "/api/reseller/tiers") return j([
+            { code: "silver", label: "Silver", discount_percent: 2, description: "Tingkat awal untuk reseller baru.", eligibility: { requirement: "Belum ada minimum transaksi bulanan." } },
+            { code: "gold", label: "Gold", discount_percent: 3.5, description: "Untuk reseller dengan transaksi rutin.", eligibility: { requirement: "Rata-rata transaksi per bulan minimal Rp50.000.000." } },
+            { code: "platinum", label: "Platinum", discount_percent: 5, description: "Untuk reseller volume besar / mitra jangka panjang.", eligibility: { requirement: "Rata-rata transaksi per bulan di atas Rp100.000.000." } }
+        ]);
         if (url.pathname === "/api/reseller/portal/tiers") return j(TIER);
         if (url.pathname === "/api/reseller/portal/mutations") return j(MUTASI);
         if (url.pathname.startsWith("/api/")) return j({});
