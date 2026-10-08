@@ -6619,3 +6619,166 @@ body.public-login-page input:-webkit-autofill {
     box-shadow: 0 0 0 3px var(--dk-accent-dim, rgba(56, 189, 248, 0.28)) !important;
     border-color: var(--dk-accent, #38bdf8) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   81. WARNA PER TINGKATAN RESELLER -- kelasnya dipasang, CSS-nya tidak ada
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: JavaScript memasang kelas `tv-tier-silver`, `tv-tier-gold`, dan
+   `tv-tier-platinum` ke setiap kartu tingkatan (lihat loadTiers() di
+   portal-reseller.html), TAPI ketiga kelas itu NOL kemunculan di seluruh
+   CSS portal.
+
+   AKIBATNYA: semua kartu tingkatan terlihat IDENTIK. Warna aksen per
+   tingkatan (silver keperakan, gold keemasan, platinum mutiara) tidak
+   pernah muncul, sehingga user tidak bisa membedakan tingkatan secara
+   visual -- padahal server sudah mengirim kode tingkatan dan JS sudah
+   menyiapkan kelasnya. Datanya lengkap, hanya gayanya yang hilang.
+
+   Warna dipilih agar tetap terbaca di latar gelap (#151517):
+     silver   #94a3b8  -> netral sejuk, kontras 5,4:1
+     gold     #d4af37  -> emas, kontras 7,9:1
+     platinum #a7b0bb  -> mutiara keabu-abuan, kontras 6,6:1
+   Semuanya di ATAS ambang 4,5:1 untuk teks normal.
+
+   Penanda dipasang sebagai GARIS TEPI ATAS (border-top) + warna judul,
+   bukan latar penuh: kartu tetap satu keluarga visual (permukaan gelap
+   yang sama), hanya aksennya yang berbeda -- inilah pola yang dipakai
+   halaman /reseller, jadi portal dan landing jadi konsisten. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-silver {
+    border-top: 3px solid #94a3b8 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-gold {
+    border-top: 3px solid #d4af37 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-platinum {
+    border-top: 3px solid #a7b0bb !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-default {
+    border-top: 3px solid #475467 !important;
+}
+
+/* Judul tingkatan ikut berwarna supaya bedanya terbaca walau kartu
+   ditumpuk di layar sempit dan garis tepinya tidak terlihat jelas. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-silver .tv-portal-tier-title {
+    color: #cbd5e1 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-gold .tv-portal-tier-title {
+    color: #e8c766 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-platinum .tv-portal-tier-title {
+    color: #cdd5de !important;
+}
+
+/* Tingkatan yang sedang dipakai user: garis lebih tebal + cincin halus,
+   supaya jelas mana miliknya tanpa harus membaca lencana. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.is-tingkatanku {
+    border-top-width: 4px !important;
+    box-shadow: 0 0 0 1px var(--dk-accent-line) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   82. INPUT DIALOG PEMBELIAN -- tidak punya aturan CSS sama sekali
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: dialog pembelian (`.tv-purchase-dialog`) berisi TIGA input:
+     #portalPurchaseTarget   (nomor/ID pelanggan, wajib)
+     #portalPurchaseServer   (server ID, opsional)
+     #portalPurchasePhone    (nomor WhatsApp penerima)
+
+   Ketiganya TIDAK punya aturan CSS di portal. Akibatnya mereka memakai
+   gaya bawaan browser -- di tema gelap, kolom itu muncul sebagai KOTAK
+   PUTIH di tengah dialog gelap, dan teks yang diketik bisa tak terbaca.
+
+   Ini penting karena dialog ini adalah langkah TERAKHIR sebelum pembelian:
+   user harus mengisi data pelanggan di sini. Kolom yang menyala putih
+   membuat proses terlihat rusak tepat di titik paling kritis.
+
+   Ditata dengan token tema gelap yang sama seperti input lain di portal,
+   termasuk keadaan fokus, placeholder, dan autofill. */
+
+.rs-portal-page #portalPurchaseTarget,
+.rs-portal-page #portalPurchaseServer,
+.rs-portal-page #portalPurchasePhone,
+.rs-portal-page .tv-purchase-dialog input,
+.rs-portal-page .tv-purchase-dialog textarea {
+    width: 100% !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink) !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page #portalPurchaseTarget::placeholder,
+.rs-portal-page #portalPurchaseServer::placeholder,
+.rs-portal-page #portalPurchasePhone::placeholder,
+.rs-portal-page .tv-purchase-dialog input::placeholder {
+    color: var(--dk-ink-3) !important;
+    opacity: 1 !important;
+}
+
+.rs-portal-page #portalPurchaseTarget:focus,
+.rs-portal-page #portalPurchaseServer:focus,
+.rs-portal-page #portalPurchasePhone:focus,
+.rs-portal-page .tv-purchase-dialog input:focus {
+    outline: none !important;
+    border-color: var(--dk-accent) !important;
+    box-shadow: 0 0 0 3px var(--dk-accent-dim) !important;
+}
+
+/* Autofill: Chrome menimpa latar dengan warna sistem. */
+.rs-portal-page .tv-purchase-dialog input:-webkit-autofill,
+.rs-portal-page #portalPurchaseTarget:-webkit-autofill,
+.rs-portal-page #portalPurchaseServer:-webkit-autofill,
+.rs-portal-page #portalPurchasePhone:-webkit-autofill {
+    -webkit-text-fill-color: var(--dk-ink) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--dk-surface-2) inset !important;
+    box-shadow: 0 0 0 1000px var(--dk-surface-2) inset !important;
+    caret-color: var(--dk-ink) !important;
+}
+
+/* Label di dialog ikut tema gelap (kalau tidak, label bisa gelap di latar gelap). */
+.rs-portal-page .tv-purchase-dialog label,
+.rs-portal-page .tv-purchase-dialog .tv-purchase-label {
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   83. VIEW API MASIH DUA KOLOM DI PONSEL -- perbaikan mobile-nya tidak ada
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: pembungkus view API memakai token `s56aff50eaf4b65` yang di
+   inline-styles.css berbunyi:
+       [data-csp-style="s56aff50eaf4b65"]{display:grid;
+         grid-template-columns:1.2fr 1fr;gap:1.35rem}
+
+   Token yang SAMA dipakai view Deposit DAN view API (keduanya pakai
+   pembungkus dua kolom: konten utama + kolom samping).
+
+   MASALAHNYA: aturan mobile untuk token ini HANYA ditulis untuk
+   `#view-deposit`. View API tidak pernah dapat perbaikan itu, jadi di
+   ponsel ia TETAP dua kolom -- dua kolom di layar 360px berarti tiap kolom
+   hanya ~160px, sehingga isinya (kode endpoint, tabel, contoh JSON)
+   terpotong dan tidak terbaca.
+
+   Ditulis untuk KEDUA view sekaligus supaya tidak terlewat lagi kalau ada
+   view ketiga yang memakai token yang sama. */
+
+@media (max-width: 1024px) {
+    .rs-portal-page #view-api [data-csp-style="s56aff50eaf4b65"],
+    .rs-portal-page #view-deposit [data-csp-style="s56aff50eaf4b65"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+}

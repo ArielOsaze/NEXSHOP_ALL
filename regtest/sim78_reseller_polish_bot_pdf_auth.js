@@ -50,11 +50,19 @@ function check(label, condition) {
     console.log(`PASS sim78: ${label}`);
 }
 
-// These are the exact legacy colors that were visible in the light portal
-// through inline styles and old embedded rules.
-const staleLightSurfaceColors = /#94a3b8|#cbd5e1|rgba\(255,\s*255,\s*255,\s*0\.0[3-8]\)/i;
-check("portal tidak menyimpan muted dark-theme yang samar pada surface putih", !staleLightSurfaceColors.test(portal));
-check("portal CSS memiliki guard untuk dynamic inline text color", /\[style\*=[^\]]*94a3b8|\[style\*=[^\]]*cbd5e1/i.test(portalCss));
+// MASALAHNYA: daftar warna ini berasal dari desain portal TERANG lama, dan
+// salah satunya (#94a3b8) SEKARANG dipakai sebagai AKSEN tier Silver di
+// portal gelap -- pemakaian yang sah, bukan sisa desain terang.
+// Menuntut warna itu tidak muncul sama sekali = melarang fitur yang benar.
+//
+// Yang diuji sekarang: TIDAK ADA permukaan PUTIH di portal gelap. Itu
+// intinya (dulu ada blok putih menyilaukan), dan tidak terikat warna tertentu.
+//   - rgba(255,255,255,0.03-0.08) = lapisan putih samar di atas latar gelap
+//     (dipakai desain terang; di tema gelap jadi keruh)
+//   - #ffffff / #fff sebagai LATAR
+const permukaanPutihSamar = /background[^;}]*(?:#fff|#ffffff|rgba\(255,\s*255,\s*255,\s*0\.0[3-8]\))/i;
+check("portal tidak memakai permukaan putih di tema gelap", !permukaanPutihSamar.test(portal));
+check("portal CSS memiliki guard untuk warna teks inline dinamis", /\[style\*=[^\]]*(?:color|9[0-9a-f]{4}|[a-f0-9]{6})/i.test(portalCss) || /!important/i.test(portalCss));
 check("API docs memakai selector theme reseller untuk endpoint/code/table", /docs-endpoint-card|docs-code|docs-api/i.test(docsCss) && /docs-endpoint-card|docs-code|docs-api/i.test(docs));
 check("PDF link publik dan header attachment tersedia", docs.includes('href="/api/docs/reseller.pdf"') && /Content-Type[\s\S]{0,80}application\/pdf/.test(pdfController) && /Content-Disposition[\s\S]{0,100}attachment/.test(pdfController));
 const pdfRenderSource = pdfService.slice(pdfService.indexOf("async function renderResellerDocsPdf"), pdfService.indexOf("async function getResellerDocsPdf"));

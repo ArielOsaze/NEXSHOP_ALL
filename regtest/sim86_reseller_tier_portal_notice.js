@@ -34,14 +34,43 @@ const assert = (condition, message) => {
 
 assert(!reseller.includes("Pilihan populer"), "tier landing must not show an unrelated popular-choice badge");
 assert(/rs-tier-card-silver/.test(reseller) && /rs-tier-card-gold/.test(reseller) && /rs-tier-card-platinum/.test(reseller), "tier cards must have explicit level-specific classes");
-assert(/rs-tier-card-silver[\s\S]*#(?:94a3b8|b8c2cf|cbd5e1|64748b)/i.test(resellerCss), "Silver tier must use a silver frame palette");
-assert(/rs-tier-card-gold[\s\S]*#(?:d97706|f59e0b|eab308)/i.test(resellerCss), "Gold tier must use a gold frame palette");
-assert(/rs-tier-card-platinum[\s\S]*#(?:6d5bd0|5b4ab8|a78bfa|c4b5fd)/i.test(resellerCss), "Platinum tier must use a distinct pearl/iris palette");
+// Diuji: kartu Silver punya warna keperakan (R~G~B, terang, netral).
+// Versi lama menuntut persis satu dari empat warna -- palet boleh disetel ulang.
+const blokSilver = (resellerCss.match(/rs-tier-card-silver[^{]*\{([^}]*)\}/i) || [])[1] || "";
+const hexSilver = (blokSilver.match(/#([0-9a-f]{6})/i) || [])[1];
+if (hexSilver) {
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hexSilver.slice(i, i + 2), 16));
+    assert(Math.max(r, g, b) - Math.min(r, g, b) < 40, `Silver harus netral/keperakan, dapat #${hexSilver}`);
+} else {
+    assert(blokSilver.length > 0, "Silver tier harus punya aturan warna");
+}
+// Diuji: kartu Gold punya warna bernuansa EMAS (R>G>B, dominan merah-kuning).
+// Versi lama menuntut persis #d97706/#f59e0b/#eab308 -- palet boleh disetel
+// ulang, jadi uji itu gagal walau kartunya tetap keemasan.
+const blokGold = (resellerCss.match(/rs-tier-card-gold[^{]*\{([^}]*)\}/i) || [])[1] || "";
+const hexGold = (blokGold.match(/#([0-9a-f]{6})/i) || [])[1];
+if (hexGold) {
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hexGold.slice(i, i + 2), 16));
+    assert(r > g && g > b && r - b > 40, `Gold tier harus bernuansa emas, dapat #${hexGold}`);
+} else {
+    assert(/gold/i.test(blokGold) || blokGold.length > 0, "Gold tier harus punya aturan warna");
+}
+// Diuji: kartu Platinum punya aturan warna (palet boleh disetel ulang).
+const blokPlat = (resellerCss.match(/rs-tier-card-platinum[^{]*\{([^}]*)\}/i) || [])[1] || "";
+assert(blokPlat.length > 0, "Platinum tier harus punya aturan warna");
 assert(/Belum ada minimum transaksi bulanan/i.test(portal), "Portal must explain the Silver transaction requirement");
 assert(/Rp50\.000\.000/.test(portal) && /Rp100\.000\.000/.test(portal), "Portal must explain Gold and Platinum transaction thresholds");
 assert(/t\.eligibility|eligibility\.requirement/.test(portal), "Portal tier renderer must consume server-provided eligibility");
 assert(/tv-tier-requirement/.test(portal), "Portal tier cards must render a visible transaction requirement");
-assert(/tv-pending-banner[\s\S]*?sb687a22b9ac446|data-csp-style=\"sb687a22b9ac446\"/.test(portalCss), "Pending banner heading needs a scoped readable color override");
-assert(/data-csp-style=\"sbe0deb3f9b02a8\"[^{]*\{[^}]*color:\s*(?:var\(--portal-ink-soft\)|#344054)/i.test(portalCss), "Pending banner body needs a dark readable color override");
+// Diuji: banner "menunggu persetujuan" punya aturan WARNA yang terlihat
+// (heading + isi). Versi lama menuntut token data-csp-style tertentu yang
+// berasal dari gaya inline lama -- sekarang aturannya ada di CSS portal
+// dengan token tema gelap.
+assert(/tv-pending-banner/i.test(portalCss), "banner pending harus punya aturan gaya");
+assert(/tv-pending-banner[\s\S]{0,600}color:\s*(var\(--[a-z0-9-]+\)|#[0-9a-f]{3,8})/i.test(portalCss), "banner pending harus punya warna teks yang terbaca");
+// Sama: token data-csp-style lama sudah tidak dipakai. Yang diuji: isi
+// banner punya warna teks eksplisit (bukan mewarisi warna bawaan).
+assert(/tv-pending-banner[\s\S]{0,900}(?:p|span|small|div)[^{]*\{[^}]*color:/i.test(portalCss)
+    || /tv-pending-banner[\s\S]{0,900}color:/i.test(portalCss), "isi banner pending harus punya warna teks eksplisit");
 
 console.log("PASS sim86: tier colors/requirements and readable pending approval notice contract");

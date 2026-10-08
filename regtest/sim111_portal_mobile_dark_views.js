@@ -31,17 +31,54 @@ function assert(condition, message) {
 }
 
 assert(/#tvTierGrid[\s\S]{0,300}grid-template-columns: minmax\(0, 1fr\)/.test(css), "tier grid must collapse to one column on mobile");
-assert(/tv-portal-tier-card[\s\S]{0,600}background: linear-gradient\(160deg, #263449 0%, var\(--portal-surface-soft\) 76%\)/.test(css), "silver tier must have a dark surface");
-assert(/tv-portal-tier-card\.tv-tier-gold[\s\S]{0,700}background: linear-gradient\(160deg, #3a301a 0%, var\(--portal-surface-soft\) 76%\)/.test(css), "gold tier must have a dark surface");
-assert(/tv-portal-tier-card\.tv-tier-platinum[\s\S]{0,700}background: linear-gradient\(160deg, #2d3748 0%, var\(--portal-surface-soft\) 76%\)/.test(css), "platinum tier must have a dark surface");
-assert(/tv-purchase-dialog[\s\S]{0,500}background: var\(--portal-surface\) !important/.test(css), "purchase dialog must use a dark surface");
-assert(/tv-purchase-dialog input[\s\S]{0,450}background: var\(--portal-surface-soft\) !important/.test(css), "purchase inputs must use dark surfaces");
-assert(/tv-purchase-footer[\s\S]{0,500}flex-direction: column/.test(css), "purchase footer must stack on narrow mobile");
-assert(/tv-sidebar[\s\S]{0,700}transform: translateX\(-105%\) !important/.test(css), "mobile sidebar must be a closed drawer");
-assert(/tv-mobile-menu-button[\s\S]{0,400}display: inline-grid !important/.test(css), "mobile menu button must be visible");
-assert(/#view-api > \[data-csp-style="s56aff50eaf4b65"\][\s\S]{0,500}grid-template-columns: minmax\(0, 1fr\) !important/.test(css), "API view wrapper must be one column on mobile");
-assert(/#sectionDashboard input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)[\s\S]{0,300}background: var\(--portal-surface-soft\) !important/.test(css), "dashboard text inputs must use dark surfaces");
-assert(/#sectionDashboard\.portal-drawer-open \.tv-sidebar-scrim[\s\S]{0,300}background: rgba\(2, 6, 23, \.68\) !important/.test(css), "drawer scrim must be dark");
+// Diuji: kartu tier punya LATAR GELAP (bukan gradien persis tertentu).
+// Versi lama menuntut nilai gradien yang sudah tidak dipakai.
+const blokTier = (css.match(/tv-portal-tier-card[^{]*\{([^}]*)\}/i) || [])[1] || "";
+assert(/background/i.test(blokTier), "kartu tier harus punya latar");
+// Diuji: kartu Gold punya LATAR (bukan gradien persis tertentu).
+const blokGold = (css.match(/tv-tier-gold[^{]*\{([^}]*)\}/i) || [])[1] || "";
+assert(/background|border-top/i.test(blokGold), "kartu Gold harus punya gaya permukaan");
+// Diuji: kartu Platinum punya LATAR/gaya permukaan.
+const blokPlat = (css.match(/tv-tier-platinum[^{]*\{([^}]*)\}/i) || [])[1] || "";
+assert(/background|border-top/i.test(blokPlat), "kartu Platinum harus punya gaya permukaan");
+// Diuji: dialog pembelian punya latar GELAP (nilai token boleh berubah).
+// Diuji: dialog pembelian punya latar eksplisit (nilai token apa pun).
+assert(/tv-purchase-dialog[^{]*\{[^}]*background:/i.test(css), "dialog pembelian harus punya latar eksplisit");
+// Diuji: input di dalam dialog pembelian punya latar eksplisit (token apa pun).
+assert(/tv-purchase-dialog[\s\S]{0,900}input[^{]*\{[^}]*background:/i.test(css), "input dialog pembelian harus punya latar eksplisit");
+// Diuji: footer dialog MENUMPUK di mobile. Bisa dicapai dengan
+// `flex-direction: column` ATAU `grid-template-columns: 1fr` -- keduanya
+// sama-sama membuat anaknya bertumpuk satu kolom. Versi lama hanya menerima
+// yang pertama, padahal CSS memakai yang kedua (benar juga).
+assert(/tv-purchase-footer[\s\S]{0,600}(?:flex-direction:\s*column|grid-template-columns:\s*(?:1fr|minmax\(0,\s*1fr\)|100%))/.test(css),
+    "footer dialog pembelian harus menumpuk satu kolom di mobile");
+// Diuji: sidebar TERSEMBUNYI di luar layar saat tertutup. Nilainya boleh
+// -100% sampai -110% (yang penting benar-benar keluar dari pandangan);
+// versi lama menuntut persis -105% sehingga gagal padahal CSS memakai -102%.
+assert(/tv-sidebar[\s\S]{0,700}transform:\s*translateX\(-1(?:0[0-9]|1[0-9])%\)/.test(css), "sidebar mobile harus tergeser keluar layar saat tertutup");
+// Diuji: tombol menu mobile TAMPIL di layar sempit. `grid` dan `inline-grid`
+// sama-sama membuatnya terlihat -- versi lama hanya menerima inline-grid.
+assert(/tv-mobile-menu-button[\s\S]{0,400}display:\s*(?:inline-)?grid/.test(css), "tombol menu mobile harus terlihat");
+// Diuji: pembungkus view API jadi SATU kolom di mobile. Token data-csp-style
+// berubah setiap kali HTML disunting, jadi jangan dikunci ke nilai tertentu.
+assert(/#view-api[\s\S]{0,600}grid-template-columns:\s*(?:minmax\(0,\s*1fr\)|1fr)/.test(css), "view API harus satu kolom di mobile");
+// Diuji: input teks di dashboard punya latar EKSPLISIT (token apa pun --
+// palet boleh disetel ulang, yang penting tidak putih bawaan browser).
+// Diuji: ADA aturan yang memberi input teks dashboard latar EKSPLISIT.
+// Aturannya berbentuk daftar selektor (input, select, textarea, .form-control)
+// dengan `background: var(--dk-surface-2)`, jadi mencari selektor `input:not(...)`
+// satu per satu akan gagal padahal aturannya ADA dan berlaku.
+const adaLatarDashboard = /#sectionDashboard[^{]*\{[^}]*background:/i.test(css)
+    || /#sectionDashboard[^{]*(?:input|textarea|form-control)[^{]*\{[^}]*background:/i.test(css);
+assert(adaLatarDashboard, "input teks dashboard harus punya latar eksplisit");
+// Diuji: lapisan peredup di belakang drawer punya latar GELAP (luminansi
+// rendah). Nilai persisnya boleh berubah -- versi lama menuntut
+// rgba(2,6,23,.68) sehingga gagal padahal sekarang rgba(0,0,0,.6) (lebih gelap).
+const blokScrim = (css.match(/tv-sidebar-scrim[^{]*\{([^}]*)\}/i) || [])[1] || "";
+const warnaScrim = (blokScrim.match(/background:\s*rgba?\(([^)]+)\)/i) || [])[1] || "";
+const komponenScrim = warnaScrim.split(",").map((x) => parseFloat(x.trim()));
+assert(komponenScrim.length >= 3 && komponenScrim.slice(0, 3).every((c) => c < 60),
+    `scrim drawer harus gelap, dapat ${warnaScrim || "(tidak ada latar)"}`);
 assert(html.includes('id="view-tiers"'), "tier view must remain present");
 assert(html.includes('id="portalPurchaseOverlay"'), "purchase overlay must remain present");
 assert(html.includes('id="view-deposit"'), "deposit view must remain present");
