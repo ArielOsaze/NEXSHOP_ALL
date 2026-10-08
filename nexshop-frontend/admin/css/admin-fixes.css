@@ -41,12 +41,33 @@
 }
 
 /* ── B. WADAH KOSONG JANGAN AMBIL RUANG ──
-   Cloudflare menyisipkan <div><div></div><input hidden></div>. Kalau iframe
-   widget belum ada, artinya belum ter-render -> jangan tampilkan kotaknya. */
+   Cloudflare menyisipkan <div><div></div><input hidden></div>.
+   Kalau iframe widget belum ada, artinya belum ter-render.
+
+   DIUKUR: min-height:0 pada wadah TIDAK CUKUP -- tingginya 146px berasal
+   dari ANAK-nya (div 150x146), bukan dari wadah. Jadi anaknya juga harus
+   diciutkan. */
 .admin-turnstile:not(:has(iframe)) {
     min-height: 0 !important;
     height: auto !important;
     margin-bottom: 0 !important;
+}
+
+/* Anak wadah (sisipan Cloudflare) ikut diciutkan selama belum ada iframe.
+   Tanpa ini, div 150x146 kosong tetap mendorong tinggi wadah. */
+.admin-turnstile:not(:has(iframe)) > div,
+.admin-turnstile:not(:has(iframe)) > div > div {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    display: none !important;
+}
+
+/* Kalau wadah sudah ditandai `hidden` oleh auth-security.js (config tidak
+   tersedia / site key kosong), jangan tampilkan sama sekali. */
+.admin-turnstile[hidden] {
+    display: none !important;
 }
 
 /* ── C. SAAT WIDGET BENAR-BENAR RENDER ── */
