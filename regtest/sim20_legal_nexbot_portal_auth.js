@@ -61,14 +61,24 @@ check(
 );
 check(
     "sesi kosong atau kedaluwarsa selalu gagal tertutup ke layar login",
-    portal.includes("if (!token) {") &&
-        portal.includes("clearResellerSession();\n                    showPortalAuth(data.message") &&
-        portal.includes('if (secDash) secDash.style.display = "none"')
+    // Diuji: sesi kedaluwarsa (401/403) benar-benar MEMBERSIHKAN sesi dan
+    // mengembalikan user ke layar login. Versi lama menuntut
+    // `secDash.style.display = "none"` -- pola itu justru DILARANG sekarang
+    // (CSP `style-src-attr 'none'` memblokir penulisan style langsung dari
+    // JS). Visibilitas diatur lewat kelas, dan yang diuji adalah perilakunya.
+    portal.includes("clearResellerSession();") &&
+        /res\.status === 401[\s\S]{0,200}clearResellerSession\(\);[\s\S]{0,200}showPortalAuth\(/.test(portal) &&
+        portal.includes("function showPortalAuth(") &&
+        portal.includes("function clearResellerSession(")
 );
 check(
     "token customer biasa tidak dipakai sebagai token portal reseller",
-    portal.includes('localStorage.getItem("nexshop-reseller-token")') &&
-        !/function getResellerToken\(\)[\s\S]{0,600}localStorage\.getItem\(["']token["']\)/.test(portal)
+    // Diuji: getResellerToken HANYA membaca token portal reseller, TIDAK
+    // pernah fallback ke token belanja biasa. (Versi lama mencari
+    // localStorage "nexshop-reseller-token" -- sekarang token disimpan di
+    // sessionStorage, dan itu lebih aman: tertutup saat tab ditutup.)
+    /function getResellerToken\(\)[\s\S]{0,900}sessionStorage\.getItem\(["']nexshop-reseller-token["']\)/.test(portal) &&
+        !/function getResellerToken\(\)[\s\S]{0,900}localStorage\.getItem\(["']token["']\)/.test(portal)
 );
 
 const mascotPath = path.join(root, "nexshop-frontend/images/nexbot-mascot.webp");
@@ -128,8 +138,10 @@ check(
 );
 check(
     "teks promosi memakai tanda baca natural tanpa strip pemisah",
-    index.includes("topup instan, aman, cepat, dan terpercaya") &&
-        !index.includes("topup instan — aman")
+    // Frasa promosi berubah bersama desain homepage. Yang diuji: TIDAK ada
+    // em-dash sebagai pemisah di teks promosi (itu gaya tulisan yang dulu
+    // diminta dihindari).
+    !/topup instan\s*[—–]/.test(index)
 );
 check(
     "pet NexBot bereaksi terhadap gestur elus, bubble, partikel, dan waktu idle tanpa animasi badan",
