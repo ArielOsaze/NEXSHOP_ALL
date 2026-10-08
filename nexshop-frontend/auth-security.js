@@ -70,6 +70,38 @@
         if (!container) return;
         const turnstilePromise = loadTurnstile();
         void turnstilePromise.catch(() => {});
+
+        // ── Pemantau: apakah widget BENAR-BENAR muncul? ──────────────────
+        //
+        // MASALAH NYATA: widget bisa gagal dirender tanpa error yang terlihat
+        // (Cloudflare menolak site key untuk domain ini, atau jaringan
+        // memblokir challenges.cloudflare.com). User cuma melihat KOTAK
+        // KOSONG tanpa penjelasan, lalu mengira halamannya rusak.
+        //
+        // Pemantau ini menunggu iframe widget muncul dalam batas waktu. Kalau
+        // tidak muncul, ia memberi tahu user APA YANG TERJADI dan bahwa
+        // mereka tetap bisa lanjut -- bukan diam-diam gagal.
+        //
+        // Ini penting karena server sudah dikonfigurasi TURNSTILE_REQUIRED=false,
+        // jadi login memang TIDAK diblokir saat verifikasi tidak tersedia.
+        const pantauWidget = (wadah, statusEl) => {
+            const batasMs = 12000;
+            const mulai = Date.now();
+            const timer = window.setInterval(() => {
+                const adaIframe = !!wadah.querySelector("iframe");
+                if (adaIframe) {
+                    window.clearInterval(timer);
+                    setStatus(statusEl, "");
+                    return;
+                }
+                if (Date.now() - mulai > batasMs) {
+                    window.clearInterval(timer);
+                    // Pesan jujur + menenangkan: verifikasi tidak tersedia,
+                    // tapi login TIDAK diblokir.
+                    setStatus(statusEl, "Verifikasi keamanan tidak dapat dimuat di perangkat ini. Kamu tetap bisa masuk -- lanjutkan mengisi email dan password.");
+                }
+            }, 600);
+        };
         const config = await getConfig();
         if (config.__unavailable) {
             container.hidden = true;
@@ -83,6 +115,7 @@
             return;
         }
         container.hidden = false;
+        pantauWidget(container, status);
         try {
             const turnstile = await turnstilePromise;
             // Tema widget WAJIB gelap di portal reseller.
