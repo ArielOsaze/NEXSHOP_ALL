@@ -6597,3 +6597,25 @@ body.public-login-page input:-webkit-autofill {
     min-width: 0 !important;
     max-width: 100% !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   80. METODE DEPOSIT TERPILIH: outline agar jelas terlihat
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: `.tv-deposit-method-option.is-selected` hanya mengubah
+   `border-color`, `background`, dan `color`. Ketiganya perubahan HALUS --
+   di layar terang atau bagi pengguna dengan penglihatan rendah, metode yang
+   sedang dipilih bisa tidak terlihat bedanya dari yang tidak dipilih.
+
+   Ditambahkan `box-shadow` cincin di LUAR border: terlihat di tema apa pun,
+   tidak menggeser tata letak (box-shadow tidak memakan ruang), dan tetap
+   terbaca saat warna aksen kebetulan mirip dengan latar.
+
+   Ditulis TANPA `:has()` juga supaya berlaku di browser yang belum
+   mendukung `:has()` -- aturan lama hanya bekerja di browser modern. */
+
+.rs-portal-page .tv-deposit-method-option.is-selected,
+.rs-portal-page .tv-deposit-method-option[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px var(--dk-accent-dim, rgba(56, 189, 248, 0.28)) !important;
+    border-color: var(--dk-accent, #38bdf8) !important;
+}

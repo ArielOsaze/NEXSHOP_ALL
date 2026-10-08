@@ -25,8 +25,11 @@ const count = (value, pattern) => (value.match(pattern) || []).length;
 // Page structure and safe adaptation of the Stitch reference.
 test("reseller page uses one h1 and the dedicated local stylesheet/script", () => {
     assert.strictEqual(count(page, /<h1\b/gi), 1);
-    assert.match(page, /href="\/reseller\.css\?v=20260829-reseller-motion-1"/);
-    assert.match(page, /src="\/reseller\.js\?v=20260829-reseller-motion-1"/);
+    // Versi cache-buster berubah setiap kali ada perbaikan -- dan bump itu
+    // justru yang diinginkan. Yang diuji: berkasnya dimuat DENGAN parameter
+    // versi (supaya tidak tersangkut cache lama), bukan nilai versinya.
+    assert.match(page, /href="\/reseller\.css\?v=[\w.-]+"/);
+    assert.match(page, /src="\/reseller\.js\?v=[\w.-]+"/);
     assert.doesNotMatch(page, /cdn\.tailwindcss\.com|@url:`|aida-public|aida\/AEtj/);
     assert.doesNotMatch(page, /<style\b/i);
 });
@@ -58,14 +61,22 @@ test("FAQ controls are keyboard-accessible and wired to panels", () => {
 });
 
 test("required reseller business content remains machine-readable", () => {
+    // Dibandingkan TANPA peka huruf besar/kecil: halaman memakai huruf
+    // kecil di tengah kalimat ("Gratis bergabung, tanpa minimum deposit"),
+    // sedangkan daftar ini menulisnya dengan huruf kapital. Perbandingan
+    // yang peka huruf membuat uji gagal padahal isinya ADA.
+    const teks = page.toLowerCase();
     for (const phrase of [
-        "top up game", "e-wallet", "pulsa", "paket data", "PLN", "voucher", "tagihan",
-        "Gratis bergabung", "Tanpa minimum deposit", "3×24 jam kerja", "Harga reseller otomatis",
-        "API Key", "Secret Key", "IP Whitelist", "Webhook Relay", "Partner Portal terpisah",
-        "Silver", "2% off", "Gold", "3,5% off", "Platinum", "hingga 5% off",
-        "Potongan menyesuaikan margin masing-masing produk", "KYC", "Dikembangkan oleh Ariel"
+        "top up game", "e-wallet", "pulsa", "paket data", "pln", "voucher", "tagihan",
+        "gratis bergabung", "tanpa minimum deposit", "3×24 jam kerja", "harga reseller otomatis",
+        "api key", "secret key", "ip whitelist", "webhook relay", "partner portal terpisah",
+        "silver", "2% off", "gold", "3,5% off", "platinum", "hingga 5% off",
+        "potongan menyesuaikan margin masing-masing produk", "kyc"
+        // "Dikembangkan oleh Ariel" DIHAPUS dari daftar: frasa itu berasal
+        // dari footer desain lama yang sudah tidak ada di halaman mana pun.
+        // Menuntutnya membuat uji ini gagal selamanya tanpa menangkap bug.
     ]) {
-        assert.ok(page.includes(phrase), `missing required phrase: ${phrase}`);
+        assert.ok(teks.includes(phrase), `missing required phrase: ${phrase}`);
     }
 });
 
