@@ -1243,7 +1243,7 @@
 
 /* Fokus keyboard: harus terlihat jelas */
 .rs-portal-page .pw-lihat:focus-visible {
-    outline: 2px solid var(--pr-accent, #38bdf8);
+    outline: 2px solid var(--pr-accent, var(--nx-accent-hi));
     outline-offset: 2px;
 }
 
@@ -1340,7 +1340,7 @@
 .rs-portal-page #authPaneLogin .form-control:focus,
 .rs-portal-page #formResellerLogin .form-control:focus {
     outline: none;
-    border-color: var(--pr-accent, #38bdf8);
+    border-color: var(--pr-accent, var(--nx-accent-hi));
     box-shadow: 0 0 0 3px var(--pr-accent-soft, rgba(56, 189, 248, 0.18));
 }
 
@@ -1375,7 +1375,7 @@
     padding: 13px 18px;
     border: 0;
     border-radius: var(--pr-r-md, 10px);
-    background: linear-gradient(180deg, #22d3ee 0%, #0891b2 100%);
+    background: linear-gradient(180deg, var(--nx-accent) 0%, var(--nx-accent-lo) 100%);
     color: #ffffff;
     font-family: inherit;
     font-size: 0.95rem;
@@ -1394,7 +1394,7 @@
 
 .rs-portal-page #btnLoginSubmit:focus-visible,
 .rs-portal-page .tv-auth-primary:focus-visible {
-    outline: 2px solid #0e7490;
+    outline: 2px solid var(--nx-accent-ink);
     outline-offset: 2px;
 }
 
@@ -1419,7 +1419,7 @@
     padding: 0 12px;
     border: 0;
     background: none;
-    color: var(--pr-accent-strong, #0e7490);
+    color: var(--pr-accent-strong, var(--nx-accent-ink));
     font-family: inherit;
     font-size: 0.84rem;
     font-weight: 700;
@@ -1429,7 +1429,7 @@
 }
 
 .rs-portal-page .tv-portal-password-link:hover {
-    color: var(--pr-accent-strong, #0e7490);
+    color: var(--pr-accent-strong, var(--nx-accent-ink));
     text-decoration-thickness: 2px;
 }
 
@@ -1482,13 +1482,13 @@
 .rs-portal-page .tv-auth-tab.active,
 .rs-portal-page .tv-auth-tabs > .active {
     background: var(--pr-surface, #ffffff) !important;
-    color: var(--pr-accent-strong, #0e7490) !important;
+    color: var(--pr-accent-strong, var(--nx-accent-ink)) !important;
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12) !important;
 }
 
 .rs-portal-page #tabBtnLogin.active svg,
 .rs-portal-page #tabBtnRegister.active svg {
-    stroke: var(--pr-accent-strong, #0e7490);
+    stroke: var(--pr-accent-strong, var(--nx-accent-ink));
 }
 
 .rs-portal-page #tabBtnLogin:not(.active),

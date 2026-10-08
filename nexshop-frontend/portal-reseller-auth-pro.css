@@ -74,9 +74,9 @@
     --ax-ink:       #F5F5F6;
     --ax-ink-2:     #C3C3C8;
     --ax-ink-3:     #94949B;
-    --ax-accent:    #22D3EE;
-    --ax-accent-ink:#0E7490;
-    --ax-accent-soft: rgba(34, 211, 238, 0.10);
+    --ax-accent:    var(--nx-accent);
+    --ax-accent-ink:var(--nx-accent-ink);
+    --ax-accent-soft: var(--nx-accent-soft);
     --ax-danger:    #F87171;
     /* Satu skala radius untuk SELURUH portal: 6 / 8 / 12 / 16.
        Sebelumnya 7 / 10 / 14 -- berbeda dari skala dashboard (6/8/12),
@@ -625,11 +625,11 @@
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:hover {
-    background: #0C6680 !important;
+    background: var(--nx-accent-lo) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:active {
-    background: #0A5A72 !important;
+    background: var(--nx-accent-lo) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:focus-visible {
@@ -1350,7 +1350,7 @@
     border-radius: 2px !important;
 }
 
-/* Nomor langkah: warna token, bukan #00c2e8 mentah */
+/* Nomor langkah: warna token, bukan var(--nx-accent-hi) mentah */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active .reg-step-num {
     background: var(--ax-accent) !important;
     color: #05242C !important;

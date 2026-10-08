@@ -50,7 +50,7 @@
     --pr-surface: #ffffff;
     --pr-surface-2: #f8fafc;
     --pr-surface-3: #f1f5f9;
-    --pr-surface-accent: #ecfeff;
+    --pr-surface-accent: var(--nx-accent-soft);
 
     /* Teks */
     --pr-ink: #0f172a;
@@ -64,11 +64,11 @@
     --pr-line-strong: #94a3b8;
 
     /* Merek (cyan) */
-    --pr-accent: #0891b2;
-    --pr-accent-strong: #0e7490;
-    --pr-accent-bright: #00c2e8;
-    --pr-accent-soft: #e0f7fd;
-    --pr-accent-line: #a5e8f5;
+    --pr-accent: var(--nx-accent-lo);
+    --pr-accent-strong: var(--nx-accent-ink);
+    --pr-accent-bright: var(--nx-accent-hi);
+    --pr-accent-soft: var(--nx-accent-soft);
+    --pr-accent-line: var(--nx-accent-line);
     --pr-accent-ink: #ffffff;
 
     /* Keadaan */
@@ -3771,7 +3771,7 @@ body.pr-kunci-gulir {
 
 /* Label saldo: pakai cyan gelap supaya kontras di atas latar biru muda */
 .rs-portal-page .tv-widget-balance-label {
-    color: #0e7490;
+    color: var(--nx-accent-ink);
 }
 
 /* ============================================================================
@@ -4171,11 +4171,11 @@ body.pr-kunci-gulir {
 /* Warna per tingkatan: kelasnya datang dari data, jadi didaftarkan di sini */
 .rs-portal-page .tv-portal-tier-card.is-silver { border-top-color: #94a3b8; }
 .rs-portal-page .tv-portal-tier-card.is-gold { border-top-color: #d97706; }
-.rs-portal-page .tv-portal-tier-card.is-platinum { border-top-color: #0891b2; }
+.rs-portal-page .tv-portal-tier-card.is-platinum { border-top-color: var(--nx-accent-lo); }
 
 .rs-portal-page .tv-portal-tier-card.is-silver .tv-portal-tier-discount { color: #475569; }
 .rs-portal-page .tv-portal-tier-card.is-gold .tv-portal-tier-discount { color: #b45309; }
-.rs-portal-page .tv-portal-tier-card.is-platinum .tv-portal-tier-discount { color: #0e7490; }
+.rs-portal-page .tv-portal-tier-card.is-platinum .tv-portal-tier-discount { color: var(--nx-accent-ink); }
 
 /* ============================================================================
    61. PETUNJUK DI BAWAH KOLOM ISIAN

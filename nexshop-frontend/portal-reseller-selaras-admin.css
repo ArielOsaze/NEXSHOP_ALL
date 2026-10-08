@@ -16,7 +16,7 @@
      badge           radius 5px, 11px bold        radius 999px
 
    Yang DIPERTAHANKAN (identitas NexShop, bukan admin):
-     - aksen cyan #0891b2 (admin memakai teal #0B7C6F untuk panel admin;
+     - aksen cyan var(--nx-accent-lo) (admin memakai teal #0B7C6F untuk panel admin;
        portal mitra tetap cyan supaya konsisten dengan situs publik)
      - semua struktur & nama kelas (JS portal bergantung padanya)
 

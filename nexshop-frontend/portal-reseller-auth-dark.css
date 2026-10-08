@@ -18,9 +18,9 @@
        --text-muted:#B8B8B8    8.9:1
        --text-dim:  #949494    5.8:1
 
-   AKSEN: cyan NexShop #22D3EE (admin memakai teal #4ECFB8 untuk panel admin;
+   AKSEN: cyan NexShop var(--nx-accent) (admin memakai teal #4ECFB8 untuk panel admin;
    portal mitra tetap cyan supaya konsisten dengan situs publik).
-   Kontras #22D3EE di atas #181818 = 10.4:1 -- LULUS.
+   Kontras var(--nx-accent) di atas #181818 = 10.4:1 -- LULUS.
 
    MASALAH YANG DIPERBAIKI (terukur di viewport 595x975):
      1. LEBAR KOLOM ISIAN TIDAK KONSISTEN:
@@ -143,7 +143,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab.active,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [role="tab"][aria-selected="true"] {
     color: #F0F0F0 !important;
-    border-bottom-color: #22D3EE !important;
+    border-bottom-color: var(--nx-accent) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab:hover,
@@ -228,7 +228,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) input:focus,
 .rs-portal-page:has(#sectionAuth:not([hidden])) select:focus,
 .rs-portal-page:has(#sectionAuth:not([hidden])) textarea:focus {
-    border-color: #22D3EE !important;
+    border-color: var(--nx-accent) !important;
     outline: 0 !important;
     box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18) !important;
 }
@@ -298,13 +298,13 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"]:hover,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:hover {
     color: #F0F0F0 !important;
-    border-color: #22D3EE !important;
+    border-color: var(--nx-accent) !important;
     background: #333333 !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"]:focus-visible,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:focus-visible {
-    outline: 2px solid #22D3EE !important;
+    outline: 2px solid var(--nx-accent) !important;
     outline-offset: 2px !important;
 }
 
@@ -352,7 +352,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-submit {
     width: 100% !important;
     min-height: 48px !important;
-    background: #0E7490 !important;
+    background: var(--nx-accent-ink) !important;
     background-image: none !important;
     border: 0 !important;
     border-radius: 8px !important;
@@ -370,7 +370,7 @@
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-submit:hover,
 .rs-portal-page:has(#sectionAuth:not([hidden])) button[type="submit"]:hover {
-    background: #0E7490 !important;
+    background: var(--nx-accent-ink) !important;
 }
 
 /* Tombol sekunder -- KECUALI tombol "Tampilkan" (pw-lihat), yang punya
@@ -391,7 +391,7 @@
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-ghost:hover {
     color: #F0F0F0 !important;
-    border-color: #22D3EE !important;
+    border-color: var(--nx-accent) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -444,7 +444,7 @@
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature svg {
-    stroke: #22D3EE !important;
+    stroke: var(--nx-accent) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -539,7 +539,7 @@
 /* Nomor langkah: cyan di latar gelap */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num.is-active {
-    background: #22D3EE !important;
+    background: var(--nx-accent) !important;
     color: #0F0F0F !important;
     font-weight: 800 !important;
 }
@@ -766,7 +766,7 @@
    tidak cocok untuk dark mode".
 
    TERUKUR: latar rgb(236, 254, 255) -- hampir PUTIH.
-   AKAR: portal-reseller-auth.css:620 menulis background-color: #ecfeff.
+   AKAR: portal-reseller-auth.css:620 menulis background-color: var(--nx-accent-soft).
 
    Perbaikan: latar biru-gelap transparan, teks terang.
    ══════════════════════════════════════════════════════════════════════════ */
@@ -874,7 +874,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-logo,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .channel-ikon {
-    background: rgba(34, 211, 238, 0.14) !important;
+    background: var(--nx-accent-dim) !important;
     border-color: rgba(34, 211, 238, 0.28) !important;
     color: #7DD3E8 !important;
 }
@@ -892,7 +892,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
     background: #16302C !important;
     border: 1px solid #2A4A44 !important;
-    border-left: 3px solid #22D3EE !important;
+    border-left: 3px solid var(--nx-accent) !important;
     border-radius: 8px !important;
     color: #B8B8B8 !important;
     -webkit-text-fill-color: #B8B8B8 !important;
@@ -911,7 +911,7 @@
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active {
-    background: rgba(34, 211, 238, 0.10) !important;
+    background: var(--nx-accent-soft) !important;
     border: 1px solid rgba(34, 211, 238, 0.28) !important;
     border-radius: 8px !important;
     padding: 6px 10px !important;
@@ -954,8 +954,8 @@
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .channel-card.is-aktif {
-    background: rgba(34, 211, 238, 0.12) !important;
-    border-color: #22D3EE !important;
+    background: var(--nx-accent-dim) !important;
+    border-color: var(--nx-accent) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -966,7 +966,7 @@
    (hampir PUTIH) meski aturanku bilang rgb(41, 41, 41).
 
    AKAR: portal-reseller-auth.css:620 menulis
-       .rs-portal-page #sectionAuth #sakelarPasswordLogin { background-color: #ecfeff; }
+       .rs-portal-page #sectionAuth #sakelarPasswordLogin { background-color: var(--nx-accent-soft); }
    Itu punya ID (#sakelarPasswordLogin) + 2 kelas + elemen = spesifisitas
    (1,2,0). Aturanku memakai :has() + [id^=...] = (0,3,0). ID MENANG.
 
@@ -1054,7 +1054,7 @@
 /* Tombol "Masuk ke Konsol Distributor" -- pastikan latar cyan penuh */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary {
-    background-color: #0E7490 !important;
+    background-color: var(--nx-accent-ink) !important;
     background-image: none !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
@@ -1066,7 +1066,7 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   25. WARNA TOMBOL: #0891B2 GAGAL KONTRAS DENGAN TEKS PUTIH
+   25. WARNA TOMBOL: var(--nx-accent-lo) GAGAL KONTRAS DENGAN TEKS PUTIH
    ══════════════════════════════════════════════════════════════════════════
 
    DITEMUKAN dengan MENGHITUNG KONTRAS SETIAP TEKS:
@@ -1076,12 +1076,12 @@
    Ambang WCAG untuk teks normal adalah 4.5:1. Nilai 3.68:1 GAGAL.
 
    TERHITUNG (rumus WCAG, teks putih di atasnya):
-       #0891b2  3.68:1  gagal   <- warna lama
-       #0e7490  5.36:1  LULUS   <- --pr-accent-strong (token resmi NexShop)
+       var(--nx-accent-lo)  3.68:1  gagal   <- warna lama
+       var(--nx-accent-ink)  5.36:1  LULUS   <- --pr-accent-strong (token resmi NexShop)
        #0c6a83  6.17:1  LULUS
        #155e75  7.27:1  LULUS
 
-   Dipilih #0E7490 karena itu SUDAH menjadi token resmi NexShop
+   Dipilih var(--nx-accent-ink) karena itu SUDAH menjadi token resmi NexShop
    (--pr-accent-strong), jadi tidak menambah warna baru ke palet.
 
    PELAJARAN: warna merek yang indah belum tentu lolos kontras dengan teks
@@ -1092,7 +1092,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-submit {
-    background-color: #0E7490 !important;
+    background-color: var(--nx-accent-ink) !important;
     background-image: none !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;

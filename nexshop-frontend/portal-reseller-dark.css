@@ -76,12 +76,12 @@
     --dk-ink-3:      #8B8B93;   /* 5.4:1 -- batas bawah yang masih lolos */
 
     /* Aksen (cyan NexShop) */
-    --dk-accent:     #22D3EE;
-    --dk-accent-ink: #0E7490;   /* 5.36:1 dengan teks putih */
-    --dk-accent-hi:  #0C6680;
-    --dk-accent-lo:  #0A5A72;
-    --dk-accent-dim: rgba(34, 211, 238, 0.12);
-    --dk-accent-line:rgba(34, 211, 238, 0.30);
+    --dk-accent:     var(--nx-accent);
+    --dk-accent-ink: var(--nx-accent-ink);   /* 5.36:1 dengan teks putih */
+    --dk-accent-hi:  var(--nx-accent-lo);
+    --dk-accent-lo:  var(--nx-accent-lo);
+    --dk-accent-dim: var(--nx-accent-dim);
+    --dk-accent-line:var(--nx-accent-line);
 
     /* Semantik */
     --dk-ok:         #34D399;
@@ -1658,7 +1658,7 @@
     --pr-surface:        #151517;
     --pr-surface-2:      #1B1B1F;
     --pr-surface-3:      #232328;
-    --pr-surface-accent: rgba(34, 211, 238, 0.10);
+    --pr-surface-accent: var(--nx-accent-soft);
 
     /* ── Teks ── */
     --pr-ink:            #F4F4F5;
@@ -1672,11 +1672,11 @@
     --pr-line-strong:    #43434C;
 
     /* ── Merek (cyan tetap dipertahankan) ── */
-    --pr-accent:         #22D3EE;
-    --pr-accent-strong:  #0E7490;
-    --pr-accent-bright:  #38BDF8;
-    --pr-accent-soft:    rgba(34, 211, 238, 0.12);
-    --pr-accent-line:    rgba(34, 211, 238, 0.30);
+    --pr-accent:         var(--nx-accent);
+    --pr-accent-strong:  var(--nx-accent-ink);
+    --pr-accent-bright:  var(--nx-accent-hi);
+    --pr-accent-soft:    var(--nx-accent-dim);
+    --pr-accent-line:    var(--nx-accent-line);
     --pr-accent-ink:     #FFFFFF;
 
     /* ── Keadaan ── */
@@ -1687,7 +1687,7 @@
     --pr-warn-soft:      rgba(251, 191, 36, 0.14);
     --pr-danger:         #F87171;
     --pr-danger-soft:    rgba(248, 113, 113, 0.14);
-    --pr-info:           #38BDF8;
+    --pr-info:           var(--nx-accent-hi);
     --pr-info-soft:      rgba(56, 189, 248, 0.14);
 
     /* ── Bentuk: TANPA PIL ── */
@@ -1713,10 +1713,10 @@
     --portal-muted:            #A1A1AA;
     --portal-line:             #26262B;
     --portal-line-2:           #33333A;
-    --portal-accent:           #22D3EE;
-    --portal-accent-soft:      rgba(34, 211, 238, 0.12);
+    --portal-accent:           var(--nx-accent);
+    --portal-accent-soft:      var(--nx-accent-dim);
     --portal-nav-hover-bg:     #1B1B1F;
-    --portal-nav-active-bg:    rgba(34, 211, 238, 0.12);
+    --portal-nav-active-bg:    var(--nx-accent-dim);
     --portal-shadow:           none;
 
     /* ── Token admin (selaras-admin.css memakai --pr-* juga) ── */
@@ -2694,13 +2694,13 @@
 
 .rs-portal-page .tv-fab-help:hover {
     background: #232328 !important;
-    border-color: rgba(34, 211, 238, 0.30) !important;
+    border-color: var(--nx-accent-line) !important;
     color: #F4F4F5 !important;
     -webkit-text-fill-color: #F4F4F5 !important;
 }
 
 .rs-portal-page .tv-fab-help:focus-visible {
-    outline: 2px solid #22D3EE !important;
+    outline: 2px solid var(--nx-accent) !important;
     outline-offset: 2px !important;
 }
 
@@ -2785,7 +2785,7 @@
 }
 
 .rs-portal-page .nexshop-cookie-banner a {
-    color: #22D3EE !important;
+    color: var(--nx-accent) !important;
 }
 
 .rs-portal-page .nexshop-cookie-banner button {
@@ -2803,7 +2803,7 @@
 }
 
 .rs-portal-page .nexshop-cookie-banner button:hover {
-    border-color: rgba(34, 211, 238, 0.30) !important;
+    border-color: var(--nx-accent-line) !important;
 }
 /* ══════════════════════════════════════════════════════════════════════════
    39. KARTU BESAR TAPI ISINYA KOSONG (keluhan utama pemilik toko)
@@ -4048,7 +4048,7 @@
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab.active,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab.is-active {
-    background: rgba(34, 211, 238, 0.14) !important;
+    background: var(--nx-accent-dim) !important;
     color: var(--ax-accent) !important;
     font-weight: 650 !important;
 }
@@ -4173,7 +4173,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab.active,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab.is-active,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab[aria-selected="true"] {
-    background: rgba(34, 211, 238, 0.14) !important;
+    background: var(--nx-accent-dim) !important;
     color: var(--ax-accent) !important;
     -webkit-text-fill-color: var(--ax-accent) !important;
     font-weight: 650 !important;
@@ -5238,7 +5238,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap .form-control:focus {
     border-color: var(--ax-accent) !important;
     background: rgba(255, 255, 255, 0.03) !important;
-    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.10) !important;
+    box-shadow: 0 0 0 3px var(--nx-accent-soft) !important;
     outline: none !important;
 }
 
@@ -6617,7 +6617,7 @@ body.public-login-page input:-webkit-autofill {
 .rs-portal-page .tv-deposit-method-option.is-selected,
 .rs-portal-page .tv-deposit-method-option[aria-pressed="true"] {
     box-shadow: 0 0 0 3px var(--dk-accent-dim, rgba(56, 189, 248, 0.28)) !important;
-    border-color: var(--dk-accent, #38bdf8) !important;
+    border-color: var(--dk-accent, var(--nx-accent-hi)) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════

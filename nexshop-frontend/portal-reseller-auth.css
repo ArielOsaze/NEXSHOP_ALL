@@ -6,7 +6,7 @@
    login + daftar) dengan desain baru.
 
    MASALAH YANG DIPERBAIKI (terukur):
-     1. Tombol masuk: linear-gradient(#22d3ee -> #0891b2) = cyan MENYALA.
+     1. Tombol masuk: linear-gradient(var(--nx-accent) -> var(--nx-accent-lo)) = cyan MENYALA.
         Vision menyebutnya "norak/berkilau, berteriak minta perhatian".
         -> Diganti satu warna solid + kedalaman dari bayangan tipis.
      2. Kartu: radius 22px + shadow 34px blur = "kartu tahun 2015".
@@ -178,7 +178,7 @@
 }
 
 /* ══════════ 6. TOMBOL UTAMA: SATU WARNA, TANPA GRADIENT ══════════
-   Sebelumnya: linear-gradient(#22d3ee -> #0891b2) = cyan menyala.
+   Sebelumnya: linear-gradient(var(--nx-accent) -> var(--nx-accent-lo)) = cyan menyala.
    Vision: "norak atau out of place... berteriak minta perhatian". */
 .rs-portal-page #sectionAuth button[type="submit"],
 .rs-portal-page #sectionAuth .tv-auth-primary,
@@ -616,10 +616,10 @@
     font-weight: 650 !important;
     line-height: 1 !important;
     white-space: nowrap !important;
-    color: #0e7490 !important;
-    background-color: #ecfeff !important;
+    color: var(--nx-accent-ink) !important;
+    background-color: var(--nx-accent-soft) !important;
     background-image: none !important;
-    border: 1px solid #a5e8f5 !important;
+    border: 1px solid var(--nx-accent-line) !important;
     border-radius: 8px !important;
     box-shadow: none !important;
     cursor: pointer !important;
@@ -630,9 +630,9 @@
 .rs-portal-page #sectionAuth #sakelarPasswordDaftar:hover,
 .rs-portal-page #sectionAuth #sakelarPassword:hover,
 .rs-portal-page #sectionAuth button.pw-lihat:hover {
-    background-color: #e0f7fd !important;
-    border-color: #0891b2 !important;
-    color: #0e7490 !important;
+    background-color: var(--nx-accent-soft) !important;
+    border-color: var(--nx-accent-lo) !important;
+    color: var(--nx-accent-ink) !important;
 }
 
 /* Beri ruang kanan di kolom password supaya teks tidak tertutup */

@@ -299,3 +299,145 @@
     color: var(--nx-ink) !important;
     color-scheme: dark;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   E. MENGAPA BLOK B DI ATAS TIDAK CUKUP -- DAN APA YANG MEMPERBAIKINYA
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR setelah blok A+B dipasang: token baru benar untuk --dk-accent dan
+   --ax-accent, TAPI --pr-accent masih #0891b2 (cyan lama).
+
+   AKAR: `portal-reseller-ui.css` mendefinisikan --pr-accent di `:root`.
+   `:root` itu elemen <html> -- LELUHUR dari `.rs-portal-page`. Custom
+   property diwariskan turun, dan definisi pada leluhur MENANG atas definisi
+   pada elemen itu sendiri dalam urutan cascade yang sama. Jadi blok B
+   (yang menulis di `.rs-portal-page`) selalu kalah.
+
+   PERBAIKAN: tulis ulang di tingkat yang SAMA-SAMA <html>, tapi dengan
+   syarat portal memang ada di halaman. `html:has(.rs-portal-page)` adalah
+   <html> (jadi setara), dan `:has()` menambah kekhususan sehingga menang
+   atas `:root` polos.
+
+   PENTING: syarat `:has(.rs-portal-page)` bukan hiasan. Tanpa itu, token
+   ini akan bocor ke SELURUH SITUS -- dan itu pernah terjadi sebelumnya
+   (komentar di portal-reseller-ui.css baris 4229 mencatat kejadian itu).
+
+   Nilai tetap dirujuk ke blok A, jadi tetap satu sumber kebenaran. */
+
+html:has(.rs-portal-page) {
+    --pr-bg:             var(--nx-canvas);
+    --pr-surface:        var(--nx-surface);
+    --pr-surface-2:      var(--nx-surface-2);
+    --pr-surface-3:      var(--nx-surface-3);
+    --pr-surface-accent: var(--nx-accent-soft);
+    --pr-ink:            var(--nx-ink);
+    --pr-ink-2:          var(--nx-ink-2);
+    --pr-muted:          var(--nx-ink-3);
+    --pr-faint:          var(--nx-ink-3);
+    --pr-line:           var(--nx-line);
+    --pr-line-2:         var(--nx-line-2);
+    --pr-line-strong:    var(--nx-line-3);
+    --pr-accent:         var(--nx-accent);
+    --pr-accent-strong:  var(--nx-accent-lo);
+    --pr-accent-bright:  var(--nx-accent-hi);
+    --pr-accent-soft:    var(--nx-accent-soft);
+    --pr-accent-line:    var(--nx-accent-line);
+    --pr-accent-ink:     var(--nx-accent-ink);
+    --pr-ok:             var(--nx-ok);
+    --pr-warn:           var(--nx-warn);
+    --pr-warn-line:      var(--nx-warn);
+    --pr-danger:         var(--nx-danger);
+
+    /* --dk-* dan --ax-* juga ditulis ulang di sini dengan alasan yang sama:
+       beberapa berkas mendefinisikannya di tingkat yang lebih tinggi. */
+    --dk-accent:         var(--nx-accent);
+    --dk-accent-hi:      var(--nx-accent-hi);
+    --dk-accent-lo:      var(--nx-accent-lo);
+    --dk-accent-ink:     var(--nx-accent-ink);
+    --dk-accent-dim:     var(--nx-accent-dim);
+    --dk-accent-line:    var(--nx-accent-line);
+    --ax-accent:         var(--nx-accent);
+    --ax-accent-ink:     var(--nx-accent-ink);
+    --ax-accent-soft:    var(--nx-accent-soft);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   F. TEKS: PUTIH HANGAT, BUKAN ABU NETRAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: judul masih rgb(240,240,240) dan paragraf rgb(184,184,184) --
+   keduanya abu NETRAL (R=G=B), padahal latarnya sudah hangat. Di atas latar
+   hangat, abu netral terbaca dingin dan sedikit kotor: dua suhu berbeda
+   dalam satu layar.
+
+   Penyebabnya: banyak aturan menulis warna teks MENTAH (#F0F0F0, #B8B8B8,
+   dst) alih-alih memakai token. Jadi mengganti token tidak berpengaruh.
+
+   Perbaikan: paksa elemen teks utama memakai token tinta yang hangat. */
+
+.rs-portal-page h1,
+.rs-portal-page h2,
+.rs-portal-page h3,
+.rs-portal-page h4,
+.rs-portal-page #portalAuthHeadline,
+.rs-portal-page .tv-auth-card-title,
+.rs-portal-page .tv-section-title {
+    color: var(--nx-ink) !important;
+}
+
+.rs-portal-page p,
+.rs-portal-page .tv-auth-card-subtitle,
+.rs-portal-page .tv-auth-subtitle {
+    color: var(--nx-ink-2) !important;
+}
+
+/* Label dan teks bantu: tingkat ketiga, tetap hangat. */
+.rs-portal-page label,
+.rs-portal-page .form-label,
+.rs-portal-page small,
+.rs-portal-page .form-text {
+    color: var(--nx-ink-2) !important;
+}
+
+/* Nilai yang diisi user di kolom isian: tinta paling terang. */
+.rs-portal-page input,
+.rs-portal-page select,
+.rs-portal-page textarea {
+    color: var(--nx-ink) !important;
+}
+
+/* ── Tombol utama: aksen PENUH, bukan versi gelapnya ──
+   Sebelumnya `background: var(--ax-accent-ink)` -- itu versi GELAP dari
+   aksen (dibuat agar teks putih terbaca). Di palet baru, aksen amber
+   terang dengan teks GELAP di atasnya jauh lebih kuat dan lebih jelas
+   sebagai tindakan utama. Kontras teks-di-atas-aksen = 8.1:1. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary,
+.rs-portal-page .tv-auth-primary {
+    background: var(--nx-accent) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:hover,
+.rs-portal-page .tv-auth-primary:hover {
+    background: var(--nx-accent-hi) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:active,
+.rs-portal-page .tv-auth-primary:active {
+    background: var(--nx-accent-lo) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+/* Ikon di dalam tombol utama ikut warna teks tombol. */
+.rs-portal-page .tv-auth-primary svg {
+    stroke: currentColor !important;
+}
+
+/* Keadaan nonaktif: tetap terbaca, jelas tidak bisa ditekan. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:disabled,
+.rs-portal-page .tv-auth-primary:disabled {
+    background: var(--nx-surface-3) !important;
+    color: var(--nx-ink-3) !important;
+    cursor: not-allowed !important;
+}
