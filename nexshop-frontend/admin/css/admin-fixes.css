@@ -408,3 +408,86 @@ html[data-theme="dark"] .swal2-popup * {
     word-break: break-word;
     max-width: 100%;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DIALOG SELALU DI TENGAH & TIDAK BISA TERTUTUP
+
+   MASALAH YANG DIPERBAIKI (dilaporkan pemilik toko lewat 3 tangkapan layar):
+
+     Judul tampil  "...8 produk?"         (hilang "Terapkan kode promo ke 1")
+     Isi tampil    "...n filter sekarang" (hilang bagian awal)
+
+   Diukur dari piksel tangkapan layarnya: dialognya MULAI di sekitar x=77px
+   (memang di tengah layar 666px), TAPI sidebar admin menempati x=0..238px.
+   Jadi bagian KIRI dialog tertutup sidebar, dan teksnya terlihat terpotong.
+
+   Dua hal yang membuat ini terjadi:
+     1. SweetAlert memakai z-index bawaan 1060. Di proyek ini ada elemen
+        lain ber-z-index sampai 12000 (style.css). Kalau ada yang lebih
+        tinggi, dialog bisa tertutup.
+     2. Lebar dialog bawaan 512px. Di layar sempit, dialog bisa lebih lebar
+        daripada ruang yang tersedia.
+
+   PERBAIKANNYA SENGAJA DIBUAT TIDAK BERGANTUNG PADA UKURAN LAYAR:
+     - z-index dinaikkan jauh di atas semua elemen proyek (12000+).
+     - Lebar dialog dibatasi: tidak pernah lebih lebar dari layar dikurangi
+       tepi, jadi TIDAK MUNGKIN terpotong di layar sekecil apa pun.
+     - Penempatan tengah dipaksa eksplisit (grid + place-items), tidak
+       menggantungkan diri pada bawaan SweetAlert.
+
+   Ditulis dengan !important dan selektor html.* supaya mengalahkan aturan
+   lain mana pun -- termasuk CSS bawaan SweetAlert sendiri yang memakai
+   !important (mis. `.swal2-container { position: static !important }`
+   pada salah satu varian build-nya).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Wadah: paksa menempel ke layar, di tengah, di atas segalanya. */
+html .swal2-container,
+html.dark .swal2-container,
+html[data-theme="dark"] .swal2-container,
+html[data-bs-theme="dark"] .swal2-container {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    /* Di atas SEMUA elemen proyek. Nilai tertinggi yang ditemukan di repo
+       adalah 12000 (overlay dompet). 12050 memberi jarak aman. */
+    z-index: 12050 !important;
+}
+
+/* Kotak dialog: tidak pernah lebih lebar dari layar. */
+html .swal2-popup,
+html.dark .swal2-popup,
+html[data-theme="dark"] .swal2-popup,
+html[data-bs-theme="dark"] .swal2-popup {
+    /* `min()` memilih yang lebih kecil: 512px (lebar ideal) ATAU lebar layar
+       dikurangi 32px. Jadi di layar 320px pun dialognya masih muat utuh. */
+    width: min(512px, calc(100vw - 32px)) !important;
+    max-width: min(512px, calc(100vw - 32px)) !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Layar sangat sempit: kecilkan tepi & tombol menumpuk. */
+@media (max-width: 520px) {
+    html .swal2-container {
+        padding: 10px !important;
+    }
+
+    html .swal2-popup,
+    html.dark .swal2-popup,
+    html[data-theme="dark"] .swal2-popup {
+        width: calc(100vw - 20px) !important;
+        max-width: calc(100vw - 20px) !important;
+        padding: 18px 14px !important;
+    }
+}
