@@ -6301,3 +6301,63 @@
         font-size: 18px !important;
     }
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   73. PIL OPERATOR TERLALU SEMPIT -- TEKS TERPOTONG
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: pil 153px, isinya butuh lebih banyak:
+     "Semua Operator"  dapat 79px, butuh 121px  -> terpotong
+     "(1)"             dapat 11px, butuh  15px  -> terpotong
+     "Mobile Legends"  dapat 79px, butuh 116px  -> terpotong
+
+   Hitungan lebar pil 153px:
+     padding 10+10 = 20
+     ikon 24
+     gap 8
+     sisa untuk teks = 153 - 20 - 24 - 8 = 101px
+     tapi teks + hitungan "(1)" butuh 121 + 6 + 15 = 142px
+
+   Kekurangan ~41px. Perbaikan: perlebar kolom minimum supaya teks utuh
+   tanpa membuat kolom jadi terlalu besar.
+
+   minmax(148px) -> minmax(200px): pada 1116px menghasilkan 5 kolom
+   (223px masing-masing), teks muat dengan lega. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+}
+
+/* Padding pil sedikit lebih rapat supaya teks dapat lebih banyak ruang */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill {
+    padding: 0 9px !important;
+    gap: 7px !important;
+}
+
+/* Hitungan "(1)" tidak boleh menyusut -- ia pendek dan penting */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill .pr-teks-kecil {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+    color: var(--dk-ink-3) !important;
+}
+
+/* Nama operator: mengisi sisa ruang, boleh menyusut kalau benar-benar perlu */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill .pr-lentur,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill .pr-potong-teks {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+@media (max-width: 1023.98px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box {
+        grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
