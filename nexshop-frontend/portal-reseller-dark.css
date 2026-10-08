@@ -6555,3 +6555,40 @@ body.public-login-page input:-webkit-autofill {
     color: var(--ax-ink-3) !important;
     opacity: 1 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   79. GRID TINGKATAN: aturan mobile yang hilang
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: `#tvTierGrid` hanya punya SATU aturan, di `inline-styles.css`:
+       [data-csp-style="s829b74715455ec"]{display:grid;
+         grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.35rem}
+
+   MASALAHNYA: `minmax(240px, 1fr)` adalah LEBAR MINIMUM 240px. Di layar
+   yang lebih sempit dari 240px (mis. 320px dengan padding, atau layar lipat),
+   kolom itu TIDAK BISA menyusut lagi -> grid MELUBER keluar wadah.
+
+   `inline-styles.css` dimuat SEMUA halaman jadi tidak boleh disentuh (satu
+   perubahan = seluruh situs berisiko). Ditambahkan di sini, khusus portal.
+
+   `minmax(0, 1fr)` memperbolehkan kolom menyusut sampai 0 -- jadi grid
+   selalu muat berapa pun lebar layarnya. */
+
+@media (max-width: 560px) {
+    #tvTierGrid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+}
+
+/* Jaring pengaman untuk lebar sangat sempit: berapa pun layarnya, grid tidak
+   boleh meluber. `min-width: 0` pada kartu mencegah isinya (teks panjang
+   tanpa spasi) memaksa lebar minimum. */
+#tvTierGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)) !important;
+}
+
+#tvTierGrid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
