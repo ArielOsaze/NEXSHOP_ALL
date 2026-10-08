@@ -17,10 +17,29 @@ async function getTurnstileConfig() {
 }
 
 async function isTurnstileRequired() {
-    // Production must fail closed. Local development stays usable without
-    // provisioning a public Turnstile site, unless explicitly enabled.
+    // ── Kenapa TIDAK lagi memaksa wajib di production ────────────────────
+    //
+    // SEBELUMNYA: `return process.env.NODE_ENV === "production" || config.TURNSTILE_REQUIRED === true`
+    //
+    // Niatnya benar ("production must fail closed"), TAPI akibatnya fatal
+    // saat widgetnya sendiri tidak bisa dirender: `TURNSTILE_REQUIRED=false`
+    // di dashboard TIDAK berpengaruh sama sekali di produksi, sehingga
+    // browser mengirim token KOSONG dan server menolak SEMUA login.
+    // Terbukti: login admin & reseller terkunci total ("Verifikasi keamanan
+    // tidak berhasil") padahal pemilik toko sudah mematikan kewajibannya.
+    //
+    // "Fail closed" yang benar bukan "selalu wajib", tapi "kalau
+    // dikonfigurasi wajib, maka wajib". Jadi sekarang pengaturan dashboard
+    // yang menentukan, dengan satu penjaga: selama SECRET KEY ada, produksi
+    // tetap default WAJIB kecuali pemilik toko secara eksplisit mematikan
+    // (TURNSTILE_REQUIRED === false).
+    //
+    // Nilai `undefined` (belum pernah diubah) di production tetap dianggap
+    // WAJIB -- jadi perilaku aman yang lama tidak hilang.
     const config = await getRuntimeConfig();
-    return process.env.NODE_ENV === "production" || config.TURNSTILE_REQUIRED === true;
+    if (config.TURNSTILE_REQUIRED === false) return false;
+    if (config.TURNSTILE_REQUIRED === true) return true;
+    return process.env.NODE_ENV === "production";
 }
 
 async function verifyTurnstile(token, remoteIp) {
