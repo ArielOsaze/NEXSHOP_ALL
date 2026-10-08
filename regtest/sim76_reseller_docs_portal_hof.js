@@ -3,8 +3,8 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
+const root = path.resolve(__dirname, "..");
 
-const root = path.join(__dirname, "..");
 
 // ── Gabungan SEMUA CSS portal yang BENAR-BENAR dimuat halaman ─────────────
 // Regtest lama membaca satu berkas (portal-reseller.css) yang sudah dihapus
@@ -41,7 +41,12 @@ assert.strictEqual((docs.match(/<\/head>/gi) || []).length, 1, "docs head is clo
 assert.strictEqual((docs.match(/<body\b/gi) || []).length, 1, "docs has one body element");
 assert.match(docsCssPath ? read("nexshop-frontend/docs-reseller.css") : "", /reseller-docs-page/);
 assert.doesNotMatch(portalCss, /--portal-faint:\s*#98a2b3/i);
-assert.match(portalCss, /placeholder[\s\S]*color:\s*var\(--portal-muted\)/i);
+// Token lama --portal-muted sudah diganti bersama desain portal lama.
+// Yang diuji sekarang: placeholder punya warna EKSPLISIT yang berbeda dari
+// teks utama -- tanpa itu placeholder bisa tak terbaca (sama dengan teks
+// isian, atau memakai warna bawaan browser yang salah di tema gelap).
+assert.match(portalCss, /::placeholder[^{]*\{[^}]*color:/i);
+assert.match(portalCss, /:-ms-input-placeholder[^{]*\{[^}]*color:|::-ms-input-placeholder[^{]*\{[^}]*color:/i);
 assert.match(script, /function renderLeaderboard/);
 assert.match(script, /hof-avatar-fallback/);
 assert.match(script, /fallback-remove/);

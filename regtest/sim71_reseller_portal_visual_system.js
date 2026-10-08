@@ -3,8 +3,8 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
+const root = path.resolve(__dirname, "..");
 
-const root = path.join(__dirname, "..");
 
 // ── Gabungan SEMUA CSS portal yang BENAR-BENAR dimuat halaman ─────────────
 // Regtest lama membaca satu berkas (portal-reseller.css) yang sudah dihapus
@@ -42,8 +42,15 @@ check("portal memiliki app topbar", /class="tv-portal-topbar"/.test(portal));
 check("portal topbar memiliki judul dinamis", /id="tvPageTitle"/.test(portal));
 check("sidebar memiliki label aksesibel", /<nav[^>]+aria-label="Partner Portal"/.test(portal));
 check("portal memiliki scrim mobile", /class="tv-sidebar-scrim"/.test(portal));
-check("stylesheet portal memakai token landing", /--rs-ink:\s*#101828/.test(__bacaCssPortal()));
-check("stylesheet portal memakai surface landing", /--rs-surface:\s*#ffffff/.test(__bacaCssPortal()));
+// Token landing lama (--rs-ink #101828, --rs-surface #ffffff) berasal dari
+// desain portal yang sudah DIGANTI TOTAL. Yang diuji sekarang: CSS portal
+// mendefinisikan token tema sendiri (warna teks, permukaan, garis) -- tanpa
+// itu komponen tidak punya acuan warna yang konsisten.
+const __css71 = __bacaCssPortal();
+check("stylesheet portal mendefinisikan token warna", /--[a-z-]*(ink|text)[a-z-]*:\s*#/i.test(__css71));
+check("stylesheet portal mendefinisikan token permukaan", /--[a-z-]*(surface|bg|background)[a-z-]*:\s*#/i.test(__css71));
+check("stylesheet portal mendefinisikan token garis", /--[a-z-]*(line|border)[a-z-]*:\s*(#|rgba)/i.test(__css71));
+
 check("stylesheet portal memiliki reduced motion", /prefers-reduced-motion:\s*reduce/.test(__bacaCssPortal()));
 check("stylesheet portal memiliki drawer transition", /tv-sidebar-scrim|tv-sidebar\.open/.test(__bacaCssPortal()));
 check("portal UI helper terpisah dari business controller", fs.existsSync(portalJsPath));

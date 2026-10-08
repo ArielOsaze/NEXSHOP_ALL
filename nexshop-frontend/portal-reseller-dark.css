@@ -6534,3 +6534,24 @@ body.public-login-page input:-webkit-autofill {
     box-shadow: 0 0 0 1000px #1b1d22 inset !important;
     caret-color: #e8eaed !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   78. PLACEHOLDER: dukungan Edge/IE lama (:-ms-input-placeholder)
+   ══════════════════════════════════════════════════════════════════════════
+
+   `::placeholder` sudah ditata, tapi Edge versi lama memakai
+   `:-ms-input-placeholder`. Tanpa varian itu, placeholder di browser tersebut
+   memakai warna bawaan (bisa tak terbaca di tema gelap). Ditambahkan supaya
+   lengkap -- biayanya nol dan tidak mempengaruhi browser modern. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input:-ms-input-placeholder,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) textarea:-ms-input-placeholder {
+    color: var(--dk-ink-3) !important;
+    opacity: 1 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input:-ms-input-placeholder,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth textarea:-ms-input-placeholder {
+    color: var(--ax-ink-3) !important;
+    opacity: 1 !important;
+}

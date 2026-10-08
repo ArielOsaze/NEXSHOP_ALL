@@ -3,8 +3,8 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
+const root = path.resolve(__dirname, "..");
 
-const root = path.join(__dirname, "..");
 
 // ── Gabungan SEMUA CSS portal yang BENAR-BENAR dimuat halaman ─────────────
 // Regtest lama membaca satu berkas (portal-reseller.css) yang sudah dihapus
