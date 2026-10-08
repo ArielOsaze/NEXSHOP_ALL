@@ -1,0 +1,76 @@
+
+/* ══════════════════════════════════════════════════════════════════════════
+   67. BUG MOBILE: TAB BERTUMPUK VERTIKAL + jarak 24px dari gap mendatar
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR di 390x844:
+     .tv-auth-tabs  y=160 bawah=242  tinggi 81px  gap=24px
+       TAB 1 "Masuk Portal Reseller"  y=160 bawah=188  (h=28)
+       TAB 2 "Daftar Baru & KYC"      y=212 bawah=241  (h=28)
+                                      ^ 24px DI BAWAH tab 1
+
+   Dua masalah sekaligus:
+   (a) Tab BERTUMPUK vertikal, bukan berdampingan -- wadahnya jadi 81px
+       padahal isinya cuma 28px.
+   (b) `gap: 24px` yang kupasang untuk tab MENDATAR ikut berlaku sebagai
+       jarak VERTIKAL, jadi ada celah 24px di antara keduanya.
+
+   Akar: bagian 62 menulis `display: flex` pada .tv-auth-tabs, tapi aturan
+   lain (2 ID, dimuat lebih akhir) menang dan mengembalikannya ke
+   `display: block` -- sehingga anak-anaknya menumpuk.
+
+   Perbaikan: `flex-direction: row` + `flex-wrap: wrap` dengan selektor
+   yang cukup kuat, dan `gap` hanya untuk sumbu mendatar
+   (`column-gap`), supaya kalau pun membungkus tidak ada celah aneh. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: flex-end !important;
+    column-gap: 24px !important;
+    row-gap: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--ax-line) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    margin: 0 0 20px 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs > .tv-auth-tab,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs > .tv-auth-tab {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 0 0 10px 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    background: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    font-size: 13.5px !important;
+    font-weight: 550 !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+}
+
+/* Layar sangat sempit: kalau dua tab tidak muat berdampingan, biarkan
+   membungkus TANPA celah vertikal yang aneh (row-gap 0 sudah di atas). */
+@media (max-width: 359.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        column-gap: 16px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs > .tv-auth-tab,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs > .tv-auth-tab {
+        font-size: 12.8px !important;
+    }
+}

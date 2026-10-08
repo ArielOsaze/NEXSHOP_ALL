@@ -1,0 +1,11 @@
+fix(produk): sisa luber CODE & operator di 390px + topbar-status di 768px
+
+DIUKUR: "CODE" dan ".tv-product-operator" meluber keluar kartu 173px di
+390x844. Keduanya "white-space: nowrap" di dalam baris flex yang tidak
+mengizinkan penyusutan (min-width default auto), sehingga teks panjang
+mendorong keluar alih-alih terpotong.
+
+Perbaikan: min-width:0 + flex:1 1 auto + ellipsis. Nama produk 3 baris di
+layar sempit. Baris harga tidak saling mendorong.
+
+Sekalian: .tv-topbar-status/.tv-topbar-link yang meluber di 768px.

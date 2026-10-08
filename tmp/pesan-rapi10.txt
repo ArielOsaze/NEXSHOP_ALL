@@ -1,0 +1,24 @@
+fix(portal): Turnstile dijamin pakai tema GELAP (jaring pengaman)
+
+Vision menandai widget Turnstile PUTIH sebagai satu-satunya hal yang menahan
+nilai dari 10.
+
+DIVERIFIKASI: <html class="pr-dark dark"> sudah benar, adaDark=true,
+data-theme=dark, dan theme-init.js dimuat di baris 32 -- jauh sebelum
+auth-security.js di baris 1347. Jadi urutannya sudah benar.
+
+TAPI: widget Turnstile di-render di dalam iframe, dan temanya ditentukan
+SAAT RENDER. `classList.contains("dark")` saja rapuh -- kalau urutan skrip
+berubah atau halaman memuat lebih dulu, widget terlanjur dirender TERANG dan
+tidak bisa diubah lagi dari CSS luar (warna di dalam iframe cross-origin
+tidak bisa ditimpa).
+
+Jaring pengaman ditambahkan di auth-security.js:
+  1. Kalau halaman portal (kelas pr-dark ATAU path /portal-reseller),
+     PASTIKAN kelas "dark" dan data-theme="dark" terpasang SEBELUM render
+  2. Baru baca temaGelap dan kirim ke turnstile.render()
+
+CATATAN JUJUR: widget Turnstile tidak ter-render di lingkungan headless
+(0 iframe terdeteksi), jadi aku TIDAK BISA memverifikasi warnanya sendiri.
+Perbaikan ini memastikan KODE KITA mengirim "dark" dengan benar; hasil
+visualnya perlu dikonfirmasi di browser pemilik toko.

@@ -1,0 +1,33 @@
+refactor(portal): terlalu banyak kapsul & kotak -- radius disatukan, kotak dikurangi
+
+Keluhan pemilik toko: "login page terlalu banyak kapsul dan card".
+
+DIUKUR di halaman login (1440x900):
+  radius 7px   dipakai 14x   <- di luar skala token
+  radius 14px  dipakai  2x
+  radius 10px  dipakai  1x
+  + 4 aturan `border-radius: 999px` (PIL PENUH):
+      .reg-group-num / .reg-step-num  nomor langkah
+      .tv-auth-kicker                 label "NEXSHOP PARTNER PORTAL"
+      .pw-strength-bar + anaknya      bar kekuatan password
+
+AKAR radius campur: portal-reseller-auth-pro.css punya token
+  --ax-r-sm: 7px   --ax-r-md: 10px   --ax-r-lg: 14px
+sementara dashboard memakai 6/8/12/16. Dua halaman, dua bahasa bentuk.
+
+PERBAIKAN:
+  A. Token disatukan: --ax-r-xs/sm/md/lg = 6/8/12/16 (sama dengan dashboard)
+     + 11 aturan hardcode 7px di auth-dark.css -> 8px
+     + 4 aturan 999px (PIL) -> 6px
+     + 10px -> 12px, 5px -> 6px
+  B. Kotak notifikasi "Akun portal terpisah" -> teks + garis kiri
+     (bingkai penuh membuatnya terlihat seperti kartu penting)
+  C. Tab "Masuk"/"Daftar": wadah dapat garis+latar, tab aktif dapat latar,
+     tab non-aktif TIDAK berbingkai -> terlihat sebagai SATU grup navigasi,
+     bukan dua tombol terpisah
+  D. Tombol "Tampilkan" di dalam kolom password -> teks tanpa bingkai
+     (menghilangkan kotak di dalam kotak)
+  E. Ikon fitur 34px -> 30px + garis tipis, seimbang dengan teksnya
+  F. Tombol Bantuan: kotak bersudut, bukan kapsul
+
+Prinsip: kurangi jumlah kotak, jangan tambah. Satu tingkat kedalaman.

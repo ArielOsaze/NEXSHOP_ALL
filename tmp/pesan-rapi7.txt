@@ -1,0 +1,18 @@
+fix(portal): BUG BUATAN SENDIRI -- '#sectionDashboard > *:last-child' kena .tv-console-main
+
+Bagian 55 menulis:
+  #sectionDashboard > *:last-child { margin-bottom: 64px !important }
+
+Anak terakhir #sectionDashboard adalah .tv-console-main (WADAH halaman),
+bukan elemen konten. Jadi margin 64px menempel di wadah dan menambah tinggi
+dokumen: 964px di layar 900px.
+
+Lebih buruk lagi: selektor itu punya 2 ID (":has(#sectionDashboard)" +
+"#sectionDashboard") sehingga MENGALAHKAN perbaikan bagian 56 yang cuma
+1 ID -- pola yang sudah terjadi berkali-kali di sesi ini.
+
+Perbaikan: aturan salah itu DIHAPUS dari sumbernya (bukan ditimpa), dan
+komentar ditambahkan supaya tidak terulang.
+
+Pelajaran: '*:last-child' pada wadah halaman mengenai WADAH, bukan konten.
+Kalau mau ruang aman, target elemen berisi konten secara eksplisit.

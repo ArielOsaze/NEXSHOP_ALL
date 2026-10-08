@@ -2733,7 +2733,12 @@
     border: 0 !important;
     border-radius: 8px !important;
     background: none !important;
-    overflow: hidden !important;
+    /* JANGAN overflow:hidden -- Cloudflare merender widget DI DALAM wadah
+       ini. Widget compact tingginya ~146px, sedangkan min-height kita cuma
+       65px. Dengan overflow:hidden, bagian bawah widget TERPOTONG dan user
+       melihat kotak terpotong / kosong. Widget pihak ketiga mengatur
+       ukurannya sendiri; wadah kita hanya menyediakan ruang. */
+    overflow: visible !important;
 }
 
 .rs-portal-page .auth-turnstile[hidden] {

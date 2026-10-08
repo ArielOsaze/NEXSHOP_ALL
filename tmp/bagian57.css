@@ -1,0 +1,83 @@
+
+/* ══════════════════════════════════════════════════════════════════════════
+   57. KARTU LOGIN MASIH KEGEDEAN: 652px, isinya hanya 390px
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR pada kartu login:
+
+     kartu           652px   pad=22/20
+       kepala         58px   mb=14   pt=0  pb=14
+         logo         40px
+         judul        43px
+       tab            47px   mb=14   pt=4  pb=4
+       catatan        71px   mb=14
+       form          390px   pt=20  gap=12
+         91 + 70 + 71 + 46 + 44 = 322px isi + 4 gap x 12 = 48 + pt 20
+
+   Total isi 58+47+71+390 = 566px, tapi kartu 652px -> ada 86px dari
+   padding kartu (22+20=42) + margin anak (14x3=42) + sisa 2px.
+
+   Yang masih bisa dirapikan TANPA mengorbankan keterbacaan:
+     1. Kepala kartu: `pb=14` + `mb=14` = 28px jarak. Cukup 10+10=20px.
+     2. Catatan "Akun portal terpisah": 71px untuk 2 baris teks. Rapatkan.
+     3. Tab: 47px (38 + padding 4x2 + garis). Kurangi padding jadi 3px.
+     4. Logo 40px -> 36px (masih jelas, menghemat 4px).
+
+   Hasil: kartu turun ke ~590px, tetap nyaman dibaca. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-head {
+    padding-bottom: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-logo {
+    width: 36px !important;
+    height: 36px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs {
+    padding: 3px !important;
+    margin-bottom: 10px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [class*="separation-note"] {
+    margin-bottom: 10px !important;
+    gap: 4px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [class*="separation-note"] span {
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note strong {
+    margin-bottom: 2px !important;
+    font-size: 12.8px !important;
+    line-height: 1.4 !important;
+}
+
+/* Form: jarak antar field 12 -> 10px */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerRegister,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #authPaneLogin form,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #authPaneRegister form {
+    gap: 10px !important;
+    padding-top: 16px !important;
+}
+
+/* Judul & subjudul kartu: rapatkan */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-title {
+    margin-bottom: 2px !important;
+    line-height: 1.25 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-subtitle {
+    line-height: 1.4 !important;
+}
+
+/* Padding kartu: 22/20 -> 18/18 */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card {
+    padding: 18px !important;
+}

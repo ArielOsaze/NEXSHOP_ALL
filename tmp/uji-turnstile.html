@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</head><body style="background:#111;color:#fff;font:14px sans-serif;padding:30px">
+<h3>Uji Turnstile</h3><div id="ts" style="min-height:65px"></div>
+<pre id="hasil">menunggu...</pre>
+<script>
+(function(){
+  var mulai = Date.now();
+  var cek = setInterval(function(){
+    if (window.turnstile) {
+      clearInterval(cek);
+      try {
+        window.turnstile.render('#ts', { sitekey: '0x4AAAAAAEbiP26gqTeEPJvJ', theme: 'dark' });
+      } catch(e) { document.getElementById('hasil').textContent = 'RENDER ERROR: ' + e.message; return; }
+      setTimeout(function(){
+        var el = document.getElementById('ts');
+        var f = el.querySelector('iframe');
+        var out = {
+          adaIframe: !!f,
+          ukuran: f ? Math.round(f.getBoundingClientRect().width)+'x'+Math.round(f.getBoundingClientRect().height) : null,
+          anak: el.children.length,
+          htmlAnak: el.innerHTML.slice(0,120),
+          tungguMs: Date.now() - mulai
+        };
+        document.getElementById('hasil').textContent = JSON.stringify(out);
+        document.title = 'HASIL:' + JSON.stringify(out);
+      }, 12000);
+    }
+    if (Date.now() - mulai > 25000) { clearInterval(cek); document.title = 'HASIL:GAGAL-turnstile-tidak-siap'; }
+  }, 400);
+})();
+</script></body></html>

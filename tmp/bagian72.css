@@ -1,0 +1,174 @@
+
+/* ══════════════════════════════════════════════════════════════════════════
+   72. BUG BESAR: PIL OPERATOR JADI 7 BARIS SELEBAR PENUH
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR di view-products (1440px):
+     .tv-operator-grid-box   display=flex  flex-direction=COLUMN
+                             grid-template-columns: repeat(auto-fill, minmax(126px, 1fr))
+                             ^ kolom grid DIABAIKAN karena display-nya flex!
+     .tv-operator-pill       1114 x 33px  <- SETIAP PIL SELEBAR PENUH
+     jumlah pil              7 buah -> 7 baris raksasa bertumpuk (281px)
+
+   Ini persis pola bug yang sama dengan `.tv-product-cards-grid` (bagian 69):
+   `display: flex` menimpa `display: grid`, sehingga `grid-template-columns`
+   yang sudah ditulis dengan benar TIDAK PERNAH BERLAKU, dan setiap anak
+   melebar penuh.
+
+   Akibatnya halaman produk punya 7 baris kotak selebar 1114px yang
+   menghabiskan 281px tinggi hanya untuk memilih operator -- itu yang
+   membuat tata letak terasa "ga rapi".
+
+   Perbaikan: `display: grid` harus menang, supaya pil operator tersusun
+   banyak kolom kecil. Diukur ulang setelah perbaikan. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)) !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    overflow: visible !important;
+}
+
+/* Pil operator: sekarang benar-benar pil di dalam sel grid, bukan baris
+   selebar halaman. Tetap KOTAK (radius 8px), bukan kapsul. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    border: 1px solid var(--dk-line-2) !important;
+    border-radius: var(--dk-r-sm) !important;
+    background: var(--dk-surface-2) !important;
+    color: var(--dk-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill.is-aktif,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill.active,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill[aria-pressed="true"] {
+    border-color: var(--dk-accent-line) !important;
+    background: var(--dk-accent-soft) !important;
+    color: var(--dk-ink) !important;
+    font-weight: 650 !important;
+}
+
+/* Teks di dalam pil: boleh menyusut, tidak mendorong keluar */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill > span,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill > strong,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill > div {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* Ikon operator di dalam pil: ukuran tetap, jangan melar */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill img,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill svg,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-thumb,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-thumb img {
+    flex: 0 0 auto !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    max-width: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    object-fit: contain !important;
+    border-radius: 6px !important;
+}
+
+/* ── Sub-tab varian (kalau ada) juga harus grid, bukan baris raksasa ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-subvariant-tabs,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-subvariant-tabs-scroll {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+}
+
+/* ── Layar sempit: kolom operator lebih sedikit ── */
+@media (max-width: 1023.98px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box {
+        grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill {
+        height: 36px !important;
+        min-height: 36px !important;
+        max-height: 36px !important;
+        padding: 0 8px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill img,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill svg,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-thumb,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-thumb img {
+        width: 20px !important;
+        height: 20px !important;
+        min-width: 20px !important;
+        max-width: 20px !important;
+        min-height: 20px !important;
+        max-height: 20px !important;
+    }
+}
+
+/* ── Judul halaman: seimbangkan ukuran dengan subjudulnya ──
+   DIUKUR: .tv-page-title 24px vs .tv-page-subtitle 13.5px -- selisihnya
+   besar sampai terasa tidak seimbang. Diturunkan ke 21px. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-title {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.25 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-subtitle {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+}
+
+@media (max-width: 640px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-title {
+        font-size: 18px !important;
+    }
+}

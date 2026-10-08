@@ -1,0 +1,19 @@
+polish(portal): konsistensi kapitalisasi lencana + aria-label tombol refresh
+
+DIUKUR pada semua lencana/label kecil:
+  transform=uppercase  "SILVER" / "MITRA" / "SILVER · 2%" / "RESELLER PORTAL"
+                       / "MEMBER CODE" / "KREDIT / SALDO MODAL"
+  transform=NONE       "Akun Terverifikasi"  <- SATU-SATUNYA yang beda
+
+Diseragamkan: label SEKSI tetap kapital + jarak huruf, lencana STATUS
+memakai Title Case yang konsisten (kapital penuh akan jadi
+"AKUN TERVERIFIKASI" yang berat untuk teks panjang).
+
+Tombol refresh: `title` sudah ada ("Perbarui Grafik") tapi pembaca layar
+lebih mengandalkan `aria-label` -> ditambahkan aria-label eksplisit.
+
+KLAIM VISION LAIN DIVERIFIKASI DAN SALAH:
+  - "banyak putih murni di dark mode" -> hanya 1 (teks tombol Deposit,
+    memang harus putih di atas latar cyan gelap)
+  - "tombol Deposit outline, tidak menonjol" -> bg=rgb(14,116,144) SOLID
+  - "focus ring tidak ada" -> terukur "2px solid rgb(34,211,238)" ADA

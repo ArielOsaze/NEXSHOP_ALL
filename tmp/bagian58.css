@@ -1,0 +1,41 @@
+
+/* ══════════════════════════════════════════════════════════════════════════
+   58. URUTAN KOLOM METRIK TERBALIK (temuan nyata, diverifikasi angka)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR pada kolom metrik:
+
+     DIV.tv-stat-metric-date     y=431  order=2   "Hari ini, 7 Oktober"
+     DIV.tv-stat-metric-values   y=403  order=0   "0 trx  Rp 0"
+
+   `nilai y=403` berada DI ATAS `tanggal y=431` -- urutannya TERBALIK.
+   Padahal di HTML urutan aslinya benar (tanggal dulu, baru nilai).
+
+   AKAR: `.tv-stat-metric-col` memakai `flex-direction: column` + ada
+   `order` yang tidak konsisten antara elemen. `order: 0` pada nilai dan
+   `order: 2` pada tanggal membuat nilai naik ke atas.
+
+   Perbaikan: pakai `order` eksplisit -- tanggal 1, nilai 2. Dengan begitu
+   urutannya tidak bergantung pada urutan HTML atau aturan lain.
+
+   CATATAN: klaim vision lain DIVERIFIKASI dan SALAH:
+     - "grafik kosong ~200px"   -> terukur 68px (23% kartu)
+     - "badge berbentuk pil"    -> terukur rad=4 vs setengah 10-11,6 = kotak
+     - "ikon keamanan tidak sejajar" -> gap seragam 8px; X berbeda karena
+       itu 2 KOLOM (bukan satu baris) -- memang begitu desainnya */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-date {
+    order: 1 !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-values {
+    order: 2 !important;
+    margin: 0 !important;
+}
