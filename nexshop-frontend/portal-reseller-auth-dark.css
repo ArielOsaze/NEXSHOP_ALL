@@ -8,19 +8,19 @@
       kebanyakan minimalis dan proper"
 
    TOKEN DARK DIAMBIL DARI ADMIN (admin-cockpit.css :root[data-theme=dark]):
-       --bg-void:   #0F0F0F    kanvas
-       --bg-panel:  #181818    kartu
-       --bg-panel-2:#202020    hover
-       --bg-panel-3:#292929    tertekan
-       --line:      #3D3D3D
-       --line-soft: #2A2A2A
-       --text:      #F0F0F0
-       --text-muted:#B8B8B8    8.9:1
+       --bg-void:   var(--nx-void)    kanvas
+       --bg-panel:  var(--nx-surface)    kartu
+       --bg-panel-2:var(--nx-surface-2)    hover
+       --bg-panel-3:var(--nx-surface-3)    tertekan
+       --line:      var(--nx-line-2)
+       --line-soft: var(--nx-line)
+       --text:      var(--nx-ink)
+       --text-muted:var(--nx-ink-2)    8.9:1
        --text-dim:  #949494    5.8:1
 
    AKSEN: cyan NexShop var(--nx-accent) (admin memakai teal #4ECFB8 untuk panel admin;
    portal mitra tetap cyan supaya konsisten dengan situs publik).
-   Kontras var(--nx-accent) di atas #181818 = 10.4:1 -- LULUS.
+   Kontras var(--nx-accent) di atas var(--nx-surface) = 10.4:1 -- LULUS.
 
    MASALAH YANG DIPERBAIKI (terukur di viewport 595x975):
      1. LEBAR KOLOM ISIAN TIDAK KONSISTEN:
@@ -44,13 +44,13 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) {
-    background: #0F0F0F !important;
-    color: #F0F0F0 !important;
+    background: var(--nx-void) !important;
+    color: var(--nx-ink) !important;
     color-scheme: dark;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth {
-    background: #0F0F0F !important;
+    background: var(--nx-void) !important;
 }
 
 /* Aurora/spotlight dihapus: minimalis = tidak ada hiasan bergerak */
@@ -68,8 +68,8 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneRegister {
-    background: #181818 !important;
-    border: 1px solid #3D3D3D !important;
+    background: var(--nx-surface) !important;
+    border: 1px solid var(--nx-line-2) !important;
     border-radius: 12px !important;
     box-shadow: none !important;
 }
@@ -84,7 +84,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) h4,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-title,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-group-title {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
     font-weight: 700 !important;
     letter-spacing: -0.01em;
 }
@@ -92,7 +92,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) p,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-subtitle,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-group-hint {
-    color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
 }
 
 /* Teks bantuan: 12.8px minimum, warna 5.8:1 (batas bawah yang masih lolos) */
@@ -114,7 +114,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) [role="tablist"] {
     background: none !important;
     border: 0 !important;
-    border-bottom: 1px solid #3D3D3D !important;
+    border-bottom: 1px solid var(--nx-line-2) !important;
     border-radius: 0 !important;
     padding: 0 !important;
     gap: 20px !important;
@@ -142,13 +142,13 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab.is-active,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab.active,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [role="tab"][aria-selected="true"] {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
     border-bottom-color: var(--nx-accent) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab:hover,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [role="tab"]:hover {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -157,7 +157,7 @@
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .form-label,
 .rs-portal-page:has(#sectionAuth:not([hidden])) label {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
     font-size: 13.5px !important;
     font-weight: 600 !important;
     line-height: 1.4 !important;
@@ -208,10 +208,10 @@
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    background: #202020 !important;
-    border: 1px solid #3D3D3D !important;
+    background: var(--nx-surface-2) !important;
+    border: 1px solid var(--nx-line-2) !important;
     border-radius: 8px !important;
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
     font-size: 15px !important;
     font-family: inherit !important;
     line-height: 1.4 !important;
@@ -279,10 +279,10 @@
     height: 30px !important;
     width: auto !important;
     padding: 0 10px !important;
-    background: #292929 !important;
-    border: 1px solid #3D3D3D !important;
+    background: var(--nx-surface-3) !important;
+    border: 1px solid var(--nx-line-2) !important;
     border-radius: 6px !important;
-    color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
     font-size: 12.8px !important;
     font-weight: 600 !important;
     font-family: inherit !important;
@@ -297,9 +297,9 @@
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"]:hover,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:hover {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
     border-color: var(--nx-accent) !important;
-    background: #333333 !important;
+    background: var(--nx-line-2) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"]:focus-visible,
@@ -332,7 +332,7 @@
     background: #16302C !important;
     border: 1px solid #2A4A44 !important;
     border-radius: 8px !important;
-    color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
     font-size: 13px !important;
     line-height: 1.55 !important;
     padding: 11px 13px !important;
@@ -379,9 +379,9 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-ghost,
 .rs-portal-page:has(#sectionAuth:not([hidden])) button[type="button"]:not(.pw-lihat):not([id^="sakelarPassword"]) {
     background: transparent !important;
-    border: 1px solid #3D3D3D !important;
+    border: 1px solid var(--nx-line-2) !important;
     border-radius: 8px !important;
-    color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
     font-size: 14px !important;
     font-weight: 600 !important;
     min-height: 44px !important;
@@ -390,7 +390,7 @@
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-ghost:hover {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
     border-color: var(--nx-accent) !important;
 }
 
@@ -400,12 +400,12 @@
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-group-title,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-section-title {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
     font-size: 15px !important;
     font-weight: 700 !important;
     margin: 24px 0 14px !important;
     padding-bottom: 10px !important;
-    border-bottom: 1px solid #2A2A2A !important;
+    border-bottom: 1px solid var(--nx-line) !important;
     display: block !important;
 }
 
@@ -431,15 +431,15 @@
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-side h2,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-side p {
-    color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-side h2 {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature {
-    color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
     font-size: 13.5px !important;
 }
 
@@ -457,9 +457,9 @@
     font-size: 13.5px !important;
     line-height: 1.55 !important;
     padding: 11px 13px !important;
-    border: 1px solid #3D3D3D !important;
-    background: #202020 !important;
-    color: #F0F0F0 !important;
+    border: 1px solid var(--nx-line-2) !important;
+    background: var(--nx-surface-2) !important;
+    color: var(--nx-ink) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -513,7 +513,7 @@
    dibaca".
 
    TERUKUR: .reg-step-label memakai warna rgb(15, 23, 42) -- itu INK GELAP
-   yang dirancang untuk latar TERANG. Di latar gelap #0F0F0F kontrasnya
+   yang dirancang untuk latar TERANG. Di latar gelap var(--nx-void) kontrasnya
    hanya 1.06:1 -- praktis TIDAK TERBACA.
 
    Ini bug yang muncul karena tema terang -> gelap: warna ink lama tetap
@@ -524,7 +524,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-label {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
     font-size: 13.5px !important;
     font-weight: 700 !important;
 }
@@ -540,25 +540,25 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num.is-active {
     background: var(--nx-accent) !important;
-    color: #0F0F0F !important;
+    color: var(--nx-void) !important;
     font-weight: 800 !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num:not(.is-active) {
-    background: #292929 !important;
+    background: var(--nx-surface-3) !important;
     color: #949494 !important;
 }
 
 /* Garis penghubung antar langkah */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-line,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step + .reg-step::before {
-    background: #3D3D3D !important;
+    background: var(--nx-line-2) !important;
 }
 
 /* Judul grup (Akun Portal / Data Diri) — pastikan terang, bukan ink gelap */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-group-title,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="group-title"] {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-group-hint,
@@ -573,7 +573,7 @@
 
    DITEMUKAN dengan MENGHITUNG KONTRAK WCAG SETIAP ELEMEN TEKS:
    9 teks GAGAL ambang 4.5:1. Semuanya warna ink gelap yang dirancang untuk
-   latar TERANG, tapi tetap dipakai setelah latar jadi #0F0F0F:
+   latar TERANG, tapi tetap dipakai setelah latar jadi var(--nx-void):
 
      KONTRAS   TEKS                                WARNA
      1.07:1    "Harga modal, bukan harga jual"     rgb(15, 23, 42)  <- HITAM
@@ -597,14 +597,14 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) strong,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature strong,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature b {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
 }
 
 /* Keterangan fitur (sebelumnya 4.03:1) */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature p,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-feature small {
-    color: #B8B8B8 !important;   /* 8.9:1 */
+    color: var(--nx-ink-2) !important;   /* 8.9:1 */
 }
 
 /* Kotak info "Akun portal terpisah" (sebelumnya 1.07:1 / 1.85:1) */
@@ -617,33 +617,33 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-note"] span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="info-box"] span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-note"] p {
-    color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
 }
 
 /* Tangkap semua <strong> dan <b> di dalam #sectionAuth -- tema terang
    mendefinisikannya sebagai ink gelap di banyak tempat. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth strong,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth b {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
 }
 
 /* Span tanpa kelas yang masih memakai warna ink lama */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth > div span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth > div p {
-    color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
 }
 
 /* Tombol "Tampilkan": cyan TERANG di latar gelap (sebelumnya 3.58:1) */
 .rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"],
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat__teks {
-    color: #7DD3E8 !important;   /* cyan terang, 8.6:1 di #292929 */
+    color: #7DD3E8 !important;   /* cyan terang, 8.6:1 di var(--nx-surface-3) */
 }
 
 /* Judul utama panel kiri */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-side h2,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="auth-side"] h2 {
-    color: #F0F0F0 !important;
+    color: var(--nx-ink) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -658,7 +658,7 @@
        background-clip: text;  -webkit-text-fill-color: transparent;
 
    --pr-ink di tema terang = #0f172a (HITAM). Jadi teksnya di-render
-   sebagai GRADIENT HITAM yang tidak terlihat di latar #0F0F0F.
+   sebagai GRADIENT HITAM yang tidak terlihat di latar var(--nx-void).
    getComputedStyle(el).color melaporkan rgb(240,240,240) -- menyesatkan,
    karena warna sebenarnya datang dari background-clip, bukan dari color.
 
@@ -674,8 +674,8 @@
     background-image: none !important;
     -webkit-background-clip: border-box !important;
     background-clip: border-box !important;
-    -webkit-text-fill-color: #F0F0F0 !important;
-    color: #F0F0F0 !important;
+    -webkit-text-fill-color: var(--nx-ink) !important;
+    color: var(--nx-ink) !important;
     animation: none !important;
 }
 
@@ -688,7 +688,7 @@
 
    TERUKUR: <form> punya background rgb(255, 255, 255) -- PUTIH PENUH.
 
-   Perbaikan: samakan dengan permukaan kartu (#181818).
+   Perbaikan: samakan dengan permukaan kartu (var(--nx-surface)).
    ══════════════════════════════════════════════════════════════════════════ */
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) form,
@@ -710,7 +710,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneRegister {
-    background-color: #181818 !important;
+    background-color: var(--nx-surface) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -740,8 +740,8 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth h2,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth h3,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth h4 {
-    -webkit-text-fill-color: #F0F0F0 !important;
-    color: #F0F0F0 !important;
+    -webkit-text-fill-color: var(--nx-ink) !important;
+    color: var(--nx-ink) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth p,
@@ -782,8 +782,8 @@
     background-color: #16302C !important;
     border: 1px solid #2A4A44 !important;
     border-radius: 8px !important;
-    color: #B8B8B8 !important;
-    -webkit-text-fill-color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
+    -webkit-text-fill-color: var(--nx-ink-2) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-note,
@@ -792,8 +792,8 @@
     background-color: #16302C !important;
     border: 1px solid #2A4A44 !important;
     border-radius: 8px !important;
-    color: #B8B8B8 !important;
-    -webkit-text-fill-color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
+    -webkit-text-fill-color: var(--nx-ink-2) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-note strong,
@@ -822,9 +822,9 @@
 /* Tombol Tampilkan: kunci latar gelapnya, jangan sampai dibatalkan aturan lain */
 .rs-portal-page:has(#sectionAuth:not([hidden])) button[id^="sakelarPassword"],
 .rs-portal-page:has(#sectionAuth:not([hidden])) button.pw-lihat {
-    background-color: #292929 !important;
+    background-color: var(--nx-surface-3) !important;
     background-image: none !important;
-    border: 1px solid #3D3D3D !important;
+    border: 1px solid var(--nx-line-2) !important;
     color: #7DD3E8 !important;
     -webkit-text-fill-color: #7DD3E8 !important;
 }
@@ -894,8 +894,8 @@
     border: 1px solid #2A4A44 !important;
     border-left: 3px solid var(--nx-accent) !important;
     border-radius: 8px !important;
-    color: #B8B8B8 !important;
-    -webkit-text-fill-color: #B8B8B8 !important;
+    color: var(--nx-ink-2) !important;
+    -webkit-text-fill-color: var(--nx-ink-2) !important;
     padding: 11px 13px !important;
 }
 
@@ -925,7 +925,7 @@
 
 /* Bar kekuatan password */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength-bar {
-    background: #292929 !important;
+    background: var(--nx-surface-3) !important;
     border-radius: 6px !important;
     height: 5px !important;
     overflow: hidden !important;
@@ -937,9 +937,9 @@
 
 /* Lencana "opsional" */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-opsional {
-    background: #292929 !important;
-    color: #B8B8B8 !important;
-    -webkit-text-fill-color: #B8B8B8 !important;
+    background: var(--nx-surface-3) !important;
+    color: var(--nx-ink-2) !important;
+    -webkit-text-fill-color: var(--nx-ink-2) !important;
     border-radius: 6px !important;
     font-size: 12.8px !important;
     font-weight: 600 !important;
@@ -948,8 +948,8 @@
 
 /* Kartu pilihan kanal (KYC) */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .channel-card {
-    background: #202020 !important;
-    border: 1px solid #3D3D3D !important;
+    background: var(--nx-surface-2) !important;
+    border: 1px solid var(--nx-line-2) !important;
     border-radius: 8px !important;
 }
 
@@ -983,9 +983,9 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword2,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-wrap button.pw-lihat,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button.pw-lihat {
-    background-color: #292929 !important;
+    background-color: var(--nx-surface-3) !important;
     background-image: none !important;
-    border: 1px solid #3D3D3D !important;
+    border: 1px solid var(--nx-line-2) !important;
     border-radius: 6px !important;
     color: #7DD3E8 !important;
     -webkit-text-fill-color: #7DD3E8 !important;
@@ -1037,7 +1037,7 @@
        color = rgb(184, 184, 184)  -> kontras 1.86:1  GAGAL
 
    Span tidak mewarisi warna tombol karena ada aturan lain
-   (#sectionAuth span { color: #B8B8B8 }) yang lebih spesifik.
+   (#sectionAuth span { color: var(--nx-ink-2) }) yang lebih spesifik.
 
    Perbaikan: paksa span di dalam tombol berlatar cyan supaya putih.
    ══════════════════════════════════════════════════════════════════════════ */
