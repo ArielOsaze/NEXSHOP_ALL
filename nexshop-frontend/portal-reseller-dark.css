@@ -5647,3 +5647,296 @@
         box-sizing: border-box !important;
     }
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   69. ANOMALI FOTO PRODUK PORTAL -- FOTO SEUKURAN GAMBAR ASLI (1024px)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR di view-products dengan 2 produk:
+     .tv-product-cards-grid  grid-template-columns = none  <- BUKAN grid!
+     .tv-product-card-item   1116 x 1199px   <- kartu setinggi 1199px
+     .tv-prod-photo-wrap     1114 x 1068px   <- pembungkus foto 1068px
+     img.tv-product-photo    1024 x 1024px   <- FOTO SEUKURAN ASLINYA
+                             natural=1024x1024, css width=1024px, max-width=100%
+
+   TIGA AKAR:
+
+   (1) SALAH NAMA KELAS. HTML memakai `.tv-prod-photo-wrap` (tanpa "uct"),
+       tapi CSS-ku menulis `.tv-product-photo-wrap`. Jadi pembungkus fotonya
+       TIDAK PERNAH kena aturan apa pun -- nol CSS. Ini bug buatan sendiri
+       yang sama polanya dengan `.tv-brand-logo-wrap` di bagian 28.
+
+   (2) GAMBAR TANPA BATAS. `img.tv-product-photo` tidak punya aturan
+       ukuran, jadi ia memakai lebar intrinsiknya (1024px) -- hanya dibatasi
+       `max-width: 100%` dari aturan global, yang tidak berguna karena
+       pembungkusnya sendiri ikut melebar.
+
+   (3) GRID TIDAK PERNAH JADI GRID. `.tv-product-cards-grid` punya
+       `grid-template-columns: none`, sehingga anak-anaknya bertumpuk
+       vertikal selebar penuh -- itu sebabnya setiap kartu 1116px.
+
+   Perbaikan: tentukan grid 3 kolom yang menyusut di layar kecil, kunci
+   tinggi pembungkus foto, dan beri gambar `object-fit: contain` dengan
+   ukuran 100% DARI PEMBUNGKUS (bukan dari gambar aslinya). */
+
+/* ── A. GRID PRODUK: benar-benar grid ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-cards-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+}
+
+/* ── B. KARTU PRODUK: kolom flex, tinggi seragam, tidak melar ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-card-item {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid var(--dk-line) !important;
+    border-radius: var(--dk-r-md) !important;
+    background: var(--dk-surface) !important;
+}
+
+/* ── C. PEMBUNGKUS FOTO: NAMA KELAS YANG BENAR (.tv-prod-photo-wrap) ──
+   Kelas lama yang salah tetap ditulis supaya kalau HTML berubah ke
+   `.tv-product-photo-wrap` nanti, aturannya sudah siap. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-prod-photo-wrap,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-photo-wrap {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 132px !important;
+    min-height: 132px !important;
+    max-height: 132px !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--dk-line) !important;
+    border-radius: 0 !important;
+    background: var(--dk-surface-2) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* ── D. GAMBAR PRODUK: dikunci pada PEMBUNGKUS, bukan ukuran aslinya ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) img.tv-product-photo,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-prod-photo-wrap img,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-photo-wrap img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+}
+
+/* ── E. LAPISAN INFO DI ATAS FOTO (kode produk, diskon, operator) ──
+   `.pr-isi-lentur` = lapisan yang menempel di atas gambar. Karena
+   pembungkusnya sekarang 132px, lapisan ini harus diposisikan relatif
+   ke bawah pembungkus, bukan mengikuti tinggi gambar. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-prod-photo-wrap .pr-isi-lentur,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-photo-wrap .pr-isi-lentur {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 8px 10px !important;
+    margin: 0 !important;
+    background: linear-gradient(180deg, rgba(10, 10, 11, 0) 0%, rgba(10, 10, 11, 0.92) 62%) !important;
+    border: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-meta-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-meta-row code {
+    font-size: 12.8px !important;
+    color: var(--dk-ink-2) !important;
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-operator {
+    font-size: 12.8px !important;
+    color: var(--dk-ink-3) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    text-align: right !important;
+}
+
+/* Badge diskon di dalam kartu: kotak kecil, BUKAN pil */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-meta-row .tv-badge-status {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    font-size: 12.8px !important;
+    font-weight: 650 !important;
+    line-height: 1.35 !important;
+}
+
+/* ── F. BADAN KARTU: nama, harga, aksi -- mengisi sisa tinggi ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-card-item > .tv-product-name {
+    display: block !important;
+    flex: 1 1 auto !important;
+    padding: 12px 14px 0 14px !important;
+    margin: 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: var(--dk-ink) !important;
+    overflow: hidden !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-card-item > .tv-product-price-compare {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    padding: 8px 14px 12px 14px !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-price-line {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    font-size: 12.8px !important;
+    color: var(--dk-ink-3) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-price-line s {
+    color: var(--dk-ink-4) !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-price-line-reseller strong {
+    color: var(--dk-ink) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-saving {
+    font-size: 12.8px !important;
+    color: var(--dk-ink-3) !important;
+    line-height: 1.45 !important;
+}
+
+/* ── G. AKSI: dua tombol, tidak melar ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+    border-top: 1px solid var(--dk-line) !important;
+    background: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-actions .tv-btn-buy {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-actions button:not(.tv-btn-buy) {
+    flex: 0 0 auto !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-actions button svg {
+    width: 16px !important;
+    height: 16px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+}
+
+/* ── H. Layar sempit: grid 2 kolom lalu 1 kolom, foto lebih pendek ── */
+@media (max-width: 1023.98px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-prod-photo-wrap,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-photo-wrap {
+        height: 104px !important;
+        min-height: 104px !important;
+        max-height: 104px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) img.tv-product-photo,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-prod-photo-wrap img {
+        padding: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-card-item > .tv-product-name {
+        font-size: 12.8px !important;
+        padding: 10px 10px 0 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-card-item > .tv-product-price-compare {
+        padding: 6px 10px 10px 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-actions {
+        padding: 8px 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-price-line-reseller strong {
+        font-size: 14px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-product-cards-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
