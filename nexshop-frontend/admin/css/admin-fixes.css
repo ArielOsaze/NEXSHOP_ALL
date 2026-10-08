@@ -88,42 +88,29 @@
      "Topup TokoVoucher"   fits=false
      "Buat Kode Promo"     fits=false
 
-   Artinya teks tombol TERPOTONG. Penyebabnya: `.dashboard-quick-actions`
-   memakai `display:flex; flex-wrap:wrap`, dan tombol `.btn` di dalamnya
-   TIDAK boleh menyusut (`min-width: auto` bawaan flex) sehingga teksnya
-   meluber keluar kotak tombol alih-alih membungkus atau mengecil.
+   AKAR: `admin-cockpit.css` memasang grid DUA kolom di <=599px:
+       .dashboard-quick-actions { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)) }
+       .dashboard-quick-actions .btn { white-space: nowrap; overflow:hidden; text-overflow: ellipsis }
+   Komentarnya bilang "label tidak boleh jadi dua baris" -- niatnya benar.
+   Tapi di 375px tiap kolom hanya 131px, sedangkan "Topup TokoVoucher"
+   butuh lebih -- jadi teksnya TERPOTONG dengan elipsis.
 
-   Perbaikan: izinkan tombol menyusut & teksnya membungkus dengan rapi.
-   `min-width: 0` adalah kuncinya -- tanpa itu, item flex tidak pernah
-   boleh lebih kecil dari kontennya. */
+   PERBAIKAN: jangan paksa dua kolom kalau teksnya tidak muat. Di bawah
+   420px, pakai SATU kolom supaya setiap label dapat lebar penuh dan tetap
+   satu baris. Di atas itu, dua kolom tetap aman.
 
-.dashboard-quick-actions .btn {
-    min-width: 0;
-    max-width: 100%;
-    white-space: normal;
-    text-align: left;
-    line-height: 1.25;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
+   Ambang 420px dipilih dari pengukuran: label terpanjang ("Topup
+   TokoVoucher") + ikon + padding butuh ~200px, jadi dua kolom butuh
+   >= ~420px. */
 
-/* Ikon tidak boleh ikut menyusut sampai gepeng */
-.dashboard-quick-actions .btn i,
-.dashboard-quick-actions .btn svg {
-    flex: 0 0 auto;
-}
-
-/* Di layar sempit: tombol mengisi lebar supaya teks punya ruang penuh
-   dan tidak ada yang terpotong. */
-@media (max-width: 575.98px) {
+@media (max-width: 419.98px) {
     .dashboard-quick-actions {
-        flex-direction: column;
-        align-items: stretch;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .dashboard-quick-actions .btn {
-        width: 100%;
-        justify-content: flex-start;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }
