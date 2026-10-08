@@ -46,10 +46,33 @@
         }
 
         const key = isAdmin ? "nexshop-admin-theme" : "nexshop-public-theme";
-        // One-time switch to the new admin canvas; subsequent theme choices persist.
-        if (isAdmin && !localStorage.getItem("nexshop-admin-workspace-v2")) {
-            localStorage.setItem(key, "light");
-            localStorage.setItem("nexshop-admin-workspace-v2", "1");
+        // Dashboard admin: GELAP sebagai bawaan.
+        //
+        // SEBELUMNYA di sini ada pemaksaan TERANG satu kali:
+        //   if (isAdmin && !localStorage.getItem("nexshop-admin-workspace-v2")) {
+        //       localStorage.setItem(key, "light");
+        //       ...
+        //   }
+        // Akibatnya SETIAP admin yang belum pernah membuka dashboard mendapat
+        // tema terang, walau `admin-cockpit.css` sudah menyediakan blok
+        // `:root[data-theme="dark"]` yang lengkap. Pemilik toko meminta
+        // dashboard admin ikut gelap.
+        //
+        // Sekarang: kalau belum ada preferensi tersimpan, admin dapat GELAP.
+        // Kalau admin pernah memilih tema sendiri, pilihannya tetap dihormati
+        // (tidak ditimpa).
+        //
+        // KUNCI BARU: memakai kunci penanda yang berbeda ("-dark-2") supaya
+        // browser yang SUDAH pernah membuka dashboard (dan karena itu sudah
+        // menyimpan "light" dari versi lama) ikut mendapat gelap. Kalau kunci
+        // lamanya dipakai, perbaikan ini tidak akan terasa untuk siapa pun
+        // yang pernah membuka dashboard sebelumnya -- dan itu justru semua
+        // admin yang aktif.
+        const penandaMigrasi = "nexshop-admin-dark-2";
+        if (isAdmin && !localStorage.getItem(penandaMigrasi)) {
+            localStorage.setItem(key, "dark");
+            localStorage.setItem(penandaMigrasi, "1");
+            localStorage.removeItem("nexshop-admin-workspace-v2");
         }
         const storedTheme = localStorage.getItem(key);
         const cookieTheme = !isAdmin ? readCookie("nexshop_user_theme") : null;
