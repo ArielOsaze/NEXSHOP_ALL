@@ -1,0 +1,39 @@
+fix(portal): dashboard masih netral+cyan -- selector 2-ID kalahkan palet baru
+
+DIUKUR dari screenshot pemilik toko (piksel, bukan penilaian mata):
+  (14, 14, 16) dan (21, 21, 23)  <- abu NETRAL, bukan hitam hangat
+  (28, 44, 49)                    <- masih ada cyan
+
+AKAR: KEKHUSUSAN CSS lagi -- sama pola dengan masalah tombol sebelumnya.
+portal-reseller-dark.css baris 1655 mendefinisikan ulang token di:
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) { ... }
+Selector itu punya 2 ID (:has(#sectionDashboard) ikut dihitung). Blok E di
+berkas ini memakai html:has(.rs-portal-page) = 1 ID + 1 kelas. Jadi blok
+lama MENANG walau berkas ini dimuat lebih akhir.
+
+Komentar di dark.css sendiri mencatat kenapa selektornya 2 ID: "Selektor ini
+punya 2 ID, jadi menang atas .rs-portal-page (1 kelas)". Jadi ini memang
+pernah jadi masalah -- dan muncul lagi dari sisi sebaliknya.
+
+-> ditulis ulang di selector yang SAMA PERSIS, ditambah satu tingkat
+   kekhususan supaya pasti menang. Nilai tetap merujuk blok A (satu sumber).
+
+SEKALIGUS ditemukan SISTEM WARNA KEEMPAT: dark.css mendefinisikan
+--portal-* (--portal-surface, --portal-ink, --portal-muted, --portal-accent,
+dst) yang belum ikut dipetakan. Komponen deposit & pembelian memakainya,
+jadi komponen itu tetap netral walau token lain sudah diganti. Sekarang
+ikut dipetakan.
+
+PERBAIKAN ARAH di dashboard:
+  - latar & permukaan jadi hitam HANGAT (bukan netral)
+  - kartu pakai GARIS, bukan bayangan (di latar gelap bayangan tak terlihat;
+    bayangan berwarna/glow juga pola AI-slop)
+  - menu sidebar aktif ditandai GARIS KIRI + latar permukaan, bukan blok
+    aksen penuh -- blok aksen penuh membuat mata tertarik ke navigasi
+    padahal yang penting isi halaman
+  - lencana tingkatan pakai TEMBAGA (bahasa 'logam/nilai'), bukan cyan
+    (bahasa 'teknologi')
+  - kisi grafik dibuat hampir tak terlihat supaya mata membaca DATA, bukan
+    kisi
+  - tombol utama dashboard = aksen penuh + teks gelap, sama seperti halaman
+    akses (satu bahasa di seluruh portal)

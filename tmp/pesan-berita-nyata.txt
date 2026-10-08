@@ -1,0 +1,64 @@
+feat(berita): portal berita pakai berita ASLI + foto berlisensi + indeks nyata
+
+Permintaan pemilik toko: hapus berita lama (gambar buatan, isi pendek, tanpa
+kredit), reset dulu, lalu isi 100-500 berita ASLI dengan foto asli + kredit,
+topik game terbaru/esport MPL/ML/teknologi/Xinet, isi panjang, dan ganti data
+dummy dengan data nyata dari web penyedia.
+
+RESET
+  Backup lebih dulu (backup-berita/, 3 tempat: server + lokal + git).
+  110 berita lama dihapus: 90 isinya di bawah 1.500 karakter, source_name
+  KOSONG di semua 110, dan gambarnya kartu grafis buatan (bukan foto).
+
+BERITA -- 164 berita, semuanya berita nyata
+  Diambil dari RSS resmi 21 feed (ANTARA, CNN Indonesia, Detik, Republika,
+  Katadata, Gizmologi, Kincir, Detik Games, Gamedaim, Gamebrott, Revivaltv,
+  Esportsku, Hybrid, Wired, TechCrunch, Ars Technica, Engadget, The Verge).
+  Isi diambil PENUH dari halaman artikel (bukan deskripsi RSS): rata-rata
+  4.207 karakter, terpendek 1.291, terpanjang 37.519. Dari 122 karakter
+  (deskripsi RSS) jadi 25x lebih panjang.
+
+  Tiga masalah kualitas ditemukan dan diperbaiki:
+    - 19 berita DailySocial judulnya INGGRIS + EMOJI -> dibuang
+    - 20 berita sepak bola ikut masuk -> dibuang (portal ini game/esport)
+    - 2 berita Xinet terbuang karena dedupe URL -> dedupe diubah ke judul
+
+FOTO -- 164/164 punya foto berlisensi bebas
+  Semua dari Wikimedia Commons (CC BY / CC BY-SA / public domain). Foto dari
+  situs berita TIDAK dipakai: itu berhak cipta dan bisa membuat situs ini
+  dituntut. Kredit ditulis lengkap di semua 164 berita: nama pemilik foto,
+  lisensi, dan sumbernya.
+
+KREDIT SUMBER
+  164/164 punya kredit sumber (nama + URL). Tabel news_sources diisi.
+
+XINET -- 3 berita
+  Ditulis dari fakta yang bisa diverifikasi di xinet.id, dengan tautan
+  sumber. Isi 2.005 / 1.775 / 1.341 karakter.
+
+INDEKS PASAR -- data NYATA, bukan dummy
+  Angka karangan di news-sample-data.js (IHSG 7.240,56 · USD/IDR 16.250 ·
+  Emas 1.325.400 · Bitcoin 681.000.000) DIHAPUS TOTAL.
+  Endpoint baru /api/news/market-indices mengambil dari:
+    USD/IDR        : Frankfurter (data Bank Sentral Eropa)
+    Bitcoin, Ethereum : CoinGecko
+    Emas, IHSG     : Yahoo Finance
+  Yang gagal diambil DIBUANG -- tidak diganti angka karangan. Cache 5 menit.
+
+BERKAS BARU (nexshop-backend/editorial/)
+  lib-berita.js           ambil RSS + foto berlisensi + 3 berita Xinet
+  lib-isi-artikel.js      ambil isi PENUH dari halaman artikel
+  lib-indeks-nyata.js     ambil indeks dari 3 penyedia data
+  reset-isi-berita.js     reset + isi (dipakai sekali, hasilnya di atas)
+  isi-foto-kosong.js      isi foto yang belum ada
+  bersihkan-tambah.js     buang berita tak pantas + tambah game/esport
+  verifikasi-akhir.js     periksa SEMUA permintaan, satu per satu
+  periksa-foto.js, periksa-kualitas.js, perbarui-xinet.js, tambah-xinet.js
+
+BERKAS BARU (nexshop-backend/controllers/)
+  marketDataController.js endpoint indeks nyata + cache
+
+VERIFIKASI (semua lulus)
+  164 berita (rentang 100-500) · 164/164 foto · 164/164 kredit foto
+  164/164 kredit sumber · 0 isi < 1.000 kar · 0 judul Inggris · 0 emoji
+  game 42 · esport/MPL 13 · ML/MLBB 12 · teknologi 139 · Xinet 3
