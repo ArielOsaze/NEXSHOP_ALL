@@ -1,0 +1,81 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   74. ANOMALI TURNSTILE LOGIN ADMIN -- RUANG KOSONG 146px
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR di /admin/login:
+     #adminLoginTurnstile  314 x 146px   padahal widget GAGAL dimuat
+     anak                  <div><div></div><input type="hidden" ...></div>
+                           -> cuma sisa wadah, TIDAK ADA iframe widget
+     .admin-turnstile      display:flex; min-height:65px; overflow:hidden
+
+   DUA AKAR:
+
+   (1) `hidden` DILANGGAR. HTML menulis
+         <div class="admin-turnstile" id="adminLoginTurnstile" hidden>
+       tapi CSS menulis `.admin-turnstile { display: flex; min-height: 65px }`.
+       Karena `display:flex` MENANG atas `display:none` bawaan `[hidden]`,
+       wadahnya tetap mengambil ruang 146px walau isinya kosong.
+
+       Ini pelanggaran pelajaran wajib: setiap aturan `display:grid/flex/block`
+       pada komponen yang bisa disembunyikan WAJIB disertai penjaga
+       `[hidden] { display: none !important }`.
+
+   (2) Widget gagal dimuat (401 + net::ERR_ABORTED dari Cloudflare), tapi
+       wadahnya tidak diciutkan. Jadi user melihat KOTAK KOSONG 314x146px
+       di bawah kolom password -- itulah "anomali turnstile admin".
+
+   Perbaikan:
+   - Hormati `[hidden]` di semua komponen login admin.
+   - Saat wadah kosong (widget belum/gagal render), jangan ambil ruang.
+   - Saat widget berhasil render, barulah ambil tinggi yang wajar. */
+
+/* ── A. HORMATI `hidden` ── */
+.admin-turnstile[hidden],
+.login-card .admin-turnstile[hidden],
+#adminLoginTurnstile[hidden] {
+    display: none !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ── B. WADAH KOSONG JANGAN AMBIL RUANG ──
+   Cloudflare menyisipkan <div><div></div><input hidden></div>. Kalau iframe
+   widget belum ada, artinya belum ter-render -> jangan tampilkan kotaknya. */
+.admin-turnstile:not(:has(iframe)) {
+    min-height: 0 !important;
+    height: auto !important;
+    margin-bottom: 0 !important;
+}
+
+/* ── C. SAAT WIDGET BENAR-BENAR RENDER ── */
+.admin-turnstile:has(iframe) {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 65px !important;
+    height: auto !important;
+    margin-bottom: 12px !important;
+    overflow: hidden !important;
+}
+
+.admin-turnstile iframe {
+    display: block !important;
+    max-width: 100% !important;
+}
+
+/* ── D. PESAN STATUS: ikut hormati `hidden` ── */
+#adminLoginTurnstileStatus.hidden,
+.login-card .hidden,
+#loginError.hidden {
+    display: none !important;
+}
+
+/* ── E. Jaring pengaman: `[hidden]` di dalam kartu login admin ──
+   Kartu login admin memakai beberapa elemen yang bisa disembunyikan.
+   Tanpa penjaga ini, `display` dari aturan lain bisa membuatnya tetap
+   terlihat walau `hidden` sudah dipasang. */
+.login-card [hidden] {
+    display: none !important;
+}

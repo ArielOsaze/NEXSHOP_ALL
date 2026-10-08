@@ -400,6 +400,48 @@ function updateTopupSelectedCount() {
         selectAll.checked = visible.length > 0 && visible.every((id) => topupSelectedIds.has(id));
         selectAll.indeterminate = !selectAll.checked && visible.some((id) => topupSelectedIds.has(id));
     }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // ANOMALI TERSEMBUNYI: tombol aksi massal SELALU disabled
+    //
+    // Kelima tombol di baris aksi ("Aktifkan Semua", "Nonaktifkan Semua",
+    // "Hitung Harga Jual Otomatis", "Butuh Server ID", "Tanpa Server ID")
+    // ditulis `disabled` di HTML, dan TIDAK ADA satu pun kode JS yang
+    // pernah meng-enable-nya. Akibatnya tombol-tombol itu terlihat ada,
+    // bisa diklik dari sisi tampilan, tapi tidak pernah bereaksi apa pun --
+    // user tidak tahu kenapa, tidak ada pesan, tidak ada error.
+    //
+    // Tombol ini bekerja atas DASAR FILTER (bukan centang manual), dan
+    // `applyToFilter()` sudah menolak kalau tidak ada yang cocok:
+    //   if (!catalogTotalMatched) return showToast("Gak ada produk yang cocok...")
+    //
+    // Jadi aturan enable-nya: aktif kalau ada produk yang cocok dengan
+    // filter sekarang. Kalau kosong, biarkan disabled supaya jelas.
+    //
+    // CATATAN: tombol-tombol ini tidak punya `id` di HTML, jadi dipilih
+    // lewat atribut handler-nya. Kalau HTML ditambah tombol baru di baris
+    // yang sama, tambahkan handler-nya ke daftar ini.
+    // ─────────────────────────────────────────────────────────────────────
+    const HANDLER_AKSI_MASSAL = [
+        "h16077839f03913", // Aktifkan Semua
+        "hbfb007ef721d9d", // Nonaktifkan Semua
+        "h9987f116dca7ef", // Hitung Harga Jual Otomatis
+        "hd65fd754ee2351", // Butuh Server ID
+        "hdf827f5c7cf5ce"  // Tanpa Server ID
+    ];
+    const adaYangCocok = Number(catalogTotalMatched || 0) > 0;
+    HANDLER_AKSI_MASSAL.forEach((handler) => {
+        const btn = document.querySelector(`button[data-csp-onclick="${handler}"]`);
+        if (!btn) return;
+        btn.disabled = !adaYangCocok;
+        // Tooltip supaya user tahu kenapa tombolnya mati
+        if (!adaYangCocok) {
+            btn.title = "Tidak ada produk yang cocok dengan filter sekarang";
+        } else if (!btn.dataset.judulAsli) {
+            btn.dataset.judulAsli = btn.title || "";
+        }
+        if (adaYangCocok && btn.dataset.judulAsli) btn.title = btn.dataset.judulAsli;
+    });
 }
 
 // ===========================================================
