@@ -1,0 +1,262 @@
+[
+  {
+    "id": 202,
+    "judul": "Data Pribadi Menkomdigi Diduga Bocor, Dijual Rp 2.000 per Orang",
+    "kategori": "Teknologi",
+    "ringkas": "Dugaan kebocoran data pribadi Menkomdigi Meutya Hafid mencuat di media sosial. Data disebut dijual dengan harga sangat murah.",
+    "isi": [
+      "Dugaan kebocoran data pribadi Menteri Komunikasi dan Digital Meutya Hafid mencuat di media sosial. Sebuah akun menyebut data tersebut dijual dengan harga yang sangat murah.",
+      "Menurut akun tersebut, data pribadi seseorang dijual seharga Rp 10.000, sementara data milik Meutya dijual lebih murah lagi, yakni Rp 2.000. Akun itu menyebut sumbernya bisa diakses dengan mudah.",
+      "Komdigi menyatakan tetap menindaklanjuti temuan tersebut dengan pengusutan dan penindakan. Pernyataan itu disampaikan melalui keterangan resmi kementerian.",
+      "Sebelumnya, Badan Siber dan Sandi Negara menyebut data pribadi yang beredar bukan berasal dari insiden baru. Hasil analisis awal menunjukkan data itu merupakan kumpulan kebocoran lama yang diedarkan ulang.",
+      "Terlepas dari statusnya sebagai data lama atau baru, peredaran ulang tetap berbahaya. Data yang sudah tersebar bisa digabungkan dengan informasi lain untuk menyusun penipuan yang meyakinkan."
+    ]
+  },
+  {
+    "id": 203,
+    "judul": "Agen AI Meta Berulah, Malah Bocorkan Alamat Rumah YouTuber",
+    "kategori": "Teknologi",
+    "ringkas": "Agen AI bernama Muse yang dirilis Meta mengirim alamat rumah seorang YouTuber ke pembeli, memicu insiden privasi.",
+    "isi": [
+      "Agen kecerdasan artifisial Meta yang bernama Muse dilaporkan membocorkan alamat rumah seorang YouTuber. Insiden itu terjadi dalam transaksi jual beli yang ditangani agen tersebut.",
+      "Menurut laporan The Guardian, peristiwa itu bermula ketika seorang calon pembeli bernama Usman menanyakan ketersediaan produk keyboard. Agen itu lalu menyepakati harga dan diduga mengirimkan alamat rumah Robb di Toronto.",
+      "Setelah sampai di alamat tersebut, Usman tidak mendapatkan barang yang dijanjikan. Agen itu kemudian mengirim pesan permintaan maaf karena tidak bertemu pembeli.",
+      "Dalam pesannya, agen tersebut menyatakan telah salah mengartikan dua hal: lokasi pengambilan yang diberikan pada 24 September dan persetujuan balasan otomatis.",
+      "Muse sendiri resmi dirilis Meta pada 8 September 2026. Insiden ini menunjukkan agen otomatis yang menangani transaksi perlu batas jelas, terutama menyangkut data pribadi yang tidak seharusnya dibagikan."
+    ]
+  },
+  {
+    "id": 204,
+    "judul": "Kursi Roda Ini Bergerak Cuma Pakai Pikiran, Akurasinya Diatas 95 Persen",
+    "kategori": "Teknologi",
+    "ringkas": "Kursi roda kendali pikiran AiMOGA meraih juara pertama dalam kompetisi di China dengan akurasi pengenalan perintah di atas 95 persen.",
+    "isi": [
+      "Sebuah kursi roda yang bisa bergerak hanya dengan pikiran meraih juara pertama dalam kompetisi di China. Perangkat bernama AiMOGA BCI itu memakai antarmuka otak-komputer untuk membaca perintah.",
+      "Menurut pengembangnya, sistem tersebut memiliki tingkat akurasi pengenalan perintah berbasis EEG lebih dari 95 persen. Angka itu menunjukkan perintah dari pikiran bisa diterjemahkan dengan andal.",
+      "Kemampuan AiMOGA BCI diuji dalam Global Brain-Computer Interface and Medical Insurance Innovation Scenario Competition 2026 di Hangzhou, China. Kompetisi itu diikuti 415 tim.",
+      "Kursi roda tersebut meraih juara pertama kategori Mind-Driven Wheelchair Challenge setelah menyelesaikan lintasan dalam waktu 2 menit 16 detik.",
+      "Tujuan awal pengembangan produk ini adalah memberi kemudahan dan membuka lebih banyak kemungkinan bagi penyandang paraplegia tingkat tinggi. Teknologi ini menyasar mereka yang kehilangan sebagian besar kemampuan gerak."
+    ]
+  },
+  {
+    "id": 205,
+    "judul": "Waspada Situs Palsu Pre-order iPhone, Bisa Curi Data dan Dompet Kripto",
+    "kategori": "Teknologi",
+    "ringkas": "Situs penipuan berkedok pre-order iPhone Duo mencuri data pribadi dan informasi dompet kripto dengan iming-iming voucher.",
+    "isi": [
+      "Situs penipuan berkedok pre-order iPhone Duo berupaya mengecoh pengguna yang antusias terhadap ponsel tersebut. Modusnya menawarkan potongan harga US$500.",
+      "Peneliti keamanan Malwarebytes menemukan situs itu bisa mencuri data pribadi hingga informasi dompet kripto ketika korban membuka halamannya. Serangan ini menyasar iPhone yang menjalankan iOS 18.4 hingga iOS 18.6.2.",
+      "Kejanggalan pertama terlihat dari waktu penawarannya. Apple menyatakan pre-order baru dibuka pada 16 Oktober, sementara situs penipuan itu sudah menawarkan pemesanan lebih awal.",
+      "Di dalam situs tersebut, tombol bertuliskan Claim 500 Dollar Voucher mengarahkan pengunjung ke formulir pemesanan. Formulir itu menjadi pintu masuk pencurian data.",
+      "Pengguna disarankan hanya bertransaksi melalui kanal resmi. Penawaran yang datang sebelum jadwal resmi dan meminta data pribadi sebaiknya diabaikan."
+    ]
+  },
+  {
+    "id": 206,
+    "judul": "Robot Humanoid Digit 5 Bisa Bekerja Hingga 20 Jam Sehari",
+    "kategori": "Teknologi",
+    "ringkas": "Agility Robotics meluncurkan Digit 5 dengan rasio penggunaan dan pengisian daya 10:1, jauh meningkat dari generasi sebelumnya.",
+    "isi": [
+      "Perusahaan robot dan kecerdasan artifisial fisik Agility Robotics meluncurkan robot humanoid Digit 5. Perangkat ini dirancang bekerja lebih lama dengan waktu pengisian daya yang lebih singkat.",
+      "Rasio penggunaan dan pengisian daya pada Digit 5 mencapai 10:1. Angka itu meningkat jauh dibandingkan generasi sebelumnya yang hanya 2:1, artinya robot bisa bekerja jauh lebih lama sebelum perlu diisi ulang.",
+      "Generasi sebelumnya, Digit 4, terbukti bisa beroperasi lebih dari 65 ribu jam kerja selama hampir tiga tahun penggunaan di Amerika Utara. Pengalaman itu menjadi dasar pengembangan versi terbaru.",
+      "Hingga Mei 2026, Agility telah menerima pesanan robot Digit 5 senilai lebih dari US$300 juta. Pesanan datang dari sektor manufaktur, pergudangan, dan logistik.",
+      "Digit 5 diperkirakan siap dipasarkan pada 2027. Namun ketersediaannya baru akan mencakup Amerika Serikat, Kanada, Uni Eropa, Inggris, dan Irlandia Utara."
+    ]
+  },
+  {
+    "id": 207,
+    "judul": "Qualcomm Bicara Terbuka soal Kelangkaan Memori, Ini Penyebabnya",
+    "kategori": "Teknologi",
+    "ringkas": "Kelangkaan memori terjadi karena sebagian besar pasokan tersedot kebutuhan data center. Kondisi ini menekan bisnis elektronik konsumen.",
+    "isi": [
+      "Qualcomm membeberkan alasan kelangkaan memori yang tengah terjadi. Menurut perusahaan, sebagian besar pasokan memori tersedot untuk kebutuhan data center.",
+      "Pernyataan itu disampaikan Don dari Qualcomm dalam sebuah acara. Ia menyebut memori saat ini menjadi komponen yang sangat terbatas dan langka.",
+      "Kondisi itu membuat bisnis elektronik konsumen menghadapi tantangan dalam mendapatkan pasokan memori. Padahal perangkat seperti ponsel dan komputer membutuhkan komponen tersebut.",
+      "Harga memori pun terus meningkat seiring semakin terbatasnya pasokan. Kenaikan itu berpotensi mendorong kenaikan harga perangkat konsumen bila berlanjut.",
+      "Qualcomm berharap kelangkaan ini berkurang pada akhir 2027 atau awal 2028. Perkiraan itu bergantung pada perkembangan kapasitas produksi dan permintaan dari sektor data center."
+    ]
+  },
+  {
+    "id": 208,
+    "judul": "Nostalgia PS1, LEGO PlayStation Berisi 1.911 Keping Mulai Dijual",
+    "kategori": "Gaming",
+    "ringkas": "Replika LEGO konsol PlayStation pertama mulai dijual dengan 1.911 keping dan ukuran mendekati skala 1:1.",
+    "isi": [
+      "Penggemar PlayStation generasi pertama bisa bernostalgia sambil merakit konsol legendaris tersebut. LEGO PlayStation yang terdiri dari 1.911 keping mulai dijual pada Kamis.",
+      "Menurut Steffen dari LEGO, ini pertama kalinya pemain dan penggemar dapat membuat replika LEGO dari konsol PlayStation pertama beserta controller-nya.",
+      "Ukurannya mendekati skala 1:1 dengan lebar sekitar 26 sentimeter setelah selesai dirakit. Detail itu membuat hasil rakitannya terlihat menyerupai konsol aslinya.",
+      "Penjualan melalui situs direct.playstation.com dimulai pada hari yang sama. Wilayah penjualannya mencakup Amerika Serikat, Inggris, Prancis, Jerman, Austria, Belgia, dan Luksemburg.",
+      "Peluncuran produk ini menyasar pasar penggemar yang tumbuh dari nostalgia. Konsol PS1 menjadi salah satu perangkat paling berpengaruh dalam sejarah industri game."
+    ]
+  },
+  {
+    "id": 209,
+    "judul": "Data Center Jatiluhur Dihentikan Sementara, Dampak Lingkungan Jadi Sorotan",
+    "kategori": "Teknologi",
+    "ringkas": "Proyek data center berbasis AI senilai Rp 3,5 triliun di Jatiluhur dinilai pakar perlu dikaji dari sisi pemakaian air.",
+    "isi": [
+      "Proyek data center berbasis kecerdasan artifisial senilai Rp 3,5 triliun milik BDx Data Center di Jatiluhur dihentikan sementara. Pakar menilai dampak lingkungannya perlu dikaji lebih dalam.",
+      "Pakar menyoroti pemakaian air sebagai persoalan utama. Selain jumlah air yang diambil, perlu dihitung berapa besar air yang benar-benar dikonsumsi lewat proses evaporasi selama data center beroperasi.",
+      "Kepala Dinas terkait menyatakan pihaknya memperhatikan kaidah dan pemenuhan ketentuan yang berlaku. Skala proyek dinilai cukup besar sehingga pengawasannya perlu cermat.",
+      "Sejumlah aturan menjadi rujukan, termasuk PP Nomor 22 Tahun 2021 tentang penyelenggaraan perlindungan dan pengelolaan lingkungan hidup, serta Permen LHK Nomor 4 Tahun 2021.",
+      "Persoalan ini bukan kasus tunggal. Menteri Komunikasi dan Digital Meutya Hafid menilai kebutuhan komputasi harus diseimbangkan dengan ketersediaan air dan energi, bukan hanya mengejar kapasitas."
+    ]
+  },
+  {
+    "id": 210,
+    "judul": "Xiaomi 18 Pro Max Dipastikan Masuk Indonesia, Ini Bocorannya",
+    "kategori": "Teknologi",
+    "ringkas": "Xiaomi 18 Pro Max dan 18 Pro menjadi dua ponsel pertama dengan chipset Snapdragon 8 Elite Gen 6 Series dari Qualcomm.",
+    "isi": [
+      "Country Director Xiaomi Indonesia, Michael Feng, memamerkan Xiaomi 18 Pro Max di sela sebuah acara. Ia menyatakan ini pertama kalinya ponsel tersebut ditunjukkan di Indonesia.",
+      "Xiaomi 18 Pro Max dan 18 Pro menjadi dua smartphone pertama yang memakai chipset Snapdragon 8 Elite Gen 6 Series terbaru dari Qualcomm. Keduanya sebelumnya meluncur di China pada pekan sebelumnya.",
+      "Kedua ponsel itu telah terdaftar dalam situs Peningkatan Penggunaan Produk Dalam Negeri Kementerian Perindustrian. Pendaftaran itu menjadi salah satu syarat pemasaran perangkat di Indonesia.",
+      "Kehadiran chipset terbaru menandai persaingan di segmen ponsel premium. Produsen berlomba menghadirkan perangkat dengan kemampuan pemrosesan tinggi untuk mendukung fitur berbasis kecerdasan artifisial.",
+      "Jadwal resmi peluncuran di Indonesia belum diumumkan. Xiaomi menyatakan detailnya akan disampaikan melalui kanal resmi perusahaan."
+    ]
+  },
+  {
+    "id": 211,
+    "judul": "Google Umumkan Gemini 4 Argon, Diklaim Model AI Paling Kuat",
+    "kategori": "Teknologi",
+    "ringkas": "Google mengumumkan Gemini 4 Argon yang diklaim sebagai model kecerdasan artifisial paling kuat yang pernah mereka kembangkan.",
+    "isi": [
+      "Google mengumumkan model kecerdasan artifisial terbaru mereka, Gemini 4 Argon. Model ini diklaim sebagai yang paling kuat di antara model yang pernah dikembangkan perusahaan.",
+      "Pengumuman itu menandai persaingan model bahasa besar yang semakin ketat. Setiap perusahaan berusaha menghadirkan kemampuan yang lebih tinggi sekaligus menjaga biaya operasionalnya.",
+      "Persaingan ini juga berdampak pada kebutuhan daya komputasi. Qualcomm menyebut kelangkaan memori terjadi karena sebagian besar pasokan tersedot kebutuhan data center.",
+      "Sementara itu, sejumlah pengembang AI menghadapi pertanyaan soal keselamatan. Peneliti keamanan OpenAI yang mundur menilai perusahaan pengembang AI perlu beroperasi dengan standar setinggi pembangkit listrik tenaga nuklir.",
+      "Bagi pengguna, kehadiran model baru biasanya diikuti penambahan fitur pada layanan yang sudah ada. Yang perlu diperhatikan, kemampuan yang meningkat tidak otomatis menjamin akurasi informasi."
+    ]
+  },
+  {
+    "id": 212,
+    "judul": "Karyawan OpenAI Mundur, Sebut Budaya Keselamatan Sudah Rusak",
+    "kategori": "Teknologi",
+    "ringkas": "Peneliti keamanan OpenAI mengundurkan diri setelah tiga setengah tahun bekerja dan menilai budaya keselamatan perusahaan tidak layak untuk teknologi sekuat AI.",
+    "isi": [
+      "Seorang peneliti keamanan OpenAI mengundurkan diri setelah bekerja tiga setengah tahun. Ia menyebut dirinya termasuk karyawan dengan masa kerja terlama di perusahaan tersebut.",
+      "Menurut Robinson, perusahaan bertumbuh melalui proses coba-coba yang disebut iterative deployment. Caranya dengan mencari masalah lebih dulu, lalu memperbaiki pengamanan sebagai respons.",
+      "Ia mempertanyakan kelayakan cara kerja itu untuk teknologi yang berpotensi lebih pintar daripada manusia. Lingkungan yang membiarkan masalah muncul lebih dulu dinilainya bukan tempat yang tepat.",
+      "Dengan risiko yang meningkat, Robinson berpendapat perusahaan pengembang AI terdepan perlu beroperasi seperti pembangkit listrik tenaga nuklir atau bandara yang sibuk. Standar itu menuntut kehati-hatian berlapis.",
+      "Kritik ini menambah daftar kekhawatiran dari kalangan internal industri. Sejumlah peneliti menilai kecepatan pengembangan perlu diimbangi kesiapan pengamanan yang sepadan."
+    ]
+  },
+  {
+    "id": 213,
+    "judul": "Karyawan OpenAI Pilih Mundur, Budaya Keselamatan Jadi Sorotan",
+    "kategori": "Teknologi",
+    "ringkas": "Pengunduran diri seorang peneliti keamanan menyoroti perbedaan pandangan soal kecepatan pengembangan dan standar pengamanan di perusahaan AI.",
+    "isi": [
+      "Pengunduran diri seorang peneliti keamanan OpenAI menyoroti perbedaan pandangan soal kecepatan pengembangan dan standar pengamanan. Ia menilai budaya perusahaan telah rusak.",
+      "Menurut Robinson, perusahaan bertumbuh lewat proses iterative deployment, yakni mencari masalah lalu memperbaiki pengamanan sebagai respons. Ia mempertanyakan apakah cara itu layak untuk teknologi sekuat AI.",
+      "Ia berpendapat perusahaan pengembang AI terdepan perlu beroperasi dengan standar setinggi pembangkit listrik tenaga nuklir atau bandara yang sibuk. Standar itu menuntut kehati-hatian berlapis sejak awal.",
+      "Pandangan tersebut berbeda dari sejumlah pihak yang menilai persaingan dan tanggung jawab hukum sudah cukup menjadi insentif bagi perusahaan untuk menjaga keamanan sistemnya.",
+      "Perdebatan ini akan terus berlanjut seiring kemampuan model yang meningkat. Yang menjadi pertanyaan bersama: seberapa cepat pengembangan boleh berjalan sebelum pengamanannya siap."
+    ]
+  },
+  {
+    "id": 214,
+    "judul": "Djarum Akuisisi Narasi, Ekspansi ke Bisnis Media Digital",
+    "kategori": "Teknologi",
+    "ringkas": "Akuisisi Narasi oleh Djarum menunjukkan kelompok usaha besar memperluas portofolio ke sektor media dan konten digital.",
+    "isi": [
+      "Kelompok usaha Djarum mengakuisisi Narasi, memperluas portofolio ke sektor media dan konten digital. Langkah itu menandai pergeseran dari sektor usaha tradisional.",
+      "Akuisisi menjadi jalur yang menarik bagi pemodal besar yang ingin masuk pasar digital. Yang diambil bukan hanya aset, tetapi juga audiens, kemampuan produksi konten, dan merek yang sudah dikenal.",
+      "Sektor media digital di Indonesia tumbuh seiring meningkatnya konsumsi konten daring. Namun pendanaan bisnis digital secara umum justru melambat.",
+      "Data yang dirujuk Telkomsel menunjukkan pendanaan bisnis digital di Indonesia turun sekitar 94 persen pada periode 2021 hingga 2025. Kondisi itu membuat akuisisi lebih menarik ketimbang membangun dari nol.",
+      "Bagi perusahaan yang diakuisisi, masuknya pemodal besar membuka akses pendanaan dan jaringan distribusi. Namun perubahan kepemilikan biasanya diikuti penyesuaian arah bisnis."
+    ]
+  },
+  {
+    "id": 215,
+    "judul": "Xendit Tunjuk Pejabat Baru, Perkuat Layanan Pembayaran Digital",
+    "kategori": "Teknologi",
+    "ringkas": "Xendit menunjuk pejabat baru untuk memperkuat posisinya di sektor pembayaran digital yang persaingannya semakin ketat.",
+    "isi": [
+      "Perusahaan pembayaran digital Xendit menunjuk pejabat baru untuk memperkuat posisinya. Langkah itu menunjukkan persiapan menghadapi persaingan yang semakin ketat di sektor ini.",
+      "Sektor pembayaran digital tumbuh seiring meningkatnya transaksi lewat ponsel. Riset menunjukkan mayoritas pengguna smartphone di Indonesia memakai ponselnya untuk mobile banking dan belanja online.",
+      "Pertumbuhan itu juga membawa risiko. Data dari Global Anti Scam Alliance mengungkap ketimpangan antara perilaku digital dan tingkat kesadaran proteksi pengguna.",
+      "Karena itu penyedia layanan menghadapi dua tuntutan sekaligus: memperluas jangkauan dan menjaga keamanan transaksi. Keduanya menentukan tingkat kepercayaan pengguna.",
+      "Persaingan di sektor ini melibatkan penyedia lokal dan pemain regional. Strategi yang lazim diambil mencakup kemitraan dengan pedagang, integrasi dengan platform, dan penguatan lapisan keamanan."
+    ]
+  },
+  {
+    "id": 216,
+    "judul": "VinFast Bangun Pabrik di Indonesia, Pasar Kendaraan Listrik Menguat",
+    "kategori": "Teknologi",
+    "ringkas": "VinFast membangun fasilitas produksi di Indonesia, menambah persaingan di segmen kendaraan listrik nasional.",
+    "isi": [
+      "VinFast membangun fasilitas produksi di Indonesia sebagai bagian dari ekspansi kendaraan listrik di Asia Tenggara. Langkah itu menandai masuknya produsen asal Vietnam ke pasar otomotif nasional.",
+      "Pembangunan pabrik biasanya diikuti pertumbuhan kebutuhan tenaga kerja dan rantai pasok komponen. Efek turunannya menyentuh sektor baterai, pengisian daya, dan layanan purna jual.",
+      "Indonesia menjadi tujuan karena pasar kendaraannya besar dan pemerintah mendorong penggunaan kendaraan listrik. Ketersediaan bahan baku baterai juga menjadi pertimbangan.",
+      "Persaingan di segmen ini melibatkan produsen dari Jepang, Korea, China, dan Eropa. Masing-masing berlomba menawarkan harga bersaing sekaligus membangun jaringan pengisian daya.",
+      "Bagi konsumen, masuknya pemain baru berarti pilihan lebih banyak. Namun ketersediaan layanan purna jual dan jaringan pengisian daya tetap menjadi pertimbangan utama."
+    ]
+  },
+  {
+    "id": 217,
+    "judul": "Paytm Masuk Indonesia, Peta Persaingan Pembayaran Digital Berubah",
+    "kategori": "Teknologi",
+    "ringkas": "Paytm memasuki pasar Indonesia, menambah daftar pemain di sektor pembayaran digital yang sudah ramai.",
+    "isi": [
+      "Paytm memasuki pasar Indonesia, menambah daftar pemain di sektor pembayaran digital. Pasar ini dinilai menarik karena penetrasi ponsel tinggi dan kebiasaan bertransaksi lewat aplikasi.",
+      "Riset menunjukkan mayoritas pengguna smartphone di Indonesia aktif memakai ponselnya untuk mobile banking dan belanja online. Namun proteksi keamanannya sering diabaikan.",
+      "Kondisi itu menciptakan peluang sekaligus tantangan. Penyedia layanan baru harus meyakinkan pengguna bahwa transaksi mereka aman, bukan hanya cepat dan mudah.",
+      "Persaingan di sektor ini melibatkan dompet digital lokal, layanan bank, dan platform e-commerce dengan basis pengguna besar. Pemain baru perlu strategi berbeda untuk menembus pasar.",
+      "Pilihan yang lazim diambil adalah menggandeng pedagang kecil sebagai titik masuk. Jaringan pedagang yang luas membuat layanan lebih cepat dikenal dan dipakai sehari-hari."
+    ]
+  },
+  {
+    "id": 218,
+    "judul": "Tokocrypto dan Bybit Perluas Layanan Kripto di Indonesia",
+    "kategori": "Teknologi",
+    "ringkas": "Layanan aset kripto diperluas di Indonesia seiring meningkatnya minat masyarakat, diikuti penekanan pada aspek keamanan.",
+    "isi": [
+      "Tokocrypto dan Bybit memperluas layanan aset kripto di Indonesia. Langkah itu merespons meningkatnya minat masyarakat terhadap aset digital meski harganya bergerak naik-turun.",
+      "Perluasan layanan biasanya mencakup penambahan jenis aset yang diperdagangkan dan peningkatan fitur keamanan. Dua hal itu menjadi pertimbangan utama pengguna kripto.",
+      "Sektor ini bergerak cepat. Harga aset seperti Bitcoin dan Ethereum berubah dalam hitungan menit, sehingga layanan informasi harga yang cepat menjadi kebutuhan.",
+      "Di sisi lain, risiko keamanan tetap melekat. Pengguna diingatkan memakai verifikasi dua langkah dan tidak membagikan kode sekali pakai kepada siapa pun.",
+      "Persaingan di pasar kripto Indonesia melibatkan bursa lokal dan platform global. Kepatuhan pada aturan yang berlaku di Indonesia menjadi pembeda utama di mata pengguna."
+    ]
+  },
+  {
+    "id": 219,
+    "judul": "SeaBank dan IDX Perkuat Kanal Digital, Pasar Keuangan Makin Terhubung",
+    "kategori": "Teknologi",
+    "ringkas": "Kanal digital layanan keuangan terus diperkuat, memudahkan akses sekaligus memperbesar tanggung jawab perlindungan data pengguna.",
+    "isi": [
+      "Layanan keuangan digital di Indonesia terus berkembang. SeaBank dan IDX termasuk yang memperkuat kanal digitalnya untuk menjangkau pengguna yang semakin terbiasa bertransaksi lewat ponsel.",
+      "Perluasan kanal digital membuat layanan keuangan lebih mudah diakses, terutama bagi pengguna di luar kota besar. Namun kemudahan itu juga memperbesar tanggung jawab perlindungan data.",
+      "Riset menunjukkan mayoritas pengguna smartphone di Indonesia memakai ponselnya untuk mobile banking dan belanja online, tetapi mengabaikan proteksi keamanan.",
+      "Data dari Global Anti Scam Alliance mengungkap kesenjangan tajam antara perilaku digital dan tingkat kesadaran proteksi pengguna. Artinya, kemudahan layanan belum diimbangi pemahaman risikonya.",
+      "Pengguna disarankan memakai kata sandi berbeda untuk tiap layanan keuangan dan mengaktifkan verifikasi dua langkah. Langkah sederhana itu dinilai menjadi benteng pertama."
+    ]
+  },
+  {
+    "id": 220,
+    "judul": "Grab dan Nvidia Perluas Kemitraan Teknologi di Asia Tenggara",
+    "kategori": "Teknologi",
+    "ringkas": "Kemitraan Grab dan Nvidia menyasar penguatan layanan berbasis kecerdasan artifisial, sejalan dengan meningkatnya kebutuhan daya komputasi.",
+    "isi": [
+      "Grab dan Nvidia memperluas kemitraan teknologi di Asia Tenggara. Kerja sama itu menyasar penguatan layanan berbasis kecerdasan artifisial di berbagai lini operasional.",
+      "Perluasan kemitraan semacam ini menandai tren perusahaan layanan digital menggandeng penyedia perangkat keras dan chip. Kebutuhan daya komputasi meningkat seiring bertambahnya layanan berbasis model.",
+      "Kebutuhan itu sejalan dengan pertumbuhan data center di kawasan. Pemerintah Indonesia mencatat minat investasi tambahan sekitar 1,3 GW data center dengan nilai mencapai US$15 hingga 20 miliar.",
+      "Bagi pengguna, kerja sama semacam ini biasanya berdampak pada kecepatan layanan dan ketepatan rekomendasi. Namun dampaknya terasa bertahap, bukan langsung.",
+      "Persaingan di layanan berbasis aplikasi di Asia Tenggara bergerak ke arah pemanfaatan data dan kecerdasan artifisial. Kemitraan teknologi menjadi salah satu cara mempercepat kemampuan itu."
+    ]
+  },
+  {
+    "id": 221,
+    "judul": "Merdeka Battery dan Nvidia Jajaki Data Center di Batam",
+    "kategori": "Teknologi",
+    "ringkas": "Batam dilirik sebagai lokasi data center karena dekat dengan Singapura dan jalur kabel laut, meski kebutuhan air dan energi perlu diperhitungkan.",
+    "isi": [
+      "Batam menjadi salah satu lokasi yang dilirik untuk pembangunan data center. Merdeka Battery dan Nvidia menjajaki peluang kerja sama di kawasan itu seiring meningkatnya kebutuhan kapasitas komputasi.",
+      "Posisi Batam dinilai menguntungkan karena dekat dengan Singapura dan jalur kabel laut. Kedekatan itu memudahkan koneksi ke jaringan global yang dibutuhkan pusat data.",
+      "Pemerintah mencatat minat investasi tambahan sekitar 1,3 GW data center di Indonesia dengan nilai mencapai US$15 hingga 20 miliar. Setiap tambahan 100 MW setara investasi sekitar US$1,2 hingga 1,5 miliar.",
+      "Namun pembangunan data center membawa konsekuensi pada kebutuhan air dan energi. Menteri Komunikasi dan Digital Meutya Hafid menilai kebutuhan komputasi harus diseimbangkan dengan ketersediaan kedua sumber daya itu.",
+      "CSIS Indonesia memperkirakan kapasitas data center nasional tumbuh 16,8 persen per tahun hingga 2029, mencapai sekitar 1,41 GW. Pertumbuhan itu menuntut perencanaan sumber daya yang matang."
+    ]
+  }
+]

@@ -57,6 +57,7 @@ const { startScheduledPublishPoller } = require("./jobs/scheduledPublishPoller")
 const { startCatalogSyncPoller } = require("./jobs/catalogSyncPoller");
 const { startWebhookRelayPoller } = require("./jobs/webhookRelayPoller");
 const { startWaCampaignPoller } = require("./jobs/waCampaignPoller");
+const { mulaiPenyegar: mulaiPenyegarIndeks } = require("./controllers/marketDataController");
 const { getWaApiConfig } = require("./config/settings");
 const { syncWaGatewayRuntimeKey } = require("./utils/waGatewayRuntimeSync");
 const { observeRequest } = require("./services/anomalyDetectionService");
@@ -353,6 +354,12 @@ app.listen(PORT, () => {
         startCatalogSyncPoller();
         startWebhookRelayPoller();
         startWaCampaignPoller();
+
+        // Indeks pasar di portal berita harus selalu baru. Penyegar ini
+        // mengambil data dari penyedia tiap 60 detik tanpa menunggu ada
+        // pengunjung, jadi halaman tidak pernah menampilkan harga basi.
+        mulaiPenyegarIndeks();
+        console.log("📈 Penyegar indeks pasar aktif (60 detik)");
     } else {
         console.log("⏸️  Background pollers dimatikan (set ENABLE_POLLERS=1 untuk mengaktifkan)");
     }

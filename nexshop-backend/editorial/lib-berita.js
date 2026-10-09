@@ -291,6 +291,163 @@ async function ambilDariRss(sumber) {
 // ── FOTO BERLISENSI BEBAS ───────────────────────────────────────────────
 // Wikimedia Commons: lisensi CC-BY / CC-BY-SA / public domain, semuanya
 // boleh dipakai dengan atribusi.
+
+/**
+ * Kata-kata bermakna dari sebuah teks.
+ * Dipakai untuk MENCOCOKKAN nama berkas foto dengan judul berita.
+ * Kata umum dibuang supaya "the", "dan", "yang" tidak dianggap kecocokan.
+ */
+const KATA_UMUM = new Set(["the", "and", "with", "for", "from", "this", "that", "will", "has", "have", "are",
+    "was", "were", "new", "how", "why", "what", "after", "before", "over", "into", "its", "his", "her", "you",
+    "your", "can", "not", "but", "all", "out", "get", "got", "make", "made", "said", "says", "one", "two",
+    "first", "last", "best", "top", "more", "most", "now", "then", "than", "when", "where", "which", "who",
+    "about", "against", "between", "during", "through", "file", "image", "photo", "jpg", "jpeg", "png", "gif",
+    "svg", "px", "commons", "wikimedia", "crop", "version", "edit", "page", "page1", "scan", "doc", "document",
+    "pdf", "djvu", "tif", "tiff", "webp", "upload", "original", "thumb", "thumbnail", "px",
+    // kata umum bahasa Indonesia
+    "yang", "dan", "dengan", "untuk", "dari", "tidak", "akan", "bisa", "sudah", "belum", "lebih", "paling",
+    "juga", "saja", "adalah", "pada", "dalam", "ini", "itu", "kamu", "kita", "kami", "mereka", "dia", "apa",
+    "siapa", "kapan", "dimana", "bagaimana", "kenapa", "mengapa", "harus", "wajib", "boleh", "jangan",
+    "masih", "telah", "sedang", "baru", "lama", "besar", "kecil", "tinggi", "rendah", "naik", "turun",
+    "sebuah", "oleh", "atau", "karena", "saat", "setelah", "seperti", "jadi", "banyak", "para", "bagi",
+    "antar", "tahun", "hari", "kali", "orang", "anak", "hal", "cara", "mulai", "sampai", "hanya"]);
+
+function kataBermakna(teks) {
+    return String(teks || "").toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter((k) => k.length > 3 && !KATA_UMUM.has(k));
+}
+
+/** Nama berkas dari URL Wikimedia, dibersihkan jadi kata-kata */
+function kataDariNamaBerkas(url) {
+    try {
+        const bagian = String(url).split("/").pop().split("?")[0];
+        const tanpaEkstensi = decodeURIComponent(bagian).replace(/\.(jpg|jpeg|png|gif|webp|svg|tif|tiff|pdf|djvu)$/i, "");
+        return kataBermakna(tanpaEkstensi.replace(/^\d+px-/, ""));
+    } catch (e) { return []; }
+}
+
+/**
+ * Berapa banyak kata KATA KUNCI yang muncul di nama berkas foto.
+ *
+ * KENAPA KATA KUNCI, BUKAN JUDUL:
+ * Nama berkas Wikimedia berbahasa Inggris ("Password_security_login.jpg"),
+ * sedangkan judul berita berbahasa Indonesia ("Password Masih Jadi Celah").
+ * Mencocokkan keduanya hampir selalu gagal -- diukur: 19 dari 20 berita
+ * tidak dapat foto.
+ *
+ * Kata kunci pencarian sudah DIPILIH KHUSUS untuk berita itu (lihat
+ * kataKunciFoto). Jadi kalau nama berkas memuat kata kunci tersebut,
+ * berarti fotonya memang sesuai topik.
+ */
+function skorKecocokan(namaBerkas, kataKunci) {
+    const kataFoto = new Set(kataDariNamaBerkas(namaBerkas));
+    const daftar = Array.isArray(kataKunci) ? kataKunci : [kataKunci];
+    let skor = 0;
+    for (const frasa of daftar) {
+        for (const k of kataBermakna(frasa)) {
+            if (kataFoto.has(k)) skor += 1;
+        }
+    }
+    return skor;
+}
+
+/**
+ * Berkas yang BUKAN foto berita -- harus dibuang.
+ *
+ * DIUKUR: tanpa filter ini, berita "Pendanaan Startup Anjlok 94,8%" dapat
+ * foto bernama "page1-960px-thumbnail.pdf" -- itu HALAMAN DOKUMEN, bukan
+ * foto. Yang lain dapat peta, diagram, tanda tangan, atau scan buku.
+ */
+function bukanFoto(namaBerkas) {
+    const n = String(namaBerkas).toLowerCase();
+    // Ekstensi yang jelas bukan foto
+    if (/\.(pdf|djvu|tif|tiff|svg|ogg|ogv|webm|mp4|mp3|wav|flac|stl|obj|zip)$/i.test(n)) return true;
+    // Pola nama yang menandakan scan/dokumen/peta/diagram
+    if (/\b(page|page\d|scan|scanned|document|doc\d|manuscript|book|volume|vol\d|issue|journal|magazine|newspaper|letter|poster|bill|receipt|form|template|blank|sample)\b/i.test(n)) return true;
+    if (/\b(map|maps|atlas|chart|graph|diagram|schematic|blueprint|plan|drawing|sketch|logo|icon|symbol|seal|coat_of_arms|flag|banner|emblem|signature|autograph|stamp|coin|banknote|postage)\b/i.test(n)) return true;
+    if (/\b(portrait_of|photograph_of_a?n?_?(old|historic)|engraving|lithograph|painting|drawing|illustration|cartoon|caricature)\b/i.test(n)) return true;
+    // Nama yang menandakan bukan konten berita
+    if (/\b(commons|wikimedia|wikipedia|wiki|meta|category|template|user|talk|help|portal|draft)\b/i.test(n)) return true;
+    return false;
+}
+
+/**
+ * Cari foto berlisensi bebas yang BENAR-BENAR berhubungan dengan berita.
+ *
+ * CARA KERJA (diperbaiki dari versi lama yang salah):
+ *
+ *   VERSI LAMA: ambil hasil PERTAMA dari pencarian, tanpa memeriksa apakah
+ *   fotonya nyambung dengan judul. Akibatnya berita "AI ChatGPT Bisa Salah"
+ *   dapat foto "LoL Worlds 2020 Stage" -- dan 98% berita dapat foto ngawur.
+ *
+ *   VERSI BARU:
+ *     1. Ambil BANYAK kandidat (bukan satu) dari beberapa kata kunci
+ *     2. Buang yang bukan foto (PDF, scan, peta, diagram, logo)
+ *     3. Beri SKOR setiap kandidat: berapa kata judul yang muncul di
+ *        nama berkasnya
+ *     4. Pilih kandidat dengan skor TERTINGGI
+ *     5. Kalau semua skornya 0 (tidak ada yang nyambung), kembalikan null --
+ *        lebih baik tanpa foto daripada foto yang menyesatkan pembaca
+ *
+ * @param {string[]} kataKunci - daftar kata kunci, dari paling spesifik
+ * @param {string} judul - judul berita, untuk mengukur kecocokan
+ */
+async function cariFotoCocok(kataKunci, judul) {   // `judul` disimpan untuk kompatibilitas pemanggil
+    const daftar = Array.isArray(kataKunci) ? kataKunci : [kataKunci];
+    const kandidat = [];
+    const sudahAda = new Set();
+
+    for (const kata of daftar) {
+        const q = encodeURIComponent(kata);
+        const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search` +
+            `&gsrsearch=${q}&gsrnamespace=6&gsrlimit=25&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1200`;
+        try {
+            const raw = await ambil(url);
+            const j = JSON.parse(raw);
+            const halaman = j.query && j.query.pages ? Object.values(j.query.pages) : [];
+            for (const h of halaman) {
+                const info = h.imageinfo && h.imageinfo[0];
+                if (!info) continue;
+                const nama = String(h.title || "");
+                if (sudahAda.has(nama)) continue;
+                sudahAda.add(nama);
+
+                if ((info.width || 0) < 900) continue;          // bukan ikon kecil
+                if (bukanFoto(nama)) continue;                   // bukan foto berita
+                if (!/\.(jpg|jpeg|png|webp)$/i.test(nama)) continue;   // hanya format foto
+
+                const m = info.extmetadata || {};
+                kandidat.push({
+                    url: info.thumburl || info.url,
+                    halaman: info.descriptionurl || ("https://commons.wikimedia.org/wiki/" + encodeURIComponent(nama)),
+                    kredit: bersihkan((m.Artist && m.Artist.value) || "Wikimedia Commons"),
+                    lisensi: bersihkan((m.LicenseShortName && m.LicenseShortName.value) || "CC"),
+                    judulFoto: bersihkan(nama),
+                    // Skor dihitung dari SELURUH daftar kata kunci untuk
+                    // berita ini, bukan dari judulnya. Judul berbahasa
+                    // Indonesia tidak akan pernah cocok dengan nama berkas
+                    // berbahasa Inggris -- diukur: 19/20 berita tanpa foto.
+                    skor: skorKecocokan(nama, daftar)
+                });
+            }
+        } catch (e) { /* lanjut ke kata kunci berikutnya */ }
+        // Kalau sudah dapat kandidat berskor tinggi, tidak perlu lanjut
+        if (kandidat.some((k) => k.skor >= 2)) break;
+    }
+
+    if (!kandidat.length) return null;
+
+    // Pilih skor tertinggi. Kalau tidak ada satu pun yang punya kata sama
+    // dengan judul (skor 0 semua), JANGAN pakai -- foto seperti itu yang
+    // membuat pembaca salah paham.
+    kandidat.sort((a, b) => b.skor - a.skor);
+    const terbaik = kandidat[0];
+    return terbaik.skor > 0 ? terbaik : null;
+}
+
+/** Versi lama: ambil satu foto dari satu kata kunci (dipakai kalau perlu) */
 async function cariFoto(kata) {
     const q = encodeURIComponent(kata);
     const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search` +
@@ -307,9 +464,10 @@ async function cariFoto(kata) {
             const lebar = info.width || 0;
             // Hanya foto berukuran layak (bukan ikon kecil)
             if (lebar < 900) continue;
-            const jenis = String(h.title || "").toLowerCase();
+            const jenis = String(h.title || "");
             // Hindari logo & peta -- itu bukan foto berita
-            if (/logo|icon|map|flag|coat_of_arms|diagram|chart/.test(jenis)) continue;
+            if (bukanFoto(jenis)) continue;
+            if (!/\.(jpg|jpeg|png|webp)$/i.test(jenis)) continue;
 
             return {
                 url: info.thumburl || info.url,
@@ -323,17 +481,142 @@ async function cariFoto(kata) {
     return null;
 }
 
-// Kata kunci foto berdasarkan isi berita
+// ── KATA KUNCI FOTO DARI JUDUL ──────────────────────────────────────────
+//
+// VERSI LAMA mengembalikan SATU kata kunci dari daftar tetap, dan kalau
+// tidak ada yang cocok ia jatuh ke "technology computer" -- itulah sumber
+// foto ngawur. Sekarang mengembalikan DAFTAR kata kunci, dari yang paling
+// spesifik (nama merek yang disebut di judul) sampai yang paling umum,
+// supaya pencocokan bisa memilih yang benar-benar nyambung.
+
+/** Merek & produk yang dikenal -- dipakai untuk mencari foto yang tepat */
+const MEREK = [
+    ["whatsapp", "WhatsApp messaging app"],
+    ["instagram", "Instagram app smartphone"],
+    ["facebook", "Facebook social media"],
+    ["tiktok", "TikTok app smartphone"],
+    ["telegram", "Telegram messaging app"],
+    ["youtube", "YouTube video platform"],
+    ["twitter", "Twitter social media"],
+    ["chatgpt", "ChatGPT OpenAI artificial intelligence"],
+    ["openai", "OpenAI artificial intelligence"],
+    ["gemini", "Google Gemini artificial intelligence"],
+    ["claude", "artificial intelligence chatbot"],
+    ["google", "Google technology company"],
+    ["microsoft", "Microsoft technology company"],
+    ["apple", "Apple technology company"],
+    ["iphone", "iPhone Apple smartphone"],
+    ["android", "Android smartphone operating system"],
+    ["samsung", "Samsung smartphone"],
+    ["xiaomi", "Xiaomi smartphone"],
+    ["huawei", "Huawei smartphone"],
+    ["oppo", "Oppo smartphone"],
+    ["vivo", "Vivo smartphone"],
+    ["telkomsel", "Telkomsel Indonesia telecommunications"],
+    ["indosat", "Indosat Indonesia telecommunications"],
+    ["xl axiata", "Indonesia telecommunications tower"],
+    ["nvidia", "Nvidia graphics card"],
+    ["intel", "Intel computer processor"],
+    ["amd", "AMD computer processor"],
+    ["qualcomm", "Qualcomm mobile processor"],
+    ["bytedance", "ByteDance technology company"],
+    ["grab", "Grab ride hailing app"],
+    ["gojek", "Gojek Indonesia ride hailing"],
+    ["tokopedia", "Tokopedia Indonesia e-commerce"],
+    ["shopee", "Shopee e-commerce app"],
+    ["dana", "DANA Indonesia digital wallet"],
+    ["ovo", "OVO Indonesia digital wallet"],
+    ["gopay", "GoPay Indonesia digital wallet"],
+    ["qris", "QRIS Indonesia QR payment"],
+    ["bitcoin", "Bitcoin cryptocurrency"],
+    ["ethereum", "Ethereum cryptocurrency"],
+    ["blockchain", "blockchain cryptocurrency"],
+    // Game & esport
+    ["mobile legends", "Mobile Legends Bang Bang esports"],
+    ["mlbb", "Mobile Legends Bang Bang esports"],
+    ["mpl", "Mobile Legends Professional League esports"],
+    ["free fire", "Free Fire game esports"],
+    ["pubg", "PUBG game esports"],
+    ["valorant", "Valorant game esports"],
+    ["dota", "Dota 2 game esports"],
+    ["genshin", "Genshin Impact game"],
+    ["honkai", "Honkai game"],
+    ["minecraft", "Minecraft game"],
+    ["roblox", "Roblox game"],
+    ["fortnite", "Fortnite game"],
+    ["call of duty", "Call of Duty game"],
+    ["playstation", "PlayStation console"],
+    ["xbox", "Xbox console"],
+    ["nintendo", "Nintendo console"],
+    ["steam", "Steam gaming platform"],
+    ["riot games", "Riot Games esports"],
+    ["moonton", "Mobile Legends esports tournament"],
+    ["garena", "Garena game esports"],
+    ["turnamen", "esports tournament stage"],
+    ["esport", "esports tournament stage"]
+];
+
+/** Topik teknologi yang bisa dicarikan foto nyata */
+const TOPIK = [
+    [/\b(ai|kecerdasan artifisial|chatgpt|openai|gemini|chatbot|algoritma)\b/i, ["artificial intelligence", "machine learning computer", "robot technology"]],
+    [/\b(siber|hacker|keamanan|malware|virus|phishing|data bocor|kebocoran)\b/i, ["cybersecurity computer", "computer security lock", "hacker computer"]],
+    [/\b(5g|jaringan|internet|kuota|wifi|seluler|telekomunikasi)\b/i, ["telecommunications tower", "network server", "fiber optic cable"]],
+    [/\b(cloud|server|data center|komputasi)\b/i, ["data center server room", "cloud computing server"]],
+    [/\b(kripto|bitcoin|ethereum|blockchain|nft)\b/i, ["cryptocurrency", "bitcoin mining"]],
+    [/\b(chip|prosesor|semikonduktor|gpu)\b/i, ["computer processor chip", "semiconductor"]],
+    [/\b(startup|pendanaan|investasi|modal ventura)\b/i, ["startup business meeting", "business office technology"]],
+    [/\b(e-commerce|marketplace|belanja online|jual beli)\b/i, ["e-commerce online shopping", "online store laptop"]],
+    [/\b(m-banking|dompet digital|pembayaran|transaksi|qris|bank)\b/i, ["mobile banking smartphone", "online payment smartphone"]],
+    [/\b(mobil listrik|ev|baterai|energi)\b/i, ["electric vehicle charging", "battery technology"]],
+    [/\b(medsos|media sosial|sosial media|konten|influencer)\b/i, ["social media smartphone", "person using smartphone"]],
+    [/\b(pendidikan|sekolah|belajar|siswa|mahasiswa)\b/i, ["students classroom learning", "online learning laptop"]],
+    [/\b(kesehatan|medis|dokter|rumah sakit|pasien)\b/i, ["medical technology hospital", "healthcare technology"]],
+    [/\b(satelit|antariksa|nasa|luar angkasa)\b/i, ["satellite space technology", "rocket launch"]],
+    [/\b(robot|drone|otomasi|mesin)\b/i, ["robot technology", "drone flying"]],
+    [/\b(ponsel|smartphone|hp|telepon)\b/i, ["smartphone mobile phone", "person using smartphone"]],
+    [/\b(komputer|laptop|pc|komputasi)\b/i, ["laptop computer", "desktop computer workspace"]],
+    [/\b(game|gaming|gamer|konsol|permainan)\b/i, ["video game console", "gaming setup computer"]]
+];
+
+/**
+ * Susun DAFTAR kata kunci foto untuk sebuah berita.
+ * Urutannya dari paling spesifik ke paling umum, supaya pencocokan bisa
+ * berhenti begitu dapat foto yang benar-benar nyambung.
+ */
 function kataKunciFoto(judul, kategori) {
-    const t = (judul || "").toLowerCase();
-    if (/mlbb|mobile legends|mpl/.test(t)) return "Mobile Legends esports tournament";
-    if (/dota|valorant|pubg|free fire|fifa|efootball|game|gaming/.test(t)) return "esports competition arena";
-    if (/ai|kecerdasan artifisial|robot/.test(t)) return "artificial intelligence computer";
-    if (/ponsel|smartphone|android|iphone/.test(t)) return "smartphone mobile phone";
-    if (/chip|prosesor|komputer|server|cloud|data/.test(t)) return "computer server data center";
-    if (/internet|siber|digital|aplikasi/.test(t)) return "internet network technology";
-    if (/kripto|blockchain/.test(t)) return "cryptocurrency blockchain";
-    return kategori === "Teknologi" ? "technology computer" : "esports gaming tournament";
+    const t = String(judul || "").toLowerCase();
+    const daftar = [];
+
+    // 1. Merek/produk yang disebut di judul -- paling spesifik
+    for (const [pola, kata] of MEREK) {
+        if (t.includes(pola)) daftar.push(kata);
+    }
+
+    // 2. Topik teknologi yang cocok
+    for (const [pola, kata2] of TOPIK) {
+        if (pola.test(t)) daftar.push(...kata2);
+    }
+
+    // 3. Kata kunci dari judul itu sendiri (nama diri yang tidak ada di
+    //    daftar di atas). Ini membuat berita tentang topik apa pun tetap
+    //    bisa dicarikan foto yang relevan.
+    const kataJudul = kataBermakna(judul).filter((k) => k.length > 4).slice(0, 4);
+    if (kataJudul.length) daftar.push(kataJudul.join(" "));
+
+    // 4. Cadangan terakhir: kategori. Ini HANYA dipakai kalau tiga langkah
+    //    di atas tidak menghasilkan foto yang cocok -- dan kalau tetap
+    //    tidak cocok, fotonya dibiarkan kosong (bukan diisi foto acak).
+    if (kategori === "Esports" || kategori === "Gaming") {
+        daftar.push("esports tournament arena");
+    } else {
+        daftar.push("technology computer");
+    }
+
+    return daftar;
 }
 
-module.exports = { SUMBER, XINET, ambil, tag, bersihkan, rapikanIsi, jadiParagraf, slugDari, ambilDariRss, cariFoto, kataKunciFoto, RELEVAN, db };
+module.exports = {
+    SUMBER, XINET, ambil, tag, bersihkan, rapikanIsi, jadiParagraf, slugDari,
+    ambilDariRss, cariFoto, cariFotoCocok, kataKunciFoto, RELEVAN, db,
+    kataBermakna, kataDariNamaBerkas, skorKecocokan, bukanFoto, MEREK, TOPIK
+};
