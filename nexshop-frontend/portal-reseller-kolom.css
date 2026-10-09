@@ -316,3 +316,37 @@ form .tv-auth-grid,
     border-color: rgba(232, 163, 61, 0.30) !important;
     color: rgb(247, 243, 236) !important;
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PANEL KIRI: IKUT MENGGULIR SAAT FORM PANJANG
+   ═══════════════════════════════════════════════════════════════════════
+
+   ARAHAN PEMILIK TOKO:
+     "kenapasih suka banget ama card dan poisisnya ga sesuai ga imbang"
+
+   MASALAH TERUKUR:
+     Panel kiri (narasi) tinggi 530px, panel kanan (form) tinggi 1299px.
+     -> 769px ruang kosong di bawah panel kiri saat menggulir.
+
+   Pemeriksa gambar menyebutnya: "ruang kosong cukup besar di bagian bawah
+   sidebar kiri... sisi kiri terlihat lebih kosong dibanding sisi kanan".
+
+   PERBAIKAN:
+     Panel kiri dibuat MEREKAT (sticky) di layar. Jadi saat pengunjung
+     menggulir form yang panjang, narasinya tetap terlihat menemani --
+     bukan meninggalkan lubang kosong 769px.
+
+     Ini cara yang lazim dipakai halaman pendaftaran profesional, dan
+     tidak menambah satu pun kotak/kartu baru (sesuai arahan pemilik toko
+     yang tidak suka kebanyakan card).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 901px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout > .tv-auth-intro,
+    .rs-portal-page .tv-auth-layout > .tv-auth-intro {
+        position: sticky !important;
+        top: 24px !important;
+        align-self: start !important;
+    }
+}
