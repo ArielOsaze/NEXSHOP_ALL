@@ -555,10 +555,19 @@
    8. TOMBOL
    ══════════════════════════════════════════════════════════════════════════ */
 
-.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn,
-.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action,
-.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-buy,
-.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-auth-primary {
+/* DIPERBAIKI: tombol dashboard dipisah jadi dua kelompok.
+
+   SEBELUMNYA keempat kelas disamakan: latar var(--dk-accent-ink) coklat gelap
+   + teks putih. Dua masalah:
+     1. Variabel 'ink' dipakai sebagai LATAR (terbalik; 'ink' untuk TEKS)
+     2. .tv-btn-deposit-action sebenarnya berlatar GELAP, jadi teks putih
+        memang benar untuk kelas itu
+
+   SEKARANG:
+     - .tv-btn-deposit-action  : latar GELAP, teks terang (benar)
+     - .tv-btn, .tv-btn-buy, .tv-auth-primary : latar AMBER, teks gelap */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -567,9 +576,9 @@
     padding: 0 14px !important;
     border: 1px solid transparent !important;
     border-radius: var(--dk-r-sm) !important;
-    background: var(--dk-accent-ink) !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+    background: transparent !important;
+    color: rgb(196, 186, 168) !important;
+    -webkit-text-fill-color: rgb(196, 186, 168) !important;
     font-size: 13px !important;
     font-weight: 600 !important;
     line-height: 1.2 !important;

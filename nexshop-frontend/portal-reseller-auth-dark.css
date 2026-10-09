@@ -1042,22 +1042,27 @@
    Perbaikan: paksa span di dalam tombol berlatar cyan supaya putih.
    ══════════════════════════════════════════════════════════════════════════ */
 
+/* DIPERBAIKI: tombol berlatar AMBER wajib berteks GELAP.
+   Sebelumnya di sini dipaksa PUTIH dengan komentar "tombol berlatar cyan" --
+   itu sisa desain lama. Putih di atas amber hanya 2,16:1 (min 4,5:1). */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"] span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLanjutStep2 span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"] *,
-.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary * {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary *,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLanjutStep2 * {
+    color: var(--nx-accent-ink, #3A2408) !important;
+    -webkit-text-fill-color: var(--nx-accent-ink, #3A2408) !important;
 }
 
 /* Tombol "Masuk ke Konsol Distributor" -- pastikan latar cyan penuh */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary {
-    background-color: var(--nx-accent-ink) !important;
+    background-color: var(--nx-accent, #E8A33D) !important;
     background-image: none !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+    color: var(--nx-accent-ink, #3A2408) !important;
+    -webkit-text-fill-color: var(--nx-accent-ink, #3A2408) !important;
     border: 0 !important;
     border-radius: 8px !important;
     min-height: 46px !important;
