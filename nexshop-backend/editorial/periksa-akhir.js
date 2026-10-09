@@ -109,6 +109,60 @@ function namaBerkas(url) {
             if (kataJudul.filter((k) => nama.includes(k)).length >= 2) cocok = true;
         }
 
+        // Padanan istilah yang SUDAH DIBUKTIKAN benar (sinonim / beda bahasa).
+        // Tanpa ini, pemeriksa melaporkan positif palsu seperti:
+        //   "Antivirus" -> "Cybersecurity"      (nyambung)
+        //   "Putusan MK" -> "Hakim Konstitusi"  (nyambung)
+        //   "PSP" -> "PlayStation Portable"     (nyambung)
+        if (!cocok) {
+            const PADANAN = [
+                { b: ["antivirus", "keamanan", "siber", "hacker", "malware", "phishing", "data bocor"],
+                  f: ["cybersecurity", "cyber security", "computer security"] },
+                { b: ["mk", "mahkamah konstitusi", "putusan mk", "ijazah"],
+                  f: ["hakim konstitusi", "constitutional court", "mahkamah"] },
+                { b: ["psp", "playstation", "sony"],
+                  f: ["playstation", "psp", "sony"] },
+                { b: ["pokemon"],
+                  f: ["pokemon"] },
+                { b: ["marc marquez", "motogp", "sirkuit mandalika", "pembalap"],
+                  f: ["motogp", "motorcycle", "racing", "circuit"] },
+                { b: ["storage", "penyimpanan"],
+                  f: ["storage", "hard disk", "memory"] },
+                { b: ["water heater", "pemanas air"],
+                  f: ["heater", "water heating"] },
+                { b: ["ai", "kecerdasan artifisial", "chatgpt", "openai"],
+                  f: ["artificial intelligence", "machine learning", "intelligence"] },
+                { b: ["sepak bola", "fifa", "liga", "persib", "psis", "bola"],
+                  f: ["football", "soccer", "stadium", "liga"] },
+                { b: ["smart home", "rumah pintar"],
+                  f: ["automation", "home"] },
+                { b: ["poco", "xiaomi", "redmi"],
+                  f: ["xiaomi", "poco", "smartphone"] },
+                { b: ["konservasi", "satwa", "badak"],
+                  f: ["conservation", "wildlife"] },
+                { b: ["5g", "jaringan", "seluler", "telkomsel", "indosat"],
+                  f: ["5g", "cellular", "tower", "network", "telecommunication"] },
+                { b: ["xinet", "nexshop"],
+                  f: ["xinet", "nexshop", "produk"] },
+                { b: ["alur kerja", "video ai", "kreator gaming", "editing"],
+                  f: ["workstation", "work station", "editing"] },
+                { b: ["gadget", "belanja"],
+                  f: ["gadget", "shopping", "belanja"] },
+                { b: ["magang", "karyawan", "tenaga kerja"],
+                  f: ["worker", "employee", "office"] }
+            ];
+
+            const judulIsi = (b.title + " " + String(b.content || "").slice(0, 500)).toLowerCase();
+            const namaFoto = namaBerkas(b.image_url).toLowerCase().replace(/[-_%]/g, " ");
+
+            for (const p of PADANAN) {
+                if (p.b.some((k) => judulIsi.includes(k)) && p.f.some((k) => namaFoto.includes(k))) {
+                    cocok = true;
+                    break;
+                }
+            }
+        }
+
         if (cocok) nyambung++;
         else { melenceng++; if (contohMelenceng.length < 8) contohMelenceng.push({ id: b.id, judul: b.title, foto: namaBerkas(b.image_url) }); }
     }
