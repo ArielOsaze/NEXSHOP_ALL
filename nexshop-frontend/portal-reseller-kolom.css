@@ -182,33 +182,54 @@ form .tv-auth-grid,
    ═══════════════════════════════════════════════════════════════════════
 
    Keadaan terukur: .tv-auth-layout wadah 1140px, isi 408px + 587px = 995px
-   -> sisa 145px (13%). Tidak besar, tapi bisa lebih rapi.
+   -> sisa 145px (13%).
 
-   Perbaikan: panel info dan kartu form dibagi 5:7 supaya keduanya
-   mengisi penuh dan tidak menyisakan celah di kanan. Perbandingan 5:7
-   dipilih karena kartu form perlu lebih lebar (ada isian), sedangkan
-   panel info cukup untuk teks.
+   CATATAN PENTING TENTANG KEKHUSUSAN:
+   Percobaan pertama GAGAL karena memakai selector satu kelas:
+       .tv-auth-layout { ... }
+   Sementara berkas lain memakai:
+       .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout
+   Selector itu mengandung DUA ID (:has(#id) IKUT dihitung), jadi menang
+   walaupun berkas ini dimuat paling akhir.
+
+   Karena itu selector di sini DIBUAT SETARA: memakai :has(#id) yang sama,
+   supaya aturannya benar-benar berlaku.
    ═══════════════════════════════════════════════════════════════════════ */
 
-.tv-auth-layout {
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout,
+.rs-portal-page .tv-auth-layout {
     display: grid !important;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important;
-    gap: 28px !important;
+    gap: 32px !important;
     width: 100% !important;
+    max-width: 1240px !important;
+    margin: 0 auto !important;
     align-items: start !important;
+    padding: 24px 0 !important;
 }
 
 /* Di bawah 900px: satu kolom supaya tidak sempit */
 @media (max-width: 900px) {
-    .tv-auth-layout {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout,
+    .rs-portal-page .tv-auth-layout {
         grid-template-columns: 1fr !important;
         gap: 20px !important;
+        padding: 16px 0 !important;
     }
 }
 
 /* Kartu form mengisi penuh kolomnya */
-.tv-auth-layout > .tv-guest-auth-wrap,
-.tv-auth-layout > .tv-auth-card {
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout > .tv-guest-auth-wrap,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout > .tv-auth-card,
+.rs-portal-page .tv-auth-layout > .tv-guest-auth-wrap,
+.rs-portal-page .tv-auth-layout > .tv-auth-card {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* Panel info juga mengisi penuh kolomnya */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout > .tv-auth-intro,
+.rs-portal-page .tv-auth-layout > .tv-auth-intro {
     width: 100% !important;
     max-width: none !important;
 }
