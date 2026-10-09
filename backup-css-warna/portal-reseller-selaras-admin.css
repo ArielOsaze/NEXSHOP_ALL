@@ -1,0 +1,360 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PORTAL RESELLER — SELARASKAN DENGAN ADMIN DASHBOARD NEXSHOP
+   ══════════════════════════════════════════════════════════════════════════
+
+   Permintaan pemilik toko: "disamain ui nya kya admin dashboard nexshop
+   tp disesuain bagusin".
+
+   Yang diadopsi dari admin (admin-cockpit.css), setelah membandingkan token:
+
+     ASPEK           ADMIN                        PORTAL (sebelum)
+     ─────────────   ──────────────────────────   ────────────────────────
+     garis           #C3CFD3  (1.52:1, TERLIHAT)  #e2e8f0 (nyaris tak ada)
+     bayangan kartu  box-shadow: none             glow cyan berlapis
+     radius kartu    10px                         12/16px
+     thead tabel     abu + KAPITAL 11px + spasi    biasa
+     badge           radius 5px, 11px bold        radius 999px
+
+   Yang DIPERTAHANKAN (identitas NexShop, bukan admin):
+     - aksen cyan var(--nx-accent-lo) (admin memakai teal #0B7C6F untuk panel admin;
+       portal mitra tetap cyan supaya konsisten dengan situs publik)
+     - semua struktur & nama kelas (JS portal bergantung padanya)
+
+   PRINSIP dari admin yang paling berpengaruh: kartu TIDAK memakai bayangan,
+   tapi GARIS yang jelas. Di layar non-retina, ring 1px lebih tajam daripada
+   shadow — dan itulah yang membuat dashboard admin terasa rapi, bukan
+   "mengambang".
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page {
+    /* Garis: naikkan dari #e2e8f0 (tak terlihat) ke setara admin.
+       Dipakai lebih terang sedikit dari admin (#cbd5e1 vs #c3cfd3) supaya
+       tetap selaras dengan palet slate portal. */
+    --pr-line: #cbd5e1;
+    --pr-line-2: #94a3b8;
+
+    /* Radius: ikuti skala admin (5/7/10/14) yang lebih rapat.
+       Kartu 12px -> 10px, kecil 8px -> 7px, besar 16px -> 14px. */
+    --pr-r-sm: 7px;
+    --pr-r-md: 10px;
+    --pr-r-lg: 14px;
+    --pr-r-xl: 18px;
+
+    /* Bayangan: admin memakai SATU bahasa tipis. Glow cyan dihapus karena
+       menambah noise tanpa menambah informasi. */
+    --pr-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --pr-shadow-2: 0 1px 3px rgba(15, 23, 42, 0.07), 0 8px 20px -12px rgba(15, 23, 42, 0.12);
+    --pr-shadow-3: 0 1px 3px rgba(15, 23, 42, 0.08), 0 12px 28px -14px rgba(15, 23, 42, 0.16);
+    --pr-shadow-4: 0 2px 6px rgba(15, 23, 42, 0.10), 0 24px 48px -20px rgba(15, 23, 42, 0.20);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. KARTU — GARIS JELAS, BUKAN BAYANGAN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* CATATAN PENTING: portal-reseller-dashboard.css juga menulis
+   `border-radius: var(--pr-r-lg) !important` pada .tv-card-widget.
+   Karena aku MENGUBAH --pr-r-lg jadi 14px, aturan lama itu menghasilkan
+   14px -- bukan yang kumau. Jadi radius di sini ditulis ANGKA LANGSUNG
+   (10px), tidak lewat variabel, supaya tidak bisa dibajak perubahan token.
+   Spesifisitas dinaikkan dengan :is() + kelas tambahan. */
+.rs-portal-page .tv-top-widgets-grid > .tv-card-widget,
+.rs-portal-page .tv-section-card,
+.rs-portal-page .tv-card-widget,
+.rs-portal-page .tv-stat-card,
+.rs-portal-page .tv-console-card,
+.rs-portal-page .tv-security-panel,
+.rs-portal-page .tv-api-card,
+.rs-portal-page .tv-deposit-card,
+.rs-portal-page .tv-table-card {
+    border: 1px solid var(--pr-line) !important;
+    box-shadow: none !important;
+    border-radius: 10px !important;
+}
+
+/* Bayangan hanya untuk elemen yang memang MENGAMBANG di atas konten:
+   menu turun, popover, dialog. Bukan untuk kartu yang diam. */
+.rs-portal-page .tv-modal-box,
+.rs-portal-page .tv-popover,
+.rs-portal-page .tv-dropdown-menu {
+    box-shadow: var(--pr-shadow-3) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. KEPALA KARTU — PEMISAH TEGAS SEPERTI ADMIN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-section-head,
+.rs-portal-page .tv-card-head {
+    border-bottom: 1px solid var(--pr-line) !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 14px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. TABEL — KEPALA ABU + HURUF KAPITAL (gaya admin)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-data-table thead th,
+.rs-portal-page table thead th {
+    background: var(--pr-surface-3) !important;
+    border-bottom: 1px solid var(--pr-line) !important;
+    color: var(--pr-muted) !important;
+    font-size: 12.8px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    padding: 10px 12px !important;
+}
+
+.rs-portal-page .tv-data-table tbody td,
+.rs-portal-page table tbody td {
+    border-bottom: 1px solid var(--pr-line) !important;
+    padding: 11px 12px !important;
+    vertical-align: middle !important;
+}
+
+.rs-portal-page .tv-data-table tbody tr:last-child td,
+.rs-portal-page table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+/* Angka rupiah & kode: rata kanan + angka tabular supaya kolom sejajar */
+.rs-portal-page .tv-data-table td:last-child,
+.rs-portal-page .tv-nominal,
+.rs-portal-page .tv-stat-nominal-pill {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   4. LENCANA STATUS — SUDUT RAPAT (gaya admin), BUKAN PIL PENUH
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-badge-status,
+.rs-portal-page .tv-badge {
+    border-radius: 6px !important;
+    font-size: 12.8px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    padding: 3px 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. KEPALA HALAMAN — PEMISAH TEGAS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-console-head,
+.rs-portal-page .tv-page-head {
+    border-bottom: 1px solid var(--pr-line) !important;
+    padding-bottom: 14px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   6. KOLOM ISIAN — GARIS JELAS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page input:not([type="checkbox"]):not([type="radio"]),
+.rs-portal-page select,
+.rs-portal-page textarea {
+    border: 1px solid var(--pr-line-2) !important;
+    border-radius: var(--pr-r-sm) !important;
+}
+
+.rs-portal-page input:not([type="checkbox"]):not([type="radio"]):focus,
+.rs-portal-page select:focus,
+.rs-portal-page textarea:focus {
+    border-color: var(--pr-accent) !important;
+    outline: 2px solid var(--pr-accent-soft) !important;
+    outline-offset: 1px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   7. TAB — GARIS BAWAH TEGAS (gaya admin)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-mode-tab,
+.rs-portal-page .tv-deposit-method-option,
+.rs-portal-page .tv-cat-tab-btn {
+    border-radius: var(--pr-r-sm) !important;
+    border: 1px solid var(--pr-line) !important;
+}
+
+.rs-portal-page .tv-mode-tab.is-active,
+.rs-portal-page .tv-mode-tab.active,
+.rs-portal-page .tv-cat-tab-btn.is-active,
+.rs-portal-page .tv-cat-tab-btn.active {
+    border-color: var(--pr-accent) !important;
+    background: var(--pr-accent-soft) !important;
+    color: var(--pr-accent-strong) !important;
+    font-weight: 700 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   8. TOMBOL — RADIUS IKUT SKALA ADMIN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-btn,
+.rs-portal-page .tv-btn-primary,
+.rs-portal-page .tv-btn-ghost,
+.rs-portal-page .tv-console-main button:not(.tv-nav-link):not(.tv-icon-btn) {
+    border-radius: var(--pr-r-sm) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   9. KARTU STATISTIK — IKUTI POLA ADMIN (label kecil di atas nilai besar)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-stat-card,
+.rs-portal-page .tv-transaksi-stat {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding: 14px 16px !important;
+    border: 1px solid var(--pr-line) !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page .tv-stat-metric-date,
+.rs-portal-page .tv-stat-label {
+    order: 2 !important;
+    color: var(--pr-muted) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+}
+
+.rs-portal-page .tv-stat-metric-value,
+.rs-portal-page .tv-stat-value {
+    order: 1 !important;
+    color: var(--pr-ink) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   10. HIERARKI KARTU SALDO — NOMINAL HARUS PALING MENONJOL
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dari kritik vision: "teks KREDIT / SALDO MODAL dan Rp 0
+   terlihat sedikit tenggelam".
+
+   TERUKUR: keduanya memakai warna IDENTIK rgb(100,116,139):
+       .tv-widget-balance-label   "Kredit / Saldo Modal"  abu  11.52px/700
+       .tv-widget-balance-amount  "Rp 0"                   abu  24px/800
+
+   Kontrasnya 4.76:1 (lulus WCAG), TAPI hierarki visualnya salah: nominal
+   saldo -- elemen paling penting di kartu -- tidak lebih menonjol dari
+   labelnya. Admin dashboard memakai --text #0E1B21 (16.9:1) untuk angka
+   besar dan --text-muted untuk labelnya.
+
+   Perbaikan: nominal jadi ink (17.85:1), label tetap abu.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-balance-amount {
+    color: var(--pr-ink, #0f172a) !important;
+    font-weight: 800 !important;
+}
+
+.rs-portal-page .tv-widget-balance-label {
+    color: var(--pr-muted, #64748b) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    font-size: 12.8px !important;
+}
+
+/* Nominal di kartu statistik transaksi: sama, harus menonjol */
+.rs-portal-page .tv-stat-nominal-pill,
+.rs-portal-page .tv-stat-metric-value {
+    color: var(--pr-ink, #0f172a) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. FONT MINIMUM 12.8px — STANDAR PEMILIK TOKO MENANG ATAS GAYA ADMIN
+   ══════════════════════════════════════════════════════════════════════════
+
+   Admin dashboard memakai 11px (0.6875rem) untuk thead tabel dan lencana.
+   Itu memang rapi di dashboard admin yang padat data.
+
+   TAPI pemilik toko menetapkan standar: TIDAK BOLEH ada teks di bawah
+   12.8px di portal. Jadi di sini 11px dinaikkan ke 12.8px.
+
+   Kompensasi supaya tetap rapi: letter-spacing diturunkan 0.05em -> 0.04em
+   dan padding tabel dirapatkan, sehingga lebar kolom tidak melar.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   26. TOMBOL "LAINNYA" DI SIDEBAR — DIPERBAIKI
+   ══════════════════════════════════════════════════════════════════════════
+
+   DUA BUG NYATA yang dilaporkan pemilik toko: "di klik ga ngaruh, terus di
+   tengah sendiri posisinya gajelas".
+
+   BUG 1: KLIK TIDAK BERPENGARUH
+     - Tidak ada handler JS sama sekali untuk .tv-nav-more (diverifikasi
+       dengan grep: hanya atribut aria-expanded statis di HTML).
+     - Submenu #tvNavSecondary SELALU terlihat karena
+       portal-reseller-ui.css:526 menulis `display: flex`, menimpa
+       `display: contents` di portal-reseller.css:723.
+     - Jadi aria-expanded berubah true/false, tapi tidak ada yang dibuka.
+     FIX: handler JS pasangSakelarLainnya() (ditambahkan di HTML) + CSS di
+     bawah ini yang benar-benar menyembunyikan submenu saat tertutup.
+
+   BUG 2: POSISI "DI TENGAH SENDIRI"
+     - .tv-nav-more memakai `justify-content: space-between` sehingga ikon
+       titik-tiga di KIRI dan chevron di KANAN terpisah jauh, teks
+       "Lainnya" mengambang di tengah.
+     - Menu lain memakai `justify-content: normal` (rata kiri).
+     FIX: samakan jadi rata kiri, chevron didorong ke kanan dengan
+     margin-left: auto (bukan space-between).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* BUG 2: rata kiri seperti menu lain, chevron ke kanan lewat margin */
+.rs-portal-page .tv-nav-link.tv-nav-more {
+    justify-content: flex-start !important;
+    gap: 12px !important;
+}
+
+.rs-portal-page .tv-nav-link.tv-nav-more > span {
+    flex: 1 1 auto;
+    text-align: left;
+}
+
+.rs-portal-page .tv-nav-more-chevron {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+    width: 16px !important;
+    height: 16px !important;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Chevron berputar saat submenu terbuka */
+.rs-portal-page .tv-nav-link.tv-nav-more[aria-expanded="true"] .tv-nav-more-chevron {
+    transform: rotate(180deg);
+}
+
+/* BUG 1: submenu benar-benar tertutup saat [hidden], terbuka saat .is-open.
+   WAJIB pakai [hidden] sebagai penjaga -- pelajaran dari bug widget grid
+   yang punya 19 aturan display:grid tanpa penjaga. */
+.rs-portal-page .tv-nav-secondary-group[hidden] {
+    display: none !important;
+}
+
+.rs-portal-page .tv-nav-secondary-group:not([hidden]) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+/* Submenu menjorok sedikit supaya hierarkinya terlihat, tapi tidak sampai
+   mempersempit label (pelajaran dari bug 68px sebelumnya). */
+.rs-portal-page .tv-nav-secondary-group:not([hidden]) .tv-nav-link {
+    padding-left: 10px !important;
+}

@@ -16,7 +16,7 @@
      badge           radius 5px, 11px bold        radius 999px
 
    Yang DIPERTAHANKAN (identitas NexShop, bukan admin):
-     - aksen cyan var(--nx-accent-lo) (admin memakai teal #0B7C6F untuk panel admin;
+     - aksen cyan var(--nx-accent-lo) (admin memakai teal rgb(140, 95, 35) untuk panel admin;
        portal mitra tetap cyan supaya konsisten dengan situs publik)
      - semua struktur & nama kelas (JS portal bergantung padanya)
 
@@ -28,10 +28,10 @@
 
 .rs-portal-page {
     /* Garis: naikkan dari #e2e8f0 (tak terlihat) ke setara admin.
-       Dipakai lebih terang sedikit dari admin (#cbd5e1 vs #c3cfd3) supaya
+       Dipakai lebih terang sedikit dari admin (rgb(218, 210, 196) vs #c3cfd3) supaya
        tetap selaras dengan palet slate portal. */
-    --pr-line: #cbd5e1;
-    --pr-line-2: #94a3b8;
+    --pr-line: rgb(218, 210, 196);
+    --pr-line-2: rgb(168, 157, 139);
 
     /* Radius: ikuti skala admin (5/7/10/14) yang lebih rapat.
        Kartu 12px -> 10px, kecil 8px -> 7px, besar 16px -> 14px. */
@@ -43,9 +43,9 @@
     /* Bayangan: admin memakai SATU bahasa tipis. Glow cyan dihapus karena
        menambah noise tanpa menambah informasi. */
     --pr-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --pr-shadow-2: 0 1px 3px rgba(15, 23, 42, 0.07), 0 8px 20px -12px rgba(15, 23, 42, 0.12);
-    --pr-shadow-3: 0 1px 3px rgba(15, 23, 42, 0.08), 0 12px 28px -14px rgba(15, 23, 42, 0.16);
-    --pr-shadow-4: 0 2px 6px rgba(15, 23, 42, 0.10), 0 24px 48px -20px rgba(15, 23, 42, 0.20);
+    --pr-shadow-2: 0 1px 3px rgba(15, 23, 42, 0.07), 0 8px 20px -12px rgba(26, 23, 20, 0.12);
+    --pr-shadow-3: 0 1px 3px rgba(26, 23, 20, 0.08), 0 12px 28px -14px rgba(26, 23, 20, 0.16);
+    --pr-shadow-4: 0 2px 6px rgba(26, 23, 20, 0.1), 0 24px 48px -20px rgba(26, 23, 20, 0.2);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -245,7 +245,7 @@
    DITEMUKAN dari kritik vision: "teks KREDIT / SALDO MODAL dan Rp 0
    terlihat sedikit tenggelam".
 
-   TERUKUR: keduanya memakai warna IDENTIK rgb(100,116,139):
+   TERUKUR: keduanya memakai warna IDENTIK rgb(115, 105, 92):
        .tv-widget-balance-label   "Kredit / Saldo Modal"  abu  11.52px/700
        .tv-widget-balance-amount  "Rp 0"                   abu  24px/800
 
@@ -258,12 +258,12 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 .rs-portal-page .tv-widget-balance-amount {
-    color: var(--pr-ink, #0f172a) !important;
+    color: var(--pr-ink, rgb(26, 23, 20)) !important;
     font-weight: 800 !important;
 }
 
 .rs-portal-page .tv-widget-balance-label {
-    color: var(--pr-muted, #64748b) !important;
+    color: var(--pr-muted, rgb(115, 105, 92)) !important;
     font-weight: 700 !important;
     letter-spacing: 0.04em !important;
     text-transform: uppercase !important;
@@ -273,7 +273,7 @@
 /* Nominal di kartu statistik transaksi: sama, harus menonjol */
 .rs-portal-page .tv-stat-nominal-pill,
 .rs-portal-page .tv-stat-metric-value {
-    color: var(--pr-ink, #0f172a) !important;
+    color: var(--pr-ink, rgb(26, 23, 20)) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════

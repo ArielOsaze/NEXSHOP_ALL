@@ -957,9 +957,9 @@
        kosong     -> IkonKeamanan.kosong    (lingkaran)
 
    TAPI `.tv-security-ikon` TIDAK PUNYA CSS SAMA SEKALI di berkas mana pun.
-   Terukur: ketiga kelas menghasilkan warna IDENTIK rgb(51, 65, 85):
-       .tv-security-ikon.is-perhatian  color=rgb(51,65,85)
-       .tv-security-ikon.is-netral     color=rgb(51,65,85)
+   Terukur: ketiga kelas menghasilkan warna IDENTIK rgb(84, 57, 21):
+       .tv-security-ikon.is-perhatian  color=rgb(84, 57, 21)
+       .tv-security-ikon.is-netral     color=rgb(84, 57, 21)
 
    Akibatnya mitra TIDAK BISA membedakan mana yang sudah aman dan mana yang
    belum diatur -- padahal ini indikator keamanan akun. Ikon "belum diatur"
@@ -991,8 +991,8 @@
 
 /* Aktif / aman: hijau */
 .rs-portal-page .tv-security-ikon.is-aktif {
-    color: var(--pr-ok, #059669);
-    background: var(--pr-ok-soft, #d1fae5);
+    color: var(--pr-ok, rgb(165, 112, 41));
+    background: var(--pr-ok-soft, rgb(247, 243, 236));
 }
 
 /* Perhatian / belum diatur: kuning-oranye, MENCOLOK */
@@ -1003,14 +1003,14 @@
 
 /* Netral / fitur belum tersedia: abu */
 .rs-portal-page .tv-security-ikon.is-netral {
-    color: var(--pr-muted, #64748b);
+    color: var(--pr-muted, rgb(115, 105, 92));
     background: var(--pr-surface-3, #f1f5f9);
 }
 
 /* Label baris yang belum diatur: tebalkan sedikit supaya tidak terbaca
    sebagai "sudah beres" seperti baris yang aktif. */
 .rs-portal-page .tv-security-link-item.is-nonaktif > span:last-child {
-    color: var(--pr-muted, #64748b);
+    color: var(--pr-muted, rgb(115, 105, 92));
 }
 
 /* ══════════════════════════════════════════════════════════════════════════

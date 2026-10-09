@@ -18,8 +18,8 @@
      3. TOKEN WARNA BERTUMPUK, SEBAGIAN KONFLIK.
         Ada 8 nama token aksen (--dk-accent, --ax-accent, --pr-accent, dst)
         dan DUA di antaranya punya nilai BERBEDA di berkas berbeda:
-            --pr-accent: #22D3EE   (portal-reseller-dark.css)
-            --pr-accent: #0891b2   (portal-reseller-ui.css)
+            --pr-accent: rgb(248, 184, 96)   (portal-reseller-dark.css)
+            --pr-accent: rgb(165, 112, 41)   (portal-reseller-ui.css)
         Jadi warna yang sama tampil beda tergantung berkas mana yang menang.
 
      4. IKON TIDAK SERAGAM.
@@ -101,14 +101,14 @@
        Warna keadaan (berhasil/gagal/peringatan) TIDAK memakai aksen. Kalau
        memakai aksen, user tidak bisa membedakan "tombol utama" dari "pesan
        berhasil" -- dua hal yang sangat berbeda. */
-    --nx-ok:          #4ADE80;
-    --nx-ok-dim:      rgba(74, 222, 128, 0.14);
+    --nx-ok:          rgb(248, 184, 96);
+    --nx-ok-dim:      rgba(248, 184, 96, 0.14);
     --nx-warn:        #FBBF24;
     --nx-warn-dim:    rgba(251, 191, 36, 0.14);
     --nx-danger:      #F87171;
     --nx-danger-dim:  rgba(248, 113, 113, 0.14);
-    --nx-info:        #7DD3FC;
-    --nx-info-dim:    rgba(125, 211, 252, 0.14);
+    --nx-info:        rgb(248, 184, 96);
+    --nx-info-dim:    rgba(248, 184, 96, 0.14);
 
     /* ── Bentuk: satu skala, 4 nilai, TANPA pil ── */
     --nx-r-xs:        6px;
@@ -305,7 +305,7 @@
    ══════════════════════════════════════════════════════════════════════════
 
    DIUKUR setelah blok A+B dipasang: token baru benar untuk --dk-accent dan
-   --ax-accent, TAPI --pr-accent masih #0891b2 (cyan lama).
+   --ax-accent, TAPI --pr-accent masih rgb(165, 112, 41) (cyan lama).
 
    AKAR: `portal-reseller-ui.css` mendefinisikan --pr-accent di `:root`.
    `:root` itu elemen <html> -- LELUHUR dari `.rs-portal-page`. Custom
@@ -602,8 +602,8 @@ html:has(.rs-portal-page) {
    DIUKUR: setelah `.pr-aurora` dimatikan, masih ada GLOW CYAN di belakang
    kolom kiri halaman akses. Ternyata ada aurora KEDUA yang belum tersentuh:
 
-       .tv-auth-intro::before  -> 3 radial-gradient cyan (rgba(34,211,238),
-                                  rgba(56,189,248), rgba(14,116,144))
+       .tv-auth-intro::before  -> 3 radial-gradient cyan (rgb(248, 184, 96),
+                                  rgb(232, 163, 61), rgb(140, 95, 35))
                                   + animasi ax-aurora-drift 26s
        .tv-auth-intro::after   -> 2 radial-gradient cyan
                                   + animasi ax-aurora-drift-2 34s

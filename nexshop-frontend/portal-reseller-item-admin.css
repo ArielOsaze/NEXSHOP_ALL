@@ -55,7 +55,7 @@
     height: auto !important;
     background: transparent !important;
     border: 0 !important;
-    border-bottom: 1px solid var(--pr-line, #cbd5e1) !important;
+    border-bottom: 1px solid var(--pr-line, rgb(218, 210, 196)) !important;
     border-radius: 0 !important;
     text-decoration: none !important;
     color: inherit !important;
@@ -96,7 +96,7 @@
     min-width: 0 !important;
     font-size: 12.8px !important;
     line-height: 1.45 !important;
-    color: var(--pr-ink-2, #334155) !important;
+    color: var(--pr-ink-2, rgb(84, 57, 21)) !important;
     overflow-wrap: break-word !important;
     word-break: normal !important;
     white-space: normal !important;
@@ -105,7 +105,7 @@
 
 /* Baris nonaktif: lebih redup tapi tetap terbaca */
 .rs-portal-page #tvSecurityList .tv-security-link-item.is-nonaktif > span:last-child {
-    color: var(--pr-muted, #64748b) !important;
+    color: var(--pr-muted, rgb(115, 105, 92)) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -120,7 +120,7 @@
     font-weight: 700 !important;
     letter-spacing: 0.04em !important;
     text-transform: uppercase !important;
-    color: var(--pr-muted, #64748b) !important;
+    color: var(--pr-muted, rgb(115, 105, 92)) !important;
     line-height: 1.4 !important;
 }
 
@@ -128,7 +128,7 @@
 .rs-portal-page .tv-section-title {
     text-transform: none !important;
     letter-spacing: -0.01em !important;
-    color: var(--pr-ink, #0f172a) !important;
+    color: var(--pr-ink, rgb(26, 23, 20)) !important;
     font-size: 15px !important;
 }
 
@@ -140,7 +140,7 @@
     font-size: 21px !important;
     font-weight: 700 !important;
     line-height: 1.15 !important;
-    color: var(--pr-ink, #0f172a) !important;
+    color: var(--pr-ink, rgb(26, 23, 20)) !important;
     font-variant-numeric: tabular-nums !important;
     letter-spacing: -0.01em !important;
 }
@@ -155,7 +155,7 @@
 .rs-portal-page [class*="crumb"] {
     font-size: 12.8px !important;
     line-height: 1.45 !important;
-    color: var(--pr-muted, #64748b) !important;
+    color: var(--pr-muted, rgb(115, 105, 92)) !important;
 }
 
 /* Member code & label kecil di kartu profil */
@@ -173,7 +173,7 @@
     font-variant-numeric: tabular-nums !important;
     letter-spacing: 0.02em !important;
     font-weight: 700 !important;
-    color: var(--pr-ink, #0f172a) !important;
+    color: var(--pr-ink, rgb(26, 23, 20)) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -583,6 +583,6 @@
 }
 
 .rs-portal-page .tv-prod-category-tabs-scroll::-webkit-scrollbar-thumb {
-    background: var(--pr-line, #cbd5e1) !important;
+    background: var(--pr-line, rgb(218, 210, 196)) !important;
     border-radius: 999px !important;
 }

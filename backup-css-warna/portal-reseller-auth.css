@@ -1,0 +1,844 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PORTAL RESELLER — HALAMAN LOGIN & DAFTAR (ROMBAK TOTAL)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Dimuat SETELAH semua CSS portal. Menimpa halaman auth (#sectionAuth:
+   login + daftar) dengan desain baru.
+
+   MASALAH YANG DIPERBAIKI (terukur):
+     1. Tombol masuk: linear-gradient(var(--nx-accent) -> var(--nx-accent-lo)) = cyan MENYALA.
+        Vision menyebutnya "norak/berkilau, berteriak minta perhatian".
+        -> Diganti satu warna solid + kedalaman dari bayangan tipis.
+     2. Kartu: radius 22px + shadow 34px blur = "kartu tahun 2015".
+        -> Radius 16px, shadow 2 tingkat yang lebih tenang.
+     3. Teks 12.48-12.64px terlalu kecil untuk isi form.
+        -> Minimum 13px, isi form 15px.
+     4. Jarak tidak konsisten: subjudul->tab jauh, email->password sesak.
+        -> Skala jarak dari token: 6/10/16/24/36.
+     5. "Kotak di dalam kotak": tab, kotak info, form, widget Cloudflare
+        semuanya berbingkai -> visual noise.
+        -> Hanya input yang berbingkai. Tab jadi garis bawah. Kotak info
+           jadi teks dengan ikon, tanpa bingkai.
+
+   PRINSIP:
+     - SATU warna aksen. Tanpa gradient di tombol.
+     - Bingkai hanya untuk elemen yang bisa diisi (input).
+     - Skala jarak dari token, bukan nilai acak.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════ 1. HALAMAN AUTH: LATAR & LAYOUT ══════════ */
+.rs-portal-page #sectionAuth,
+.rs-portal-page .tv-guest-auth-wrap {
+    background: var(--pr-bg) !important;
+    /* HAPUS gradient dekoratif latar */
+    background-image: none !important;
+}
+
+/* Sembunyikan ornamen dekoratif (aurora, spotlight, glow) — AI slop */
+.rs-portal-page .pr-aurora,
+.rs-portal-page .pr-spotlight,
+.rs-portal-page [class*="aurora"],
+.rs-portal-page [class*="spotlight"],
+.rs-portal-page [class*="glow"] {
+    display: none !important;
+}
+
+/* ══════════ 2. KARTU AUTH: SATU KARTU, TANPA LAPISAN ══════════ */
+.rs-portal-page .tv-guest-auth-card,
+.rs-portal-page .tv-auth-card,
+.rs-portal-page #sectionAuth form,
+.rs-portal-page #sectionAuth .card {
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line) !important;
+    border-radius: var(--pr-r-lg) !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+    padding: var(--pr-gap-lg) !important;
+    max-width: 480px !important;
+    margin-inline: auto !important;
+}
+
+/* ══════════ 3. JUDUL & SUBJUDUL AUTH ══════════ */
+.rs-portal-page #sectionAuth h1,
+.rs-portal-page #sectionAuth h2,
+.rs-portal-page #sectionAuth .tv-auth-title {
+    font-size: 24px !important;
+    line-height: 1.25 !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.015em !important;
+    color: var(--pr-ink) !important;
+    margin: 0 0 var(--pr-gap-xs) !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--pr-ink) !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-sub,
+.rs-portal-page #sectionAuth .tv-guest-auth-sub,
+.rs-portal-page #sectionAuth > div > p,
+.rs-portal-page #sectionAuth p.tv-muted {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: var(--pr-muted) !important;
+    margin: 0 0 var(--pr-gap-lg) !important;
+}
+
+/* ══════════ 4. TAB MASUK/DAFTAR: GARIS BAWAH, BUKAN KOTAK ══════════
+   "Kotak di dalam kotak" -> visual noise. Tab jadi garis bawah sederhana. */
+.rs-portal-page #sectionAuth .tv-auth-tabs,
+.rs-portal-page #sectionAuth [role="tablist"] {
+    display: flex !important;
+    gap: var(--pr-gap-lg) !important;
+    border-bottom: 1px solid var(--pr-line) !important;
+    margin-bottom: var(--pr-gap-lg) !important;
+    background: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-tab,
+.rs-portal-page #sectionAuth [role="tab"] {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px !important;
+    padding: 0 2px 12px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+    white-space: nowrap;
+    color: var(--pr-muted) !important;
+    background: none !important;
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: color var(--pr-fast) var(--pr-ease),
+                border-color var(--pr-fast) var(--pr-ease);
+}
+
+.rs-portal-page #sectionAuth .tv-auth-tab:hover,
+.rs-portal-page #sectionAuth [role="tab"]:hover { color: var(--pr-ink) !important; }
+
+.rs-portal-page #sectionAuth .tv-auth-tab.is-active,
+.rs-portal-page #sectionAuth .tv-auth-tab.active,
+.rs-portal-page #sectionAuth [role="tab"][aria-selected="true"] {
+    color: var(--pr-accent-strong) !important;
+    border-bottom-color: var(--pr-accent) !important;
+    background: none !important;
+}
+
+/* ══════════ 5. KOLOM ISIAN ══════════ */
+.rs-portal-page #sectionAuth .form-label,
+.rs-portal-page #sectionAuth label {
+    display: block;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0.01em !important;
+    color: var(--pr-ink-2) !important;
+    margin-bottom: 7px !important;
+}
+
+.rs-portal-page #sectionAuth input:not([type="checkbox"]):not([type="radio"]),
+.rs-portal-page #sectionAuth select,
+.rs-portal-page #sectionAuth textarea {
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 12px 14px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    color: var(--pr-ink) !important;
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line-2) !important;
+    border-radius: var(--pr-r-md) !important;
+    box-shadow: none !important;
+    transition: border-color var(--pr-fast) var(--pr-ease),
+                box-shadow var(--pr-fast) var(--pr-ease);
+}
+
+.rs-portal-page #sectionAuth input::placeholder,
+.rs-portal-page #sectionAuth textarea::placeholder {
+    color: var(--pr-faint) !important;
+    font-size: 14px !important;
+}
+
+.rs-portal-page #sectionAuth input:focus,
+.rs-portal-page #sectionAuth select:focus,
+.rs-portal-page #sectionAuth textarea:focus {
+    border-color: var(--pr-accent) !important;
+    box-shadow: 0 0 0 3px var(--pr-accent-soft) !important;
+    outline: none !important;
+}
+
+/* Jarak antar baris isian: seragam 16px */
+.rs-portal-page #sectionAuth .form-group,
+.rs-portal-page #sectionAuth .tv-field,
+.rs-portal-page #sectionAuth > form > div {
+    margin-bottom: var(--pr-gap) !important;
+}
+
+/* ══════════ 6. TOMBOL UTAMA: SATU WARNA, TANPA GRADIENT ══════════
+   Sebelumnya: linear-gradient(var(--nx-accent) -> var(--nx-accent-lo)) = cyan menyala.
+   Vision: "norak atau out of place... berteriak minta perhatian". */
+.rs-portal-page #sectionAuth button[type="submit"],
+.rs-portal-page #sectionAuth .tv-auth-primary,
+.rs-portal-page #sectionAuth .tv-btn-primary,
+.rs-portal-page #sectionAuth [data-csp-style="s7f69e69ed7629e"],
+.rs-portal-page #sectionAuth [data-csp-style="sbe479bf8a2cd51"],
+.rs-portal-page #sectionAuth [data-csp-style="s6e07a330028fb1"],
+.rs-portal-page #sectionAuth [data-csp-style="sfa02f27bf61583"] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100% !important;
+    min-height: 48px !important;
+    padding: 12px 20px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    color: #ffffff !important;
+    /* SATU WARNA — bukan gradient */
+    background: var(--pr-accent) !important;
+    background-image: none !important;
+    border: 1px solid var(--pr-accent) !important;
+    border-radius: var(--pr-r-md) !important;
+    box-shadow: 0 1px 2px rgba(8, 145, 178, 0.2) !important;
+    cursor: pointer;
+    transition: background-color var(--pr-fast) var(--pr-ease),
+                box-shadow var(--pr-fast) var(--pr-ease),
+                transform var(--pr-fast) var(--pr-ease);
+}
+
+.rs-portal-page #sectionAuth button[type="submit"]:hover,
+.rs-portal-page #sectionAuth .tv-auth-primary:hover,
+.rs-portal-page #sectionAuth .tv-btn-primary:hover {
+    background: var(--pr-accent-strong) !important;
+    border-color: var(--pr-accent-strong) !important;
+    box-shadow: 0 2px 8px rgba(8, 145, 178, 0.28) !important;
+}
+
+.rs-portal-page #sectionAuth button[type="submit"]:active { transform: translateY(1px); }
+
+.rs-portal-page #sectionAuth button[type="submit"]:disabled,
+.rs-portal-page #sectionAuth .tv-auth-primary:disabled {
+    background: var(--pr-line-2) !important;
+    border-color: var(--pr-line-2) !important;
+    color: var(--pr-muted) !important;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none !important;
+}
+
+/* Tombol sekunder di halaman auth */
+.rs-portal-page #sectionAuth .tv-btn-ghost,
+.rs-portal-page #sectionAuth button[type="button"]:not([role="tab"]):not(.tv-auth-tab) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px !important;
+    padding: 11px 18px !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    white-space: nowrap;
+    color: var(--pr-ink) !important;
+    background: var(--pr-surface) !important;
+    background-image: none !important;
+    border: 1px solid var(--pr-line-2) !important;
+    border-radius: var(--pr-r-md) !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.rs-portal-page #sectionAuth .tv-btn-ghost:hover,
+.rs-portal-page #sectionAuth button[type="button"]:not([role="tab"]):not(.tv-auth-tab):hover {
+    border-color: var(--pr-accent) !important;
+    color: var(--pr-accent-strong) !important;
+    background: var(--pr-surface-accent) !important;
+}
+
+/* ══════════ 7. TOMBOL "Tampilkan" PASSWORD: DI DALAM KOLOM ══════════ */
+.rs-portal-page #sectionAuth .pw-wrap { position: relative; }
+
+.rs-portal-page #sectionAuth .pw-lihat,
+.rs-portal-page #sectionAuth [class*="lihat"],
+.rs-portal-page #sectionAuth .tv-pw-toggle {
+    position: absolute !important;
+    right: 6px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    min-height: 34px !important;
+    padding: 6px 12px !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    white-space: nowrap;
+    color: var(--pr-accent-strong) !important;
+    background: var(--pr-surface-accent) !important;
+    border: 1px solid var(--pr-accent-line) !important;
+    border-radius: var(--pr-r-sm) !important;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+
+.rs-portal-page #sectionAuth .pw-lihat:hover,
+.rs-portal-page #sectionAuth [class*="lihat"]:hover {
+    background: var(--pr-accent-soft) !important;
+    border-color: var(--pr-accent) !important;
+}
+
+/* Beri ruang kanan di kolom password supaya teks tidak tertutup tombol */
+.rs-portal-page #sectionAuth .pw-wrap > input { padding-right: 92px !important; }
+
+/* ══════════ 8. KOTAK INFO: TANPA BINGKAI, PAKAI IKON + GARIS KIRI ══════════
+   Sebelumnya kotak biru berbingkai di dalam kartu berbingkai -> noise. */
+.rs-portal-page #sectionAuth [data-csp-style="s60dace206fb0d6"],
+.rs-portal-page #sectionAuth [data-csp-style="s60dace206fb0d"] ,
+.rs-portal-page #sectionAuth .tv-auth-note,
+.rs-portal-page #sectionAuth .tv-guest-note {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0 12px 14px !important;
+    margin: var(--pr-gap) 0 !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: var(--pr-ink-2) !important;
+    background: none !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-left: 3px solid var(--pr-accent) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ══════════ 9. TAUTAN DI HALAMAN AUTH ══════════ */
+.rs-portal-page #sectionAuth a:not(.tv-btn-primary):not(.tv-btn-ghost):not([class*="btn"]) {
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    color: var(--pr-accent-strong) !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid var(--pr-accent-line);
+    transition: border-color var(--pr-fast) var(--pr-ease);
+}
+
+.rs-portal-page #sectionAuth a:not(.tv-btn-primary):not(.tv-btn-ghost):not([class*="btn"]):hover {
+    border-bottom-color: var(--pr-accent) !important;
+}
+
+/* ══════════ 10. WIDGET TURNSTILE: RAPI DI DALAM ALUR FORM ══════════
+   Vision: "widget mengambang di tengah, terlihat tidak terhubung dengan
+   alur form". -> Diberi wadah yang rapi dan jarak konsisten. */
+.rs-portal-page #sectionAuth .cf-turnstile,
+.rs-portal-page #sectionAuth [class*="turnstile"] {
+    margin: var(--pr-gap) 0 !important;
+    min-height: 65px;
+}
+
+/* ══════════ 11. TOMBOL BANTUAN: JANGAN MENUTUPI KARTU ══════════ */
+.rs-portal-page .tv-fab-help {
+    background: var(--pr-surface) !important;
+    border: 1px solid var(--pr-line-2) !important;
+    border-radius: var(--pr-r-pill) !important;
+    color: var(--pr-ink-2) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+    font-size: 13.5px !important;
+    font-weight: 650 !important;
+    padding: 10px 16px !important;
+    min-height: 44px !important;
+}
+
+.rs-portal-page .tv-fab-help:hover {
+    border-color: var(--pr-accent) !important;
+    color: var(--pr-accent-strong) !important;
+}
+
+/* ══════════ 12. PANEL DAFTAR: JARAK & GRID ══════════ */
+.rs-portal-page #authPaneRegister .tv-register-grid,
+.rs-portal-page #authPaneRegister .form-row {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)) !important;
+    gap: var(--pr-gap) !important;
+}
+
+.rs-portal-page #authPaneRegister h3,
+.rs-portal-page #authPaneRegister .tv-register-step {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--pr-ink) !important;
+    margin: var(--pr-gap-lg) 0 var(--pr-gap-sm) !important;
+    padding-bottom: var(--pr-gap-xs) !important;
+    border-bottom: 1px solid var(--pr-line) !important;
+}
+
+/* Panduan & syarat: tanpa card, pakai daftar berikon */
+.rs-portal-page #authPaneRegister ul,
+.rs-portal-page #sectionAuth ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: var(--pr-gap-sm) 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.rs-portal-page #authPaneRegister li,
+.rs-portal-page #sectionAuth li {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: var(--pr-ink-2) !important;
+}
+
+.rs-portal-page #authPaneRegister li::before,
+.rs-portal-page #sectionAuth li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 6px; height: 6px;
+    margin-top: 8px;
+    border-radius: var(--pr-r-pill);
+    background: var(--pr-accent);
+}
+
+/* ══════════ 13. RESPONSIF ══════════ */
+@media (max-width: 767.98px) {
+    .rs-portal-page .tv-guest-auth-card,
+    .rs-portal-page .tv-auth-card,
+    .rs-portal-page #sectionAuth form {
+        max-width: 100% !important;
+        padding: var(--pr-gap) !important;
+        border-radius: var(--pr-r-md) !important;
+    }
+
+    .rs-portal-page #sectionAuth h1,
+    .rs-portal-page #sectionAuth h2,
+    .rs-portal-page #sectionAuth .tv-auth-title { font-size: 21px !important; }
+
+    .rs-portal-page #sectionAuth input:not([type="checkbox"]):not([type="radio"]),
+    .rs-portal-page #sectionAuth select,
+    .rs-portal-page #sectionAuth textarea { font-size: 16px !important; }
+}
+
+/* ══════════ 14. AKSESIBILITAS ══════════ */
+.rs-portal-page #sectionAuth :focus-visible {
+    outline: 2px solid var(--pr-accent) !important;
+    outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rs-portal-page #sectionAuth * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   15. BUG: TEKS KOTAK INFO BERTUMPUK (flex row dengan 2 anak)
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN LEWAT PEMERIKSAAN MATA (vision: "Teks 'Akun portal terpisah.'
+   dan penjelasannya saling menempel/bertumpuk. Ini bug tampilan yang harus
+   segera diperbaiki")
+
+   TERUKUR: .tv-auth-separation-note = flex, arah=row, 430x91px, 2 anak:
+       <strong> "Akun portal terpisah."       57px lebar -> membungkus 3 BARIS
+       <span>   "Partner Portal memakai..."  332px lebar
+
+   Karena `flex-direction: row`, <strong> hanya dapat 57px dan teksnya
+   terpecah jadi 3 baris sementara penjelasannya di sebelahnya. Hasilnya
+   terlihat bertumpuk dan tidak terbaca.
+
+   PERBAIKAN: judul di ATAS, penjelasan di BAWAH (column), dan judulnya
+   TIDAK membungkus.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page .tv-auth-separation-note {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 13px 16px !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: var(--pr-ink-2) !important;
+    background: var(--pr-surface-accent) !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-left: 3px solid var(--pr-accent) !important;
+    border-radius: 0 var(--pr-r-md) var(--pr-r-md) 0 !important;
+    margin: var(--pr-gap) 0 !important;
+}
+
+.rs-portal-page .tv-auth-separation-note > strong {
+    display: block !important;
+    width: 100% !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: var(--pr-ink) !important;
+    white-space: normal !important;
+}
+
+.rs-portal-page .tv-auth-separation-note > span {
+    display: block !important;
+    width: 100% !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: var(--pr-ink-2) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. JARAK TOMBOL -> LINK LUPA PASSWORD (vision: "terlalu jauh")
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth .tv-auth-links,
+.rs-portal-page #sectionAuth .tv-auth-footer,
+.rs-portal-page #sectionAuth [class*="forgot"],
+.rs-portal-page #sectionAuth [class*="lupa"] {
+    margin-top: var(--pr-gap-sm) !important;
+    text-align: center;
+}
+
+.rs-portal-page #sectionAuth button[type="submit"] + * {
+    margin-top: var(--pr-gap-sm) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   17. IKON DI DALAM TOMBOL: SEJAJAR SEMPURNA
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth button svg,
+.rs-portal-page #sectionAuth button i,
+.rs-portal-page #sectionAuth .tv-auth-primary svg {
+    flex-shrink: 0 !important;
+    width: 18px !important;
+    height: 18px !important;
+    align-self: center;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   18. HALAMAN DAFTAR: 17 ELEMEN FONT < 12.8px
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR dengan membuka ?mode=register (8 kelompok):
+       12.48px  .reg-step-label     "Data Diri"
+       12.16px  .reg-group-hint     "Untuk masuk ke portal setelah..."
+       11.84px  .reg-hint           "Boleh berbeda dari email akun..."
+       11.52px  .pw-strength-text   "Minimal 8 karakter"    <- petunjuk penting!
+       11.84px  .reg-bantuan        "Nomor harus yang belum pernah..."
+       10.56px  .reg-opsional       "opsional"              <- TERKECIL
+       11.68px  (small)             "Pakai API / integrasi"
+       12.16px  .reg-footnote       "Langkah berikutnya: foto KTP..."
+
+   "Minimal 8 karakter" di 11.52px adalah petunjuk aturan password — kalau
+   terlalu kecil, pengguna tidak membacanya dan mendaftar dengan password
+   yang ditolak server.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth .reg-step-label,
+.rs-portal-page #sectionAuth .reg-group-hint,
+.rs-portal-page #sectionAuth .reg-hint,
+.rs-portal-page #sectionAuth .reg-bantuan,
+.rs-portal-page #sectionAuth .reg-opsional,
+.rs-portal-page #sectionAuth .reg-footnote,
+.rs-portal-page #sectionAuth .pw-strength-text,
+.rs-portal-page #sectionAuth #authPaneRegister small,
+.rs-portal-page #authPaneRegister small {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+}
+
+/* Petunjuk aturan password: beri sedikit penekanan supaya terbaca */
+.rs-portal-page #sectionAuth .pw-strength-text {
+    font-weight: 600 !important;
+    color: var(--pr-ink-2) !important;
+}
+
+/* Label "opsional": bukan teks utama, tapi tetap harus terbaca */
+.rs-portal-page #sectionAuth .reg-opsional {
+    font-weight: 600 !important;
+    color: var(--pr-faint) !important;
+}
+
+/* Label langkah (Data Diri / Verifikasi Berkas): ini JUDUL, bukan hint */
+.rs-portal-page #sectionAuth .reg-step-label {
+    font-weight: 700 !important;
+    color: var(--pr-ink) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   19. JARING PENGAMAN TERAKHIR: SEMUA TEKS DI HALAMAN AUTH
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth span:not([class*="icon"]):not([class*="dot"]),
+.rs-portal-page #sectionAuth small,
+.rs-portal-page #sectionAuth p,
+.rs-portal-page #sectionAuth li,
+.rs-portal-page #sectionAuth label,
+.rs-portal-page #sectionAuth div:not([class*="icon"]):not([class*="step-number"]):not([class*="badge"]) {
+    font-size: max(12.8px, 1em);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   20. TOMBOL "Tampilkan" PASSWORD: SELEKTOR KELAS KALAH OLEH ID
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: tombol punya kelas `.pw-lihat` TAPI juga `id="sakelarPasswordLogin"`.
+   Saat aku tanya CSSOM "aturan mana yang cocok?", hasilnya **0 aturan** —
+   artinya aturan lamaku memakai selektor yang tidak ada di halaman ini.
+
+   Warnanya tetap rgb(15,23,42) gelap dengan latar putih, padahal maksudku
+   cyan. Akar: aturan lama di berkas lain memakai `#sakelarPasswordLogin`
+   (ID, spesifisitas 1,0,0) yang mengalahkan `.pw-lihat` (0,1,0).
+
+   PERBAIKAN: pakai ID + atribut, dengan !important.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth #sakelarPasswordLogin,
+.rs-portal-page #sectionAuth #sakelarPasswordDaftar,
+.rs-portal-page #sectionAuth #sakelarPassword,
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth .pw-wrap button,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+    position: absolute !important;
+    right: 6px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    color: var(--nx-accent-ink) !important;
+    background-color: var(--nx-accent-soft) !important;
+    background-image: none !important;
+    border: 1px solid var(--nx-accent-line) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    z-index: 2 !important;
+}
+
+.rs-portal-page #sectionAuth #sakelarPasswordLogin:hover,
+.rs-portal-page #sectionAuth #sakelarPasswordDaftar:hover,
+.rs-portal-page #sectionAuth #sakelarPassword:hover,
+.rs-portal-page #sectionAuth button.pw-lihat:hover {
+    background-color: var(--nx-accent-soft) !important;
+    border-color: var(--nx-accent-lo) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+/* Beri ruang kanan di kolom password supaya teks tidak tertutup */
+.rs-portal-page #sectionAuth .pw-wrap > input,
+.rs-portal-page #sectionAuth .pw-wrap input {
+    padding-right: 96px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   21. TOMBOL "Tampilkan" TERPOTONG 4px
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIBUKTIKAN DENGAN PENGUKURAN (canvas measureText):
+       teks "Tampilkan" butuh 64px
+       tersedia = 84px lebar - 12px padding kiri - 12px padding kanan = 60px
+       -> KURANG 4px -> teks terpotong
+
+   Vision sudah menandai ini ("teks Tampilkan terlihat sedikit terpotong di
+   sisi kanan atau terlalu mepet dengan batas tombol") dan kali ini BENAR.
+
+   PERBAIKAN: kurangi padding horizontal, dan beri min-width yang cukup.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth #sakelarPasswordLogin,
+.rs-portal-page #sectionAuth #sakelarPasswordDaftar,
+.rs-portal-page #sectionAuth #sakelarPassword,
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth .pw-wrap button,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+    /* 64px teks + 2x10px padding + 2x1px border = 86px minimum */
+    min-width: 88px !important;
+    width: auto !important;
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+    overflow: visible !important;
+}
+
+/* Ruang kanan kolom password menyesuaikan tombol yang lebih lebar */
+.rs-portal-page #sectionAuth .pw-wrap > input,
+.rs-portal-page #sectionAuth .pw-wrap input {
+    padding-right: 100px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   22. AKAR TOMBOL "Tampilkan" TERLIHAT TERPOTONG — DUA MASALAH NYATA
+   ══════════════════════════════════════════════════════════════════════════
+
+   DITEMUKAN dengan menelusuri SEMUA elemen yang teksnya "Tampilkan"
+   (bukan hanya menebak selektornya):
+
+   MASALAH 1 — span di dalam tombol meluber keluar:
+       <button id="sakelarPasswordLogin" class="pw-lihat">   88x34
+         └─ <span class="pw-lihat__teks">                    91x34  <- LEBIH LEBAR
+       Span itu `position: absolute` dan 91px, sedangkan tombolnya 88px.
+       Jadi teksnya meluber 3px ke luar tombol -> terlihat terpotong.
+
+   MASALAH 2 — padding kanan input password tidak menang:
+       input#... padding-right = 14px, padahal aturanku menulis 100px.
+       Artinya ada aturan lain yang lebih spesifik. Tanpa padding yang cukup,
+       teks password akan TERTUTUP tombol "Tampilkan".
+
+   PERBAIKAN: span dibuat static (mengikuti tombol), dan padding input
+   dipaksa lewat selektor ber-ID.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* MASALAH 1: span teks di dalam tombol — jangan absolute */
+.rs-portal-page #sectionAuth .pw-lihat__teks,
+.rs-portal-page #sectionAuth .pw-lihat > span,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] > span {
+    position: static !important;
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: inherit !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+}
+
+/* Tombolnya sendiri: biarkan melebar mengikuti isinya */
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 7px 11px !important;
+    overflow: visible !important;
+}
+
+/* MASALAH 2: padding kanan input password — paksa lewat ID & atribut */
+.rs-portal-page #sectionAuth .pw-wrap > input[type="password"],
+.rs-portal-page #sectionAuth .pw-wrap > input[type="text"],
+.rs-portal-page #sectionAuth #loginPassword,
+.rs-portal-page #sectionAuth #regPassword,
+.rs-portal-page #sectionAuth #regPasswordConfirm,
+.rs-portal-page #sectionAuth .pw-wrap input {
+    padding-right: 104px !important;
+}
+
+/* Di ponsel: tombol lebih kecil, ruang kanan menyesuaikan */
+@media (max-width: 767.98px) {
+    .rs-portal-page #sectionAuth .pw-wrap > input,
+    .rs-portal-page #sectionAuth .pw-wrap input {
+        padding-right: 98px !important;
+    }
+    .rs-portal-page #sectionAuth button.pw-lihat,
+    .rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+        padding: 7px 10px !important;
+        font-size: 12.8px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   23. AKAR TERAKHIR: SPAN TEKS 17px DI ATAS TOMBOL
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIBUKTIKAN DENGAN MENGUKUR KOORDINAT:
+
+       .pw-wrap : x=728  y=586  w=380 h=47
+       tombol   : x=1014 y=592  w=88  h=34
+       span     : x=1025 y=575  w=65  h=34   <- y=575, DI ATAS tombol (y=592)
+
+   Span teks berada 17px DI ATAS kotak tombolnya, jadi teksnya melayang di
+   luar tombol — dan area tombol jadi kosong (0 piksel gelap).
+
+   AKAR: span `position: static` di dalam tombol `inline-flex` dengan
+   `line-height: 1`. Pada kombinasi itu, span mengikuti baseline flex yang
+   tidak sama dengan pusat tombol.
+
+   PERBAIKAN: pakai flexbox yang benar — span jadi flex-item, tombol
+   memusatkan isinya, dan line-height diatur normal.
+   ══════════════════════════════════════════════════════════════════════════ */
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    line-height: 1 !important;
+    padding: 0 11px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    overflow: hidden !important;
+}
+
+.rs-portal-page #sectionAuth .pw-lihat__teks,
+.rs-portal-page #sectionAuth .pw-lihat > span,
+.rs-portal-page #sectionAuth [id^="sakelarPassword"] > span {
+    position: static !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    line-height: 1 !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: inherit !important;
+    overflow: visible !important;
+    transform: none !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   21. TAB MASUK/DAFTAR DI LAYAR SANGAT KECIL (320-360px)
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 320px:
+     wadah .tv-auth-tabs : w=276px  scrollW=370px  flex-wrap=nowrap
+     #tabBtnLogin        : 184px ("Masuk Portal Reseller")
+     #tabBtnRegister     : 161px ("Daftar Baru & KYC")
+     -> 184 + 161 + gap 24 = 369px di wadah 276px = MELUBER 112px
+     -> dokumen jadi 388px di layar 320px
+
+   Akar: `flex-wrap: nowrap` dari aturan global + label panjang.
+   Perbaikan: izinkan membungkus + ringkas label di layar kecil.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 360px) {
+    .rs-portal-page #sectionAuth .tv-auth-tabs,
+    .rs-portal-page #sectionAuth [role="tablist"] {
+        flex-wrap: wrap !important;
+        gap: 8px 20px !important;
+    }
+    .rs-portal-page #sectionAuth .tv-auth-tab,
+    .rs-portal-page #sectionAuth [role="tab"] {
+        flex: 0 1 auto;
+        min-width: 0;
+        font-size: 14px !important;
+        padding: 0 0 10px !important;
+    }
+}

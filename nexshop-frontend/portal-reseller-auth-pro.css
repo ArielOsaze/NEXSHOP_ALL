@@ -116,9 +116,9 @@
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(38% 46% at 18% 22%, rgba(34, 211, 238, 0.16) 0%, rgba(34, 211, 238, 0) 68%),
-        radial-gradient(34% 42% at 72% 12%, rgba(56, 189, 248, 0.11) 0%, rgba(56, 189, 248, 0) 70%),
-        radial-gradient(44% 50% at 48% 82%, rgba(14, 116, 144, 0.16) 0%, rgba(14, 116, 144, 0) 72%);
+        radial-gradient(38% 46% at 18% 22%, rgba(248, 184, 96, 0.16) 0%, rgba(34, 211, 238, 0) 68%),
+        radial-gradient(34% 42% at 72% 12%, rgba(232, 163, 61, 0.11) 0%, rgba(56, 189, 248, 0) 70%),
+        radial-gradient(44% 50% at 48% 82%, rgba(140, 95, 35, 0.16) 0%, rgba(14, 116, 144, 0) 72%);
     filter: blur(6px);
     animation: ax-aurora-drift 26s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
 }
@@ -130,7 +130,7 @@
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(30% 34% at 62% 58%, rgba(34, 211, 238, 0.09) 0%, rgba(34, 211, 238, 0) 70%),
+        radial-gradient(30% 34% at 62% 58%, rgba(248, 184, 96, 0.09) 0%, rgba(34, 211, 238, 0) 70%),
         radial-gradient(26% 30% at 24% 68%, rgba(125, 211, 252, 0.07) 0%, rgba(125, 211, 252, 0) 72%);
     filter: blur(10px);
     animation: ax-aurora-drift-2 34s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
@@ -240,7 +240,7 @@
         100deg,
         var(--ax-ink) 0%,
         var(--ax-ink) 38%,
-        #7DE3F4 50%,
+        rgb(253, 212, 152) 50%,
         var(--ax-ink) 62%,
         var(--ax-ink) 100%
     );
@@ -1353,12 +1353,12 @@
 /* Nomor langkah: warna token, bukan var(--nx-accent-hi) mentah */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active .reg-step-num {
     background: var(--ax-accent) !important;
-    color: #05242C !important;
+    color: rgb(34, 30, 25) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-done .reg-step-num {
-    background: rgba(52, 211, 153, 0.22) !important;
-    color: #6EE7B7 !important;
+    background: rgba(248, 184, 96, 0.22) !important;
+    color: rgb(253, 212, 152) !important;
 }
 
 /* Langkah: garis pemisah, bukan kotak penuh */
@@ -1427,12 +1427,12 @@
 
    TERUKUR (vision melaporkan "nomor 1 hilang", lalu dibuktikan dengan angka):
 
-     [0] teks="1"  bg=rgb(34, 211, 238)  color=rgb(184, 184, 184)
+     [0] teks="1"  bg=rgb(248, 184, 96)  color=rgb(184, 184, 184)
          -> KONTRAS 1.14:1. Nomor "1" ADA di DOM tapi TIDAK TERBACA.
      [1] teks="2"  bg=rgb(41, 41, 41)    color=rgb(184, 184, 184)
          -> KONTRAS 5.3:1, aman.
 
-   AKAR: aturan `.reg-step.is-active .reg-step-num { color: #05242C }` di
+   AKAR: aturan `.reg-step.is-active .reg-step-num { color: rgb(34, 30, 25) }` di
    bagian 16 KALAH oleh aturan lain yang menulis `color` dengan spesifisitas
    lebih tinggi (`#sectionAuth .reg-step-num`, karena ada ID di selektornya).
    Akibatnya teks tetap abu-abu di atas latar cyan terang.
@@ -1452,15 +1452,15 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num * {
-    color: #05242C !important;
-    -webkit-text-fill-color: #05242C !important;
+    color: rgb(34, 30, 25) !important;
+    -webkit-text-fill-color: rgb(34, 30, 25) !important;
 }
 
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-done .reg-step-num,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-done .reg-step-num span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-done .reg-step-num * {
-    color: #6EE7B7 !important;
-    -webkit-text-fill-color: #6EE7B7 !important;
+    color: rgb(253, 212, 152) !important;
+    -webkit-text-fill-color: rgb(253, 212, 152) !important;
 }
 
 /* Langkah yang belum aktif: pastikan kontrasnya cukup juga */

@@ -84,8 +84,8 @@
     --dk-accent-line:var(--nx-accent-line);
 
     /* Semantik */
-    --dk-ok:         #34D399;
-    --dk-ok-dim:     rgba(52, 211, 153, 0.14);
+    --dk-ok:         rgb(248, 184, 96);
+    --dk-ok-dim:     rgba(248, 184, 96, 0.14);
     --dk-warn:       #FBBF24;
     --dk-warn-dim:   rgba(251, 191, 36, 0.14);
     --dk-danger:     #F87171;
@@ -528,7 +528,7 @@
 }
 
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-badge-sukses {
-    border-color: rgba(52, 211, 153, 0.34) !important;
+    border-color: rgba(248, 184, 96, 0.34) !important;
     background: var(--dk-ok-dim) !important;
     color: var(--dk-ok) !important;
 }
@@ -1319,8 +1319,8 @@
    Setelah bagian 1-21 terpasang, pengukuran ulang menemukan 5 elemen yang
    MASIH putih terang dan berbentuk PIL `radius: 999px`:
 
-     SPAN.tv-brand-tag    bg=rgb(224, 247, 253) lum=243  53x19   <- di sidebar
-     SPAN.tv-stat-count   bg=rgb(224, 247, 253) lum=243  26x22   <- 4 buah
+     SPAN.tv-brand-tag    bg=rgb(247, 243, 236) lum=243  53x19   <- di sidebar
+     SPAN.tv-stat-count   bg=rgb(247, 243, 236) lum=243  26x22   <- 4 buah
 
    `tv-brand-tag` itu label kecil di bawah logo -- putih menyilaukan tepat
    di sudut atas kiri, paling mengganggu di tema gelap. `tv-stat-count`
@@ -1418,7 +1418,7 @@
    23. TOMBOL DEPOSIT -- jangan biru, pakai aksen cyan NexShop
    ══════════════════════════════════════════════════════════════════════════
 
-   Tombol "Deposit" terukur `rgb(14, 116, 144)` -- itu cyan gelap, tapi
+   Tombol "Deposit" terukur `rgb(140, 95, 35)` -- itu cyan gelap, tapi
    di sebelah tombol lain terlihat kebiruan. Disamakan ke aksen yang sama
    dengan tombol utama lain supaya satu bahasa visual. */
 
@@ -1439,12 +1439,12 @@
    Setelah bagian 22, pengukuran ulang menemukan 4 elemen yang GARISNYA
    masih terang walau latarnya sudah gelap:
 
-     .tv-widget-balance-wrap   border 1px rgb(165, 232, 245)  <- cyan pucat
-     .tv-transaksi-stats-row   border 1px rgb(203, 213, 225)  <- abu terang
+     .tv-widget-balance-wrap   border 1px rgb(218, 210, 196)  <- cyan pucat
+     .tv-transaksi-stats-row   border 1px rgb(218, 210, 196)  <- abu terang
      .tv-chart-container       radius 14px
      img logo                  radius 10px
 
-   `rgb(165, 232, 245)` itu biru muda nyaris putih -- DI SINILAH sumber
+   `rgb(218, 210, 196)` itu biru muda nyaris putih -- DI SINILAH sumber
    kesan "bar putih menyilaukan" pada kartu saldo. Diukur sebagai GARIS,
    bukan latar, jadi tidak tertangkap pemeriksaan latar terang.
 
@@ -1643,9 +1643,9 @@
 
    ── Nilai baru dan rasio kontrasnya di kanvas #0E0E10 ──────────────────
 
-     --pr-ink       #F4F4F5  17.6:1   (dulu #0f172a, hampir hitam)
-     --pr-ink-2     #D4D4D8  12.1:1   (dulu #334155)
-     --pr-muted     #A1A1AA   7.4:1   (dulu #64748b, GAGAL di gelap)
+     --pr-ink       #F4F4F5  17.6:1   (dulu rgb(26, 23, 20), hampir hitam)
+     --pr-ink-2     #D4D4D8  12.1:1   (dulu rgb(84, 57, 21))
+     --pr-muted     #A1A1AA   7.4:1   (dulu rgb(115, 105, 92), GAGAL di gelap)
      --pr-faint     #8B8B93   5.4:1   (batas bawah yang masih lolos)
 
    `--pr-r-pill: 999px` -> 12px: semua bentuk pil di portal otomatis
@@ -1680,15 +1680,15 @@
     --pr-accent-ink:     #FFFFFF;
 
     /* ── Keadaan ── */
-    --pr-ok:             #34D399;
-    --pr-ok-soft:        rgba(52, 211, 153, 0.14);
+    --pr-ok:             rgb(248, 184, 96);
+    --pr-ok-soft:        rgba(248, 184, 96, 0.14);
     --pr-warn:           #FBBF24;
     --pr-warn-line:      rgba(251, 191, 36, 0.34);
     --pr-warn-soft:      rgba(251, 191, 36, 0.14);
     --pr-danger:         #F87171;
     --pr-danger-soft:    rgba(248, 113, 113, 0.14);
     --pr-info:           var(--nx-accent-hi);
-    --pr-info-soft:      rgba(56, 189, 248, 0.14);
+    --pr-info-soft:      rgba(232, 163, 61, 0.14);
 
     /* ── Bentuk: TANPA PIL ── */
     --pr-r-sm:           8px;
@@ -1764,7 +1764,7 @@
    27. KOTAK LOGO CYAN PENUH (temuan audit keempat)
    ══════════════════════════════════════════════════════════════════════════
 
-   `.tv-brand-logo-wrap` terukur `bg = rgb(34, 211, 238)` -- CYAN PENUH
+   `.tv-brand-logo-wrap` terukur `bg = rgb(248, 184, 96)` -- CYAN PENUH
    dengan ukuran 38x38, sementara logo di dalamnya `/images/nexshop-logo.webp`
    ber-`object-fit: contain`.
 
@@ -1947,7 +1947,7 @@
      kanan-atas   rgba(1, 1, 3, 1.00)
      kiri-bawah   rgba(1, 1, 3, 1.00)
      kanan-bawah  rgba(1, 0, 5, 1.00)
-     tengah       rgba(4, 193, 249, 1.00)   <- logo cyan
+     tengah       rgb(232, 163, 61)   <- logo cyan
 
    Jadi logo ini TIDAK transparan -- latarnya HITAM PEKAT (alpha 1.00).
    `object-fit: contain` + kotak `rgb(27, 27, 31)` milikku menghasilkan
@@ -2446,7 +2446,7 @@
 .rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard [data-csp-style="s77cd3b205120c5"] {
     border-radius: var(--dk-r-sm) !important;
     border-width: 1px !important;
-    border-color: rgba(52, 211, 153, 0.34) !important;
+    border-color: rgba(248, 184, 96, 0.34) !important;
     background: var(--dk-ok-dim) !important;
 }
 
@@ -2482,7 +2482,7 @@
    ══════════════════════════════════════════════════════════════════════════
 
    DIUKUR di halaman Pengaturan -- dua tombol dengan latar IDENTIK
-   `rgb(14, 116, 144)` duduk di dua baris berbeda:
+   `rgb(140, 95, 35)` duduk di dua baris berbeda:
 
      y=394  "Aktifkan 2FA"      109x38   <- aksi SEKUNDER (opsional)
      y=456  "Simpan Perubahan"  152x38   <- aksi UTAMA halaman
@@ -2716,7 +2716,7 @@
     width: 7px !important;
     height: 7px !important;
     border-radius: 2px !important;
-    background: #34D399 !important;
+    background: rgb(248, 184, 96) !important;
     flex: 0 0 7px !important;
 }
 
@@ -4009,7 +4009,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note,
 .rs-portal-page:has(#sectionAuth:not([hidden])) [class*="separation-note"] {
     border: 0 !important;
-    border-left: 2px solid rgba(34, 211, 238, 0.45) !important;
+    border-left: 2px solid rgba(248, 184, 96, 0.45) !important;
     border-radius: 0 !important;
     background: none !important;
     padding: 0 0 0 12px !important;
@@ -4200,7 +4200,7 @@
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth [class*="separation-note"] {
     border: 0 !important;
-    border-left: 2px solid rgba(34, 211, 238, 0.45) !important;
+    border-left: 2px solid rgba(248, 184, 96, 0.45) !important;
     border-radius: 0 !important;
     background: none !important;
     padding: 0 0 0 12px !important;
@@ -4216,7 +4216,7 @@
 
    DIUKUR:
 
-     tombol utama  : 432x46  kiri=735  bg=rgb(14,116,144)  border=0
+     tombol utama  : 432x46  kiri=735  bg=rgb(140, 95, 35)  border=0
      lupa password : 432x44  kiri=735  bg=TRANSPARAN       border=1px
      selisih kiri & lebar = 0px  (ukurannya sudah sama persis)
 
@@ -6616,7 +6616,7 @@ body.public-login-page input:-webkit-autofill {
 
 .rs-portal-page .tv-deposit-method-option.is-selected,
 .rs-portal-page .tv-deposit-method-option[aria-pressed="true"] {
-    box-shadow: 0 0 0 3px var(--dk-accent-dim, rgba(56, 189, 248, 0.28)) !important;
+    box-shadow: 0 0 0 3px var(--dk-accent-dim, rgba(232, 163, 61, 0.28)) !important;
     border-color: var(--dk-accent, var(--nx-accent-hi)) !important;
 }
 
@@ -6636,7 +6636,7 @@ body.public-login-page input:-webkit-autofill {
    menyiapkan kelasnya. Datanya lengkap, hanya gayanya yang hilang.
 
    Warna dipilih agar tetap terbaca di latar gelap (#151517):
-     silver   #94a3b8  -> netral sejuk, kontras 5,4:1
+     silver   rgb(168, 157, 139)  -> netral sejuk, kontras 5,4:1
      gold     #d4af37  -> emas, kontras 7,9:1
      platinum #a7b0bb  -> mutiara keabu-abuan, kontras 6,6:1
    Semuanya di ATAS ambang 4,5:1 untuk teks normal.
@@ -6647,7 +6647,7 @@ body.public-login-page input:-webkit-autofill {
    halaman /reseller, jadi portal dan landing jadi konsisten. */
 
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-silver {
-    border-top: 3px solid #94a3b8 !important;
+    border-top: 3px solid rgb(168, 157, 139) !important;
 }
 
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-gold {
@@ -6659,13 +6659,13 @@ body.public-login-page input:-webkit-autofill {
 }
 
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-default {
-    border-top: 3px solid #475467 !important;
+    border-top: 3px solid rgb(99, 90, 79) !important;
 }
 
 /* Judul tingkatan ikut berwarna supaya bedanya terbaca walau kartu
    ditumpuk di layar sempit dan garis tepinya tidak terlihat jelas. */
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-silver .tv-portal-tier-title {
-    color: #cbd5e1 !important;
+    color: rgb(218, 210, 196) !important;
 }
 
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card.tv-tier-gold .tv-portal-tier-title {

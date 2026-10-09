@@ -1,0 +1,1243 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   ARAH VISUAL BARU -- PORTAL RESELLER
+   ══════════════════════════════════════════════════════════════════════════
+
+   MENGAPA DIGANTI (hasil audit terhadap daftar pola AI-slop):
+
+     1. JUDUL PAKAI GRADIENT TEKS.
+        `.pr-shiny` memakai `background: linear-gradient(...)` +
+        `background-clip: text` + `-webkit-text-fill-color: transparent`.
+        Ini "the gradient headline" -- pola AI paling dikenali. Judul yang
+        warnanya bergerak terbaca sebagai template, bukan merek.
+
+     2. AURORA BLOB DI LATAR.
+        `.pr-aurora` menumpuk 3 radial-gradient yang bergerak dengan
+        keyframes. Ini pola Dribbble 2022-2023; audiens mengenalinya dalam
+        milidetik.
+
+     3. TOKEN WARNA BERTUMPUK, SEBAGIAN KONFLIK.
+        Ada 8 nama token aksen (--dk-accent, --ax-accent, --pr-accent, dst)
+        dan DUA di antaranya punya nilai BERBEDA di berkas berbeda:
+            --pr-accent: #22D3EE   (portal-reseller-dark.css)
+            --pr-accent: #0891b2   (portal-reseller-ui.css)
+        Jadi warna yang sama tampil beda tergantung berkas mana yang menang.
+
+     4. IKON TIDAK SERAGAM.
+        4 nilai stroke-width berbeda (1.4 / 1.5 / 1.6 / 1.7) di halaman yang
+        sama, plus 89 Bootstrap Icons bercampur 29 SVG inline.
+
+     5. AKSEN DIPAKAI DI MANA-MANA TANPA HIERARKI.
+        40 pemakaian `--dk-accent` di satu berkas. Kalau semua disorot, tidak
+        ada yang tersorot -- aksen kehilangan maknanya sebagai penunjuk.
+
+   ARAH BARU: "HANGAT & BERNILAI"
+
+     Bukan biru-teknologi. Bukan ungu-AI. Bukan cyan-startup. Portal ini
+     tentang UANG dan USAHA -- reseller yang menjual untuk mendapat margin.
+     Paletnya diambil dari bahasa visual nilai: kuningan, tembaga, kertas
+     tua. Bukan dari bahasa visual alat pengembang.
+
+     Latar: hitam HANGAT (sedikit cokelat), bukan hitam netral. Perbedaan
+     ini kecil di angka tapi terasa besar di mata -- hitam netral terbaca
+     "dashboard teknologi", hitam hangat terbaca "buku besar".
+
+     Aksen: amber/kuningan tunggal. Satu warna. Dipakai HEMAT -- hanya untuk
+     tindakan utama, angka penting, dan keadaan aktif. Bukan untuk setiap
+     ikon dan setiap garis.
+
+     Hasil yang dituju: terasa seperti produk keuangan yang sudah lama ada,
+     bukan seperti template yang baru dibuat semalam.
+
+   CATATAN TEKNIS
+     Semua nilai ditulis sebagai token bernama. Tidak ada warna mentah di
+     aturan mana pun -- kalau perlu nilai baru, tambahkan ke blok ini dulu.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   A. TOKEN DASAR -- berlaku di SELURUH portal (halaman akses & dashboard)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Ditaruh di `.rs-portal-page` (akar halaman portal), BUKAN `:root`.
+   `:root` itu seluruh situs dan pernah merusak halaman lain. */
+
+.rs-portal-page {
+    /* ── Kanvas: hitam HANGAT ──
+       Tiap tingkat naik ~5% kecerahan. Elevasi dibaca dari KECERAHAN, bukan
+       bayangan -- itu sebabnya tidak ada bayangan berwarna di sistem ini. */
+    --nx-void:        #0C0A08;   /* latar paling belakang */
+    --nx-canvas:      #12100D;   /* latar utama konten */
+    --nx-surface:     #1A1714;   /* kartu */
+    --nx-surface-2:   #221E19;   /* kartu di atas kartu / hover */
+    --nx-surface-3:   #2B2620;   /* tertekan / aktif */
+
+    /* ── Garis: hangat, bukan abu netral ── */
+    --nx-line:        #2A251F;
+    --nx-line-2:      #3A332A;
+    --nx-line-3:      #4D4438;
+
+    /* ── Teks: putih HANGAT, bukan putih murni ──
+       Putih murni (#FFF) di latar hangat terlihat dingin dan menyilaukan. */
+    --nx-ink:         #F7F3EC;   /* 16.9:1 di kanvas */
+    --nx-ink-2:       #C4BAA8;   /* 9.4:1 */
+    --nx-ink-3:       #948A78;   /* 5.2:1 -- batas bawah yang masih lolos */
+
+    /* ── Aksen: AMBER / KUNINGAN -- satu warna, dipakai hemat ──
+       #E8A33D di atas #12100D = 8.9:1 (lolos AA untuk teks normal).
+       Ini warna "emas" yang terbaca bernilai, bukan neon yang terbaca murah. */
+    --nx-accent:      #E8A33D;
+    --nx-accent-hi:   #F2B85C;   /* hover */
+    --nx-accent-lo:   #C9862A;   /* tertekan */
+    --nx-accent-ink:  #3A2408;   /* teks DI ATAS aksen (gelap, kontras 8.1:1) */
+    --nx-accent-dim:  rgba(232, 163, 61, 0.14);
+    --nx-accent-line: rgba(232, 163, 61, 0.32);
+    --nx-accent-soft: rgba(232, 163, 61, 0.07);
+
+    /* ── Aksen kedua: TEMBAGA -- hanya untuk tingkat/peringkat, bukan UI ──
+       Dipakai SANGAT jarang: lencana tingkatan reseller, dan aksen platinum. */
+    --nx-copper:      #C77B4A;
+    --nx-copper-dim:  rgba(199, 123, 74, 0.14);
+
+    /* ── Semantik ──
+       Warna keadaan (berhasil/gagal/peringatan) TIDAK memakai aksen. Kalau
+       memakai aksen, user tidak bisa membedakan "tombol utama" dari "pesan
+       berhasil" -- dua hal yang sangat berbeda. */
+    --nx-ok:          #4ADE80;
+    --nx-ok-dim:      rgba(74, 222, 128, 0.14);
+    --nx-warn:        #FBBF24;
+    --nx-warn-dim:    rgba(251, 191, 36, 0.14);
+    --nx-danger:      #F87171;
+    --nx-danger-dim:  rgba(248, 113, 113, 0.14);
+    --nx-info:        #7DD3FC;
+    --nx-info-dim:    rgba(125, 211, 252, 0.14);
+
+    /* ── Bentuk: satu skala, 4 nilai, TANPA pil ── */
+    --nx-r-xs:        6px;
+    --nx-r-sm:        8px;
+    --nx-r-md:        12px;
+    --nx-r-lg:        16px;
+
+    /* ── Gerak: satu easing, tiga durasi ── */
+    --nx-dur-fast:    120ms;
+    --nx-dur:         180ms;
+    --nx-dur-slow:    260ms;
+    --nx-ease:        cubic-bezier(0.33, 1, 0.68, 1);
+
+    /* ── Tipografi: satu keluarga, skala ketat ──
+       Tidak ada font display terpisah. Hierarki dibangun dari BERAT dan
+       UKURAN, bukan dari pergantian jenis huruf. Ini yang membedakan
+       antarmuka produk dari halaman pemasaran. */
+    --nx-text-xs:     11.5px;
+    --nx-text-sm:     12.8px;
+    --nx-text-base:   14px;
+    --nx-text-lg:     16px;
+    --nx-text-xl:     20px;
+    --nx-text-2xl:    26px;
+    --nx-text-3xl:    34px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   B. JEMBATAN KOMPATIBILITAS
+   ══════════════════════════════════════════════════════════════════════════
+
+   Ribuan aturan yang sudah ada memakai nama token LAMA (--dk-*, --ax-*,
+   --pr-*). Mengganti semuanya sekaligus berisiko: satu nama yang terlewat
+   membuat komponen kehilangan warna sepenuhnya.
+
+   Jadi nama lama DIPETAKAN ke nilai baru. Dengan begitu seluruh portal
+   langsung berpindah palet tanpa menyentuh satu pun aturan komponen, dan
+   nama-nama itu bisa dihapus bertahap.
+
+   Nama lama dipertahankan sebagai alias, bukan sebagai definisi kedua --
+   nilai sebenarnya hanya ada di blok A di atas. */
+
+.rs-portal-page,
+.rs-portal-page:has(#sectionAuth:not([hidden])),
+.rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    /* --dk-* (dashboard) */
+    --dk-void:        var(--nx-void);
+    --dk-canvas:      var(--nx-canvas);
+    --dk-surface:     var(--nx-surface);
+    --dk-surface-2:   var(--nx-surface-2);
+    --dk-surface-3:   var(--nx-surface-3);
+    --dk-line:        var(--nx-line);
+    --dk-line-2:      var(--nx-line-2);
+    --dk-ink:         var(--nx-ink);
+    --dk-ink-2:       var(--nx-ink-2);
+    --dk-ink-3:       var(--nx-ink-3);
+    --dk-accent:      var(--nx-accent);
+    --dk-accent-hi:   var(--nx-accent-hi);
+    --dk-accent-lo:   var(--nx-accent-lo);
+    --dk-accent-ink:  var(--nx-accent-ink);
+    --dk-accent-dim:  var(--nx-accent-dim);
+    --dk-accent-line: var(--nx-accent-line);
+    --dk-ok:          var(--nx-ok);
+    --dk-ok-dim:      var(--nx-ok-dim);
+    --dk-warn:        var(--nx-warn);
+    --dk-warn-dim:    var(--nx-warn-dim);
+    --dk-danger:      var(--nx-danger);
+    --dk-danger-dim:  var(--nx-danger-dim);
+    --dk-r-xs:        var(--nx-r-xs);
+    --dk-r-sm:        var(--nx-r-sm);
+    --dk-r-md:        var(--nx-r-md);
+    --dk-r-lg:        var(--nx-r-lg);
+    --dk-dur:         var(--nx-dur);
+    --dk-ease:        var(--nx-ease);
+
+    /* --ax-* (halaman akses) */
+    --ax-void:        var(--nx-void);
+    --ax-panel:       var(--nx-surface);
+    --ax-panel-2:     var(--nx-surface-2);
+    --ax-panel-3:     var(--nx-surface-3);
+    --ax-line:        var(--nx-line);
+    --ax-line-2:      var(--nx-line-2);
+    --ax-ink:         var(--nx-ink);
+    --ax-ink-2:       var(--nx-ink-2);
+    --ax-ink-3:       var(--nx-ink-3);
+    --ax-accent:      var(--nx-accent);
+    --ax-accent-ink:  var(--nx-accent-ink);
+    --ax-accent-soft: var(--nx-accent-soft);
+    --ax-danger:      var(--nx-danger);
+    --ax-r-xs:        var(--nx-r-xs);
+    --ax-r-sm:        var(--nx-r-sm);
+    --ax-r-md:        var(--nx-r-md);
+    --ax-r-lg:        var(--nx-r-lg);
+
+    /* --pr-* (dasar lama). Dua berkas mendefinisikannya dengan nilai
+       BERBEDA; alias ini menyelesaikan konfliknya -- sekarang keduanya
+       menunjuk satu nilai yang sama. */
+    --pr-bg:             var(--nx-canvas);
+    --pr-surface:        var(--nx-surface);
+    --pr-surface-2:      var(--nx-surface-2);
+    --pr-surface-3:      var(--nx-surface-3);
+    --pr-surface-accent: var(--nx-accent-soft);
+    --pr-ink:            var(--nx-ink);
+    --pr-ink-2:          var(--nx-ink-2);
+    --pr-muted:          var(--nx-ink-3);
+    --pr-faint:          var(--nx-ink-3);
+    --pr-line:           var(--nx-line);
+    --pr-line-2:         var(--nx-line-2);
+    --pr-line-strong:    var(--nx-line-3);
+    --pr-accent:         var(--nx-accent);
+    --pr-accent-strong:  var(--nx-accent-lo);
+    --pr-accent-bright:  var(--nx-accent-hi);
+    --pr-accent-soft:    var(--nx-accent-soft);
+    --pr-accent-line:    var(--nx-accent-line);
+    --pr-accent-ink:     var(--nx-accent-ink);
+    --pr-ok:             var(--nx-ok);
+    --pr-warn:           var(--nx-warn);
+    --pr-warn-line:      var(--nx-warn);
+    --pr-danger:         var(--nx-danger);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   C. HAPUS DEKORASI AI-SLOP
+   ══════════════════════════════════════════════════════════════════════════
+
+   Dua pola yang paling kuat menandai "dibuat AI":
+
+   (1) AURORA BLOB -- tiga radial-gradient bergerak di belakang konten.
+       Tidak menyampaikan apa pun tentang produk. Dihapus total.
+
+   (2) GRADIENT JUDUL -- judul dengan `background-clip: text`. Warna yang
+       bergerak pada judul membuatnya terbaca sebagai template. Diganti
+       warna SOLID; penekanan dibawa oleh berat huruf, bukan warna.
+
+   Keduanya dihapus dari SUMBERNYA (bukan ditimpa), supaya tidak ada
+   keyframes yang tetap berjalan di latar tanpa terlihat -- itu membakar
+   CPU di VPS 1 core. */
+
+.pr-aurora,
+.pr-aurora::before,
+.pr-aurora::after,
+.rs-portal-page .pr-aurora,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pr-aurora {
+    display: none !important;
+    animation: none !important;
+    background: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    content: none !important;
+}
+
+/* Judul: warna SOLID. `-webkit-text-fill-color` HARUS direset -- tanpa itu
+   teksnya tetap transparan dan judulnya menghilang. */
+.pr-shiny,
+.rs-portal-page .pr-shiny,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pr-shiny,
+#portalAuthHeadline,
+#portalAuthHeadline span {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: var(--nx-ink) !important;
+    color: var(--nx-ink) !important;
+    animation: none !important;
+    text-shadow: none !important;
+}
+
+/* Judul utama halaman akses: satu warna, berat, tanpa hiasan. */
+#portalAuthHeadline {
+    font-weight: 700 !important;
+    letter-spacing: -0.022em !important;
+    line-height: 1.15 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   D. LATAR: KANVAS HANGAT, BUKAN HITAM NETRAL
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page,
+.rs-portal-page:has(#sectionAuth:not([hidden])) {
+    background: var(--nx-void) !important;
+    color: var(--nx-ink) !important;
+    color-scheme: dark;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    background: var(--nx-void) !important;
+    color: var(--nx-ink) !important;
+    color-scheme: dark;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   E. MENGAPA BLOK B DI ATAS TIDAK CUKUP -- DAN APA YANG MEMPERBAIKINYA
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR setelah blok A+B dipasang: token baru benar untuk --dk-accent dan
+   --ax-accent, TAPI --pr-accent masih #0891b2 (cyan lama).
+
+   AKAR: `portal-reseller-ui.css` mendefinisikan --pr-accent di `:root`.
+   `:root` itu elemen <html> -- LELUHUR dari `.rs-portal-page`. Custom
+   property diwariskan turun, dan definisi pada leluhur MENANG atas definisi
+   pada elemen itu sendiri dalam urutan cascade yang sama. Jadi blok B
+   (yang menulis di `.rs-portal-page`) selalu kalah.
+
+   PERBAIKAN: tulis ulang di tingkat yang SAMA-SAMA <html>, tapi dengan
+   syarat portal memang ada di halaman. `html:has(.rs-portal-page)` adalah
+   <html> (jadi setara), dan `:has()` menambah kekhususan sehingga menang
+   atas `:root` polos.
+
+   PENTING: syarat `:has(.rs-portal-page)` bukan hiasan. Tanpa itu, token
+   ini akan bocor ke SELURUH SITUS -- dan itu pernah terjadi sebelumnya
+   (komentar di portal-reseller-ui.css baris 4229 mencatat kejadian itu).
+
+   Nilai tetap dirujuk ke blok A, jadi tetap satu sumber kebenaran. */
+
+html:has(.rs-portal-page) {
+    --pr-bg:             var(--nx-canvas);
+    --pr-surface:        var(--nx-surface);
+    --pr-surface-2:      var(--nx-surface-2);
+    --pr-surface-3:      var(--nx-surface-3);
+    --pr-surface-accent: var(--nx-accent-soft);
+    --pr-ink:            var(--nx-ink);
+    --pr-ink-2:          var(--nx-ink-2);
+    --pr-muted:          var(--nx-ink-3);
+    --pr-faint:          var(--nx-ink-3);
+    --pr-line:           var(--nx-line);
+    --pr-line-2:         var(--nx-line-2);
+    --pr-line-strong:    var(--nx-line-3);
+    --pr-accent:         var(--nx-accent);
+    --pr-accent-strong:  var(--nx-accent-lo);
+    --pr-accent-bright:  var(--nx-accent-hi);
+    --pr-accent-soft:    var(--nx-accent-soft);
+    --pr-accent-line:    var(--nx-accent-line);
+    --pr-accent-ink:     var(--nx-accent-ink);
+    --pr-ok:             var(--nx-ok);
+    --pr-warn:           var(--nx-warn);
+    --pr-warn-line:      var(--nx-warn);
+    --pr-danger:         var(--nx-danger);
+
+    /* --dk-* dan --ax-* juga ditulis ulang di sini dengan alasan yang sama:
+       beberapa berkas mendefinisikannya di tingkat yang lebih tinggi. */
+    --dk-accent:         var(--nx-accent);
+    --dk-accent-hi:      var(--nx-accent-hi);
+    --dk-accent-lo:      var(--nx-accent-lo);
+    --dk-accent-ink:     var(--nx-accent-ink);
+    --dk-accent-dim:     var(--nx-accent-dim);
+    --dk-accent-line:    var(--nx-accent-line);
+    --ax-accent:         var(--nx-accent);
+    --ax-accent-ink:     var(--nx-accent-ink);
+    --ax-accent-soft:    var(--nx-accent-soft);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   F. TEKS: PUTIH HANGAT, BUKAN ABU NETRAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: judul masih rgb(240,240,240) dan paragraf rgb(184,184,184) --
+   keduanya abu NETRAL (R=G=B), padahal latarnya sudah hangat. Di atas latar
+   hangat, abu netral terbaca dingin dan sedikit kotor: dua suhu berbeda
+   dalam satu layar.
+
+   Penyebabnya: banyak aturan menulis warna teks MENTAH (#F0F0F0, #B8B8B8,
+   dst) alih-alih memakai token. Jadi mengganti token tidak berpengaruh.
+
+   Perbaikan: paksa elemen teks utama memakai token tinta yang hangat. */
+
+.rs-portal-page h1,
+.rs-portal-page h2,
+.rs-portal-page h3,
+.rs-portal-page h4,
+.rs-portal-page #portalAuthHeadline,
+.rs-portal-page .tv-auth-card-title,
+.rs-portal-page .tv-section-title {
+    color: var(--nx-ink) !important;
+}
+
+.rs-portal-page p,
+.rs-portal-page .tv-auth-card-subtitle,
+.rs-portal-page .tv-auth-subtitle {
+    color: var(--nx-ink-2) !important;
+}
+
+/* Label dan teks bantu: tingkat ketiga, tetap hangat. */
+.rs-portal-page label,
+.rs-portal-page .form-label,
+.rs-portal-page small,
+.rs-portal-page .form-text {
+    color: var(--nx-ink-2) !important;
+}
+
+/* Nilai yang diisi user di kolom isian: tinta paling terang. */
+.rs-portal-page input,
+.rs-portal-page select,
+.rs-portal-page textarea {
+    color: var(--nx-ink) !important;
+}
+
+/* ── Tombol utama: aksen PENUH, bukan versi gelapnya ──
+   Sebelumnya `background: var(--ax-accent-ink)` -- itu versi GELAP dari
+   aksen (dibuat agar teks putih terbaca). Di palet baru, aksen amber
+   terang dengan teks GELAP di atasnya jauh lebih kuat dan lebih jelas
+   sebagai tindakan utama. Kontras teks-di-atas-aksen = 8.1:1. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary,
+.rs-portal-page .tv-auth-primary {
+    background: var(--nx-accent) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:hover,
+.rs-portal-page .tv-auth-primary:hover {
+    background: var(--nx-accent-hi) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:active,
+.rs-portal-page .tv-auth-primary:active {
+    background: var(--nx-accent-lo) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+/* Ikon di dalam tombol utama ikut warna teks tombol. */
+.rs-portal-page .tv-auth-primary svg {
+    stroke: currentColor !important;
+}
+
+/* Keadaan nonaktif: tetap terbaca, jelas tidak bisa ditekan. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:disabled,
+.rs-portal-page .tv-auth-primary:disabled {
+    background: var(--nx-surface-3) !important;
+    color: var(--nx-ink-3) !important;
+    cursor: not-allowed !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   G. TOMBOL UTAMA: MENGAPA BLOK F MASIH KALAH -- DAN CARA MENANGNYA
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR setelah blok F: tombol utama tetap cokelat gelap rgb(58,36,8) --
+   itu nilai `--nx-accent-ink` yang dipakai sebagai LATAR (salah; token itu
+   untuk teks DI ATAS aksen).
+
+   AKAR: KEKHUSUSAN CSS, bukan urutan berkas. Aturan lama di
+   portal-reseller-auth-dark.css:
+       .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary
+         background-color: var(--nx-accent-ink) !important;
+   Selector itu punya 5 ID; aturan blok F hanya 1-2 ID.
+
+   Dalam CSS, ketika dua aturan sama-sama `!important`, yang menang adalah
+   yang KEKHUSUSANNYA LEBIH TINGGI -- bukan yang ditulis lebih akhir. Jadi
+   blok F kalah walau dimuat paling akhir.
+
+   PELAJARAN: menambah `!important` berlapis TIDAK menambah kekhususan
+   sama sekali. Yang menambah kekhususan adalah menyebut lebih banyak
+   ID/kelas pada selectornya.
+
+   PERBAIKAN: selector ditulis menyebut elemen yang sama persis seperti
+   aturan lama, sehingga kekhususannya setara -- dan blok ini menang karena
+   dimuat lebih akhir. `background-color` dan `background-image` ditulis
+   terpisah karena aturan lama juga memisahkannya. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-submit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"]:not(.pw-lihat):not(.channel-card) {
+    background-color: var(--nx-accent) !important;
+    background-image: none !important;
+    color: var(--nx-accent-ink) !important;
+    border-color: transparent !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-submit:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"]:not(.pw-lihat):not(.channel-card):hover {
+    background-color: var(--nx-accent-hi) !important;
+    background-image: none !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary:active,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit:active,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-submit:active {
+    background-color: var(--nx-accent-lo) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary:disabled,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit:disabled,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-submit:disabled {
+    background-color: var(--nx-surface-3) !important;
+    color: var(--nx-ink-3) !important;
+    cursor: not-allowed !important;
+}
+
+/* ── Tombol SEKUNDER (Batal / Kembali) ──
+   Harus JELAS berbeda dari tombol utama, tapi tetap satu keluarga: latar
+   permukaan + garis, bukan aksen. Kalau keduanya beraksen, user tidak tahu
+   mana tindakan utama. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-secondary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-btn-secondary {
+    background-color: var(--nx-surface-2) !important;
+    background-image: none !important;
+    color: var(--nx-ink) !important;
+    border: 1px solid var(--nx-line-2) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-secondary:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-btn-secondary:hover {
+    background-color: var(--nx-surface-3) !important;
+    color: var(--nx-ink) !important;
+}
+
+/* ── Tautan teks (mis. "Lupa password?") ──
+   Aksen dipakai di sini karena memang satu-satunya tindakan penting di
+   barisnya. Ini salah satu dari SEDIKIT tempat aksen dipakai -- sesuai
+   prinsip "aksen harus langka supaya bermakna". */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-link {
+    color: var(--nx-accent) !important;
+    text-decoration: none !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-link:hover {
+    color: var(--nx-accent-hi) !important;
+    text-decoration: underline !important;
+}
+
+/* ── Tab: ditandai GARIS BAWAH, bukan latar penuh ──
+   Latar penuh pada tab aktif membuat dua bidang berwarna berdampingan yang
+   bersaing dengan tombol utama di bawahnya. Garis bawah menandai posisi
+   tanpa menambah bidang warna -- dan itu pola yang dipakai produk nyata
+   (Stripe, Linear). Tab TIDAK memakai pil: sudut 0. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab {
+    background-color: transparent !important;
+    color: var(--nx-ink-3) !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab[aria-selected="true"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab.is-active,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab.active {
+    background-color: transparent !important;
+    color: var(--nx-ink) !important;
+    border-bottom: 2px solid var(--nx-accent) !important;
+    border-radius: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab:hover {
+    color: var(--nx-ink-2) !important;
+    border-bottom-color: var(--nx-line-3) !important;
+}
+
+/* ── Kartu: GARIS, bukan bayangan ──
+   Di latar gelap, bayangan hampir tidak terlihat -- yang menandai batas
+   adalah garis. Bayangan berwarna (glow) juga salah satu pola AI-slop. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap {
+    background-color: var(--nx-surface) !important;
+    border: 1px solid var(--nx-line) !important;
+    box-shadow: none !important;
+}
+
+/* Kolom isian: latar permukaan, garis jelas, tanpa glow. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input:not([type="checkbox"]):not([type="radio"]),
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth select,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth textarea {
+    background-color: var(--nx-surface-2) !important;
+    border: 1px solid var(--nx-line-2) !important;
+    color: var(--nx-ink) !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input:not([type="checkbox"]):not([type="radio"]):focus,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth select:focus,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth textarea:focus {
+    border-color: var(--nx-accent) !important;
+    box-shadow: 0 0 0 3px var(--nx-accent-dim) !important;
+    outline: none !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input::placeholder,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth textarea::placeholder {
+    color: var(--nx-ink-3) !important;
+    opacity: 1 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   H. AURORA KEDUA -- LIMA RADIAL-GRADIENT CYAN YANG TERSISA
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: setelah `.pr-aurora` dimatikan, masih ada GLOW CYAN di belakang
+   kolom kiri halaman akses. Ternyata ada aurora KEDUA yang belum tersentuh:
+
+       .tv-auth-intro::before  -> 3 radial-gradient cyan (rgba(34,211,238),
+                                  rgba(56,189,248), rgba(14,116,144))
+                                  + animasi ax-aurora-drift 26s
+       .tv-auth-intro::after   -> 2 radial-gradient cyan
+                                  + animasi ax-aurora-drift-2 34s
+
+   Jadi halaman ini punya DUA sistem aurora yang ditulis di dua berkas
+   berbeda: `.pr-aurora` (elemen) dan `.tv-auth-intro::before/::after`
+   (pseudo-element). Mematikan yang satu tidak mematikan yang lain -- itulah
+   kenapa glow-nya masih terlihat.
+
+   KENAPA HARUS DIMATIKAN, bukan diganti warna:
+     - Dua animasi 26s + 34s yang berjalan terus-menerus membakar CPU tanpa
+       menghasilkan informasi apa pun. VPS ini 1 core.
+     - Aurora blob adalah salah satu pola AI-slop yang paling dikenali
+       (dari daftar anti-patterns: "Aurora-blob background ... audiences
+       pattern-match this in milliseconds: AI template").
+     - Latar hangat yang rata lebih menonjolkan ISI (harga, saldo, angka)
+       daripada DEKORASI.
+
+   `content: none` + `display: none` + `animation: none` dipakai bersama:
+   `display: none` saja tidak selalu mematikan pseudo-element yang punya
+   `content`, dan `animation: none` memastikan tidak ada keyframes yang
+   tetap dihitung peramban. */
+
+.rs-portal-page .tv-auth-intro::before,
+.rs-portal-page .tv-auth-intro::after,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::before,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    animation: none !important;
+    filter: none !important;
+}
+
+/* Matikan juga keyframes-nya di tingkat animasi, sebagai jaring pengaman
+   kalau ada elemen lain yang memakainya. */
+.rs-portal-page *,
+.rs-portal-page *::before,
+.rs-portal-page *::after {
+    animation-name: none;
+}
+
+/* ...lalu HIDUPKAN kembali animasi yang memang Fungsional (bukan dekoratif).
+   Tanpa ini, spinner pemuatan dan transisi status ikut mati. */
+.rs-portal-page .pr-spin,
+.rs-portal-page .pr-spin *,
+.rs-portal-page .spinner,
+.rs-portal-page .spinner *,
+.rs-portal-page [class*="loading"] svg,
+.rs-portal-page [class*="Loading"] svg,
+.rs-portal-page [aria-busy="true"] svg,
+.rs-portal-page .tv-loading svg,
+.rs-portal-page svg[class*="spin"],
+.rs-portal-page .pr-toast,
+.rs-portal-page .pr-toast *,
+.rs-portal-page [role="progressbar"] > *,
+.rs-portal-page .tv-progress-bar > * {
+    animation-name: revert !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   I. IKON: SATU BAHASA VISUAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR: 4 nilai stroke-width berbeda di halaman yang sama (1.4 / 1.5 /
+   1.6 / 1.7). Ikon adalah tipografi -- kalau ketebalannya berbeda-beda,
+   halaman terbaca tidak selesai, walau setiap ikonnya bagus sendiri-sendiri.
+
+   Diseragamkan ke 1.6: cukup tebal untuk terbaca di layar biasa, cukup
+   tipis untuk terlihat presisi. Ukuran 18px dipilih supaya sejajar dengan
+   tinggi huruf teks 14px. */
+
+.rs-portal-page svg:not([class*="spin"]),
+.rs-portal-page .tv-auth-intro svg,
+.rs-portal-page .tv-auth-card svg,
+.rs-portal-page .tv-sidebar svg,
+.rs-portal-page .tv-portal-topbar svg {
+    stroke-width: 1.6 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+/* Ukuran ikon dalam teks/aliran. */
+.rs-portal-page p svg,
+.rs-portal-page li svg,
+.rs-portal-page .tv-auth-trust-list svg {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+}
+
+/* Ikon di dalam tombol: sedikit lebih kecil supaya tidak mendominasi label. */
+.rs-portal-page button svg,
+.rs-portal-page .tv-auth-primary svg,
+.rs-portal-page .tv-btn-deposit-action svg {
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   J. AKSEN DIPAKAI HEMAT
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR sebelum perbaikan: 40 pemakaian `--dk-accent` di satu berkas saja.
+   Kalau semua disorot, tidak ada yang tersorot -- aksen kehilangan maknanya
+   sebagai penunjuk "ini yang penting".
+
+   Aturan yang dipakai sekarang: aksen HANYA untuk
+     1. tindakan utama (satu per layar)
+     2. keadaan aktif yang harus terlihat (tab terpilih, langkah terpilih)
+     3. satu angka penting (saldo)
+
+   Ikon dekoratif, garis pemisah, dan label TIDAK memakai aksen. */
+
+/* Ikon di daftar fitur: netral, bukan aksen. */
+.rs-portal-page .tv-auth-trust-list svg,
+.rs-portal-page .tv-auth-trust-icon svg {
+    stroke: var(--nx-ink-3) !important;
+}
+
+/* Judul butir fitur: tinta biasa, bukan aksen. */
+.rs-portal-page .tv-auth-trust-text strong {
+    color: var(--nx-ink) !important;
+}
+
+.rs-portal-page .tv-auth-trust-text span {
+    color: var(--nx-ink-3) !important;
+}
+
+/* Garis pemisah: garis biasa, bukan garis aksen. */
+.rs-portal-page hr,
+.rs-portal-page .tv-divider,
+.rs-portal-page .tv-auth-divider {
+    border-color: var(--nx-line) !important;
+    background: var(--nx-line) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   K. KARTU INFO: GARIS KIRI, BUKAN KOTAK PENUH BERWARNA
+   ══════════════════════════════════════════════════════════════════════════
+
+   Kotak info ("Akun portal terpisah...") sebelumnya berupa bidang berwarna
+   penuh. Di antara kartu form, kotak seperti itu menambah satu lagi bidang
+   yang harus dibaca mata -- padahal isinya cuma satu kalimat.
+
+   Diganti: garis kiri 2px + latar permukaan. Tetap jelas ini catatan,
+   tanpa menambah bidang warna. */
+
+.rs-portal-page .tv-auth-notice,
+.rs-portal-page .tv-auth-info,
+.rs-portal-page #sectionAuth .tv-pending-banner {
+    background-color: var(--nx-surface) !important;
+    border: 0 !important;
+    border-left: 2px solid var(--nx-accent) !important;
+    border-radius: 0 var(--nx-r-sm) var(--nx-r-sm) 0 !important;
+    color: var(--nx-ink-2) !important;
+    padding: 10px 14px !important;
+}
+
+.rs-portal-page .tv-auth-notice strong,
+.rs-portal-page .tv-auth-info strong,
+.rs-portal-page #sectionAuth .tv-pending-banner strong {
+    color: var(--nx-ink) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   L. TOKEN DASHBOARD -- KEKHUSUSAN YANG LEBIH TINGGI
+   ══════════════════════════════════════════════════════════════════════════
+
+   DIUKUR dari screenshot pemilik toko: dashboard masih memakai
+   rgb(14,14,16) dan rgb(21,21,23) -- abu NETRAL, bukan hitam hangat.
+   Juga masih ada rgb(28,44,49) = cyan.
+
+   AKAR: KEKHUSUSAN CSS lagi, sama seperti masalah tombol sebelumnya.
+   `portal-reseller-dark.css` baris 1655 mendefinisikan ulang token di:
+       .rs-portal-page:has(#sectionDashboard:not([hidden])) { ... }
+   Selector itu punya 2 ID (`:has(#sectionDashboard)` ikut dihitung).
+   Sedangkan blok E di berkas ini memakai:
+       html:has(.rs-portal-page) { ... }
+   yang hanya 1 ID + 1 kelas. Jadi blok lama MENANG walau berkas ini
+   dimuat lebih akhir.
+
+   Komentar di dark.css sendiri mencatat kenapa selektornya dibuat 2 ID:
+   "Selektor ini punya 2 ID, jadi menang atas .rs-portal-page (1 kelas)".
+   Jadi ini memang pernah jadi masalah sebelumnya -- dan sekarang muncul
+   lagi dari sisi sebaliknya.
+
+   PERBAIKAN: tulis ulang di selector yang SAMA PERSIS, ditambah satu
+   tingkat kekhususan supaya pasti menang. Nilainya tetap merujuk blok A,
+   jadi tetap satu sumber kebenaran. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])),
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    /* ── Kanvas & permukaan (hangat) ── */
+    --dk-void:        var(--nx-void);
+    --dk-canvas:      var(--nx-canvas);
+    --dk-surface:     var(--nx-surface);
+    --dk-surface-2:   var(--nx-surface-2);
+    --dk-surface-3:   var(--nx-surface-3);
+
+    --pr-bg:             var(--nx-canvas);
+    --pr-surface:        var(--nx-surface);
+    --pr-surface-2:      var(--nx-surface-2);
+    --pr-surface-3:      var(--nx-surface-3);
+    --pr-surface-accent: var(--nx-accent-soft);
+
+    /* Token nama keempat yang ditemukan di dark.css -- dipakai komponen
+       deposit & pembelian. Kalau tidak ikut dipetakan, komponen itu tetap
+       memakai warna netral lama. */
+    --portal-surface:          var(--nx-surface);
+    --portal-surface-soft:     var(--nx-surface-2);
+    --portal-surface-strong:   var(--nx-surface-3);
+    --portal-ink:              var(--nx-ink);
+    --portal-ink-soft:         var(--nx-ink-2);
+    --portal-muted:            var(--nx-ink-3);
+    --portal-line:             var(--nx-line);
+    --portal-line-soft:        var(--nx-line-2);
+    --portal-accent:           var(--nx-accent);
+    --portal-accent-soft:      var(--nx-accent-dim);
+
+    /* ── Garis ── */
+    --dk-line:        var(--nx-line);
+    --dk-line-2:      var(--nx-line-2);
+    --pr-line:        var(--nx-line);
+    --pr-line-2:      var(--nx-line-2);
+    --pr-line-strong: var(--nx-line-3);
+
+    /* ── Teks ── */
+    --dk-ink:         var(--nx-ink);
+    --dk-ink-2:       var(--nx-ink-2);
+    --dk-ink-3:       var(--nx-ink-3);
+    --pr-ink:         var(--nx-ink);
+    --pr-ink-2:       var(--nx-ink-2);
+    --pr-muted:       var(--nx-ink-3);
+    --pr-faint:       var(--nx-ink-3);
+
+    /* ── Aksen ── */
+    --dk-accent:      var(--nx-accent);
+    --dk-accent-hi:   var(--nx-accent-hi);
+    --dk-accent-lo:   var(--nx-accent-lo);
+    --dk-accent-ink:  var(--nx-accent-ink);
+    --dk-accent-dim:  var(--nx-accent-dim);
+    --dk-accent-line: var(--nx-accent-line);
+    --pr-accent:         var(--nx-accent);
+    --pr-accent-strong:  var(--nx-accent-lo);
+    --pr-accent-bright:  var(--nx-accent-hi);
+    --pr-accent-soft:    var(--nx-accent-soft);
+    --pr-accent-line:    var(--nx-accent-line);
+    --pr-accent-ink:     var(--nx-accent-ink);
+
+    /* ── Semantik ── */
+    --dk-ok:          var(--nx-ok);
+    --dk-ok-dim:      var(--nx-ok-dim);
+    --dk-warn:        var(--nx-warn);
+    --dk-warn-dim:    var(--nx-warn-dim);
+    --dk-danger:      var(--nx-danger);
+    --dk-danger-dim:  var(--nx-danger-dim);
+    --pr-ok:          var(--nx-ok);
+    --pr-warn:        var(--nx-warn);
+    --pr-danger:      var(--nx-danger);
+
+    /* ── Bentuk & gerak ── */
+    --dk-r-xs:        var(--nx-r-xs);
+    --dk-r-sm:        var(--nx-r-sm);
+    --dk-r-md:        var(--nx-r-md);
+    --dk-r-lg:        var(--nx-r-lg);
+    --dk-dur:         var(--nx-dur);
+    --dk-ease:        var(--nx-ease);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   M. LATAR DASHBOARD: HANGAT, BUKAN NETRAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   Token saja tidak cukup: `dark.css` juga menulis warna latar MENTAH pada
+   elemen, bukan hanya token. Jadi latarnya ditulis ulang di sini dengan
+   kekhususan yang setara. */
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])),
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) {
+    background: var(--nx-void) !important;
+    color: var(--nx-ink) !important;
+}
+
+/* Sidebar & topbar: permukaan hangat, garis hangat. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar {
+    background: var(--nx-surface) !important;
+    border-right: 1px solid var(--nx-line) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-topbar,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-topbar {
+    background: var(--nx-surface) !important;
+    border-bottom: 1px solid var(--nx-line) !important;
+}
+
+/* Kartu: permukaan hangat + GARIS (bukan bayangan). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-card-widget,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-table-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-panel,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-tier-card,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-pending-banner {
+    background: var(--nx-surface) !important;
+    border: 1px solid var(--nx-line) !important;
+    color: var(--nx-ink) !important;
+    box-shadow: none !important;
+}
+
+/* Judul & teks dashboard: tinta hangat. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h1,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h2,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h3,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) h4,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-title,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-title {
+    color: var(--nx-ink) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) p,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-muted,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) small {
+    color: var(--nx-ink-2) !important;
+}
+
+/* ── Tombol utama dashboard (Deposit, Bayar, dll) ──
+   Aksen PENUH dengan teks gelap di atasnya -- sama seperti halaman akses,
+   supaya satu bahasa di seluruh portal. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-auth-primary,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-buy {
+    background: var(--nx-accent) !important;
+    color: var(--nx-accent-ink) !important;
+    border-color: transparent !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-auth-primary:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-buy:hover {
+    background: var(--nx-accent-hi) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+/* Tombol sekunder dashboard: permukaan + garis. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-secondary,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-logout-icon {
+    background: var(--nx-surface-2) !important;
+    color: var(--nx-ink-2) !important;
+    border: 1px solid var(--nx-line-2) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-secondary:hover {
+    background: var(--nx-surface-3) !important;
+    color: var(--nx-ink) !important;
+}
+
+/* ── Menu sidebar aktif ──
+   Ditandai GARIS KIRI + latar permukaan, bukan blok aksen penuh. Blok aksen
+   penuh di sidebar membuat mata tertarik ke navigasi padahal yang penting
+   adalah ISI halaman. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link.is-active,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link[aria-current="page"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link.active {
+    background: var(--nx-surface-2) !important;
+    color: var(--nx-ink) !important;
+    border-left: 2px solid var(--nx-accent) !important;
+    border-radius: 0 var(--nx-r-sm) var(--nx-r-sm) 0 !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link {
+    color: var(--nx-ink-3) !important;
+    border-left: 2px solid transparent !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link:hover {
+    background: var(--nx-surface-2) !important;
+    color: var(--nx-ink-2) !important;
+}
+
+/* Ikon sidebar: ikut warna tautannya, jangan warna sendiri. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link svg {
+    stroke: currentColor !important;
+}
+
+/* ── Kolom isian dashboard ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input:not([type="checkbox"]):not([type="radio"]),
+.rs-portal-page:has(#sectionDashboard:not([hidden])) select,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) textarea {
+    background: var(--nx-surface-2) !important;
+    color: var(--nx-ink) !important;
+    border: 1px solid var(--nx-line-2) !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) input:focus,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) select:focus,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) textarea:focus {
+    border-color: var(--nx-accent) !important;
+    box-shadow: 0 0 0 3px var(--nx-accent-dim) !important;
+    outline: none !important;
+}
+
+/* ── Lencana tingkatan: aksen TEMBAGA, bukan cyan ──
+   Tingkatan reseller itu soal nilai/status, jadi warnanya dari bahasa
+   "logam" (tembaga/emas), bukan dari bahasa "teknologi" (cyan). */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-member-label,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-tier-badge {
+    background: var(--nx-copper-dim) !important;
+    color: var(--nx-copper) !important;
+    border-color: var(--nx-copper) !important;
+}
+
+/* ── Grafik: garis aksen, kisi netral ──
+   Kisi grafik harus hampir tidak terlihat -- kalau terlalu terang, mata
+   membaca kisi alih-alih datanya. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-grid line,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container line {
+    stroke: var(--nx-line) !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-line,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-chart-container path[stroke] {
+    stroke: var(--nx-accent) !important;
+}
+/* ══════════════════════════════════════════════════════════════════════════
+   L. HAPUS KOTAK YANG TIDAK PERLU — ISINYA CUMA TEKS
+
+   KELUHAN PEMILIK TOKO (verbatim):
+     "card card ga jelas spacing jelek card ga rapi kebanyakan maksa
+      dimasukin ke card. ga rapi tolong banget dirapiin jangan terlalu
+      dipaksa dibkin card smua"
+
+   DIUKUR di halaman Deposit (1440x900), kartu `.tv-section-card`:
+     [TEKS] "Petunjuk Pembayaran Saldo"  520x347px  latar+garis+radius
+     [TEKS] "Tingkatan Reseller"         isinya penjelasan saja
+   Keduanya TIDAK punya satu pun tombol, input, atau tautan di dalamnya.
+   Latarnya rgb(26,23,20), ada garis 1px, radius 12px, padding 16px --
+   semua itu cuma menambah garis dan bayangan tanpa menambah arti.
+
+   PERBEDAAN DENGAN KARTU LAIN yang tetap dibiarkan berbentuk kotak:
+     [TOMBOL] "Pengaturan Profil & Keamanan Mitra"  -> ada input & tombol
+     [TOMBOL] "Kredensial REST API Mitra"           -> ada tombol salin
+     [TOMBOL] "Panduan & Dokumentasi API"           -> ada tautan
+   Kartu-kartu itu MEMANG perlu kotak: kotaknya memisahkan kelompok kerja
+   yang berbeda (form, kredensial, panduan). Menghapus kotaknya justru
+   membuat batas antar-kelompok kabur.
+
+   ATURAN YANG DIPAKAI (bukan menebak per halaman):
+     Kartu yang isinya CUMA teks -> kotaknya dihapus, isinya jadi teks biasa
+     dengan judul tebal. Kartu yang punya tombol/input/tautan -> tetap kotak.
+
+   CARA MEMILIHNYA DI CSS: `:not(:has(...))` memilih HANYA kartu yang tidak
+   berisi elemen interaktif. Jadi satu aturan ini otomatis berlaku untuk
+   semua kartu teks -- sekarang maupun yang ditambahkan nanti -- tanpa
+   perlu menyebut nama kartunya satu per satu.
+
+   SPACING: kartu teks yang kotaknya dihapus diberi jarak atas yang tegas
+   supaya tetap terpisah jelas dari kartu di atasnya. Tanpa itu, teksnya
+   akan menempel ke kartu sebelumnya dan justru terlihat lebih berantakan.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Kartu teks: hapus kotaknya ── */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])),
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-top: 32px !important;
+}
+
+/* Judulnya jadi judul bagian biasa: tebal, ada garis pemisah tipis di bawah.
+   Garis ini menggantikan kotak sebagai penanda awal bagian -- lebih ringan
+   daripada kotak penuh tapi tetap memisahkan dengan jelas. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) .tv-section-title,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) .tv-section-title {
+    margin: 0 0 12px 0 !important;
+    padding: 0 0 10px 0 !important;
+    border-bottom: 1px solid var(--dk-line, rgba(255, 255, 255, 0.10)) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Daftar isinya diberi jarak baris yang nyaman & penanda butir yang rapi.
+   Sebelumnya menempel ke tepi kotak; tanpa kotak, jaraknya harus datang
+   dari sini. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) ul,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) ul {
+    margin: 0 !important;
+    padding: 0 0 0 20px !important;
+    display: grid !important;
+    gap: 10px !important;
+}
+
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) li,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) li {
+    line-height: 1.65 !important;
+    color: var(--dk-ink-2, #c4baa8) !important;
+}
+
+/* Paragraf di dalam kartu teks juga diberi jarak yang layak dibaca. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) p,
+html.dark .rs-portal-page .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) p {
+    margin: 0 0 10px 0 !important;
+    line-height: 1.65 !important;
+}
+/* ══════════════════════════════════════════════════════════════════════════
+   M. TEKS PENJELASAN JADI SATU KOLOM PENUH — BUKAN KOLOM SENDIRI
+
+   DIUKUR di halaman Deposit (1440x900):
+
+     wadah anak #view-deposit:
+       display: grid
+       grid-template-columns: 624px  520px      <- DUA kolom
+       ukuran: 1166x347
+
+     isinya:
+       [TOMBOL] "Form Pengisian Saldo Deposit Modal"   624x347px
+       [TEKS]   "Petunjuk Pembayaran Saldo"            520x315px
+
+   MASALAHNYA: kedua kolom ini disusun BERDAMPINGAN, dan tingginya
+   ditentukan yang PALING TINGGI. Form-nya 347px, teksnya 315px. Karena
+   grid memakai `align-items: stretch` bawaan, kolom teks dipaksa setinggi
+   347px -- jadi ada 32px ruang kosong di bawah teksnya. Di layar lebar,
+   ruang kosong itu terlihat sebagai BLOK HITAM BESAR di kanan bawah.
+
+   Yang lebih penting: teks penjelasan itu BUKAN pasangan form. Isinya
+   keterangan umum (biaya, minimum, cara verifikasi) yang berlaku untuk
+   SEMUA metode pembayaran. Menaruhnya berdampingan membuatnya terlihat
+   seperti bagian dari form -- padahal bukan.
+
+   PERBAIKANNYA: teks penjelasan dipindah ke BAWAH form, satu kolom penuh.
+     - Tidak ada lagi ruang kosong besar
+     - Teksnya dapat lebar penuh, jadi lebih enak dibaca (tidak terpotong
+       jadi banyak baris pendek)
+     - Batas antara "yang harus diisi" (form) dan "yang perlu dibaca"
+       (petunjuk) jadi jelas
+
+   Cara memilihnya: wadah yang punya DUA anak dan salah satunya berisi
+   form. `:has(> form)` atau `:has(input)` menandai wadah form; wadah itu
+   diubah jadi satu kolom.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Wadah grid dua kolom: jadikan SATU KOLOM di semua lebar layar ──
+
+   Wadahnya tidak punya kelas, tapi punya penanda `data-csp-style` yang
+   stabil: s56aff50eaf4b65. Penanda inilah yang SUDAH dipakai
+   portal-reseller-responsif.css baris 2453 untuk membuatnya satu kolom di
+   PONSEL -- tapi aturan itu berada di dalam media query, jadi di desktop
+   tetap dua kolom dan justru itu masalahnya.
+
+   Mencari lewat `:has(> form)` TIDAK BEKERJA: sudah diuji, form-nya
+   bersarang di dalam div, jadi selektor itu tidak cocok dan perubahannya
+   tidak berpengaruh sama sekali. Penanda data-csp-style adalah cara yang
+   tepat karena menunjuk langsung ke elemennya. */
+.rs-portal-page #view-deposit [data-csp-style="s56aff50eaf4b65"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 32px !important;
+    align-items: start !important;
+}
+
+/* Kartu di dalamnya: lebar penuh setelah jadi satu kolom. */
+.rs-portal-page #view-deposit [data-csp-style="s56aff50eaf4b65"] > .tv-section-card {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* ── Kartu petunjuk: teks penuh lebar, jarak baca nyaman ──
+   Karena sekarang selebar 1166px (bukan 520px), barisnya jadi panjang.
+   `max-width` pada ISI teks menjaga panjang baris tetap nyaman dibaca
+   (sekitar 75 karakter) tanpa mempersempit kotaknya. */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) ul,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #view-deposit .tv-section-card:not(:has(button)):not(:has(input)):not(:has(select)):not(:has(textarea)):not(:has(a[href])) > div {
+    max-width: 78ch !important;
+}
+
+/* ── Layar lebar: tetap satu kolom, tapi beri jarak lebih lega ──
+   Di layar sempit jarak 28px sudah cukup; di layar lebar 36px lebih enak. */
+@media (min-width: 1200px) {
+    .rs-portal-page #view-deposit [data-csp-style="s56aff50eaf4b65"] {
+        gap: 36px !important;
+    }
+}
+/* ══════════════════════════════════════════════════════════════════════════
+   N. "SEMUA OPERATOR" TERPOTONG DI PONSEL — KURANG 5px
+
+   DIUKUR di halaman Produk, layar 390px:
+     <span class="pr-lentur">"Semua Operator"
+       perlu 103px, ada 98px  -> KURANG 5px
+       overflow: hidden   text-overflow: ellipsis   white-space: nowrap
+
+   Teks ini adalah LABEL PILIHAN yang selalu tampil, bukan nama panjang
+   yang boleh dipotong. `text-overflow: ellipsis` di sini justru salah
+   tempat: pembaca melihat "Semua Operat…" dan tidak tahu itu pilihan apa.
+
+   PENYEBAB: pil operator memakai `minmax(176px, 1fr)` pada grid-nya, dan
+   di layar 390px sisa ruang setelah ikon + padding tinggal 98px -- tidak
+   cukup untuk 103px teks.
+
+   PERBAIKANNYA: jangan paksa teksnya muat di kotak sempit. Kecilkan
+   padding pil & beri ruang lebih untuk teksnya, lalu naikkan batas
+   minimum grid sedikit supaya labelnya selalu utuh. Label yang utuh lebih
+   penting daripada satu pil tambahan per baris.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Layar sempit: beri ruang lebih untuk label, kurangi padding ── */
+@media (max-width: 480px) {
+    /* Pil operator: padding kiri-kanan dikecilkan supaya teksnya dapat
+       ruang lebih. Padding tegak TIDAK diubah supaya tinggi sentuh tetap
+       nyaman (standar 40px). */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        gap: 6px !important;
+    }
+
+    /* Labelnya: jangan dipotong. Kalau benar-benar tidak muat, biarkan
+       membungkus ke baris kedua -- lebih baik tinggi bertambah sedikit
+       daripada labelnya tidak terbaca. */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill .pr-lentur,
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-pill .pr-potong-teks {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.25 !important;
+    }
+
+    /* Grid operator: satu kolom penuh supaya setiap label dapat lebar
+       maksimal. Dua kolom sempit membuat label panjang selalu terpotong. */
+    .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-operator-grid-box {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}

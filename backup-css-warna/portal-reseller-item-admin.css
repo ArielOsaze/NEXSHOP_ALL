@@ -1,0 +1,588 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PORTAL RESELLER — SAMAKAN ITEM DENGAN ADMIN DASHBOARD NEXSHOP
+   ══════════════════════════════════════════════════════════════════════════
+
+   Permintaan pemilik toko: "ini lagi ga rapi kan, ak bilang samain aja jadi
+   item kek admin dashboard nexshop".
+
+   MASALAH YANG DIUKUR DULU (viewport 1600px):
+
+     1. TEKS BARIS KEAMANAN CUMA DAPAT 135px DARI 191px
+        padahal isinya kalimat panjang ("Webhook callback belum diatur")
+        -> membungkus 2-3 baris
+        -> tinggi baris TIDAK SERAGAM: 45, 45, 61, 61 px
+
+     2. BREADCRUMB font 12.16px -- DI BAWAH standar 12.8px
+        MEMBER CODE font 12.16px -- sama
+
+     3. "Rp 0" font 24px weight 800 -- TERLALU BESAR & BERAT
+        dibanding elemen sekitarnya (vision: "menarik perhatian berlebihan")
+
+   POLA ADMIN YANG DITIRU (admin-cockpit.css):
+     - baris item: display:flex, gap 12px, padding 12px 20px,
+       border-bottom 1px solid --line-soft (garis pemisah, bukan kotak)
+     - font kecil minimum 0.75rem (12px) -- admin punya 11px tapi kita
+       naikkan ke 12.8px sesuai standar pemilik toko
+     - label: uppercase + letter-spacing untuk label kecil
+
+   PRINSIP: baris item admin memakai GARIS PEMISAH di bawah, bukan
+   kotak/background per baris. Itu yang membuatnya terasa rapi dan padat.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. BARIS INDIKATOR KEAMANAN — IKUTI POLA BARIS ADMIN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Satu kolom penuh supaya teks dapat lebar maksimal (bukan 135px) */
+.rs-portal-page .tv-top-widgets-grid #tvSecurityList,
+.rs-portal-page #tvSecurityList {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+}
+
+/* Baris: garis pemisah di bawah, bukan kotak. Ikon kiri, teks kanan. */
+.rs-portal-page #tvSecurityList .tv-security-link-item,
+.rs-portal-page #tvSecurityList .tv-security-link-item.is-nonaktif {
+    display: flex !important;
+    align-items: center !important;
+    /* gap HARUS sama dengan baris aktif (8px). TERUKUR: dengan 10px,
+       jarak ikon->teks baris 2FA = 10px sedangkan 3 baris lain 8px --
+       selisih 2px ini terlihat sebagai "ikon tidak sejajar". */
+    gap: 8px !important;
+    padding: 9px 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--pr-line, #cbd5e1) !important;
+    border-radius: 0 !important;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+/* Padding SERAGAM di semua baris -- jangan hilangkan padding atas baris
+   pertama atau padding bawah baris terakhir, karena itu membuat tinggi
+   baris jadi 30px & 29px sementara yang lain 39px (tidak seragam).
+   Terukur sebelumnya: 30, 39, 39, 29 px. */
+.rs-portal-page #tvSecurityList .tv-security-link-item:last-child {
+    border-bottom: 0 !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-link-item:first-child {
+    padding-top: 9px !important;
+}
+
+/* Ikon: kecil, tidak menekan teks */
+.rs-portal-page #tvSecurityList .tv-security-ikon {
+    width: 20px !important;
+    height: 20px !important;
+    flex: 0 0 20px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-ikon svg {
+    width: 13px !important;
+    height: 13px !important;
+    stroke-width: 2 !important;
+}
+
+/* Teks: 12.8px, satu baris kalau muat, membungkus rapi kalau tidak */
+.rs-portal-page #tvSecurityList .tv-security-link-item > span:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+    color: var(--pr-ink-2, #334155) !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    white-space: normal !important;
+    text-align: left !important;
+}
+
+/* Baris nonaktif: lebih redup tapi tetap terbaca */
+.rs-portal-page #tvSecurityList .tv-security-link-item.is-nonaktif > span:last-child {
+    color: var(--pr-muted, #64748b) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. KEPALA KARTU — LABEL KAPITAL KECIL (pola admin)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-balance-label,
+.rs-portal-page .tv-widget-user-label,
+.rs-portal-page .tv-widget-member-label,
+.rs-portal-page .tv-section-title {
+    font-size: 12.8px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: var(--pr-muted, #64748b) !important;
+    line-height: 1.4 !important;
+}
+
+/* Judul seksi: jangan kapital (ini judul, bukan label) */
+.rs-portal-page .tv-section-title {
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+    color: var(--pr-ink, #0f172a) !important;
+    font-size: 15px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. NOMINAL SALDO — TURUNKAN DARI 24px/800 (terlalu besar)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-balance-amount {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    color: var(--pr-ink, #0f172a) !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   4. BREADCRUMB & TEKS KECIL — NAIKKAN KE 12.8px
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-crumb,
+.rs-portal-page .tv-breadcrumb,
+.rs-portal-page [class*="breadcrumb"],
+.rs-portal-page [class*="crumb"] {
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+    color: var(--pr-muted, #64748b) !important;
+}
+
+/* Member code & label kecil di kartu profil */
+.rs-portal-page .tv-widget-member-code,
+.rs-portal-page .tv-widget-member-code *,
+.rs-portal-page #topWidgetMemberCode,
+.rs-portal-page .tv-widget-email {
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+}
+
+/* Kode member: monospace supaya mudah dibaca & disalin */
+.rs-portal-page .tv-widget-member-code code,
+.rs-portal-page .tv-widget-member-code strong {
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: 0.02em !important;
+    font-weight: 700 !important;
+    color: var(--pr-ink, #0f172a) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. JARAK DALAM KARTU — SERAGAM 12px (pola admin --ad-space-3)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-card-widget {
+    padding: 14px 16px !important;
+    gap: 10px !important;
+}
+
+/* Kelompok label+nilai: rapat */
+.rs-portal-page .tv-widget-balance-wrap,
+.rs-portal-page .tv-widget-user-wrap,
+.rs-portal-page .tv-widget-security-wrap {
+    gap: 6px !important;
+    min-width: 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   6. IKON DALAM KARTU — SERAGAM 18px (sama dengan 82 ikon lain)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-avatar-box,
+.rs-portal-page .tv-widget-member-code svg,
+.rs-portal-page .tv-widget-balance-wrap svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* Kotak avatar: 38px, konsisten */
+.rs-portal-page .tv-widget-avatar-box {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   7. BARIS MEMBER CODE — IKON SALIN RAPI DI KANAN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-member-code {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page .tv-widget-member-code > *:first-child {
+    flex: 0 0 auto !important;
+}
+
+.rs-portal-page .tv-widget-member-code > *:last-child {
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   8. DI LAYAR SEMPIT — BARIS KEAMANAN TETAP SATU KOLOM
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1279.98px) {
+    .rs-portal-page #tvSecurityList {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-link-item > span:last-child {
+        font-size: 13px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   9. TINGGI BARIS BULAT -- HILANGKAN SELISIH 1px DARI SUB-PIXEL
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: 39, 39, 39, 38 px -- selisih 1px pada baris terakhir.
+   Penyebabnya pembulatan sub-pixel (line-height 1.45 x 12.8px = 18.56px).
+   Dengan min-height bulat, semua baris pasti sama.
+
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page #tvSecurityList .tv-security-link-item {
+    min-height: 40px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   10. DI PONSEL — BARIS LEBIH TINGGI TAPI TETAP RAPI
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 390px: tinggi 57, 57, 76, 75 px dan teks cuma dapat 122px.
+   Dua baris terakhir membungkus 2 baris karena namanya panjang
+   ("Identitas (KYC) menunggu tinjauan admin").
+
+   Yang TIDAK dilakukan: memotong teks (line-clamp) -- itu menghilangkan
+   informasi. Yang dilakukan: beri teks ruang lebih dengan mengecilkan
+   ikon dan gap di ponsel, supaya kalimatnya muat di baris lebih sedikit.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+    /* min-height 40px juga di ponsel -- supaya baris terpendek tidak
+       jadi 36px (terukur di 320px). Baris yang teksnya panjang boleh
+       lebih tinggi; itu konsekuensi wajar, bukan bug. */
+    .rs-portal-page #tvSecurityList .tv-security-link-item {
+        gap: 8px !important;
+        align-items: flex-start !important;
+        padding: 8px 0 !important;
+        min-height: 40px !important;
+        box-sizing: border-box !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-link-item:first-child,
+    .rs-portal-page #tvSecurityList .tv-security-link-item:last-child {
+        min-height: 40px !important;
+        padding: 8px 0 !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-ikon {
+        width: 18px !important;
+        height: 18px !important;
+        flex: 0 0 18px !important;
+        margin-top: 1px !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-ikon svg {
+        width: 12px !important;
+        height: 12px !important;
+    }
+    .rs-portal-page #tvSecurityList .tv-security-link-item > span:last-child {
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. BARIS TERAKHIR -- ATURAN :last-child DARI dashboard.css MENANG
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: baris [0][1][2] tinggi 40px, baris [3] tinggi 38px.
+   Baris terakhir: minH=0px pad=9px/9px border-bot=0px.
+
+   AKAR: portal-reseller-dashboard.css punya aturan
+       .rs-portal-page #tvSecurityList .tv-security-link-item:last-child
+   yang lebih spesifik daripada aturanku (ada :last-child). Padding
+   9px/9px + min-height 0 -> tingginya 38px, bukan 40px.
+
+   Perbaikan: tulis selektor dengan :last-child yang SAMA + !important,
+   supaya spesifisitasnya setara dan berkas yang lebih akhir menang.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page #tvSecurityList .tv-security-link-item:last-child,
+.rs-portal-page #tvSecurityList .tv-security-link-item:first-child {
+    min-height: 40px !important;
+    padding: 0 !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-link-item:last-child {
+    border-bottom: 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   12. SISA RUANG UNTUK TEKS TERPANJANG
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR dengan canvas measureText:
+     "Two-Factor Authentication belum tersedia"  lebar 255px dari 261px
+     -> hanya sisa 6px (2%). MUAT, tapi terlihat "mepek".
+
+   Vision membacanya sebagai "terpotong" karena terlalu rapat ke tepi --
+   pengukuran membuktikan tidak terpotong (scrollW = clientW = 261,
+   clamp = none, ellipsis = clip).
+
+   Perbaikan: longgarkan sedikit supaya ada sisa ruang yang nyaman,
+   tanpa mengurangi ukuran font (12.8px tetap, standar pemilik toko).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Ikon sedikit lebih kecil + gap lebih rapat -> teks dapat ~12px lebih */
+.rs-portal-page #tvSecurityList .tv-security-link-item {
+    gap: 8px !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-ikon {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+}
+
+.rs-portal-page #tvSecurityList .tv-security-ikon svg {
+    width: 12px !important;
+    height: 12px !important;
+    stroke-width: 2 !important;
+}
+
+/* Padding kartu sedikit lebih rapat -> lebih banyak ruang untuk teks */
+.rs-portal-page .tv-card-widget {
+    padding: 13px 14px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   13. BUG KOLOM IMPLISIT DI KARTU INDIKATOR KEAMANAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR (1600px):
+     .tv-widget-security-wrap  display=grid
+     grid-template-columns = minmax(0, 1fr)      <- HANYA 1 KOLOM
+     cols terhitung        = 206.5px  188.844px  <- DUA KOLOM!
+
+   AKAR: portal-reseller-dashboard.css:388 menulis
+       .tv-widget-security-wrap > *:first-child { grid-column: 1 }
+       .tv-widget-security-wrap > *:nth-child(2) { grid-column: 2 }
+   Padahal grid-template-columns hanya mendefinisikan 1 kolom.
+   CSS Grid otomatis MEMBUAT kolom implisit ke-2 (lebar auto), sehingga:
+     - .tv-widget-shield-icon dapat kolom 1 = 206.5px (lebih dari separuh kartu!)
+     - daftar indikator dapat kolom 2 = 188.8px (menyusut, teks mepek)
+
+   Ini bug yang SAMA PERSIS dengan bug grid-area sebelumnya:
+   "grid-column: <n> tanpa kolom ke-n = kolom implisit".
+
+   Perbaikan: kembalikan ke flexbox -- ikon shield + judul jadi satu baris
+   di atas, daftar indikator memakai LEBAR PENUH kartu.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-widget-security-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    width: 100% !important;
+}
+
+/* Ikon shield + judul: satu baris, ikon tidak melebar */
+.rs-portal-page .tv-widget-security-wrap > *:first-child {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    grid-column: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+.rs-portal-page .tv-widget-security-wrap .tv-widget-shield-icon {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+}
+
+/* Daftar indikator: LEBAR PENUH kartu (bukan 188px) */
+.rs-portal-page .tv-widget-security-wrap > *:last-child,
+.rs-portal-page .tv-widget-security-wrap > div:not(.tv-widget-shield-icon) {
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+}
+
+/* Daftar + barisnya: penuh, garis pemisah rata */
+.rs-portal-page #tvSecurityList,
+.rs-portal-page .tv-security-links {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    grid-template-columns: none !important;
+}
+
+.rs-portal-page #tvSecurityList > * {
+    width: 100% !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+}
+
+.rs-portal-page #tvSecurityList > * > span:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   14. KARTU KEAMANAN HARUS LEBAR PENUH DI BAWAH 1024px
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR:
+     1600px  kartu 435px  -> kotak teks 375px  sisa 231px  OK
+     1024px  kartu 310px  -> kotak teks 310px  sisa 163px  OK
+      390px  kartu 186px  -> kotak teks 132px  sisa -15px  MEMBUNGKUS 2 BARIS
+      360px  kartu 171px  -> kotak teks 117px  sisa  -8px  MEMBUNGKUS 2 BARIS
+      320px  kartu 310px  -> kotak teks 256px  sisa 109px  OK
+
+   AKAR: portal-reseller-responsif.css punya aturan
+       @media (max-width: 1023.98px) {
+           .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
+               grid-column: auto;     <- dipaksa berdampingan
+           }
+       }
+   Komentar di sana berkata "teks status tetap satu baris" -- itu BENAR
+   untuk label lama yang pendek, tapi SALAH sekarang: label terpanjang
+   ("IP Whitelist belum diatur" = 147px) butuh > 186px setelah dikurangi
+   ikon 18px + gap 8px + padding 28px.
+
+   Perbaikan: kartu keamanan LEBAR PENUH juga di bawah 1024px.
+   Konsekuensi: dashboard ponsel lebih tinggi ~90px, itu wajar karena
+   daftar indikator memang butuh ruang -- dan lebih baik daripada teks
+   membungkus 2 baris dengan tinggi baris tidak seragam (40px vs 53px).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1023.98px) {
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-security-links) {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   15. KARTU SALDO DI PONSEL: LABEL MEMBUNGKUS 4 BARIS VERTIKAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 390px:
+     .tv-widget-balance-wrap         49x72px     <- kartu saldo HANYA 49px!
+       .tv-widget-balance-label       50x72px     <- label 4 BARIS
+       .tv-widget-balance-amount      28x48px     <- "Rp 0" 2 baris
+   Di 1600px: label 161x18px (1 baris), kartu 293x24px.
+
+   AKAR: kartu saldo dan kartu keamanan dulu BERDAMPINGAN di grid 2 kolom
+   (186px each). Setelah kartu keamanan dibuat lebar penuh (aturan 14),
+   kartu saldo harus ikut lebar penuh -- tapi aturan lama masih memaksa
+   dua kolom, sehingga kartu saldo terjepit jadi 49px.
+
+   Perbaikan: kartu saldo juga LEBAR PENUH di bawah 1024px, dan label
+   + nominal disusun sejajar (label kiri, nominal kanan) supaya tidak
+   bertumpuk vertikal.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1023.98px) {
+    /* Kartu saldo lebar penuh juga */
+    .rs-portal-page .tv-top-widgets-grid > .tv-card-widget:has(.tv-widget-balance-wrap) {
+        grid-column: 1 / -1 !important;
+    }
+
+    /* Label + nominal sejajar, bukan bertumpuk */
+    .rs-portal-page .tv-widget-balance-wrap > *:first-child {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .rs-portal-page .tv-widget-balance-label {
+        white-space: nowrap !important;
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    .rs-portal-page .tv-widget-balance-amount {
+        white-space: nowrap !important;
+        flex: 0 0 auto !important;
+        margin-left: auto !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. TAB KATEGORI PRODUK "KEGEDEAN" -- SAMAKAN DENGAN ADMIN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR:
+     .tv-cat-tab-btn  tinggi 44px  font 15px  radius 7px  padding 9px 16px
+     ADMIN .btn       tinggi 38px  font 13px  radius 7px
+
+   Pemilik toko bilang "di kategori produk jadi gede banget" -- benar,
+   tab kategori 6px lebih tinggi dan fontnya 2px lebih besar dari tombol
+   admin. Radius sudah sama (7px = token --pr-r-sm).
+
+   Perbaikan: tinggi 38px + font 13px (0.8125rem) persis admin.
+   13px masih di atas standar minimum pemilik toko (12,8px).
+   Padding 8px 14px supaya lebar tidak ikut membengkak.
+
+   SCROLL: baris ini memang bisa di-scroll (scrollWidth 1442 > clientWidth
+   1276). Ditambah penanda gradien di kanan supaya mitra TAHU masih ada
+   kategori lain -- tanpa penanda, tab terakhir terlihat "terpotong".
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page .tv-cat-tab-btn {
+    min-height: 38px !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    border-radius: var(--pr-r-sm, 7px) !important;
+}
+
+/* Penanda bisa di-scroll: gradien halus di tepi kanan baris kategori */
+.rs-portal-page .tv-prod-category-tabs-scroll {
+    position: relative !important;
+    padding-right: 28px !important;
+    background-image: linear-gradient(to right,
+        rgba(255, 255, 255, 0) calc(100% - 28px),
+        rgba(255, 255, 255, 0.96) 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 28px 100% !important;
+    background-position: right center !important;
+    scrollbar-width: thin !important;
+}
+
+.rs-portal-page .tv-prod-category-tabs-scroll::-webkit-scrollbar {
+    height: 6px !important;
+}
+
+.rs-portal-page .tv-prod-category-tabs-scroll::-webkit-scrollbar-thumb {
+    background: var(--pr-line, #cbd5e1) !important;
+    border-radius: 999px !important;
+}

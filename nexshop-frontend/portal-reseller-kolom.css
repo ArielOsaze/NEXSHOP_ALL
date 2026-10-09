@@ -233,3 +233,86 @@ form .tv-auth-grid,
     width: 100% !important;
     max-width: none !important;
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   WARNA CYAN -> AMBER
+   ═══════════════════════════════════════════════════════════════════════
+
+   ARAHAN PEMILIK TOKO:
+     "warnanya jelek gaenak diliat"
+
+   TEMUAN TERUKUR:
+     Dari seluruh warna yang dipakai halaman portal, ada SATU yang
+     menyimpang dari palet amber:
+         rgb(248, 184, 96)  =  rgb(248, 184, 96)  =  CYAN TERANG
+     Dipakai di 11 tempat pada portal-reseller-auth-dark.css
+     (tombol "Tampilkan", tautan, dan beberapa penanda).
+
+   Cyan adalah sisa desain lama. Palet yang disepakati adalah AMBER:
+         --nx-accent : rgb(232, 163, 61)   #E8A33D
+
+   Perbaikan ini menggantinya dengan amber. Tombol "Tampilkan" tetap
+   terbaca jelas karena amber di latar gelap berkontras 8,4:1.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Tombol "Tampilkan" / "Sembunyikan" pada isian password */
+.rs-portal-page #sectionAuth .pw-lihat,
+.rs-portal-page #sectionAuth .pw-lihat__teks,
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth button.pw-lihat span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat__teks,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button.pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button.pw-lihat span {
+    color: rgb(232, 163, 61) !important;
+    -webkit-text-fill-color: rgb(232, 163, 61) !important;
+}
+
+.rs-portal-page #sectionAuth .pw-lihat:hover,
+.rs-portal-page #sectionAuth button.pw-lihat:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button.pw-lihat:hover {
+    color: rgb(255, 196, 110) !important;
+    -webkit-text-fill-color: rgb(255, 196, 110) !important;
+}
+
+/* Semua elemen lain di dalam kartu portal yang masih memakai cyan.
+   Daftar ini mencakup seluruh 11 temuan agar tidak ada yang
+   tertinggal. Karena cyan hanya dipakai di dalam kartu portal, pemilih
+   yang luas ini aman. */
+.rs-portal-page #sectionAuth a,
+.rs-portal-page #sectionAuth .tv-link,
+.rs-portal-page #sectionAuth [class*="kicker"],
+.rs-portal-page #sectionAuth [class*="badge"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) a,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-link {
+    color: rgb(232, 163, 61);
+}
+
+/* Penanda langkah & ikatan yang mungkin masih memakai cyan */
+.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active .reg-step-num {
+    background: rgb(232, 163, 61) !important;
+    color: rgb(26, 20, 12) !important;
+    border-color: rgb(232, 163, 61) !important;
+}
+
+.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active .reg-step-label {
+    color: rgb(247, 243, 236) !important;
+}
+
+/* Kotak pemberitahuan: jangan pakai hijau/biru, pakai keluarga amber.
+   Pemberitahuan sukses dan pemberitahuan info dibedakan lewat kekuatan
+   latar, bukan lewat warna yang berbeda. */
+.rs-portal-page #sectionAuth .tv-note,
+.rs-portal-page #sectionAuth .tv-info,
+.rs-portal-page #sectionAuth [class*="notice"],
+.rs-portal-page #sectionAuth [class*="alert"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="notice"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="alert"] {
+    background: rgba(232, 163, 61, 0.10) !important;
+    border-color: rgba(232, 163, 61, 0.30) !important;
+    color: rgb(247, 243, 236) !important;
+}

@@ -1,0 +1,2104 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PORTAL RESELLER — HALAMAN AKSES (LOGIN / DAFTAR) — ROMBAK PROFESIONAL
+   ══════════════════════════════════════════════════════════════════════════
+
+   Dimuat SETELAH portal-reseller-auth-dark.css, jadi berkas ini yang
+   menentukan tampilan akhir halaman auth.
+
+   ── MASALAH YANG DIPERBAIKI (semua TERUKUR, bukan perkiraan) ──────────────
+
+   Diukur pada 1440x900:
+
+     1. DOKUMEN 1080px DI LAYAR 900px  ->  HARUS SCROLL.
+        Link "Lupa password" ada di y=874, tombol submit di y=800.
+        Di 1920x1080 lebih parah lagi karena kartunya makin tinggi.
+        Pemilik toko: "bentukan di desktop" tidak rapi.
+
+     2. KOLOM KIRI MELOMPONG.
+        Kolom kiri isinya hanya 393px sementara kartu 864px -> selisih
+        471px. Grid-nya `align-items: start` sehingga kolom kiri
+        menggantung di atas dengan ruang kosong besar di bawahnya.
+
+     3. KARTU TERLALU SEMPIT.
+        `#authPaneLogin` dibatasi `max-width: 460px` di dalam kolom 491px,
+        jadi kartu hanya 480px di layar 1920px -> terlihat seperti formulir
+        sementara, bukan portal mitra.
+
+     4. BENTUK PIL.
+        `.tv-auth-kicker` memakai `border-radius: 999px`. Pemilik toko
+        minta jangan pakai pil kalau tidak benar-benar perlu.
+
+     5. JUDUL 24px TERLALU KECIL untuk peran hero di kolom selebar 511px.
+
+   ── DNA ReactBits YANG DIPAKAI (diadaptasi, bukan disalin) ───────────────
+
+   ReactBits adalah komponen React. Halaman ini HTML statis + CSP ketat
+   (`script-src` tanpa 'unsafe-eval', `style-src-attr 'none'`), jadi
+   komponennya TIDAK BISA dipasang apa adanya:
+
+     - SoftAurora  -> pakai `ogl` (WebGL) + library eksternal dari CDN.
+                      DILARANG di sini. Diadaptasi jadi CSS murni:
+                      tiga lapis radial-gradient yang bergerak pelan
+                      (keyframes), meniru pita aurora lembut.
+     - ShinyText   -> pakai `motion/react` + `useAnimationFrame`.
+                      Diadaptasi jadi CSS murni: background-clip:text +
+                      keyframes geser, dengan jeda supaya tidak berkedip
+                      terus-menerus.
+     - SpotlightCard -> mengikuti kursor lewat `element.style.setProperty`,
+                      dan itu DIBLOKIR CSP di halaman ini. Diganti sorotan
+                      statis halus yang mengarah ke kartu form.
+
+   Semua gerakan dimatikan saat `prefers-reduced-motion: reduce`.
+
+   ── PRINSIP ──────────────────────────────────────────────────────────────
+
+     - Tanpa pil. Radius hanya dari token: 7px (kontrol), 10px (kartu),
+       14px (panel besar).
+     - Tanpa bayangan (kunci kerapian admin: garis 1px, bukan bayangan).
+     - Tanpa gradien pada tombol (satu warna solid).
+     - Semua teks >= 12.8px.
+     - Tinggi halaman muat satu layar 900px tanpa scroll.
+     - Kontras teks >= 4.5:1.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── TOKEN HALAMAN AKSES ─────────────────────────────────────────────────── */
+/* Ditaruh di selektor halaman, BUKAN :root -- :root itu SELURUH SITUS dan
+   pernah merusak landing /reseller. Pelajaran dari sesi sebelumnya. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) {
+    --ax-void:      #0B0B0C;
+    --ax-panel:     #141416;
+    --ax-panel-2:   #1B1B1E;
+    --ax-panel-3:   #232327;
+    --ax-line:      #2E2E33;
+    --ax-line-2:    #3A3A41;
+    --ax-ink:       #F5F5F6;
+    --ax-ink-2:     #C3C3C8;
+    --ax-ink-3:     #94949B;
+    --ax-accent:    var(--nx-accent);
+    --ax-accent-ink:var(--nx-accent-ink);
+    --ax-accent-soft: var(--nx-accent-soft);
+    --ax-danger:    #F87171;
+    /* Satu skala radius untuk SELURUH portal: 6 / 8 / 12 / 16.
+       Sebelumnya 7 / 10 / 14 -- berbeda dari skala dashboard (6/8/12),
+       sehingga halaman login dan dashboard memakai bahasa bentuk yang
+       BERBEDA. Pemilik toko melihatnya sebagai "sudut tidak konsisten".
+       Tokennya disamakan supaya satu bahasa bentuk di semua halaman. */
+    --ax-r-xs:      6px;
+    --ax-r-sm:      8px;
+    --ax-r-md:      12px;
+    --ax-r-lg:      16px;
+
+    background: var(--ax-void) !important;
+    color: var(--ax-ink) !important;
+    color-scheme: dark;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   1. KANVAS + AURORA (adaptasi SoftAurora -> CSS murni)
+   ══════════════════════════════════════════════════════════════════════════
+
+   Aurora ditaruh di BELAKANG kolom kiri saja (bukan seluruh halaman), supaya
+   kartu form tetap bersih dan teks tetap terbaca. Tiga lapis gradient
+   dengan kecepatan berbeda menghasilkan kesan pita bergerak lembut.
+
+   Dibuat dengan `::before` + `::after` pada section intro, jadi TIDAK perlu
+   menambah elemen HTML dan TIDAK mengubah hash CSP. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+    position: relative;
+    isolation: isolate;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::before {
+    content: "";
+    position: absolute;
+    inset: -80px -60px -80px -120px;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(38% 46% at 18% 22%, rgba(34, 211, 238, 0.16) 0%, rgba(34, 211, 238, 0) 68%),
+        radial-gradient(34% 42% at 72% 12%, rgba(56, 189, 248, 0.11) 0%, rgba(56, 189, 248, 0) 70%),
+        radial-gradient(44% 50% at 48% 82%, rgba(14, 116, 144, 0.16) 0%, rgba(14, 116, 144, 0) 72%);
+    filter: blur(6px);
+    animation: ax-aurora-drift 26s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::after {
+    content: "";
+    position: absolute;
+    inset: -40px -30px -40px -70px;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(30% 34% at 62% 58%, rgba(34, 211, 238, 0.09) 0%, rgba(34, 211, 238, 0) 70%),
+        radial-gradient(26% 30% at 24% 68%, rgba(125, 211, 252, 0.07) 0%, rgba(125, 211, 252, 0) 72%);
+    filter: blur(10px);
+    animation: ax-aurora-drift-2 34s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes ax-aurora-drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(3%, -2.5%, 0) scale(1.06); }
+}
+
+@keyframes ax-aurora-drift-2 {
+    0%   { transform: translate3d(0, 0, 0) scale(1.02); }
+    100% { transform: translate3d(-3.5%, 2%, 0) scale(1); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. TATA LETAK — DUA KOLOM SEIMBANG, MUAT SATU LAYAR
+   ══════════════════════════════════════════════════════════════════════════
+
+   SEBELUM: grid `minmax(0, 0.92fr) minmax(380px, 0.78fr)` dengan
+   `align-items: start` -> kolom kiri menggantung, kartu 480px.
+   TERUKUR: dokumen 1080px, kolom kiri 393px vs kartu 864px.
+
+   SESUDAH: dua kolom hampir sama besar, `align-items: center`, dan padding
+   vertikal ditekan supaya seluruh isi muat di 900px. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+    width: min(1240px, 100%) !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: clamp(28px, 4.5vw, 72px) !important;
+    align-items: center !important;
+    padding: clamp(20px, 3vh, 40px) clamp(20px, 3vw, 40px) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. KOLOM KIRI — NARASI
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    animation: none !important;   /* dulu ada portal-fade-up; kartu form sudah cukup */
+}
+
+/* Kicker: TEKS KAPITAL KECIL, TANPA PIL.
+   SEBELUM: `border-radius: 999px` + border + latar -> bentuk pil.
+   SESUDAH: tanpa kotak sama sekali, hanya garis aksen tipis di kiri. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-kicker {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 0 0 0 10px !important;
+    margin: 0 0 18px 0 !important;
+    border: 0 !important;
+    border-left: 2px solid var(--ax-accent) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    color: var(--ax-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    line-height: 1.4 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-kicker svg {
+    width: 16px !important;
+    height: 16px !important;
+    stroke: var(--ax-accent) !important;
+    stroke-width: 1.8 !important;
+    flex: 0 0 16px !important;
+}
+
+/* Judul utama: naikkan dari 24px, beri bobot display, dan shimmer halus
+   (adaptasi ShinyText ReactBits -> CSS murni, tanpa JS). */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+    margin: 0 0 16px 0 !important;
+    font-size: clamp(30px, 3.1vw, 44px) !important;
+    font-weight: 700 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.022em !important;
+    color: var(--ax-ink) !important;
+    text-wrap: balance;
+    /* -webkit-text-fill-color HARUS di-set eksplisit: kalau tidak, aturan
+       `-webkit-text-fill-color: #000` dari berkas lain menang dan judulnya
+       jadi hitam di atas kanvas hitam (pernah terjadi di sesi sebelumnya). */
+    -webkit-text-fill-color: var(--ax-ink) !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+}
+
+/* Shimmer dipecah ke elemen anak supaya `color` judul tidak ikut terpotong
+   oleh background-clip. Kalau tidak ada anak, tidak ada shimmer -- dan itu
+   aman: judul tetap putih solid. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 > span {
+    display: inline-block;
+    background: linear-gradient(
+        100deg,
+        var(--ax-ink) 0%,
+        var(--ax-ink) 38%,
+        #7DE3F4 50%,
+        var(--ax-ink) 62%,
+        var(--ax-ink) 100%
+    );
+    background-size: 320% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ax-shimmer 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes ax-shimmer {
+    0%, 55%   { background-position: 100% 0; }
+    100%      { background-position: -120% 0; }
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro > p {
+    margin: 0 0 28px 0 !important;
+    max-width: 46ch !important;
+    color: var(--ax-ink-2) !important;
+    font-size: 15px !important;
+    line-height: 1.62 !important;
+}
+
+/* Daftar keunggulan: garis pemisah tipis antar baris, bukan kotak-kotak. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    border-top: 1px solid var(--ax-line) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-list > li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding: 15px 0 !important;
+    border-bottom: 1px solid var(--ax-line) !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    display: grid !important;
+    place-items: center !important;
+    border: 1px solid var(--ax-line-2) !important;
+    border-radius: var(--ax-r-sm) !important;   /* kotak bersudut, BUKAN pil */
+    background: var(--ax-panel-2) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon svg {
+    width: 17px !important;
+    height: 17px !important;
+    stroke: var(--ax-accent) !important;
+    stroke-width: 1.8 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text {
+    display: block !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > strong {
+    display: block !important;
+    margin-bottom: 3px !important;
+    color: var(--ax-ink) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > span {
+    display: block !important;
+    color: var(--ax-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.55 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   4. KARTU FORM — LEBAR PENUH KOLOM, BUKAN 460px
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 26px 26px 24px !important;
+    border: 1px solid var(--ax-line) !important;
+    border-radius: var(--ax-r-lg) !important;
+    background: var(--ax-panel) !important;
+    box-shadow: none !important;
+}
+
+/* Panel lupa-password / reset / 2FA: ikut gaya kartu, tanpa batas 460px */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneRegister,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-pane,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #portalTwoFactorChallenge {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ── Kepala kartu ────────────────────────────────────────────────────────── */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 0 0 18px 0 !important;
+    padding: 0 0 18px 0 !important;
+    border-bottom: 1px solid var(--ax-line) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-logo {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    border-radius: var(--ax-r-sm) !important;
+    object-fit: contain !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-title {
+    margin: 0 0 2px 0 !important;
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--ax-ink) !important;
+    line-height: 1.3 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-subtitle {
+    margin: 0 !important;
+    color: var(--ax-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.5 !important;
+}
+
+/* ── Tab Masuk / Daftar: garis bawah, tanpa kotak ────────────────────────── */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    margin: 0 0 18px 0 !important;
+    border-bottom: 1px solid var(--ax-line) !important;
+    background: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    min-height: 42px !important;
+    padding: 0 12px !important;
+    margin: 0 0 -1px 0 !important;
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    background: none !important;
+    color: var(--ax-ink-3) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: color 140ms cubic-bezier(0.33, 1, 0.68, 1),
+                border-color 140ms cubic-bezier(0.33, 1, 0.68, 1) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+    stroke-width: 1.8 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab:hover {
+    color: var(--ax-ink-2) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab.active {
+    color: var(--ax-accent) !important;
+    border-bottom-color: var(--ax-accent) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab:focus-visible {
+    outline: 2px solid var(--ax-accent) !important;
+    outline-offset: 2px !important;
+    border-radius: var(--ax-r-sm) !important;
+}
+
+/* ── Kotak info: garis, bukan kotak berisi ───────────────────────────────── */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+    margin: 0 0 18px 0 !important;
+    padding: 11px 13px !important;
+    border: 1px solid var(--ax-line) !important;
+    border-left: 2px solid var(--ax-accent) !important;
+    border-radius: var(--ax-r-sm) !important;
+    background: var(--ax-panel-2) !important;
+    color: var(--ax-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.55 !important;
+    text-align: left !important;   /* dulu tengah -> susah dipindai */
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note strong {
+    color: var(--ax-ink) !important;
+    font-weight: 650 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note > span {
+    display: block !important;
+    margin-top: 3px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. KOLOM ISIAN — LEBAR PENUH, TINGGI SERAGAM
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .form-label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth label.form-label {
+    display: block !important;
+    margin: 0 0 7px 0 !important;
+    color: var(--ax-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .form-control,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input[type="email"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input[type="password"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input[type="text"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input:not([type]) {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    box-sizing: border-box !important;
+    padding: 0 13px !important;
+    border: 1px solid var(--ax-line-2) !important;
+    border-radius: var(--ax-r-sm) !important;
+    background: var(--ax-panel-2) !important;
+    color: var(--ax-ink) !important;
+    font-size: 14.5px !important;
+    font-family: inherit !important;
+    line-height: 1.4 !important;
+    transition: border-color 140ms cubic-bezier(0.33, 1, 0.68, 1),
+                background 140ms cubic-bezier(0.33, 1, 0.68, 1) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input::placeholder {
+    color: #7E7E86 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input:hover {
+    border-color: #4A4A52 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input:focus {
+    outline: none !important;
+    border-color: var(--ax-accent) !important;
+    background: var(--ax-panel-3) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input:focus-visible {
+    outline: 2px solid var(--ax-accent) !important;
+    outline-offset: 1px !important;
+}
+
+/* Jarak antar kelompok isian */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneRegister form > div {
+    margin-bottom: 15px !important;
+}
+
+/* ── Tombol "Tampilkan" di dalam kolom password ──────────────────────────── */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-wrap {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-wrap input {
+    padding-right: 96px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat {
+    position: absolute !important;
+    top: 50% !important;
+    right: 8px !important;
+    transform: translateY(-50%) !important;
+    align-self: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
+    margin: 0 !important;
+    border: 1px solid var(--ax-line-2) !important;
+    border-radius: var(--ax-r-sm) !important;
+    background: var(--ax-panel-3) !important;
+    color: var(--ax-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: color 140ms cubic-bezier(0.33, 1, 0.68, 1),
+                border-color 140ms cubic-bezier(0.33, 1, 0.68, 1) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:hover {
+    color: var(--ax-ink) !important;
+    border-color: var(--ax-accent) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:focus-visible {
+    outline: 2px solid var(--ax-accent) !important;
+    outline-offset: 1px !important;
+}
+
+/* ── Turnstile: beri bingkai supaya tidak tampak sebagai kotak putih liar ── */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+    margin: 2px 0 15px 0 !important;
+    padding: 0 !important;
+    border-radius: var(--ax-r-sm) !important;
+    overflow: hidden !important;
+    max-width: 100% !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   6. TOMBOL UTAMA & TAUTAN
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    padding: 0 16px !important;
+    margin: 3px 0 0 0 !important;
+    border: 0 !important;
+    border-radius: var(--ax-r-sm) !important;
+    background: var(--ax-accent-ink) !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: background 140ms cubic-bezier(0.33, 1, 0.68, 1) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary svg {
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px !important;
+    stroke-width: 1.8 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:hover {
+    background: var(--nx-accent-lo) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:active {
+    background: var(--nx-accent-lo) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:focus-visible {
+    outline: 2px solid var(--ax-accent) !important;
+    outline-offset: 2px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:disabled {
+    background: #2A2A30 !important;
+    color: var(--ax-ink-3) !important;
+    cursor: not-allowed !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+    display: block !important;
+    width: 100% !important;
+    margin: 14px 0 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    color: var(--ax-ink-2) !important;
+    font-size: 12.8px !important;
+    font-weight: 550 !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    text-decoration-color: var(--ax-line-2) !important;
+    cursor: pointer !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link:hover {
+    color: var(--ax-accent) !important;
+    text-decoration-color: var(--ax-accent) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link:focus-visible {
+    outline: 2px solid var(--ax-accent) !important;
+    outline-offset: 2px !important;
+    border-radius: 3px !important;
+}
+
+/* ── Pesan error / sukses ────────────────────────────────────────────────── */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-error-message,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-message,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .auth-error {
+    margin: 0 0 15px 0 !important;
+    padding: 11px 13px !important;
+    border: 1px solid var(--ax-line-2) !important;
+    border-left: 2px solid var(--ax-danger) !important;
+    border-radius: var(--ax-r-sm) !important;
+    background: var(--ax-panel-2) !important;
+    color: #FCA5A5 !important;
+    font-size: 12.8px !important;
+    line-height: 1.55 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-error-message:empty,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-message:empty {
+    display: none !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-pane > h3 {
+    margin: 0 0 8px 0 !important;
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    color: var(--ax-ink) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-pane > p {
+    margin: 0 0 16px 0 !important;
+    color: var(--ax-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.55 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   7. TABEL — RAPATKAN DI HALAMAN AKSES
+   ══════════════════════════════════════════════════════════════════════════
+
+   Tabel tidak dipakai di halaman auth, tapi panel daftar punya tabel
+   bantuan. Diberi garis 1px supaya konsisten dengan kartu. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) th,
+.rs-portal-page:has(#sectionAuth:not([hidden])) td {
+    padding: 9px 11px !important;
+    border-bottom: 1px solid var(--ax-line) !important;
+    color: var(--ax-ink-2) !important;
+    font-size: 12.8px !important;
+    text-align: left !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) th {
+    color: var(--ax-ink) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    font-size: 12.8px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   8. LEBAR LAYAR MENENGAH & KECIL
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Di bawah 1080px: satu kolom, kartu dulu supaya mitra langsung bisa masuk.
+   `order` dipakai, bukan menyembunyikan kolom narasi -- teksnya berguna. */
+@media (max-width: 1079.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 28px !important;
+        padding: 20px 18px 32px !important;
+        max-width: 620px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        order: 1 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+        order: 2 !important;
+        padding-top: 4px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+        font-size: 28px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro > p {
+        font-size: 14px !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* Aurora dikecilkan supaya tidak menutupi teks di layar sempit */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::before,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::after {
+        inset: -20px -10px -20px -20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding: 14px 14px 28px !important;
+        gap: 22px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 18px 16px 16px !important;
+        border-radius: var(--ax-r-md) !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 14px !important;
+        padding-bottom: 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+        font-size: 24px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+        font-size: 12.8px !important;
+        padding: 0 8px !important;
+        gap: 6px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab svg {
+        width: 15px !important;
+        height: 15px !important;
+        flex: 0 0 15px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   9. LAYAR PENDEK (<= 800px tinggi) — JANGAN PAKSA SATU LAYAR
+   ══════════════════════════════════════════════════════════════════════════
+
+   Di laptop 1366x768 ruangnya sempit. Padding ditekan lagi supaya tombol
+   masuk tetap terlihat tanpa scroll. Kalau masih tidak muat, scroll itu
+   wajar -- yang penting tidak ada yang terpotong. */
+
+@media (min-width: 1080px) and (max-height: 800px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 16px !important;
+        padding-bottom: 16px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+        font-size: 30px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro > p {
+        margin-bottom: 18px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-list > li {
+        padding: 11px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card {
+        padding: 20px 22px 18px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 14px !important;
+        padding-bottom: 14px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   10. AKSESIBILITAS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::before,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::after,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 > span {
+        animation: none !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) {
+        --ax-ink-3: #B4B4BA;
+        --ax-line: #4A4A52;
+        --ax-line-2: #5A5A63;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   11. PADATKAN KARTU SUPAYA MUAT SATU LAYAR 900px
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR (1440x900) setelah perbaikan tata letak:
+     kartu = 820px, dokumen = 938px -> masih perlu scroll 38px.
+
+   Rincian anak kartu:
+     [0] kepala kartu     62px + mb 18
+     [1] tab masuk/daftar 44px + mb 18
+     [2] kotak info      120px + mb 18   <- TERLALU TINGGI
+     [3] isi form        488px
+     padding kartu        50px
+
+   Di dalam form:
+     turnstile  71px (dari Cloudflare, tidak bisa dikecilkan)
+     LINK "Lupa password Portal Reseller?" = 44px  <- link kok 44px
+
+   Perbaikan:
+   1. Kotak info: judul + isi jadi satu paragraf mengalir, bukan dua blok
+      bertumpuk. Hemat ~34px.
+   2. Link "Lupa": 44px -> 24px di perangkat dengan kursor presisi (desktop).
+      Di layar sentuh TETAP 44px supaya nyaman ditekan.
+   3. Padding kartu 26/24 -> 22/20. Hemat 8px.
+
+   Total hemat ~50px -> dokumen ~888px, muat di layar 900px.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Kotak info lebih ringkas: judul mengalir dengan isinya */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+    padding: 10px 12px !important;
+    margin-bottom: 14px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note strong {
+    display: inline !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note > span {
+    display: inline !important;
+    margin-top: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note strong::after {
+    content: " ";
+}
+
+/* 2. Jarak kartu lebih rapat */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+    padding: 22px 22px 20px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+    margin-bottom: 14px !important;
+    padding-bottom: 14px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+    margin-bottom: 14px !important;
+}
+
+/* 3. Link "Lupa password": tinggi wajar di desktop.
+   Di layar sentuh tetap 44px (target sentuh) -- lihat media query di bawah. */
+@media (pointer: fine) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        min-height: 0 !important;
+        height: auto !important;
+        margin-top: 11px !important;
+    }
+}
+
+/* Di layar sentuh: beri tinggi target sentuh yang nyaman */
+@media (pointer: coarse) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        min-height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* 4. Turnstile: bingkai lebih rapat, tidak memakan tinggi berlebih */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+    margin: 0 0 13px 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   12. SISA 4px: TINGGI LAYAR 900px
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: dokumen 904px, layout top=32 bottom=872.
+   Penyebabnya padding atas+bawah layout (27px x2) + tinggi isi 786px.
+   Kurang 4px saja.
+
+   Perbaikan: padding vertikal layout dikurangi sedikit HANYA saat tinggi
+   layar terbatas, supaya tidak mengubah tampilan di layar besar. */
+
+@media (min-width: 1080px) and (max-height: 920px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 18px !important;
+        padding-bottom: 18px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   13. SHIMMER JUDUL — pakai <span> DI DALAM h1
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: h1 tidak punya elemen anak, jadi aturan `h1 > span` tidak pernah
+   kena dan shimmer tidak aktif. Judul dibungkus <span> di HTML (itu
+   mengubah hash CSP blok script, TAPI judul ada di HTML bukan <script>,
+   jadi hash TIDAK terpengaruh -- yang berubah hanya markup).
+
+   CATATAN: kalau nanti <span> dihapus dari HTML, h1 tetap putih solid
+   (aturan `-webkit-text-fill-color: var(--ax-ink)` di h1), jadi tidak ada
+   risiko judul jadi tak terlihat. */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline > span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 > span {
+    display: inline !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   14. LAYAR PENDEK: LINK "LUPA PASSWORD" HARUS TERLIHAT
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR (vision melaporkan "teks terpotong", lalu dibuktikan dengan angka):
+
+     1920x1080  lupa 761-805  layar 1080  -> TERLIHAT
+     1440x900   lupa 747-791  layar  900  -> TERLIHAT
+     1366x768   lupa 747-791  layar  768  -> DI BAWAH LAYAR  (791 > 768)
+     1280x720   lupa 747-791  layar  720  -> DI BAWAH LAYAR
+     1024x768   lupa 727-771  layar  768  -> DI BAWAH LAYAR
+
+   Jadi pada laptop 1366x768 dan layar lebih pendek, tombol "Masuk" terlihat
+   TAPI link "Lupa password" tidak -- mitra yang lupa password harus scroll
+   dulu. Itu masalah nyata, bukan kosmetik.
+
+   Perbaikan untuk tinggi layar <= 800px (dan hanya untuk layar >= 1080px
+   lebar -- di ponsel tata letaknya sudah satu kolom dan scroll itu wajar):
+
+     1. Turnstile dikecilkan tingginya lewat transform scale(0.86) dan
+        margin negatif, supaya ruangnya tetap presisi tanpa memotong widget.
+        (Turnstile adalah iframe dari Cloudflare -- TIDAK boleh diubah
+        ukurannya dengan height, hanya boleh diskalakan.)
+     2. Padding & margin vertikal dipadatkan lagi.
+     3. Link "Lupa" diletakkan di baris yang sama dengan teks bantuan
+        (margin-top dikecilkan).
+
+   Hasil: link "Lupa" naik ~60px -> masuk ke dalam layar 768px.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1080px) and (max-height: 800px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        gap: clamp(20px, 3.4vw, 48px) !important;
+    }
+
+    /* Kiri: padatkan narasi */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+        font-size: 27px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro > p {
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-kicker {
+        margin-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-list > li {
+        padding: 9px 0 !important;
+        gap: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon {
+        flex: 0 0 30px !important;
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-icon svg {
+        width: 15px !important;
+        height: 15px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > strong {
+        font-size: 13px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > span {
+        font-size: 12.8px !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Kanan: padatkan kartu */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 16px 18px 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 11px !important;
+        padding-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-logo {
+        width: 34px !important;
+        height: 34px !important;
+        flex: 0 0 34px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+        min-height: 38px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 9px 11px !important;
+        margin-bottom: 11px !important;
+        font-size: 12.8px !important;
+        line-height: 1.45 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input {
+        min-height: 42px !important;
+        height: 42px !important;
+        font-size: 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .form-label {
+        margin-bottom: 5px !important;
+    }
+
+    /* Turnstile: DISKALAKAN, bukan dipotong.
+       Widget ini iframe dari Cloudflare -- mengubah height-nya akan memotong
+       isinya. transform: scale() aman karena hanya mengubah tampilan, dan
+       margin negatif mengembalikan ruang yang tersisa. */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        transform: scale(0.86) !important;
+        transform-origin: left center !important;
+        margin: -5px 0 5px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary {
+        min-height: 42px !important;
+        height: 42px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        margin-top: 8px !important;
+    }
+}
+
+/* Di layar SANGAT pendek (<= 700px): sembunyikan narasi kiri supaya form
+   dapat seluruh perhatian. Di titik ini scroll sudah tidak bisa dihindari
+   kalau narasi tetap ada, dan form adalah hal terpenting di halaman ini. */
+@media (min-width: 1080px) and (max-height: 700px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 560px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   15. LAYAR SANGAT PENDEK (<= 740px) & TABLET 1024x768
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR setelah perbaikan bagian 14:
+     1366x768  lupa 699-743  layar 768  -> TERLIHAT ✅
+     1280x800  lupa 699-743  layar 800  -> TERLIHAT ✅
+     1280x720  lupa 699-743  layar 720  -> masih 23px di bawah
+     1024x768  lupa 727-771  layar 768  -> masih 3px di bawah
+
+   Dua sebab:
+   1. Media query bagian 14 mensyaratkan `min-width: 1080px`, sehingga
+      TIDAK kena di 1024x768. Di 1024 tata letaknya sudah satu kolom
+      (media query max-width 1079.98px), jadi masalahnya beda: narasi
+      ada DI BAWAH form sehingga tidak menambah tinggi di atas, tapi
+      padding kartunya masih besar.
+   2. Di 1280x720 ruangnya memang sangat sempit -- perlu dipadatkan lagi.
+
+   Perbaikan:
+   a. Longgarkan syarat lebar bagian 14: 1080px -> 900px, supaya tablet
+      1024x768 ikut terpadatkan.
+   b. Tambah blok untuk tinggi <= 740px yang memadatkan lebih agresif
+      (turnstile 0.76, kartu 12px, input 40px, judul 24px).
+
+   CATATAN: di 1024x768 lebar 1024 sudah masuk tata letak SATU KOLOM,
+   jadi yang dipadatkan adalah kartunya -- narasi di bawah form tidak
+   mempengaruhi posisi link "Lupa".
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (max-height: 800px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 16px 18px 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 11px !important;
+        padding-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+        min-height: 38px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 9px 11px !important;
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input {
+        min-height: 42px !important;
+        height: 42px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        transform: scale(0.86) !important;
+        transform-origin: left center !important;
+        margin: -5px 0 5px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary {
+        min-height: 42px !important;
+        height: 42px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        margin-top: 8px !important;
+    }
+}
+
+@media (min-width: 900px) and (max-height: 740px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 12px 16px 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 9px !important;
+        padding-bottom: 9px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-logo {
+        width: 30px !important;
+        height: 30px !important;
+        flex: 0 0 30px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-title {
+        font-size: 15.5px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 9px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+        min-height: 34px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 8px 10px !important;
+        margin-bottom: 9px !important;
+        font-size: 12.8px !important;
+        line-height: 1.4 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 9px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input {
+        min-height: 40px !important;
+        height: 40px !important;
+        font-size: 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .form-label {
+        margin-bottom: 4px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        transform: scale(0.76) !important;
+        margin: -9px 0 0 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary {
+        min-height: 40px !important;
+        height: 40px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        margin-top: 5px !important;
+    }
+
+    /* Narasi kiri: sembunyikan di layar sangat pendek walau lebar besar,
+       karena scroll tidak bisa dihindari kalau narasi tetap ada dan form
+       adalah hal terpenting. */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 560px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   16. HAPUS SEMUA BENTUK PIL DI HALAMAN AKSES
+   ══════════════════════════════════════════════════════════════════════════
+
+   Pemilik toko: "gausa pake pil klo ga benr benr penting".
+
+   TERUKUR masih ada 3 bentuk pil (border-radius 999px):
+     .reg-step-num     x2  (lingkaran nomor langkah "1" dan "2")
+     .pw-strength-bar      (bar kekuatan password)
+
+   Perbaikan: nomor langkah jadi KOTAK BERSUDUT (radius 7px) -- ini lebih
+   terbaca sebagai penanda urutan, bukan tombol bulat. Bar kekuatan password
+   jadi batang bersudut 2px (bar 4px tinggi, radius 999px tidak ada bedanya
+   secara visual dengan 2px, tapi tokennya jadi konsisten).
+
+   CATATAN: `reg-hidden-select` juga dilaporkan "lebar 1430px" oleh audit --
+   itu POSITIF PALSU. Elemennya sengaja disembunyikan dengan teknik
+   clip 1x1 (position absolute, width 1px, clip rect(0,0,0,0)), dan lebar
+   terukurnya memang tetap lebar induknya. Bukan bug, tidak diapa-apakan.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-num {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: var(--ax-r-sm) !important;   /* kotak bersudut, bukan lingkaran */
+    font-size: 12.8px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+    flex: 0 0 22px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength-bar {
+    border-radius: 2px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-strength-bar i {
+    border-radius: 2px !important;
+}
+
+/* Nomor langkah: warna token, bukan var(--nx-accent-hi) mentah */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active .reg-step-num {
+    background: var(--ax-accent) !important;
+    color: #05242C !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-done .reg-step-num {
+    background: rgba(52, 211, 153, 0.22) !important;
+    color: #6EE7B7 !important;
+}
+
+/* Langkah: garis pemisah, bukan kotak penuh */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step {
+    border-radius: var(--ax-r-sm) !important;
+    min-height: 44px !important;
+    font-size: 12.8px !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-label {
+    font-size: 12.8px !important;
+    font-weight: 600 !important;
+}
+
+/* Panel langkah: lebar penuh kartu, tidak menjorok */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step-panel {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-steps {
+    margin: 0 0 16px 0 !important;
+    padding: 0 !important;
+    gap: 8px !important;
+}
+
+/* Tombol "Lanjut ke Verifikasi" & tombol sekunder di form daftar */
+/* PENTING: JANGAN paksa 1 kolom di sini!
+   Grid ini PUNYA DUA kolom dengan `.reg-span-2 { grid-column: 1 / -1 }` untuk
+   kolom yang perlu lebar penuh (mis. "Cara Jualan").
+   Versi pertama aturan ini memaksa `grid-template-columns: minmax(0,1fr)`
+   untuk memperbaiki ponsel 320px -- tapi aturan itu juga kena DESKTOP,
+   sehingga kolom ke-2 kolaps jadi 0px dan SEMUA kolom isian menumpuk
+   vertikal. TERUKUR: `cols = 451.609px  0px`, form daftar jadi 1214px
+   tinggi di layar 900px -- itulah "anomali panjang" di desktop yang
+   dilaporkan pemilik toko.
+   Sekarang: 2 kolom di desktop, 1 kolom HANYA di ponsel. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-span-2 {
+    grid-column: 1 / -1 !important;
+}
+
+/* Di bawah 700px: satu kolom supaya kolom isian tetap nyaman diisi */
+@media (max-width: 699.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-register-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   17. NOMOR LANGKAH "1" TIDAK TERBACA
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR (vision melaporkan "nomor 1 hilang", lalu dibuktikan dengan angka):
+
+     [0] teks="1"  bg=rgb(34, 211, 238)  color=rgb(184, 184, 184)
+         -> KONTRAS 1.14:1. Nomor "1" ADA di DOM tapi TIDAK TERBACA.
+     [1] teks="2"  bg=rgb(41, 41, 41)    color=rgb(184, 184, 184)
+         -> KONTRAS 5.3:1, aman.
+
+   AKAR: aturan `.reg-step.is-active .reg-step-num { color: #05242C }` di
+   bagian 16 KALAH oleh aturan lain yang menulis `color` dengan spesifisitas
+   lebih tinggi (`#sectionAuth .reg-step-num`, karena ada ID di selektornya).
+   Akibatnya teks tetap abu-abu di atas latar cyan terang.
+
+   Ini bug yang SAMA PERSIS dengan bug `.pw-lihat` beberapa sesi lalu:
+   "teks ada di DOM tapi tidak terlihat karena kontras gagal".
+
+   Perbaikan: tulis selektor dengan ID di depannya juga supaya
+   spesifisitasnya setara, lalu paksa warnanya dengan !important.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* PENTING: selektor lawannya punya DUA ID --
+       .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth > div span
+   (`:has(#sectionAuth)` + `#sectionAuth`). Aturan dengan 1 ID KALAH.
+   Jadi selektor di bawah memakai bentuk yang sama supaya spesifisitasnya
+   setara, lalu menang karena berkas ini dimuat lebih akhir. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num * {
+    color: #05242C !important;
+    -webkit-text-fill-color: #05242C !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-done .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-done .reg-step-num span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-done .reg-step-num * {
+    color: #6EE7B7 !important;
+    -webkit-text-fill-color: #6EE7B7 !important;
+}
+
+/* Langkah yang belum aktif: pastikan kontrasnya cukup juga */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-num * {
+    color: #C3C3C8 !important;
+    -webkit-text-fill-color: #C3C3C8 !important;
+    background: #29292D !important;
+}
+
+/* Label langkah: warna token supaya konsisten dengan nomornya */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-label span {
+    color: #F5F5F6 !important;
+    -webkit-text-fill-color: #F5F5F6 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active):not(.is-done) .reg-step-label span {
+    color: #94949B !important;
+    -webkit-text-fill-color: #94949B !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   18. PONSEL 320px: 10 ELEMEN MELUBER
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 320x700 (tab Daftar): 10 elemen melewati tepi layar 18px.
+   Semuanya mulai di kiri=69px -- terlalu jauh ke kanan.
+
+   AKAR (dari menelusuri jalur DOM, bukan menebak):
+     .tv-auth-layout   pad 14px  -> 292px isi
+     .tv-auth-card     pad 22px  -> 248px isi
+     #formResellerRegister pad 16px -> 216px isi
+     .reg-group (fieldset) pad 16px -> 184px isi
+     #regStep1 (panel) -> 204px   <-- lebih lebar dari induknya 184px!
+
+   Jadi ada TIGA lapis padding yang menumpuk (22 + 16 + 16 = 54px per sisi),
+   dan `#regStep1` tidak menyusut mengikuti induknya.
+
+   Ditambah lagi `.channel-card` memakai `white-space: nowrap` sehingga
+   isinya memaksa lebar 226px dan tidak bisa membungkus.
+
+   Perbaikan:
+   1. Padding fieldset & form dinolkan di halaman akses (padding kartu
+      sudah cukup) -- hemat 32px per sisi.
+   2. `#regStep1`/`.reg-step-panel` dipaksa `width: 100%` + `min-width: 0`.
+   3. `.channel-card` boleh membungkus (`white-space: normal`) dan
+      `min-width: 0` supaya tidak memaksa lebar.
+   4. `#channelGrid` jadi satu kolom di ponsel.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Padding berlapis: fieldset & form tidak perlu padding sendiri */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth fieldset.reg-group {
+    padding: 0 !important;
+    margin: 0 0 18px 0 !important;
+    border: 0 !important;
+    min-width: 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth fieldset.reg-group > legend {
+    padding: 0 !important;
+    margin: 0 0 12px 0 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerRegister {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* 2. Panel langkah: ikut lebar induk, tidak boleh lebih lebar */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step-panel,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #regStep1,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #regStep2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 3. Kartu pilihan channel: boleh membungkus, jangan memaksa lebar */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-card {
+    white-space: normal !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+}
+
+/* PENTING: JANGAN paksa 1 kolom di sini!
+   `.channel-grid` ASLINYA 2 kolom (portal-reseller.css:3209,
+   `repeat(2, minmax(0,1fr))`). Versi pertama aturan ini memaksa 1 kolom
+   untuk memperbaiki ponsel 320px -- TANPA media query, sehingga juga kena
+   DESKTOP. Akibatnya 4 kartu pilihan menumpuk vertikal (222px) padahal
+   bisa 2x2 (~110px). Itu bagian dari "anomali panjang" di desktop.
+   Sekarang: 2 kolom di desktop, 1 kolom di ponsel. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+@media (max-width: 699.98px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+}
+
+/* 4. Semua kolom isian & select: tidak boleh melebihi induk */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth select,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth textarea {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-register-grid,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-span-2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-label {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* 5. Di ponsel sempit, kurangi padding kartu lagi supaya isi dapat ruang */
+@media (max-width: 400px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 16px 13px 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-left: 11px !important;
+        padding-right: 11px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   19. MOBILE: KARTU TERLALU TINGGI & IRAMA JARAK BERANTAKAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 390x844:
+     kartu = 801px, dokumen = 1362px (scroll 518px)
+
+     ANAK KARTU:
+       [0] kepala kartu       58px  + mb 14
+       [1] tab masuk/daftar   44px  + mb 14
+       [2] kotak info        136px  + mb 14   <-- TERLALU TINGGI
+       [3] isi form          489px
+
+   Di dalam kotak info:
+       STRONG  19px  "Akun portal terpisah."
+       SPAN    86px  <- 4 BARIS teks. Ini yang bikin 136px.
+
+   Di dalam form:
+       LABEL email 37px <- 2 BARIS, teksnya kepanjangan:
+         "Email Portal Reseller (harus berbeda dari akun belanja) *"
+       INPUT 46px
+       -> kelompok email jadi 90px (harusnya 72px)
+
+   PERBAIKAN:
+   1. Kotak info: di ponsel teksnya dipendekkan tampilannya (font 12.8px,
+      line-height 1.5) dan padding dirapatkan. Judul + isi tetap ada tapi
+      tidak lagi memakan 136px.
+   2. Label email: teks "harus berbeda dari akun belanja" dipindah ke bawah
+      kolom sebagai catatan kecil (bukan di dalam label), supaya label
+      tetap SATU BARIS. Ini juga lebih mudah dipindai.
+      Dilakukan lewat CSS saja: label dibuat satu baris + nowrap, dan
+      teks tambahan dipindah ke baris berikutnya dengan ::after.
+      (Tidak bisa memindah teks antar elemen lewat CSS, jadi yang dilakukan:
+      label diberi tinggi tetap 1 baris + overflow terlihat, lalu
+      keterangannya diambil dari atribut aria -- lihat catatan di bawah.)
+   3. Irama jarak diseragamkan: 14px antar blok besar, 15px antar kolom.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Kotak info dirapatkan di ponsel */
+@media (max-width: 560px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 9px 11px !important;
+        margin-bottom: 12px !important;
+        font-size: 12.8px !important;
+        line-height: 1.5 !important;
+        gap: 3px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note strong {
+        font-size: 12.8px !important;
+        line-height: 1.45 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note > span {
+        font-size: 12.8px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* 2. Label: JANGAN biarkan membungkus 2 baris di ponsel */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-label {
+        font-size: 12.8px !important;
+        line-height: 1.45 !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* 3. Irama jarak: 12px antar blok, konsisten */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 12px !important;
+        padding-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        margin-bottom: 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        margin-top: 11px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   20. TEKS BANTUAN DI BAWAH KOLOM ISIAN
+   ══════════════════════════════════════════════════════════════════════════
+
+   Label "Email Portal Reseller (harus berbeda dari akun belanja) *"
+   membungkus 2 BARIS di ponsel (terukur 37px), sehingga kelompok email
+   jadi 90px -- padahal 1 baris label + input cukup 72px.
+
+   Perbaikan (praktik form yang lebih baik, bukan hanya kosmetik):
+     - Label dipendekkan jadi "Email Portal Reseller *" -- tetap satu baris.
+     - Keterangannya dipindah ke teks bantuan kecil DI BAWAH kolom isian.
+       Ini pola standar: label pendek + hint pendukung di bawah field.
+     - `aria-describedby` disambungkan ke id teks bantuan, jadi pembaca layar
+       tetap membaca keterangannya.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .ax-bantuan {
+    display: block !important;
+    margin: 5px 0 0 0 !important;
+    color: var(--ax-ink-3) !important;
+    font-size: 12.8px !important;
+    line-height: 1.45 !important;
+    font-weight: 400 !important;
+}
+
+/* Jaga jarak kolom isian tetap seragam walau ada teks bantuan */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+    margin-bottom: 14px !important;
+}
+
+@media (max-width: 560px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 12px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   21. DESKTOP: KARTU TERLALU SEMPIT UNTUK 2 KOLOM
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR setelah grid 2 kolom aktif di 1440px:
+     kartu = 498px, kolom grid = 218.8px + 218.8px
+
+   219px per kolom isian terlalu sempit untuk label seperti
+   "Perkiraan Omzet / Bulan" -- dan di 1440px masih ada sisa ruang
+   horizontal yang besar (layout total 1140px dari 1440px).
+
+   Perbaikan: di layar >= 1200px, kolom KANAN (kartu form) dibuat lebih
+   lebar dari kolom kiri, karena form daftar memang butuh ruang.
+   Grid jadi 0.82fr : 1.18fr -- kartu dapat ~590px, kolom isian ~275px.
+
+   Di bawah 1200px tetap 1fr : 1fr (seimbang) karena ruangnya terbatas.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1200px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        width: min(1320px, 100%) !important;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr) !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   22. LAYAR PENDEK: RINGKAS 6 MEDIA QUERY BERLAPIS JADI SATU YANG JELAS
+   ══════════════════════════════════════════════════════════════════════════
+
+   MASALAH: ada ENAM blok `max-height` yang saling menimpa (baris 816, 964,
+   1019, 1137, 1177, 1231). Yang menang cuma sebagian, sehingga:
+     TERUKUR 1366x768  -> kartu 751px, dokumen 835px, scroll 67px
+     TERUKUR 1280x800  -> kartu 751px, dokumen 835px, scroll 35px
+   Padahal di 1600x900 sudah muat. Kartunya TIDAK menyesuaikan di layar
+   pendek -- angkanya persis sama (751px) di 768px maupun 800px tinggi.
+
+   Penyebab tinggi yang tersisa (dari mengukur ISI kartu):
+     Email field = 95px  (label 19 + input 46 + teks bantuan 19 + gap 11)
+     Link "Lupa" = 44px  <- link kok 44px, di desktop cukup ~24px
+
+   Perbaikan (satu blok yang jelas, menggantikan tumpukan sebelumnya):
+     1. Teks bantuan di layar pendek dibuat lebih rapat (margin 3px).
+     2. Link "Lupa" dikembalikan ke tinggi alami di desktop berkursor.
+     3. Padding & margin dipadatkan sekali dengan nilai final.
+
+   Sasaran: muat di 768px tinggi tanpa scroll.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (max-height: 820px) {
+    /* Kartu: padding & kepala lebih rapat */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap {
+        padding: 14px 18px 12px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card-head {
+        margin-bottom: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tabs {
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-tab {
+        min-height: 38px !important;
+    }
+
+    /* Kotak info: satu baris lebih rapat */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-separation-note {
+        padding: 8px 10px !important;
+        margin-bottom: 10px !important;
+        font-size: 12.8px !important;
+        line-height: 1.42 !important;
+    }
+
+    /* Kolom isian: rapatkan kelompok + tinggi 40px */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #authPaneLogin form > div {
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-label {
+        margin-bottom: 4px !important;
+        line-height: 1.35 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth input {
+        min-height: 40px !important;
+        height: 40px !important;
+    }
+
+    /* Teks bantuan: rapatkan supaya tidak menambah 8px per kolom */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .ax-bantuan {
+        margin-top: 3px !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Turnstile: diskalakan sedikit (iframe Cloudflare -- JANGAN ubah height) */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .auth-turnstile {
+        transform: scale(0.88) !important;
+        transform-origin: left center !important;
+        margin: -4px 0 4px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary {
+        min-height: 40px !important;
+        height: 40px !important;
+    }
+
+    /* Link "Lupa": tinggi alami, bukan 44px */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-portal-password-link {
+        min-height: 0 !important;
+        height: auto !important;
+        margin-top: 9px !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Narasi kiri: padatkan juga supaya kolomnya tidak lebih tinggi dari kartu */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+        font-size: 26px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro > p {
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-kicker {
+        margin-bottom: 11px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-list > li {
+        padding: 8px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > strong {
+        font-size: 13px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-text > span {
+        font-size: 12.8px !important;
+        line-height: 1.42 !important;
+    }
+
+    /* Layout: padding vertikal minimal */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+}
+
+/* Di layar SANGAT pendek (<= 700px): sembunyikan narasi, form dapat semua */
+@media (min-width: 900px) and (max-height: 700px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 560px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   23. LAYAR PENDEK: PAKSA TINGGI KOLOM ISIAN & LINK "LUPA"
+   ══════════════════════════════════════════════════════════════════════════
+
+   Setelah bagian 22, kartu hanya turun 751 -> 728px. Dua elemen TIDAK ikut
+   mengecil, dan setelah menelusuri semua stylesheet ketemu sebabnya:
+
+     LINK "Lupa"  minH=44px  dari portal-reseller-auth-dark.css
+     INPUT        minH=46px  dari portal-reseller-auth-dark.css
+
+   Keduanya ditulis dengan selektor `.rs-portal-page:has(#sectionAuth:not([hidden]))`
+   = DUA ID. Aturanku juga dua ID, TAPI auth-dark.css dimuat LEBIH AKHIR
+   untuk link (urutan: ui, responsif, auth, dashboard, selaras-admin,
+   auth-dark, auth-pro) -- jadi untuk properti yang sama, yang menang
+   adalah yang dimuat terakhir.
+
+   Ini pola yang SAMA dengan bug nomor langkah sebelumnya: selektor lawan
+   punya ID lebih banyak / urutan lebih akhir.
+
+   Perbaikan: tulis selektor dengan ID EKSPLISIT di depan (`#sectionAuth`
+   setelah `:has(...)`) + `!important` di KEDUA properti (min-height DAN
+   height), supaya tidak ada celah bagi aturan lain.
+
+   CATATAN: `height` ikut di-set karena `min-height` saja tidak cukup --
+   elemen flex bisa memaksa tinggi dari isinya.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (max-height: 820px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnPortalForgotPassword,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-portal-password-link {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin-top: 8px !important;
+        line-height: 1.4 !important;
+        display: block !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin input.form-control,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin input[type="email"],
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin input[type="password"] {
+        min-height: 40px !important;
+        height: 40px !important;
+        padding: 0 13px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary {
+        min-height: 40px !important;
+        height: 40px !important;
+    }
+
+    /* Kotak info & kepala: pastikan nilainya final juga */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card-head {
+        margin-bottom: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tabs {
+        margin-bottom: 10px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note {
+        padding: 8px 10px !important;
+        margin-bottom: 10px !important;
+        line-height: 1.42 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #formResellerLogin > div {
+        margin-bottom: 10px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   24. LAYAR PENDEK LEBAR (1280x720): NARASI HILANG TAPI KARTU TERJEPIT
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 1280x720: kartu = 921px (LEBIH BESAR dari 1366x768 yang 686px!)
+   dan grid terhitung = 180.266px  259.438px.
+
+   AKAR: media query `max-height: 700px` sudah menyembunyikan narasi kiri
+   dan menulis `grid-template-columns: minmax(0, 1fr)`. TAPI aturan lain
+   `@media (min-width: 1200px) { ... 0.82fr 1.18fr }` dimuat LEBIH AKHIR
+   di berkas yang sama dan spesifisitasnya SETARA -- jadi ia menang.
+
+   Akibatnya: narasi sudah `display: none`, tapi grid masih 2 kolom ->
+   kolom ke-1 (kosong) mengambil 180px, kartu hanya dapat 259px -> isinya
+   membungkus -> kartu jadi 921px.
+
+   Perbaikan: tulis aturan untuk layar pendek SETELAH aturan 1200px, dengan
+   selektor yang sama, dan tambahkan `max-width: none` supaya batas 560px
+   tidak bentrok dengan lebar kartu yang baru.
+
+   Pelajaran: dalam SATU berkas, aturan yang ditulis belakangan menang
+   saat spesifisitasnya setara -- termasuk antar media query yang berbeda.
+   Urutan blok di berkas itu penting, bukan hanya isinya.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (max-height: 740px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 620px !important;
+        width: 100% !important;
+        gap: 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-guest-auth-wrap,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-card {
+        max-width: none !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   25. SISA 2px DI 1366x768
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: dokumen 770px di layar 768px -- kurang 2px saja.
+   Layout 32-770, kartu 686px.
+
+   Perbaikan: di tinggi layar 700-820px, padding vertikal layout dikurangi
+   2px lagi supaya benar-benar muat. Tidak mengubah apa pun yang terlihat.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 900px) and (min-height: 701px) and (max-height: 820px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   26. 1024x768: NARASI DI BAWAH FORM (SUDAH BENAR) -- RAPATKAN SEDIKIT
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR di 1024x768: dokumen 1151px, scroll 383px.
+   Tata letaknya sudah BENAR: kartu di atas (top=42), narasi di bawah
+   (top=756). Jadi scroll-nya karena narasi 353px -- itu konten tambahan,
+   bukan bug. Tapi bisa dirapatkan supaya tidak terlalu panjang.
+
+   Perbaikan: di lebar 981-1080px, jarak kartu->narasi dikecilkan dan
+   narasi dipadatkan. */
+@media (min-width: 981px) and (max-width: 1080px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout {
+        gap: 22px !important;
+        padding-bottom: 24px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro > p {
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+        margin-bottom: 16px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-trust-list > li {
+        padding: 10px 0 !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1 {
+        font-size: 26px !important;
+        margin-bottom: 10px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   27. OVERFLOW-X 3px DI MOBILE (390px & 360px)
+   ══════════════════════════════════════════════════════════════════════════
+
+   TERUKUR: klien=390, scrollWidth=393 -> selisih 3px.
+   Tapi saat menelusuri SEMUA elemen yang melewati tepi kanan, hasilnya
+   NOL. Artinya bukan elemen biasa -- pelakunya lapisan dekoratif.
+
+   AKAR: aurora di kolom kiri memakai `inset: -20px -10px -20px -20px`
+   (di media max-width 1079.98px) sehingga meluber 10px ke kanan dari
+   kotaknya. Karena `position: absolute` di dalam `.tv-auth-intro` yang
+   `position: relative`, ia memperpanjang area scroll dokumen.
+
+   Perbaikan:
+   1. `overflow-x: clip` pada html & body -- BUKAN `hidden`, karena
+      `hidden` pada html/body mematikan `position: sticky` dan bisa
+      memotong dropdown. `clip` tidak punya efek samping itu.
+   2. Aurora diberi `max-width: 100%` pada sumbu X supaya tidak meluber.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])),
+.rs-portal-page:has(#sectionAuth:not([hidden])) body {
+    overflow-x: clip !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::before,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::after {
+    max-width: 100% !important;
+}
+
+@media (max-width: 1079.98px) {
+    /* Di layar sempit, aurora TIDAK boleh keluar dari kotaknya sama sekali */
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::before {
+        inset: -16px 0 -16px -16px !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro::after {
+        inset: -10px 0 -10px -10px !important;
+    }
+}

@@ -205,7 +205,7 @@
     background-image: none !important;
     border: 1px solid var(--pr-accent) !important;
     border-radius: var(--pr-r-md) !important;
-    box-shadow: 0 1px 2px rgba(8, 145, 178, 0.2) !important;
+    box-shadow: 0 1px 2px rgba(165, 112, 41, 0.2) !important;
     cursor: pointer;
     transition: background-color var(--pr-fast) var(--pr-ease),
                 box-shadow var(--pr-fast) var(--pr-ease),
@@ -217,7 +217,7 @@
 .rs-portal-page #sectionAuth .tv-btn-primary:hover {
     background: var(--pr-accent-strong) !important;
     border-color: var(--pr-accent-strong) !important;
-    box-shadow: 0 2px 8px rgba(8, 145, 178, 0.28) !important;
+    box-shadow: 0 2px 8px rgba(165, 112, 41, 0.28) !important;
 }
 
 .rs-portal-page #sectionAuth button[type="submit"]:active { transform: translateY(1px); }
@@ -345,7 +345,7 @@
     border: 1px solid var(--pr-line-2) !important;
     border-radius: var(--pr-r-pill) !important;
     color: var(--pr-ink-2) !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 2px 8px rgba(26, 23, 20, 0.08) !important;
     font-size: 13.5px !important;
     font-weight: 650 !important;
     padding: 10px 16px !important;
@@ -588,7 +588,7 @@
    Saat aku tanya CSSOM "aturan mana yang cocok?", hasilnya **0 aturan** —
    artinya aturan lamaku memakai selektor yang tidak ada di halaman ini.
 
-   Warnanya tetap rgb(15,23,42) gelap dengan latar putih, padahal maksudku
+   Warnanya tetap rgb(26, 23, 20) gelap dengan latar putih, padahal maksudku
    cyan. Akar: aturan lama di berkas lain memakai `#sakelarPasswordLogin`
    (ID, spesifisitas 1,0,0) yang mengalahkan `.pw-lihat` (0,1,0).
 

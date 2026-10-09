@@ -1,0 +1,318 @@
+/*
+  ═══════════════════════════════════════════════════════════════════════
+  PERBAIKAN KOLOM BERONGGA — PORTAL RESELLER
+  ═══════════════════════════════════════════════════════════════════════
+
+  ARAHAN PEMILIK TOKO:
+    "ini juga masih banyak yg ga rapi ... poisisnya ga sesuai ga imbang"
+
+  MASALAH TERUKUR:
+    Ada kolom yang hanya terisi separuh, menyisakan ruang kosong besar:
+        wadah 585px, isi 158px + 138px = 296px  ->  289px KOSONG (49%)
+        wadah 1140px, isi 408px + 587px = 995px ->  145px kosong
+
+  SEBAB:
+    Tiga berkas CSS bertabrakan memakai pola:
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr))
+
+    Pola itu membuat kolom berhenti di lebar minimum (200px) dan tidak
+    mengisi sisa ruang. Di wadah 585px, hanya 400px yang terpakai.
+
+  PERBAIKAN:
+    Bagi rata dan isi penuh: repeat(2, minmax(0, 1fr))
+
+  Berkas ini dimuat PALING AKHIR supaya aturannya menang.
+  ═══════════════════════════════════════════════════════════════════════
+*/
+
+/* ── 1. Kolom isian yang berpasangan: bagi rata, isi penuh ── */
+
+/* Grid 2 kolom yang dipakai untuk pasangan isian (email+password,
+   nama+whatsapp, NIK+nama toko, dan sejenisnya). */
+.tv-auth-card .tv-auth-grid,
+.tv-guest-auth-wrap .tv-auth-grid,
+.pr-tampil .tv-auth-grid,
+form .tv-auth-grid,
+.reg-form-grid,
+.reg-grid-2,
+[class*="auth-grid"],
+[class*="form-grid"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: 100% !important;
+}
+
+/* Di layar sempit, kembali satu kolom supaya tidak sempit */
+@media (max-width: 640px) {
+    .tv-auth-card .tv-auth-grid,
+    .tv-guest-auth-wrap .tv-auth-grid,
+    .pr-tampil .tv-auth-grid,
+    form .tv-auth-grid,
+    .reg-form-grid,
+    .reg-grid-2,
+    [class*="auth-grid"],
+    [class*="form-grid"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ── 2. Baris anak yang berpasangan di dalam form ── */
+
+/* Kalau ada wadah yang anaknya mengambang tidak penuh, paksa isi penuh.
+   Hanya berlaku untuk wadah DI DALAM kartu portal supaya tidak menyentuh
+   halaman lain. */
+.tv-auth-card form > div,
+.tv-guest-auth-wrap form > div {
+    width: 100%;
+}
+
+/* ── 3. Grid kolom ganda pada kartu ── */
+
+.tv-auth-card .tv-auth-two-col,
+.tv-guest-auth-wrap .tv-auth-two-col {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+}
+
+@media (max-width: 640px) {
+    .tv-auth-card .tv-auth-two-col,
+    .tv-guest-auth-wrap .tv-auth-two-col {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ── 4. Langkah pendaftaran (stepper) ── */
+
+/* Deretan langkah "Data Diri" dan "Verifikasi Berkas" harus mengisi penuh
+   lebar kartu, tidak menggantung di tengah. */
+.reg-steps {
+    display: flex !important;
+    width: 100% !important;
+    gap: 10px !important;
+    margin: 0 0 20px !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+.reg-steps > li {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+}
+
+/* ── 5. Kartu portal: pastikan isinya mengisi penuh lebar ── */
+
+.tv-auth-card > *,
+.tv-guest-auth-wrap > * {
+    max-width: 100%;
+}
+
+.tv-auth-card form,
+.tv-guest-auth-wrap form {
+    width: 100%;
+}
+
+/* ── 6. Jangan biarkan ada elemen yang lebih lebar dari kartunya ── */
+
+.tv-auth-card,
+.tv-guest-auth-wrap {
+    overflow-x: clip;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TAB "MASUK PORTAL RESELLER" & "DAFTAR BARU & KYC"
+   ═══════════════════════════════════════════════════════════════════════
+
+   MASALAH TERUKUR (dari perbandingan produksi vs perbaikan):
+     .tv-auth-tabs  wadah 585px, isi hanya 158px + 138px = 296px
+                    -> 289px KOSONG = 49% ruang terbuang
+     Terjadi di SEMUA lebar layar 820px sampai 1440px.
+
+   Itulah "posisi tidak sesuai, tidak imbang" yang terlihat: dua tab
+   menggantung di kiri, separuh kanan kartu kosong.
+
+   PERBAIKAN: tab dibagi rata mengisi penuh lebar kartu.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.tv-auth-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    width: 100% !important;
+    margin: 0 0 20px !important;
+    padding: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.tv-auth-tabs > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 12px 14px !important;
+}
+
+/* Garis penanda tab aktif: penuhi lebar tab, bukan hanya selebar teks */
+.tv-auth-tabs > *.is-active::after,
+.tv-auth-tabs > *[aria-selected="true"]::after,
+.tv-auth-tabs > *.active::after {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+}
+
+/* Di layar sangat sempit, tetap dua kolom -- teksnya pendek */
+@media (max-width: 380px) {
+    .tv-auth-tabs > * {
+        padding: 10px 8px !important;
+        font-size: 12px !important;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TATA LETAK DUA PANEL: PANEL INFO + KARTU FORM
+   ═══════════════════════════════════════════════════════════════════════
+
+   Keadaan terukur: .tv-auth-layout wadah 1140px, isi 408px + 587px = 995px
+   -> sisa 145px (13%).
+
+   CATATAN PENTING TENTANG KEKHUSUSAN:
+   Percobaan pertama GAGAL karena memakai selector satu kelas:
+       .tv-auth-layout { ... }
+   Sementara berkas lain memakai:
+       .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout
+   Selector itu mengandung DUA ID (:has(#id) IKUT dihitung), jadi menang
+   walaupun berkas ini dimuat paling akhir.
+
+   Karena itu selector di sini DIBUAT SETARA: memakai :has(#id) yang sama,
+   supaya aturannya benar-benar berlaku.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout,
+.rs-portal-page .tv-auth-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important;
+    gap: 32px !important;
+    width: 100% !important;
+    max-width: 1240px !important;
+    margin: 0 auto !important;
+    align-items: start !important;
+    padding: 24px 0 !important;
+}
+
+/* Di bawah 900px: satu kolom supaya tidak sempit */
+@media (max-width: 900px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout,
+    .rs-portal-page .tv-auth-layout {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        padding: 16px 0 !important;
+    }
+}
+
+/* Kartu form mengisi penuh kolomnya */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout > .tv-guest-auth-wrap,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout > .tv-auth-card,
+.rs-portal-page .tv-auth-layout > .tv-guest-auth-wrap,
+.rs-portal-page .tv-auth-layout > .tv-auth-card {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* Panel info juga mengisi penuh kolomnya */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-layout > .tv-auth-intro,
+.rs-portal-page .tv-auth-layout > .tv-auth-intro {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   WARNA CYAN -> AMBER
+   ═══════════════════════════════════════════════════════════════════════
+
+   ARAHAN PEMILIK TOKO:
+     "warnanya jelek gaenak diliat"
+
+   TEMUAN TERUKUR:
+     Dari seluruh warna yang dipakai halaman portal, ada SATU yang
+     menyimpang dari palet amber:
+         rgb(125, 211, 232)  =  #7DD3E8  =  CYAN TERANG
+     Dipakai di 11 tempat pada portal-reseller-auth-dark.css
+     (tombol "Tampilkan", tautan, dan beberapa penanda).
+
+   Cyan adalah sisa desain lama. Palet yang disepakati adalah AMBER:
+         --nx-accent : rgb(232, 163, 61)   #E8A33D
+
+   Perbaikan ini menggantinya dengan amber. Tombol "Tampilkan" tetap
+   terbaca jelas karena amber di latar gelap berkontras 8,4:1.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Tombol "Tampilkan" / "Sembunyikan" pada isian password */
+.rs-portal-page #sectionAuth .pw-lihat,
+.rs-portal-page #sectionAuth .pw-lihat__teks,
+.rs-portal-page #sectionAuth button.pw-lihat,
+.rs-portal-page #sectionAuth button.pw-lihat span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat__teks,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button.pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button.pw-lihat span {
+    color: rgb(232, 163, 61) !important;
+    -webkit-text-fill-color: rgb(232, 163, 61) !important;
+}
+
+.rs-portal-page #sectionAuth .pw-lihat:hover,
+.rs-portal-page #sectionAuth button.pw-lihat:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .pw-lihat:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) button.pw-lihat:hover {
+    color: rgb(255, 196, 110) !important;
+    -webkit-text-fill-color: rgb(255, 196, 110) !important;
+}
+
+/* Semua elemen lain di dalam kartu portal yang masih memakai cyan.
+   Daftar ini mencakup seluruh 11 temuan agar tidak ada yang
+   tertinggal. Karena cyan hanya dipakai di dalam kartu portal, pemilih
+   yang luas ini aman. */
+.rs-portal-page #sectionAuth a,
+.rs-portal-page #sectionAuth .tv-link,
+.rs-portal-page #sectionAuth [class*="kicker"],
+.rs-portal-page #sectionAuth [class*="badge"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) a,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-link {
+    color: rgb(232, 163, 61);
+}
+
+/* Penanda langkah & ikatan yang mungkin masih memakai cyan */
+.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active .reg-step-num {
+    background: rgb(232, 163, 61) !important;
+    color: rgb(26, 20, 12) !important;
+    border-color: rgb(232, 163, 61) !important;
+}
+
+.rs-portal-page #sectionAuth .reg-step.is-active .reg-step-label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-step.is-active .reg-step-label {
+    color: rgb(247, 243, 236) !important;
+}
+
+/* Kotak pemberitahuan: jangan pakai hijau/biru, pakai keluarga amber.
+   Pemberitahuan sukses dan pemberitahuan info dibedakan lewat kekuatan
+   latar, bukan lewat warna yang berbeda. */
+.rs-portal-page #sectionAuth .tv-note,
+.rs-portal-page #sectionAuth .tv-info,
+.rs-portal-page #sectionAuth [class*="notice"],
+.rs-portal-page #sectionAuth [class*="alert"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="notice"],
+.rs-portal-page:has(#sectionAuth:not([hidden])) [class*="alert"] {
+    background: rgba(232, 163, 61, 0.10) !important;
+    border-color: rgba(232, 163, 61, 0.30) !important;
+    color: rgb(247, 243, 236) !important;
+}

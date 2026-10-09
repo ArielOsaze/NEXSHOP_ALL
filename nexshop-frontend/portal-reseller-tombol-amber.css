@@ -1,0 +1,155 @@
+/*
+  ═══════════════════════════════════════════════════════════════════════
+  TOMBOL AKSEN: PAKAI VARIABEL YANG BENAR
+  ═══════════════════════════════════════════════════════════════════════
+
+  ARAHAN PEMILIK TOKO:
+    "warnanya jelek gaenak diliat begitu juga dashboard resellernya"
+
+  AKAR MASALAH (terbukti dengan pembacaan piksel):
+    Palet punya dua variabel:
+        --nx-accent      = #E8A33D   amber        -> LATAR tombol
+        --nx-accent-ink  = #3A2408   coklat gelap -> TEKS di atas amber
+
+    Enam tempat di CSS memakainya TERBALIK:
+        background: var(--nx-accent-ink)   <- coklat gelap jadi latar
+        color:      #FFFFFF                <- putih jadi teks
+
+    Akibatnya tombol kusam, dan teks putih di atas amber berkontras
+    hanya 2,16:1 (standar minimum 4,5:1).
+
+  PERBAIKAN:
+    background: var(--nx-accent)       amber
+    color:      var(--nx-accent-ink)   gelap  -> kontras 8,1:1
+
+  Tombol yang memang berlatar gelap (bukan aksen) tidak disentuh.
+  ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Tombol aksen di seluruh portal (kartu masuk + dashboard) ── */
+
+.rs-portal-page #btnLoginSubmit,
+.rs-portal-page .tv-auth-primary,
+.rs-portal-page #sectionAuth button[type="submit"]:not(.pw-lihat):not(.channel-card),
+.rs-portal-page #btnLanjutStep2,
+.rs-portal-page .reg-submit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #btnLoginSubmit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth button[type="submit"]:not(.pw-lihat):not(.channel-card),
+.rs-portal-page:has(#sectionAuth:not([hidden])) #btnLanjutStep2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-submit {
+    background-color: var(--nx-accent, #E8A33D) !important;
+    background-image: none !important;
+    color: var(--nx-accent-ink, #3A2408) !important;
+    -webkit-text-fill-color: var(--nx-accent-ink, #3A2408) !important;
+    border-color: transparent !important;
+}
+
+/* Semua isi tombol (span, ikon) ikut gelap */
+.rs-portal-page #btnLoginSubmit *,
+.rs-portal-page .tv-auth-primary *,
+.rs-portal-page #btnLanjutStep2 *,
+.rs-portal-page .reg-submit *,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #btnLoginSubmit *,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary *,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #btnLanjutStep2 *,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .reg-submit * {
+    color: var(--nx-accent-ink, #3A2408) !important;
+    -webkit-text-fill-color: var(--nx-accent-ink, #3A2408) !important;
+}
+
+/* Keadaan hover: amber lebih terang, teks tetap gelap */
+.rs-portal-page #btnLoginSubmit:hover,
+.rs-portal-page .tv-auth-primary:hover,
+.rs-portal-page #btnLanjutStep2:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #btnLoginSubmit:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-primary:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #btnLanjutStep2:hover {
+    background-color: var(--nx-accent-hi, #F2B85C) !important;
+    color: var(--nx-accent-ink, #3A2408) !important;
+    -webkit-text-fill-color: var(--nx-accent-ink, #3A2408) !important;
+}
+
+/* ── TOMBOL DI DASHBOARD ──
+   PENTING: kelas .tv-btn-deposit-action TIDAK boleh disamakan dengan
+   tombol berlatar amber. Terbukti dari pemeriksaan:
+       .tv-btn-deposit-action  latar GELAP rgb(26, 23, 20)
+                               teks  krem  rgb(196, 186, 168)  kontras 10,3:1
+   Perbaikan sebelumnya salah menyasarnya sehingga teks jadi coklat gelap
+   di latar gelap (1,22:1). Sekarang dikembalikan ke warna terangnya.
+
+   Tombol yang BENAR-BENAR berlatar amber adalah yang ber-ID di bawah ini. */
+
+.rs-portal-page #btnSubmitDeposit,
+.rs-portal-page #btnSubmitDeposit *,
+.rs-portal-page #btnDownloadPriceList,
+.rs-portal-page #btnDownloadPriceList *,
+.rs-portal-page #btnRotateApiKey,
+.rs-portal-page #btnRotateApiKey *,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnSubmitDeposit,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnSubmitDeposit *,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnDownloadPriceList,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnDownloadPriceList *,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnRotateApiKey,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnRotateApiKey * {
+    background-color: var(--nx-accent, #E8A33D) !important;
+    background-image: none !important;
+    color: var(--nx-accent-ink, #3A2408) !important;
+    -webkit-text-fill-color: var(--nx-accent-ink, #3A2408) !important;
+    border-color: transparent !important;
+}
+
+.rs-portal-page #btnSubmitDeposit:hover,
+.rs-portal-page #btnDownloadPriceList:hover,
+.rs-portal-page #btnRotateApiKey:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnSubmitDeposit:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnDownloadPriceList:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #btnRotateApiKey:hover {
+    background-color: var(--nx-accent-hi, #F2B85C) !important;
+    color: var(--nx-accent-ink, #3A2408) !important;
+    -webkit-text-fill-color: var(--nx-accent-ink, #3A2408) !important;
+}
+
+/* ── TOMBOL BERLATAR GELAP: teks harus TERANG ──
+   .tv-btn-deposit-action dan sejenisnya berlatar gelap, jadi teksnya
+   WAJIB terang. Ini membatalkan kesalahan perbaikan sebelumnya. */
+
+.rs-portal-page .tv-btn-deposit-action,
+.rs-portal-page .tv-btn-deposit-action *,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action * {
+    color: rgb(196, 186, 168) !important;
+    -webkit-text-fill-color: rgb(196, 186, 168) !important;
+}
+
+.rs-portal-page .tv-btn-deposit-action:hover,
+.rs-portal-page .tv-btn-deposit-action:hover *,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action:hover,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-btn-deposit-action:hover * {
+    color: rgb(247, 243, 236) !important;
+    -webkit-text-fill-color: rgb(247, 243, 236) !important;
+}
+
+/* ── Tombol di dashboard yang memakai kelas umum ──
+   Menyasar tombol apa pun di dalam area dashboard yang latarnya aksen.
+   Tombol berlatar gelap tidak terpengaruh karena pemilihnya spesifik
+   ke kelas aksen. */
+
+.rs-portal-page #sectionDashboard button[class*="primary"],
+.rs-portal-page #sectionDashboard button[class*="aksi"],
+.rs-portal-page #sectionDashboard button[class*="submit"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) button[class*="primary"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) button[class*="aksi"],
+.rs-portal-page:has(#sectionDashboard:not([hidden])) button[class*="submit"] {
+    color: var(--nx-accent-ink, #3A2408) !important;
+    -webkit-text-fill-color: var(--nx-accent-ink, #3A2408) !important;
+}
+
+.rs-portal-page #sectionDashboard button[class*="primary"] *,
+.rs-portal-page #sectionDashboard button[class*="aksi"] *,
+.rs-portal-page #sectionDashboard button[class*="submit"] *,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) button[class*="primary"] *,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) button[class*="aksi"] *,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) button[class*="submit"] * {
+    color: var(--nx-accent-ink, #3A2408) !important;
+    -webkit-text-fill-color: var(--nx-accent-ink, #3A2408) !important;
+}

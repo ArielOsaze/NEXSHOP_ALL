@@ -53,15 +53,15 @@
     --pr-surface-accent: var(--nx-accent-soft);
 
     /* Teks */
-    --pr-ink: #0f172a;
-    --pr-ink-2: #334155;
-    --pr-muted: #64748b;
-    --pr-faint: #7c8aa0;
+    --pr-ink: rgb(26, 23, 20);
+    --pr-ink-2: rgb(84, 57, 21);
+    --pr-muted: rgb(115, 105, 92);
+    --pr-faint: rgb(148, 138, 120);
 
     /* Garis */
     --pr-line: #e2e8f0;
-    --pr-line-2: #cbd5e1;
-    --pr-line-strong: #94a3b8;
+    --pr-line-2: rgb(218, 210, 196);
+    --pr-line-strong: rgb(168, 157, 139);
 
     /* Merek (cyan) */
     --pr-accent: var(--nx-accent-lo);
@@ -72,16 +72,16 @@
     --pr-accent-ink: #ffffff;
 
     /* Keadaan */
-    --pr-ok: #059669;
-    --pr-ok-soft: #d1fae5;
+    --pr-ok: rgb(165, 112, 41);
+    --pr-ok-soft: rgb(247, 243, 236);
     --pr-warn: #d97706;
     --pr-warn-line: #fcd34d;   /* garis tepi kuning muda (dipakai banner peringatan) */
 
     --pr-warn-soft: #fef3c7;
     --pr-danger: #dc2626;
     --pr-danger-soft: #fee2e2;
-    --pr-info: #0284c7;
-    --pr-info-soft: #e0f2fe;
+    --pr-info: rgb(165, 112, 41);
+    --pr-info-soft: rgb(247, 243, 236);
 
     /* Bentuk */
     --pr-r-sm: 8px;
@@ -93,8 +93,8 @@
     /* Bayangan — lembut, tidak ada glow berlebihan */
     --pr-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
     --pr-shadow-2: 0 4px 14px rgba(15, 23, 42, 0.07);
-    --pr-shadow-3: 0 12px 34px rgba(15, 23, 42, 0.10);
-    --pr-shadow-4: 0 24px 60px rgba(15, 23, 42, 0.14);
+    --pr-shadow-3: 0 12px 34px rgba(26, 23, 20, 0.1);
+    --pr-shadow-4: 0 24px 60px rgba(26, 23, 20, 0.14);
 
     /* Gerak */
     --pr-ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -188,10 +188,10 @@
     z-index: 0;
     pointer-events: none;
     background:
-        radial-gradient(58% 44% at 12% 8%, rgba(0, 194, 232, 0.16), transparent 62%),
-        radial-gradient(48% 38% at 88% 4%, rgba(8, 145, 178, 0.12), transparent 58%),
-        radial-gradient(64% 52% at 78% 96%, rgba(165, 232, 245, 0.22), transparent 64%),
-        radial-gradient(46% 40% at 4% 92%, rgba(224, 247, 253, 0.65), transparent 60%);
+        radial-gradient(58% 44% at 12% 8%, rgba(232, 163, 61, 0.16), transparent 62%),
+        radial-gradient(48% 38% at 88% 4%, rgba(165, 112, 41, 0.12), transparent 58%),
+        radial-gradient(64% 52% at 78% 96%, rgba(218, 210, 196, 0.22), transparent 64%),
+        radial-gradient(46% 40% at 4% 92%, rgba(247, 243, 236, 0.65), transparent 60%);
     animation: pr-aurora-drift 26s var(--pr-ease) infinite alternate;
 }
 
@@ -252,7 +252,7 @@
     opacity: 0;
     background: radial-gradient(
         340px circle at var(--pr-mx, 50%) var(--pr-my, 50%),
-        rgba(0, 194, 232, 0.13),
+        rgba(232, 163, 61, 0.13),
         transparent 62%
     );
     transition: opacity var(--pr-mid) var(--pr-ease);
@@ -293,7 +293,7 @@
     height: 17px;
     border-radius: 50%;
     background: #ffffff;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 1px 3px rgba(26, 23, 20, 0.22);
     transition: transform var(--pr-mid) var(--pr-ease);
 }
 
@@ -605,7 +605,7 @@
     position: fixed;
     inset: 0;
     z-index: 39;
-    background: rgba(15, 23, 42, 0.42);
+    background: rgba(26, 23, 20, 0.42);
     backdrop-filter: blur(2px);
 }
 
@@ -1117,7 +1117,7 @@
     display: grid;
     place-items: center;
     padding: var(--pr-gap);
-    background: rgba(15, 23, 42, 0.48);
+    background: rgba(26, 23, 20, 0.48);
     backdrop-filter: blur(3px);
 }
 
@@ -1332,7 +1332,7 @@
 .rs-portal-page .tv-auth-card input:focus {
     border-color: var(--pr-accent-bright);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 194, 232, 0.16);
+    box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.16);
 }
 
 .rs-portal-page .form-control:disabled,
@@ -1406,9 +1406,9 @@
 }
 
 .tv-badge-sukses {
-    border-color: #a7f3d0;
+    border-color: rgb(218, 210, 196);
     background: var(--pr-ok-soft);
-    color: #065f46;
+    color: rgb(108, 73, 27);
 }
 
 .tv-badge-pending {
@@ -2117,7 +2117,7 @@
     padding: 5px 12px;
     border-radius: var(--pr-r-pill);
     background: var(--pr-ok-soft);
-    color: #065f46;
+    color: rgb(108, 73, 27);
     font-size: 0.74rem;
     font-weight: 700;
 }
@@ -2147,7 +2147,7 @@
     margin: 0 auto;
     border: 1px solid var(--pr-line);
     border-radius: var(--pr-r-lg);
-    background: #0f172a;
+    background: rgb(26, 23, 20);
     overflow: hidden;
 }
 
@@ -2203,7 +2203,7 @@
     left: 10px;
     padding: 5px 11px;
     border-radius: var(--pr-r-pill);
-    background: rgba(15, 23, 42, 0.78);
+    background: rgba(26, 23, 20, 0.78);
     color: #ffffff;
     font-size: 0.7rem;
     font-weight: 700;
@@ -2317,7 +2317,7 @@ html.pr-dark .nexshop-theme-toggle {
    ----------------------
    inline-styles.css dibuat dari 177 atribut style= yang dikonversi agar
    lolos CSP (style-src-attr 'none'). Isinya masih memakai warna desain
-   LAMA yang gelap: color:#fff, color:#94a3b8, color:#cbd5e1, dan
+   LAMA yang gelap: color:#fff, color:rgb(168, 157, 139), color:rgb(218, 210, 196), dan
    background gelap. Akibatnya, walau seluruh CSS lain sudah terang,
    elemen-elemen itu tetap gelap — dan karena namanya hash yang terdaftar
    di CSP nginx, berkasnya tidak boleh diubah sembarangan.
@@ -2414,11 +2414,11 @@ html.pr-dark .nexshop-theme-toggle {
     background: var(--pr-surface);
     color: var(--pr-ink);
     border-color: var(--pr-accent-bright);
-    box-shadow: 0 0 0 3px rgba(0, 194, 232, 0.16);
+    box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.16);
 }
 
 /* ── Tombol utama: pastikan warnanya merek, bukan biru lama ──
-   inline-styles.css memakai background linear-gradient biru #2563eb.
+   inline-styles.css memakai background linear-gradient biru rgb(140, 95, 35).
    Diseragamkan ke cyan merek NexShop. */
 .rs-portal-page .tv-auth-primary {
     background: var(--pr-accent);
@@ -2441,7 +2441,7 @@ html.pr-dark .nexshop-theme-toggle {
     color: var(--pr-accent-ink);
 }
 
-/* ── Kartu: teks abu lama (#94a3b8) dinaikkan kontrasnya ── */
+/* ── Kartu: teks abu lama (rgb(168, 157, 139)) dinaikkan kontrasnya ── */
 .rs-portal-page .tv-section-card {
     color: var(--pr-ink-2);
 }
@@ -3271,7 +3271,7 @@ html.pr-dark .nexshop-theme-toggle {
 .pr-wajah-lingkaran.is-pas {
     border-color: var(--pr-accent-bright);
     box-shadow: 0 0 0 2000px rgba(6, 12, 24, 0.52),
-                0 0 26px rgba(0, 194, 232, 0.55);
+                0 0 26px rgba(232, 163, 61, 0.55);
 }
 
 /* Saat perlu bergerak: lingkaran bergeser sebagai isyarat arah */
@@ -3288,8 +3288,8 @@ html.pr-dark .nexshop-theme-toggle {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: rgba(0, 194, 232, 0.92);
-    color: #04222b;
+    background: rgba(232, 163, 61, 0.92);
+    color: rgb(34, 30, 25);
     pointer-events: none;
     opacity: 0;
     transition: opacity var(--pr-mid) var(--pr-ease);
@@ -3317,7 +3317,7 @@ html.pr-dark .nexshop-theme-toggle {
     transition: background var(--pr-mid) var(--pr-ease);
 }
 
-.pr-wajah-perintah.is-berhasil { background: rgba(5, 150, 105, 0.9); }
+.pr-wajah-perintah.is-berhasil { background: rgba(165, 112, 41, 0.9); }
 .pr-wajah-perintah.is-gagal { background: rgba(190, 30, 30, 0.9); }
 
 /* Bilah kemajuan gerakan di bawah kamera */
@@ -3386,9 +3386,9 @@ html.pr-dark .nexshop-theme-toggle {
 }
 
 .pr-wajah-gerak-pil.is-selesai {
-    border-color: #a7f3d0;
+    border-color: rgb(218, 210, 196);
     background: var(--pr-ok-soft);
-    color: #065f46;
+    color: rgb(108, 73, 27);
     font-weight: 700;
 }
 
@@ -3427,7 +3427,7 @@ html.pr-dark .nexshop-theme-toggle {
     backdrop-filter: blur(6px);
 }
 
-.pr-ktp-perintah.is-berhasil { background: rgba(5, 150, 105, 0.9); }
+.pr-ktp-perintah.is-berhasil { background: rgba(165, 112, 41, 0.9); }
 .pr-ktp-perintah.is-peringatan { background: rgba(180, 83, 9, 0.92); }
 
 /* Bingkai KTP: sudut menyala saat terdeteksi */
@@ -3757,7 +3757,7 @@ body.pr-kunci-gulir {
    label abu-abu kecil dinaikkan kontrasnya.
    ============================================================================ */
 .rs-portal-page .tv-portal-eyebrow {
-    color: #64748b;
+    color: rgb(115, 105, 92);
 }
 
 .rs-portal-page .tv-page-subtitle {
@@ -4092,9 +4092,9 @@ body.pr-kunci-gulir {
 
 /* ── Lencana hasil verifikasi wajah ── */
 .rs-portal-page .face-result-badge.is-good {
-    border-color: #a7f3d0;
+    border-color: rgb(218, 210, 196);
     background: var(--pr-ok-soft);
-    color: #065f46;
+    color: rgb(108, 73, 27);
 }
 
 .rs-portal-page .face-result-badge.is-warn {
@@ -4147,7 +4147,7 @@ body.pr-kunci-gulir {
     font-variant-numeric: tabular-nums;
 }
 
-.rs-portal-page .pr-nilai-mutasi.is-masuk { color: #067647; }
+.rs-portal-page .pr-nilai-mutasi.is-masuk { color: rgb(140, 95, 35); }
 .rs-portal-page .pr-nilai-mutasi.is-keluar { color: #b42318; }
 
 /* ============================================================================
@@ -4169,11 +4169,11 @@ body.pr-kunci-gulir {
 }
 
 /* Warna per tingkatan: kelasnya datang dari data, jadi didaftarkan di sini */
-.rs-portal-page .tv-portal-tier-card.is-silver { border-top-color: #94a3b8; }
+.rs-portal-page .tv-portal-tier-card.is-silver { border-top-color: rgb(168, 157, 139); }
 .rs-portal-page .tv-portal-tier-card.is-gold { border-top-color: #d97706; }
 .rs-portal-page .tv-portal-tier-card.is-platinum { border-top-color: var(--nx-accent-lo); }
 
-.rs-portal-page .tv-portal-tier-card.is-silver .tv-portal-tier-discount { color: #475569; }
+.rs-portal-page .tv-portal-tier-card.is-silver .tv-portal-tier-discount { color: rgb(99, 90, 79); }
 .rs-portal-page .tv-portal-tier-card.is-gold .tv-portal-tier-discount { color: #b45309; }
 .rs-portal-page .tv-portal-tier-card.is-platinum .tv-portal-tier-discount { color: var(--nx-accent-ink); }
 
