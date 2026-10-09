@@ -1,0 +1,304 @@
+[
+  {
+    "nama": "Esports.id",
+    "status": "MATI"
+  },
+  {
+    "nama": "Ligagame",
+    "status": "MATI"
+  },
+  {
+    "nama": "KINCIR",
+    "url": "https://kincir.com/feed/",
+    "item": 10,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 7
+  },
+  {
+    "nama": "Revivaltv",
+    "url": "https://revivaltv.id/feed/",
+    "item": 10,
+    "relevan": 7,
+    "contoh": [
+      "Jadwal Week 8 MPL ID S18 &#8211; Dimulai Kamis, 4 Tim Teratas Bentrok di Day 1",
+      "Venue Playoff MPL ID S18 Terungkap! Festival Digelar di Tempat Berbeda",
+      "Timnas Esports Indonesia Sumbang 2 Perak di Asian Games 2026",
+      "Jadwal Asian Games 2026 MLBB &#8211; Timnas Indonesia Kapan Main?"
+    ],
+    "adaRingkas": 10
+  },
+  {
+    "nama": "Gamebrott",
+    "url": "https://gamebrott.com/feed/",
+    "item": 10,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 1
+  },
+  {
+    "nama": "Hybrid",
+    "url": "https://hybrid.co.id/feed/",
+    "item": 10,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 10
+  },
+  {
+    "nama": "GamerWK",
+    "status": "MATI"
+  },
+  {
+    "nama": "Esportsnesia",
+    "status": "MATI"
+  },
+  {
+    "nama": "Dunia Games",
+    "status": "MATI"
+  },
+  {
+    "nama": "Nawala",
+    "status": "MATI"
+  },
+  {
+    "nama": "Suara Game",
+    "status": "MATI"
+  },
+  {
+    "nama": "JPNN",
+    "url": "https://www.jpnn.com/rss",
+    "item": 100,
+    "relevan": 1,
+    "contoh": [
+      "Liga Sepak Bola Putri 2026/2027 Resmi Bergulir, 110 Tim Siap Berebut Gelar Jua"
+    ],
+    "adaRingkas": 59
+  },
+  {
+    "nama": "Medcom",
+    "status": "MATI"
+  },
+  {
+    "nama": "Hitekno",
+    "status": "MATI"
+  },
+  {
+    "nama": "Mobitekno",
+    "url": "https://mobitekno.com/feed/",
+    "item": 10,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "Jagat Review",
+    "url": "https://www.jagatreview.com/feed/",
+    "item": 10,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 9
+  },
+  {
+    "nama": "Droidlime",
+    "url": "https://www.droidlime.com/feed/",
+    "item": 10,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 10
+  },
+  {
+    "nama": "Techno.id",
+    "status": "MATI"
+  },
+  {
+    "nama": "Uzone",
+    "url": "https://uzone.id/feed",
+    "item": 20,
+    "relevan": 1,
+    "contoh": [
+      "Test Drive BYD M6 DM-i: Paket Komplit Mobil Keluarga, Listrik Bisa, Bensin Bis"
+    ],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "GenPI",
+    "url": "https://www.genpi.co/feed",
+    "item": 50,
+    "relevan": 3,
+    "contoh": [
+      "Lawan Parma di Liga Italia, Inter Milan Kehilangan Curtis Jones karena Cedera",
+      "Jadwal dan Link Live Streaming MPL ID S18 Hari Ini: Evos vs Onic Esports",
+      "Liverpool vs Man City di Liga Inggris, Erling Haaland: Laga Spesial"
+    ],
+    "adaRingkas": 50
+  },
+  {
+    "nama": "Topik.id",
+    "url": "https://www.topik.id/feed",
+    "item": 10,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "Liputan6 Tekno",
+    "status": "MATI"
+  },
+  {
+    "nama": "IDN Times",
+    "status": "MATI"
+  },
+  {
+    "nama": "Kompas Tekno",
+    "status": "MATI"
+  },
+  {
+    "nama": "Okezone Techno",
+    "status": "MATI"
+  },
+  {
+    "nama": "Kumparan",
+    "status": "MATI"
+  },
+  {
+    "nama": "ANTARA Tekno",
+    "url": "https://www.antaranews.com/rss/tekno.xml",
+    "item": 20,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "VIVA Tekno",
+    "status": "MATI"
+  },
+  {
+    "nama": "Detik Inet",
+    "url": "https://inet.detik.com/rss",
+    "item": 100,
+    "relevan": 2,
+    "contoh": [
+      "Jadwal MPL ID S18 Hari Ini: Evos Vs Onic",
+      "Jadwal MPL ID S18 Week 8: RRQ Hoshi Vs Onic"
+    ],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "Tribun News",
+    "url": "https://www.tribunnews.com/rss",
+    "item": 20,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "Republika",
+    "url": "https://www.republika.co.id/rss/teknologi",
+    "item": 13,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 10
+  },
+  {
+    "nama": "Katadata",
+    "url": "https://katadata.co.id/rss",
+    "item": 25,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 3
+  },
+  {
+    "nama": "DailySocial",
+    "url": "https://dailysocial.id/feed",
+    "item": 20,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "Gizmologi",
+    "url": "https://gizmologi.id/feed/",
+    "item": 10,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 9
+  },
+  {
+    "nama": "Sindonews Tekno",
+    "url": "https://tekno.sindonews.com/rss",
+    "item": 30,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 1
+  },
+  {
+    "nama": "Bisnis Tekno",
+    "status": "MATI"
+  },
+  {
+    "nama": "CNN Teknologi",
+    "url": "https://www.cnnindonesia.com/teknologi/rss",
+    "item": 100,
+    "relevan": 0,
+    "contoh": [],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "Gamerant",
+    "url": "https://gamerant.com/feed/",
+    "item": 10,
+    "relevan": 1,
+    "contoh": [
+      "Open-World Games Where Going Home Feels Completely Different Later"
+    ],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "Dexerto",
+    "url": "https://www.dexerto.com/feed/",
+    "item": 50,
+    "relevan": 4,
+    "contoh": [
+      "Sega is selling a $21,000 Sonic figure containing his “DNA”",
+      "GTA 6 leak shows Jason and Lucia can be played completely naked",
+      "Sega responds to Sonic Discord chaos after “pretty wild” launch",
+      "GTA 6 is giving players more freedom to complete missions their own way"
+    ],
+    "adaRingkas": 0
+  },
+  {
+    "nama": "Dot Esports",
+    "status": "MATI"
+  },
+  {
+    "nama": "Esports Insider",
+    "status": "MATI"
+  },
+  {
+    "nama": "TalkEsport",
+    "status": "MATI"
+  },
+  {
+    "nama": "ONE Esports",
+    "status": "MATI"
+  },
+  {
+    "nama": "Esports.net",
+    "status": "MATI"
+  },
+  {
+    "nama": "GosuGamers",
+    "status": "MATI"
+  },
+  {
+    "nama": "The Esports Advocate",
+    "url": "https://theesportsadvocate.com/feed/",
+    "item": 10,
+    "relevan": 2,
+    "contoh": [
+      "GameSquare Filings Show $8.1M Complexity Write-Down Months Before Shutdown",
+      "NAIA, NACE Launch National Esports Cup in First Formal Partnership"
+    ],
+    "adaRingkas": 10
+  }
+]

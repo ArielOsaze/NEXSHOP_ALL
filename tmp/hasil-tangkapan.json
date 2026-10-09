@@ -1,0 +1,112 @@
+[
+  {
+    "nama": "xinet-produk.webp",
+    "url": "https://xinet.id/products",
+    "ket": "Halaman produk Xinet",
+    "kb": 11.9,
+    "penutup": 0
+  },
+  {
+    "nama": "openai-situs.webp",
+    "url": "https://openai.com",
+    "ket": "Situs resmi OpenAI",
+    "kb": 12.3,
+    "penutup": 0
+  },
+  {
+    "nama": "google-gemini.webp",
+    "url": "https://deepmind.google/technologies/gemini/",
+    "ket": "Halaman resmi Google Gemini",
+    "kb": 91.7,
+    "penutup": 100
+  },
+  {
+    "nama": "microsoft-situs.webp",
+    "url": "https://www.microsoft.com/en-us/surface",
+    "ket": "Halaman resmi Microsoft Surface",
+    "kb": 81.5,
+    "penutup": 121
+  },
+  {
+    "nama": "hostinger-situs.webp",
+    "url": "https://www.hostinger.com",
+    "ket": "Situs resmi Hostinger",
+    "kb": 106.1,
+    "penutup": 0
+  },
+  {
+    "nama": "anthropic-situs.webp",
+    "url": "https://www.anthropic.com",
+    "ket": "Situs resmi Anthropic",
+    "kb": 80.8,
+    "penutup": 73
+  },
+  {
+    "nama": "xendit-situs.webp",
+    "url": "https://www.xendit.co",
+    "ket": "Situs resmi Xendit",
+    "kb": 47.3,
+    "penutup": 0
+  },
+  {
+    "nama": "sony-playstation.webp",
+    "url": "https://www.playstation.com",
+    "ket": "Situs resmi PlayStation",
+    "kb": 221.7,
+    "penutup": 92
+  },
+  {
+    "nama": "rockstar-situs.webp",
+    "url": "https://www.rockstargames.com",
+    "ket": "Situs resmi Rockstar Games",
+    "kb": 203.1,
+    "penutup": 200
+  },
+  {
+    "nama": "samsung-situs.webp",
+    "url": "https://www.samsung.com/id/smartphones/",
+    "ket": "Halaman resmi Samsung Galaxy",
+    "kb": 71.6,
+    "penutup": 79
+  },
+  {
+    "nama": "apple-situs.webp",
+    "url": "https://www.apple.com/id/",
+    "ket": "Situs resmi Apple Indonesia",
+    "kb": 57.2,
+    "penutup": 81
+  },
+  {
+    "nama": "vinfast-situs.webp",
+    "url": "https://vinfastauto.co.id",
+    "ket": "Situs resmi VinFast Indonesia",
+    "gagal": "net::ERR_CONNECTION_TIMED_OUT at https://vinfastauto.co.id"
+  },
+  {
+    "nama": "genshin-situs.webp",
+    "url": "https://genshin.hoyoverse.com/id/",
+    "ket": "Situs resmi Genshin Impact",
+    "kb": 33.1,
+    "penutup": 598
+  },
+  {
+    "nama": "mpl-indonesia.webp",
+    "url": "https://mpl.id",
+    "ket": "Situs resmi MPL Indonesia",
+    "gagal": "net::ERR_CONNECTION_TIMED_OUT at https://mpl.id"
+  },
+  {
+    "nama": "moonton-situs.webp",
+    "url": "https://www.moonton.com",
+    "ket": "Situs resmi MOONTON Games",
+    "kb": 158.5,
+    "penutup": 0
+  },
+  {
+    "nama": "komdigi-situs.webp",
+    "url": "https://www.komdigi.go.id",
+    "ket": "Situs resmi Kementerian Komunikasi dan Digital",
+    "kb": 329.4,
+    "penutup": 99
+  }
+]

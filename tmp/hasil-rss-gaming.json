@@ -1,0 +1,258 @@
+[
+  {
+    "nama": "Esports.id",
+    "url": "https://esports.id/rss",
+    "status": "BUKAN RSS"
+  },
+  {
+    "nama": "Esports.id feed",
+    "url": "https://esports.id/feed",
+    "status": "BUKAN RSS"
+  },
+  {
+    "nama": "ONE Esports ID",
+    "url": "https://www.oneesports.id/feed",
+    "status": "MATI",
+    "sebab": 404
+  },
+  {
+    "nama": "Ligagame",
+    "url": "https://ligagame.id/feed",
+    "status": "MATI",
+    "sebab": 404
+  },
+  {
+    "nama": "Gamebrott",
+    "url": "https://gamebrott.com/feed",
+    "status": "HIDUP",
+    "item": 10,
+    "relevan": 0,
+    "judulRelevan": []
+  },
+  {
+    "nama": "Hybrid.co.id",
+    "url": "https://hybrid.co.id/feed",
+    "status": "HIDUP",
+    "item": 10,
+    "relevan": 0,
+    "judulRelevan": []
+  },
+  {
+    "nama": "GamerWK",
+    "url": "https://www.gamerwk.com/feed",
+    "status": "MATI",
+    "sebab": 403
+  },
+  {
+    "nama": "Esportsnesia",
+    "url": "https://esportsnesia.com/feed",
+    "status": "BUKAN RSS"
+  },
+  {
+    "nama": "Revivaltv",
+    "url": "https://revivaltv.id/feed",
+    "status": "HIDUP",
+    "item": 10,
+    "relevan": 7,
+    "judulRelevan": [
+      "Jadwal Week 8 MPL ID S18 &#8211; Dimulai Kamis, 4 Tim Teratas Bentrok di Day 1",
+      "Venue Playoff MPL ID S18 Terungkap! Festival Digelar di Tempat Berbeda",
+      "Timnas Esports Indonesia Sumbang 2 Perak di Asian Games 2026",
+      "Jadwal Asian Games 2026 MLBB &#8211; Timnas Indonesia Kapan Main?",
+      "TLID Lumat Bigetron 2-0! Sang Juara Bertahan Dibuat Tak Berdaya",
+      "Maniac Faviannn Sempat Buka Asa, RRQ Hoshi Ter-Comeback Alter Ego",
+      "Bigetron by Vitality Angkat Trofi FFWS SEA 2026 Fall! Drama 12 Game, Banyak Sejarah Baru T"
+    ]
+  },
+  {
+    "nama": "Dunia Games",
+    "url": "https://duniagames.co.id/rss",
+    "status": "BUKAN RSS"
+  },
+  {
+    "nama": "Kincir",
+    "url": "https://kincir.com/rss",
+    "status": "HIDUP",
+    "item": 10,
+    "relevan": 0,
+    "judulRelevan": []
+  },
+  {
+    "nama": "Nawala Games",
+    "url": "https://nawalagames.com/feed",
+    "status": "MATI",
+    "sebab": "getaddrinfo ENOTFOUND nawalagames.com"
+  },
+  {
+    "nama": "Suara Games",
+    "url": "https://www.suara.com/rss/game",
+    "status": "MATI",
+    "sebab": 404
+  },
+  {
+    "nama": "JPNN Games",
+    "url": "https://www.jpnn.com/index.php?mib=rss&id=59",
+    "status": "BUKAN RSS"
+  },
+  {
+    "nama": "Berita Games",
+    "url": "https://beritagames.com/feed",
+    "status": "MATI",
+    "sebab": 403
+  },
+  {
+    "nama": "Medcom Esports",
+    "url": "https://www.medcom.id/rss/esports",
+    "status": "BUKAN RSS"
+  },
+  {
+    "nama": "Hitekno",
+    "url": "https://www.hitekno.com/rss",
+    "status": "BUKAN RSS"
+  },
+  {
+    "nama": "Mobitekno",
+    "url": "https://mobitekno.com/feed",
+    "status": "HIDUP",
+    "item": 10,
+    "relevan": 0,
+    "judulRelevan": []
+  },
+  {
+    "nama": "Jagat Review",
+    "url": "https://jagatreview.com/feed",
+    "status": "MATI",
+    "sebab": "timeout"
+  },
+  {
+    "nama": "Droidlime",
+    "url": "https://droidlime.com/feed",
+    "status": "HIDUP",
+    "item": 10,
+    "relevan": 0,
+    "judulRelevan": []
+  },
+  {
+    "nama": "Techno.id",
+    "url": "https://www.techno.id/rss",
+    "status": "MATI",
+    "sebab": 525
+  },
+  {
+    "nama": "GosuGamers",
+    "url": "https://www.gosugamers.net/feed",
+    "status": "BUKAN RSS"
+  },
+  {
+    "nama": "Esports Insider",
+    "url": "https://esportsinsider.com/feed",
+    "status": "MATI",
+    "sebab": "timeout"
+  },
+  {
+    "nama": "Dexerto",
+    "url": "https://www.dexerto.com/feed",
+    "status": "HIDUP",
+    "item": 50,
+    "relevan": 4,
+    "judulRelevan": [
+      "Sega is selling a $21,000 Sonic figure containing his “DNA”",
+      "GTA 6 leak shows Jason and Lucia can be played completely naked",
+      "Sega responds to Sonic Discord chaos after “pretty wild” launch",
+      "GTA 6 is giving players more freedom to complete missions their own way"
+    ]
+  },
+  {
+    "nama": "Dot Esports",
+    "url": "https://dotesports.com/feed",
+    "status": "BUKAN RSS"
+  },
+  {
+    "nama": "The Esports Advocate",
+    "url": "https://theesportsadvocate.com/feed",
+    "status": "HIDUP",
+    "item": 10,
+    "relevan": 2,
+    "judulRelevan": [
+      "GameSquare Filings Show $8.1M Complexity Write-Down Months Before Shutdown",
+      "NAIA, NACE Launch National Esports Cup in First Formal Partnership"
+    ]
+  },
+  {
+    "nama": "TalkEsport",
+    "url": "https://www.talkesport.com/feed",
+    "status": "HIDUP",
+    "item": 10,
+    "relevan": 0,
+    "judulRelevan": []
+  },
+  {
+    "nama": "Game Rant",
+    "url": "https://gamerant.com/feed",
+    "status": "HIDUP",
+    "item": 10,
+    "relevan": 1,
+    "judulRelevan": [
+      "Open-World Games Where Going Home Feels Completely Different Later"
+    ]
+  },
+  {
+    "nama": "Eurogamer",
+    "url": "https://www.eurogamer.net/feed",
+    "status": "HIDUP",
+    "item": 100,
+    "relevan": 4,
+    "judulRelevan": [
+      "Sony is reportedly plotting to revive classic PlayStation games, starting with a new Ape E",
+      "\"Keep it family friendly\" - Sega's official Sonic Discord swarmed by 50,000 people in six ",
+      "Gears of War: E-Day is missing iconic features like chainsaw duels and meat shields, but T",
+      "GTA 6 completely \"re-engineered\" Rockstar's weather systems to \"achieve a sense of scale w"
+    ]
+  },
+  {
+    "nama": "PC Gamer",
+    "url": "https://www.pcgamer.com/rss",
+    "status": "HIDUP",
+    "item": 50,
+    "relevan": 6,
+    "judulRelevan": [
+      "How to complete Tracks of the Beast in Arc Raiders",
+      "How to complete To the Skies in Arc Raiders",
+      "A great indie studio is making a sequel to one of my favorite adventures 17 years later, f",
+      "How to complete Boarding the Frigate in Arc Raiders",
+      "How to complete Sizing Things Up in Arc Raiders",
+      "How to complete Clean Hands in Arc Raiders"
+    ]
+  },
+  {
+    "nama": "Rock Paper Shotgun",
+    "url": "https://www.rockpapershotgun.com/feed",
+    "status": "HIDUP",
+    "item": 100,
+    "relevan": 4,
+    "judulRelevan": [
+      "Jagex pull Runescape trailer and apologise for genAI use after complaints about six-finger",
+      "Sonic Team's Takashi Iizuka dismisses the apparent inevitability of remakes, saying \"you’r",
+      "PlatinumGames CEO pauses a discussion on Stellar Blade's Bayonetta costume crossover to ca",
+      "Cyberpunk 2077: Phantom Liberty's Chimera tank boss fight was apparently so complex it too"
+    ]
+  },
+  {
+    "nama": "GameSpot",
+    "url": "https://www.gamespot.com/feeds/game-news",
+    "status": "HIDUP",
+    "item": 15,
+    "relevan": 1,
+    "judulRelevan": [
+      "GTA 6 Merch Revealed, Including T-Shirt With Alligator Wearing Sunglasses And Drinking A C"
+    ]
+  },
+  {
+    "nama": "IGN",
+    "url": "https://feeds.ign.com/ign/all",
+    "status": "HIDUP",
+    "item": 20,
+    "relevan": 0,
+    "judulRelevan": []
+  }
+]
