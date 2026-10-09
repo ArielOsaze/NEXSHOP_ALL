@@ -175,3 +175,40 @@ form .tv-auth-grid,
         font-size: 12px !important;
     }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TATA LETAK DUA PANEL: PANEL INFO + KARTU FORM
+   ═══════════════════════════════════════════════════════════════════════
+
+   Keadaan terukur: .tv-auth-layout wadah 1140px, isi 408px + 587px = 995px
+   -> sisa 145px (13%). Tidak besar, tapi bisa lebih rapi.
+
+   Perbaikan: panel info dan kartu form dibagi 5:7 supaya keduanya
+   mengisi penuh dan tidak menyisakan celah di kanan. Perbandingan 5:7
+   dipilih karena kartu form perlu lebih lebar (ada isian), sedangkan
+   panel info cukup untuk teks.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.tv-auth-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important;
+    gap: 28px !important;
+    width: 100% !important;
+    align-items: start !important;
+}
+
+/* Di bawah 900px: satu kolom supaya tidak sempit */
+@media (max-width: 900px) {
+    .tv-auth-layout {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+}
+
+/* Kartu form mengisi penuh kolomnya */
+.tv-auth-layout > .tv-guest-auth-wrap,
+.tv-auth-layout > .tv-auth-card {
+    width: 100% !important;
+    max-width: none !important;
+}
