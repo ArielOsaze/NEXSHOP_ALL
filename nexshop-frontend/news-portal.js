@@ -111,7 +111,18 @@
        raksasa atau javascript:) tidak pernah masuk ke atribut src. */
     function safeUrl(value) {
         var raw = String(value || "").trim();
-        return /^https?:\/\//i.test(raw) ? raw : "";
+        if (/^https?:\/\//i.test(raw)) return raw;
+        /* PENTING: gambar yang disimpan sebagai jalur lokal (mis. hasil
+           tangkapan layar situs resmi: "/images/moonton.webp") DULU DITOLAK
+           oleh baris ini, sehingga berita yang fotonya jalur lokal selalu
+           tampil dengan kotak kosong / ikon surat kabar -- padahal fotonya
+           ADA. Dilaporkan pemilik toko: "masih banyak foto yg ga tampil
+           dan thumbnail foto berita gada".
+           Sekarang jalur lokal yang aman (diawali "/" tapi bukan "//")
+           diterima, sama seperti yang sudah dilakukan pada gambar sisipan
+           di berita-artikel.html. */
+        if (raw.charAt(0) === "/" && raw.charAt(1) !== "/") return raw;
+        return "";
     }
 
     /* Satu tempat yang menentukan bentuk URL artikel. Dipakai semua kartu,
