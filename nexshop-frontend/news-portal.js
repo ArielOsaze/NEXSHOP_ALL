@@ -211,10 +211,18 @@
 
     function renderSideItem(article) {
         var src = safeUrl(article.image_url);
+        /* PENTING: kalau berita belum punya foto, JANGAN biarkan wadahnya
+           kosong -- dulu baris ini hanya membuat <span> tanpa isi, sehingga
+           di halaman muncul kotak abu-abu kosong yang terlihat seperti
+           gambar rusak (dilaporkan pemilik toko: "thumbnail foto berita
+           gada"). Sekarang dipakai ikon surat kabar sebagai penanda, sama
+           seperti yang sudah dipakai kartu grid di renderCard(). */
+        var media = src
+            ? '<span class="nws-side-item__media"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></span>'
+            : '<span class="nws-side-item__media nws-side-item__media--empty" aria-hidden="true">'
+                + '<i class="fa-regular fa-newspaper"></i></span>';
         return '<a class="nws-side-item" href="' + esc(articlePath(article.slug)) + '">'
-            + (src
-                ? '<span class="nws-side-item__media"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></span>'
-                : '<span class="nws-side-item__media" aria-hidden="true"></span>')
+            + media
             + "<span>"
             + '<span class="nws-side-item__title">' + esc(article.title || "") + "</span>"
             + '<span class="nws-side-item__meta">' + esc(relativeDate(article.published_at) || "Baru") + "</span>"

@@ -83,9 +83,17 @@ const POLA_ICON = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00
     kembar.slice(0, 8).forEach(([n, ids]) => console.log(`        "${n.slice(0, 44)}" -> ${[...new Set(ids)].join(", ")}`));
 
     // ══ 5. FOTO NYAMBUNG (kata berbahaya) ══
-    const BAHAYA = ["jalan perusahaan", "lobi potter", "lobi musée", "museum ne`gandeng", "gandeng tangan",
-        "tanah abang", "tropenmuseum", "mazmur", "caping", "location of santai", "german museum",
-        "pekerjaan trotoar", "pekerjaan drainase", "egyptian textile", "rumah dinas karyawan pabrik gula"];
+    // Daftar ini HARUS hanya memuat foto yang BENAR-BENAR masih ada.
+    // Foto-foto lama (trotoar, tanah abang, tropenmuseum, mazmur, dll)
+    // SUDAH DIHAPUS dari database -- kalau tetap dicantumkan di sini,
+    // pemeriksa melaporkan positif palsu "8 foto melenceng" padahal 0.
+    const BAHAYA = [
+        "flag of a indonesian police", "flag of indonesian national police",
+        "flag of the indonesian national police", "kamal s bawa at azim premji",
+        "veinte de junio railway", "legends of chattisgarh", "asian games doha 2006 fireworks",
+        "peningkatan pariwisata bahari maluku", "wamenparekraf dorong generasi muda",
+        "firefox 145", "opening indonesian wikipedia"
+    ];
     let melenceng = 0;
     const contohMel = [];
     for (const b of arr) {

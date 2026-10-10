@@ -604,6 +604,17 @@
     display: block;
 }
 
+/* Berita yang belum punya foto: jangan biarkan kotak kosong.
+   Dulu wadah ini dibuat tanpa isi, sehingga di halaman muncul kotak
+   abu-abu yang terlihat seperti gambar rusak. Sekarang dipakai ikon
+   surat kabar, sama seperti .article-card__media--empty. */
+.nws-side-item__media--empty {
+    display: grid;
+    place-items: center;
+    color: var(--nws-rule-strong);
+    font-size: 1.25rem;
+}
+
 .nws-side-item__title {
     display: block;
     color: var(--nws-ink);
