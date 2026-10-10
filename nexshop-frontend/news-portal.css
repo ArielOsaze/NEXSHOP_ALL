@@ -591,7 +591,15 @@
 }
 
 .nws-side-item__media {
-    aspect-ratio: 1 / 1;
+    /* PENTING: dulu kotaknya dipaksa 1:1 (kotak). Akibatnya tangkapan
+       layar situs resmi (1440x810, LANDSCAPE) dipotong jadi kotak oleh
+       object-fit: cover, sehingga yang terlihat hanya garis-garis warna
+       -- dilaporkan pemilik toko sebagai "thumbnail rusak/berantakan".
+       Sekarang dipakai rasio 16:9 yang sama dengan sumbernya, jadi
+       gambar tampil utuh tanpa terpotong aneh. */
+    aspect-ratio: 16 / 9;
+    width: 88px;
+    flex: 0 0 auto;
     overflow: hidden;
     border-radius: var(--nws-radius-sm);
     background: var(--nws-band);
