@@ -416,6 +416,52 @@ exports.getPublicArticles = async (req, res) => {
 };
 
 /**
+ * GET /api/news/categories
+ * Daftar kategori yang BENAR-BENAR ada beserta jumlah artikelnya.
+ *
+ * KENAPA ADA
+ *   Menu kategori di portal berita sebelumnya diturunkan hanya dari artikel
+ *   di halaman yang sedang tampil. Akibatnya menu cuma menampilkan 1-2
+ *   kategori (Semua + Esports) padahal portal punya 9 kategori.
+ *   Portal berita sungguhan selalu memperlihatkan semua bagiannya.
+ *
+ * HASIL
+ *   [{ category: \"Esports\", jumlah: 186 }, ...] urut dari terbanyak.
+ */
+exports.getPublicCategories = async (req, res) => {
+    try {
+        const now = new Date().toISOString();
+
+        // Ambil hanya kolom kategori, lalu hitung di server aplikasi.
+        // Tabel berita berukuran ratusan baris sehingga cara ini aman dan
+        // tidak membutuhkan fungsi basis data tambahan.
+        const { data, error } = await supabase
+            .from("news_articles")
+            .select("category")
+            .eq("status", "published")
+            .lte("published_at", now);
+
+        if (error) return dbError(res, error, "Gagal memuat kategori");
+
+        const hitung = {};
+        for (const a of data || []) {
+            const k = String(a.category || "").trim();
+            if (!k) continue;
+            hitung[k] = (hitung[k] || 0) + 1;
+        }
+
+        const daftar = Object.entries(hitung)
+            .map(([category, jumlah]) => ({ category, jumlah }))
+            .sort((a, b) => b.jumlah - a.jumlah);
+
+        return res.json({ success: true, data: daftar });
+    } catch (err) {
+        console.error("getPublicCategories error:", err);
+        return res.status(500).json({ success: false, message: "Server gagal memuat kategori" });
+    }
+};
+
+/**
  * GET /api/news/articles/:slug
  * Detail artikel by slug — hanya published.
  * Increment view_count secara atomic.

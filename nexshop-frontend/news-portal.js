@@ -540,6 +540,43 @@
     }
 
     /* ─────────────────────────────────────────────────────────────────────
+       Daftar kategori
+       ───────────────────────────────────────────────────────────────────── */
+
+    /* Ambil SEMUA kategori yang ada dari server.
+       Sebelumnya menu kategori hanya diturunkan dari artikel di halaman yang
+       sedang tampil, sehingga menu cuma berisi 1-2 kategori padahal portal
+       punya 9. Portal berita sungguhan selalu memperlihatkan semua bagiannya. */
+    function ambilKategori() {
+        return fetch(API_BASE + "/news/categories", { headers: { Accept: "application/json" } })
+            .then(function (r) {
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                return r.json();
+            })
+            .then(function (json) {
+                return ((json && json.data) || [])
+                    .map(function (x) { return x && x.category; })
+                    .filter(Boolean);
+            });
+    }
+
+    /* Cadangan kalau endpoint kategori gagal: turunkan dari artikel yang
+       sedang tampil supaya menu tidak kosong sama sekali. */
+    function isiKategoriDariArtikel(articles) {
+        var seen = [];
+        (articles || []).forEach(function (article) {
+            if (article.category && seen.indexOf(article.category) === -1) {
+                seen.push(article.category);
+            }
+        });
+        if (seen.length) {
+            state.categories = seen;
+            renderCategoryFilter(seen);
+            fillSubscribeCategories(seen);
+        }
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
        Ticker
        ───────────────────────────────────────────────────────────────────── */
 
@@ -808,21 +845,26 @@
                 state.articles = articles;
                 state.totalPages = Number(meta.total_pages) || 1;
 
-                /* Daftar kategori diturunkan dari artikel yang benar-benar
-                   ada, bukan daftar tetap. Kalau redaksi menambah kategori
-                   baru, filternya ikut sendiri. */
+                /* Daftar kategori diambil dari endpoint khusus (/news/categories)
+                   supaya menu menampilkan SEMUA kategori yang ada (9 kategori),
+                   bukan hanya kategori yang kebetulan muncul di halaman ini.
+                   Cara lama (menurunkan dari artikel halaman ini) membuat menu
+                   cuma berisi 1-2 kategori. Kalau endpoint gagal, jatuh ke cara
+                   lama supaya menu tetap terisi. */
                 if (!state.categories.length) {
-                    var seen = [];
-                    articles.forEach(function (article) {
-                        if (article.category && seen.indexOf(article.category) === -1) {
-                            seen.push(article.category);
-                        }
-                    });
-                    if (seen.length) {
-                        state.categories = seen;
-                        renderCategoryFilter(seen);
-                        fillSubscribeCategories(seen);
-                    }
+                    ambilKategori()
+                        .then(function (daftar) {
+                            if (daftar && daftar.length) {
+                                state.categories = daftar;
+                                renderCategoryFilter(daftar);
+                                fillSubscribeCategories(daftar);
+                            } else {
+                                isiKategoriDariArtikel(articles);
+                            }
+                        })
+                        .catch(function () {
+                            isiKategoriDariArtikel(articles);
+                        });
                 }
 
                 renderTicker(articles);

@@ -24,6 +24,11 @@ const adminMiddleware = require("../middleware/adminMiddleware");
 router.get("/articles",      articleController.getPublicArticles);
 router.get("/articles/:slug", articleController.getPublicArticleBySlug);
 
+// Daftar kategori yang benar-benar ada (dipakai menu kategori portal).
+// Diletakkan setelah /articles/:slug dan bukan di bawah /articles supaya
+// tidak pernah tertukar dengan slug artikel.
+router.get("/categories",    articleController.getPublicCategories);
+
 // ── Indeks pasar NYATA ──────────────────────────────────────────────────────
 //
 // Dipakai strip indeks di portal berita. Angkanya diambil langsung dari
