@@ -252,7 +252,18 @@ function jadiParagraf(teks) {
 function slugDari(judul) {
     return judul.toLowerCase()
         .replace(/[^a-z0-9\s-]/g, "")
-        .trim().replace(/\s+/g, "-").slice(0, 80)
+        .trim().replace(/\s+/g, "-")
+        // PENTING: gabungkan strip berulang jadi SATU dan buang strip di ujung.
+        //
+        // Judul clickbait memakai pola " - " (spasi-strip-spasi), mis.
+        // "Coach Ady ... - Wajib Tahu". Tanpa dua baris di bawah, " - "
+        // berubah jadi "---" (tiga strip). Tapi API mencari dengan
+        // sanitizeSlug() yang MENGGABUNG strip berulang jadi satu, jadi
+        // slug "---" TIDAK PERNAH ketemu -> halaman menampilkan
+        // "Artikel Tidak Ditemukan" (69 berita kena).
+        .replace(/-+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 80)
         .replace(/-+$/, "");
 }
 
