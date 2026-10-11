@@ -49,14 +49,15 @@
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261012-notif-berita">
+    <link rel="alternate" type="application/rss+xml" title="NexShop News — Berita Terbaru" href="/berita/rss.xml">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261012-iklan-berita">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-    <script src="/theme-init.js?v=20261012-notif-berita"></script>
-    <script defer src="/clean-url.js?v=20261012-notif-berita"></script>
-    <script defer src="/legal-modal.js?v=20261012-notif-berita"></script>
-    <script defer src="/cookie-consent.js?v=20261012-notif-berita"></script>
-    <link rel="stylesheet" href="/style.css?v=20261012-notif-berita">
-    <link rel="stylesheet" href="/news-portal.css?v=20261012-notif-berita">
+    <script src="/theme-init.js?v=20261012-iklan-berita"></script>
+    <script defer src="/clean-url.js?v=20261012-iklan-berita"></script>
+    <script defer src="/legal-modal.js?v=20261012-iklan-berita"></script>
+    <script defer src="/cookie-consent.js?v=20261012-iklan-berita"></script>
+    <link rel="stylesheet" href="/style.css?v=20261012-iklan-berita">
+    <link rel="stylesheet" href="/news-portal.css?v=20261012-iklan-berita">
 </head>
 
 <body class="news-page">
@@ -160,6 +161,13 @@
             </div>
         </section>
 
+        <!-- ══════════════════════════════════════════════════════════════════════
+             SLOT IKLAN: HEADER (banner lebar)
+             Diisi dari /api/news/ads?slot=header. Kalau belum ada pemasang,
+             menampilkan ajakan "Pasang iklan di sini" ke halaman /pasang-iklan.
+             ══════════════════════════════════════════════════════════════════════ -->
+        <section class="nws-shell nws-ad nws-ad--header" id="nwsAdHeader" aria-label="Iklan" hidden></section>
+
         <!-- ══════════════════════════════════════════════════════════════════
              PAKET UTAMA — satu berita besar di kiri, empat berita pendamping
              di kanan. Diisi dari API.
@@ -184,6 +192,8 @@
             <aside class="nws-spotlight__rail" aria-label="Terpopuler">
                 <h2 class="nws-side__head">Terpopuler</h2>
                 <ul class="nws-popular" id="nwsPopular"></ul>
+                <!-- SLOT IKLAN: SIDEBAR (kotak) -->
+                <div class="nws-ad nws-ad--sidebar" id="nwsAdSidebar" aria-label="Iklan" hidden></div>
             </aside>
         </section>
 
@@ -209,10 +219,13 @@
             <div id="nwsWebinar"></div>
         </section>
 
-        <!-- ══════════════════════════════════════════════════════════════════
+        <!-- ══════════════════════════════════════════════════════════════════════
              LANGGANAN — form contoh, belum tersambung ke sistem langganan
-             ══════════════════════════════════════════════════════════════════ -->
+             ══════════════════════════════════════════════════════════════════════ -->
         <section id="nwsSubscribe" aria-label="Langganan ringkasan berita" hidden></section>
+
+        <!-- SLOT IKLAN: FOOTER (banner lebar) -->
+        <section class="nws-shell nws-ad nws-ad--footer" id="nwsAdFooter" aria-label="Iklan" hidden></section>
 
     </main>
 
@@ -233,6 +246,7 @@
                     <ul class="nx-footer__link-list" data-csp-style="s4555334f959080">
                         <li><a href="/" class="nx-footer__link">Beranda</a></li>
                         <li><a href="/berita" class="nx-footer__link">Berita</a></li>
+                        <li><a href="/pasang-iklan" class="nx-footer__link">Pasang Iklan</a></li>
                     </ul>
                 </div>
 
@@ -270,10 +284,10 @@
         </div>
     </footer>
 
-    <link rel="stylesheet" href="/inline-styles.css?v=20261012-notif-berita">
-    <script defer src="/csp-legacy-handlers.js?v=20261012-notif-berita"></script>
-    <script defer src="/news-sample-data.js?v=20261012-notif-berita"></script>
-    <script defer src="/news-portal.js?v=20261012-notif-berita"></script>
+    <link rel="stylesheet" href="/inline-styles.css?v=20261012-iklan-berita">
+    <script defer src="/csp-legacy-handlers.js?v=20261012-iklan-berita"></script>
+    <script defer src="/news-sample-data.js?v=20261012-iklan-berita"></script>
+    <script defer src="/news-portal.js?v=20261012-iklan-berita"></script>
 </body>
 
 </html>

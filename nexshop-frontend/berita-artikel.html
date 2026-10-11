@@ -29,14 +29,14 @@
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/fonts/google-fonts.css?v=20261012-notif-berita">
+<link rel="stylesheet" href="/fonts/google-fonts.css?v=20261012-iklan-berita">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-<script src="/theme-init.js?v=20261012-notif-berita"></script>
-<script defer src="/clean-url.js?v=20261012-notif-berita"></script>
-<script defer src="/legal-modal.js?v=20261012-notif-berita"></script>
-    <script defer src="/cookie-consent.js?v=20261012-notif-berita"></script>
-    <link rel="stylesheet" href="/style.css?v=20261012-notif-berita">
-    <link rel="stylesheet" href="/news-instagram-card.css?v=20261012-notif-berita">
+<script src="/theme-init.js?v=20261012-iklan-berita"></script>
+<script defer src="/clean-url.js?v=20261012-iklan-berita"></script>
+<script defer src="/legal-modal.js?v=20261012-iklan-berita"></script>
+    <script defer src="/cookie-consent.js?v=20261012-iklan-berita"></script>
+    <link rel="stylesheet" href="/style.css?v=20261012-iklan-berita">
+    <link rel="stylesheet" href="/news-instagram-card.css?v=20261012-iklan-berita">
 <style>
 /* =============================
    NexShop News — berita-artikel.html
@@ -541,6 +541,46 @@
     .article-nav__link--next { text-align: left; }
 }
 
+/* 6. Slot iklan di dalam artikel
+   ARAHAN PEMILIK TOKO (verbatim):
+     "tambahkan siapa tau ada pihak yg mau isi iklan"
+   Halaman artikel tidak memuat news-portal.css, jadi gaya slot iklan
+   didefinisikan sendiri di sini memakai token warna halaman ini. */
+.nws-ad { margin: 1.75rem 0; }
+.nws-ad__label {
+    display: block; margin-bottom: 0.4rem;
+    color: var(--text-dim);
+    font-size: 0.62rem; font-weight: 800;
+    letter-spacing: 0.14em; text-transform: uppercase;
+}
+.nws-ad__link {
+    display: block; overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-panel);
+    text-decoration: none;
+}
+.nws-ad__link:hover { border-color: rgba(0,194,232,.45); }
+.nws-ad__img { display: block; width: 100%; height: auto; }
+.nws-ad__teks {
+    display: block; padding: 1rem 1.25rem;
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem; font-weight: 700; line-height: 1.4;
+}
+.nws-ad__by { display: block; margin-top: 0.35rem; color: var(--text-dim); font-size: 0.68rem; }
+.nws-ad__rumah {
+    display: flex; flex-direction: column; gap: 0.2rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed rgba(0,194,232,.4);
+    border-radius: var(--radius-sm);
+    background: var(--bg-panel);
+    text-decoration: none;
+}
+.nws-ad__rumah:hover { border-color: var(--cyan); }
+.nws-ad__rumah-judul { color: var(--cyan); font-family: 'Sora', sans-serif; font-size: 0.94rem; font-weight: 800; }
+.nws-ad__rumah-teks { color: var(--text-muted); font-size: 0.81rem; line-height: 1.5; }
+
 /* Responsive */
 @media (max-width: 600px) {
     .related-grid { grid-template-columns: 1fr 1fr; }
@@ -549,8 +589,8 @@
     .related-grid { grid-template-columns: 1fr; }
 }
 </style>
-<link rel="stylesheet" href="/inline-styles.css?v=20261012-notif-berita">
-<script defer src="/csp-legacy-handlers.js?v=20261012-notif-berita"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261012-iklan-berita">
+<script defer src="/csp-legacy-handlers.js?v=20261012-iklan-berita"></script>
 </head>
 <body>
 
@@ -894,13 +934,19 @@ function renderArticle(article, related) {
     // ── "Baca Juga" di tengah isi artikel ──────────────────────────────
     // Sisipkan tautan ke berita terkait setelah paragraf ke-3 dan ke-7,
     // seperti portal berita sungguhan. Tujuannya menahan pembaca di situs.
+    // Di paragraf ke-5 disisipkan slot IKLAN (diisi dari /api/news/ads).
     let isiArtikel = article.content || "<p><em>Konten artikel belum tersedia.</em></p>";
     if (related && related.length) {
         const daftarBacaJuga = related.slice(0, 2);
         let hitungParagraf = 0;
         isiArtikel = isiArtikel.replace(/<\/p>/gi, (tutup) => {
             hitungParagraf++;
-            // Sisipkan setelah paragraf ke-3 dan ke-7 (kalau artikelnya panjang)
+            // Slot iklan di tengah artikel (slot "dalam-artikel")
+            if (hitungParagraf === 5) {
+                return `${tutup}
+                <div class="nws-ad nws-ad--dalam-artikel" id="nwsAdDalamArtikel" aria-label="Iklan" hidden></div>`;
+            }
+            // Sisipkan "Baca Juga" setelah paragraf ke-3 dan ke-7
             const posisiSisip = hitungParagraf === 3 ? 0 : (hitungParagraf === 7 ? 1 : -1);
             if (posisiSisip >= 0 && daftarBacaJuga[posisiSisip]) {
                 const r = daftarBacaJuga[posisiSisip];
@@ -1136,6 +1182,39 @@ async function loadTerpopuler(slugSekarang) {
     }
 }
 
+// ── Slot iklan di dalam artikel ────────────────────────────────────
+// ARAHAN PEMILIK TOKO (verbatim):
+//   "tambahkan siapa tau ada pihak yg mau isi iklan"
+// Wadahnya disisipkan renderArticle() setelah paragraf ke-5. Kalau belum
+// ada pemasang, tampil ajakan ke /pasang-iklan supaya ruang tetap berguna.
+function muatIklanDalamArtikel() {
+    const wadah = document.getElementById("nwsAdDalamArtikel");
+    if (!wadah) return;
+
+    const ajakan = '<span class="nws-ad__label">Iklan</span>'
+        + '<a class="nws-ad__rumah" href="/pasang-iklan">'
+        + '<span class="nws-ad__rumah-judul">Pasang iklan di sini</span>'
+        + '<span class="nws-ad__rumah-teks">Dibaca pembaca yang sedang menyimak artikel.</span>'
+        + "</a>";
+
+    fetch(`${API_BASE}/news/ads?slot=dalam-artikel`, { headers: { Accept: "application/json" } })
+        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then((j) => {
+            const daftar = (j && j.data) || [];
+            wadah.hidden = false;
+            if (!daftar.length) { wadah.innerHTML = ajakan; return; }
+            wadah.innerHTML = daftar.map((x) => {
+                const isi = x.gambar_url
+                    ? `<img class="nws-ad__img" src="${safeText(x.gambar_url, 500)}" alt="${safeText(x.judul || x.pemasang || "Iklan", 120)}" loading="lazy">`
+                    : `<span class="nws-ad__teks">${safeText(x.judul || x.teks || x.pemasang || "Iklan", 160)}</span>`;
+                return '<span class="nws-ad__label">Iklan</span>'
+                    + `<a class="nws-ad__link" href="${safeText(x.link, 300)}" target="_blank" rel="noopener nofollow sponsored">${isi}</a>`
+                    + (x.pemasang ? `<span class="nws-ad__by">${safeText(x.pemasang, 80)}</span>` : "");
+            }).join("");
+        })
+        .catch(() => { wadah.hidden = false; wadah.innerHTML = ajakan; });
+}
+
 // ── Bilah kemajuan baca ────────────────────────────────────────────
 // Menghitung seberapa jauh pembaca sudah menuruni halaman, lalu mengisi
 // bilah di paling atas. Dipasang sekali; aman dipanggil berulang.
@@ -1181,6 +1260,7 @@ async function loadArticle() {
         updateSeo(article);
         renderArticle(article, related);
         pasangProgresBaca();
+        muatIklanDalamArtikel();
 
     } catch (err) {
         console.error("NexShop News article fetch error:", err);
@@ -1195,6 +1275,6 @@ if (!SLUG || !/^[a-z0-9][a-z0-9\-]*[a-z0-9]$/.test(SLUG)) {
     loadArticle();
 }
 </script>
-<script src="/news-instagram-card.js?v=20261012-notif-berita"></script>
+<script src="/news-instagram-card.js?v=20261012-iklan-berita"></script>
 </body>
 </html>

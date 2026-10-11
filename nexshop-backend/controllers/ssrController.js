@@ -165,3 +165,68 @@ exports.renderArticle = async (req, res) => {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.send(html);
 };
+
+/**
+ * GET /berita/rss.xml
+ * Umpan RSS 2.0 portal berita.
+ *
+ * KENAPA ADA
+ *   Portal berita sungguhan selalu punya RSS — pembaca bisa mengikuti berita
+ *   lewat pembaca umpan (Feedly dsb.), dan layanan agregator bisa menarik
+ *   artikel NexShop. Ini juga salah satu hal yang dicek calon pemasang iklan
+ *   untuk menilai sebuah portal berita serius atau bukan.
+ *
+ * Isinya artikel terbit terbaru (maks 50), dengan judul, tautan, ringkasan,
+ * waktu terbit, dan kategori. Semua data diambil dari basis data.
+ */
+exports.renderRss = async (req, res) => {
+    try {
+        const sekarang = new Date().toISOString();
+        const { data } = await supabase
+            .from("news_articles")
+            .select("title, slug, excerpt, category, published_at, updated_at, image_url")
+            .eq("status", "published")
+            .lte("published_at", sekarang)
+            .order("published_at", { ascending: false })
+            .limit(50);
+
+        const situs = "https://nexshop.cloud";
+        const barang = (data || []).map((a) => {
+            const tautan = `${situs}/berita/${encodeURIComponent(a.slug)}`;
+            const ringkas = removeGeminiCitations(a.excerpt || "");
+            return [
+                "    <item>",
+                `      <title>${escapeHtml(removeGeminiCitations(a.title || ""))}</title>`,
+                `      <link>${tautan}</link>`,
+                `      <guid isPermaLink="true">${tautan}</guid>`,
+                a.published_at ? `      <pubDate>${new Date(a.published_at).toUTCString()}</pubDate>` : "",
+                a.category ? `      <category>${escapeHtml(a.category)}</category>` : "",
+                a.image_url ? `      <enclosure url="${escapeHtml(a.image_url)}" type="image/jpeg" />` : "",
+                `      <description>${escapeHtml(ringkas)}</description>`,
+                "    </item>"
+            ].filter(Boolean).join("\n");
+        }).join("\n");
+
+        const xml = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+            "  <channel>",
+            "    <title>NexShop News</title>",
+            `    <link>${situs}/berita</link>`,
+            "    <description>Berita gaming, esports, dan teknologi Indonesia — liputan original NexShop Editorial.</description>",
+            "    <language>id-ID</language>",
+            `    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`,
+            `    <atom:link href="${situs}/berita/rss.xml" rel="self" type="application/rss+xml" />`,
+            barang,
+            "  </channel>",
+            "</rss>"
+        ].filter(Boolean).join("\n");
+
+        res.setHeader("Content-Type", "application/rss+xml; charset=utf-8");
+        res.setHeader("Cache-Control", "public, max-age=600");
+        res.send(xml);
+    } catch (err) {
+        console.error("renderRss error:", err && err.message);
+        res.status(500).type("text/plain").send("Gagal memuat umpan RSS.");
+    }
+};

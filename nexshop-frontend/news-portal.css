@@ -1730,3 +1730,390 @@
         transition: none;
     }
 }
+
+/* ==========================================================================
+   SLOT IKLAN
+   ==========================================================================
+   ARAHAN PEMILIK TOKO (verbatim):
+     "bagusin lagi tambahkan fitur fitur berita lagi biar proper trs
+      tambahkan siapa tau ada pihak yg mau isi iklan"
+
+   Tiga slot di halaman portal:
+     .nws-ad--header  -- banner lebar di bawah strip indeks pasar
+     .nws-ad--sidebar -- kotak di rel Terpopuler
+     .nws-ad--footer  -- banner lebar sebelum footer
+
+   Setiap iklan diberi label kecil "Iklan" di atasnya — itu praktik baku
+   portal berita dan menjaga kepercayaan pembaca. Kalau belum ada pemasang,
+   slot menampilkan ajakan "Pasang iklan di sini" ke halaman /pasang-iklan.
+   ========================================================================== */
+
+.nws-ad {
+    margin: var(--nws-space-lg) 0;
+}
+
+.nws-ad__label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--nws-muted);
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.nws-ad__link {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--nws-rule);
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-paper);
+    text-decoration: none;
+    transition: border-color var(--nws-dur-short) var(--nws-ease-out);
+}
+
+.nws-ad__link:hover {
+    border-color: var(--nws-rule-strong);
+}
+
+.nws-ad__img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.nws-ad__teks {
+    display: block;
+    padding: var(--nws-space-md) var(--nws-space-lg);
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.nws-ad__by {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--nws-muted);
+    font-size: 0.6875rem;
+}
+
+/* Ajakan ketika slot belum diisi pemasang */
+.nws-ad__rumah {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: var(--nws-space-md) var(--nws-space-lg);
+    border: 1px dashed var(--nws-rule-strong);
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-band);
+    text-decoration: none;
+}
+
+.nws-ad__rumah:hover {
+    border-color: var(--cyan);
+}
+
+.nws-ad__rumah-judul {
+    color: var(--cyan);
+    font-family: var(--nws-font-display);
+    font-size: 0.9375rem;
+    font-weight: 800;
+}
+
+.nws-ad__rumah-teks {
+    color: var(--nws-ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+/* Sidebar: kotak sempit, gambar dibatasi tingginya supaya tidak mendominasi */
+.nws-ad--sidebar {
+    margin-top: var(--nws-space-lg);
+}
+
+.nws-ad--sidebar .nws-ad__img {
+    max-height: 22rem;
+    object-fit: cover;
+}
+
+@media (min-width: 900px) {
+    .nws-ad--header .nws-ad__img {
+        max-height: 11rem;
+        object-fit: cover;
+    }
+}
+
+/* ==========================================================================
+   HALAMAN PASANG IKLAN (/pasang-iklan)
+   ==========================================================================
+   ARAHAN PEMILIK TOKO (verbatim):
+     "bagusin lagi tambahkan fitur fitur berita lagi biar proper trs
+      tambahkan siapa tau ada pihak yg mau isi iklan"
+
+   Halaman ini adalah "media kit": calon pemasang melihat angka nyata
+   (jumlah artikel, total dibaca, pelanggan notifikasi), pilihan slot,
+   lalu mengirim permintaan. Semua gaya di sini memakai token yang sama
+   dengan portal berita supaya terasa satu kesatuan.
+   ========================================================================== */
+
+.nws-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--nws-rule);
+    border-radius: 999px;
+    color: var(--nws-ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nws-back:hover {
+    border-color: var(--nws-rule-strong);
+    color: var(--nws-ink);
+}
+
+.ikl-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nws-space-xl);
+    padding-block: var(--nws-space-xl);
+    align-items: center;
+}
+
+@media (min-width: 960px) {
+    .ikl-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    }
+}
+
+.ikl-hero__judul {
+    margin: var(--nws-space-sm) 0 0;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.ikl-hero__isi {
+    margin: var(--nws-space-md) 0 0;
+    max-width: 56ch;
+    color: var(--nws-ink-soft);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.ikl-hero__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nws-space-sm);
+    margin-top: var(--nws-space-lg);
+}
+
+.ikl-hero__aksi .nws-push__btn {
+    width: auto;
+    padding-inline: 1.35rem;
+    text-decoration: none;
+}
+
+.ikl-stat {
+    display: grid;
+    gap: var(--nws-space-sm);
+    padding: var(--nws-space-lg);
+    border: 1px solid var(--nws-rule);
+    border-radius: var(--nws-radius);
+    background: var(--nws-band);
+}
+
+.ikl-stat__kotak {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--nws-space-sm);
+    padding-bottom: var(--nws-space-sm);
+    border-bottom: 1px solid var(--nws-rule);
+}
+
+.ikl-stat__kotak:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.ikl-stat__angka {
+    color: var(--cyan);
+    font-family: var(--nws-font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.ikl-stat__label {
+    color: var(--nws-ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.ikl-bagian {
+    padding-block: var(--nws-space-xl);
+    border-top: 1px solid var(--nws-rule);
+}
+
+.ikl-slot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nws-space-md);
+}
+
+@media (min-width: 700px) {
+    .ikl-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+    .ikl-slot { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.ikl-slot__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: var(--nws-space-lg);
+    border: 1px solid var(--nws-rule);
+    border-radius: var(--nws-radius);
+    background: var(--nws-paper);
+    box-shadow: var(--nws-shadow-card);
+}
+
+.ikl-slot__nama {
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.ikl-slot__ket {
+    margin: 0;
+    flex: 1;
+    color: var(--nws-ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.ikl-slot__ukuran {
+    color: var(--nws-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.ikl-catatan {
+    margin: var(--nws-space-lg) 0 0;
+    max-width: 80ch;
+    color: var(--nws-muted);
+    font-size: 0.8125rem;
+    line-height: 1.65;
+}
+
+.ikl-alasan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nws-space-md);
+}
+
+@media (min-width: 760px) {
+    .ikl-alasan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.ikl-alasan__butir {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: var(--nws-space-lg);
+    border: 1px solid var(--nws-rule);
+    border-radius: var(--nws-radius);
+    background: var(--nws-paper);
+}
+
+.ikl-alasan__butir i {
+    color: var(--cyan);
+    font-size: 1.1rem;
+    margin-top: 0.15rem;
+}
+
+.ikl-alasan__butir strong {
+    display: block;
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 0.9375rem;
+    margin-bottom: 0.3rem;
+}
+
+.ikl-alasan__butir p {
+    margin: 0;
+    color: var(--nws-ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.ikl-formulir {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nws-space-xl);
+    align-items: start;
+}
+
+@media (min-width: 960px) {
+    .ikl-formulir { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); }
+}
+
+.ikl-formulir__ajak {
+    margin: 0 0 var(--nws-space-md);
+    max-width: 52ch;
+    color: var(--nws-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+}
+
+.ikl-formulir__daftar {
+    list-style: none;
+    margin: 0 0 var(--nws-space-md);
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.ikl-formulir__daftar li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--nws-ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.ikl-formulir__daftar i {
+    color: var(--nws-up, #15803D);
+    margin-top: 0.2rem;
+}
+
+.ikl-formulir__kontak {
+    margin: 0;
+    color: var(--nws-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.ikl-formulir .nws-form__label textarea {
+    min-height: 6rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--nws-rule-strong);
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-paper);
+    color: var(--nws-ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    resize: vertical;
+}

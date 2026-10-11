@@ -622,6 +622,75 @@
             .catch(function () {});
     }
 
+    /* ─────────────────────────────────────────────────────────────────────
+       Slot iklan
+
+       ARAHAN PEMILIK TOKO (verbatim):
+         "tambahkan siapa tau ada pihak yg mau isi iklan"
+
+       Tiga slot: header (banner lebar), sidebar (kotak di rel Terpopuler),
+       footer (banner lebar). Isinya diambil dari /api/news/ads?slot=...
+       Setiap iklan diberi label kecil "Iklan" — praktik baku portal berita.
+       Kalau belum ada pemasang, slot menampilkan ajakan ke /pasang-iklan
+       supaya pihak yang tertarik bisa langsung menawarkan diri.
+       ───────────────────────────────────────────────────────────────────── */
+
+    var SLOT_IKLAN = [
+        { slot: "header", id: "nwsAdHeader" },
+        { slot: "sidebar", id: "nwsAdSidebar" },
+        { slot: "footer", id: "nwsAdFooter" }
+    ];
+
+    function ajakanIklan(slot) {
+        var pesan = slot === "sidebar"
+            ? "Jangkau ribuan pembaca NexShop News setiap hari."
+            : "Tampilkan usaha kamu di portal berita NexShop News.";
+        return '<a class="nws-ad__rumah" href="/pasang-iklan">'
+            + '<span class="nws-ad__rumah-judul">Pasang iklan di sini</span>'
+            + '<span class="nws-ad__rumah-teks">' + esc(pesan) + "</span>"
+            + "</a>";
+    }
+
+    function renderSlotIklan(cfg) {
+        var wadah = document.getElementById(cfg.id);
+        if (!wadah) return;
+
+        fetch(API_BASE + "/news/ads?slot=" + encodeURIComponent(cfg.slot), { headers: { Accept: "application/json" } })
+            .then(function (r) {
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                return r.json();
+            })
+            .then(function (j) {
+                var daftar = (j && j.data) || [];
+                wadah.hidden = false;
+                if (!daftar.length) {
+                    wadah.innerHTML = '<span class="nws-ad__label">Iklan</span>' + ajakanIklan(cfg.slot);
+                    return;
+                }
+                wadah.innerHTML = daftar.map(function (x) {
+                    var isi = x.gambar_url
+                        ? '<img class="nws-ad__img" src="' + esc(x.gambar_url) + '" alt="'
+                          + esc(x.judul || x.pemasang || "Iklan") + '" loading="lazy">'
+                        : '<span class="nws-ad__teks">' + esc(x.judul || x.teks || x.pemasang || "Iklan") + "</span>";
+                    return '<span class="nws-ad__label">Iklan</span>'
+                        + '<a class="nws-ad__link" href="' + esc(x.link) + '" target="_blank" rel="noopener nofollow sponsored">'
+                        + isi
+                        + "</a>"
+                        + (x.pemasang ? '<span class="nws-ad__by">' + esc(x.pemasang) + "</span>" : "");
+                }).join("");
+            })
+            .catch(function () {
+                // Gagal memuat iklan tidak boleh menyisakan slot kosong —
+                // tampilkan ajakan supaya ruang tetap berguna.
+                wadah.hidden = false;
+                wadah.innerHTML = '<span class="nws-ad__label">Iklan</span>' + ajakanIklan(cfg.slot);
+            });
+    }
+
+    function renderIklan() {
+        SLOT_IKLAN.forEach(renderSlotIklan);
+    }
+
     function renderSubscribe() {
         var cfg = SAMPLE.subscribe;
         if (!els.subscribe) return;
@@ -1164,6 +1233,7 @@
     renderReport();
     renderOpinion();
     renderWebinar();
+    renderIklan();
     renderSubscribe();
 
     /* Tanggal hari ini di bar atas. Ditulis dari perangkat pembaca, jadi

@@ -288,6 +288,9 @@ app.get("/", (req, res) => {
     res.send("Backend NexShop Berjalan");
 });
 
+// Umpan RSS portal berita — HARUS sebelum /berita/:slug supaya "rss.xml"
+// tidak ditafsirkan sebagai slug artikel.
+app.get("/berita/rss.xml", ssrController.renderRss);
 app.get("/berita/:slug", ssrController.renderArticle);
 
 // =========================

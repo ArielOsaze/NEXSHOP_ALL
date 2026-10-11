@@ -4,6 +4,7 @@ const articleController = require("../controllers/newsArticleController");
 const marketDataController = require("../controllers/marketDataController");
 const subscriberController = require("../controllers/newsSubscriberController");
 const pushController = require("../controllers/newsPushController");
+const adsController = require("../controllers/newsAdsController");
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
 
@@ -46,6 +47,15 @@ router.get("/push-config",       pushController.config);
 router.post("/push-subscribe",   pushController.subscribe);
 router.post("/push-unsubscribe", pushController.unsubscribe);
 
+// ── Iklan portal berita ─────────────────────────────────────────────────────
+// ARAHAN PEMILIK TOKO (verbatim):
+//   "bagusin lagi tambahkan fitur fitur berita lagi biar proper trs
+//    tambahkan siapa tau ada pihak yg mau isi iklan"
+router.get("/ads",               adsController.daftar);
+router.get("/ads/klik/:id",      adsController.klik);
+router.post("/pasang-iklan",     adsController.pasangIklan);
+router.get("/media-kit",         adsController.mediaKit);
+
 // ── Indeks pasar NYATA ──────────────────────────────────────────────────────
 //
 // Dipakai strip indeks di portal berita. Angkanya diambil langsung dari
@@ -59,6 +69,15 @@ router.get("/market-indices", marketDataController.getIndeksNyata);
 // ─────────────────────────────────────────────────────────────────────────────
 // Bulk action — HARUS sebelum /:id agar "bulk" tidak ditafsir sebagai ID
 router.patch("/admin/articles/bulk",                    authMiddleware, adminMiddleware, articleController.bulkArticleAction);
+
+// ── Iklan portal berita — Admin ─────────────────────────────────────────────
+// PATCH status permintaan diletakkan SEBELUM /admin/ads/:id supaya
+// "permintaan" tidak ditafsirkan sebagai ID iklan.
+router.patch("/admin/ads/permintaan/:id",               authMiddleware, adminMiddleware, adsController.adminStatusPermintaan);
+router.get("/admin/ads",                                authMiddleware, adminMiddleware, adsController.adminDaftar);
+router.post("/admin/ads",                               authMiddleware, adminMiddleware, adsController.adminTambah);
+router.put("/admin/ads/:id",                            authMiddleware, adminMiddleware, adsController.adminUbah);
+router.delete("/admin/ads/:id",                         authMiddleware, adminMiddleware, adsController.adminHapus);
 
 router.get("/admin/articles",                           authMiddleware, adminMiddleware, articleController.getAllArticles);
 router.post("/admin/articles",                          authMiddleware, adminMiddleware, articleController.createArticle);

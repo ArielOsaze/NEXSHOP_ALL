@@ -6,10 +6,10 @@
 <title>NexShop Admin</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-<link rel="stylesheet" href="../fonts/bootstrap-icons/bootstrap-icons.css?v=20261012-notif-berita">
+<link rel="stylesheet" href="../fonts/bootstrap-icons/bootstrap-icons.css?v=20261012-iklan-berita">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-<link rel="stylesheet" href="/fonts/google-fonts.css?v=20261012-notif-berita">
-<link rel="stylesheet" href="css/style.css?v=20261012-notif-berita">
+<link rel="stylesheet" href="/fonts/google-fonts.css?v=20261012-iklan-berita">
+<link rel="stylesheet" href="css/style.css?v=20261012-iklan-berita">
 <!-- ───────────────────────────────────────────────────────────────────
      SATU LAPIS DESAIN UNTUK DASHBOARD ADMIN.
 
@@ -32,12 +32,12 @@
      Berkas lama sengaja TIDAK dihapus: qa-workspace-live.js memverifikasi
      admin-redesign.css terhadap produksi. Kalau nanti berkas itu dihapus,
      update test tersebut dulu. ─────────────────────────────────────── -->
-<link rel="stylesheet" href="css/admin-cockpit.css?v=20261012-notif-berita">
-<link rel="stylesheet" href="css/admin-fixes.css?v=20261012-notif-berita">
-<script src="../theme-init.js?v=20261012-notif-berita"></script>
-<script defer src="/clean-url.js?v=20261012-notif-berita"></script>
-<link rel="stylesheet" href="/inline-styles.css?v=20261012-notif-berita">
-<script defer src="/csp-legacy-handlers.js?v=20261012-notif-berita"></script>
+<link rel="stylesheet" href="css/admin-cockpit.css?v=20261012-iklan-berita">
+<link rel="stylesheet" href="css/admin-fixes.css?v=20261012-iklan-berita">
+<script src="../theme-init.js?v=20261012-iklan-berita"></script>
+<script defer src="/clean-url.js?v=20261012-iklan-berita"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261012-iklan-berita">
+<script defer src="/csp-legacy-handlers.js?v=20261012-iklan-berita"></script>
 </head>
 <body>
 
@@ -131,6 +131,7 @@
             <button type="button" class="sidebar-section-toggle" data-nav-group="content-automation" aria-expanded="false"><span><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 2.5h8l4 4v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2.5v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 11h6M7 14h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Konten &amp; Otomasi</span><i class="bi bi-chevron-down"></i></button>
             <div class="sidebar-section-items" data-nav-items="content-automation">
                 <div class="nav-item"><a class="nav-link" href="#" data-view="editorial"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M13.5 2.5 17.5 6.5 7 17H3v-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 4.5 15.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>NexShop News</a></div>
+                <div class="nav-item"><a class="nav-link" href="#" data-view="newsads"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 8.5v3l9 3.5V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 7.5c1.4.6 1.4 4.4 0 5M5.5 12l.9 4h2l-.6-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Iklan Berita</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="aimgmt"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="13" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.75" cy="10" r="1.35"/><circle cx="12.25" cy="10" r="1.35"/><path d="M10 2.5v3M8 17.5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>AI Management</a></div>
                 <div class="nav-item"><a class="nav-link" href="#" data-view="musicplayer"><svg class="nx-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 14.5V4.75L16 3v9.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="5.5" cy="15" r="2.25"/><circle cx="14" cy="13.25" r="2.25"/></svg>Music Player</a></div>
             </div>
@@ -1694,6 +1695,174 @@
                         <i class="bi bi-send-check me-1"></i>Simpan & Publish
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Iklan Berita view ===== -->
+<!--
+  ARAHAN PEMILIK TOKO (verbatim):
+    "tambahkan siapa tau ada pihak yg mau isi iklan"
+
+  Panel ini untuk mengisi slot iklan portal berita dan melihat permintaan
+  pemasangan yang masuk dari halaman /pasang-iklan. Semua aksi dipasang
+  lewat addEventListener di js/newsads.js (bukan atribut onclick) supaya
+  aman terhadap CSP.
+-->
+<section id="view-newsads" class="view-section d-none">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2><i class="bi bi-megaphone text-violet me-2"></i>Iklan Berita</h2>
+            <p class="text-muted mb-0">Kelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/pasang-iklan" target="_blank" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Halaman Pasang Iklan</a>
+            <button class="btn btn-success text-nowrap" id="adsTambahBtn"><i class="bi bi-plus-circle me-1"></i>Tambah Iklan</button>
+        </div>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="stats-card h-100">
+                <div class="stats-icon"><i class="bi bi-collection text-primary"></i></div>
+                <div class="stats-value mt-2" id="adsStatTotal">—</div>
+                <div class="stats-label text-muted">Total Iklan</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stats-card h-100">
+                <div class="stats-icon"><i class="bi bi-broadcast text-success"></i></div>
+                <div class="stats-value mt-2" id="adsStatTayang">—</div>
+                <div class="stats-label text-muted">Sedang Tayang</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stats-card h-100">
+                <div class="stats-icon"><i class="bi bi-eye text-info"></i></div>
+                <div class="stats-value mt-2" id="adsStatTayangan">—</div>
+                <div class="stats-label text-muted">Total Tayangan</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stats-card h-100">
+                <div class="stats-icon"><i class="bi bi-cursor text-warning"></i></div>
+                <div class="stats-value mt-2" id="adsStatKlik">—</div>
+                <div class="stats-label text-muted">Total Klik</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daftar iklan -->
+    <div class="card bg-panel border-line mb-4">
+        <div class="card-body">
+            <h5 class="mb-3">Daftar Iklan</h5>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Slot</th>
+                            <th>Pemasang</th>
+                            <th>Periode</th>
+                            <th class="text-end">Tayang</th>
+                            <th class="text-end">Klik</th>
+                            <th>Status</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adsTabelBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permintaan pemasangan -->
+    <div class="card bg-panel border-line">
+        <div class="card-body">
+            <h5 class="mb-3">Permintaan Pemasangan <span class="badge bg-danger" id="adsReqBadge" hidden>0</span></h5>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Nama</th>
+                            <th>Kontak</th>
+                            <th>Usaha</th>
+                            <th>Slot</th>
+                            <th>Pesan</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adsReqBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal tambah / ubah iklan -->
+<div class="modal fade" id="adsModal" tabindex="-1" aria-labelledby="adsModalTitle" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="adsModalTitle">
+                    <i class="bi bi-megaphone me-2 text-violet"></i><span id="adsModalTitleText">Tambah Iklan</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-4">
+                <input type="hidden" id="adsId">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="adsSlot">Slot <span class="text-danger">*</span></label>
+                        <select class="form-select" id="adsSlot">
+                            <option value="header">Banner Atas</option>
+                            <option value="sidebar">Kotak Samping</option>
+                            <option value="dalam-artikel">Sisipan Artikel</option>
+                            <option value="footer">Banner Bawah</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="adsPemasang">Pemasang <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="adsPemasang" maxlength="80" placeholder="Nama usaha pemasang">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="adsJudul">Judul / teks alternatif</label>
+                        <input type="text" class="form-control" id="adsJudul" maxlength="120" placeholder="Teks pengganti bila gambar tidak tampil">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="adsLink">Tautan tujuan <span class="text-danger">*</span></label>
+                        <input type="url" class="form-control" id="adsLink" placeholder="https://...">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="adsGambar">Gambar iklan</label>
+                        <div class="input-group">
+                            <input type="url" class="form-control" id="adsGambar" placeholder="https://... (kosongkan untuk iklan teks saja)">
+                            <input type="file" id="adsGambarFile" accept="image/*" hidden>
+                            <button class="btn btn-outline-light" type="button" id="adsGambarUploadBtn"><i class="bi bi-upload me-1"></i>Unggah</button>
+                        </div>
+                        <div class="form-text text-muted">Boleh dikosongkan — iklan akan tampil sebagai teks berjudul.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="adsMulai">Mulai tayang</label>
+                        <input type="date" class="form-control" id="adsMulai">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="adsSelesai">Selesai (opsional)</label>
+                        <input type="date" class="form-control" id="adsSelesai">
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="adsAktif" checked>
+                            <label class="form-check-label" for="adsAktif">Aktif (ikut tayang sesuai periode)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-success" id="adsSimpanBtn"><i class="bi bi-floppy me-1"></i>Simpan</button>
             </div>
         </div>
     </div>
@@ -4048,11 +4217,12 @@ app.post("/api/callback/tokovoucher", express.raw({ type: "*/*" }), (req, res) =
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25" integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2" crossorigin="anonymous"></script>
-<script src="js/dashboard.js?v=20261012-notif-berita"></script>
-<script src="js/editorial.js?v=20261012-notif-berita"></script>
-<script src="js/catalogSync.js?v=20261012-notif-berita"></script>
-<script src="js/reseller.js?v=20261012-notif-berita"></script>
-<script src="js/webhookRelay.js?v=20261012-notif-berita"></script>
+<script src="js/dashboard.js?v=20261012-iklan-berita"></script>
+<script src="js/editorial.js?v=20261012-iklan-berita"></script>
+<script src="js/newsads.js?v=20261012-iklan-berita"></script>
+<script src="js/catalogSync.js?v=20261012-iklan-berita"></script>
+<script src="js/reseller.js?v=20261012-iklan-berita"></script>
+<script src="js/webhookRelay.js?v=20261012-iklan-berita"></script>
 
 </body>
 </html>
