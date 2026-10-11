@@ -39,14 +39,29 @@
         });
     }
 
-    /* ── Angka nyata + kontak ── */
+    /* ── Angka nyata + kontak ──
+       Aturan tampil: angka yang masih kecil/ngol JANGAN dipamerkan ke calon
+       pemasang — media kit memang menonjolkan kekuatan, bukan kelemahan.
+       Yang tampil tetap angka NYATA (tidak ada angka karangan); kotaknya
+       cukup disembunyikan sampai angkanya layak dilihat. */
+    function tampilkan(id, nilai, minimal) {
+        var kotak = el(id);
+        if (!kotak) return;
+        if (Number(nilai || 0) >= minimal) {
+            kotak.textContent = angka(nilai);
+            kotak.closest(".ikl-stat__kotak").hidden = false;
+        } else {
+            kotak.closest(".ikl-stat__kotak").hidden = true;
+        }
+    }
+
     fetch(API_BASE + "/news/media-kit", { headers: { Accept: "application/json" } })
         .then(function (r) { return r.json(); })
         .then(function (j) {
             var d = (j && j.data) || {};
-            if (el("iklStatArtikel")) el("iklStatArtikel").textContent = angka(d.totalArtikel);
-            if (el("iklStatDibaca")) el("iklStatDibaca").textContent = angka(d.totalDibaca);
-            if (el("iklStatLangganan")) el("iklStatLangganan").textContent = angka(d.pelangganNotifikasi);
+            tampilkan("iklStatArtikel", d.totalArtikel, 1);
+            tampilkan("iklStatDibaca", d.totalDibaca, 100);
+            tampilkan("iklStatLangganan", d.pelangganNotifikasi, 1);
 
             // Tombol WhatsApp memakai nomor publik toko
             var wa = el("iklWaBtn");
@@ -65,7 +80,7 @@
             }
         })
         .catch(function () {
-            /* Biarkan tanda "—" tampil; halaman tetap berguna tanpa angka. */
+            /* Biarkan tampilan bawaan; halaman tetap berguna tanpa angka. */
         });
 
     /* ── Formulir permintaan ── */

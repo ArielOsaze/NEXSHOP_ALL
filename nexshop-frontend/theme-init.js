@@ -40,7 +40,13 @@
         // Nilai aksen tema gelap (#22D3EE) hanya mencapai 1,8:1 di atas kertas
         // putih — teksnya tidak terbaca. Dan pembaca yang berpindah dari daftar
         // berita terang ke artikel gelap akan merasa pindah situs.
-        if (path === "/berita" || path.startsWith("/berita/")) {
+        //
+        // /pasang-iklan ikut aturan yang sama: halaman itu memakai lembar
+        // gaya portal berita (news-portal.css) yang token warnanya disusun
+        // untuk kertas terang. Sebelum ditambahkan di sini, halaman itu
+        // tampil gelap dengan judul gelap di atas latar gelap — nyaris
+        // tidak terbaca.
+        if (path === "/berita" || path.startsWith("/berita/") || path === "/pasang-iklan" || path === "/pasang-iklan.html") {
             apply("light", false);
             return;
         }
