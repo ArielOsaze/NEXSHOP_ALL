@@ -31,3 +31,6 @@ nexshop-backend/.runtime-cache/
 # Profil Chrome untuk uji otomatis -- JANGAN dilacak (ribuan berkas kecil)
 tmp/profil-baru-*/
 tmp/profil-*/
+
+# Berkas kunci rahasia uji -- JANGAN dilacak
+tmp/vapid.json
