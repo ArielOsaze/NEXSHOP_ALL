@@ -81,7 +81,8 @@
         subscribe: document.getElementById("nwsSubscribe"),
         catFilter: document.getElementById("catFilterWrap"),
         searchForm: document.getElementById("nwsSearchForm"),
-        searchInput: document.getElementById("nwsSearchInput")
+        searchInput: document.getElementById("nwsSearchInput"),
+        articlesTitle: document.getElementById("nwsArticlesTitle")
     };
 
     var state = {
@@ -1156,6 +1157,22 @@
                         els.totalCount.textContent = total + " artikel · " + state.category;
                     } else {
                         els.totalCount.textContent = total + " artikel";
+                    }
+                }
+
+                /* Judul bagian ikut berubah mengikuti apa yang sedang dibaca.
+                   Tanpa ini, kotak pencarian terlihat seperti hiasan: pembaca
+                   mencari "RRQ", daftar berubah, tapi judulnya tetap
+                   "Artikel Terbaru" sehingga tidak jelas daftarnya apa. */
+                if (els.articlesTitle) {
+                    if (state.search) {
+                        els.articlesTitle.textContent = 'Hasil Pencarian "' + state.search + '"';
+                    } else if (state.category) {
+                        els.articlesTitle.textContent = "Berita " + state.category;
+                    } else if (state.page > 1) {
+                        els.articlesTitle.textContent = "Artikel Terbaru — Halaman " + state.page;
+                    } else {
+                        els.articlesTitle.textContent = "Artikel Terbaru";
                     }
                 }
             })
