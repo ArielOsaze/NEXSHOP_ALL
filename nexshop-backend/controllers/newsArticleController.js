@@ -362,6 +362,10 @@ exports.getPublicArticles = async (req, res) => {
         const search   = sanitizePostgrestSearch(req.query.search);
         const featured = req.query.featured === "true";
         const pinned   = req.query.pinned   === "true";
+        // "populer" = urutkan menurut jumlah dilihat (dipakai sidebar portal
+        // berita: daftar "Terpopuler"). Selain itu urutan normal: disematkan,
+        // unggulan, lalu terbaru.
+        const populer  = req.query.sort === "populer";
 
         const now = new Date().toISOString();
 
@@ -376,11 +380,18 @@ exports.getPublicArticles = async (req, res) => {
         if (pinned)   query = query.eq("is_pinned", true);
         if (search)   query = query.or(`title.ilike.%${search}%,excerpt.ilike.%${search}%`);
 
-        query = query
-            .order("is_pinned",   { ascending: false })
-            .order("is_featured", { ascending: false })
-            .order("published_at",{ ascending: false })
-            .range(offset, offset + limit - 1);
+        if (populer) {
+            query = query
+                .order("view_count",   { ascending: false })
+                .order("published_at", { ascending: false });
+        } else {
+            query = query
+                .order("is_pinned",   { ascending: false })
+                .order("is_featured", { ascending: false })
+                .order("published_at",{ ascending: false });
+        }
+
+        query = query.range(offset, offset + limit - 1);
 
         const { data, error, count } = await query;
         if (error) return dbError(res, error, "Gagal memuat artikel berita");
@@ -458,9 +469,39 @@ exports.getPublicArticleBySlug = async (req, res) => {
             .order("published_at", { ascending: false })
             .limit(4);
 
+        // Artikel sebelum & sesudah (navigasi bawah artikel).
+        // Dipakai portal berita supaya pembaca bisa lanjut membaca
+        // tanpa kembali ke daftar.
+        const [sebelumRes, sesudahRes] = await Promise.all([
+            supabase
+                .from("news_articles")
+                .select("id, slug, title, category, published_at")
+                .eq("status", "published")
+                .lte("published_at", now)
+                .lt("published_at", article.published_at)
+                .order("published_at", { ascending: false })
+                .limit(1),
+            supabase
+                .from("news_articles")
+                .select("id, slug, title, category, published_at")
+                .eq("status", "published")
+                .lte("published_at", now)
+                .gt("published_at", article.published_at)
+                .order("published_at", { ascending: true })
+                .limit(1)
+        ]);
+
+        const sebelumnya = (sebelumRes.data || [])[0] || null;
+        const sesudahnya = (sesudahRes.data || [])[0] || null;
+
         return res.json({
             success: true,
-            data:    { ...publicArticleShape(article, sources || []), related: related || [] }
+            data:    {
+                ...publicArticleShape(article, sources || []),
+                related: related || [],
+                prev:    sebelumnya,
+                next:    sesudahnya
+            }
         });
     } catch (err) {
         console.error("getPublicArticleBySlug error:", err);
