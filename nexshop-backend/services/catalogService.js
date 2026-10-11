@@ -1,6 +1,6 @@
 const supabase = require("../config/db");
 const tokovoucher = require("../config/tokovoucher");
-const { isForeignProduct } = require("../utils/topupHelpers");
+const { isForeignProduct, hitungMarkupWajar } = require("../utils/topupHelpers");
 const { getProductContract } = require("../utils/productContract");
 const crypto = require("crypto");
 
@@ -228,6 +228,57 @@ exports.syncFullCatalog = async (triggerType = 'manual') => {
                 // For simplicity, we just won't touch the manual fields. We'll do an update.
                 
                 if (existing.source_raw_hash !== normalized.source_raw_hash) {
+                   // ── MARKUP OTOMATIS SAAT HARGA MODAL BERUBAH ──────
+                   //
+                   // ARAHAN PEMILIK TOKO (verbatim):
+                   //   "benerin admin dashboard buat otomatis update harga dan
+                   //    langsung markup harga otomatis dr reseller jd harga
+                   //    reseller langsung terupdate tiap ada perubahan takuttnya
+                   //    klo ga otomatis nnti lupa malah rugi udh naik malah ak
+                   //    ttp harga lama"
+                   //
+                   // MASALAH YANG DIPERBAIKI:
+                   //   Dulu harga_beli SELALU diperbarui saat sync, tapi
+                   //   harga_jual TIDAK PERNAH dihitung ulang. Akibatnya kalau
+                   //   supplier menaikkan harga, harga jual tetap harga lama ->
+                   //   toko menjual DI BAWAH MODAL -> rugi tiap transaksi.
+                   //   Terbukti: 57 produk jual < modal (mis. beli 17.850
+                   //   dijual 16.218 = rugi Rp1.632/transaksi).
+                   //
+                   // PERBAIKAN:
+                   //   Kalau harga modal berubah, harga jual dihitung ulang
+                   //   otomatis dengan aturan markup wajar (MARKUP_TIERS).
+                   //   Harga reseller otomatis ikut karena dihitung dari
+                   //   harga jual - diskon tier (lihat utils/resellerPricing.js).
+                   //
+                   // PENGAMAN:
+                   //   - Produk region luar Indonesia dilewati (aturannya beda).
+                   //   - Harga jual yang di-set MANUAL oleh admin (harga_jual
+                   //     tidak sama dengan hasil markup wajar dari harga_beli
+                   //     LAMA) TIDAK ditimpa -- supaya keputusan admin tidak
+                   //     hilang. Yang ditimpa hanya produk yang harganya
+                   //     memang mengikuti markup otomatis.
+                   const kategori = normalized.kategori || existing.kategori;
+                   const operatorNama = normalized.source_operator_name || existing.source_operator_name;
+
+                   let hargaJualBaru = null;
+                   if (!isForeignProduct(kategori, normalized.kode_produk)) {
+                       const jualLama = Number(existing.harga_jual) || 0;
+                       const beliLama = Number(existing.harga_beli) || 0;
+
+                       // Apakah harga jual lama = hasil markup otomatis dari
+                       // harga beli LAMA? Kalau ya, produk ini "auto_managed"
+                       // harganya -> aman dihitung ulang.
+                       const jualSeharusnyaLama = beliLama > 0
+                           ? hitungMarkupWajar(beliLama, existing.kategori, existing.source_operator_name)
+                           : 0;
+                       const ikutOtomatis = jualLama === 0 || Math.abs(jualLama - jualSeharusnyaLama) <= 1;
+
+                       if (ikutOtomatis) {
+                           hargaJualBaru = hitungMarkupWajar(normalized.harga_beli, kategori, operatorNama);
+                       }
+                   }
+
                    const updatePayload = {
                         source_product_id: normalized.source_product_id,
                         source_category_id: normalized.source_category_id,
@@ -245,6 +296,13 @@ exports.syncFullCatalog = async (triggerType = 'manual') => {
                         harga_beli: normalized.harga_beli, // harga beli always updates
                         source_missing_count: 0
                    };
+
+                   // Harga jual dihitung ulang otomatis (markup wajar) supaya
+                   // harga reseller ikut terupdate & toko tidak pernah rugi.
+                   if (hargaJualBaru !== null) {
+                       updatePayload.harga_jual = hargaJualBaru;
+                       stats.markupUpdated = (stats.markupUpdated || 0) + 1;
+                   }
                    
                    // Only update operator_logo if not manually overridden by admin, and if the existing is null or new logo exists
                    if (!existing.manual_image_override && normalized.operator_logo && !existing.operator_logo) {
