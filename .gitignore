@@ -27,3 +27,7 @@ regtest/*.png
 
 # Cache runtime yang dibuat saat proses berjalan — isinya sementara.
 nexshop-backend/.runtime-cache/
+
+# Profil Chrome untuk uji otomatis -- JANGAN dilacak (ribuan berkas kecil)
+tmp/profil-baru-*/
+tmp/profil-*/
