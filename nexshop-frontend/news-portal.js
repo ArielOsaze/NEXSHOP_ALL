@@ -1216,15 +1216,30 @@
 
     if (els.catFilter) {
         els.catFilter.addEventListener("click", function (event) {
-            var button = event.target.closest("button[data-cat]");
-            if (!button) return;
-            var category = button.getAttribute("data-cat") || "";
-            if (category === state.category) return;
-            state.category = category;
+            var tombol = event.target.closest("button[data-cat]");
+            if (!tombol) return;
+            var kategoriBaru = tombol.getAttribute("data-cat") || "";
+            var adaPencarian = !!state.search;
+
+            /* Klik kategori yang sama saat tidak sedang mencari = tidak ada
+               yang berubah, jadi tidak perlu memuat ulang. */
+            if (!adaPencarian && kategoriBaru === state.category) return;
+
+            state.category = kategoriBaru;
+
+            /* Pilih kategori = pindah daftar. Pencarian sebelumnya ikut
+               dibersihkan supaya pembaca tidak terjebak melihat hasil
+               pencarian lama yang tersaring diam-diam — kalau tidak,
+               judulnya "Berita Esports" tetapi isinya hanya berita yang
+               mengandung kata pencarian lama. */
+            if (adaPencarian) {
+                state.search = "";
+                if (els.searchInput) els.searchInput.value = "";
+            }
 
             var siblings = els.catFilter.querySelectorAll("button[data-cat]");
             for (var i = 0; i < siblings.length; i += 1) {
-                var isActive = (siblings[i].getAttribute("data-cat") || "") === category;
+                var isActive = (siblings[i].getAttribute("data-cat") || "") === kategoriBaru;
                 siblings[i].classList.toggle("active", isActive);
                 siblings[i].setAttribute("aria-pressed", isActive ? "true" : "false");
             }
