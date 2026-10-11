@@ -696,6 +696,17 @@ function articlePath(slug) {
     return `/berita/${encodeURIComponent(slug)}`;
 }
 
+// Potong judul di batas KATA (bukan di tengah kata) untuk remah roti.
+// Dipakai remah roti supaya tidak muncul potongan janggal seperti
+// "...medan perang - Wa..." yang terlihat seperti salah ketik.
+function judulPendek(judul, batas) {
+    const t = String(judul || "").trim();
+    if (t.length <= batas) return t;
+    const potong = t.slice(0, batas);
+    const spasiTerakhir = potong.lastIndexOf(" ");
+    return (spasiTerakhir > batas * 0.5 ? potong.slice(0, spasiTerakhir) : potong) + "…";
+}
+
 function categoryIcon(cat) {
     const m = { "Esports":"fa-trophy","Gaming":"fa-gamepad","Xbox":"fa-xbox","PlayStation":"fa-playstation","PC":"fa-computer","Mobile":"fa-mobile-screen","Teknologi":"fa-microchip","Update Game":"fa-rotate","Industri Game":"fa-building" };
     return m[cat] || "fa-newspaper";
@@ -864,10 +875,14 @@ function renderArticle(article, related) {
         : "";
 
     // Image credit
-    const imgCredit = article.image_credit
+    // Nilai kredit sering sudah dimulai dengan "Foto:" sehingga dulu tampil
+    // "Credit: Foto: One Esports ID" (label dobel). Sekarang awalan itu
+    // dipotong dulu, jadi hasilnya "Foto: One Esports ID — diolah ...".
+    const kreditBersih = String(article.image_credit || "").replace(/^\s*(credit|foto|photo|sumber)\s*[:：]\s*/i, "").trim();
+    const imgCredit = kreditBersih
         ? `<p class="img-credit">
                <i class="fa-regular fa-image" aria-hidden="true"></i>
-               Credit: ${safeText(article.image_credit, 120)}
+               Foto: ${safeText(kreditBersih, 120)}
            </p>`
         : "";
 
@@ -955,7 +970,7 @@ function renderArticle(article, related) {
                         <li><a href="/">Beranda</a></li>
                         <li><a href="/berita">Berita</a></li>
                         <li><a href="/berita?cat=${encodeURIComponent(article.category)}">${safeText(article.category,40)}</a></li>
-                        <li class="current" aria-current="page">${safeText(article.title, 60)}${article.title.length > 60 ? "…" : ""}</li>
+                        <li class="current" aria-current="page">${safeText(judulPendek(article.title, 48), 60)}</li>
                     </ol>
                 </nav>
 
