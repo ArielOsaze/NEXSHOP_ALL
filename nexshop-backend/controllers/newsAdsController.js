@@ -29,6 +29,7 @@
  */
 
 const store = require("../services/newsAdsStore");
+const pushStore = require("../services/newsPushStore");
 const supabase = require("../config/db");
 const { notify } = require("../config/notify");
 
@@ -165,7 +166,7 @@ exports.mediaKit = async (req, res) => {
         const totalDibaca = (artikel || []).reduce((s, a) => s + Number(a.view_count || 0), 0);
 
         // Pelanggan notifikasi: perangkat web push + kontak WhatsApp ber-opt-in
-        const jumlahPush = store.baca().pushSubscriptions.length;
+        const jumlahPush = pushStore.baca().pushSubscriptions.length;
         let jumlahWa = 0;
         try {
             const { count: c } = await supabase
