@@ -2,6 +2,8 @@ const express = require("express");
 const router = express.Router();
 const articleController = require("../controllers/newsArticleController");
 const marketDataController = require("../controllers/marketDataController");
+const subscriberController = require("../controllers/newsSubscriberController");
+const pushController = require("../controllers/newsPushController");
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
 
@@ -28,6 +30,21 @@ router.get("/articles/:slug", articleController.getPublicArticleBySlug);
 // Diletakkan setelah /articles/:slug dan bukan di bawah /articles supaya
 // tidak pernah tertukar dengan slug artikel.
 router.get("/categories",    articleController.getPublicCategories);
+
+// ── Langganan notifikasi berita ─────────────────────────────────────────────
+// ARAHAN PEMILIK TOKO (verbatim):
+//   "sama tambahkan fitur langganan biar jdi kalo ada berita baru nexshop
+//    kirim notif"
+//   "jd notif di hp masuk dr web"
+//
+//   /subscribe       -- formulir langganan (nama + WhatsApp + email opsional)
+//   /push-config     -- kunci publik VAPID untuk peramban
+//   /push-subscribe  -- peramban mendaftarkan notifikasi Web Push
+//   /push-unsubscribe-- pengunjung mematikan notifikasi di perangkatnya
+router.post("/subscribe",        subscriberController.subscribe);
+router.get("/push-config",       pushController.config);
+router.post("/push-subscribe",   pushController.subscribe);
+router.post("/push-unsubscribe", pushController.unsubscribe);
 
 // ── Indeks pasar NYATA ──────────────────────────────────────────────────────
 //

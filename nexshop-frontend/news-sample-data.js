@@ -130,19 +130,26 @@ window.NEXSHOP_NEWS_SAMPLE = {
         ]
     },
 
-    /* ── Langganan (lead magnet) ─────────────────────────────────────────
-       Belum ada endpoint langganan di backend, jadi form ini menampilkan
-       konfirmasi lokal dan TIDAK mengirim data ke mana pun. Ganti
-       `endpoint` begitu API langganan tersedia. */
+    /* ── Langganan notifikasi berita ──────────────────────────────────────
+       ARAHAN PEMILIK TOKO (verbatim):
+         "sama tambahkan fitur langganan biar jdi kalo ada berita baru
+          nexshop kirim notif"
+         "notif berita dr atas gitu langsung dr web apa bisa"
+         "jd notif di hp masuk dr web"
+
+       Aktif. Dua jalan:
+         1. Tombol "Aktifkan notifikasi" (Web Push) — notifikasi sistem
+            muncul di HP pengunjung tiap ada berita baru.
+         2. Formulir WhatsApp (cadangan) — endpoint /api/news/subscribe.
+       Dikirim oleh jobs/newsNotifyPoller.js lewat services/newsNotifyService.js. */
     subscribe: {
-        enabled: false,
-        sample: true,
-        badge: "Ringkasan pagi",
-        title: "Kuasai peta persaingan niaga digital setiap pukul 07.00 WIB",
-        body: "Ringkasan berita pilihan redaksi, dikirim sekali sehari. Tanpa iklan, bisa berhenti kapan saja.",
-        fields: { name: true, email: true, category: true },
-        ctaLabel: "Berlangganan gratis",
+        enabled: true,
+        badge: "Langganan berita",
+        title: "Dapat notifikasi tiap ada berita baru",
+        body: "Pilih cara paling nyaman: notifikasi langsung di HP, atau pesan WhatsApp. Gratis, tanpa iklan, bisa berhenti kapan saja.",
+        pushHint: "Sekali tekan, notifikasi muncul di layar HP kamu setiap ada berita baru — langsung dari web, tanpa aplikasi.",
+        ctaLabel: "Langganan lewat WhatsApp",
         endpoint: null,
-        note: "Form contoh: belum tersambung ke sistem langganan. Isi endpoint di news-sample-data.js untuk mengaktifkan."
+        note: "Notifikasi WhatsApp bisa dihentikan kapan saja dengan membalas STOP. Nomor hanya dipakai untuk berita."
     }
 };

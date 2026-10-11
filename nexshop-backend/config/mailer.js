@@ -292,4 +292,63 @@ async function sendPasswordResetEmail(to, resetLink, fullname) {
     }
 }
 
-module.exports = { sendOtpEmail, sendAdminPinChangeOtpEmail, sendOrderInvoiceEmail, sendTopupInvoiceEmail, sendPasswordResetEmail };
+// Email digest berita — dikirim ke pelanggan yang mendaftar lewat formulir
+// langganan di portal berita. Isinya daftar judul berita baru + tautannya.
+//
+// ARAHAN PEMILIK TOKO (verbatim):
+//   "sama tambahkan fitur langganan biar jdi kalo ada berita baru nexshop
+//    kirim notif"
+function escapeHtmlNilai(v) {
+    return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+async function sendNewsDigestEmail(to, { name, articles, totalBaru }) {
+    const config = await getBrevoConfig();
+    const recipientName = resolveUserDisplayName({ fullname: name, email: to });
+    const daftar = Array.isArray(articles) ? articles : [];
+
+    const baris = daftar.map((a) => `
+        <tr>
+            <td style="padding:14px 0;border-bottom:1px solid #eef2f7;">
+                <div style="font-size:12px;color:#00A3C4;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;">${escapeHtmlNilai(a.category || "Berita")}</div>
+                <a href="${escapeHtmlNilai(a.url)}" style="display:block;margin-top:4px;font-size:16px;font-weight:bold;color:#0f172a;text-decoration:none;line-height:1.45;">${escapeHtmlNilai(a.title)}</a>
+            </td>
+        </tr>`).join("");
+
+    const sisa = Number(totalBaru || 0) - daftar.length;
+    const barisSisa = sisa > 0
+        ? `<p style="margin:14px 0 0;font-size:13px;color:#475569;">Dan ${sisa} berita lain sudah tayang di portal.</p>`
+        : "";
+
+    try {
+        await sendConfiguredEmail(config, {
+            to,
+            subject: "Berita baru dari NexShop News",
+            htmlContent: `
+                <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color:#0f172a;">
+                    <h2 style="color:#00C2E8;margin-bottom:4px;">NexShop News</h2>
+                    <p style="margin:0 0 18px;color:#475569;font-size:14px;">Halo ${escapeHtmlNilai(recipientName)}, ada berita baru di portal NexShop News:</p>
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="100%">${baris}</table>
+                    ${barisSisa}
+                    <a href="https://nexshop.cloud/berita" style="display:inline-block;margin:20px 0 6px;padding:12px 26px;background:linear-gradient(135deg,#00C2E8,#0891B2);color:#fff;text-decoration:none;border-radius:100px;font-weight:bold;font-size:14px;">Buka Portal Berita</a>
+                    <p style="color:#94a3b8;font-size:12px;line-height:1.6;margin-top:16px;">
+                        Kamu menerima email ini karena mendaftar langganan berita di NexShop News.<br>
+                        Mau berhenti? Balas email ini dengan kata STOP, atau balas STOP lewat WhatsApp — kami akan menghentikan notifikasinya.
+                    </p>
+                </div>
+            `
+        });
+        return { success: true };
+    } catch (err) {
+        const detail = err.response?.data?.message || err.response?.data || err.message;
+        console.log("❌ Provider email gagal kirim digest berita:", detail);
+        notify("email", `❌ Gagal kirim digest berita ke ${to}: ${typeof detail === "string" ? detail : JSON.stringify(detail)}`);
+        return { success: false, error: String(detail).slice(0, 200) };
+    }
+}
+
+module.exports = { sendOtpEmail, sendAdminPinChangeOtpEmail, sendOrderInvoiceEmail, sendTopupInvoiceEmail, sendPasswordResetEmail, sendNewsDigestEmail };

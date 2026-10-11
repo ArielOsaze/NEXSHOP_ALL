@@ -1448,6 +1448,107 @@
     font-weight: 700;
 }
 
+/* ── Notifikasi Web Push ──────────────────────────────────────────────────
+   ARAHAN PEMILIK TOKO (verbatim):
+     "notif berita dr atas gitu langsung dr web apa bisa"
+     "jd notif di hp masuk dr web"
+
+   Blok ini adalah tombol utama "Aktifkan notifikasi" — sekali tekan,
+   notifikasi sistem muncul di HP pengunjung tiap ada berita baru.
+   Di bawahnya ada pembatas tipis, lalu formulir WhatsApp untuk pengunjung
+   yang perambannya belum mendukung notifikasi web (mis. iPhone lama). */
+.nws-push {
+    display: grid;
+    gap: var(--nws-space-sm);
+    padding: var(--nws-space-lg);
+    border: 1px solid var(--nws-rule);
+    border-radius: var(--nws-radius);
+    background: var(--nws-paper);
+    box-shadow: var(--nws-shadow-card);
+}
+
+.nws-push__head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--nws-ink);
+    font-size: 0.9375rem;
+    font-weight: 800;
+}
+
+.nws-push__head i {
+    color: var(--cyan);
+}
+
+.nws-push__hint {
+    margin: 0;
+    color: var(--nws-muted);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+}
+
+.nws-push__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    border: 0;
+    border-radius: var(--nws-radius-sm);
+    background: var(--cyan);
+    color: var(--nws-on-accent);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.nws-push__btn:hover { background: var(--cyan-2); }
+
+.nws-push__btn[disabled] {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.nws-push__btn--mati {
+    background: transparent;
+    border: 1px solid var(--nws-rule-strong);
+    color: var(--nws-ink-soft);
+}
+
+.nws-push__btn--mati:hover { background: var(--nws-paper-2, transparent); }
+
+.nws-push__status {
+    margin: 0;
+    color: var(--nws-ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.nws-push__status[data-nada="ok"] { color: var(--nws-ink); }
+.nws-push__status[data-nada="galat"] { color: var(--nws-red); }
+
+.nws-form__divider {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.25rem 0;
+    color: var(--nws-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.nws-form__divider::before,
+.nws-form__divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--nws-rule);
+}
+
 /* ==========================================================================
    16. KEADAAN: memuat, kosong, galat
    `.state-block` dipertahankan dari portal lama supaya gaya keadaan tetap

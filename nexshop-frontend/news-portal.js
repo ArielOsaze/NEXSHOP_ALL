@@ -453,6 +453,175 @@
             + "</div></div>";
     }
 
+    /* ─────────────────────────────────────────────────────────────────────
+       Langganan notifikasi berita
+
+       ARAHAN PEMILIK TOKO (verbatim):
+         "sama tambahkan fitur langganan biar jdi kalo ada berita baru
+          nexshop kirim notif"
+         "notif berita dr atas gitu langsung dr web apa bisa"
+         "jd notif di hp masuk dr web"
+
+       DUA JALAN LANGGANAN
+         1. Tombol "Aktifkan notifikasi" (utama) — Web Push. Sekali tekan,
+            peramban minta izin, lalu notifikasi sistem muncul di HP tiap
+            ada berita baru. Tanpa isi data apa pun.
+         2. Formulir WhatsApp (cadangan) — untuk peramban yang belum
+            mendukung notifikasi web (mis. iPhone lama). Cukup nama + nomor.
+       ───────────────────────────────────────────────────────────────────── */
+
+    var SW_BERITA = "/news-sw.js";
+
+    function perambanDukungPush() {
+        return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+    }
+
+    /* Ubah kunci publik VAPID (base64url) jadi byte yang diminta peramban. */
+    function urlBase64KeUint8(base64) {
+        var padding = new Array((4 - (base64.length % 4)) % 4 + 1).join("=");
+        var b64 = (base64 + padding).replace(/-/g, "+").replace(/_/g, "/");
+        var mentah = window.atob(b64);
+        var keluaran = new Uint8Array(mentah.length);
+        for (var i = 0; i < mentah.length; i++) keluaran[i] = mentah.charCodeAt(i);
+        return keluaran;
+    }
+
+    function setStatusPush(el, teks, nada) {
+        if (!el) return;
+        el.textContent = teks;
+        if (nada) el.setAttribute("data-nada", nada);
+        else el.removeAttribute("data-nada");
+    }
+
+    function ambilKunciVapid() {
+        return fetch(API_BASE + "/news/push-config", { headers: { Accept: "application/json" } })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { return j && j.enabled ? j.publicKey : null; })
+            .catch(function () { return null; });
+    }
+
+    function pasangTombolMati(btn, status) {
+        btn.disabled = false;
+        btn.classList.add("nws-push__btn--mati");
+        btn.setAttribute("data-aksi", "matikan");
+        btn.innerHTML = '<i class="fa-solid fa-bell-slash" aria-hidden="true"></i> Matikan notifikasi';
+        setStatusPush(status, "Notifikasi aktif di perangkat ini. Kamu akan diberi tahu setiap ada berita baru.", "ok");
+    }
+
+    function pasangTombolAktif(btn, status) {
+        btn.disabled = false;
+        btn.classList.remove("nws-push__btn--mati");
+        btn.setAttribute("data-aksi", "aktifkan");
+        btn.innerHTML = '<i class="fa-solid fa-bell" aria-hidden="true"></i> Aktifkan notifikasi';
+        setStatusPush(status, "", null);
+    }
+
+    function aktifkanPush(btn, status, formEl) {
+        btn.disabled = true;
+        setStatusPush(status, "Meminta izin notifikasi…", null);
+
+        // Permintaan izin HARUS dari sentuhan pengguna, jadi ini langkah pertama.
+        Notification.requestPermission()
+            .then(function (izin) {
+                if (izin !== "granted") {
+                    btn.disabled = false;
+                    setStatusPush(status, izin === "denied"
+                        ? "Notifikasi diblokir untuk situs ini. Buka pengaturan situs di peramban, izinkan notifikasi, lalu coba lagi."
+                        : "Izin notifikasi belum diberikan.", "galat");
+                    return null;
+                }
+                setStatusPush(status, "Menyiapkan notifikasi…", null);
+                return Promise.all([navigator.serviceWorker.register(SW_BERITA), ambilKunciVapid()]);
+            })
+            .then(function (hasil) {
+                if (!hasil) return null;
+                var kunci = hasil[1];
+                if (!kunci) throw new Error("kunci notifikasi belum diatur di server");
+                return navigator.serviceWorker.ready.then(function (reg) {
+                    return reg.pushManager.getSubscription().then(function (ada) {
+                        if (ada) return ada;
+                        return reg.pushManager.subscribe({
+                            userVisibleOnly: true,
+                            applicationServerKey: urlBase64KeUint8(kunci)
+                        });
+                    });
+                });
+            })
+            .then(function (sub) {
+                if (!sub) return null;
+                var namaIsi = formEl ? formEl.querySelector('input[name="name"]') : null;
+                return fetch(API_BASE + "/news/push-subscribe", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        subscription: sub.toJSON(),
+                        name: (namaIsi && namaIsi.value) || ""
+                    })
+                }).then(function (r) {
+                    if (!r.ok) throw new Error("server menolak langganan");
+                    return sub;
+                });
+            })
+            .then(function (sub) {
+                if (!sub) return;
+                pasangTombolMati(btn, status);
+            })
+            .catch(function (err) {
+                btn.disabled = false;
+                setStatusPush(status, "Gagal mengaktifkan notifikasi: "
+                    + (err && err.message ? err.message : "coba lagi sebentar lagi."), "galat");
+            });
+    }
+
+    function matikanPush(btn, status) {
+        btn.disabled = true;
+        setStatusPush(status, "Mematikan notifikasi…", null);
+        navigator.serviceWorker.getRegistration()
+            .then(function (reg) {
+                if (!reg) return null;
+                return reg.pushManager.getSubscription().then(function (sub) {
+                    if (!sub) return null;
+                    var endpoint = sub.endpoint;
+                    return sub.unsubscribe().then(function () {
+                        return fetch(API_BASE + "/news/push-unsubscribe", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ endpoint: endpoint })
+                        }).catch(function () {});
+                    });
+                });
+            })
+            .then(function () {
+                pasangTombolAktif(btn, status);
+                setStatusPush(status, "Notifikasi dimatikan di perangkat ini.", null);
+            })
+            .catch(function () {
+                btn.disabled = false;
+                setStatusPush(status, "Gagal mematikan notifikasi. Coba lagi.", "galat");
+            });
+    }
+
+    function periksaStatusPush(btn, status) {
+        if (!perambanDukungPush()) {
+            btn.disabled = true;
+            setStatusPush(status, "Peramban ini belum mendukung notifikasi web. Pakai formulir WhatsApp di bawah — hasilnya sama.", null);
+            return;
+        }
+        if (Notification.permission === "denied") {
+            setStatusPush(status, "Notifikasi diblokir untuk situs ini. Buka pengaturan situs di peramban lalu izinkan notifikasi.", "galat");
+            return;
+        }
+        navigator.serviceWorker.getRegistration()
+            .then(function (reg) {
+                if (!reg) return null;
+                return reg.pushManager.getSubscription();
+            })
+            .then(function (sub) {
+                if (sub) pasangTombolMati(btn, status);
+            })
+            .catch(function () {});
+    }
+
     function renderSubscribe() {
         var cfg = SAMPLE.subscribe;
         if (!els.subscribe) return;
@@ -462,22 +631,27 @@
         }
         els.subscribe.hidden = false;
 
-        var fields = cfg.fields || {};
-        var form = "";
-        if (fields.name) {
-            form += '<label class="nws-form__label">Nama'
-                + '<input type="text" name="name" autocomplete="name" required></label>';
-        }
-        if (fields.email) {
-            form += '<label class="nws-form__label">Email'
-                + '<input type="email" name="email" autocomplete="email" required></label>';
-        }
-        if (fields.category) {
-            form += '<label class="nws-form__label">Kategori favorit'
-                + '<select name="category"><option value="">Semua kategori</option></select></label>';
-        }
-        form += '<button type="submit" class="nws-form__submit">' + esc(cfg.ctaLabel || "Berlangganan") + "</button>";
-        form += '<p class="nws-form__status" role="status" hidden></p>';
+        var endpoint = cfg.endpoint || (API_BASE + "/news/subscribe");
+
+        // Tombol notifikasi (Web Push) — jalan utama.
+        var blokPush = '<div class="nws-push">'
+            + '<div class="nws-push__head"><i class="fa-solid fa-bell" aria-hidden="true"></i> Notifikasi langsung di HP</div>'
+            + '<p class="nws-push__hint">' + esc(cfg.pushHint || "Sekali tekan, notifikasi muncul di layar HP kamu setiap ada berita baru — langsung dari web, tanpa aplikasi.") + "</p>"
+            + '<button type="button" class="nws-push__btn" id="nwsPushBtn" data-aksi="aktifkan">'
+            + '<i class="fa-solid fa-bell" aria-hidden="true"></i> Aktifkan notifikasi</button>'
+            + '<p class="nws-push__status" id="nwsPushStatus" role="status"></p>'
+            + "</div>";
+
+        // Formulir WhatsApp — cadangan.
+        var form = '<div class="nws-form__divider">atau lewat WhatsApp</div>'
+            + '<label class="nws-form__label">Nama'
+            + '<input type="text" name="name" autocomplete="name" required></label>'
+            + '<label class="nws-form__label">Nomor WhatsApp'
+            + '<input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></label>'
+            + '<label class="nws-form__label">Email (opsional)'
+            + '<input type="email" name="email" autocomplete="email"></label>'
+            + '<button type="submit" class="nws-form__submit">' + esc(cfg.ctaLabel || "Langganan lewat WhatsApp") + "</button>"
+            + '<p class="nws-form__status" role="status" hidden></p>';
         if (cfg.note) form += '<p class="nws-form__note">' + esc(cfg.note) + "</p>";
 
         els.subscribe.innerHTML = '<div class="nws-shell"><div class="nws-subscribe">'
@@ -486,10 +660,24 @@
             + '<h2 class="nws-subscribe__title">' + esc(cfg.title || "") + "</h2>"
             + (cfg.body ? '<p class="nws-subscribe__body">' + esc(cfg.body) + "</p>" : "")
             + "</div>"
+            + "<div>"
+            + blokPush
             + '<form class="nws-form" id="nwsSubscribeForm" novalidate>' + form + "</form>"
+            + "</div>"
             + "</div></div>";
 
         var formEl = document.getElementById("nwsSubscribeForm");
+        var btnPush = document.getElementById("nwsPushBtn");
+        var statusPush = document.getElementById("nwsPushStatus");
+
+        if (btnPush && statusPush) {
+            periksaStatusPush(btnPush, statusPush);
+            btnPush.addEventListener("click", function () {
+                if (btnPush.getAttribute("data-aksi") === "matikan") matikanPush(btnPush, statusPush);
+                else aktifkanPush(btnPush, statusPush, formEl);
+            });
+        }
+
         if (!formEl) return;
         formEl.addEventListener("submit", function (event) {
             event.preventDefault();
@@ -497,28 +685,33 @@
             if (!status) return;
             status.hidden = false;
 
-            /* Tanpa endpoint, katakan apa adanya. Berpura-pura sukses akan
-               membuat pengunjung menunggu email yang tidak pernah datang. */
-            if (!cfg.endpoint) {
-                status.textContent = "Form ini belum tersambung ke sistem langganan, jadi data kamu belum terkirim.";
+            var payload = {
+                name: (formEl.querySelector('input[name="name"]') || {}).value || "",
+                phone: (formEl.querySelector('input[name="phone"]') || {}).value || "",
+                email: (formEl.querySelector('input[name="email"]') || {}).value || ""
+            };
+
+            if (String(payload.name).trim().length < 2) {
+                status.textContent = "Isi nama dulu ya (minimal 2 huruf).";
+                return;
+            }
+            if (String(payload.phone).trim().length < 9) {
+                status.textContent = "Isi nomor WhatsApp yang benar, contoh 081234567890.";
                 return;
             }
 
-            var payload = {
-                name: (formEl.querySelector('input[name="name"]') || {}).value || "",
-                email: (formEl.querySelector('input[name="email"]') || {}).value || "",
-                category: (formEl.querySelector('select[name="category"]') || {}).value || ""
-            };
-
             status.textContent = "Mengirim…";
-            fetch(cfg.endpoint, {
+            fetch(endpoint, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
             }).then(function (response) {
-                status.textContent = response.ok
-                    ? "Terdaftar. Ringkasan pagi dikirim mulai besok."
-                    : "Gagal mendaftar. Coba lagi sebentar lagi.";
+                return response.json().then(function (j) { return { ok: response.ok, pesan: j && j.message }; })
+                    .catch(function () { return { ok: response.ok, pesan: null }; });
+            }).then(function (hasil) {
+                status.textContent = hasil.ok
+                    ? (hasil.pesan || "Terdaftar. Notifikasi berita baru akan dikirim ke WhatsApp kamu.")
+                    : (hasil.pesan || "Gagal mendaftar. Coba lagi sebentar lagi.");
             }).catch(function () {
                 status.textContent = "Gagal mendaftar. Periksa koneksi lalu coba lagi.";
             });

@@ -54,6 +54,7 @@ const ssrController = require("./controllers/ssrController");
 const { startTopupStatusPoller } = require("./jobs/topupStatusPoller");
 const { startRetryPoller } = require("./jobs/notificationRetryPoller");
 const { startScheduledPublishPoller } = require("./jobs/scheduledPublishPoller");
+const { mulaiPollerNotifikasiBerita } = require("./jobs/newsNotifyPoller");
 const { startCatalogSyncPoller } = require("./jobs/catalogSyncPoller");
 const { startWebhookRelayPoller } = require("./jobs/webhookRelayPoller");
 const { startWaCampaignPoller } = require("./jobs/waCampaignPoller");
@@ -351,6 +352,9 @@ app.listen(PORT, () => {
         startTopupStatusPoller();
         startRetryPoller();
         startScheduledPublishPoller();
+        // Notifikasi berita: Web Push ke HP pembaca + digest WhatsApp/email
+        // untuk pelanggan yang mengisi nomornya.
+        mulaiPollerNotifikasiBerita();
         startCatalogSyncPoller();
         startWebhookRelayPoller();
         startWaCampaignPoller();
