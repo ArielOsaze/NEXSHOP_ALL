@@ -50,7 +50,7 @@
         var host = window.location.hostname;
         if (host === "nexshop.cloud" || host === "www.nexshop.cloud") return "https://nexshop.cloud/api";
         return "http://localhost:3000/api";
-    })();
+})();
 
     var NEWS_API = API_BASE + "/news/articles";
     /* 18, bukan 12. Paket utama memakai 5 artikel teratas (1 hero + 4
@@ -1035,6 +1035,57 @@
             return;
         }
         els.grid.innerHTML = articles.map(renderCard).join("");
+        sisipIklanDalamDaftar();
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Iklan di tengah daftar berita ("dalam-daftar")
+
+       Portal berita sungguhan menaruh satu iklan di antara kartu berita,
+       bukan hanya di atas dan di bawah halaman. Alasannya: pembaca yang
+       menggulir daftar melewati belasan kartu, jadi iklan di tengah daftar
+       benar-benar terlihat -- sementara banner yang selalu di posisi sama
+       lama-lama tidak dibaca.
+
+       Aturannya:
+         - disisipkan setelah kartu ke-3, bukan di baris pertama
+         - satu iklan saja per halaman daftar
+         - tetap berlabel "Iklan" dan bertaut rel="noopener nofollow sponsored"
+         - kalau belum ada pemasang, TIDAK dipaksakan tampil ajakan di sini
+           (daftar berita jangan dipenuhi kotak ajakan; ajakan sudah ada di
+           slot atas dan samping)
+       ───────────────────────────────────────────────────────────────────── */
+    var POSISI_IKLAN_DAFTAR = 3;
+    var iklanDaftarSudahDimuat = false;
+
+    function sisipIklanDalamDaftar() {
+        if (!els.grid || iklanDaftarSudahDimuat) return;
+        var kartu = els.grid.children;
+        if (kartu.length <= POSISI_IKLAN_DAFTAR) return;
+
+        fetch(API_BASE + "/news/ads?slot=dalam-daftar", { headers: { Accept: "application/json" } })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+                var daftar = (j && j.data) || [];
+                if (!daftar.length) return;
+                var x = daftar[0];
+                var isi = x.gambar_url
+                    ? '<img class="nws-ad__img" src="' + esc(x.gambar_url) + '" alt="'
+                      + esc(x.judul || x.pemasang || "Iklan") + '" loading="lazy">'
+                    : '<span class="nws-ad__teks">' + esc(x.judul || x.teks || x.pemasang || "Iklan") + "</span>";
+                var blok = document.createElement("div");
+                blok.className = "nws-ad nws-ad--dalam-daftar";
+                blok.innerHTML = '<span class="nws-ad__label">Iklan</span>'
+                    + '<a class="nws-ad__link" href="' + esc(x.link) + '" target="_blank" rel="noopener nofollow sponsored">'
+                    + isi + "</a>"
+                    + (x.pemasang ? '<span class="nws-ad__by">' + esc(x.pemasang) + "</span>" : "");
+                var acuan = els.grid.children[POSISI_IKLAN_DAFTAR - 1];
+                if (acuan && acuan.parentNode) {
+                    acuan.parentNode.insertBefore(blok, acuan.nextSibling);
+                    iklanDaftarSudahDimuat = true;
+                }
+            })
+            .catch(function () { /* iklan gagal dimuat: daftar tetap utuh */ });
     }
 
     /* Kalau seluruh artikel halaman ini sudah tampil di paket utama, kolom
@@ -1119,7 +1170,20 @@
                         .then(function (daftar) {
                             if (daftar && daftar.length) {
                                 state.categories = daftar;
-                                renderCategoryFilter(daftar);
+                                /* Kategori di URL ditulis huruf kecil ("esports"),
+                                   sedangkan nama aslinya "Esports". Setelah daftar
+                                   kategori benar-benar diketahui, ejaannya
+                                   disesuaikan supaya judul bagian dan tombol yang
+                                   menyala tidak salah tulis. */
+                                var dariUrl = kategoriDariUrl();
+                                if (dariUrl && dariUrl !== state.category) {
+                                    state.category = dariUrl;
+                                    renderCategoryFilter(daftar);
+                                    tulisUrlKategori();
+                                    if (state.page === 1) load(1);
+                                } else {
+                                    renderCategoryFilter(daftar);
+                                }
                                 fillSubscribeCategories(daftar);
                             } else {
                                 isiKategoriDariArtikel(articles);
@@ -1243,6 +1307,7 @@
                 siblings[i].classList.toggle("active", isActive);
                 siblings[i].setAttribute("aria-pressed", isActive ? "true" : "false");
             }
+            tulisUrlKategori();
             load(1);
         });
     }
@@ -1277,14 +1342,67 @@
         });
     }
 
-    /* Kategori dari URL (?cat=) supaya tautan lama tetap bekerja. */
-    var qsCategory = new URLSearchParams(window.location.search).get("cat");
-    if (qsCategory) state.category = qsCategory;
+    /* Kategori dibaca dari URL supaya tautan bisa dibagikan dan ditemukan
+       mesin pencari:
+         /berita/kategori/esports   -> halaman kategori (URL rapi)
+         /berita?cat=Esports        -> bentuk lama, tetap didukung
+       Nama kategori di URL memakai huruf kecil dan strip, lalu dicocokkan
+       dengan daftar kategori asli (tanpa memandang besar-kecil huruf). */
+    function kategoriDariUrl() {
+        var cocok = window.location.pathname.match(/^\/berita\/kategori\/([^/?#]+)/i);
+        if (!cocok) {
+            var qs = new URLSearchParams(window.location.search).get("cat");
+            return qs ? decodeURIComponent(qs).replace(/-/g, " ") : "";
+        }
+        var mentah = decodeURIComponent(cocok[1]).replace(/-/g, " ").trim();
+        if (!mentah) return "";
+        // Cocokkan dengan kategori yang benar-benar ada (huruf besar-kecil bebas)
+        var ketemu = state.categories.find(function (k) {
+            return String(k).toLowerCase() === mentah.toLowerCase();
+        });
+        if (ketemu) return ketemu;
+        // Daftar kategori belum dimuat: pakai huruf besar di awal kata
+        return mentah.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    }
+
+    /* URL kategori ditulis ulang setiap kali pembaca berpindah kategori,
+       supaya alamatnya bisa disalin dan tidak menumpuk di riwayat. */
+    function tulisUrlKategori() {
+        if (window.history && window.history.replaceState) {
+            var alamat = state.category
+                ? "/berita/kategori/" + encodeURIComponent(String(state.category).toLowerCase().replace(/\s+/g, "-"))
+                : "/berita";
+            window.history.replaceState({ kategori: state.category }, "", alamat);
+        }
+        var kanonik = document.querySelector('link[rel="canonical"]');
+        if (kanonik) {
+            kanonik.setAttribute("href", "https://nexshop.cloud" + (state.category
+                ? "/berita/kategori/" + encodeURIComponent(String(state.category).toLowerCase().replace(/\s+/g, "-"))
+                : "/berita"));
+        }
+        document.title = state.category
+            ? "Berita " + state.category + " Terbaru — NexShop News"
+            : "NexShop News — Berita Gaming & Esports Terkini";
+    }
+
+    var kategoriAwal = kategoriDariUrl();
+    if (kategoriAwal) state.category = kategoriAwal;
 
     /* Jaring pengaman: kalau fetch macet, loader tetap hilang supaya tidak
        menutupi seluruh portal. seoThumbnailService menunggu loader ini
        benar-benar tidak terlihat sebelum memotret halaman. */
     window.setTimeout(hideLoader, 5000);
 
+    /* Tombol maju/mundur di peramban harus mengikuti URL kategori, kalau
+       tidak pembaca yang menekan "kembali" tetap melihat daftar yang sama. */
+    window.addEventListener("popstate", function () {
+        var dari = kategoriDariUrl();
+        if (dari !== state.category) {
+            state.category = dari;
+            renderCategoryFilter(state.categories);
+            load(1);
+        }
+    });
+
     load(1);
-})();
+    })();

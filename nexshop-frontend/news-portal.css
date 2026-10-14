@@ -2117,3 +2117,433 @@
     font-weight: 500;
     resize: vertical;
 }
+
+/* ==========================================================================
+   HALAMAN INDEKS BERITA (/berita/indeks)
+   --------------------------------------------------------------------------
+   Daftar SELURUH artikel, disusun per bulan. Portal berita sungguhan selalu
+   punya halaman arsip seperti ini: pembaca bisa menelusuri semua yang pernah
+   diterbitkan, dan mesin pencari mendapat satu halaman yang menautkan
+   seluruh artikel.
+   Semua warna memakai token portal di atas, tidak ada warna baru.
+   ========================================================================== */
+
+.idx-hero {
+    padding-block: var(--nws-space-xl) var(--nws-space-lg);
+}
+
+.idx-hero__judul {
+    margin: 0 0 var(--nws-space-sm);
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.idx-hero__isi {
+    max-width: 62ch;
+    margin: 0 0 var(--nws-space-lg);
+    color: var(--nws-ink-soft);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.idx-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-bottom: var(--nws-space-sm);
+    border-bottom: 2px solid var(--nws-ink);
+}
+
+.idx-hitung {
+    margin: var(--nws-space-sm) 0 0;
+    color: var(--nws-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.idx-daftar {
+    padding-block: var(--nws-space-xl);
+}
+
+.idx-muat,
+.idx-kosong,
+.idx-galat {
+    display: block;
+    padding: var(--nws-space-xl) 0;
+    color: var(--nws-muted);
+    font-size: 0.9375rem;
+    text-align: center;
+}
+
+.idx-galat {
+    color: var(--nws-red);
+}
+
+.idx-bulan {
+    margin-bottom: var(--nws-space-xl);
+}
+
+.idx-bulan__judul {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-sm);
+    margin: 0 0 var(--nws-space-md);
+    padding-bottom: var(--nws-space-sm);
+    border-bottom: 1px solid var(--nws-rule-strong);
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.idx-bulan__jumlah {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nws-band);
+    color: var(--nws-ink-soft);
+    font-family: var(--nws-font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.idx-senarai {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.idx-item {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+    gap: var(--nws-space-md);
+    align-items: baseline;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--nws-rule);
+}
+
+.idx-item:last-child {
+    border-bottom: 0;
+}
+
+.idx-item__tanggal {
+    color: var(--nws-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.idx-item__judul {
+    color: var(--nws-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.idx-item__judul:hover,
+.idx-item__judul:focus-visible {
+    color: var(--nws-accent-ink, var(--nws-red));
+    text-decoration: underline;
+}
+
+.idx-item__kategori {
+    color: var(--nws-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.idx-iklan {
+    padding-block: var(--nws-space-xl);
+}
+
+.idx-iklan__kotak {
+    padding: var(--nws-space-xl) var(--nws-space-lg);
+    border: 1px dashed var(--nws-rule-strong);
+    border-radius: 0.75rem;
+    background: var(--nws-paper-2);
+    text-align: center;
+}
+
+.idx-iklan__judul {
+    margin: 0 0 var(--nws-space-sm);
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.idx-iklan__isi {
+    max-width: 60ch;
+    margin: 0 auto var(--nws-space-md);
+    color: var(--nws-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+    .idx-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+    }
+
+    .idx-item__kategori {
+        order: -1;
+    }
+}
+
+/* ==========================================================================
+   IKLAN — PENEMPATAN LANJUTAN
+   --------------------------------------------------------------------------
+   Tiga hal yang membuat penempatan iklan terasa seperti portal berita
+   sungguhan:
+
+     1. Iklan DI TENGAH DAFTAR berita (bukan cuma di atas dan bawah)
+     2. Kotak samping yang MENGIKUTI GULIRAN (sticky) di layar lebar
+     3. Ruang iklan yang tidak "menjerit": label kecil, garis tipis, dan
+        tidak ada kotak kosong besar saat belum ada pemasang
+
+   Tidak ada warna baru — semuanya memakai token portal.
+   ========================================================================== */
+
+/* 1. Iklan di tengah daftar berita: melebar penuh satu baris grid supaya
+      tidak menyempit seperti kartu berita dan jelas terlihat sebagai iklan. */
+.nws-ad--dalam-daftar {
+    grid-column: 1 / -1;
+    margin: var(--nws-space-md) 0;
+    padding: var(--nws-space-md);
+    border: 1px solid var(--nws-rule);
+    border-radius: var(--nws-radius-sm);
+    background: var(--nws-paper-2);
+}
+
+.nws-ad--dalam-daftar .nws-ad__label {
+    margin-bottom: 0.5rem;
+}
+
+.nws-ad--dalam-daftar .nws-ad__link {
+    display: flex;
+    align-items: center;
+    gap: var(--nws-space-md);
+    border: 0;
+    background: transparent;
+}
+
+.nws-ad--dalam-daftar .nws-ad__img {
+    width: auto;
+    max-width: 100%;
+    max-height: 8.5rem;
+    border-radius: var(--nws-radius-sm);
+    object-fit: cover;
+}
+
+.nws-ad--dalam-daftar .nws-ad__teks {
+    padding: 0;
+    font-size: 1.0625rem;
+}
+
+.nws-ad--dalam-daftar .nws-ad__by {
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 560px) {
+    .nws-ad--dalam-daftar .nws-ad__link {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nws-ad--dalam-daftar .nws-ad__img {
+        width: 100%;
+        max-height: 11rem;
+    }
+}
+
+/* 2. Kotak samping mengikuti guliran. Hanya di layar lebar: di HP kolom
+      samping berada di bawah isi, jadi sticky tidak ada gunanya dan bisa
+      membuat iklan menutupi tombol. */
+@media (min-width: 1000px) {
+    .nws-ad--sidebar {
+        position: sticky;
+        top: 4.5rem;
+        z-index: 1;
+    }
+}
+
+/* Kotak samping diberi ukuran minimum supaya tidak "menciut" jadi garis tipis
+   saat gambarnya belum termuat atau iklannya hanya teks. */
+.nws-ad--sidebar .nws-ad__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 8rem;
+}
+
+.nws-ad--sidebar .nws-ad__teks {
+    text-align: center;
+}
+
+/* 3. Ajakan pada slot kosong: lebih tenang, tanpa garis putus-putus tebal. */
+.nws-ad__rumah {
+    gap: 0.35rem;
+    padding: var(--nws-space-md);
+    background: var(--nws-paper-2);
+    transition: border-color var(--nws-dur-short) var(--nws-ease-out),
+                background var(--nws-dur-short) var(--nws-ease-out);
+}
+
+.nws-ad__rumah:hover,
+.nws-ad__rumah:focus-visible {
+    border-color: var(--nws-rule-strong);
+    background: var(--nws-band);
+}
+
+.nws-ad__rumah-judul {
+    color: var(--nws-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.nws-ad__rumah:hover .nws-ad__rumah-judul,
+.nws-ad__rumah:focus-visible .nws-ad__rumah-judul {
+    color: var(--nws-red);
+}
+
+/* ==========================================================================
+   HALAMAN REDAKSI (/redaksi)
+   --------------------------------------------------------------------------
+   Halaman keterbukaan: siapa yang menulis, pedoman pemberitaan, kebijakan
+   foto, dan cara menghubungi redaksi. Portal berita sungguhan selalu punya
+   halaman seperti ini, dan calon pemasang iklan biasanya memeriksanya dulu.
+   ========================================================================== */
+
+.rdk-halaman {
+    max-width: 46rem;
+    padding-block: var(--nws-space-xl) var(--nws-space-2xl, 3rem);
+}
+
+.rdk-kepala {
+    padding-bottom: var(--nws-space-lg);
+    margin-bottom: var(--nws-space-xl);
+    border-bottom: 2px solid var(--nws-ink);
+}
+
+.rdk-judul {
+    margin: var(--nws-space-sm) 0 var(--nws-space-md);
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.rdk-ringkas {
+    margin: 0;
+    color: var(--nws-ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+}
+
+.rdk-bagian {
+    margin-bottom: var(--nws-space-xl);
+}
+
+.rdk-bagian__judul {
+    margin: 0 0 var(--nws-space-md);
+    color: var(--nws-ink);
+    font-family: var(--nws-font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.rdk-bagian p {
+    margin: 0 0 var(--nws-space-md);
+    color: var(--nws-ink-soft);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.rdk-bagian strong {
+    color: var(--nws-ink);
+    font-weight: 700;
+}
+
+.rdk-daftar {
+    margin: 0;
+    padding-left: 1.35rem;
+    color: var(--nws-ink-soft);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.rdk-daftar li {
+    margin-bottom: var(--nws-space-sm);
+}
+
+.rdk-aksi {
+    margin-top: var(--nws-space-md);
+}
+
+.rdk-kontak {
+    margin: 0 0 var(--nws-space-md);
+    padding: 0;
+    list-style: none;
+}
+
+.rdk-kontak li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-block: 0.45rem;
+    border-bottom: 1px solid var(--nws-rule);
+    color: var(--nws-ink-soft);
+    font-size: 0.9375rem;
+}
+
+.rdk-kontak li:last-child {
+    border-bottom: 0;
+}
+
+.rdk-kontak i {
+    flex: 0 0 auto;
+    width: 1.1rem;
+    color: var(--nws-muted);
+    text-align: center;
+}
+
+.rdk-kontak a {
+    color: var(--nws-ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rdk-kontak a:hover,
+.rdk-kontak a:focus-visible {
+    color: var(--nws-red);
+    text-decoration: underline;
+}
+
+.rdk-catatan {
+    color: var(--nws-muted);
+    font-size: 0.8125rem;
+}
+
+.rdk-kaki {
+    padding-top: var(--nws-space-lg);
+    border-top: 1px solid var(--nws-rule);
+}
+
+.rdk-kaki p {
+    margin: 0;
+    color: var(--nws-muted);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+}

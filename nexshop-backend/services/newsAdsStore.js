@@ -31,7 +31,11 @@ const crypto = require("crypto");
 const JALUR_UTAMA = process.env.NEWS_ADS_STORE || "/var/lib/nexshop/news-ads.json";
 const JALUR_CADANGAN = path.join(__dirname, "..", "data", "news-ads.json");
 
-const SLOT_SAH = ["header", "sidebar", "dalam-artikel", "footer"];
+/* Slot iklan yang sah.
+   "dalam-daftar" = sisipan di antara kartu berita pada daftar artikel.
+   Slot ini penting: pembaca yang menggulir daftar berita melewati banyak
+   kartu, jadi iklan di tengah daftar terbaca tanpa mengganggu. */
+const SLOT_SAH = ["header", "sidebar", "dalam-artikel", "dalam-daftar", "footer"];
 const MAKS_IKLAN = 500;
 const MAKS_PERMINTAAN = 2000;
 

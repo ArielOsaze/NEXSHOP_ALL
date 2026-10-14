@@ -67,6 +67,7 @@
         header: "Banner Atas",
         sidebar: "Kotak Samping",
         "dalam-artikel": "Sisipan Artikel",
+        "dalam-daftar": "Sisipan Daftar Berita",
         footer: "Banner Bawah"
     };
 

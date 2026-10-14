@@ -229,4 +229,70 @@ exports.renderRss = async (req, res) => {
         console.error("renderRss error:", err && err.message);
         res.status(500).type("text/plain").send("Gagal memuat umpan RSS.");
     }
+    };
+
+/**
+* GET /berita/sitemap.xml
+* Peta situs khusus berita.
+*
+* KENAPA ADA
+*   sitemap.xml utama hanya memuat halaman tetap (beranda, marketplace, dan
+*   beberapa halaman lain). Ratusan artikel berita TIDAK ada di sana,
+*   sehingga mesin pencari harus menemukannya lewat tautan saja. Portal
+*   berita sungguhan selalu menyediakan peta situs berita terpisah supaya
+*   seluruh artikel terdaftar.
+*
+*   Berkas ini dibuat saat diminta (bukan berkas tetap) supaya selalu
+*   memuat artikel terbaru tanpa perlu diperbarui manual.
+*/
+exports.renderNewsSitemap = async (req, res) => {
+try {
+const situs = "https://nexshop.cloud";
+const semua = [];
+let dari = 0;
+
+// Ambil seluruh artikel terbit (dibatasi 5000 URL sesuai batas sitemap)
+while (semua.length < 5000) {
+    const { data, error } = await supabase
+        .from("news_articles")
+        .select("slug,updated_at,published_at,category")
+        .eq("status", "published")
+        .lte("published_at", new Date().toISOString())
+        .order("published_at", { ascending: false })
+        .range(dari, dari + 999);
+    if (error) throw error;
+    if (!data || !data.length) break;
+    semua.push(...data);
+    dari += data.length;
+    if (data.length < 1000) break;
+}
+
+const url = (loc, lastmod, changefreq, priority) => [
+    "  <url>",
+    `    <loc>${escapeHtml(loc)}</loc>`,
+    lastmod ? `    <lastmod>${new Date(lastmod).toISOString().slice(0, 10)}</lastmod>` : "",
+    `    <changefreq>${changefreq}</changefreq>`,
+    `    <priority>${priority}</priority>`,
+    "  </url>"
+].filter(Boolean).join("\n");
+
+const kategori = [...new Set(semua.map((a) => a.category).filter(Boolean))];
+
+const isi = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    url(`${situs}/berita`, new Date().toISOString(), "hourly", "0.9"),
+    url(`${situs}/berita/indeks`, new Date().toISOString(), "daily", "0.6"),
+    ...kategori.map((k) => url(`${situs}/berita/kategori/${encodeURIComponent(String(k).toLowerCase().replace(/\s+/g, "-"))}`, null, "daily", "0.7")),
+    ...semua.map((a) => url(`${situs}/berita/${encodeURIComponent(a.slug)}`, a.updated_at || a.published_at, "weekly", "0.8")),
+    "</urlset>"
+].join("\n");
+
+res.setHeader("Content-Type", "application/xml; charset=utf-8");
+res.setHeader("Cache-Control", "public, max-age=900");
+res.send(isi);
+} catch (err) {
+console.error("renderNewsSitemap error:", err && err.message);
+res.status(500).type("text/plain").send("Gagal memuat peta situs.");
+}
 };

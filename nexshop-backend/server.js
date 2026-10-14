@@ -291,6 +291,8 @@ app.get("/", (req, res) => {
 // Umpan RSS portal berita — HARUS sebelum /berita/:slug supaya "rss.xml"
 // tidak ditafsirkan sebagai slug artikel.
 app.get("/berita/rss.xml", ssrController.renderRss);
+// Peta situs berita (seluruh artikel) — juga harus sebelum /berita/:slug
+app.get("/berita/sitemap.xml", ssrController.renderNewsSitemap);
 app.get("/berita/:slug", ssrController.renderArticle);
 
 // =========================

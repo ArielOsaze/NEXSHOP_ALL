@@ -29,14 +29,14 @@
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/fonts/google-fonts.css?v=20261012-kategori-cari">
+<link rel="stylesheet" href="/fonts/google-fonts.css?v=20261013-fitur-portal">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-<script src="/theme-init.js?v=20261012-kategori-cari"></script>
-<script defer src="/clean-url.js?v=20261012-kategori-cari"></script>
-<script defer src="/legal-modal.js?v=20261012-kategori-cari"></script>
-    <script defer src="/cookie-consent.js?v=20261012-kategori-cari"></script>
-    <link rel="stylesheet" href="/style.css?v=20261012-kategori-cari">
-    <link rel="stylesheet" href="/news-instagram-card.css?v=20261012-kategori-cari">
+<script src="/theme-init.js?v=20261013-fitur-portal"></script>
+<script defer src="/clean-url.js?v=20261013-fitur-portal"></script>
+<script defer src="/legal-modal.js?v=20261013-fitur-portal"></script>
+    <script defer src="/cookie-consent.js?v=20261013-fitur-portal"></script>
+    <link rel="stylesheet" href="/style.css?v=20261013-fitur-portal">
+    <link rel="stylesheet" href="/news-instagram-card.css?v=20261013-fitur-portal">
 <style>
 /* =============================
    NexShop News — berita-artikel.html
@@ -137,6 +137,41 @@
 .article-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-dim); }
 .article-meta time, .article-meta span { display: flex; align-items: center; gap: 0.3rem; }
 
+/* Alat baca: ukuran huruf (A- A A+) dan tombol simpan artikel.
+   Portal berita sungguhan menyediakan ini karena pembaca sering membaca
+   lama di HP dan ingin huruf lebih besar, atau ingin menyimpan artikel
+   untuk dibaca nanti. Ukuran huruf disimpan di peramban pembaca. */
+.article-tools {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+.article-tools__grup {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+}
+.article-tools__btn {
+    min-height: 2.25rem; min-width: 2.75rem;
+    padding: 0 0.75rem;
+    border: 0; background: none;
+    color: var(--text-muted);
+    font: inherit; font-size: 0.8125rem; font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.article-tools__btn:hover { background: var(--bg-panel); color: var(--text); }
+.article-tools__btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.article-tools__grup .article-tools__btn + .article-tools__btn { border-left: 1px solid var(--line); }
+.article-tools__btn.is-aktif { background: var(--bg-panel-2); color: var(--text); }
+.article-tools__simpan {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    min-width: 0; padding: 0 0.9rem;
+    border: 1px solid var(--line); border-radius: 999px;
+}
+.article-tools__simpan.is-aktif {
+    border-color: var(--cyan); color: var(--cyan);
+}
+
 /* Hero image */
 .article-hero-img-wrap {
     border-radius: var(--radius); overflow: hidden;
@@ -161,7 +196,7 @@
 
 /* Article body */
 .article-body {
-    font-size: 1rem; line-height: 1.8;
+    font-size: calc(1rem * var(--art-skala, 1)); line-height: 1.8;
     color: var(--text); margin-bottom: 2rem;
 }
 .article-body h2, .article-body h3, .article-body h4 {
@@ -589,8 +624,8 @@
     .related-grid { grid-template-columns: 1fr; }
 }
 </style>
-<link rel="stylesheet" href="/inline-styles.css?v=20261012-kategori-cari">
-<script defer src="/csp-legacy-handlers.js?v=20261012-kategori-cari"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261013-fitur-portal">
+<script defer src="/csp-legacy-handlers.js?v=20261013-fitur-portal"></script>
 </head>
 <body>
 
@@ -931,22 +966,34 @@ function renderArticle(article, related) {
     const shareWa  = `https://wa.me/?text=${encodeURIComponent(article.title + " " + canon)}`;
     const shareX   = `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(canon)}`;
 
-    // ── "Baca Juga" di tengah isi artikel ──────────────────────────────
+    // ── "Baca Juga" + slot iklan di tengah isi artikel ─────────────────
     // Sisipkan tautan ke berita terkait setelah paragraf ke-3 dan ke-7,
     // seperti portal berita sungguhan. Tujuannya menahan pembaca di situs.
-    // Di paragraf ke-5 disisipkan slot IKLAN (diisi dari /api/news/ads).
+    //
+    // Slot IKLAN disisipkan setelah paragraf ke-4 dan ke-9 (dua slot, jaraknya
+    // berjauhan). Portal berita sungguhan tidak menumpuk iklan di satu titik:
+    // satu di bagian atas isi, satu lagi di bagian bawah, supaya pembaca tidak
+    // merasa artikelnya dipotong iklan.
+    //
+    // PENTING: penyisipan slot iklan TIDAK boleh bergantung pada ada-tidaknya
+    // berita terkait. Sebelumnya seluruh blok ini berada di dalam
+    // `if (related && related.length)`, sehingga artikel yang tidak punya
+    // berita terkait sama sekali tidak mendapat slot iklan -- padahal justru
+    // di situ ruang iklan paling terlihat.
     let isiArtikel = article.content || "<p><em>Konten artikel belum tersedia.</em></p>";
-    if (related && related.length) {
-        const daftarBacaJuga = related.slice(0, 2);
+    {
+        const daftarBacaJuga = (related && related.length) ? related.slice(0, 2) : [];
         let hitungParagraf = 0;
         isiArtikel = isiArtikel.replace(/<\/p>/gi, (tutup) => {
             hitungParagraf++;
-            // Slot iklan di tengah artikel (slot "dalam-artikel")
-            if (hitungParagraf === 5) {
+            if (hitungParagraf === 4) {
                 return `${tutup}
                 <div class="nws-ad nws-ad--dalam-artikel" id="nwsAdDalamArtikel" aria-label="Iklan" hidden></div>`;
             }
-            // Sisipkan "Baca Juga" setelah paragraf ke-3 dan ke-7
+            if (hitungParagraf === 9) {
+                return `${tutup}
+                <div class="nws-ad nws-ad--dalam-artikel" id="nwsAdDalamArtikel2" aria-label="Iklan" hidden></div>`;
+            }
             const posisiSisip = hitungParagraf === 3 ? 0 : (hitungParagraf === 7 ? 1 : -1);
             if (posisiSisip >= 0 && daftarBacaJuga[posisiSisip]) {
                 const r = daftarBacaJuga[posisiSisip];
@@ -1044,6 +1091,20 @@ function renderArticle(article, related) {
                     <span><i class="fa-regular fa-clock" aria-hidden="true"></i> ${rt}</span>
                     ${article.view_count > 0 ? `<span><i class="fa-regular fa-eye" aria-hidden="true"></i> ${article.view_count} dilihat</span>` : ""}
                     ${updatedBadge}
+                </div>
+
+                <!-- Alat baca: ukuran huruf + simpan artikel -->
+                <div class="article-tools" aria-label="Alat baca">
+                    <div class="article-tools__grup" role="group" aria-label="Ukuran huruf">
+                        <button type="button" class="article-tools__btn" id="fontKecil" aria-label="Perkecil ukuran huruf">A-</button>
+                        <button type="button" class="article-tools__btn is-aktif" id="fontNormal" aria-label="Ukuran huruf normal">A</button>
+                        <button type="button" class="article-tools__btn" id="fontBesar" aria-label="Perbesar ukuran huruf">A+</button>
+                    </div>
+                    <button type="button" class="article-tools__btn article-tools__simpan" id="simpanArtikelBtn"
+                            aria-pressed="false" aria-label="Simpan artikel ini untuk dibaca nanti">
+                        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                        <span id="simpanArtikelLabel">Simpan</span>
+                    </button>
                 </div>
             </header>
 
@@ -1182,14 +1243,99 @@ async function loadTerpopuler(slugSekarang) {
     }
 }
 
+// ── Alat baca: ukuran huruf + simpan artikel ────────────────────────
+// Dua hal kecil yang selalu ada di portal berita sungguhan:
+//   1. Tombol A- / A / A+ untuk mengatur besar huruf isi artikel. Pilihan
+//      pembaca disimpan di peramban, jadi tidak perlu diatur ulang setiap
+//      membuka artikel baru.
+//   2. Tombol Simpan: menaruh artikel ke daftar bacaan di peramban pembaca
+//      (localStorage). Tanpa akun, tanpa server -- jadi tidak ada data
+//      pribadi yang perlu disimpan di server.
+const KUNCI_SKALA = "nexshop_berita_skala_huruf";
+const KUNCI_SIMPAN = "nexshop_berita_disimpan";
+
+function bacaSkala() {
+    const n = Number(localStorage.getItem(KUNCI_SKALA));
+    return (n >= 0.9 && n <= 1.6) ? n : 1;
+}
+
+function pasangAlatBaca(article) {
+    // 1. Ukuran huruf
+    const terapkan = (nilai) => {
+        document.documentElement.style.setProperty("--art-skala", String(nilai));
+        try { localStorage.setItem(KUNCI_SKALA, String(nilai)); } catch (_) {}
+        const peta = [[0.9, "fontKecil"], [1, "fontNormal"], [1.15, "fontBesar"]];
+        peta.forEach(([v, id]) => {
+            const b = document.getElementById(id);
+            if (b) b.classList.toggle("is-aktif", Math.abs(v - nilai) < 0.01);
+        });
+    };
+
+    const bKecil = document.getElementById("fontKecil");
+    const bNormal = document.getElementById("fontNormal");
+    const bBesar = document.getElementById("fontBesar");
+    if (bKecil) bKecil.addEventListener("click", () => terapkan(0.9));
+    if (bNormal) bNormal.addEventListener("click", () => terapkan(1));
+    if (bBesar) bBesar.addEventListener("click", () => terapkan(1.15));
+    terapkan(bacaSkala());
+
+    // 2. Simpan artikel
+    const tombol = document.getElementById("simpanArtikelBtn");
+    const label = document.getElementById("simpanArtikelLabel");
+    if (!tombol || !article || !article.slug) return;
+
+    const daftarBaca = () => {
+        try {
+            const d = JSON.parse(localStorage.getItem(KUNCI_SIMPAN) || "[]");
+            return Array.isArray(d) ? d : [];
+        } catch (_) { return []; }
+    };
+
+    const sudahDisimpan = () => daftarBaca().some((x) => x && x.slug === article.slug);
+
+    const gambarTombol = () => {
+        const ada = sudahDisimpan();
+        tombol.classList.toggle("is-aktif", ada);
+        tombol.setAttribute("aria-pressed", ada ? "true" : "false");
+        tombol.querySelector("i").className = ada ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark";
+        if (label) label.textContent = ada ? "Tersimpan" : "Simpan";
+    };
+
+    tombol.addEventListener("click", () => {
+        let d = daftarBaca();
+        if (sudahDisimpan()) {
+            d = d.filter((x) => x && x.slug !== article.slug);
+        } else {
+            d.unshift({
+                slug: article.slug,
+                judul: article.title || "",
+                kategori: article.category || "",
+                gambar: article.image_url || "",
+                disimpan: new Date().toISOString()
+            });
+            d = d.slice(0, 100);   // batas wajar supaya penyimpanan peramban tidak penuh
+        }
+        try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(d)); } catch (_) {}
+        gambarTombol();
+    });
+
+    gambarTombol();
+}
+
 // ── Slot iklan di dalam artikel ────────────────────────────────────
 // ARAHAN PEMILIK TOKO (verbatim):
 //   "tambahkan siapa tau ada pihak yg mau isi iklan"
-// Wadahnya disisipkan renderArticle() setelah paragraf ke-5. Kalau belum
-// ada pemasang, tampil ajakan ke /pasang-iklan supaya ruang tetap berguna.
+//
+// Wadahnya disisipkan renderArticle() setelah paragraf ke-4 dan ke-9. Kalau
+// belum ada pemasang, slot pertama menampilkan ajakan ke /pasang-iklan dan
+// slot kedua disembunyikan -- dua kotak ajakan di satu artikel berlebihan.
+//
+// Kalau pemasangnya ada DUA atau lebih, slot kedua memakai iklan yang
+// berbeda supaya pembaca tidak melihat iklan yang sama dua kali.
 function muatIklanDalamArtikel() {
-    const wadah = document.getElementById("nwsAdDalamArtikel");
-    if (!wadah) return;
+    const wadah1 = document.getElementById("nwsAdDalamArtikel");
+    const wadah2 = document.getElementById("nwsAdDalamArtikel2");
+    if (!wadah1 && !wadah2) return;
 
     const ajakan = '<span class="nws-ad__label">Iklan</span>'
         + '<a class="nws-ad__rumah" href="/pasang-iklan">'
@@ -1197,22 +1343,41 @@ function muatIklanDalamArtikel() {
         + '<span class="nws-ad__rumah-teks">Dibaca pembaca yang sedang menyimak artikel.</span>'
         + "</a>";
 
+    const gambar = (x) => x.gambar_url
+        ? `<img class="nws-ad__img" src="${safeText(x.gambar_url, 500)}" alt="${safeText(x.judul || x.pemasang || "Iklan", 120)}" loading="lazy">`
+        : `<span class="nws-ad__teks">${safeText(x.judul || x.teks || x.pemasang || "Iklan", 160)}</span>`;
+
+    const blokIklan = (x) => '<span class="nws-ad__label">Iklan</span>'
+        + `<a class="nws-ad__link" href="${safeText(x.link, 300)}" target="_blank" rel="noopener nofollow sponsored">${gambar(x)}</a>`
+        + (x.pemasang ? `<span class="nws-ad__by">${safeText(x.pemasang, 80)}</span>` : "");
+
     fetch(`${API_BASE}/news/ads?slot=dalam-artikel`, { headers: { Accept: "application/json" } })
         .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then((j) => {
             const daftar = (j && j.data) || [];
-            wadah.hidden = false;
-            if (!daftar.length) { wadah.innerHTML = ajakan; return; }
-            wadah.innerHTML = daftar.map((x) => {
-                const isi = x.gambar_url
-                    ? `<img class="nws-ad__img" src="${safeText(x.gambar_url, 500)}" alt="${safeText(x.judul || x.pemasang || "Iklan", 120)}" loading="lazy">`
-                    : `<span class="nws-ad__teks">${safeText(x.judul || x.teks || x.pemasang || "Iklan", 160)}</span>`;
-                return '<span class="nws-ad__label">Iklan</span>'
-                    + `<a class="nws-ad__link" href="${safeText(x.link, 300)}" target="_blank" rel="noopener nofollow sponsored">${isi}</a>`
-                    + (x.pemasang ? `<span class="nws-ad__by">${safeText(x.pemasang, 80)}</span>` : "");
-            }).join("");
+
+            if (wadah1) {
+                wadah1.hidden = false;
+                wadah1.innerHTML = daftar.length ? blokIklan(daftar[0]) : ajakan;
+            }
+
+            if (wadah2) {
+                if (daftar.length > 1) {
+                    wadah2.hidden = false;
+                    wadah2.innerHTML = blokIklan(daftar[1]);
+                } else {
+                    // Hanya satu pemasang: cukup satu slot, sisanya dibiarkan
+                    // kosong (tidak disembunyikan diam-diam oleh CSS, tapi
+                    // benar-benar tidak ditampilkan).
+                    wadah2.hidden = true;
+                    wadah2.innerHTML = "";
+                }
+            }
         })
-        .catch(() => { wadah.hidden = false; wadah.innerHTML = ajakan; });
+        .catch(() => {
+            if (wadah1) { wadah1.hidden = false; wadah1.innerHTML = ajakan; }
+            if (wadah2) { wadah2.hidden = true; wadah2.innerHTML = ""; }
+        });
 }
 
 // ── Bilah kemajuan baca ────────────────────────────────────────────
@@ -1260,6 +1425,7 @@ async function loadArticle() {
         updateSeo(article);
         renderArticle(article, related);
         pasangProgresBaca();
+        pasangAlatBaca(article);
         muatIklanDalamArtikel();
 
     } catch (err) {
@@ -1275,6 +1441,6 @@ if (!SLUG || !/^[a-z0-9][a-z0-9\-]*[a-z0-9]$/.test(SLUG)) {
     loadArticle();
 }
 </script>
-<script src="/news-instagram-card.js?v=20261012-kategori-cari"></script>
+<script src="/news-instagram-card.js?v=20261013-fitur-portal"></script>
 </body>
 </html>

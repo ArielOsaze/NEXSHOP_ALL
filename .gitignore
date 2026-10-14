@@ -34,3 +34,6 @@ tmp/profil-*/
 
 # Berkas kunci rahasia uji -- JANGAN dilacak
 tmp/vapid.json
+
+# Berkas kerja penulisan berita (bahan mentah + hasil sementara)
+tmp/tulis/
