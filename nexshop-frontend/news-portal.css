@@ -2547,3 +2547,71 @@
     font-size: 0.8125rem;
     line-height: 1.7;
 }
+
+/* ==========================================================================
+   LABEL "IKLAN" YANG JELAS
+   --------------------------------------------------------------------------
+   Catatan dari pemeriksaan tampilan: label iklan yang hanya teks abu-abu kecil
+   mudah terlewat, sehingga blok iklan bisa disangka bagian dari daftar berita.
+   Untuk portal berita, label iklan yang JELAS itu wajib: pembaca berhak tahu
+   mana berita dan mana iklan.
+
+   Sekarang labelnya berupa pil kecil dengan latar dan garis tepi sendiri —
+   tetap tenang, tapi tidak mungkin terlewat.
+   ========================================================================== */
+
+.nws-ad__label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--nws-rule-strong);
+    border-radius: 999px;
+    background: var(--nws-band);
+    color: var(--nws-ink-soft);
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+/* Iklan teks (belum pakai gambar) tetap harus terlihat seperti iklan sungguhan,
+   bukan ruang kosong: diberi tinggi minimum, teks lebih besar, dan penanda
+   bahwa bloknya bisa diklik. */
+.nws-ad--dalam-daftar .nws-ad__link {
+    min-height: 6rem;
+}
+
+.nws-ad--dalam-daftar .nws-ad__teks {
+    position: relative;
+    padding-right: 2rem;
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+
+.nws-ad--dalam-daftar .nws-ad__teks::after {
+    content: "\2192";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    color: var(--nws-muted);
+    font-size: 1.25rem;
+    transition: transform var(--nws-dur-short) var(--nws-ease-out);
+}
+
+.nws-ad--dalam-daftar .nws-ad__link:hover .nws-ad__teks::after,
+.nws-ad--dalam-daftar .nws-ad__link:focus-visible .nws-ad__teks::after {
+    transform: translateY(-50%) translateX(0.25rem);
+    color: var(--nws-red);
+}
+
+/* Kotak samping: iklan teks juga diberi penanda klik. */
+.nws-ad--sidebar .nws-ad__teks {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+}
+
+.nws-ad--sidebar .nws-ad__link:hover .nws-ad__teks {
+    color: var(--nws-red);
+}

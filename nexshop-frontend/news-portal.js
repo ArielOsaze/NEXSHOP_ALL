@@ -1183,6 +1183,14 @@
                                     if (state.page === 1) load(1);
                                 } else {
                                     renderCategoryFilter(daftar);
+                                    /* Kategori dari URL bisa sama persis dengan state
+                                       (mis. /berita/kategori/esports saat daftar
+                                       kategori baru dimuat), sehingga cabang di atas
+                                       tidak jalan. Padahal alamat kanonik dan judul
+                                       halaman tetap perlu disesuaikan supaya mesin
+                                       pencari mencatat halaman kategori, bukan
+                                       halaman berita biasa. */
+                                    if (state.category) tulisUrlKategori();
                                 }
                                 fillSubscribeCategories(daftar);
                             } else {
