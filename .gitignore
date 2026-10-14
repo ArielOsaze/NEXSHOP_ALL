@@ -37,3 +37,7 @@ tmp/vapid.json
 
 # Berkas kerja penulisan berita (bahan mentah + hasil sementara)
 tmp/tulis/
+
+# Berkas sampah Windows (redirect ke perangkat nul)
+nul
+tmp/nul
