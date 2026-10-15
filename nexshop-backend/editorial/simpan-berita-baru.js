@@ -121,12 +121,43 @@ function slugDari(judul) {
 
     // 2. Kumpulkan hasil tulisan
     const hasil = [];
+    /* Dua sumber hasil:
+         hasil-baru-gabung.json  -> hasil semua batch dengan indeks global yang
+                                    sudah diperbaiki (dipakai lebih dulu)
+         hasil-baru-<n>.json     -> berkas batch tunggal (kalau ada yang belum
+                                    masuk ke berkas gabungan)
+       Menggabungkan keduanya dan membuang duplikat berdasarkan indeks. */
+    const sudahAda = new Set();
+
+    const berkasGabung = path.join(FOLDER, "hasil-baru-gabung.json");
+    if (fs.existsSync(berkasGabung)) {
+        try {
+            const d = JSON.parse(fs.readFileSync(berkasGabung, "utf8"));
+            if (Array.isArray(d)) {
+                d.forEach((x) => {
+                    if (x && Number.isInteger(x.indeks)) { hasil.push(x); sudahAda.add(x.indeks); }
+                });
+            }
+            console.log(`  hasil gabungan: ${sudahAda.size} entri`);
+        } catch (e) {
+            console.log(`  ⚠️  hasil-baru-gabung.json tidak terbaca`);
+        }
+    }
+
     const berkasHasil = fs.readdirSync(FOLDER).filter((f) => /^hasil-baru-\d+\.json$/.test(f))
         .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
     berkasHasil.forEach((f) => {
+        const nomorBatch = Number(f.match(/\d+/)[0]);
         try {
             const d = JSON.parse(fs.readFileSync(path.join(FOLDER, f), "utf8"));
-            if (Array.isArray(d)) d.forEach((x) => hasil.push(x));
+            if (!Array.isArray(d)) return;
+            d.forEach((x) => {
+                if (!x || !Number.isInteger(x.indeks)) return;
+                const g = (nomorBatch - 1) * 10 + x.indeks;   // indeks global
+                if (sudahAda.has(g)) return;
+                sudahAda.add(g);
+                hasil.push({ ...x, indeks: g });
+            });
         } catch (e) {
             console.log(`  ⚠️  ${f} tidak terbaca`);
         }
@@ -163,24 +194,48 @@ function slugDari(judul) {
         if (!judul || judul.length < 25) alasan.push("judul terlalu pendek");
         if (EMOJI.test(judul) || EMOJI.test(teks)) alasan.push("ada emoji/ikon");
         if (MEDIA.test(teks) || MEDIA.test(judul)) alasan.push("menyebut media sumber");
+
+        /* Judul kembar diperiksa HANYA terhadap berita yang sudah ada di
+           basis data. Sebelumnya himpunan judul ikut ditambahi hasil batch
+           ini sendiri, sehingga saat batch dijalankan ulang seluruh isinya
+           saling dianggap kembar dan 55 berita yang sebenarnya sehat
+           ditolak. Yang benar: satu batch berisi judul unik, dan
+           dibandingkan dengan isi portal. */
         if (judulAda.has(judul.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim())) alasan.push("judul kembar");
 
+        /* Slug: kalau sudah dipakai, tambahkan penanda batch supaya unik.
+           Tidak menjadikannya alasan penolakan -- slug yang bentrok bisa
+           diselesaikan mesin, tidak perlu membuang tulisannya. */
         let slug = slugDari(judul);
-        if (!slug) alasan.push("slug kosong");
-        if (slugAda.has(slug)) slug = slug.slice(0, 88) + "-" + String(x.indeks);
-        if (slugAda.has(slug)) alasan.push("slug bentrok");
+        if (!slug) { alasan.push("slug kosong"); }
+        else if (slugAda.has(slug)) {
+            const cadangan = slug.slice(0, 86) + "-" + String(x.indeks);
+            slug = slugAda.has(cadangan) ? cadangan + "-" + Date.now().toString(36) : cadangan;
+        }
 
         if (alasan.length) { ditolak.push({ judul, alasan }); continue; }
 
         slugAda.add(slug);
-        judulAda.add(judul.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
         siap.push({ ...x, judul, slug, paragraf, kata, bahan: b, kategori: x.kategori || (b && b.kategori) || "Esports" });
     }
 
     console.log(`  lolos pemeriksaan: ${siap.length}`);
     console.log(`  ditolak          : ${ditolak.length}`);
     if (ditolak.length) {
-        ditolak.slice(0, 8).forEach((d) => console.log(`    ❌ ${d.alasan.join(", ")} — ${String(d.judul).slice(0, 44)}`));
+        /* Dikelompokkan per alasan: 55 baris "❌" berturut-turut tidak
+           memberi tahu apa pun. Yang berguna adalah berapa yang gagal
+           karena hal apa, supaya perbaikannya terarah. */
+        const perAlasan = {};
+        ditolak.forEach((d) => d.alasan.forEach((a) => {
+            const kunci = a.replace(/\(.*\)/, "(...)").replace(/\d+/g, "N");
+            perAlasan[kunci] = (perAlasan[kunci] || 0) + 1;
+        }));
+        console.log("\n  alasan penolakan:");
+        Object.entries(perAlasan).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {
+            console.log(`    ${String(v).padStart(3)}  ${k}`);
+        });
+        console.log("\n  10 penolakan pertama:");
+        ditolak.slice(0, 10).forEach((d) => console.log(`    [${String(d.judul).slice(0, 40)}] ${d.alasan.join(", ")}`));
     }
 
     // 5. Unduh gambar unik

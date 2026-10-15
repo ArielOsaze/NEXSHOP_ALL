@@ -692,6 +692,46 @@
         SLOT_IKLAN.forEach(renderSlotIklan);
     }
 
+    /* ─────────────────────────────────────────────────────────────────────
+       SOROTAN: PS5 DI PC
+
+       ARAHAN PEMILIK TOKO (verbatim):
+         "highlight bagian berita yg ps5 bisa dimainin di pc"
+
+       Berita bertanda `is_featured` (diisi saat redaksi menyimpan berita
+       bertema PS5/PlayStation di PC) ditampilkan di bagian khusus ini,
+       terpisah dari daftar berita biasa, supaya mudah ditemukan.
+       ───────────────────────────────────────────────────────────────────── */
+    function renderPs5Pc() {
+        var wadah = document.getElementById("nwsPs5pcSection");
+        var list = document.getElementById("nwsPs5pcList");
+        if (!wadah || !list) return;
+
+        fetch(API_BASE + "/news/articles?featured=true&limit=5", { headers: { Accept: "application/json" } })
+            .then(function (r) {
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                return r.json();
+            })
+            .then(function (j) {
+                var daftar = (j && j.data) || [];
+                if (!daftar.length) { wadah.hidden = true; return; }
+                wadah.hidden = false;
+                list.innerHTML = daftar.map(function (a) {
+                    var img = a.image_url
+                        ? '<img class="nws-ps5pc__img" src="' + esc(a.image_url) + '" alt="' + esc(a.image_alt || a.title) + '" loading="lazy">'
+                        : '<span class="nws-ps5pc__img nws-ps5pc__img--kosong" aria-hidden="true"><i class="fa-brands fa-playstation" aria-hidden="true"></i></span>';
+                    return '<a class="nws-ps5pc__kartu" href="' + esc(articlePath(a.slug)) + '">'
+                        + img
+                        + '<span class="nws-ps5pc__badge">PS5 di PC</span>'
+                        + '<span class="nws-ps5pc__judul">' + esc(a.title) + "</span>"
+                        + "</a>";
+                }).join("");
+            })
+            .catch(function () {
+                /* sorotan gagal dimuat: biarkan tersembunyi, portal tetap utuh */
+            });
+    }
+
     function renderSubscribe() {
         var cfg = SAMPLE.subscribe;
         if (!els.subscribe) return;
@@ -1339,6 +1379,7 @@
     renderOpinion();
     renderWebinar();
     renderIklan();
+    renderPs5Pc();
     renderSubscribe();
 
     /* Tanggal hari ini di bar atas. Ditulis dari perangkat pembaca, jadi

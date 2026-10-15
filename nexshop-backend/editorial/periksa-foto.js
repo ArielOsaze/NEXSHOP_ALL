@@ -16,8 +16,8 @@ const lib = require("./lib-berita.js");
         .select("id, title, category, image_url, image_credit");
     if (error) { console.log("  ❌ " + error.message); return; }
 
-    const adaFoto = semua.filter((b) => b.image_url && b.image_url.startsWith("http"));
-    const tanpaFoto = semua.filter((b) => !b.image_url || !b.image_url.startsWith("http"));
+    const adaFoto = semua.filter((b) => b.image_url && (/^https?:\/\//i.test(b.image_url) || /^\/images\//i.test(b.image_url)));
+            const tanpaFoto = semua.filter((b) => !b.image_url || !(/^https?:\/\//i.test(b.image_url) || /^\/images\//i.test(b.image_url)));
 
     console.log(`\n  ═══ FOTO DI DATABASE ═══`);
     console.log(`    total berita    : ${semua.length}`);

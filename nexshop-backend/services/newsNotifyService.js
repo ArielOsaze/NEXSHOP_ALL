@@ -65,11 +65,11 @@ async function artikelBaruSejak(sejakIso, maks) {
     const now = new Date().toISOString();
     const { data, error, count } = await supabase
         .from("news_articles")
-        .select("id, title, slug, category, published_at, image_url", { count: "exact" })
+        .select("id, title, slug, category, published_at, created_at, image_url", { count: "exact" })
         .eq("status", "published")
         .lte("published_at", now)
-        .gt("published_at", sejakIso)
-        .order("published_at", { ascending: false })
+        .or(`published_at.gt.${sejakIso},created_at.gt.${sejakIso}`)
+        .order("created_at", { ascending: false })
         .limit(maks);
     if (error) throw error;
     return { daftar: data || [], jumlah: count || (data || []).length };
