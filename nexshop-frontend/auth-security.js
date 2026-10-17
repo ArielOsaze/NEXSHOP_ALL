@@ -128,13 +128,16 @@
             //
             // Jadi: (1) paksa "dark" kalau halaman portal, (2) pastikan
             // kelasnya benar-benar terpasang sebelum render.
-            const halamanPortal = document.documentElement.classList.contains("pr-dark")
-                || location.pathname.startsWith("/portal-reseller");
-            if (halamanPortal) {
-                document.documentElement.classList.add("dark");
-                document.documentElement.setAttribute("data-theme", "dark");
-            }
-            const temaGelap = document.documentElement.classList.contains("dark");
+            // Tema widget MENGIKUTI tema halaman, jangan dipaksa.
+            //
+            // Dulu blok ini memaksa portal reseller GELAP ("pr-dark"), dan
+            // akibatnya setiap kali Turnstile dipasang, atribut data-theme
+            // halaman ditimpa menjadi "dark" — portal yang sudah terang
+            // berubah gelap setelah captcha muncul, termasuk seluruh
+            // variabel warna yang dibaca CSS. Sekarang tema dibaca, bukan
+            // ditentukan di sini; theme-init.js yang memutuskan.
+            const temaGelap = document.documentElement.getAttribute("data-theme") === "dark"
+                || document.documentElement.classList.contains("dark");
             // Ukuran widget: default Cloudflare 300px KAKU, padahal kolom form
             // 314px (admin) sampai 480px (portal) -> sisa ruang kosong di kanan
             // sehingga tepi widget tidak sejajar dengan input di atasnya.
