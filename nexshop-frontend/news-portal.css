@@ -2787,3 +2787,49 @@
    seperti dua gaya berbeda padahal satu komponen). */
 .nws-ps5pc__kartu:visited .nws-ps5pc__judul { color: var(--nws-on-bar); }
 .nws-ps5pc__kartu:visited:hover .nws-ps5pc__judul { color: var(--cyan, #22D3EE); }
+
+/* ==========================================================================
+   TAB RAIL KANAN (Terpopuler / Terbaru)
+   Pola portal berita besar: satu rail, dua urutan, tab kecil di kepala rail.
+   ========================================================================== */
+.nws-side__head--tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nws-space-sm);
+}
+.nws-head__judul {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+}
+.nws-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+.nws-tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--nws-muted);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    min-height: 30px;
+}
+.nws-tab:hover { color: var(--nws-ink); }
+.nws-tab.is-active {
+    color: var(--nws-accent, #22D3EE);
+    background: var(--nws-band);
+}
+.nws-tab:focus-visible {
+    outline: 2px solid var(--nws-accent, #22D3EE);
+    outline-offset: 2px;
+}

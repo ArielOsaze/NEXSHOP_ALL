@@ -50,14 +50,14 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="manifest" href="/manifest.json">
     <link rel="alternate" type="application/rss+xml" title="NexShop News — Berita Terbaru" href="/berita/rss.xml">
-    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261018-topik3">
+    <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261018-kompas">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-    <script src="/theme-init.js?v=20261018-topik3"></script>
-    <script defer src="/clean-url.js?v=20261018-topik3"></script>
-    <script defer src="/legal-modal.js?v=20261018-topik3"></script>
-    <script defer src="/cookie-consent.js?v=20261018-topik3"></script>
-    <link rel="stylesheet" href="/style.css?v=20261018-topik3">
-    <link rel="stylesheet" href="/news-portal.css?v=20261018-topik3">
+    <script src="/theme-init.js?v=20261018-kompas"></script>
+    <script defer src="/clean-url.js?v=20261018-kompas"></script>
+    <script defer src="/legal-modal.js?v=20261018-kompas"></script>
+    <script defer src="/cookie-consent.js?v=20261018-kompas"></script>
+    <link rel="stylesheet" href="/style.css?v=20261018-kompas">
+    <link rel="stylesheet" href="/news-portal.css?v=20261018-kompas">
 </head>
 
 <body class="news-page">
@@ -177,20 +177,7 @@
             <div class="nws-lead__side" id="nwsLeadSide"></div>
         </section>
 
-        <!-- ══════════════════════════════════════════════════════════════════════
-             SOROTAN: PS5 DI PC
-             Berita tentang game PlayStation yang bisa dimainkan di PC.
-             Diisi dari /api/news/articles?featured=true. Kalau belum ada
-             beritanya, bagian ini disembunyikan.
-             ══════════════════════════════════════════════════════════════════ -->
-        <section class="nws-shell nws-ps5pc" id="nwsPs5pcSection" aria-label="PS5 di PC" hidden>
-            <div class="nws-section__head">
-                <h2 class="nws-section__title">PS5 di PC</h2>
-                <span class="nws-section__count">Game PlayStation yang bisa kamu mainkan di PC</span>
-                <a class="nws-section__link" id="nwsPs5pcAll" href="/berita?q=PS5%20PC">Lihat semua</a>
-            </div>
-            <div class="nws-ps5pc__list" id="nwsPs5pcList" aria-live="polite"></div>
-        </section>
+
 
         <!-- ══════════════════════════════════════════════════════════════════
              TOPIK HANGAT
@@ -214,7 +201,13 @@
                 <div class="pagination-wrap" id="paginationWrap" aria-label="Navigasi halaman"></div>
             </div>
             <aside class="nws-spotlight__rail" aria-label="Terpopuler">
-                <h2 class="nws-side__head">Terpopuler</h2>
+                <div class="nws-side__head nws-side__head--tabs">
+                    <h2 class="nws-head__judul">Terpopuler</h2>
+                    <div class="nws-tabs" role="tablist" aria-label="Urutan berita populer">
+                        <button class="nws-tab is-active" type="button" role="tab" aria-selected="true" data-urut="populer">Populer</button>
+                        <button class="nws-tab" type="button" role="tab" aria-selected="false" data-urut="baru">Terbaru</button>
+                    </div>
+                </div>
                 <ul class="nws-popular" id="nwsPopular"></ul>
                 <!-- SLOT IKLAN: SIDEBAR (kotak) -->
                 <div class="nws-ad nws-ad--sidebar" id="nwsAdSidebar" aria-label="Iklan" hidden></div>
@@ -311,10 +304,10 @@
         </div>
     </footer>
 
-    <link rel="stylesheet" href="/inline-styles.css?v=20261018-topik3">
-    <script defer src="/csp-legacy-handlers.js?v=20261018-topik3"></script>
-    <script defer src="/news-sample-data.js?v=20261018-topik3"></script>
-    <script defer src="/news-portal.js?v=20261018-topik3"></script>
+    <link rel="stylesheet" href="/inline-styles.css?v=20261018-kompas">
+    <script defer src="/csp-legacy-handlers.js?v=20261018-kompas"></script>
+    <script defer src="/news-sample-data.js?v=20261018-kompas"></script>
+    <script defer src="/news-portal.js?v=20261018-kompas"></script>
 </body>
 
 </html>

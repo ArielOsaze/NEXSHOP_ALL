@@ -90,6 +90,7 @@
         category: "",
         search: "",
         totalPages: 1,
+        urut: "populer",
         loading: false,
         articles: [],
         categories: []
@@ -692,54 +693,7 @@
         SLOT_IKLAN.forEach(renderSlotIklan);
     }
 
-    /* ─────────────────────────────────────────────────────────────────────
-       SOROTAN: PS5 DI PC
-
-       ARAHAN PEMILIK TOKO (verbatim):
-         "highlight bagian berita yg ps5 bisa dimainin di pc"
-
-       Berita bertanda `is_featured` (diisi saat redaksi menyimpan berita
-       bertema PS5/PlayStation di PC) ditampilkan di bagian khusus ini,
-       terpisah dari daftar berita biasa, supaya mudah ditemukan.
-       ───────────────────────────────────────────────────────────────────── */
-    function renderPs5Pc() {
-        var wadah = document.getElementById("nwsPs5pcSection");
-        var list = document.getElementById("nwsPs5pcList");
-        if (!wadah || !list) return;
-
-        fetch(API_BASE + "/news/articles?featured=true&limit=4", { headers: { Accept: "application/json" } })
-            .then(function (r) {
-                if (!r.ok) throw new Error("HTTP " + r.status);
-                return r.json();
-            })
-            .then(function (j) {
-                var daftar = (j && j.data) || [];
-                if (!daftar.length) { wadah.hidden = true; return; }
-                wadah.hidden = false;
-                /* "Lihat semua" membawa jumlah nyata, bukan tautan hiasan. */
-                var tautanSemua = document.getElementById("nwsPs5pcAll");
-                if (tautanSemua) {
-                    tautanSemua.textContent = daftar.length >= 4
-                        ? "Lihat semua"
-                        : "Lihat semua (" + daftar.length + ")";
-                }
-                list.innerHTML = daftar.map(function (a) {
-                    var img = a.image_url
-                        ? '<img class="nws-ps5pc__img" src="' + esc(a.image_url) + '" alt="' + esc(a.image_alt || a.title) + '" loading="lazy">'
-                        : '<span class="nws-ps5pc__img nws-ps5pc__img--kosong" aria-hidden="true"><i class="fa-brands fa-playstation" aria-hidden="true"></i></span>';
-                    return '<a class="nws-ps5pc__kartu" href="' + esc(articlePath(a.slug)) + '">'
-                        + img
-                        + '<span class="nws-ps5pc__badge">PS5 di PC</span>'
-                        + '<span class="nws-ps5pc__judul">' + esc(a.title) + "</span>"
-                        + "</a>";
-                }).join("");
-            })
-            .catch(function () {
-                /* sorotan gagal dimuat: biarkan tersembunyi, portal tetap utuh */
-            });
-    }
-
-    function renderSubscribe() {
+function renderSubscribe() {
         var cfg = SAMPLE.subscribe;
         if (!els.subscribe) return;
         if (!cfg || !cfg.enabled) {
@@ -993,25 +947,33 @@
     function renderPopular(articles) {
         if (!els.popular) return;
 
-        var ranked = articles.slice().sort(function (a, b) {
-            return (Number(b.view_count) || 0) - (Number(a.view_count) || 0);
-        }).slice(0, 5);
+        /* Dua urutan seperti portal berita besar (Kompas/Tempo):
+           "Populer" = jumlah dibaca, "Terbaru" = waktu terbit.
+           Kalau semua view_count masih 0, peringkat populer tidak bermakna,
+           jadi memakai urutan terbaru -- lebih jujur. */
+        var urutBaru = state.urut === "baru";
+        var daftar = urutBaru
+            ? articles.slice().sort(function (a, b) {
+                return new Date(b.published_at || 0) - new Date(a.published_at || 0);
+            })
+            : articles.slice().sort(function (a, b) {
+                return (Number(b.view_count) || 0) - (Number(a.view_count) || 0);
+            });
 
-        /* Kalau semua view_count masih 0, urutan "terpopuler" tidak bermakna.
-           Lebih jujur memakai urutan terbaru daripada memasang peringkat
-           yang tidak berdasar. */
-        var hasViews = ranked.some(function (article) { return (Number(article.view_count) || 0) > 0; });
-        if (!hasViews) ranked = articles.slice(0, 5);
+        var hasViews = daftar.some(function (a) { return (Number(a.view_count) || 0) > 0; });
+        if (!urutBaru && !hasViews) daftar = articles.slice();
 
-        if (!ranked.length) {
+        daftar = daftar.slice(0, 5);
+
+        if (!daftar.length) {
             els.popular.innerHTML = "";
             return;
         }
 
-        els.popular.innerHTML = ranked.map(function (article, index) {
-            var label = hasViews
-                ? (Number(article.view_count) || 0).toLocaleString("id-ID") + " kali dibaca"
-                : relativeDate(article.published_at);
+        els.popular.innerHTML = daftar.map(function (article, index) {
+            var label = urutBaru || !hasViews
+                ? relativeDate(article.published_at)
+                : (Number(article.view_count) || 0).toLocaleString("id-ID") + " kali dibaca";
             return '<li class="nws-popular__item">'
                 + '<span class="nws-popular__rank">' + String(index + 1).padStart(2, "0") + "</span>"
                 + "<span>"
@@ -1453,6 +1415,25 @@
         });
     }
 
+    /* Tab Terpopuler / Terbaru di rail kanan (pola Kompas & Tempo). */
+    var wadahTab = document.querySelector(".nws-tabs");
+    if (wadahTab) {
+        wadahTab.addEventListener("click", function (event) {
+            var tombol = event.target.closest("[data-urut]");
+            if (!tombol) return;
+            var urut = tombol.getAttribute("data-urut");
+            if (urut === state.urut) return;
+            state.urut = urut;
+            var semua = wadahTab.querySelectorAll("[data-urut]");
+            for (var i = 0; i < semua.length; i += 1) {
+                var aktif = semua[i].getAttribute("data-urut") === urut;
+                semua[i].classList.toggle("is-active", aktif);
+                semua[i].setAttribute("aria-selected", aktif ? "true" : "false");
+            }
+            renderPopular(state.articles || []);
+        });
+    }
+
     if (els.searchForm) {
         els.searchForm.addEventListener("submit", function (event) {
             event.preventDefault();
@@ -1472,7 +1453,6 @@
     renderOpinion();
     renderWebinar();
     renderIklan();
-    renderPs5Pc();
     renderSubscribe();
 
     /* Tanggal hari ini di bar atas. Ditulis dari perangkat pembaca, jadi
