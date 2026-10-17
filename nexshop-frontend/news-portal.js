@@ -1083,7 +1083,7 @@
 
         var hitung = {};
         (articles || []).forEach(function (a) {
-            (Array.isArray(a.tags) ? a.tags : []).forEach(function (t) {
+            (Array.isArray(a.tags) ? a.tags : []).concat(Array.isArray(a.keywords) ? a.keywords : []).forEach(function (t) {
                 var nama = String(t || "").trim();
                 if (!nama || nama.length > 32) return;
                 hitung[nama] = (hitung[nama] || 0) + 1;
@@ -1118,7 +1118,7 @@
             var awalan = t.jenis === "tag" ? "#" : "";
             return '<a class="nws-topik__chip" href="/berita?q=' + encodeURIComponent(t.nama) + '"'
                 + ' data-topik="' + esc(t.nama) + '" data-jenis="' + t.jenis + '">' + awalan + esc(t.nama)
-                + '<span class="nws-topik__jumlah">' + t.jumlah + "</span></a>";
+                + ' <span class="nws-topik__jumlah">' + t.jumlah + "</span></a>";
         }).join("");
     }
 

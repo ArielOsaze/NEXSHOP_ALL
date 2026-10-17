@@ -406,6 +406,18 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 }
 .rs-portal-page .form-control::placeholder,
 .rs-portal-page input::placeholder { color: #7A8E9B !important; }
+/* Ikon di dalam kolom pencarian memakai posisi absolut; tanpa padding kiri
+   teks placeholder menabrak ikon (terlihat sebagai huruf pertama terpotong). */
+.rs-portal-page .tv-search-input-wrap { position: relative !important; }
+.rs-portal-page .tv-search-input-wrap input { padding-left: 38px !important; }
+.rs-portal-page .tv-search-input-wrap svg {
+    position: absolute !important;
+    left: 12px !important; top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 16px !important; height: 16px !important;
+    color: #5B7180 !important; stroke: currentColor !important;
+    pointer-events: none;
+}
 .rs-portal-page .form-label, .rs-portal-page label { color: #3E5563 !important; }
 .rs-portal-page .tv-cat-tab-btn {
     background: #FFFFFF !important; color: #3E5563 !important;
