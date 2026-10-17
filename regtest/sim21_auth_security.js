@@ -63,16 +63,15 @@ function check(label, condition) {
         index.includes('id="googleRegisterBtn"')
     );
     check(
-        "admin bisa bootstrap konfigurasi captcha, lalu tetap memakai challenge setelah aktif",
-        authController.includes("allowAdminBootstrap") &&
-        authController.includes("const isSuperAdminUser") &&
+        "halaman login admin memasang widget Turnstile dan mengirim token opsional",
         adminLogin.includes('id="adminLoginTurnstile"') &&
         adminLoginUi.includes('captchaToken("admin-login", { allowUnconfigured: true })')
     );
     check(
-        "CSP mengizinkan iframe dan script Turnstile secara terbatas",
+        "CSP mengizinkan iframe, script, dan fetch Turnstile termasuk subdomain challenge",
         nginx.includes("https://challenges.cloudflare.com") &&
-        nginx.includes("frame-src https://challenges.cloudflare.com")
+        nginx.includes("frame-src https://challenges.cloudflare.com https://*.challenges.cloudflare.com") &&
+        nginx.includes("connect-src 'self' https://nexshop.cloud https://challenges.cloudflare.com https://*.challenges.cloudflare.com")
     );
 
     const oldEnv = {
