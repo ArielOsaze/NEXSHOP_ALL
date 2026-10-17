@@ -815,3 +815,20 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
     color: #5B7180 !important;
     -webkit-text-fill-color: #5B7180 !important;
 }
+/* Lapisan gelap mematikan SEMUA button[type=button] di dalam #sectionAuth
+   dengan :has(#sectionAuth) + !important, termasuk tombol banner cookie
+   yang dirender di body. Selektor setara + kelas banner mengembalikan
+   tombol primer ke biru. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) .nexshop-cookie-banner button.nexshop-cookie-button--primary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .nexshop-cookie-banner button.nexshop-cookie-button--primary:not(.primary) {
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #0E6A9B !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) .nexshop-cookie-banner button.nexshop-cookie-button:not(.nexshop-cookie-button--primary) {
+    background: #F5F9FC !important;
+    color: #12242E !important;
+    -webkit-text-fill-color: #12242E !important;
+    border: 1px solid #C9D9E3 !important;
+}
