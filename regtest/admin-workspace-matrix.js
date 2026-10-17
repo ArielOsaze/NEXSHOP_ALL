@@ -21,7 +21,7 @@ const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe';
    await p.goto(f.base+'/admin/dashboard.html',{waitUntil:'networkidle2'});
    await p.waitForFunction(()=>document.getElementById('adminGateOverlay').classList.contains('is-open'));
    const views=await p.$$eval('#sidebarNav [data-view]',ns=>ns.map(n=>({id:n.dataset.view,label:n.textContent.trim()})));
-   assert.equal(views.length,19);
+   assert.equal(views.length,20);
    if(role==='admin')inventory.push(...await p.$$eval('.view-section',ns=>ns.map(n=>({id:n.id,controls:[...n.querySelectorAll('button,input,select,textarea,a')].map(c=>({tag:c.tagName,id:c.id,label:(c.textContent||c.getAttribute('aria-label')||c.getAttribute('placeholder')||'').trim().slice(0,140),handler:c.getAttribute('data-csp-onclick')||null})),forms:n.querySelectorAll('form').length,tables:n.querySelectorAll('table').length}))));
    await p.screenshot({path:path.join(out,`workspace-${role}-desktop.png`),fullPage:true});
    for(const v of views){

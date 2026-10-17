@@ -51,6 +51,14 @@
             return;
         }
 
+        // Portal reseller: TERANG SAJA, sama seperti marketplace dan berita.
+        // Desain barunya mengikuti konsol referensi (sidebar biru + kertas
+        // putih), jadi preferensi gelap tersimpan tidak boleh menimpanya.
+        if (path.startsWith("/portal-reseller")) {
+            apply("light", false);
+            return;
+        }
+
         const key = isAdmin ? "nexshop-admin-theme" : "nexshop-public-theme";
         // Dashboard admin: GELAP sebagai bawaan.
         //
@@ -74,9 +82,9 @@
         // lamanya dipakai, perbaikan ini tidak akan terasa untuk siapa pun
         // yang pernah membuka dashboard sebelumnya -- dan itu justru semua
         // admin yang aktif.
-        const penandaMigrasi = "nexshop-admin-dark-2";
+        const penandaMigrasi = "nexshop-admin-ref-light-1";
         if (isAdmin && !localStorage.getItem(penandaMigrasi)) {
-            localStorage.setItem(key, "dark");
+            localStorage.setItem(key, "light");
             localStorage.setItem(penandaMigrasi, "1");
             localStorage.removeItem("nexshop-admin-workspace-v2");
         }
@@ -102,6 +110,6 @@
             : ((storedTheme || cookieTheme) === "light" ? "light" : "dark");
         apply(theme, isAdmin);
     } catch {
-        apply("dark", true);
+        apply("light", true);
     }
 })();

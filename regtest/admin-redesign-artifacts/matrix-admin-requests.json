@@ -192,6 +192,16 @@
     },
     {
       "method": "GET",
+      "path": "/api/news/admin/ads",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/ads",
+      "body": ""
+    },
+    {
+      "method": "GET",
       "path": "/api/ai/knowledge",
       "body": ""
     },
@@ -246,6 +256,15 @@
       "body": ""
     }
   ],
-  "unknown": [],
+  "unknown": [
+    {
+      "method": "GET",
+      "path": "/api/news/admin/ads"
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/ads"
+    }
+  ],
   "errors": []
 }

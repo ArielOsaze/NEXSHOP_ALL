@@ -68,6 +68,8 @@ async function loadCurrentUser() {
         if (res.ok) {
             currentUser = await res.json();
             document.getElementById("topbarUserName").textContent = currentUser.fullname || currentUser.name || "Admin";
+            const greetingName = document.getElementById("dashGreetingName");
+            if (greetingName) greetingName.textContent = currentUser.fullname || currentUser.name || "Admin";
 
             const roleBadge = document.getElementById("topbarUserRole");
             if (currentUser.role === "staff") {
@@ -6388,6 +6390,38 @@ document.querySelectorAll("[data-admin-task]").forEach(button => button.addEvent
     // Use existing navigation so independently loaded view modules still initialize.
     document.querySelector(`#sidebarNav [data-view="${button.dataset.adminTask}"]`)?.click();
 }));
+
+/* Kartu statistik: panah membuka view yang memang memuat angka itu.
+   Memakai switchView yang sama dengan menu, jadi tidak ada rute kedua. */
+document.querySelectorAll("#view-dashboard [data-goto]").forEach(link => link.addEventListener("click", (event) => {
+    event.preventDefault();
+    switchView(link.dataset.goto);
+}));
+
+/* Jam & sapaan beranda. Waktu memakai WIB supaya sama dengan notifikasi
+   login dan log admin, bukan zona perangkat yang bisa berbeda. */
+(() => {
+    const clock = document.getElementById("dashClock");
+    const dateEl = document.getElementById("dashTodayDate");
+    const prefix = document.getElementById("dashGreetingPrefix");
+    if (!clock && !dateEl && !prefix) return;
+
+    const timeFmt = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jakarta" });
+    const dateFmt = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+    const hourFmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Jakarta" });
+
+    const render = () => {
+        const now = new Date();
+        if (clock) clock.textContent = `${timeFmt.format(now)} WIB`;
+        if (dateEl) dateEl.textContent = dateFmt.format(now);
+        if (prefix) {
+            const hour = Number(hourFmt.format(now));
+            prefix.textContent = hour < 11 ? "Selamat pagi," : hour < 15 ? "Selamat siang," : hour < 18 ? "Selamat sore," : "Selamat malam,";
+        }
+    };
+    render();
+    setInterval(render, 30000);
+})();
 // Recent activity is operational; optional AI/technical panels stay available below it.
 const advisorRow = document.querySelector(".ai-advisor-card")?.closest(".row");
 if (advisorRow?.parentElement.id === "view-dashboard") advisorRow.parentElement.append(advisorRow);

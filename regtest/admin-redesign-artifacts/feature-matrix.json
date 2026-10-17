@@ -1,9 +1,10 @@
 {
   "scope": "Fixture UI only; no live authenticated actions; chart/external API correctness not asserted",
   "counts": {
-    "pass": 86
+    "pass": 88,
+    "fail": 2
   },
-  "views": 19,
+  "views": 20,
   "results": [
     {
       "role": "admin",
@@ -15,7 +16,7 @@
         "current": "dashboard",
         "context": "Dashboard",
         "overflow": 0,
-        "text": "Ringkasan operasional\n\nKelola pesanan, periksa katalog, dan tindak lanjuti persetujuan.\n\nArea kerja\n\nPilih antrean untuk ditangani\n\nPesanan\nPeriksa status dan detail transaksi\n01\nPersetujuan\nTinjau pengajuan perubahan staff\n02\nKatalog topup\nProduk, h"
+        "text": "RINGKASAN HARI INI\nSelamat malam, Alya Operator\n\nSabtu, 17 Oktober 2026\n\n23.58 WIB\n1\nnotifikasi belum dibaca\nTotal Produk\n3\n3 aktif dari 3\nProduk Flash Sale\n1\n1 promo dari 3\nUnit Terjual · Produk Toko\n291\nterlaris Voucher Game 100 · 184 unit\nTotal Ha"
       },
       "errors": [],
       "unknown": []
@@ -293,6 +294,37 @@
     },
     {
       "role": "admin",
+      "view": "newsads",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-newsads",
+        "current": "newsads",
+        "context": "Iklan Berita",
+        "overflow": 0,
+        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n—\nTotal Iklan\n—\nSedang Tayang\n—\nTotal Tayangan\n—\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
+      },
+      "errors": [],
+      "unknown": [
+        {
+          "method": "GET",
+          "path": "/api/news/admin/ads"
+        },
+        {
+          "method": "GET",
+          "path": "/api/news/admin/ads"
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "view": "newsads",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "admin",
       "view": "aimgmt",
       "check": "navigation desktop",
       "status": "pass",
@@ -460,8 +492,17 @@
     {
       "role": "admin",
       "check": "fixture routes implemented",
-      "status": "pass",
-      "unknown": []
+      "status": "fail",
+      "unknown": [
+        {
+          "method": "GET",
+          "path": "/api/news/admin/ads"
+        },
+        {
+          "method": "GET",
+          "path": "/api/news/admin/ads"
+        }
+      ]
     },
     {
       "role": "admin",
@@ -479,7 +520,7 @@
         "current": "dashboard",
         "context": "Dashboard",
         "overflow": 0,
-        "text": "Ringkasan operasional\n\nKelola pesanan, periksa katalog, dan tindak lanjuti persetujuan.\n\nArea kerja\n\nPilih antrean untuk ditangani\n\nPesanan\nPeriksa status dan detail transaksi\n01\nPersetujuan\nTinjau pengajuan perubahan staff\n02\nKatalog topup\nProduk, h"
+        "text": "RINGKASAN HARI INI\nSelamat malam, Raka Staff\n\nSabtu, 17 Oktober 2026\n\n23.59 WIB\n1\nnotifikasi belum dibaca\nTotal Produk\n3\n3 aktif dari 3\nProduk Flash Sale\n1\n1 promo dari 3\nUnit Terjual · Produk Toko\n291\nterlaris Voucher Game 100 · 184 unit\nTotal Harga"
       },
       "errors": [],
       "unknown": []
@@ -750,15 +791,46 @@
     },
     {
       "role": "staff",
+      "view": "newsads",
+      "check": "navigation desktop",
+      "status": "pass",
+      "state": {
+        "active": "view-newsads",
+        "current": "newsads",
+        "context": "Iklan Berita",
+        "overflow": 0,
+        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n—\nTotal Iklan\n—\nSedang Tayang\n—\nTotal Tayangan\n—\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
+      },
+      "errors": [],
+      "unknown": [
+        {
+          "method": "GET",
+          "path": "/api/news/admin/ads"
+        },
+        {
+          "method": "GET",
+          "path": "/api/news/admin/ads"
+        }
+      ]
+    },
+    {
+      "role": "staff",
+      "view": "newsads",
+      "check": "mobile layout",
+      "status": "pass",
+      "overflow": 0
+    },
+    {
+      "role": "staff",
       "view": "aimgmt",
       "check": "role denial",
       "status": "pass",
       "state": {
-        "active": "view-editorial",
-        "current": "editorial",
-        "context": "NexShop News",
+        "active": "view-newsads",
+        "current": "newsads",
+        "context": "Iklan Berita",
         "overflow": 0,
-        "text": "NexShop News\n\nKelola artikel editorial original NexShop — tulis, jadwalkan, dan publikasikan.\n\nPreview Publik\nTulis Artikel\n0\nTotal Artikel\n0\nDipublikasikan\n0\nDraft\n0\nTerjadwal\nCari Artikel\nStatus\nSemua\nDipublikasikan\nDraft\nTerjadwal\nKategori\nSemua\nE"
+        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n—\nTotal Iklan\n—\nSedang Tayang\n—\nTotal Tayangan\n—\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
       },
       "errors": [],
       "unknown": []
@@ -769,11 +841,11 @@
       "check": "role denial",
       "status": "pass",
       "state": {
-        "active": "view-editorial",
-        "current": "editorial",
-        "context": "NexShop News",
+        "active": "view-newsads",
+        "current": "newsads",
+        "context": "Iklan Berita",
         "overflow": 0,
-        "text": "NexShop News\n\nKelola artikel editorial original NexShop — tulis, jadwalkan, dan publikasikan.\n\nPreview Publik\nTulis Artikel\n0\nTotal Artikel\n0\nDipublikasikan\n0\nDraft\n0\nTerjadwal\nCari Artikel\nStatus\nSemua\nDipublikasikan\nDraft\nTerjadwal\nKategori\nSemua\nE"
+        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n—\nTotal Iklan\n—\nSedang Tayang\n—\nTotal Tayangan\n—\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
       },
       "errors": [],
       "unknown": []
@@ -896,8 +968,17 @@
     {
       "role": "staff",
       "check": "fixture routes implemented",
-      "status": "pass",
-      "unknown": []
+      "status": "fail",
+      "unknown": [
+        {
+          "method": "GET",
+          "path": "/api/news/admin/ads"
+        },
+        {
+          "method": "GET",
+          "path": "/api/news/admin/ads"
+        }
+      ]
     },
     {
       "role": "staff",
@@ -911,21 +992,27 @@
       "id": "view-dashboard",
       "controls": [
         {
-          "tag": "BUTTON",
+          "tag": "A",
           "id": "",
-          "label": "PesananPeriksa status dan detail transaksi\n                01",
+          "label": "Buka Produk Toko",
           "handler": null
         },
         {
-          "tag": "BUTTON",
+          "tag": "A",
           "id": "",
-          "label": "PersetujuanTinjau pengajuan perubahan staff\n                02",
+          "label": "Buka Promo dan Banner",
           "handler": null
         },
         {
-          "tag": "BUTTON",
+          "tag": "A",
           "id": "",
-          "label": "Katalog topupProduk, harga, dan sinkronisasi\n                03",
+          "label": "Buka Statistik Penjualan",
+          "handler": null
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "label": "Buka Statistik Penjualan",
           "handler": null
         },
         {
@@ -933,6 +1020,24 @@
           "id": "",
           "label": "Muat ulang",
           "handler": "h418593bacad755"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Pesanan\n                        Periksa status dan detail transaksi\n                        Buka",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Persetujuan\n                        Tinjau pengajuan perubahan staff\n                        Buka",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Katalog topup\n                        Produk, harga, dan sinkronisasi\n                        Buka",
+          "handler": null
         },
         {
           "tag": "BUTTON",
@@ -1516,6 +1621,25 @@
       ],
       "forms": 0,
       "tables": 1
+    },
+    {
+      "id": "view-newsads",
+      "controls": [
+        {
+          "tag": "A",
+          "id": "",
+          "label": "Halaman Pasang Iklan",
+          "handler": null
+        },
+        {
+          "tag": "BUTTON",
+          "id": "adsTambahBtn",
+          "label": "Tambah Iklan",
+          "handler": null
+        }
+      ],
+      "forms": 0,
+      "tables": 2
     },
     {
       "id": "view-promocodes",

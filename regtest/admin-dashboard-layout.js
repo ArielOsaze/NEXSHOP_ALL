@@ -17,23 +17,24 @@ const fixture = startFixtureServer({role:'admin'});
       await page.waitForFunction(() => document.querySelector('#adminGateOverlay')?.classList.contains('is-open'));
       const x = await page.evaluate(() => {
         const nav=document.querySelector('#sidebarNav');
-        const a=document.querySelector('.dashboard-activity').getBoundingClientRect(), t=document.querySelector('.admin-workbench').getBoundingClientRect(), m=document.querySelector('.dashboard-metrics-grid').getBoundingClientRect(), s=document.querySelector('.dashboard-snapshot').getBoundingClientRect(), q=document.querySelector('.dashboard-quick-actions').getBoundingClientRect();
-        const cards=[...document.querySelectorAll('.dashboard-metrics-grid > .card')].map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width}});
-        return {activity:{x:a.x,y:a.y,right:a.right},tasks:{x:t.x,y:t.y},quick:{y:q.y},metrics:{y:m.y,right:m.right},snapshot:{x:s.x,y:s.y,right:s.right},cards,navOverflow:nav.scrollWidth-nav.clientWidth,navClipped:[...nav.querySelectorAll(':scope > li')].some(e=>e.getBoundingClientRect().right>nav.getBoundingClientRect().right+1),overflow:document.documentElement.scrollWidth-innerWidth,feedCount:document.querySelectorAll('#activityFeed').length};
+        const box = sel => document.querySelector(sel)?.getBoundingClientRect();
+        const hero=box('.dash-hero'), stats=box('.dash-stats'), a=box('.dashboard-activity'), t=box('.admin-workbench'), q=box('.dashboard-quick-actions');
+        const cards=[...document.querySelectorAll('.dash-stats > .card')].map(n=>{const r=n.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),right:Math.round(r.right),width:Math.round(r.width)}});
+        return {hero:{y:hero.y,right:hero.right},stats:{y:stats.y,right:stats.right},activity:{x:a.x,y:a.y,right:a.right},tasks:{x:t.x,y:t.y,right:t.right},quick:{y:q.y},cards,navOverflow:nav.scrollWidth-nav.clientWidth,navClipped:[...nav.querySelectorAll(':scope > li')].some(e=>e.getBoundingClientRect().right>nav.getBoundingClientRect().right+1),overflow:document.documentElement.scrollWidth-innerWidth,feedCount:document.querySelectorAll('#activityFeed').length};
       });
-      assert.equal(x.feedCount,1); assert(x.overflow<=1,`overflow ${width}: ${x.overflow}`);
+      assert.equal(x.feedCount,1,`satu feed aktivitas (${width})`);
+      assert(x.overflow<=1,`overflow ${width}: ${x.overflow}`);
       assert(x.navOverflow<=1 && !x.navClipped,`sidebar clips ${width}: ${x.navOverflow}`);
-      // Dashboard admin sekarang GELAP sebagai bawaan (permintaan pemilik toko:
-      // "aku kan mau dark aja"). Sebelumnya asersi ini menuntut 'light'.
-      // Yang penting bukan warnanya, tapi bahwa tema DITERAPKAN secara
-      // eksplisit dan Bootstrap ikut menyesuaikan (data-bs-theme) -- tanpa itu
-      // utility bawaan Bootstrap tetap merender terang di atas panel gelap.
+      assert.equal(x.cards.length,4,`4 kartu statistik (${width})`);
+      // Desain baru mengikuti acuan: TERANG dengan rail biru logo.
+      // data-bs-theme tetap harus ikut tema, supaya utility Bootstrap tidak
+      // merender terang di atas panel gelap saat operator memilih gelap.
       const tema = await page.evaluate(() => ({
         dataBs: document.documentElement.getAttribute('data-bs-theme'),
         dataTheme: document.documentElement.getAttribute('data-theme')
       }));
       assert.equal(tema.dataBs, tema.dataTheme, `data-bs-theme harus ikut tema (${JSON.stringify(tema)})`);
-      assert(['dark', 'light'].includes(tema.dataTheme), `tema harus eksplisit, dapat: ${tema.dataTheme}`);
+      assert.equal(tema.dataTheme, 'light', `dashboard admin dibuka terang seperti acuan, dapat: ${tema.dataTheme}`);
       if (width<992) await page.click('#mobileMenuToggle');
       const groups=await page.$$eval('#sidebarNav .sidebar-nav-group', els=>els.map(el=>el.classList.contains('is-open')));
       assert(groups.every(open=>!open),'menu groups should be collapsed initially');
@@ -44,21 +45,21 @@ const fixture = startFixtureServer({role:'admin'});
       assert(expanded.hidden,'sidebar scrollbar should be visually hidden');
       await page.$eval('[data-nav-group="catalog-sales"]', el=>el.click());
       if (width<992) await page.$eval('#sidebarCloseBtn',el=>el.click());
-      assert(x.tasks.y < x.activity.y,'operator tasks must precede activity');
-      assert(x.activity.y < x.quick.y && x.snapshot.y < x.quick.y,'secondary creation actions must follow operational data');
-      assert.equal(x.cards.length,4,'catalogue grid should contain only catalogue metrics');
-      assert(x.cards[3].y < x.quick.y,'catalogue figures must precede secondary creation actions');
-      assert.equal(await page.$eval('#dashboardUnreadNotif',el=>el.closest('.dashboard-secondary')?.className),'dashboard-secondary','unread notifications belong outside catalogue');
-      assert.equal(await page.$$eval('[data-admin-task]',els=>els.map(el=>el.dataset.adminTask).join(',')),'orders,approvals,topup','operations lead, catalogue follows');
+      // Urutan informasi: sapaan -> statistik -> pekerjaan -> aksi buat.
+      assert(x.hero.y < x.stats.y,'banner sapaan harus di atas statistik');
+      assert(x.stats.y < x.activity.y && x.stats.y < x.tasks.y,'statistik harus di atas area kerja');
+      assert(x.activity.y < x.quick.y && x.tasks.y < x.quick.y,'aksi buat harus setelah pekerjaan operasional');
+      assert.equal(await page.$eval('#dashboardUnreadNotif',el=>el.closest('.dash-hero')?.className),'dash-hero','jumlah notifikasi dibaca dari banner, bukan dari angka katalog');
+      assert.equal(await page.$$eval('[data-admin-task]',els=>els.map(el=>el.dataset.adminTask).join(',')),'orders,approvals,topup','urutan antrean: pesanan, persetujuan, katalog');
       if (width===1440) {
-        assert(x.activity.y < x.snapshot.y,'activity should precede catalogue on desktop');
-        assert(x.activity.right <= x.snapshot.right+2,'operational sections should align on desktop');
-        assert(x.cards[3].right <= x.metrics.right+2,'last metric should fit grid');
+        assert(Math.abs(x.activity.y-x.tasks.y)<6,`aktivitas dan antrean sejajar: ${JSON.stringify({a:x.activity.y,t:x.tasks.y})}`);
+        assert(x.activity.right < x.tasks.x,'aktivitas dan antrean tidak bertumpuk');
+        assert(x.cards[3].right <= x.stats.right+2,'kartu statistik terakhir harus muat');
       } else {
-        assert(x.activity.y<x.metrics.y,'mobile activity should precede catalogue stats');
+        assert(x.activity.y < x.tasks.y,'di ponsel aktivitas mendahului antrean');
       }
       await page.screenshot({path:path.join(__dirname,'admin-redesign-artifacts',`dashboard-reworked-${width}.png`)});
-      console.log(`PASS admin-dashboard-layout ${width}px`,JSON.stringify({overflow:x.overflow,activityY:x.activity.y,tasksY:x.tasks.y,metricsY:x.metrics.y}));
+      console.log(`PASS admin-dashboard-layout ${width}px`,JSON.stringify({overflow:x.overflow,heroY:Math.round(x.hero.y),statsY:Math.round(x.stats.y),activityY:Math.round(x.activity.y),tasksY:Math.round(x.tasks.y)}));
     }
     assert(f.requests.every(r=>r.method==='GET'),'fixture received a mutation');
   } finally { await browser.close(); await new Promise(resolve=>f.server.close(resolve)); }

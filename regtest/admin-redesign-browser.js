@@ -78,12 +78,15 @@ async function main() {
         assert.equal(desktop.logo, "../images/nexshop-logo.webp");
         assert(desktop.bodyWidth <= desktop.viewportWidth + 2, `desktop overflow ${desktop.bodyWidth}/${desktop.viewportWidth}`);
         assert(await page.$('#view-dashboard .dashboard-command'), 'dashboard command center missing');
-        assert(await page.$('#view-dashboard .dashboard-information'), 'dashboard information grid missing');
+        assert(await page.$('#view-dashboard .dash-hero'), 'greeting banner missing');
+        assert(await page.$('#view-dashboard .dash-stats'), 'statistics row missing');
+        assert(await page.$('#view-dashboard .dash-work'), 'work grid missing');
         assert.equal(await page.$$eval('[data-admin-task]', els => els.length), 3, 'task shortcuts preserved');
-        assert.equal(await page.$$eval('section[id^="view-"]', els => els.length), 19, 'all views preserved');
-        const initialTask = await page.$eval('#view-dashboard .admin-workbench', el => el.getBoundingClientRect().top);
-        const initialActivity = await page.$eval('#view-dashboard .dashboard-activity', el => el.getBoundingClientRect().top);
-        assert(initialTask < initialActivity, 'operator tasks precede activity');
+        assert.equal(await page.$$eval('section[id^="view-"]', els => new Set(els.map(el => el.id)).size), 20, 'all views preserved');
+        const heroTop = await page.$eval('#view-dashboard .dash-hero', el => el.getBoundingClientRect().top);
+        const statsTop = await page.$eval('#view-dashboard .dash-stats', el => el.getBoundingClientRect().top);
+        const workTop = await page.$eval('#view-dashboard .dash-work', el => el.getBoundingClientRect().top);
+        assert(heroTop < statsTop && statsTop < workTop, 'banner, statistics, work must render in reading order');
         await page.click('[data-admin-task="orders"]');
         assert.equal(await page.$eval('.view-section:not(.d-none)', el => el.id), 'view-orders', 'order shortcut still switches view');
         await page.click('#sidebarNav [data-view="dashboard"]');
@@ -109,7 +112,7 @@ async function main() {
         await page.click('#sidebarCloseBtn');
         await page.waitForFunction(() => document.getElementById('sidebar').getBoundingClientRect().right <= 1);
         await page.screenshot({ path: path.join(OUT, `${phase}-${role}-mobile-overview.png`), fullPage: false });
-        assert.equal(await page.$eval('#view-dashboard .dashboard-command', el => getComputedStyle(el).display), 'block');
+        assert.notEqual(await page.$eval('#view-dashboard .dashboard-command', el => getComputedStyle(el).display), 'none');
         for (const width of [320, 375, 414, 768]) {
             await page.setViewport({ width, height: 844, deviceScaleFactor: 1 });
             const state = await page.evaluate(() => ({

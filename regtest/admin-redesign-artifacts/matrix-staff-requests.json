@@ -107,6 +107,11 @@
     },
     {
       "method": "GET",
+      "path": "/api/settings/wa-api/status",
+      "body": ""
+    },
+    {
+      "method": "GET",
       "path": "/api/reseller/admin/tiers",
       "body": ""
     },
@@ -122,11 +127,6 @@
     },
     {
       "method": "GET",
-      "path": "/api/settings/wa-api/status",
-      "body": ""
-    },
-    {
-      "method": "GET",
       "path": "/api/news/admin/articles?page=1&limit=20",
       "body": ""
     },
@@ -173,6 +173,16 @@
     {
       "method": "GET",
       "path": "/api/news/admin/articles?limit=1&status=scheduled",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/ads",
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/ads",
       "body": ""
     },
     {
@@ -196,6 +206,15 @@
       "body": ""
     }
   ],
-  "unknown": [],
+  "unknown": [
+    {
+      "method": "GET",
+      "path": "/api/news/admin/ads"
+    },
+    {
+      "method": "GET",
+      "path": "/api/news/admin/ads"
+    }
+  ],
   "errors": []
 }

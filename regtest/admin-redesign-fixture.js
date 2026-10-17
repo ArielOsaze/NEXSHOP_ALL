@@ -101,6 +101,10 @@ function fixtureFor(url, method, role) {
     if (pathname.startsWith("/admin/ai/logs")) return { status: 200, body: { logs: [] } };
     if (pathname === "/stats/admin/leaderboard") return { status: 200, body: [] };
     if (pathname === "/webhooks/admin/info") return { status: 200, body: { callback_url: "https://nexshop.test/api/topup/tokovoucher-webhook", signing_secret_configured: true } };
+    // Iklan berita: bentuk mengikuti newsads.js (data/permintaan/ringkasan).
+    // Sebelumnya rute ini tidak ada, jadi matriks melaporkan "unknown route"
+    // dan view Iklan Berita tidak pernah teruji.
+    if (pathname === "/news/admin/ads") return { status: 200, body: { data: [], permintaan: [], ringkasan: { total: 0, tayang: 0, tayangHitung: 0, klikHitung: 0 } } };
     if (pathname === "/webhooks/admin/endpoints") return { status: 200, body: { endpoints: [] } };
     if (pathname.startsWith("/webhooks/admin/deliveries")) return { status: 200, body: { deliveries: [], meta: { total: 0 } } };
     return null;
