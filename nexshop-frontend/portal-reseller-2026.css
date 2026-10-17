@@ -90,6 +90,18 @@ body.rs-portal-page { background: #F1F6F9 !important; color: #12242E !important;
     -webkit-text-fill-color: currentColor !important;
     color: #12242E !important;
 }
+/* Sapuan gradien lama memaksa span judul transparan dengan !important dan
+   selektor :has() ber-ID. Samakan bentuknya, lalu matikan gradiennya:
+   di kertas putih, teks transparan = judul hilang. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #portalAuthHeadline.pr-shiny > span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) .tv-auth-intro h1#portalAuthHeadline > span {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: #12242E !important;
+    animation: none !important;
+}
 
 /* ── 2. Kerangka konsol ───────────────────────────────────────────────── */
 .rs-portal-page .tv-console-layout {
@@ -437,6 +449,7 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
     color: #12242E !important;
 }
 .rs-portal-page .tv-auth-intro h1, .rs-portal-page .tv-auth-intro h2 { color: #12242E !important; }
+.rs-portal-page .tv-auth-intro h1 { font-size: clamp(28px, 3vw, 40px) !important; line-height: 1.14 !important; letter-spacing: -0.02em !important; padding-right: 12px; }
 .rs-portal-page .tv-auth-intro p, .rs-portal-page .tv-auth-trust-list { color: #3E5563 !important; }
 .rs-portal-page .tv-auth-kicker {
     background: #E7F4FB !important; color: #0E6A9B !important;
