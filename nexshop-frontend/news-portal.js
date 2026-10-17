@@ -707,7 +707,7 @@
         var list = document.getElementById("nwsPs5pcList");
         if (!wadah || !list) return;
 
-        fetch(API_BASE + "/news/articles?featured=true&limit=5", { headers: { Accept: "application/json" } })
+        fetch(API_BASE + "/news/articles?featured=true&limit=4", { headers: { Accept: "application/json" } })
             .then(function (r) {
                 if (!r.ok) throw new Error("HTTP " + r.status);
                 return r.json();
@@ -716,6 +716,13 @@
                 var daftar = (j && j.data) || [];
                 if (!daftar.length) { wadah.hidden = true; return; }
                 wadah.hidden = false;
+                /* "Lihat semua" membawa jumlah nyata, bukan tautan hiasan. */
+                var tautanSemua = document.getElementById("nwsPs5pcAll");
+                if (tautanSemua) {
+                    tautanSemua.textContent = daftar.length >= 4
+                        ? "Lihat semua"
+                        : "Lihat semua (" + daftar.length + ")";
+                }
                 list.innerHTML = daftar.map(function (a) {
                     var img = a.image_url
                         ? '<img class="nws-ps5pc__img" src="' + esc(a.image_url) + '" alt="' + esc(a.image_alt || a.title) + '" loading="lazy">'
@@ -1062,6 +1069,91 @@
         els.pagination.innerHTML = html;
     }
 
+    /* ─────────────────────────────────────────────────────────────────────
+       TOPIK HANGAT
+
+       Chip diambil dari kolom `tags` berita yang sedang dimuat, dihitung
+       kemunculannya, lalu diurutkan. Tidak ada daftar topik karangan: kalau
+       redaksi tidak memberi tag, bagian ini tidak tampil.
+       ───────────────────────────────────────────────────────────────────── */
+    function renderTopik(articles) {
+        var wadah = document.getElementById("nwsTopikSection");
+        var list = document.getElementById("nwsTopikList");
+        if (!wadah || !list) return;
+
+        var hitung = {};
+        (articles || []).forEach(function (a) {
+            (Array.isArray(a.tags) ? a.tags : []).forEach(function (t) {
+                var nama = String(t || "").trim();
+                if (!nama || nama.length > 32) return;
+                hitung[nama] = (hitung[nama] || 0) + 1;
+            });
+        });
+
+        var topik = Object.keys(hitung)
+            .map(function (nama) { return { nama: nama, jumlah: hitung[nama], jenis: "tag" }; })
+            .sort(function (a, b) { return b.jumlah - a.jumlah || a.nama.localeCompare(b.nama); })
+            .slice(0, 8);
+
+        /* Tag sering masih kosong di berita hasil impor. Daripada bagian ini
+           kosong, lengkapi dari KATEGORI yang benar-benar ada di daftar --
+           tetap data nyata, bukan topik karangan. */
+        if (topik.length < 5) {
+            var kategori = {};
+            (articles || []).forEach(function (a) {
+                var k = String(a.category || "").trim();
+                if (k) kategori[k] = (kategori[k] || 0) + 1;
+            });
+            Object.keys(kategori).forEach(function (k) {
+                if (topik.length >= 8) return;
+                if (topik.some(function (t) { return t.nama === k; })) return;
+                topik.push({ nama: k, jumlah: kategori[k], jenis: "kategori" });
+            });
+        }
+
+        if (!topik.length) { wadah.hidden = true; list.innerHTML = ""; return; }
+
+        wadah.hidden = false;
+        list.innerHTML = topik.map(function (t) {
+            var awalan = t.jenis === "tag" ? "#" : "";
+            return '<a class="nws-topik__chip" href="/berita?q=' + encodeURIComponent(t.nama) + '"'
+                + ' data-topik="' + esc(t.nama) + '" data-jenis="' + t.jenis + '">' + awalan + esc(t.nama)
+                + '<span class="nws-topik__jumlah">' + t.jumlah + "</span></a>";
+        }).join("");
+    }
+
+    if (document.getElementById("nwsTopikList")) {
+        document.getElementById("nwsTopikList").addEventListener("click", function (event) {
+            var chip = event.target.closest("[data-topik]");
+            if (!chip) return;
+            event.preventDefault();
+            var topik = chip.getAttribute("data-topik") || "";
+            var jenis = chip.getAttribute("data-jenis") || "tag";
+
+            /* Kategori = saring daftar; tag = cari kata. Dua jalur berbeda,
+               jangan dicampur (kalau tidak, "Teknologi" jadi pencarian teks). */
+            if (jenis === "kategori") {
+                state.category = topik;
+                state.search = "";
+                if (els.searchInput) els.searchInput.value = "";
+            } else {
+                state.search = topik;
+                state.category = "";
+                if (els.searchInput) els.searchInput.value = topik;
+            }
+
+            var tombol = els.catFilter ? els.catFilter.querySelectorAll("button[data-cat]") : [];
+            for (var i = 0; i < tombol.length; i += 1) {
+                var nilai = tombol[i].getAttribute("data-cat") || "";
+                var aktif = nilai === state.category;
+                tombol[i].classList.toggle("active", aktif);
+                tombol[i].setAttribute("aria-pressed", aktif ? "true" : "false");
+            }
+            load(1);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
+
     function renderGrid(articles) {
         if (!els.grid) return;
         if (!articles.length) {
@@ -1075,6 +1167,7 @@
             return;
         }
         els.grid.innerHTML = articles.map(renderCard).join("");
+        renderTopik(articles);
         sisipIklanDalamDaftar();
     }
 
@@ -1436,6 +1529,15 @@
 
     var kategoriAwal = kategoriDariUrl();
     if (kategoriAwal) state.category = kategoriAwal;
+
+    /* Pencarian dari URL (?q=...) supaya chip "Topik Hangat" dan tautan
+       "Lihat semua" bisa dibagikan/di-bookmark — dulu hanya ?cat= yang
+       dibaca, sehingga tautan pencarian jatuh ke daftar tanpa saringan. */
+    var cariAwal = new URLSearchParams(window.location.search).get("q");
+    if (cariAwal) {
+        state.search = decodeURIComponent(cariAwal).trim();
+        if (els.searchInput) els.searchInput.value = state.search;
+    }
 
     /* Jaring pengaman: kalau fetch macet, loader tetap hilang supaya tidak
        menutupi seluruh portal. seoThumbnailService menunggu loader ini

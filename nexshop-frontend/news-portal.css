@@ -2649,7 +2649,9 @@
 
 .nws-ps5pc__list {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* Adaptif: kalau sorotan hanya berisi 2 berita, kartu melebar mengisi
+       baris -- jangan menyisakan 3 kolom kosong seperti versi 5-kolom tetap. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
     gap: var(--nws-space-md);
 }
 
@@ -2715,4 +2717,67 @@
     .nws-ps5pc__list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+
+/* ==========================================================================
+   KEPALA BAGIAN — tautan "Lihat semua"
+   Portal berita besar selalu memberi jalan keluar dari satu sorotan ke
+   daftar lengkapnya. Tanpa tautan ini, pembaca berhenti di 4 kartu.
+   ========================================================================== */
+.nws-section__head .nws-section__link {
+    margin-left: auto;
+    flex: 0 0 auto;
+    color: var(--nws-accent, #22D3EE);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.25rem 0.1rem;
+}
+.nws-section__head .nws-section__link:hover,
+.nws-section__head .nws-section__link:focus-visible {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   TOPIK HANGAT
+   Chip kata kunci dari tag berita terbaru. Dibuat dari data nyata (kolom
+   tags artikel), bukan daftar karangan. Membantu pembaca masuk ke topik
+   (MPL, PS5, AI) tanpa menebak kata pencarian.
+   ========================================================================== */
+.nws-topik {
+    margin-block: var(--nws-space-lg);
+    padding-block: var(--nws-space-md);
+    border-top: 1px solid var(--nws-line);
+    border-bottom: 1px solid var(--nws-line);
+}
+.nws-topik__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--nws-space-sm);
+}
+.nws-topik__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 32px;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--nws-line);
+    border-radius: 999px;
+    color: var(--nws-ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: transparent;
+}
+.nws-topik__chip:hover,
+.nws-topik__chip:focus-visible {
+    border-color: var(--nws-accent, #22D3EE);
+    color: var(--nws-accent, #22D3EE);
+}
+.nws-topik__jumlah {
+    color: var(--nws-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
 }
