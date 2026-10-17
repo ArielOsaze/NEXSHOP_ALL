@@ -1032,6 +1032,38 @@ function renderSubscribe() {
     }
 
     /* ─────────────────────────────────────────────────────────────────────
+       PILIHAN EDITOR
+
+       Portal berita besar punya satu jalur "dikurasi redaksi" di samping
+       daftar terbaru. Di sini sumbernya bendera `is_featured` yang memang
+       diisi redaksi saat menyimpan berita -- bukan pilihan otomatis.
+       ───────────────────────────────────────────────────────────────────── */
+    function renderPilihanEditor() {
+        var wadah = document.getElementById("nwsEditorSection");
+        var list = document.getElementById("nwsEditorList");
+        if (!wadah || !list) return;
+
+        fetch(API_BASE + "/news/articles?featured=true&limit=3", { headers: { Accept: "application/json" } })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) {
+                var daftar = (j && j.data) || [];
+                if (!daftar.length) { wadah.hidden = true; return; }
+                wadah.hidden = false;
+                list.innerHTML = daftar.map(function (a) {
+                    var img = a.image_url
+                        ? '<img class="nws-editor__img" src="' + esc(a.image_url) + '" alt="' + esc(a.image_alt || a.title) + '" loading="lazy">'
+                        : "";
+                    return '<a class="nws-editor__kartu" href="' + esc(articlePath(a.slug)) + '">'
+                        + img
+                        + '<span class="nws-editor__kategori">' + esc(a.category || "") + "</span>"
+                        + '<span class="nws-editor__judul">' + esc(a.title || "") + "</span>"
+                        + "</a>";
+                }).join("");
+            })
+            .catch(function () {});
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────
        TOPIK HANGAT
 
        Chip diambil dari kolom `tags` berita yang sedang dimuat, dihitung
@@ -1449,6 +1481,7 @@ function renderSubscribe() {
        ───────────────────────────────────────────────────────────────────── */
 
     renderMarket();
+    renderPilihanEditor();
     renderReport();
     renderOpinion();
     renderWebinar();

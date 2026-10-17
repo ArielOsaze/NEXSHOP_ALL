@@ -2833,3 +2833,48 @@
     outline: 2px solid var(--nws-accent, #22D3EE);
     outline-offset: 2px;
 }
+
+/* ==========================================================================
+   PILIHAN EDITOR
+   Jalur kurasi redaksi (pola Kompas "Pilihan Editor"). Tanpa pita gelap:
+   tipografi + gambar, supaya tidak bersaing dengan berita utama.
+   ========================================================================== */
+.nws-editor {
+    margin-block: var(--nws-space-lg);
+}
+.nws-editor__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--nws-space-md);
+}
+.nws-editor__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-decoration: none;
+    border-top: 2px solid var(--nws-line);
+    padding-top: 0.7rem;
+}
+.nws-editor__img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.nws-editor__kategori {
+    color: var(--nws-accent, #22D3EE);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.nws-editor__judul {
+    color: var(--nws-ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.nws-editor__kartu:hover .nws-editor__judul,
+.nws-editor__kartu:focus-visible .nws-editor__judul {
+    color: var(--nws-accent, #22D3EE);
+}
