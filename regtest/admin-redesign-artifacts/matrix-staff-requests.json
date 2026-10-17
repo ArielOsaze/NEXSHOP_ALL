@@ -107,12 +107,12 @@
     },
     {
       "method": "GET",
-      "path": "/api/settings/wa-api/status",
+      "path": "/api/reseller/admin/tiers",
       "body": ""
     },
     {
       "method": "GET",
-      "path": "/api/reseller/admin/tiers",
+      "path": "/api/settings/wa-api/status",
       "body": ""
     },
     {
@@ -206,15 +206,6 @@
       "body": ""
     }
   ],
-  "unknown": [
-    {
-      "method": "GET",
-      "path": "/api/news/admin/ads"
-    },
-    {
-      "method": "GET",
-      "path": "/api/news/admin/ads"
-    }
-  ],
+  "unknown": [],
   "errors": []
 }

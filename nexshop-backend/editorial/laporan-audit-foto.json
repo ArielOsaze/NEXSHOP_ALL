@@ -2,7 +2,7 @@
  {
   "id": 115,
   "judul": "Mengenal Xinet, Rumah bagi NexShop dan Produk Digital Indonesia Lainnya",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "sumber tidak punya gambar fitur"
  },
  {
@@ -152,8 +152,8 @@
  {
   "id": 345,
   "judul": "Punya Gadget Nganggur? Bisa Tukar Tambah dengan Galaxy Z Fold8 Series",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-345-punya-gadget-nganggur-bisa-tukar-tambah-dengan-galaxy-z.jpg"
  },
  {
   "id": 352,
@@ -218,7 +218,7 @@
  {
   "id": 371,
   "judul": "15 Arena Permainan dalam Satu Tempat, Yuk Seru-Seruan di SKORZ Jakarta",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar terlalu kecil"
  },
  {
@@ -260,8 +260,8 @@
  {
   "id": 383,
   "judul": "NPC Indonesia Gelar Doa Bersama Jelang Asian Para Games IFCPF World Cup 2026",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-383-npc-indonesia-gelar-doa-bersama-jelang-asian-para-games.jpg"
  },
  {
   "id": 384,
@@ -272,8 +272,8 @@
  {
   "id": 386,
   "judul": "5 Pemain Persija Jadi Bagian Timnas Juarai FIFA ASEAN Cup, Ini Kata STY",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-386-5-pemain-persija-jadi-bagian-timnas-juarai-fifa-asean-c.jpg"
  },
  {
   "id": 387,
@@ -284,8 +284,8 @@
  {
   "id": 388,
   "judul": "Ole Romeny: Gairah Suporter Indonesia Beda dengan Eropa",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-388-ole-romeny-gairah-suporter-indonesia-beda-dengan-eropa.jpg"
  },
  {
   "id": 389,
@@ -302,8 +302,8 @@
  {
   "id": 391,
   "judul": "5 Tim Belum Terkalahkan di Liga Inggris, 2 Saling Bentrok Akhir Pekan Ini",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-391-5-tim-belum-terkalahkan-di-liga-inggris-2-saling-bentro.jpg"
  },
  {
   "id": 393,
@@ -320,7 +320,7 @@
  {
   "id": 396,
   "judul": "3 Peneliti OpenAI Dipecat Usai Blak-blakan Soal Keselamatan AI",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
@@ -374,8 +374,8 @@
  {
   "id": 418,
   "judul": "Libas Thailand di Final FIFA ASEAN Cup, Indonesia Juara Menggema di X",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-418-libas-thailand-di-final-fifa-asean-cup-indonesia-juara-.jpg"
  },
  {
   "id": 421,
@@ -392,8 +392,8 @@
  {
   "id": 442,
   "judul": "Jadwal Asian Games 2026 MLBB – Timnas Indonesia Kapan Main?",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-442-jadwal-asian-games-2026-mlbb-8211-timnas-indonesia-kapa.jpg"
  },
  {
   "id": 443,
@@ -422,8 +422,8 @@
  {
   "id": 449,
   "judul": "Oppo A7 Pro Max Bawa Baterai 10.000 mAh, Harganya Rp10,9 Juta",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-449-oppo-a7-pro-max-bawa-baterai-10000-mah-harganya-rp109-j.jpg"
  },
  {
   "id": 450,
@@ -476,8 +476,8 @@
  {
   "id": 463,
   "judul": "MVG Tunjukkan Teknologi LED Bisa Jadi Pengalaman Imersif di PRJ Surabaya",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-463-mvg-tunjukkan-teknologi-led-bisa-jadi-pengalaman-imersi.jpg"
  },
  {
   "id": 464,
@@ -494,7 +494,7 @@
  {
   "id": 467,
   "judul": "Pemkot Surabaya Beri Tips Mitigasi Saat Elpiji Bocor Seusai Insiden Ruko San Antonio",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
@@ -518,7 +518,7 @@
  {
   "id": 472,
   "judul": "Penjelasan Pegadaian Soal Polemik Lelang Barang Bukti Pidana di Semarang",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
@@ -548,7 +548,7 @@
  {
   "id": 481,
   "judul": "Kasus ILI di Situbondo Naik 17,8 Persen, Dinkes Pastikan Belum Ada Super Flu",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
@@ -566,7 +566,7 @@
  {
   "id": 485,
   "judul": "iBox Resmi Hadirkan iPhone 18 Pro dan iPhone 18 Pro Max di Indonesia",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
@@ -626,8 +626,8 @@
  {
   "id": 497,
   "judul": "Samsung Memperkenalkan Galaxy Tab S12 Series: Tablet Produktivitas Unggulan",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-497-samsung-memperkenalkan-galaxy-tab-s12-series-tablet-pro.jpg"
  },
  {
   "id": 498,
@@ -674,20 +674,20 @@
  {
   "id": 514,
   "judul": "Harga WhatsApp Business naik 1 Oktober, ini faktanya",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-514-harga-whatsapp-business-naik-1-oktober-ini-faktanya.jpg"
  },
  {
   "id": 515,
   "judul": "Pakai earbuds Bluetooth setiap hari, berbahaya bagi kesehatan?",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-515-pakai-earbuds-bluetooth-setiap-hari-berbahaya-bagi-kese.jpg"
  },
  {
   "id": 517,
   "judul": "Tebus Murah BYAN di Tengah Risiko Gadai Saham JARR-PGUN Milik Haji Isam",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-517.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-517-tebus-murah-byan-di-tengah-risiko-gadai-saham-jarr-pgun.jpg"
  },
  {
   "id": 518,
@@ -698,14 +698,14 @@
  {
   "id": 519,
   "judul": "Kaspersky Blokir 31 Ribu Email Phishing yang Manfaatkan Layanan Microsoft",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-519.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-519-kaspersky-blokir-31-ribu-email-phishing-yang-manfaatkan.jpg"
  },
  {
   "id": 521,
   "judul": "Nasib Saham Saraswati Usai Mundur dari TRIN, Bakal Lepas 3,92% Kepemilikan?",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-521.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-521-nasib-saham-saraswati-usai-mundur-dari-trin-bakal-lepas.jpg"
  },
  {
   "id": 684,
@@ -800,14 +800,14 @@
  {
   "id": 704,
   "judul": "Komdigi Soroti Paket Internet Belum Taat Putusan MK, Ini Kata Opsel",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
   "id": 705,
   "judul": "Biznet Bicara Internet Cepat: Masyarakat Cari yang Termurah",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-705-biznet-bicara-internet-cepat-masyarakat-cari-yang-termu.jpg"
  },
  {
   "id": 706,
@@ -854,7 +854,7 @@
  {
   "id": 713,
   "judul": "Anthropic Lobi Vatikan Soal Teknologi AI, Apa yang Diminta?",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
@@ -1040,8 +1040,8 @@
  {
   "id": 756,
   "judul": "Peringatan Megawati untuk Lawan-lawan Hillstate di Liga dan KOVO Cup",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-756-peringatan-megawati-untuk-lawan-lawan-hillstate-di-liga.jpg"
  },
  {
   "id": 757,
@@ -1130,8 +1130,8 @@
  {
   "id": 777,
   "judul": "Presiden FIFA sampaikan selamat untuk Erick Thohir jadi Menpora",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-777-presiden-fifa-sampaikan-selamat-untuk-erick-thohir-jadi.jpg"
  },
  {
   "id": 780,
@@ -1148,13 +1148,13 @@
  {
   "id": 784,
   "judul": "Bentley jelaskan AI yang bantu rancang bangunan tahan gempa Indonesia",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-784-bentley-jelaskan-ai-yang-bantu-rancang-bangunan-tahan-g.jpg"
  },
  {
   "id": 785,
   "judul": "Kemenko Perekonomian dorong multimoda dukung implementasi zero ODOL",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
@@ -1178,8 +1178,8 @@
  {
   "id": 789,
   "judul": "Rangkaian MotoGP Indonesia 2026 Dimulai, Sirkuit Mandalika Siap",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-789-rangkaian-motogp-indonesia-2026-dimulai.jpg"
  },
  {
   "id": 791,
@@ -1196,7 +1196,7 @@
  {
   "id": 795,
   "judul": "PSIM vs Persija, Van Gastel Matangkan Strategi untuk Raih Kemenangan",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
@@ -1250,8 +1250,8 @@
  {
   "id": 807,
   "judul": "Raih Sertifikasi Platinum, PCP Tower SCBD Perkuat Standar Gedung Perkantoran Ramah Lingkungan",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-807-raih-sertifikasi-platinum-pcp-tower-scbd-perkuat-standa.jpg"
  },
  {
   "id": 808,
@@ -1322,8 +1322,8 @@
  {
   "id": 824,
   "judul": "Pokemon TCG Yokohama Champions League, Champions League Pertama Delta Reign Dimainkan",
-  "status": "gagal",
-  "keterangan": "gambar gagal diunduh: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-824-pokemon-tcg-yokohama-champions-league-champions-league-.jpg"
  },
  {
   "id": 825,
@@ -1370,31 +1370,31 @@
  {
   "id": 832,
   "judul": "Hasil Liga 2 PSIS vs Persiraja 1-3, Nelangsa Mahesa Jenar di Jatidiri",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-832.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-832-hasil-liga-2-psis-vs-persiraja-1-3-nelangsa-mahesa-jena.jpg"
  },
  {
   "id": 834,
   "judul": "Menteri Keamanan Dalam Negeri AS Bela ICE Usai Tembaki Mobil yang Ditumpangi Anak 5 Tahun",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-834.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-834-menteri-keamanan-dalam-negeri-as-bela-ice-usai-tembaki-.jpg"
  },
  {
   "id": 835,
   "judul": "Sosok Komjen Pol Dadang Hartanto yang Naik Pangkat dan Jabatan Kapolda Metro Jaya, Alumni Akpol 1994",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar gagal diunduh: HTTP 429"
  },
  {
   "id": 836,
   "judul": "Cara Xinet Memandang Produk Digital: Produk Independen, Satu Ekosistem",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "sumber tidak punya gambar fitur"
  },
  {
   "id": 837,
   "judul": "NexShop sebagai Produk Xinet: Platform Transaksi Produk Digital",
-  "status": "gagal",
+  "status": "tidak_ada_alternatif",
   "keterangan": "sumber tidak punya gambar fitur"
  },
  {
@@ -1424,26 +1424,26 @@
  {
   "id": 842,
   "judul": "Daftar Juara MPL ID Sepanjang Masa: Fnatic ONIC Dominan, EVOS Tunda Kebangkitan",
-  "status": "gagal",
-  "keterangan": "sumber tidak punya gambar fitur"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-842-daftar-juara-mpl-id-sepanjang-masa-fnatic-onic-dominan-.jpg"
  },
  {
   "id": 843,
   "judul": "Rekap Hasil MPL ID S13 Final Lower Bracket: EVOS Glory Hempaskan Geek, Susul ONIC ke Final",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: audit-841-format-msc-2026-onic-dan-team-vitality-t.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-843-rekap-hasil-mpl-id-s13-final-lower-bracket-evos-glory-h.jpg"
  },
  {
   "id": 844,
   "judul": "Hasil MPL ID Season 13 Day 2: RRQ Tampar EVOS, Geek Fam Gulung Alter Ego",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: audit-841-format-msc-2026-onic-dan-team-vitality-t.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-844-hasil-mpl-id-season-13-day-2-rrq-tampar-evos-geek-fam-g.jpg"
  },
  {
   "id": 845,
   "judul": "Hasil MPL ID Season 13: EVOS Pecah Telur, ONIC Tersentak Aura di Awal Week 3",
-  "status": "gagal",
-  "keterangan": "sumber tidak punya gambar fitur"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-845-hasil-mpl-id-season-13-evos-pecah-telur-onic-tersentak-.jpg"
  },
  {
   "id": 846,
@@ -1766,80 +1766,80 @@
  {
   "id": 901,
   "judul": "Coach ONIC, Afm Ungkap Alasan Utama Adam Gantikan Demonz - Ternyata Ini Penyebabnya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-014.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-901-coach-onic-afm-ungkap-alasan-utama-adam-gantikan-demonz.jpg"
  },
  {
   "id": 902,
   "judul": "MLBB EWC 2026 Jadi Game Terpopuler dan Paling Banyak Ditonton - Pecahkan Rekor",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-013.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-902-mlbb-ewc-2026-jadi-game-terpopuler-dan-paling-banyak-di.jpg"
  },
  {
   "id": 903,
   "judul": "ONIC Tumbangkan RRQ Hoshi 2-0! SANZ: RRQ Banyak Bikin Kesalahan",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-001.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-903-onic-tumbangkan-rrq-hoshi-2-0-sanz-rrq-banyak-bikin-kes.jpg"
  },
  {
   "id": 904,
   "judul": "Rekap Day 1 Week 2 MPL ID S18: TLID Tumbang dari NAVI! Bigetron Kuasai Klasemen",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-002.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-904-rekap-day-1-week-2-mpl-id-s18-tlid-tumbang-dari-navi-bi.jpg"
  },
  {
   "id": 905,
   "judul": "Rekap Day 2 Week 2 MPL ID S18: TLID dan NAVI Kuasai Klasemen, ONIC... - Ini Rahasianya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-003.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-905-rekap-day-2-week-2-mpl-id-s18-tlid-dan-navi-kuasai-klas.jpg"
  },
  {
   "id": 906,
   "judul": "Banyak Rookie TLID di MPL ID Mampu Bersinar! Ini Formula dan Alasannya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-004.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-906-banyak-rookie-tlid-di-mpl-id-mampu-bersinar-ini-formula.jpg"
  },
  {
   "id": 907,
   "judul": "TLID Keven Idolakan Skylar: Tidak Punya Idola di MPL ID S18!",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-005.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-907-tlid-keven-idolakan-skylar-tidak-punya-idola-di-mpl-id-.jpg"
  },
  {
   "id": 908,
   "judul": "Demonkite Gabung RRQ Hoshi Karena Status Sang Raja Sebagai Underdog - Wajib Tahu",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-006.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-908-demonkite-gabung-rrq-hoshi-karena-status-sang-raja-seba.jpg"
  },
  {
   "id": 909,
   "judul": "Moskov Arthur Menggila, RRQ Hoshi Raih Kemenangan Perdana di MPL ID S18 - Ini Rahasianya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-007.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-909-moskov-arthur-menggila-rrq-hoshi-raih-kemenangan-perdan.jpg"
  },
  {
   "id": 910,
   "judul": "Hasil Pertandingan Day 2 Week 1 MPL ID S18: RRQ dan NAVI Bangkit! TLID Sikat GEEK",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-008.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-910-hasil-pertandingan-day-2-week-1-mpl-id-s18-rrq-dan-navi.jpg"
  },
  {
   "id": 911,
   "judul": "Alter Ego Libas Navi 2-0, Affan: Kami Kaget dengan Valentina Roam - Bikin Kaget",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-009.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-911-alter-ego-libas-navi-2-0-affan-kami-kaget-dengan-valent.jpg"
  },
  {
   "id": 912,
   "judul": "EVOS Kalahkan RRQ Hoshi! Alberttt: Mereka Masih Butuh Adaptasi Lagi",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-010.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-912-evos-kalahkan-rrq-hoshi-alberttt-mereka-masih-butuh-ada.jpg"
  },
  {
   "id": 913,
   "judul": "Daftar Lengkap Roster Tim MPL ID S18 - Wajib Tahu",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-011.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-913-daftar-lengkap-roster-tim-mpl-id-s18-wajib-tahu.jpg"
  },
  {
   "id": 914,
@@ -1886,14 +1886,14 @@
  {
   "id": 921,
   "judul": "Libas FUT Esports, Bigetron by Vitality Lolos ke Perempat Final Games of... - Ternyata Ini Penyebabnya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: audit-915-bigetron-kalahkan-aurora-all-indonesian-.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-921-libas-fut-esports-bigetron-by-vitality-lolos-ke-perempa.jpg"
  },
  {
   "id": 922,
   "judul": "Baloyskie Gabung ONIC, Kali Ini Bukan sebagai Pemain Melainkan Pelatih",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplx-012.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-922-baloyskie-resmi-gabung-ke-onic-usai-tinggalkan-geek-fam.jpg"
  },
  {
   "id": 923,
@@ -2366,8 +2366,8 @@
  {
   "id": 1001,
   "judul": "MPL ID S15 Awards: RRQ Hoshi Panen Penghargaan, Toyy Masuk Dream Team",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplb-005.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1001-mpl-id-s15-awards-rrq-hoshi-panen-penghargaan-toyy-masu.jpg"
  },
  {
   "id": 1002,
@@ -2384,8 +2384,8 @@
  {
   "id": 1004,
   "judul": "Tiga Hero Ini Bikin Tigreal Tak Berkutik, Counter Inisiasi Jadi Kunci",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-rrq-hoshi-juara-paruh-musim-mpl-id-s15-dyrennn-memilih-tetap.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1004-tiga-hero-ini-bikin-tigreal-tak-berkutik-counter-inisia.jpg"
  },
  {
   "id": 1005,
@@ -2414,32 +2414,32 @@
  {
   "id": 1009,
   "judul": "MSC 2025 Berlangsung di Riyadh, 16 Tim MLBB Berebut Hadiah Rp48 Miliar",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-001.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1009-msc-2025-berlangsung-di-riyadh-16-tim-mlbb-berebut-hadi.jpg"
  },
  {
   "id": 1010,
   "judul": "Kewalahan Hadapi Vale? Ini 3 Hero Counter yang Bikin Sang Windtalker Tak Berkutik",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-002.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1010-kewalahan-hadapi-vale-ini-3-hero-counter-yang-bikin-san.jpg"
  },
  {
   "id": 1011,
   "judul": "Kenapa War Cry Bikin Roger sampai Hayabusa Makin Menakutkan? Ini Penjelasannya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplb-005.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1011-kenapa-war-cry-bikin-roger-sampai-hayabusa-makin-menaku.jpg"
  },
  {
   "id": 1012,
   "judul": "Anavel Sebut Bigetron Sudah Tak Punya Rasa Takut Jelang Duel Kontra RRQ Hoshi",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-004.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1012-anavel-sebut-bigetron-sudah-tak-punya-rasa-takut-jelang.jpg"
  },
  {
   "id": 1013,
   "judul": "Hayabusa Sedang Menakutkan? 3 Hero Ini Bisa Menghapus Nyawanya dalam Sekali Kombo",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-005.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1013-hayabusa-sedang-menakutkan-3-hero-ini-bisa-menghapus-ny.jpg"
  },
  {
   "id": 1014,
@@ -2450,235 +2450,235 @@
  {
   "id": 1015,
   "judul": "MPL Arena Berubah Jadi Lapangan Basket, MPL ID dan NBA Gelar Kolaborasi Spesial",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-007.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1015-mpl-arena-berubah-jadi-lapangan-basket-mpl-id-dan-nba-g.jpg"
  },
  {
   "id": 1016,
   "judul": "3 Cara Ampuh Amankan Turtle MLBB, Jangan Sampai Jadi Rebutan Lawan",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-008.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1016-3-cara-ampuh-amankan-turtle-mlbb-jangan-sampai-jadi-reb.jpg"
  },
  {
   "id": 1017,
   "judul": "Jungler Lawan Makin Susah? Ini Rahasia Invasi Jungle yang Efektif di MLBB",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-009.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1017-jungler-lawan-makin-susah-ini-rahasia-invasi-jungle-yan.jpg"
  },
  {
   "id": 1018,
   "judul": "Geek Fam Gagal ke Playoffs MPL ID S18, ABOY Berharap Roster Tetap Dipertahankan",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-010.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1018-geek-fam-gagal-ke-playoffs-mpl-id-s18-aboy-berharap-ros.jpg"
  },
  {
   "id": 1019,
   "judul": "Samsung dan Telkom Teken MoU, Solusi Digital Terpadu Siap Masuk Perusahaan Indonesia",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-001.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1019-samsung-dan-telkom-teken-mou-solusi-digital-terpadu-sia.jpg"
  },
  {
   "id": 1020,
   "judul": "Galaxy Buds On Meluncur, TWS Klip Pertama Samsung yang Bisa Diatur Gerakan Kepala",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-002.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1020-galaxy-buds-on-meluncur-tws-klip-pertama-samsung-yang-b.jpg"
  },
  {
   "id": 1021,
   "judul": "Strap Metal Mesh Fitbit Air Resmi, Harganya Tembus Rp1 Jutaan",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: mplb-005.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1021-strap-metal-mesh-fitbit-air-resmi-harganya-tembus-rp1-j.jpg"
  },
  {
   "id": 1022,
   "judul": "Ratusan Paten XR Sony Disebut Pindah ke Meta, Nasib PSVR 2 Jadi Tanda Tanya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-004.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1022-ratusan-paten-xr-sony-disebut-pindah-ke-meta-nasib-psvr.jpg"
  },
  {
   "id": 1023,
   "judul": "Hasil Week 8 MPL ID S18: RRQ Gagal Tiga Musim Beruntun, Enam Tim Lolos Playoff",
-  "status": "gagal",
-  "keterangan": "sumber tak terbuka: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1023-hasil-week-8-mpl-id-s18-rrq-gagal-tiga-musim-beruntun-e.jpg"
  },
  {
   "id": 1024,
   "judul": "Cara Membuat WhatsApp Business untuk Jualan, Lengkap dengan Kiat Optimalkannya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-rrq-hoshi-juara-paruh-musim-mpl-id-s15-dyrennn-memilih-tetap.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1024-cara-membuat-whatsapp-business-untuk-jualan-lengkap-den.jpg"
  },
  {
   "id": 1025,
   "judul": "Khezcute Sebut Kekalahan RRQ Hoshi dari Bigetron Bagus agar Tim Tak Jemawa",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-007.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1025-khezcute-sebut-kekalahan-rrq-hoshi-dari-bigetron-bagus-.jpg"
  },
  {
   "id": 1026,
   "judul": "Faviann Bongkar Masalah Team Liquid ID: Komunikasi dan Gameplay Jadi Biang Kerok",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-008.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1026-faviann-bongkar-masalah-team-liquid-id-komunikasi-dan-g.jpg"
  },
  {
   "id": 1027,
   "judul": "Mengenal Lord MLBB: Kemunculan, Bentuk Evolusi, dan Cara Mengamankannya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-009.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1027-mengenal-lord-mlbb-kemunculan-bentuk-evolusi-dan-cara-m.jpg"
  },
  {
   "id": 1028,
   "judul": "3 Hero Counter Argus di MLBB, Bikin Si Kebal Tikam Tak Berkutik",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-010.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1028-3-hero-counter-argus-di-mlbb-bikin-si-kebal-tikam-tak-b.jpg"
  },
  {
   "id": 1029,
   "judul": "No Man's Sky Siap Mendarat di iPhone dan iPad, Cek Dulu Syarat Perangkatnya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-001.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1029-no-mans-sky-siap-mendarat-di-iphone-dan-ipad-cek-dulu-s.jpg"
  },
  {
   "id": 1030,
   "judul": "DroidDeck Viral, Aplikasi Open-Source yang Bikin Game Steam Jalan di Android",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-002.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1030-droiddeck-viral-aplikasi-open-source-yang-bikin-game-st.jpg"
  },
  {
   "id": 1031,
   "judul": "Setelan Grafis yang Paling Menguras Performa PC, dari Bayangan sampai Ray Tracing",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-005.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1031-setelan-grafis-yang-paling-menguras-performa-pc-dari-ba.jpg"
  },
  {
   "id": 1032,
   "judul": "Wi-Fi di Rumah Lemot? Jangan Buru-Buru Salahkan Penyedia Internet",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-rrq-hoshi-juara-paruh-musim-mpl-id-s15-dyrennn-memilih-tetap.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1032-wi-fi-di-rumah-lemot-jangan-buru-buru-salahkan-penyedia.jpg"
  },
  {
   "id": 1033,
   "judul": "Phantom Blade Zero Bisa Tamat dalam 30 Jam, Sutradara Jelaskan Alasannya",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-007.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1033-phantom-blade-zero-bisa-tamat-dalam-30-jam-sutradara-je.jpg"
  },
  {
   "id": 1034,
   "judul": "Kejutan di New York Comic Con 2026, Naruto Mobile Tencent Akhirnya Menuju Versi Global",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-001.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1034-kejutan-di-new-york-comic-con-2026-naruto-mobile-tencen.jpg"
  },
  {
   "id": 1035,
   "judul": "Rekomendasi Tim Apocalyptic Shadow Honkai Star Rail 4.6, Lengkap dengan Pilihan F2P",
-  "status": "kembar",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-002.jpg"
  },
  {
   "id": 1036,
   "judul": "Crimson Desert Dinilai Kurang Memuaskan, CEO Pearl Abyss Beberkan Alasannya",
-  "status": "kembar",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar fitur sumber sudah dipakai: mplb-005.jpg"
  },
  {
   "id": 1037,
   "judul": "Penjualan PC Global Anjlok 20 Persen, Fitur AI PC Belum Mampu Pikat Pembeli",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-004.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1037-penjualan-pc-global-anjlok-20-persen-fitur-ai-pc-belum-.jpg"
  },
  {
   "id": 1038,
   "judul": "Synology Soroti Fondasi Data Perusahaan Indonesia, 88 Persen Khawatir Soal Kapasitas",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-005.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1038-synology-soroti-fondasi-data-perusahaan-indonesia-88-pe.jpg"
  },
  {
   "id": 1039,
   "judul": "OPPO Find X10 Pro Max Pakai Chip 2nm Dimensity 9600 Pro, Efisiensi Energi Naik 61 Persen",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-rrq-hoshi-juara-paruh-musim-mpl-id-s15-dyrennn-memilih-tetap.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1039-oppo-find-x10-pro-max-pakai-chip-2nm-dimensity-9600-pro.jpg"
  },
  {
   "id": 1040,
   "judul": "Tablet ADVAN A10 Pro Dijual Rp1,699 Juta, Bawa Android 16 dan Wi-Fi 6",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-007.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1040-tablet-advan-a10-pro-dijual-rp1699-juta-bawa-android-16.jpg"
  },
  {
   "id": 1041,
   "judul": "Mengupas Galaxy Watch Ultra2, Titanium dengan Desain Berbasis Data Biometrik",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-008.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1041-mengupas-galaxy-watch-ultra2-titanium-dengan-desain-ber.jpg"
  },
  {
   "id": 1042,
   "judul": "ASUS Buka Pre-order ProArt P14 dan P16, Laptop Pertama dengan NVIDIA RTX Spark di Indonesia",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-009.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1042-asus-buka-pre-order-proart-p14-dan-p16-laptop-pertama-d.jpg"
  },
  {
   "id": 1043,
   "judul": "itel A300+ Resmi di Indonesia, Layar Ganda dan Baterai 7.000 mAh Harga Rp2,5 Juta",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-010.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1043-itel-a300-resmi-di-indonesia-layar-ganda-dan-baterai-70.jpg"
  },
  {
   "id": 1044,
   "judul": "iQOO Neo 12 Bawa Layar 2K 185Hz dan Baterai 9.000 mAh, Harga Masih Rahasia",
-  "status": "gagal",
-  "keterangan": "sumber tak terbuka: HTTP 429"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1044-iqoo-neo-12-bawa-layar-2k-185hz-dan-baterai-9000-mah-ha.jpg"
  },
  {
   "id": 1045,
   "judul": "Huawei Siapkan Sub-Brand Xingmang, Ponsel Kelas Menengah Jadi Sasaran",
-  "status": "kembar",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-002.jpg"
  },
  {
   "id": 1046,
   "judul": "Apple Pangkas Pesanan Komponen iPhone 18 Pro, JP Morgan Sebut Bukan Sinyal Buruk",
-  "status": "kembar",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar fitur sumber sudah dipakai: mplb-005.jpg"
  },
  {
   "id": 1047,
   "judul": "OnePlus 16 Meluncur di China, Baterai 9.000 mAh hingga Kamera 200MP",
-  "status": "kembar",
+  "status": "tidak_ada_alternatif",
   "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-004.jpg"
  },
  {
   "id": 1048,
   "judul": "FFWS Indonesia Kembali Digelar 2027, Juara Langsung ke Global Finals",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-005.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1048-ffws-indonesia-kembali-digelar-2027-juara-langsung-ke-g.jpg"
  },
  {
   "id": 1049,
   "judul": "Indonesia Comic Con 2026 Resmi Dibuka, Ekonomi Kreatif Jadi Sorotan",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-rrq-hoshi-juara-paruh-musim-mpl-id-s15-dyrennn-memilih-tetap.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1049-indonesia-comic-con-2026-resmi-dibuka-ekonomi-kreatif-j.jpg"
  },
  {
   "id": 1050,
   "judul": "Indonesia Kembali Jadi Tuan Rumah IESF WEC 2026 pada Desember",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-007.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1050-indonesia-kembali-jadi-tuan-rumah-iesf-wec-2026-pada-de.jpg"
  },
  {
   "id": 1051,
   "judul": "Mackenyu hingga Cosplayer Dunia Ramaikan Indonesia Comic Con Edisi ke-10",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-008.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1051-mackenyu-hingga-cosplayer-dunia-ramaikan-indonesia-comi.jpg"
  },
  {
   "id": 1052,
   "judul": "PB ESI Janjikan Bonus untuk Atlet Asian Games 2026, Targetnya 8 Medali",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-009.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1052-pb-esi-janjikan-bonus-untuk-atlet-asian-games-2026-targ.jpg"
  },
  {
   "id": 1053,
   "judul": "IdeaFest 2026 Digelar Tiga Hari di Senayan, Usung Tema ReHumanize",
-  "status": "kembar",
-  "keterangan": "gambar fitur sumber sudah dipakai: berita-baru-010.jpg"
+  "status": "diganti_lanjut",
+  "keterangan": "audit2-1053-ideafest-2026-digelar-tiga-hari-di-senayan-usung-tema-r.jpg"
  }
 ]

@@ -256,15 +256,6 @@
       "body": ""
     }
   ],
-  "unknown": [
-    {
-      "method": "GET",
-      "path": "/api/news/admin/ads"
-    },
-    {
-      "method": "GET",
-      "path": "/api/news/admin/ads"
-    }
-  ],
+  "unknown": [],
   "errors": []
 }

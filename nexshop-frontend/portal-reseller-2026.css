@@ -1,0 +1,457 @@
+/* Portal Reseller · Konsol 2026
+ * Acuan: konsol admin biru (sidebar padat, bilah putih, banner, kartu
+ * statistik, tabel ber-header biru). Warna diturunkan dari biru logo NexShop.
+ * Lapis ini dimuat TERAKHIR; hanya warna/bentuk yang ditimpa.
+ */
+
+/* ── 1. Token: paksa terang. !important karena lapisan gelap memakai
+      selektor :has() dengan kekhususan tinggi. ─────────────────────────── */
+.rs-portal-page,
+.rs-portal-page body {
+    --pr-surface: #FFFFFF !important;
+    --pr-surface-2: #F5F9FC !important;
+    --pr-surface-3: #E9F2F8 !important;
+    --pr-ink: #12242E !important;
+    --pr-ink-2: #3E5563 !important;
+    --pr-muted: #5B7180 !important;
+    --pr-mid: #4A6272 !important;
+    --pr-line: #DCE7EE !important;
+    --pr-line-2: #C9D9E3 !important;
+    --pr-accent: #0E6A9B !important;
+    --pr-accent-strong: #0B5478 !important;
+    --pr-accent-soft: #E7F4FB !important;
+    --pr-accent-line: #BFDDEE !important;
+
+    --dk-surface: #FFFFFF !important;
+    --dk-surface-2: #F5F9FC !important;
+    --dk-surface-3: #E9F2F8 !important;
+    --dk-void: #F1F6F9 !important;
+    --dk-canvas: #F1F6F9 !important;
+    --dk-ink: #12242E !important;
+    --dk-ink-2: #3E5563 !important;
+    --dk-ink-3: #5B7180 !important;
+    --dk-line: #DCE7EE !important;
+    --dk-line-2: #C9D9E3 !important;
+    --dk-accent: #0E6A9B !important;
+    --dk-accent-hi: #0B5478 !important;
+    --dk-accent-lo: #094864 !important;
+    --dk-accent-ink: #FFFFFF !important;
+    --dk-accent-dim: #E7F4FB !important;
+    --dk-accent-line: #BFDDEE !important;
+    --dk-ok: #0F6B45 !important;
+    --dk-warn: #96630E !important;
+    --dk-danger: #B43E3E !important;
+
+    --ax-accent: #0E6A9B !important;
+    --ax-ink: #12242E !important;
+    --ax-ink-2: #3E5563 !important;
+    --ax-ink-3: #5B7180 !important;
+    --ax-line: #DCE7EE !important;
+    --ax-surface: #FFFFFF !important;
+    --ax-surface-2: #F5F9FC !important;
+
+    --nx-void: #F1F6F9 !important;
+    --nx-canvas: #F1F6F9 !important;
+    --nx-surface: #FFFFFF !important;
+    --nx-surface-2: #F5F9FC !important;
+    --nx-surface-3: #E9F2F8 !important;
+    --nx-line: #DCE7EE !important;
+    --nx-line-2: #C9D9E3 !important;
+    --nx-ink: #12242E !important;
+    --nx-ink-2: #3E5563 !important;
+    --nx-ink-3: #5B7180 !important;
+    --nx-accent: #0E6A9B !important;
+    --nx-accent-hi: #0B5478 !important;
+    --nx-accent-ink: #FFFFFF !important;
+    --nx-accent-dim: #E7F4FB !important;
+    --nx-accent-soft: #E7F4FB !important;
+    --nx-accent-line: #BFDDEE !important;
+
+    --portal-bg: #F1F6F9 !important;
+    --portal-ink: #12242E !important;
+    --portal-ink-soft: #3E5563 !important;
+    --portal-muted: #5B7180 !important;
+    --portal-line: #DCE7EE !important;
+    --portal-line-2: #C9D9E3 !important;
+    --portal-accent: #0E6A9B !important;
+    --portal-accent-soft: #E7F4FB !important;
+    --portal-nav-active-bg: #16719F !important;
+    --portal-nav-hover-bg: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-theme="light"] body.rs-portal-page,
+body.rs-portal-page { background: #F1F6F9 !important; color: #12242E !important; }
+
+/* Aurora & judul gradien: pola AI-slop, matikan. */
+.rs-portal-page .pr-aurora,
+.rs-portal-page .pr-aurora * { display: none !important; }
+.rs-portal-page .pr-shiny {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: #12242E !important;
+}
+
+/* ── 2. Kerangka konsol ───────────────────────────────────────────────── */
+.rs-portal-page .tv-console-layout {
+    background: #F1F6F9 !important;
+    grid-template-columns: 258px minmax(0, 1fr) !important;
+}
+.rs-portal-page .tv-console-main { background: #F1F6F9 !important; padding: 22px 26px 40px !important; }
+
+/* Sidebar biru logo */
+/* Sidebar biru logo. Prefix html:has(...) menyamai kekhususan lapisan
+   arah-baru yang memakai selektor sama tetapi lebih panjang. */
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar,
+.rs-portal-page .tv-sidebar {
+    background: #0E5F8C !important;
+    border-right: 1px solid #0A4A6D !important;
+    color: #E2F0F8 !important;
+    width: 258px !important;
+}
+.rs-portal-page .tv-sidebar-brand {
+    background: #FFFFFF !important;
+    margin: 0 0 14px !important;
+    padding: 16px 16px !important;
+    border-bottom: 1px solid #CFE6F2 !important;
+}
+.rs-portal-page .tv-brand-title { color: #0E4B6B !important; font-weight: 800 !important; }
+.rs-portal-page .tv-brand-sub { color: #5B7180 !important; }
+.rs-portal-page .tv-brand-tag {
+    background: #E7F4FB !important; color: #0E6A9B !important;
+    border: 1px solid #BFDDEE !important;
+}
+.rs-portal-page .tv-sidebar-toggle { color: #0E4B6B !important; }
+.rs-portal-page .tv-sidebar-menu { gap: 2px !important; }
+.rs-portal-page .tv-nav-link {
+    color: #E2F0F8 !important;
+    border-radius: 6px !important;
+    min-height: 38px !important;
+    font-size: 13px !important;
+}
+.rs-portal-page .tv-nav-link svg { stroke: currentColor !important; opacity: .95; }
+.rs-portal-page .tv-nav-link:hover,
+.rs-portal-page .tv-nav-link:focus-visible { background: rgba(255, 255, 255, 0.12) !important; color: #FFFFFF !important; }
+.rs-portal-page .tv-nav-link.active {
+    background: #16719F !important;
+    color: #FFFFFF !important;
+    box-shadow: inset 3px 0 #FFFFFF !important;
+}
+.rs-portal-page .tv-sidebar-user {
+    border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #E2F0F8 !important;
+}
+.rs-portal-page .tv-user-name { color: #FFFFFF !important; }
+.rs-portal-page .tv-user-badges .tv-badge-role,
+.rs-portal-page .tv-user-badges .tv-badge-tier {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #EFF8FC !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Topbar putih */
+.rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-topbar,
+.rs-portal-page .tv-portal-topbar {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE7EE !important;
+    border-radius: 12px !important;
+    padding: 14px 18px !important;
+    margin-bottom: 16px !important;
+    box-shadow: 0 1px 2px rgb(16 35 46 / .04) !important;
+}
+.rs-portal-page .tv-portal-breadcrumb, .rs-portal-page .tv-portal-breadcrumb a { color: #5B7180 !important; }
+.rs-portal-page .tv-portal-eyebrow { color: #0E6A9B !important; }
+.rs-portal-page .tv-page-title { color: #12242E !important; }
+.rs-portal-page .tv-page-subtitle { color: #5B7180 !important; }
+.rs-portal-page .tv-topbar-status {
+    background: #E7F4FB !important; color: #0E6A9B !important;
+    border: 1px solid #BFDDEE !important;
+}
+.rs-portal-page .tv-topbar-status-dot { background: #1FA97A !important; }
+.rs-portal-page .tv-topbar-link {
+    background: #FFFFFF !important; color: #0E6A9B !important;
+    border: 1px solid #BFDDEE !important; border-radius: 8px !important;
+}
+
+/* ── 3. Kartu ─────────────────────────────────────────────────────────── */
+.rs-portal-page .tv-card-widget,
+.rs-portal-page .tv-section-card,
+.rs-portal-page .tv-table-card,
+.rs-portal-page .tv-stat-metric-col {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE7EE !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgb(16 35 46 / .05) !important;
+    color: #12242E !important;
+}
+.rs-portal-page .tv-card-widget { padding: 16px 18px !important; }
+.rs-portal-page .tv-widget-avatar-box,
+.rs-portal-page .tv-widget-shield-icon {
+    background: #E7F4FB !important;
+    color: #0E6A9B !important;
+    border-radius: 11px !important;
+}
+.rs-portal-page .tv-widget-avatar-box svg,
+.rs-portal-page .tv-widget-shield-icon svg { stroke: #0E6A9B !important; }
+.rs-portal-page .tv-widget-user-name { color: #12242E !important; font-weight: 700 !important; }
+.rs-portal-page .tv-widget-user-email,
+.rs-portal-page .tv-widget-member-label,
+.rs-portal-page .tv-widget-balance-label,
+.rs-portal-page .tv-security-title { color: #5B7180 !important; }
+.rs-portal-page .tv-widget-member-code { color: #3E5563 !important; }
+.rs-portal-page .tv-widget-balance-amount { color: #12242E !important; font-weight: 800 !important; }
+.rs-portal-page .tv-security-link-item { color: #3E5563 !important; }
+.rs-portal-page .tv-security-link-item svg { stroke: #0F6B45 !important; }
+.rs-portal-page .tv-badge-status { background: #E7F4FB !important; color: #0E6A9B !important; }
+
+.rs-portal-page .tv-btn-deposit-action,
+.rs-portal-page .tv-auth-primary {
+    background: #0E6A9B !important;
+    border: 1px solid #0E6A9B !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+}
+.rs-portal-page .tv-btn-deposit-action:hover,
+.rs-portal-page .tv-auth-primary:hover { background: #0B5478 !important; border-color: #0B5478 !important; }
+
+/* Judul section */
+.rs-portal-page .tv-section-title,
+.rs-portal-page .tv-section-title span { color: #12242E !important; font-weight: 800 !important; }
+.rs-portal-page .tv-section-title small,
+.rs-portal-page .tv-subtle,
+.rs-portal-page .pr-teks-bantu { color: #5B7180 !important; }
+
+/* Statistik transaksi */
+.rs-portal-page .tv-stat-metric-col { padding: 14px 14px 12px !important; }
+.rs-portal-page .tv-stat-metric-date { color: #5B7180 !important; font-weight: 700 !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: .06em; }
+.rs-portal-page .tv-stat-count { color: #12242E !important; font-weight: 800 !important; font-size: 26px !important; }
+.rs-portal-page .tv-stat-nominal-pill {
+    background: #E7F4FB !important; color: #0E6A9B !important;
+    border-radius: 6px !important; font-weight: 700 !important;
+}
+
+/* ── 3b. Guard kekhususan ───────────────────────────────────────────────
+   Lapisan lama (portal-reseller-dark.css & arah-baru) memakai selektor
+   panjang `html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard
+   :not([hidden])) ...`, sehingga aturan biasa kalah walau berkas ini
+   dimuat terakhir. Blok ini memakai bentuk selektor yang sama. */
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-topbar {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE7EE !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgb(16 35 46 / .04) !important;
+}
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-card-widget,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-table-card,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-col {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE7EE !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgb(16 35 46 / .05) !important;
+    color: #12242E !important;
+}
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-title,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-name,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-amount,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-title,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-count {
+    color: #12242E !important;
+}
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-subtitle,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-breadcrumb,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-label,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-email,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-title,
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-date {
+    color: #5B7180 !important;
+}
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link {
+    color: #E2F0F8 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #FFFFFF !important;
+}
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link.active {
+    background: #16719F !important;
+    color: #FFFFFF !important;
+    box-shadow: inset 3px 0 #FFFFFF !important;
+}
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-data-table thead th {
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+}
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-data-table td {
+    background: #FFFFFF !important;
+    color: #12242E !important;
+    border-bottom: 1px solid #E4EDF3 !important;
+}
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-data-table tr:hover td {
+    background: #F5FAFD !important;
+}
+
+/* Banner cookie: lapisan gelap memaksanya hitam; di konsol terang ia harus
+   ikut kertas putih dan memakai aksi biru yang sama dengan tombol lain. */
+html:has(.rs-portal-page) .rs-portal-page .nexshop-cookie-banner {
+    background: #FFFFFF !important;
+    color: #12242E !important;
+    border: 1px solid #DCE7EE !important;
+    box-shadow: 0 18px 50px rgb(16 35 46 / .16) !important;
+}
+.rs-portal-page .nexshop-cookie-banner h2 { color: #12242E !important; }
+.rs-portal-page .nexshop-cookie-banner p { color: #3E5563 !important; }
+.rs-portal-page .nexshop-cookie-button {
+    background: #F5F9FC !important; color: #12242E !important;
+    border: 1px solid #C9D9E3 !important;
+}
+/* Lapisan gelap memakai :not(.primary):not([data-cookie-accept]) yang juga
+   mengenai tombol .nexshop-cookie-button--primary (kelasnya BUKAN .primary),
+   sehingga label "Terima Semua" jadi putih di atas putih. Samakan bentuk
+   selektornya supaya kedua tombol mendapat warna yang benar. */
+.rs-portal-page .nexshop-cookie-banner button:not(.primary):not([data-cookie-accept]) {
+    background: #F5F9FC !important;
+    color: #22323B !important;
+    border: 1px solid #C9D9E3 !important;
+}
+.rs-portal-page .nexshop-cookie-banner button.nexshop-cookie-button--primary:not(.primary):not([data-cookie-accept]) {
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+    border: 1px solid #0E6A9B !important;
+}
+
+/* Tiga kartu atas sama tinggi; keamanan diratakan per baris. */
+.rs-portal-page .tv-top-widgets-grid { align-items: stretch !important; }
+.rs-portal-page .tv-top-widgets-grid > .tv-card-widget { height: 100% !important; }
+.rs-portal-page .tv-security-links { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 6px !important; }
+.rs-portal-page .tv-security-link-item { display: flex !important; align-items: center !important; gap: 8px !important; min-width: 0; }
+.rs-portal-page .tv-security-link-item svg { flex: 0 0 14px !important; width: 14px !important; height: 14px !important; }
+.rs-portal-page .tv-security-link-item span { min-width: 0; overflow-wrap: anywhere; }
+.rs-portal-page .tv-stat-count::after { font-size: 11px !important; margin-left: 3px; }
+
+/* Keamanan: satu kolom, supaya label panjang tidak terpotong di ponsel. */
+html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-links {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+}
+.rs-portal-page .tv-widget-balance-amount { font-size: clamp(22px, 2.4vw, 30px) !important; overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+    .rs-portal-page .tv-portal-topbar { flex-wrap: wrap !important; gap: 10px !important; }
+    .rs-portal-page .tv-portal-topbar-actions { width: 100% !important; justify-content: flex-start !important; }
+    .rs-portal-page .tv-portal-breadcrumb { display: none !important; }
+    .rs-portal-page .tv-page-title { font-size: 22px !important; }
+    .rs-portal-page .tv-top-widgets-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* ── 4. Tabel ─────────────────────────────────────────────────────────── */
+.rs-portal-page .tv-table-header-bar,
+.rs-portal-page .tv-table-card > .tv-table-header-bar {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #DCE7EE !important;
+    padding: 14px 18px !important;
+}
+.rs-portal-page .tv-table-header-bar strong,
+.rs-portal-page .tv-table-header-bar h3 { color: #12242E !important; }
+.rs-portal-page .tv-data-table { width: 100% !important; border-collapse: collapse !important; }
+.rs-portal-page .tv-data-table thead th,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-data-table thead th {
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 11.5px !important;
+    letter-spacing: .02em;
+    padding: 11px 16px !important;
+    border: 0 !important;
+    text-align: left;
+}
+.rs-portal-page .tv-data-table tbody td,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-data-table td {
+    background: #FFFFFF !important;
+    color: #12242E !important;
+    border-bottom: 1px solid #E4EDF3 !important;
+    padding: 13px 16px !important;
+    font-size: 12.5px !important;
+}
+.rs-portal-page .tv-data-table tbody tr:hover td,
+.rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-data-table tr:hover td {
+    background: #F5FAFD !important;
+}
+.rs-portal-page .tv-data-table .tv-status-badge,
+.rs-portal-page .tv-data-table .tv-badge-status { border-radius: 999px !important; }
+
+/* Empty state */
+.rs-portal-page .tv-empty-state,
+.rs-portal-page .tv-data-empty,
+.rs-portal-page .tv-table-empty {
+    color: #5B7180 !important;
+    font-style: italic;
+}
+
+/* ── 5. Form & tab ────────────────────────────────────────────────────── */
+.rs-portal-page .form-control,
+.rs-portal-page .form-select,
+.rs-portal-page .tv-search-input,
+.rs-portal-page input[type="text"],
+.rs-portal-page input[type="email"],
+.rs-portal-page input[type="password"],
+.rs-portal-page input[type="number"] {
+    background: #FFFFFF !important;
+    color: #12242E !important;
+    border: 1px solid #C9D9E3 !important;
+    border-radius: 8px !important;
+}
+.rs-portal-page .form-control::placeholder,
+.rs-portal-page input::placeholder { color: #7A8E9B !important; }
+.rs-portal-page .form-label, .rs-portal-page label { color: #3E5563 !important; }
+.rs-portal-page .tv-cat-tab-btn {
+    background: #FFFFFF !important; color: #3E5563 !important;
+    border: 1px solid #DCE7EE !important; border-radius: 8px !important;
+}
+.rs-portal-page .tv-cat-tab-btn.active {
+    background: #E7F4FB !important; color: #0E6A9B !important;
+    border-color: #BFDDEE !important; font-weight: 700 !important;
+}
+
+/* ── 6. Halaman akses (login/daftar) ──────────────────────────────────── */
+.rs-portal-page .tv-auth-layout { background: #F1F6F9 !important; }
+.rs-portal-page .tv-auth-intro {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE7EE !important;
+    border-radius: 14px !important;
+    color: #12242E !important;
+}
+.rs-portal-page .tv-auth-intro h1, .rs-portal-page .tv-auth-intro h2 { color: #12242E !important; }
+.rs-portal-page .tv-auth-intro p, .rs-portal-page .tv-auth-trust-list { color: #3E5563 !important; }
+.rs-portal-page .tv-auth-kicker {
+    background: #E7F4FB !important; color: #0E6A9B !important;
+    border: 1px solid #BFDDEE !important; border-radius: 999px !important;
+}
+.rs-portal-page .tv-auth-trust-icon { background: #E7F4FB !important; color: #0E6A9B !important; }
+.rs-portal-page .tv-auth-trust-icon svg { stroke: #0E6A9B !important; }
+.rs-portal-page .tv-auth-card, .rs-portal-page .tv-guest-auth-wrap {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE7EE !important;
+    border-radius: 14px !important;
+    color: #12242E !important;
+    box-shadow: 0 1px 2px rgb(16 35 46 / .05) !important;
+}
+.rs-portal-page .tv-auth-card-title { color: #12242E !important; }
+.rs-portal-page .tv-auth-card-subtitle { color: #5B7180 !important; }
+.rs-portal-page .tv-auth-tabs { background: #F5F9FC !important; border: 1px solid #DCE7EE !important; border-radius: 9px !important; }
+.rs-portal-page .tv-auth-tab { color: #3E5563 !important; }
+.rs-portal-page .tv-auth-tab[aria-selected="true"],
+.rs-portal-page .tv-auth-tab.active { background: #FFFFFF !important; color: #0E6A9B !important; box-shadow: 0 1px 2px rgb(16 35 46 / .06) !important; }
+.rs-portal-page .tv-auth-separation-note { background: #F5F9FC !important; color: #3E5563 !important; border: 1px solid #DCE7EE !important; }
+.rs-portal-page .tv-portal-password-link { color: #0E6A9B !important; }
+
+/* ── 7. Ponsel ────────────────────────────────────────────────────────── */
+@media (max-width: 991px) {
+    .rs-portal-page .tv-console-layout { grid-template-columns: minmax(0, 1fr) !important; }
+    .rs-portal-page .tv-console-main { padding: 16px 14px 32px !important; }
+    .rs-portal-page .tv-sidebar { width: min(300px, 86vw) !important; }
+    .rs-portal-page .tv-portal-topbar { padding: 12px 14px !important; }
+}

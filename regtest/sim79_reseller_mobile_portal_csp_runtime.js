@@ -90,7 +90,9 @@ function serve() {
             }
             return data;
         });
-        assert(hits.length === 9, `jumlah target mobile visible tidak sesuai: ${JSON.stringify(hits)}`);
+        // 10 target: toggle nav, 2 CTA hero, 6 FAQ, 1 CTA penutup. Angka 9
+        // berasal dari versi halaman yang belum punya CTA penutup terpisah.
+        assert(hits.length === 10, `jumlah target mobile visible tidak sesuai: ${JSON.stringify(hits)}`);
         assert(hits.every((entry) => entry.width >= 44 && entry.height >= 44 && entry.inViewport && entry.hit), `Ada target mobile reseller tertutup/terlalu kecil: ${JSON.stringify(hits.filter((entry) => !(entry.width >= 44 && entry.height >= 44 && entry.inViewport && entry.hit)))}`);
         await page.click("#resellerNavToggle");
         assert(await page.$eval("#resellerNavToggle", (el) => el.getAttribute("aria-expanded") === "true"), "menu mobile reseller harus membuka saat ditap");

@@ -1,0 +1,11 @@
+"use strict";
+const path=require("path");
+const puppeteer=require(path.join(__dirname,"..","node_modules","puppeteer-core"));
+const {startFixtureServer}=require("./admin-redesign-fixture");
+(async()=>{const f=await startFixtureServer({role:"admin"});const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true,args:["--no-sandbox"]});const p=await b.newPage();
+await p.evaluateOnNewDocument(()=>{sessionStorage.setItem("nexshop-admin-token","fixture-only");sessionStorage.setItem("nexshop_admin_pin_trusted","1");});
+await p.setViewport({width:390,height:844});await p.goto(f.base+"/admin/dashboard.html",{waitUntil:"networkidle2"});
+await p.waitForFunction(()=>document.querySelector("#adminGateOverlay")?.classList.contains("is-open"));
+await p.click("#mobileMenuToggle");await new Promise(r=>setTimeout(r,500));
+console.log(JSON.stringify(await p.evaluate(()=>{const out=[];document.querySelectorAll("body *").forEach(el=>{const r=el.getBoundingClientRect();if(r.right>innerWidth+1&&getComputedStyle(el).display!=="none")out.push({tag:el.tagName,cls:String(el.className).slice(0,60),id:el.id,right:Math.round(r.right),w:Math.round(r.width)});});return{overflow:document.documentElement.scrollWidth-innerWidth,offenders:out.slice(0,12)};}),null,2));
+await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

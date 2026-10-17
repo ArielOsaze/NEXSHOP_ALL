@@ -1,8 +1,7 @@
 {
   "scope": "Fixture UI only; no live authenticated actions; chart/external API correctness not asserted",
   "counts": {
-    "pass": 88,
-    "fail": 2
+    "pass": 90
   },
   "views": 20,
   "results": [
@@ -16,7 +15,7 @@
         "current": "dashboard",
         "context": "Dashboard",
         "overflow": 0,
-        "text": "RINGKASAN HARI INI\nSelamat malam, Alya Operator\n\nSabtu, 17 Oktober 2026\n\n23.58 WIB\n1\nnotifikasi belum dibaca\nTotal Produk\n3\n3 aktif dari 3\nProduk Flash Sale\n1\n1 promo dari 3\nUnit Terjual · Produk Toko\n291\nterlaris Voucher Game 100 · 184 unit\nTotal Ha"
+        "text": "RINGKASAN HARI INI\nSelamat pagi, Alya Operator\n\nMinggu, 18 Oktober 2026\n\n00.00 WIB\n1\nnotifikasi belum dibaca\nTotal Produk\n3\n3 aktif dari 3\nProduk Flash Sale\n1\n1 promo dari 3\nUnit Terjual · Produk Toko\n291\nterlaris Voucher Game 100 · 184 unit\nTotal Ha"
       },
       "errors": [],
       "unknown": []
@@ -302,19 +301,10 @@
         "current": "newsads",
         "context": "Iklan Berita",
         "overflow": 0,
-        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n—\nTotal Iklan\n—\nSedang Tayang\n—\nTotal Tayangan\n—\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
+        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n0\nTotal Iklan\n0\nSedang Tayang\n0\nTotal Tayangan\n0\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
       },
       "errors": [],
-      "unknown": [
-        {
-          "method": "GET",
-          "path": "/api/news/admin/ads"
-        },
-        {
-          "method": "GET",
-          "path": "/api/news/admin/ads"
-        }
-      ]
+      "unknown": []
     },
     {
       "role": "admin",
@@ -492,17 +482,8 @@
     {
       "role": "admin",
       "check": "fixture routes implemented",
-      "status": "fail",
-      "unknown": [
-        {
-          "method": "GET",
-          "path": "/api/news/admin/ads"
-        },
-        {
-          "method": "GET",
-          "path": "/api/news/admin/ads"
-        }
-      ]
+      "status": "pass",
+      "unknown": []
     },
     {
       "role": "admin",
@@ -520,7 +501,7 @@
         "current": "dashboard",
         "context": "Dashboard",
         "overflow": 0,
-        "text": "RINGKASAN HARI INI\nSelamat malam, Raka Staff\n\nSabtu, 17 Oktober 2026\n\n23.59 WIB\n1\nnotifikasi belum dibaca\nTotal Produk\n3\n3 aktif dari 3\nProduk Flash Sale\n1\n1 promo dari 3\nUnit Terjual · Produk Toko\n291\nterlaris Voucher Game 100 · 184 unit\nTotal Harga"
+        "text": "RINGKASAN HARI INI\nSelamat pagi, Raka Staff\n\nMinggu, 18 Oktober 2026\n\n00.00 WIB\n1\nnotifikasi belum dibaca\nTotal Produk\n3\n3 aktif dari 3\nProduk Flash Sale\n1\n1 promo dari 3\nUnit Terjual · Produk Toko\n291\nterlaris Voucher Game 100 · 184 unit\nTotal Harga"
       },
       "errors": [],
       "unknown": []
@@ -799,19 +780,10 @@
         "current": "newsads",
         "context": "Iklan Berita",
         "overflow": 0,
-        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n—\nTotal Iklan\n—\nSedang Tayang\n—\nTotal Tayangan\n—\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
+        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n0\nTotal Iklan\n0\nSedang Tayang\n0\nTotal Tayangan\n0\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
       },
       "errors": [],
-      "unknown": [
-        {
-          "method": "GET",
-          "path": "/api/news/admin/ads"
-        },
-        {
-          "method": "GET",
-          "path": "/api/news/admin/ads"
-        }
-      ]
+      "unknown": []
     },
     {
       "role": "staff",
@@ -830,7 +802,7 @@
         "current": "newsads",
         "context": "Iklan Berita",
         "overflow": 0,
-        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n—\nTotal Iklan\n—\nSedang Tayang\n—\nTotal Tayangan\n—\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
+        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n0\nTotal Iklan\n0\nSedang Tayang\n0\nTotal Tayangan\n0\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
       },
       "errors": [],
       "unknown": []
@@ -845,7 +817,7 @@
         "current": "newsads",
         "context": "Iklan Berita",
         "overflow": 0,
-        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n—\nTotal Iklan\n—\nSedang Tayang\n—\nTotal Tayangan\n—\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
+        "text": "Iklan Berita\n\nKelola iklan di portal NexShop News — banner atas, kotak samping, sisipan artikel, banner bawah.\n\nHalaman Pasang Iklan\nTambah Iklan\n0\nTotal Iklan\n0\nSedang Tayang\n0\nTotal Tayangan\n0\nTotal Klik\nDaftar Iklan\nSLOT\tPEMASANG\tPERIODE\tTAYANG\tKL"
       },
       "errors": [],
       "unknown": []
@@ -968,17 +940,8 @@
     {
       "role": "staff",
       "check": "fixture routes implemented",
-      "status": "fail",
-      "unknown": [
-        {
-          "method": "GET",
-          "path": "/api/news/admin/ads"
-        },
-        {
-          "method": "GET",
-          "path": "/api/news/admin/ads"
-        }
-      ]
+      "status": "pass",
+      "unknown": []
     },
     {
       "role": "staff",

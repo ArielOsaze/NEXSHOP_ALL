@@ -1,0 +1,11 @@
+"use strict";
+const path=require("path");
+const puppeteer=require(path.join(__dirname,"..","node_modules","puppeteer-core"));
+const {startPortalFixture}=require("./portal-reseller-fixture");
+(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true,args:["--no-sandbox"]});const p=await b.newPage();
+await p.evaluateOnNewDocument(()=>{sessionStorage.setItem("nexshop-reseller-token","fixture-token");sessionStorage.setItem("nexshop-reseller-user",JSON.stringify({fullname:"Ariel",email:"mitra@nexshop.test"}));});
+await p.setViewport({width:1440,height:1000});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});
+await p.waitForFunction(()=>{const d=document.getElementById("sectionDashboard");return d&&!d.hidden&&getComputedStyle(d).display!=="none";},{timeout:20000});
+await new Promise(r=>setTimeout(r,500));
+console.log(JSON.stringify(await p.evaluate(()=>{const sb=document.querySelector(".tv-sidebar");const r=sb.getBoundingClientRect();const cs=getComputedStyle(sb);return{cls:sb.className,rect:{x:r.x,y:r.y,w:r.width,h:r.height},bg:cs.backgroundColor,bgi:cs.backgroundImage,display:cs.display,layout:getComputedStyle(document.querySelector(".tv-console-layout")).gridTemplateColumns,body:document.body.className};}),null,2));
+await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

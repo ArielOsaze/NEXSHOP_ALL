@@ -75,14 +75,23 @@ const VIEWS = ["dashboard", "settings", "products", "topup"];
                             if (!fgRaw) continue;
                             const fgA = alpha(cs.color);
 
-                            // Latar efektif: tumpuk semua latar nenek moyang.
-                            let bg = [255, 255, 255];
+                            // Latar efektif: tumpuk semua latar nenek moyang dari
+                            // AKAR ke elemen. Urutan lama (elemen -> akar) membuat
+                            // latar body yang opak menimpa kartu di atasnya,
+                            // sehingga teks putih di header tabel biru dilaporkan
+                            // 1.09:1 terhadap kanvas — false positive.
+                            const layers = [];
                             let node = el;
                             while (node) {
                                 const bcs = getComputedStyle(node);
                                 const b = rgb(bcs.backgroundColor);
-                                if (b) bg = mix(b, bg, alpha(bcs.backgroundColor));
+                                if (b) layers.push([b, alpha(bcs.backgroundColor)]);
                                 node = node.parentElement;
+                            }
+                            let bg = [255, 255, 255];
+                            for (let i = layers.length - 1; i >= 0; i--) {
+                                const [color, a] = layers[i];
+                                bg = mix(color, bg, a);
                             }
 
                             const fg = fgA < 1 ? mix(fgRaw, bg, fgA) : fgRaw;

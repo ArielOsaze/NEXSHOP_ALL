@@ -17,22 +17,25 @@
         "profile"
       ],
       "rail": {
-        "x": 304,
-        "y": 218.296875,
+        "x": 308,
+        "y": 191.296875,
         "width": 220,
         "height": 455.5
       },
       "content": {
-        "x": 548,
-        "y": 218.296875,
-        "width": 848
+        "x": 552,
+        "y": 191.296875,
+        "width": 840
       },
-      "formWidth": 798,
+      "formWidth": 790,
       "logo": "../images/nexshop-logo.webp",
       "dashboardOrder": [
-        "dashboard-heading",
-        "dashboard-command",
-        "dashboard-information"
+        "dash-hero",
+        "dashboard-metrics-grid dash-stats",
+        "dash-work",
+        "dashboard-secondary",
+        "dashboard-utilities-heading",
+        "row g-3 mb-4"
       ],
       "selected": {
         "title": "FAQ / Syarat / Refund",
@@ -57,22 +60,25 @@
         "profile"
       ],
       "rail": {
-        "x": 36,
-        "y": 219.296875,
-        "width": 318,
+        "x": 38,
+        "y": 209.296875,
+        "width": 314,
         "height": 331.5
       },
       "content": {
-        "x": 36,
-        "y": 566.796875,
-        "width": 318
+        "x": 38,
+        "y": 556.796875,
+        "width": 314
       },
-      "formWidth": 268,
+      "formWidth": 264,
       "logo": "../images/nexshop-logo.webp",
       "dashboardOrder": [
-        "dashboard-heading",
-        "dashboard-command",
-        "dashboard-information"
+        "dash-hero",
+        "dashboard-metrics-grid dash-stats",
+        "dash-work",
+        "dashboard-secondary",
+        "dashboard-utilities-heading",
+        "row g-3 mb-4"
       ],
       "selected": {
         "title": "FAQ / Syarat / Refund",
