@@ -103,13 +103,16 @@ function slugDari(judul) {
 
     // 1. Bahan: batch-7hari-1..10, indeks global 0-99
     const bahan = [];
-    const berkasBatch = fs.readdirSync(FOLDER).filter((f) => /^batch-7hari-\d+\.json$/.test(f))
+    const berkasBatch = fs.readdirSync(FOLDER).filter((f) => /^kecil-7hari-\d+\.json$/.test(f))
         .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
-    berkasBatch.forEach((f) => {
-        const nomor = Number(f.match(/\d+/)[0]);
+berkasBatch.forEach((f) => {
         const isi = JSON.parse(fs.readFileSync(path.join(FOLDER, f), "utf8"));
-        isi.forEach((x, i) => { bahan[(nomor - 1) * 10 + i] = x; });
+        isi.forEach((x) => { if (Number.isInteger(x.indeks)) bahan[x.indeks] = x; });
     });
+    if (!berkasBatch.length) {
+        const fallback = fs.readdirSync(FOLDER).filter((f) => /^batch-7hari-\d+\.json$/.test(f));
+        fallback.forEach((f) => JSON.parse(fs.readFileSync(path.join(FOLDER, f), "utf8")).forEach((x) => { if (Number.isInteger(x.indeks)) bahan[x.indeks] = x; }));
+    }
     console.log(`  bahan dari ${berkasBatch.length} batch: ${bahan.filter(Boolean).length}`);
 
     // 2. Hasil tulisan
@@ -215,6 +218,11 @@ function slugDari(judul) {
     const nowIso = () => new Date().toISOString();
 
     for (const x of siap) {
+        // Aturan keras: berita tanpa foto valid tidak masuk produksi.
+        if (!x.fileGambar) {
+            console.log(`    ⏭️ tanpa foto valid, ditolak: ${x.judul.slice(0, 64)}`);
+            continue;
+        }
         // Waktu terbit = tanggal asli artikel sumber, dijepit <= sekarang
         let terbit = nowIso();
         if (x.bahan && x.bahan.tanggal) {
