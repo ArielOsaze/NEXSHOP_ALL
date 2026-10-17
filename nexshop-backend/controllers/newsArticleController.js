@@ -50,7 +50,7 @@ const MAX_NOTES_LEN        = 2000;
 const MAX_TAGS             = 10;
 const MAX_KEYWORDS         = 15;
 const MAX_TAG_LEN          = 50;
-const PUBLIC_PAGE_SIZE     = 12;
+const PUBLIC_PAGE_SIZE     = 100;
 const ADMIN_PAGE_SIZE      = 20;
 
 // Nilai yang ditempel ke string filter PostgREST harus dibatasi; koma dan
