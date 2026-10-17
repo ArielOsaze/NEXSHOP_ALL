@@ -743,3 +743,75 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
     white-space: normal !important;
     font-size: 11.5px !important;
 }
+/* Track meter dibuat lebih tebal dan berwarna agar terbaca sebagai meter,
+   bukan garis pemisah nyasar. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-bar {
+    height: 6px !important;
+    border-radius: 999px !important;
+    background: #DCE7EE !important;
+    overflow: hidden !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-bar i {
+    display: block !important;
+    height: 100% !important;
+    border-radius: 999px !important;
+    background: #0E6A9B !important;
+}
+
+/* [hidden] harus menang. Lapisan lama memberi .reg-error-inline
+   display:block, sehingga pesan "Pilih salah satu cara jualan dulu."
+   tetap tampil walau elemennya sudah hidden — pengguna melihat kartu
+   terpilih DAN galat sekaligus. */
+.rs-portal-page #sectionAuth [hidden],
+.rs-portal-page #sectionAuth [hidden].reg-error-inline {
+    display: none !important;
+}
+/* Select (omzet) tanpa panah sama sekali sulit dikenali sebagai pilihan.
+   Kembalikan panah bawaan alih-alih appearance:none. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth select.form-control {
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+    background-image: none !important;
+    padding-right: 12px !important;
+}
+/* Isi meter memakai variabel --pr-maju dari JS. Tanpa lebar eksplisit,
+   elemen blok mengisi 100% sehingga track kosong tampak sebagai garis biru
+   penuh selebar kartu. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-bar i {
+    width: var(--pr-maju, 0%);
+    max-width: 100%;
+    transition: width .25s ease;
+}
+/* Catatan "akun portal terpisah" dibuat panel, bukan teks mengambang:
+   latar tipis + lajur kiri biru supaya terbaca sebagai keterangan. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note {
+    background: #F5F9FC !important;
+    border: 1px solid #DCE7EE !important;
+    border-left: 3px solid #0E6A9B !important;
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+    color: #3E5563 !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note strong {
+    color: #0B5478 !important;
+    -webkit-text-fill-color: #0B5478 !important;
+    text-decoration: none !important;
+}
+/* Tombol consent: "Terima Semua" harus jelas primer, bukan kembar dengan
+   "Hanya Esensial". Selektor lama mengecualikan [data-cookie-accept]. */
+.rs-portal-page .nexshop-cookie-banner .nexshop-cookie-button--primary,
+.rs-portal-page .nexshop-cookie-banner .nexshop-cookie-button--primary:not(.primary):not([data-cookie-accept]) {
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #0E6A9B !important;
+}
+/* Track meter netral; biru hanya untuk isi. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-bar {
+    background: #E2E8F0 !important;
+}
+/* Tab tidak aktif diredupkan agar status aktif terbaca dari warna juga. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab:not(.active):not([aria-selected="true"]) {
+    color: #5B7180 !important;
+    -webkit-text-fill-color: #5B7180 !important;
+}
