@@ -250,11 +250,22 @@ test("CSP masih di bawah batas nginx (4096 karakter)", () => {
 });
 
 test("keamanan tidak dilonggarkan", () => {
-    for (const bahaya of ["unsafe-inline", "unsafe-eval"]) {
-        if (cspPenuh.includes(bahaya)) throw new Error(bahaya + " ADA — keamanan dilonggarkan");
+    const direktif = (nama) => {
+        const m = cspPenuh.match(new RegExp("(?:^|;)\s*" + nama + "\s+([^;]*)"));
+        return m ? m[1] : "";
+    };
+    // 'unsafe-inline' hanya boleh untuk ATRIBUT style: widget Turnstile
+    // menyuntik style inline untuk memosisikan iframe-nya, dan tanpa izin
+    // ini widget gagal tampil. Skrip dan <style> tetap berbasis hash.
+    for (const nama of ["script-src", "style-src-elem"]) {
+        if (/unsafe-inline/.test(direktif(nama))) throw new Error(nama + " memakai unsafe-inline");
     }
-    for (const wajib of ["script-src-attr 'none'", "style-src-attr 'none'", "object-src 'none'", "frame-ancestors 'none'"]) {
+    if (/unsafe-eval/.test(direktif("script-src"))) throw new Error("script-src memakai unsafe-eval");
+    for (const wajib of ["script-src-attr 'none'", "object-src 'none'", "frame-ancestors 'none'"]) {
         if (!cspPenuh.includes(wajib)) throw new Error(wajib + " hilang");
+    }
+    if (!/style-src-attr[^;]*'unsafe-inline'/.test(cspPenuh)) {
+        throw new Error("style-src-attr harus mengizinkan inline agar Turnstile bisa merender");
     }
 });
 

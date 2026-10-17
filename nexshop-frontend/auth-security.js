@@ -87,8 +87,14 @@
             const batasMs = 12000;
             const mulai = Date.now();
             const timer = window.setInterval(() => {
-                const adaIframe = !!wadah.querySelector("iframe");
-                if (adaIframe) {
+                // Widget Cloudflare merender di dalam shadow root, jadi
+                // querySelector("iframe") SELALU kosong walau widget sudah
+                // tampil. Dulu itu memicu pesan "tidak dapat dimuat" padahal
+                // kotak verifikasi sudah terlihat. Ukur hasil render-nya,
+                // bukan mencari iframe.
+                const sudahTampil = wadah.childElementCount > 0
+                    && wadah.getBoundingClientRect().height > 20;
+                if (sudahTampil) {
                     window.clearInterval(timer);
                     setStatus(statusEl, "");
                     return;
