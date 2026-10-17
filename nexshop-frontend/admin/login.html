@@ -11,46 +11,63 @@
 <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261018-editor">
 <link rel="stylesheet" href="css/style.css?v=20261018-editor">
 <link rel="stylesheet" href="css/admin-fixes.css?v=20261018-editor">
+<link rel="stylesheet" href="css/login-2026.css?v=20261018-login">
 <script src="../theme-init.js?v=20261018-editor"></script>
 <script defer src="/clean-url.js?v=20261018-editor"></script>
 <link rel="stylesheet" href="/inline-styles.css?v=20261018-editor">
 <script defer src="/csp-legacy-handlers.js?v=20261018-editor"></script>
 </head>
-<body class="login-page">
+<body class="nx-login">
 
-<div class="login-card">
-    <div class="login-logo">
-        <img src="../images/nexshop-logo.webp" alt="Logo NexShop" width="56" height="56">
-    </div>
-    <h2>NexShop Admin</h2>
-    <p class="text-muted mb-4">Masuk untuk mengelola toko kamu</p>
+<main class="nx-split">
+    <section class="nx-panel">
+        <form id="loginForm" class="nx-stack" novalidate>
+            <div class="nx-brand">
+                <img src="../images/nexshop-logo.webp" alt="" width="44" height="44">
+                <span class="nx-brand-text">
+                    <strong>NEXSHOP</strong>
+                    <span class="nx-brand-sub">ADMIN CONSOLE</span>
+                    <span class="nx-brand-note">SEJAK 2021</span>
+                </span>
+            </div>
 
-    <form id="loginForm" novalidate>
-        <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" id="email" class="form-control" placeholder="admin@nexshop.com" required autocomplete="username">
-        </div>
+            <label class="nx-label" for="email">Email</label>
+            <div class="nx-field">
+                <svg class="nx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2.2"/><path d="m4.4 7 7.6 6 7.6-6"/></svg>
+                <input type="email" id="email" class="nx-input" placeholder="admin@nexshop.com" required autocomplete="username">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Password</label>
-            <div class="input-group">
-                <input type="password" id="password" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
-                <button type="button" class="btn btn-outline-secondary" id="togglePassword" tabindex="-1">
+            <label class="nx-label" for="password">Kata sandi</label>
+            <div class="nx-field">
+                <svg class="nx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="10.4" width="14.8" height="9.4" rx="2.2"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4"/></svg>
+                <input type="password" id="password" class="nx-input nx-input-pass" placeholder="Kata sandi" required autocomplete="current-password">
+                <button type="button" class="nx-eye" id="togglePassword" tabindex="-1" aria-label="Tampilkan kata sandi">
                     <i class="bi bi-eye"></i>
                 </button>
             </div>
+
+            <div class="admin-turnstile nx-turnstile" id="adminLoginTurnstile" hidden></div>
+            <p class="nx-note hidden" id="adminLoginTurnstileStatus" role="alert" aria-live="polite"></p>
+            <p class="nx-error" id="loginError"></p>
+
+            <button type="submit" class="nx-masuk" id="loginBtn">Masuk</button>
+        </form>
+        <footer class="nx-copy">©2026 NexShop. Semua hak dilindungi.</footer>
+    </section>
+
+    <aside class="nx-hero" aria-hidden="true">
+        <div class="nx-hero-inner">
+            <h1>Selamat Datang!</h1>
+            <p>Kelola toko, pesanan, dan saldo dari satu konsol.</p>
+            <div class="nx-hero-icons">
+                <span><svg viewBox="0 0 24 24"><path d="M3.6 5.2h2.2l1.9 9.2h8.9l1.8-6.4H6.4"/><circle cx="9.4" cy="18.2" r="1.5"/><circle cx="16.2" cy="18.2" r="1.5"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M6 4.6h9.2l3 3v11.8H6z"/><path d="M9 9.4h5.6M9 13h6.4M9 16.4h4.2"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M4 18.6V13M9.4 18.6V8.6M14.8 18.6v-4.2M20.2 18.6V5.4"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M12 3.6 19 6.4v5.4c0 4.2-2.8 7.2-7 8.6-4.2-1.4-7-4.4-7-8.6V6.4Z"/><path d="m9.2 11.8 2 2 3.6-3.7"/></svg></span>
+            </div>
         </div>
-
-        <div class="admin-turnstile" id="adminLoginTurnstile" hidden></div>
-        <p class="text-danger small mb-3 hidden" id="adminLoginTurnstileStatus" role="alert" aria-live="polite"></p>
-
-        <p class="text-danger small mb-3" id="loginError"></p>
-
-        <button type="submit" class="btn btn-primary w-100" id="loginBtn">
-            <i class="bi bi-box-arrow-in-right me-2"></i>Login
-        </button>
-    </form>
-</div>
+    </aside>
+</main>
 
 <script src="/auth-security.js?v=20261018-editor"></script>
 <script src="js/login.js?v=20261018-editor"></script>

@@ -1,0 +1,461 @@
+/* Login portal reseller — acuan panel masuk: kiri putih datar tanpa kartu,
+   kolom 367px, kontrol 38–40px radius 4px, tombol biru penuh; kanan foto
+   duotone biru + "Selamat Datang!" + empat badge ikon.
+
+   Lapisan ini dimuat paling akhir. Semua selektor memakai bentuk :has()
+   yang setara dengan lapisan lama supaya tidak kalah specificity. */
+
+/* ── Bingkai halaman ─────────────────────────────────────────────────── */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100svh !important;
+    display: block !important;
+    background: #FFFFFF !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-layout {
+    display: grid !important;
+    grid-template-columns: minmax(430px, 30%) 1fr !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100svh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: stretch !important;
+}
+
+/* Form di kiri, panel visual di kanan. */
+.rs-portal-page #sectionAuth .tv-guest-auth-wrap.tv-auth-card {
+    order: 1 !important;
+    grid-column: 1 !important;
+    align-self: stretch !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100svh !important;
+    margin: 0 !important;
+    padding: 44px 32px !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card > * {
+    width: 100% !important;
+    max-width: 367px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* ── Kepala merek ────────────────────────────────────────────────────── */
+.rs-portal-page #sectionAuth .tv-auth-card-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 40px !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card-logo {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 10px !important;
+    object-fit: contain !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card-title {
+    margin: 0 !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    color: #1B3B7A !important;
+    letter-spacing: .2px !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card-subtitle {
+    margin: 4px 0 0 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.6px !important;
+    text-transform: uppercase !important;
+    color: #8494AA !important;
+}
+
+/* ── Tab masuk / daftar ──────────────────────────────────────────────── */
+.rs-portal-page #sectionAuth .tv-auth-tabs {
+    display: flex !important;
+    gap: 0 !important;
+    margin: 0 0 22px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-tab {
+    flex: 1 1 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    padding: 10px 6px 11px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #5B7180 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-tab svg {
+    width: 15px !important;
+    height: 15px !important;
+    stroke: currentColor !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-tab.active,
+.rs-portal-page #sectionAuth .tv-auth-tab[aria-selected="true"] {
+    color: #1B3B7A !important;
+    border-bottom-color: #2E7FCB !important;
+    font-weight: 700 !important;
+}
+
+/* ── Catatan akun terpisah ───────────────────────────────────────────── */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note {
+    margin: 0 0 20px !important;
+    padding: 10px 12px !important;
+    border: 1px solid #E5E7EB !important;
+    border-left: 3px solid #2E7FCB !important;
+    border-radius: 4px !important;
+    background: #F8FAFC !important;
+    color: #4B5563 !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+}
+
+/* ── Label & isian ───────────────────────────────────────────────────── */
+.rs-portal-page #sectionAuth .form-label {
+    display: block !important;
+    margin: 0 0 6px !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #111827 !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card .form-control,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card input.form-control,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card select.form-control {
+    width: 100% !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 12px !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 4px !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page #sectionAuth .form-control:focus {
+    border-color: #2E7FCB !important;
+    box-shadow: 0 0 0 3px rgba(46, 127, 203, .14) !important;
+    outline: none !important;
+}
+
+.rs-portal-page #sectionAuth .form-control::placeholder {
+    color: #9CA3AF !important;
+}
+
+/* Tombol mata di dalam kolom password */
+.rs-portal-page #sectionAuth .pw-wrap {
+    position: relative !important;
+}
+
+.rs-portal-page #sectionAuth .pw-wrap input {
+    padding-right: 78px !important;
+}
+
+.rs-portal-page #sectionAuth .pw-lihat,
+.rs-portal-page #sectionAuth .pw-lihat__teks {
+    color: #4B5563 !important;
+    -webkit-text-fill-color: #4B5563 !important;
+    background: transparent !important;
+    border: 0 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+.rs-portal-page #sectionAuth .pw-lihat {
+    position: absolute !important;
+    right: 6px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    height: 30px !important;
+    padding: 0 8px !important;
+}
+
+/* ── Tombol utama ────────────────────────────────────────────────────── */
+.rs-portal-page #sectionAuth .tv-auth-primary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLanjutStep2 {
+    width: 100% !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin-top: 18px !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: #2E7FCB !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+    text-transform: none !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary:hover,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLoginSubmit:hover {
+    background: #256FB4 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-primary svg {
+    stroke: currentColor !important;
+}
+
+/* ── Panel visual (kanan) ───────────────────────────────────────────── */
+.rs-portal-page #sectionAuth .tv-auth-intro {
+    order: 2 !important;
+    grid-column: 2 !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100svh !important;
+    margin: 0 !important;
+    padding: 40px !important;
+    background-color: #1D4C82 !important;
+    background-image: url("/images/login-hero.webp") !important;
+    background-size: cover !important;
+    background-position: center 38% !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    text-align: center !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-intro::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background:
+        radial-gradient(120% 90% at 50% 45%, rgba(20, 51, 89, .10), rgba(13, 39, 69, .55) 78%),
+        linear-gradient(180deg, rgba(24, 62, 104, .30), rgba(19, 49, 86, .52)) !important;
+    pointer-events: none !important;
+}
+
+/* Isi promosi disembunyikan saat panel masuk; diganti sapaan. */
+.rs-portal-page #sectionAuth:has(#authPaneLogin:not([hidden])) .tv-auth-intro > :not(.pr-hero-welcome) {
+    display: none !important;
+}
+
+.rs-portal-page #sectionAuth .pr-hero-welcome {
+    position: relative !important;
+    z-index: 1 !important;
+    display: none;
+    max-width: 660px !important;
+    color: #FFFFFF !important;
+    text-align: center !important;
+}
+
+.rs-portal-page #sectionAuth:has(#authPaneLogin:not([hidden])) .pr-hero-welcome {
+    display: block !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pr-hero-welcome h2 {
+    margin: 0 !important;
+    font-size: 38px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.01em !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    text-shadow: 0 2px 18px rgba(9, 30, 54, .35) !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pr-hero-welcome p {
+    margin: 12px 0 0 !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    color: rgba(255, 255, 255, .92) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
+    text-shadow: 0 2px 14px rgba(9, 30, 54, .30) !important;
+}
+
+.rs-portal-page #sectionAuth .pr-hero-icons {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 26px !important;
+    margin-top: 38px !important;
+}
+
+.rs-portal-page #sectionAuth .pr-hero-icons span {
+    width: 90px !important;
+    height: 90px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(37, 99, 235, .42) !important;
+    border: 1.5px solid rgba(255, 255, 255, .55) !important;
+}
+
+.rs-portal-page #sectionAuth .pr-hero-icons svg {
+    width: 40px !important;
+    height: 40px !important;
+    fill: none !important;
+    stroke: #FFFFFF !important;
+    stroke-width: 1.4 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+/* Saat tab daftar aktif: promosi tetap tampil sebagai teks putih di atas foto. */
+.rs-portal-page #sectionAuth:has(#authPaneRegister:not([hidden])) .tv-auth-intro .tv-auth-kicker,
+.rs-portal-page #sectionAuth:has(#authPaneRegister:not([hidden])) .tv-auth-intro h1,
+.rs-portal-page #sectionAuth:has(#authPaneRegister:not([hidden])) .tv-auth-intro > p,
+.rs-portal-page #sectionAuth:has(#authPaneRegister:not([hidden])) .tv-auth-trust-list {
+    position: relative !important;
+    z-index: 1 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    text-shadow: 0 2px 14px rgba(9, 30, 54, .35) !important;
+    max-width: 560px !important;
+}
+
+.rs-portal-page #sectionAuth:has(#authPaneRegister:not([hidden])) .tv-auth-intro {
+    flex-direction: column !important;
+    gap: 14px !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+}
+
+.rs-portal-page #sectionAuth:has(#authPaneRegister:not([hidden])) .tv-auth-trust-text strong,
+.rs-portal-page #sectionAuth:has(#authPaneRegister:not([hidden])) .tv-auth-trust-text span {
+    color: rgba(255, 255, 255, .92) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
+}
+
+.rs-portal-page #sectionAuth:has(#authPaneRegister:not([hidden])) .tv-auth-trust-icon {
+    background: rgba(255, 255, 255, .16) !important;
+    border-color: rgba(255, 255, 255, .4) !important;
+}
+
+/* ── Kaki panel ─────────────────────────────────────────────────────── */
+.rs-portal-page #sectionAuth .tv-auth-card::after {
+    content: "©2026 NexShop. Semua hak dilindungi.";
+    display: block !important;
+    width: 100% !important;
+    max-width: 367px !important;
+    margin: 40px auto 0 !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    color: #6B7280 !important;
+}
+
+/* ── Responsif ──────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .rs-portal-page #sectionAuth .tv-guest-auth-wrap.tv-auth-card {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .rs-portal-page #sectionAuth .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page #sectionAuth .tv-guest-auth-wrap.tv-auth-card {
+        min-height: 100svh !important;
+        padding: 32px 24px !important;
+    }
+
+    .rs-portal-page #sectionAuth .tv-auth-card > * {
+        max-width: 100% !important;
+    }
+}
+
+
+/* Isian di dalam kartu selalu 367px, apa pun lebar kolomnya. */
+.rs-portal-page #sectionAuth .tv-auth-card form {
+    width: 100% !important;
+    max-width: 367px !important;
+    margin: 0 auto !important;
+    display: block !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card form .form-control,
+.rs-portal-page #sectionAuth .tv-auth-card form .tv-auth-primary {
+    max-width: 100% !important;
+}
+
+
+/* Semua blok di kolom form duduk di tengah kolom 367px. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card > * {
+    width: 100% !important;
+    max-width: 367px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card > .tv-auth-tabs,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card > .tv-auth-card-head,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card > .tv-auth-separation-note {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Mobile: satu kolom penuh, tanpa sisa kolom 0px dari lapisan lama. */
+@media (max-width: 980px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-layout {
+        display: block !important;
+        grid-template-columns: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 100svh !important;
+    }
+
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap.tv-auth-card {
+        position: static !important;
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 100svh !important;
+        padding: 32px 24px !important;
+    }
+
+    .rs-portal-page #sectionAuth .tv-auth-card form {
+        max-width: 100% !important;
+    }
+}

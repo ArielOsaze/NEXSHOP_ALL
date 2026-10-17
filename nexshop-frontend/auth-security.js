@@ -108,21 +108,6 @@
             widgets.set(name, { widgetId: null, token: "", configured: false, unavailable: true, status });
             return;
         }
-        // Turnstile TIDAK diwajibkan server (TURNSTILE_REQUIRED=false), dan
-        // tanpa secret server juga tidak bisa memverifikasi token. Memasang
-        // widget tetap berarti mengunduh skrip pihak ketiga, menunggu 12 detik,
-        // lalu menampilkan kotak "Verification failed" + peringatan merah di
-        // tengah formulir login -- padahal login memang boleh tanpa captcha.
-        //
-        // Jadi: kalau tidak diwajibkan, jangan pasang sama sekali. Ini juga
-        // menghilangkan pesan "Verifikasi keamanan tidak dapat dimuat" yang
-        // membuat pengguna mengira login rusak.
-        if (!config.turnstile_required) {
-            container.hidden = true;
-            setStatus(status, "");
-            widgets.set(name, { widgetId: null, token: "", configured: false, disabled: true, status });
-            return;
-        }
         if (!config.turnstile_site_key) {
             container.hidden = true;
             if (config.turnstile_required && !allowUnconfigured) setStatus(status, "Verifikasi keamanan belum tersedia. Coba lagi nanti.");
