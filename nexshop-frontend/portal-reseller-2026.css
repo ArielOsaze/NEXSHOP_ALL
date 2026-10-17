@@ -483,3 +483,263 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
     .rs-portal-page .tv-sidebar { width: min(300px, 86vw) !important; }
     .rs-portal-page .tv-portal-topbar { padding: 12px 14px !important; }
 }
+
+/* ── Indikator langkah pendaftaran ────────────────────────────────────────
+   Lapisan lama mewarnai label langkah aktif dengan rgb(245,245,246) yang
+   hampir putih, sementara pilnya sudah menjadi biru muda — teks jadi
+   hilang. <ol>-nya juga masih menampilkan penanda daftar sehingga tampak
+   seperti kotak centang nyasar di samping "Akun Portal". Satu blok ini
+   mengganti keduanya: pil penuh, nomor bulat, label terbaca. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-steps {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin: 2px 0 18px !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 6px 12px 6px 7px !important;
+    border: 1px solid #DCE7EE !important;
+    border-radius: 999px !important;
+    background: #F5F9FC !important;
+    list-style: none !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step::marker {
+    content: "" !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step::before {
+    content: none !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active {
+    background: #E7F4FB !important;
+    border-color: #A9CFE6 !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step-num,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active) .reg-step-num {
+    background: #DCE7EE !important;
+    color: #3E5563 !important;
+    -webkit-text-fill-color: #3E5563 !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step-label,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-label {
+    color: #0B5478 !important;
+    -webkit-text-fill-color: #0B5478 !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active) .reg-step-label {
+    color: #5B7180 !important;
+    -webkit-text-fill-color: #5B7180 !important;
+    font-weight: 600 !important;
+}
+@media (max-width: 430px) {
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-steps { gap: 6px !important; }
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step { padding: 5px 10px 5px 6px !important; gap: 6px !important; }
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step-label,
+    .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-label { font-size: 11.5px !important; }
+}
+
+/* ── Sisa warna gelap di formulir pendaftaran ─────────────────────────────
+   Diukur langsung di halaman: label kartu "Cara Jualan" masih memakai ink
+   krem (247,243,236) di atas putih — 1,11:1, praktis tak terlihat; tombol
+   "Tampilkan" masih amber (248,184,96) di atas biru muda — 1,54:1; teks
+   bantuan abu (148,148,148) hanya 3,03:1. Semua dinaikkan ke token terang. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-teks strong {
+    color: #12242E !important;
+    -webkit-text-fill-color: #12242E !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-teks small {
+    color: #5B7180 !important;
+    -webkit-text-fill-color: #5B7180 !important;
+    font-size: 11.5px !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-hint,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-bantuan,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-group-hint,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-text {
+    color: #5B7180 !important;
+    -webkit-text-fill-color: #5B7180 !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-error-inline {
+    color: #B3261E !important;
+    -webkit-text-fill-color: #B3261E !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-lihat,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-lihat__teks {
+    color: #0B5478 !important;
+    -webkit-text-fill-color: #0B5478 !important;
+    background: #E7F4FB !important;
+    border-color: #BFDDEE !important;
+    border-width: 1px !important;
+    border-style: solid !important;
+}
+
+/* Tombol mata pada kolom password: lapisan kolom/a-b memakai selektor
+   ber-ID (#sakelarPasswordLogin span) sehingga menang atas aturan tema.
+   Token amber lama ikut dimatikan supaya tidak ada sisa krem di halaman. */
+.rs-portal-page {
+    --ax-ink-3: #0B5478 !important;
+    --nx-accent-ink: #0B5478 !important;
+    --nx-accent: #0E6A9B !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword1,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPasswordLogin,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword1 span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword2 span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPasswordLogin span {
+    color: #0B5478 !important;
+    -webkit-text-fill-color: #0B5478 !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword1,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPasswordLogin {
+    background: #E7F4FB !important;
+    border: 1px solid #BFDDEE !important;
+}
+/* Tombol utama formulir: teks harus putih di atas biru aksi. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary span,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLanjutStep2,
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLanjutStep2 span {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Judul grup + keterangan: dulu menyatu satu baris sehingga terbaca
+   "Akun Portal Untuk masuk ke portal…". Sekarang keterangan turun sendiri. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-group-title {
+    display: block !important;
+    margin: 0 0 10px !important;
+    line-height: 1.35 !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-group-hint {
+    display: block !important;
+    margin: 3px 0 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+}
+
+/* Bar kekuatan password: teks tidak menempel ke tepi kanan kartu. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-bar {
+    flex: 1 1 auto !important;
+    min-width: 48px !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-text {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    padding-right: 2px !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+}
+
+/* Banner cookie di layar sempit: versi ringkas, dan beri ruang gulir agar
+   tombol kirim formulir tidak selamanya tertutup banner. */
+@media (max-width: 640px) {
+    .rs-portal-page .nexshop-cookie-banner {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 12px !important;
+        padding: 14px 16px !important;
+        max-height: 46vh !important;
+        overflow-y: auto !important;
+    }
+    .rs-portal-page .nexshop-cookie-banner h2 { font-size: 15px !important; margin-bottom: 4px !important; }
+    .rs-portal-page .nexshop-cookie-banner p { font-size: 12px !important; line-height: 1.45 !important; margin-bottom: 10px !important; }
+    .rs-portal-page .nexshop-cookie-actions { display: flex !important; gap: 8px !important; }
+    .rs-portal-page .nexshop-cookie-actions .nexshop-cookie-button { flex: 1 1 0 !important; padding: 9px 10px !important; font-size: 12.5px !important; }
+    body:has(.nexshop-cookie-banner) .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth {
+        padding-bottom: 240px !important;
+    }
+}
+
+/* Select tersembunyi untuk nilai "Cara Jualan" masih tampil sebagai garis
+   1px selebar kartu (380px di layar 390px) — itulah garis melintang di
+   atas kolom password. Sembunyikan benar-benar, bukan sekadar tabindex. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-hidden-select {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    pointer-events: none !important;
+}
+/* Langkah belum aktif: pil tetap terlihat, bukan lingkaran gelap tanpa
+   wadah seperti sebelumnya. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active) {
+    background: #F2F7FA !important;
+    border-color: #CFE0E9 !important;
+}
+/* Badge "opsional" sejajar garis dasar label, tidak menempel. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-opsional {
+    display: inline-block !important;
+    margin-left: 6px !important;
+    vertical-align: 1px !important;
+    font-weight: 600 !important;
+}
+/* Placeholder harus tetap terbaca (4,9:1 di atas putih). */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-control::placeholder {
+    color: #5B7180 !important;
+    opacity: 1 !important;
+}
+/* Pesan galat tidak menempel ke kartu di atas/bawahnya. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-error-inline {
+    margin: 8px 0 4px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+/* Panah tombol utama ikut warna teks, bukan hitam terpisah. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary svg {
+    stroke: currentColor !important;
+    flex: 0 0 auto !important;
+}
+/* Meter kekuatan password ditumpuk: bar penuh, label di bawahnya rata kiri.
+   Sebelumnya label terdorong ke tepi kanan kartu dan terbaca terpotong. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-bar {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-text {
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    font-size: 11.5px !important;
+}
