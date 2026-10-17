@@ -471,6 +471,9 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 .rs-portal-page .tv-auth-tab[aria-selected="true"],
 .rs-portal-page .tv-auth-tab.active { background: #FFFFFF !important; color: #0E6A9B !important; box-shadow: 0 1px 2px rgb(16 35 46 / .06) !important; }
 .rs-portal-page .tv-auth-separation-note { background: #F5F9FC !important; color: #3E5563 !important; border: 1px solid #DCE7EE !important; }
+.rs-portal-page .tv-auth-separation-note strong { color: #0E6A9B !important; text-decoration: none !important; }
+.rs-portal-page .tv-auth-tab.active,
+.rs-portal-page .tv-auth-tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 #0E6A9B !important; }
 .rs-portal-page .tv-portal-password-link { color: #0E6A9B !important; }
 
 /* ── 7. Ponsel ────────────────────────────────────────────────────────── */
