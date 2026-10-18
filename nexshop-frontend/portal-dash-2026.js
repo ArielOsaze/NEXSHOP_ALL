@@ -236,6 +236,74 @@
         });
     }
 
+
+    // Target tingkat diambil dari katalog tingkat reseller (endpoint publik),
+    // bukan angka tetap: Silver -> Gold Rp50.000.000, Gold -> Platinum Rp100.000.000.
+    function dasarApi() {
+        if (window.API_BASE) return String(window.API_BASE).replace(/\/$/, "");
+        var meta = document.querySelector('meta[name="api-base"]');
+        if (meta && meta.content) return meta.content.replace(/\/$/, "");
+        return location.origin + "/api";
+    }
+
+    function ambilTingkat() {
+        if (window.__tvdTingkat) return Promise.resolve(window.__tvdTingkat);
+        return fetch(dasarApi() + "/reseller/tiers")
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .then(function (d) { window.__tvdTingkat = Array.isArray(d) ? d : []; return window.__tvdTingkat; })
+            .catch(function () { window.__tvdTingkat = []; return []; });
+    }
+
+    function tulisanTingkat(nilaiOmzet) {
+        ambilTingkat().then(function (daftar) {
+            var pct = document.getElementById("tvdLevelPct");
+            var fill = document.getElementById("tvdLevelFill");
+            var catatan = document.getElementById("tvdLevelNote");
+            var judul = document.getElementById("tvdLevelNext");
+            if (!daftar.length) {
+                if (catatan) {
+                    catatan.textContent = "Rp " + Number(nilaiOmzet).toLocaleString("id-ID") + " omzet bulan ini";
+                }
+                return;
+            }
+
+            var label = teks(document.getElementById("sidebarTierBadge")).toLowerCase();
+            var kodeSekarang = (label.split(/[\s··]/)[0] || "silver");
+            var indeks = daftar.findIndex(function (t) {
+                return String(t.code || "").toLowerCase() === kodeSekarang ||
+                    String(t.name || "").toLowerCase() === kodeSekarang;
+            });
+            if (indeks < 0) indeks = 0;
+
+            var sekarang = daftar[indeks];
+            var berikut = daftar[indeks + 1];
+            if (judul && berikut) judul.textContent = "Menuju " + (berikut.name || berikut.code);
+
+            var minimum = 0;
+            if (berikut) {
+                minimum = Number((berikut.eligibility && berikut.eligibility.minimum) ||
+                    berikut.min_monthly || berikut.min_transaction || berikut.minimum || 0) || 0;
+            }
+            var persen = minimum > 0
+                ? Math.max(0, Math.min(100, Math.round((Number(nilaiOmzet) / minimum) * 100)))
+                : 100;
+            if (pct) pct.textContent = persen + "%";
+            if (fill) fill.style.setProperty("--tvd-level", (persen === 0 ? 0 : Math.max(4, persen)) + "%");
+
+            if (catatan) {
+                var teksCatatan = "Rp " + Number(nilaiOmzet).toLocaleString("id-ID");
+                if (minimum > 0) {
+                    teksCatatan += " / Rp " + minimum.toLocaleString("id-ID") + " omzet bulan ini";
+                    var kurang = minimum - Number(nilaiOmzet);
+                    if (kurang > 0) teksCatatan += " · kurang Rp " + kurang.toLocaleString("id-ID") + " lagi";
+                } else {
+                    teksCatatan += " omzet bulan ini · tingkat tertinggi";
+                }
+                catatan.textContent = teksCatatan;
+            }
+        });
+    }
+
     function isiTampilanStatis() {
         if (!document.querySelector('#view-dashboard[data-static="1"]')) return;
 
@@ -277,17 +345,7 @@
 
             var omzet = teks(document.getElementById("statThisMonthAmount")).replace(/[^0-9]/g, "");
             var nilaiOmzet = parseInt(omzet || "0", 10);
-            var target = 700000000;
-            var persen = Math.max(0, Math.min(100, Math.round((nilaiOmzet / target) * 100)));
-            var pct = document.getElementById("tvdLevelPct");
-            var fill = document.getElementById("tvdLevelFill");
-            var catatan = document.getElementById("tvdLevelNote");
-            if (pct) pct.textContent = persen + "%";
-            if (fill) fill.style.width = persen + "%";
-            if (catatan) {
-                catatan.textContent = "Rp " + nilaiOmzet.toLocaleString("id-ID") +
-                    " / Rp 700 jt omzet bulan ini";
-            }
+            tulisanTingkat(nilaiOmzet);
 
             var daftar = document.getElementById("tvSecurityList");
             var chip = document.getElementById("tvdSecChip");
