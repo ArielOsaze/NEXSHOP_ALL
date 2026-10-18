@@ -196,6 +196,14 @@
                 bulan[wib.getMonth()] + " " + wib.getFullYear() + " · Ringkasan aktivitas toko kamu";
         }
 
+        function salinOmzet() {
+            var sumber = document.getElementById("statThisMonthAmount");
+            var target = document.getElementById("tvdVipOmzet");
+            if (sumber && target && teks(sumber)) target.textContent = teks(sumber).replace(/^Rp\s?/, "Rp ");
+        }
+        salinOmzet();
+        [1200, 3000, 6000].forEach(function (ms) { setTimeout(salinOmzet, ms); });
+
         var cariGlobal = document.getElementById("tvdSearch");
         if (cariGlobal) {
             cariGlobal.addEventListener("input", function () {

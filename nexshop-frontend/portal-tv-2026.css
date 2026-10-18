@@ -835,3 +835,193 @@ html:has(#sectionDashboard) #sectionDashboard table.tv-data-table thead th:not([
         justify-content: center !important;
     }
 }
+
+/* ── Kartu tingkat + kartu akun (mengikuti acuan) ────────────────────── */
+.rs-portal-page .tvd-vip {
+    background: #14263F !important;
+    border: 1px solid #2A3F5C !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    margin: 8px 14px 0 !important;
+}
+
+.rs-portal-page .tvd-vip-head {
+    gap: 10px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+}
+
+.rs-portal-page .tvd-vip-head svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke: #7FD8F2 !important;
+}
+
+.rs-portal-page .tvd-vip strong {
+    color: #7FD8F2 !important;
+    font-size: 19px !important;
+    margin-top: 10px !important;
+}
+
+.rs-portal-page .tvd-vip p {
+    color: #B7C8DE !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+.rs-portal-page .tvd-vip p strong {
+    display: inline !important;
+    margin: 0 !important;
+    color: #FFFFFF !important;
+    font-size: 12.5px !important;
+}
+
+/* Kartu akun putih */
+html:has(#sectionDashboard) #sectionDashboard .tv-sidebar-user {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) 36px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 8px 14px 0 !important;
+    padding: 14px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E6EBF1 !important;
+    border-radius: 12px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-avatar {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 10px !important;
+    background: #E9F0FA !important;
+    border: 1px solid #D8E2EF !important;
+    color: #14324F !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-details {
+    min-width: 0 !important;
+    text-align: center !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-name {
+    color: #1B2431 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-badges {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin-top: 6px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-badge-role,
+html:has(#sectionDashboard) #sectionDashboard .tv-badge-tier {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 20px !important;
+    padding: 2px 10px !important;
+    border: 1px solid #D7DFE9 !important;
+    border-radius: 6px !important;
+    background: #FFFFFF !important;
+    color: #1B2431 !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: .5px !important;
+    text-transform: uppercase !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-btn-logout-icon {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    background: #E9F0FA !important;
+    border: 1px solid #D8E2EF !important;
+    color: #14324F !important;
+    margin: 0 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-btn-logout-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: currentColor !important;
+    fill: none !important;
+}
+
+/* Footer versi: kontras cukup di latar gelap. */
+.rs-portal-page .pr-sidebar-version {
+    color: #9DB0C8 !important;
+    padding: 10px 18px 16px !important;
+}
+
+/* Label sekunder sidebar dinaikkan kontrasnya. */
+.rs-portal-page .pr-navlabel {
+    color: #93A7C4 !important;
+}
+
+.rs-portal-page .tv-brand-sub {
+    color: #9DB0C8 !important;
+}
+
+/* Kontras & kesetaraan ukuran di kartu sidebar. */
+html:has(#sectionDashboard) #sectionDashboard .tvd-vip p {
+    color: #C7D5E6 !important;
+    font-size: 12px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tvd-vip p strong {
+    color: #FFFFFF !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tvd-vip strong:empty {
+    display: none !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-avatar,
+html:has(#sectionDashboard) #sectionDashboard .tv-btn-logout-icon {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 10px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-sidebar-user {
+    grid-template-columns: 44px minmax(0, 1fr) 44px !important;
+    gap: 8px !important;
+    padding: 14px 12px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-name {
+    font-size: 13px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-badge-role,
+html:has(#sectionDashboard) #sectionDashboard .tv-badge-tier {
+    color: #243447 !important;
+    border-color: #CBD5E1 !important;
+    font-size: 10.5px !important;
+    min-height: 21px !important;
+}
+
+/* Sisa elemen tingkat di kartu sidebar tidak dipakai. */
+html:has(#sectionDashboard) #sectionDashboard #tvdVipTier {
+    display: none !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-badge-role,
+html:has(#sectionDashboard) #sectionDashboard .tv-badge-tier {
+    font-size: 11px !important;
+}
+
+.rs-portal-page .pr-sidebar-version {
+    color: #A8BBD2 !important;
+}
