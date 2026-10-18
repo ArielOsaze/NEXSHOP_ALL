@@ -1035,15 +1035,17 @@ html:has(#sectionDashboard) #sectionDashboard .tv-badge-tier {
     font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif !important;
 }
 
-html:has(#sectionDashboard) #sectionDashboard.tv-console-layout,
-.rs-portal-page .tv-console-layout {
-    grid-template-columns: 230px minmax(0, 1fr) !important;
-}
+@media (min-width: 901px) {
+    html:has(#sectionDashboard) #sectionDashboard.tv-console-layout,
+    .rs-portal-page .tv-console-layout {
+        grid-template-columns: 230px minmax(0, 1fr) !important;
+    }
 
-html:has(#sectionDashboard) #sectionDashboard .tv-sidebar {
-    width: 230px !important;
-    min-width: 230px !important;
-    max-width: 230px !important;
+    html:has(#sectionDashboard) #sectionDashboard .tv-sidebar {
+        width: 230px !important;
+        min-width: 230px !important;
+        max-width: 230px !important;
+    }
 }
 
 .rs-portal-page .tv-portal-topbar {

@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Halaman daftar portal (Produk, Deposit, Mutasi, Transaksi) — pola acuan:
+   remah → judul → subjudul → kartu filter → tabel dengan header terang.
+   Biru aksi mengikuti logo NexShop (lebih muda). Hanya tampilan.
+   ========================================================================== */
+
+.rs-portal-page {
+    --tv-blue: #2E7FCB;
+    --tv-blue-dark: #1F6FB8;
+    --tv-cyan: #00B7E8;
+}
+
+/* ── Remah, judul, subjudul ───────────────────────────────────────────── */
+.rs-portal-page .tvd-page-head {
+    padding: 24px 24px 8px !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page .tvd-page-crumb {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    color: #6B7280 !important;
+    font-size: 13px !important;
+    margin-bottom: 10px !important;
+}
+
+.rs-portal-page .tvd-page-crumb span::after {
+    content: "›" !important;
+    margin: 0 6px !important;
+    color: #9CA3AF !important;
+}
+
+.rs-portal-page .tvd-page-crumb span:last-child::after {
+    content: "" !important;
+}
+
+.rs-portal-page .tvd-page-crumb b {
+    color: #111827 !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page .tvd-page-head h1 {
+    margin: 0 !important;
+    color: #111827 !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.4px !important;
+}
+
+.rs-portal-page .tvd-page-head p {
+    margin: 6px 0 0 !important;
+    color: #6B7280 !important;
+    font-size: 14px !important;
+}
+
+/* ── Kartu & tabel ────────────────────────────────────────────────────── */
+.rs-portal-page .tv-console-view > .tv-table-card,
+.rs-portal-page .tv-console-view > .tv-section-card {
+    margin: 8px 24px 24px !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 12px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04) !important;
+}
+
+.rs-portal-page .tv-table-header-bar,
+.rs-portal-page .tv-section-title {
+    color: #111827 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page .tv-data-table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.rs-portal-page .tv-data-table thead th {
+    height: 40px !important;
+    padding: 0 16px !important;
+    background: #F9FAFB !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    color: #6B7280 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: .2px !important;
+    text-transform: none !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+
+.rs-portal-page .tv-data-table tbody td {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid #F1F2F4 !important;
+    color: #111827 !important;
+    font-size: 13.5px !important;
+    vertical-align: middle !important;
+}
+
+.rs-portal-page .tv-data-table tbody tr:nth-child(even) {
+    background: #FAFAFB !important;
+}
+
+.rs-portal-page .tv-data-table tbody tr:hover {
+    background: #F5F8FF !important;
+}
+
+/* Kolom angka: rata kanan, angka tabular. */
+.rs-portal-page .tv-data-table th:nth-last-child(-n+2),
+.rs-portal-page .tv-data-table td[data-label="Total"],
+.rs-portal-page .tv-data-table td[data-label="Nominal"],
+.rs-portal-page .tv-data-table td[data-label="Saldo"],
+.rs-portal-page .tv-data-table td[data-label="Sisa Saldo"],
+.rs-portal-page .tv-data-table td[data-label="Harga"],
+.rs-portal-page .tv-data-table td[data-label="Harga Modal"],
+.rs-portal-page .tv-data-table td[data-label="Harga Jual"] {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page .tv-data-table td code,
+.rs-portal-page .tv-data-table td .pr-teks-bantu {
+    color: #6B7280 !important;
+    font-size: 12.5px !important;
+}
+
+.rs-portal-page .tv-data-table td .pr-nilai-utama,
+.rs-portal-page .tv-data-table td .pr-nilai-terang {
+    color: #111827 !important;
+}
+
+.rs-portal-page .tv-data-table td .pr-nilai-aksen {
+    color: #2E7FCB !important;
+    font-weight: 600 !important;
+}
+
+/* ── Tombol & tautan biru lebih muda ─────────────────────────────────── */
+.rs-portal-page .tvd-btn-deposit,
+.rs-portal-page .tv-btn-deposit-action,
+.rs-portal-page .tv-auth-primary {
+    background: #2E7FCB !important;
+    border-color: #2E7FCB !important;
+    color: #FFFFFF !important;
+}
+
+.rs-portal-page .tvd-btn-deposit:hover,
+.rs-portal-page .tv-btn-deposit-action:hover,
+.rs-portal-page .tv-auth-primary:hover {
+    background: #1F6FB8 !important;
+    border-color: #1F6FB8 !important;
+}
+
+.rs-portal-page a,
+.rs-portal-page .tvd-level-link,
+.rs-portal-page .tv-portal-password-link {
+    color: #2E7FCB !important;
+}
+
+.rs-portal-page .tv-cat-tab-btn.active,
+.rs-portal-page .tv-cat-tab-btn[aria-selected="true"] {
+    background: #2E7FCB !important;
+    border-color: #2E7FCB !important;
+    color: #FFFFFF !important;
+}
+
+.rs-portal-page .tv-nav-link.active {
+    background: #1B2A57 !important;
+}
+
+/* ── Mobile: spasi & kontras ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .rs-portal-page .tvd-page-head {
+        padding: 16px 14px 4px !important;
+    }
+
+    .rs-portal-page .tvd-page-head h1 {
+        font-size: 22px !important;
+    }
+
+    .rs-portal-page .tvd-page-head p {
+        font-size: 13px !important;
+        color: #4B5563 !important;
+    }
+
+    .rs-portal-page .tv-console-view > .tv-table-card,
+    .rs-portal-page .tv-console-view > .tv-section-card {
+        margin: 8px 14px 18px !important;
+        border-radius: 12px !important;
+    }
+
+    .rs-portal-page .tv-data-table thead {
+        display: none !important;
+    }
+
+    .rs-portal-page .tv-data-table tbody tr {
+        display: block !important;
+        padding: 14px !important;
+        border-bottom: 1px solid #E5E7EB !important;
+        background: #FFFFFF !important;
+    }
+
+    .rs-portal-page .tv-data-table tbody td {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        padding: 6px 0 !important;
+        border: 0 !important;
+        text-align: left !important;
+        color: #111827 !important;
+        font-size: 13px !important;
+    }
+
+    .rs-portal-page .tv-data-table tbody td::before {
+        content: attr(data-label) !important;
+        color: #6B7280 !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        letter-spacing: .2px !important;
+    }
+
+    .rs-portal-page .tv-data-table tbody td[data-label="Total"],
+    .rs-portal-page .tv-data-table tbody td[data-label="Nominal"],
+    .rs-portal-page .tv-data-table tbody td[data-label="Saldo"] {
+        text-align: right !important;
+    }
+}
+
+/* ── Mobile: satu kolom penuh (jangan menyisakan lajur sidebar) ──────── */
+@media (max-width: 900px) {
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard.tv-console-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    html:has(#sectionDashboard) #sectionDashboard .tv-sidebar {
+        display: none !important;
+    }
+
+    html:has(#sectionDashboard) #sectionDashboard .tv-console-main {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 0 96px !important;
+    }
+
+    .rs-portal-page .tv-portal-topbar {
+        width: 100% !important;
+    }
+
+    .rs-portal-page .tv-console-view,
+    .rs-portal-page .tv-console-view > .tv-table-card,
+    .rs-portal-page .tv-console-view > .tv-section-card {
+        width: auto !important;
+        max-width: none !important;
+    }
+
+    /* Kontras teks aksi & catatan di mobile. */
+    .rs-portal-page .tv-btn-deposit-action,
+    .rs-portal-page .tv-search-input-wrap input,
+    .rs-portal-page .tv-search-input-wrap svg,
+    .rs-portal-page .tv-cat-tab-btn {
+        color: #334155 !important;
+        stroke: #475569 !important;
+    }
+
+    .rs-portal-page .tv-btn-deposit-action svg,
+    .rs-portal-page .tv-cat-tab-btn svg {
+        stroke: currentColor !important;
+    }
+
+    .rs-portal-page .tv-search-input-wrap input::placeholder {
+        color: #64748B !important;
+    }
+
+    .rs-portal-page .ax-bantuan,
+    .rs-portal-page .tv-dl-split,
+    .rs-portal-page small {
+        color: #4B5563 !important;
+    }
+
+    .rs-portal-page .tv-search-input-wrap {
+        width: 100% !important;
+    }
+
+    .rs-portal-page .tv-cat-tab-btn {
+        flex: 0 0 auto !important;
+    }
+}
+
+/* Lebar penuh di mobile (mengalahkan aturan lama yang mengunci 230px). */
+@media (max-width: 900px) {
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tv-console-main,
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tv-portal-topbar,
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tv-console-view {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard,
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tv-console-layout {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Halaman akses: kolom form juga penuh. */
+    html body.rs-portal-page #sectionAuth .tv-guest-auth-wrap,
+    html body.rs-portal-page #sectionAuth .tv-auth-card {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+}

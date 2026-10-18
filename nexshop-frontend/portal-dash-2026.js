@@ -320,6 +320,31 @@
         }
     }
 
+    function kepalaHalaman() {
+        var peta = {
+            "view-products": ["Produk", "Produk", "Katalog harga modal mitra, tersinkron dengan NexShop."],
+            "view-deposit": ["Transaksi", "Deposit saldo", "Tambahkan saldo modal untuk transaksi."],
+            "view-mutasi": ["Transaksi", "Mutasi saldo", "Semua pergerakan kredit: transaksi, deposit, dan refund."],
+            "view-transactions": ["Transaksi", "Transaksi", "Riwayat pesanan beserta status dan nomor serinya."],
+            "view-tiers": ["Akun", "Tingkat kemitraan", "Bandingkan benefit setiap level mitra."],
+            "view-api": ["Akun", "Integrasi API", "Kelola API key, webhook, dan IP whitelist."],
+            "view-settings": ["Akun", "Pengaturan", "Data akun dan preferensi portal."],
+            "view-news": ["Akun", "Berita & pembaruan", "Pengumuman terbaru dari admin NexShop."]
+        };
+
+        Object.keys(peta).forEach(function (id) {
+            var view = document.getElementById(id);
+            if (!view || view.querySelector(":scope > .tvd-page-head")) return;
+            var isi = peta[id];
+            var kepala = document.createElement("header");
+            kepala.className = "tvd-page-head";
+            kepala.innerHTML =
+                '<nav class="tvd-page-crumb"><span>' + isi[0] + '</span><b>' + isi[1] + '</b></nav>' +
+                '<h1>' + isi[1] + '</h1><p>' + isi[2] + '</p>';
+            view.insertBefore(kepala, view.firstChild);
+        });
+    }
+
     function judulTabAuth() {
         var judul = document.getElementById("axAuthTitle");
         var sub = document.getElementById("axAuthSubtitle");
@@ -361,6 +386,7 @@
         subteksStatistik();
         isiTampilanStatis();
         judulTabAuth();
+        kepalaHalaman();
         isiSapaan();
 
         var tier = document.getElementById("sidebarTierBadge");
