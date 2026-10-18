@@ -1,0 +1,867 @@
+/* ==========================================================================
+   Portal reseller — replika acuan TokoVoucher (desktop + mobile)
+   Dimuat setelah portal-tv-2026.css. Hanya tampilan; ID & handler tidak diubah.
+   ========================================================================== */
+
+.rs-portal-page {
+    --tv-ink: #0F172A;
+    --tv-body: #334155;
+    --tv-muted: #6B7280;
+    --tv-soft: #8A90A8;
+    --tv-line: #E9EBF1;
+    --tv-canvas: #F6F7FB;
+    --tv-navy: #0E1230;
+    --tv-navy-2: #151A3D;
+    --tv-active: #1A2150;
+    --tv-gold: #C9A227;
+    --tv-gold-2: #C6A43A;
+    --tv-blue: #0E6A9B;
+    --tv-cyan: #00B7E8;
+}
+
+/* ── Kanvas & sidebar ─────────────────────────────────────────────────── */
+html:has(#sectionDashboard) body,
+html:has(#sectionDashboard) .rs-portal-page {
+    background: #F6F7FB !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-console-layout {
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+    background: #F6F7FB !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-sidebar {
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
+    background: #0E1230 !important;
+    border-right: 0 !important;
+}
+
+.rs-portal-page .tv-sidebar-brand {
+    min-height: 76px !important;
+    padding: 20px 24px !important;
+    background: transparent !important;
+    border-bottom: 0 !important;
+}
+
+.rs-portal-page .tv-brand-name {
+    color: #FFFFFF !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.2px !important;
+}
+
+.rs-portal-page .tv-brand-sub {
+    color: #8A90A8 !important;
+    font-size: 10px !important;
+    letter-spacing: .8px !important;
+}
+
+.rs-portal-page .pr-navlabel {
+    margin: 18px 24px 6px !important;
+    color: #6B7290 !important;
+    font-size: 11px !important;
+    letter-spacing: 1px !important;
+}
+
+.rs-portal-page .tv-nav-link {
+    margin: 0 12px !important;
+    padding: 0 12px !important;
+    min-height: 40px !important;
+    border-radius: 8px !important;
+    color: #B9BFD2 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    gap: 12px !important;
+}
+
+.rs-portal-page .tv-nav-link svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: currentColor !important;
+}
+
+.rs-portal-page .tv-nav-link:hover {
+    background: rgba(255, 255, 255, .05) !important;
+    color: #FFFFFF !important;
+}
+
+.rs-portal-page .tv-nav-link.active {
+    background: #1A2150 !important;
+    color: #FFFFFF !important;
+    box-shadow: inset 3px 0 0 #C9A227 !important;
+    font-weight: 600 !important;
+}
+
+/* Kartu "Menuju VIP" + kartu akun di kaki sidebar */
+.rs-portal-page .tvd-vip {
+    margin: 16px !important;
+    padding: 14px !important;
+    background: #151A3D !important;
+    border: 1px solid #222A52 !important;
+    border-radius: 10px !important;
+}
+
+.rs-portal-page .tvd-vip-head {
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    gap: 8px !important;
+}
+
+.rs-portal-page .tvd-vip-head svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: #C9A227 !important;
+}
+
+.rs-portal-page .tvd-vip p {
+    margin: 8px 0 0 !important;
+    color: #8A90A8 !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+.rs-portal-page .tvd-vip p strong {
+    color: #FFFFFF !important;
+    font-size: 11px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-sidebar-user {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) 28px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 16px 8px !important;
+    padding: 14px 0 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, .08) !important;
+    border-radius: 0 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    background: #E8A33D !important;
+    border: 0 !important;
+    color: #0E1230 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-details {
+    text-align: left !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-name {
+    color: #FFFFFF !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-badges {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    margin-top: 3px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-badge-role,
+html:has(#sectionDashboard) #sectionDashboard .tv-badge-tier {
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #8A90A8 !important;
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-badge-tier {
+    color: #C9A227 !important;
+    font-weight: 700 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-btn-logout-icon {
+    width: 28px !important;
+    height: 28px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #8A90A8 !important;
+}
+
+.rs-portal-page .pr-sidebar-version {
+    color: #5F6785 !important;
+    padding: 4px 24px 16px !important;
+    text-align: left !important;
+}
+
+/* ── Bilah atas ───────────────────────────────────────────────────────── */
+.rs-portal-page .tv-portal-topbar {
+    height: 64px !important;
+    padding: 0 24px !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E8EAF0 !important;
+}
+
+.rs-portal-page .tvd-search {
+    max-width: 400px !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+    background: #F1F3F7 !important;
+    border: 0 !important;
+    color: #0F172A !important;
+}
+
+.rs-portal-page .tvd-search input {
+    font-size: 13px !important;
+    color: #0F172A !important;
+}
+
+.rs-portal-page .tvd-search input::placeholder {
+    color: #8A90A8 !important;
+}
+
+.rs-portal-page .tvd-search kbd {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 6px !important;
+    color: #6B7280 !important;
+    font-size: 11px !important;
+}
+
+.rs-portal-page .tvd-btn-deposit {
+    height: 40px !important;
+    padding: 0 18px !important;
+    border-radius: 8px !important;
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page .pr-top-meta,
+.rs-portal-page .tvd-topbar-meta {
+    color: #6B7280 !important;
+    font-size: 12px !important;
+}
+
+/* ── Isi dashboard ────────────────────────────────────────────────────── */
+.rs-portal-page #view-dashboard {
+    padding: 32px 24px 32px !important;
+    max-width: none !important;
+    background: #F6F7FB !important;
+}
+
+.rs-portal-page #view-dashboard .tvd-head {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    margin-bottom: 24px !important;
+}
+
+.rs-portal-page .tvd-greeting {
+    margin: 0 !important;
+    color: #0F172A !important;
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    letter-spacing: -.4px !important;
+}
+
+.rs-portal-page .tvd-wave {
+    font-size: 24px !important;
+}
+
+.rs-portal-page .tvd-date {
+    margin: 6px 0 0 !important;
+    color: #6B7280 !important;
+    font-size: 14px !important;
+}
+
+.rs-portal-page .tvd-member {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 8px !important;
+}
+
+.rs-portal-page .tvd-member > span {
+    color: #6B7280 !important;
+    font-size: 12px !important;
+}
+
+.rs-portal-page .tvd-member strong {
+    color: #0F172A !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+.rs-portal-page .tvd-member button {
+    border: 0 !important;
+    background: transparent !important;
+    color: #6B7280 !important;
+    padding: 0 !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.rs-portal-page .tvd-member svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.6 !important;
+}
+
+/* Baris atas: saldo + 4 kartu statistik */
+.rs-portal-page .tvd-top {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+    margin-bottom: 16px !important;
+}
+
+.rs-portal-page .tvd-balance {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 250px !important;
+    padding: 24px !important;
+    background: #12173C !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page .tvd-balance-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.rs-portal-page .tvd-balance-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+
+.rs-portal-page .tvd-balance-label svg {
+    width: 18px !important;
+    height: 18px !important;
+    fill: none !important;
+    stroke: #C7CBDA !important;
+    stroke-width: 1.6 !important;
+}
+
+.rs-portal-page .tvd-eye {
+    width: 28px !important;
+    height: 28px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #8A90A8 !important;
+    cursor: pointer !important;
+}
+
+.rs-portal-page .tvd-eye svg {
+    width: 18px !important;
+    height: 18px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.6 !important;
+}
+
+.rs-portal-page .tvd-balance-amount {
+    margin-top: 40px !important;
+    color: #FFFFFF !important;
+    font-size: 36px !important;
+    line-height: 1.1 !important;
+    font-weight: 800 !important;
+    letter-spacing: -.5px !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+.rs-portal-page .tvd-balance-note {
+    margin: 6px 0 0 !important;
+    color: #9AA0BC !important;
+    font-size: 12px !important;
+}
+
+.rs-portal-page .tvd-balance-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    margin-top: auto !important;
+    padding-top: 24px !important;
+}
+
+.rs-portal-page .tvd-btn-gold,
+.rs-portal-page .tvd-btn-ghost {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 40px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    font-family: inherit !important;
+    cursor: pointer !important;
+}
+
+.rs-portal-page .tvd-btn-gold {
+    background: #C6A43A !important;
+    border: 1px solid #C6A43A !important;
+    color: #1A1A1A !important;
+}
+
+.rs-portal-page .tvd-btn-ghost {
+    background: transparent !important;
+    border: 1px solid #3A4270 !important;
+    color: #FFFFFF !important;
+}
+
+.rs-portal-page .tvd-btn-gold svg,
+.rs-portal-page .tvd-btn-ghost svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+}
+
+.rs-portal-page .tvd-grid4 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+}
+
+.rs-portal-page .tvd-stat {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 20px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E9EBF1 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04) !important;
+}
+
+.rs-portal-page .tvd-stat-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    color: #6B7280 !important;
+    font-size: 13px !important;
+}
+
+.rs-portal-page .tvd-stat-ico {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    background: #F1F3F7 !important;
+    flex: 0 0 28px !important;
+}
+
+.rs-portal-page .tvd-stat-ico svg {
+    width: 14px !important;
+    height: 14px !important;
+    fill: none !important;
+    stroke: #6B7280 !important;
+    stroke-width: 1.6 !important;
+}
+
+.rs-portal-page .tvd-stat strong {
+    margin-top: 12px !important;
+    color: #0F172A !important;
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+.rs-portal-page .tvd-stat small {
+    margin-top: 4px !important;
+    color: #8A90A8 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+/* Baris tengah: grafik + rel kanan */
+.rs-portal-page .tvd-mid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 340px !important;
+    gap: 16px !important;
+    align-items: start !important;
+}
+
+.rs-portal-page .tvd-chart {
+    padding: 24px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E9EBF1 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04) !important;
+}
+
+.rs-portal-page .tvd-chart-head {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+}
+
+.rs-portal-page .tvd-chart-head h2 {
+    margin: 0 !important;
+    color: #0F172A !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page .tvd-chart-head p {
+    margin: 2px 0 0 !important;
+    color: #8A90A8 !important;
+    font-size: 12px !important;
+}
+
+.rs-portal-page .tvd-seg {
+    display: inline-flex !important;
+    gap: 2px !important;
+    padding: 3px !important;
+    background: #F1F3F7 !important;
+    border-radius: 8px !important;
+}
+
+.rs-portal-page .tvd-seg button {
+    border: 0 !important;
+    background: transparent !important;
+    color: #6B7280 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    font-family: inherit !important;
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+}
+
+.rs-portal-page .tvd-seg button.active {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .12) !important;
+}
+
+.rs-portal-page .tvd-chart .tv-chart-container {
+    margin-top: 16px !important;
+    height: 300px !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+
+.rs-portal-page .tvd-rail {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+}
+
+.rs-portal-page .tvd-rail > section {
+    padding: 20px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E9EBF1 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04) !important;
+}
+
+.rs-portal-page .tvd-level-head {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+}
+
+.rs-portal-page .tvd-level-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.rs-portal-page .tvd-level-badge > svg {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 7px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #E7C96A, #C9A227) !important;
+    fill: none !important;
+    stroke: #4A3A0C !important;
+    stroke-width: 1.5 !important;
+}
+
+.rs-portal-page .tvd-level-badge span {
+    display: flex !important;
+    flex-direction: column !important;
+    color: #6B7280 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+}
+
+.rs-portal-page .tvd-level-badge b {
+    color: #9A7B1F !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+}
+
+.rs-portal-page .tvd-level-link {
+    color: #0E6A9B !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.rs-portal-page .tvd-level-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-top: 16px !important;
+    color: #0F172A !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page .tvd-level-row b {
+    color: #9A7B1F !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+.rs-portal-page .tvd-level-bar {
+    height: 6px !important;
+    margin-top: 8px !important;
+    border-radius: 3px !important;
+    background: #EEF0F5 !important;
+    overflow: hidden !important;
+}
+
+.rs-portal-page .tvd-level-bar i {
+    display: block !important;
+    height: 100% !important;
+    width: 0 !important;
+    background: #C9A227 !important;
+    border-radius: 3px !important;
+}
+
+.rs-portal-page .tvd-level-note {
+    margin: 8px 0 0 !important;
+    color: #6B7280 !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+.rs-portal-page .tvd-sec-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+.rs-portal-page .tvd-sec-head h3 {
+    margin: 0 !important;
+    color: #0F172A !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page .tvd-sec-chip {
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    background: #FFF6E5 !important;
+    color: #B4770F !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page .tvd-sec-body {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+.rs-portal-page .tvd-sec-body > * {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    color: #0F172A !important;
+    font-size: 13px !important;
+}
+
+.rs-portal-page .tvd-sec-body a,
+.rs-portal-page .tvd-sec-body button {
+    margin-left: auto !important;
+    color: #0E6A9B !important;
+    background: transparent !important;
+    border: 0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page .tvd-quick h3 {
+    margin: 0 0 12px !important;
+    color: #0F172A !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page .tvd-quick-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+}
+
+.rs-portal-page .tvd-quick-row button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    height: 40px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 8px !important;
+    color: #0F172A !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    font-family: inherit !important;
+    cursor: pointer !important;
+}
+
+.rs-portal-page .tvd-quick-row svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.6 !important;
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .rs-portal-page .tvd-top {
+        grid-template-columns: 1fr !important;
+    }
+
+    .rs-portal-page .tvd-mid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .rs-portal-page #view-dashboard {
+        padding: 20px 14px !important;
+    }
+
+    .rs-portal-page #view-dashboard .tvd-head {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+    }
+
+    .rs-portal-page .tvd-greeting {
+        font-size: 22px !important;
+    }
+
+    .rs-portal-page .tvd-date {
+        font-size: 12px !important;
+    }
+
+    .rs-portal-page .tvd-member {
+        width: 100% !important;
+        justify-content: space-between !important;
+    }
+
+    .rs-portal-page .tvd-balance {
+        min-height: 210px !important;
+        padding: 20px !important;
+    }
+
+    .rs-portal-page .tvd-balance-amount {
+        margin-top: 24px !important;
+        font-size: 30px !important;
+    }
+
+    .rs-portal-page .tvd-stat {
+        padding: 16px !important;
+    }
+
+    .rs-portal-page .tvd-stat strong {
+        font-size: 20px !important;
+    }
+
+    .rs-portal-page .tvd-chart {
+        padding: 16px !important;
+    }
+
+    .rs-portal-page .tvd-chart .tv-chart-container {
+        height: 240px !important;
+    }
+}
+
+/* ── Sembunyikan tata letak lama; dashboard baru yang dipakai ─────────── */
+html:has(#sectionDashboard) .tv-top-widgets-grid,
+html:has(#sectionDashboard) .tvd-hello,
+html:has(#sectionDashboard) .tvd-stats,
+html:has(#sectionDashboard) .tvd-welcome,
+html:has(#sectionDashboard) .pr-welcome,
+html:has(#sectionDashboard) .tvd-rail-lama {
+    display: none !important;
+}
+
+/* Paksa nilai yang masih kalah specificity dari lapisan lama. */
+html:has(#sectionDashboard) #sectionDashboard .tv-nav-link.active {
+    background: #1A2150 !important;
+    color: #FFFFFF !important;
+    box-shadow: inset 3px 0 0 #C9A227 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tvd-balance-amount {
+    margin-top: 40px !important;
+    color: #FFFFFF !important;
+    font-size: 36px !important;
+    font-weight: 800 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tvd-stat-ico {
+    border-radius: 50% !important;
+    width: 28px !important;
+    height: 28px !important;
+    flex: 0 0 28px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tvd-btn-deposit {
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    height: 40px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tvd-member strong,
+html:has(#sectionDashboard) #sectionDashboard .tvd-greeting {
+    -webkit-text-fill-color: currentColor !important;
+}

@@ -85,12 +85,13 @@
     <link rel="stylesheet" href="/portal-reseller-2026.css?v=20261018-editor">
     <link rel="stylesheet" href="/portal-login-2026.css?v=20261018-login">
     <link rel="stylesheet" href="/portal-dash-2026.css?v=20261018-dash">
-    <link rel="stylesheet" href="/portal-tv-2026.css?v=20261018-tv7">
+    <link rel="stylesheet" href="/portal-tv-2026.css?v=20261018-tv9">
+    <link rel="stylesheet" href="/portal-exact-2026.css?v=20261018-tv9">
 
 <script src="/csp-display.js?v=20261018-editor"></script>
     <script defer src="/csp-legacy-handlers.js?v=20261018-editor"></script>
 <script defer src="/portal-reseller-ui.js?v=20261018-editor"></script>
-<script defer src="/portal-dash-2026.js?v=20261018-tv7"></script>
+<script defer src="/portal-dash-2026.js?v=20261018-tv9"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -782,7 +783,7 @@
                                  permanen di HTML -- akun tanpa IP whitelist
                                  pun tetap terlihat "aman", dan 2FA dicentang
                                  padahal fiturnya belum ada sama sekali. -->
-                            <div class="tv-security-links" id="tvSecurityList">
+                            <div class="tv-security-links" id="tvSecurityListLama">
                                 <span class="tv-security-link-item" data-csp-style="s023e69287043e1">
                                     <svg viewBox="0 0 24 24" aria-hidden="true" class="pr-spin"><circle cx="12" cy="12" r="8.4" stroke-dasharray="34 14"/></svg>
                                     <span>Memeriksa status keamanan…</span>
@@ -820,82 +821,141 @@
             <!-- =========================================================== -->
             <!-- VIEW 1: DASHBOARD (TRANSAKSI STATS & CHART & NEWS)          -->
             <!-- =========================================================== -->
-            <div id="view-dashboard" class="tv-console-view active">
+            <div id="view-dashboard" class="tv-console-view active" data-static="1">
 
-                <div class="tv-main-grid-row">
+                <div class="tvd-head">
+                    <div class="tvd-head-left">
+                        <h1 class="tvd-greeting">Selamat siang, <span id="tvdName">Mitra</span> <span class="tvd-wave" aria-hidden="true">&#128075;</span></h1>
+                        <p class="tvd-date" id="tvdDate">Minggu, 18 Oktober 2026 &middot; Ringkasan aktivitas toko kamu</p>
+                    </div>
+                    <div class="tvd-member">
+                        <span>Member Code</span>
+                        <strong id="tvdCode">&mdash;</strong>
+                        <button type="button" id="tvdCopyCode" aria-label="Salin member code">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.4" y="8.4" width="10.4" height="10.4" rx="2"/><path d="M15.6 8.4V6.2A1.8 1.8 0 0 0 13.8 4.4H6.2A1.8 1.8 0 0 0 4.4 6.2v7.6a1.8 1.8 0 0 0 1.8 1.8h2.2"/></svg>
+                        </button>
+                    </div>
+                </div>
 
-                    <!-- Left: Transaksi Metrics & Line Area Chart -->
-                    <div class="tv-section-card">
-                        <div class="tv-section-title">
-                            <span>Transaksi</span>
+                <section class="tvd-top">
+                    <article class="tvd-balance">
+                        <div class="tvd-balance-head">
+                            <span class="tvd-balance-label">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.6h13.6a2.4 2.4 0 0 1 2.4 2.4v6.4a2.4 2.4 0 0 1-2.4 2.4H5.6A1.6 1.6 0 0 1 4 17.2Z"/><path d="M4 7.6V6.4A1.6 1.6 0 0 1 5.6 4.8h10"/><path d="M16.4 12.4h1.8"/></svg>
+                                Saldo kredit
+                            </span>
+                            <button type="button" class="tvd-eye" id="tvdEye" aria-label="Sembunyikan saldo">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12S6.4 5.6 12 5.6 21.2 12 21.2 12 17.6 18.4 12 18.4 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
                         </div>
+                        <div class="tvd-balance-amount" id="tvdBalanceAmount">Rp 0</div>
+                        <p class="tvd-balance-note" id="tvdBalanceNote">Saldo modal untuk transaksi</p>
+                        <div class="tvd-balance-actions">
+                            <button type="button" class="tvd-btn-gold" data-view-target="view-deposit">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.6v12.8"/><path d="M5.6 12h12.8"/></svg>
+                                Deposit
+                            </button>
+                            <button type="button" class="tvd-btn-ghost" data-view-target="view-mutasi">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 8.4h13.2l-3.2-3.2"/><path d="M19.6 15.6H6.4l3.2 3.2"/></svg>
+                                Mutasi
+                            </button>
+                        </div>
+                    </article>
 
-                        <!-- 4-Column Summary Metrics -->
-                        <div class="tv-transaksi-stats-row">
-                            <div class="tv-stat-metric-col">
-                                <div class="tv-stat-metric-date" id="dateLabelToday">Hari ini</div>
-                                <div class="tv-stat-metric-values">
-                                    <span class="tv-stat-count" id="statTodayCount">0</span>
-                                    <span class="tv-stat-nominal-pill" id="statTodayAmount">Rp 0</span>
-                                </div>
+                    <div class="tvd-grid4">
+                        <article class="tvd-stat">
+                            <div class="tvd-stat-top"><span>Transaksi hari ini</span><i class="tvd-stat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.6h11.2v16.8l-2.8-2-2.8 2-2.8-2-2.8 2Z"/><path d="M9.2 8h5.6"/><path d="M9.2 11.6h5.6"/></svg></i></div>
+                            <strong id="statTodayCount">0</strong>
+                            <small id="tvdSubTodayCount">vs kemarin 0</small>
+                        </article>
+                        <article class="tvd-stat">
+                            <div class="tvd-stat-top"><span>Omzet hari ini</span><i class="tvd-stat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 5.2-5.2 3.6 3.6L20 7.2"/><path d="M15.2 7.2H20v4.8"/></svg></i></div>
+                            <strong id="statTodayAmount">Rp 0</strong>
+                            <small id="tvdSubTodayAmount">vs kemarin Rp 0</small>
+                        </article>
+                        <article class="tvd-stat">
+                            <div class="tvd-stat-top"><span>Transaksi bulan ini</span><i class="tvd-stat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.6" width="16" height="14.4" rx="2"/><path d="M4 10h16"/><path d="M8.4 3.6v3.6"/><path d="M15.6 3.6v3.6"/></svg></i></div>
+                            <strong id="statThisMonthCount">0</strong>
+                            <small id="tvdSubThisMonthCount">bulan lalu 0</small>
+                        </article>
+                        <article class="tvd-stat">
+                            <div class="tvd-stat-top"><span>Omzet bulan ini</span><i class="tvd-stat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 4.4h10.4a2 2 0 0 1 2 2v13.2H6.8a2 2 0 0 0-2 2V6.4a2 2 0 0 1 2-2Z"/><path d="M8.8 8.4h6.4"/><path d="M8.8 12h6.4"/></svg></i></div>
+                            <strong id="statThisMonthAmount">Rp 0</strong>
+                            <small id="tvdSubThisMonthAmount">bulan lalu Rp 0</small>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="tvd-mid">
+                    <article class="tvd-chart">
+                        <div class="tvd-chart-head">
+                            <div>
+                                <h2>Volume transaksi</h2>
+                                <p id="chartDateRangeLabel">14 hari terakhir</p>
                             </div>
-                            <div class="tv-stat-metric-col">
-                                <div class="tv-stat-metric-date" id="dateLabelYesterday">Kemarin</div>
-                                <div class="tv-stat-metric-values">
-                                    <span class="tv-stat-count" id="statYesterdayCount">0</span>
-                                    <span class="tv-stat-nominal-pill" id="statYesterdayAmount">Rp 0</span>
-                                </div>
-                            </div>
-                            <div class="tv-stat-metric-col">
-                                <div class="tv-stat-metric-date" id="dateLabelThisMonth">Bulan ini</div>
-                                <div class="tv-stat-metric-values">
-                                    <span class="tv-stat-count" id="statThisMonthCount">0</span>
-                                    <span class="tv-stat-nominal-pill" id="statThisMonthAmount">Rp 0</span>
-                                </div>
-                            </div>
-                            <div class="tv-stat-metric-col">
-                                <div class="tv-stat-metric-date" id="dateLabelLastMonth">Bulan lalu</div>
-                                <div class="tv-stat-metric-values">
-                                    <span class="tv-stat-count" id="statLastMonthCount">0</span>
-                                    <span class="tv-stat-nominal-pill" id="statLastMonthAmount">Rp 0</span>
-                                </div>
+                            <div class="tvd-seg" role="group" aria-label="Rentang grafik">
+                                <button type="button" data-range="7" class="active">7H</button>
+                                <button type="button" data-range="14">14H</button>
+                                <button type="button" data-range="30">30H</button>
                             </div>
                         </div>
-
-                        <!-- Chart Date Picker Bar -->
-                        <div class="tv-chart-controls-bar">
-                            <div class="tv-date-range-badge">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.6" width="16" height="14.4" rx="2"/><path d="M4 10h16"/><path d="M8.4 3.6v3.6"/><path d="M15.6 3.6v3.6"/></svg>
-                                <span id="chartDateRangeLabel">7 Hari Terakhir</span>
-                            </div>
-                            <div data-csp-style="sccc58d95e35d92">
-                                <button type="button" class="tv-btn-deposit-action" data-csp-style="sa80179ab74b9f5" data-csp-onclick="hba2dd665f04b3a" title="Perbarui Grafik" aria-label="Perbarui grafik transaksi">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 1 0-2.4 5.6"/><path d="M20 4.8v6.8h-6.8"/></svg>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Canvas Smooth Area Chart -->
                         <div class="tv-chart-container">
                             <canvas id="tvTransactionChart"></canvas>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Right: News & Updates ! -->
-                    <div class="tv-section-card">
-                        <div class="tv-section-title">
-                            <span>Berita &amp; Pembaruan</span>
-                        </div>
+                    <aside class="tvd-rail">
+                        <section class="tvd-level">
+                            <div class="tvd-level-head">
+                                <span class="tvd-level-badge">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 7.4 4.2v8.4L12 19.6 4.6 15.4V7Z"/><path d="m12 7 2.2 2.2-2.2 2.2-2.2-2.2Z"/></svg>
+                                    <span>Level kamu <b id="tvdLevelTier">Silver</b></span>
+                                </span>
+                                <a href="#" class="tvd-level-link" data-view-target="view-tiers">Lihat benefit</a>
+                            </div>
+                            <div class="tvd-level-row"><span>Menuju VIP</span><b id="tvdLevelPct">0%</b></div>
+                            <div class="tvd-level-bar"><i id="tvdLevelFill"></i></div>
+                            <p class="tvd-level-note" id="tvdLevelNote">Tingkat akun kamu saat ini</p>
+                        </section>
 
-                        <div class="tv-news-list" id="tvNewsFeedList">
-                            <div data-csp-style="s30dbad31780f25">Memuat berita terbaru...</div>
-                        </div>
-                    </div>
+                        <section class="tvd-sec">
+                            <div class="tvd-sec-head">
+                                <h3>Keamanan akun</h3>
+                                <span class="tvd-sec-chip" id="tvdSecChip">0 dari 2</span>
+                            </div>
+                            <div class="tvd-sec-body" id="tvSecurityList"></div>
+                        </section>
 
+                        <section class="tvd-quick">
+                            <div class="tvd-quick-head"><h3>Aksi cepat</h3></div>
+                            <div class="tvd-quick-row">
+                                <button type="button" data-view-target="view-products">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.2 12 4.4l8.4 3.8-8.4 3.8z"/><path d="M3.6 12.2 12 16l8.4-3.8"/><path d="M3.6 16.2 12 20l8.4-3.8"/></svg>
+                                    Beli produk
+                                </button>
+                                <button type="button" data-view-target="view-products">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 12.6 12.6 4.8H4.8v7.8l7.8 7.8Z"/><circle cx="8.4" cy="8.4" r="1.2"/></svg>
+                                    Harga
+                                </button>
+                            </div>
+                        </section>
+                    </aside>
+                </section>
+
+                <!-- Nilai pendamping untuk subteks kartu statistik. -->
+                <div hidden>
+                    <span id="dateLabelToday"></span>
+                    <span id="dateLabelYesterday"></span>
+                    <span id="dateLabelThisMonth"></span>
+                    <span id="dateLabelLastMonth"></span>
+                    <span id="statYesterdayCount">0</span>
+                    <span id="statYesterdayAmount">Rp 0</span>
+                    <span id="statLastMonthCount">0</span>
+                    <span id="statLastMonthAmount">Rp 0</span>
                 </div>
+                <div id="tvNewsFeedList" hidden></div>
             </div>
 
-            <!-- =========================================================== -->
             <!-- VIEW 2: PRODUK (KATALOG TOKOVOUCHER GOLD PRODUCT MATRIX)   -->
             <!-- =========================================================== -->
             <div id="view-products" class="tv-console-view">
@@ -4148,43 +4208,23 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
             grad.addColorStop(0.7, "rgba(56, 189, 248, 0.08)");
             grad.addColorStop(1, "rgba(56, 189, 248, 0.0)");
 
-            ctx.beginPath();
-            ctx.moveTo(points[0].x, points[0].y);
-            for (let i = 0; i < points.length - 1; i++) {
-                const p0 = points[i];
-                const p1 = points[i + 1];
-                const mx = (p0.x + p1.x) / 2;
-                ctx.bezierCurveTo(mx, p0.y, mx, p1.y, p1.x, p1.y);
-            }
-            ctx.lineTo(points[points.length - 1].x, padding.top + plotH);
-            ctx.lineTo(points[0].x, padding.top + plotH);
-            ctx.closePath();
-            ctx.fillStyle = grad;
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.moveTo(points[0].x, points[0].y);
-            for (let i = 0; i < points.length - 1; i++) {
-                const p0 = points[i];
-                const p1 = points[i + 1];
-                const mx = (p0.x + p1.x) / 2;
-                ctx.bezierCurveTo(mx, p0.y, mx, p1.y, p1.x, p1.y);
-            }
-            ctx.strokeStyle = "#22D3EE";
-            ctx.lineWidth = 3;
-            ctx.shadowColor = "rgba(34, 211, 238, 0.30)";
-            ctx.shadowBlur = 6;
-            ctx.stroke();
-            ctx.shadowBlur = 0;
-
-            points.forEach(p => {
+            // Batang, mengikuti acuan (batang navy, batang hari ini emas).
+            const lebarBar = Math.max(5, Math.min(28, (plotW / points.length) * 0.55));
+            points.forEach((p, i) => {
+                const tinggi = Math.max(0, padding.top + plotH - p.y);
+                const x = p.x - lebarBar / 2;
+                const y = padding.top + plotH - tinggi;
+                const r = Math.min(3, lebarBar / 2);
+                ctx.fillStyle = (i === points.length - 1) ? "#C9A227" : "#12173C";
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
-                ctx.fillStyle = "#0E0E10";
+                ctx.moveTo(x, padding.top + plotH);
+                ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.lineTo(x + lebarBar - r, y);
+                ctx.quadraticCurveTo(x + lebarBar, y, x + lebarBar, y + r);
+                ctx.lineTo(x + lebarBar, padding.top + plotH);
+                ctx.closePath();
                 ctx.fill();
-                ctx.strokeStyle = "#22D3EE";
-                ctx.lineWidth = 2.5;
-                ctx.stroke();
             });
 
             // Kalau memang belum ada transaksi, tulis keterangannya di tengah.

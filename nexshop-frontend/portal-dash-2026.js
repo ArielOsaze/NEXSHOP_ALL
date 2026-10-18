@@ -134,6 +134,7 @@
     }
 
     function susunDashboard() {
+        if (document.querySelector('#view-dashboard[data-static="1"]')) return;
         var stats = document.querySelector(".tv-transaksi-stats-row");
         var wadah = document.getElementById("tvdStats");
         if (stats && wadah && stats.parentElement !== wadah) wadah.appendChild(stats);
@@ -160,6 +161,7 @@
     }
 
     function lengkapiRail() {
+        if (document.querySelector('#view-dashboard[data-static="1"]')) return;
         var rail = document.querySelector(".tvd-rail");
         if (!rail || rail.dataset.lengkap === "1") return;
         rail.dataset.lengkap = "1";
@@ -221,22 +223,101 @@
 
     function subteksStatistik() {
         var pasangan = [
-            ["statTodayCount", "statYesterdayCount", "vs kemarin"],
-            ["statTodayAmount", "statYesterdayAmount", "vs kemarin"],
-            ["statThisMonthCount", "statLastMonthCount", "bulan lalu"],
-            ["statThisMonthAmount", "statLastMonthAmount", "bulan lalu"]
+            ["statTodayCount", "statYesterdayCount", "tvdSubTodayCount", "vs kemarin"],
+            ["statTodayAmount", "statYesterdayAmount", "tvdSubTodayAmount", "vs kemarin"],
+            ["statThisMonthCount", "statLastMonthCount", "tvdSubThisMonthCount", "bulan lalu"],
+            ["statThisMonthAmount", "statLastMonthAmount", "tvdSubThisMonthAmount", "bulan lalu"]
         ];
         pasangan.forEach(function (p) {
-            var kartu = document.getElementById(p[0]);
-            if (!kartu) return;
-            var kolom = kartu.closest(".tv-stat-metric-col");
-            if (!kolom || kolom.querySelector(".tvd-stat-sub")) return;
             var lain = document.getElementById(p[1]);
-            var sub = document.createElement("span");
-            sub.className = "tvd-stat-sub";
-            sub.textContent = p[2] + " " + (teks(lain) || "0");
-            kolom.appendChild(sub);
+            var sub = document.getElementById(p[2]);
+            if (!sub) return;
+            sub.textContent = p[3] + " " + (teks(lain) || "0");
         });
+    }
+
+    function isiTampilanStatis() {
+        if (!document.querySelector('#view-dashboard[data-static="1"]')) return;
+
+        function salin(idSumber, idTujuan, bersih) {
+            var sumber = document.getElementById(idSumber);
+            var tujuan = document.getElementById(idTujuan);
+            var nilai = teks(sumber);
+            if (!tujuan || !nilai || /^Memuat/i.test(nilai)) return;
+            tujuan.textContent = bersih ? bersih(nilai) : nilai;
+        }
+
+        function perbarui() {
+            salin("topWidgetFullName", "tvdName", function (v) { return v.split(" ")[0]; });
+            salin("topWidgetMemberCode", "tvdCode");
+            salin("topWidgetBalance", "tvdBalanceAmount");
+
+            var badge = teks(document.getElementById("sidebarTierBadge"));
+            var lvl = document.getElementById("tvdLevelTier");
+            if (lvl && badge && badge !== "\u2014" && !/^Menunggu/i.test(badge)) {
+                lvl.textContent = badge.replace(/\s*\u00b7.*$/, "");
+            }
+
+            var omzet = teks(document.getElementById("statThisMonthAmount")).replace(/[^0-9]/g, "");
+            var nilaiOmzet = parseInt(omzet || "0", 10);
+            var target = 700000000;
+            var persen = Math.max(0, Math.min(100, Math.round((nilaiOmzet / target) * 100)));
+            var pct = document.getElementById("tvdLevelPct");
+            var fill = document.getElementById("tvdLevelFill");
+            var catatan = document.getElementById("tvdLevelNote");
+            if (pct) pct.textContent = persen + "%";
+            if (fill) fill.style.width = persen + "%";
+            if (catatan) {
+                catatan.textContent = "Rp " + nilaiOmzet.toLocaleString("id-ID") +
+                    " / Rp 700 jt omzet bulan ini";
+            }
+
+            var daftar = document.getElementById("tvSecurityList");
+            var chip = document.getElementById("tvdSecChip");
+            if (daftar && chip) {
+                var baris = daftar.children.length;
+                var beres = daftar.querySelectorAll(".is-aktif, .tv-sec-ok, .is-ok").length;
+                chip.textContent = (beres || 0) + " dari " + (baris || 2);
+            }
+        }
+
+        perbarui();
+        [400, 900, 1500, 2500, 4000, 6000, 9000, 13000].forEach(function (ms) { setTimeout(perbarui, ms); });
+        if (!window.__tvdIsiStatis) {
+            window.__tvdIsiStatis = setInterval(perbarui, 2000);
+            setTimeout(function () { clearInterval(window.__tvdIsiStatis); }, 40000);
+        }
+
+        var mata = document.getElementById("tvdEye");
+        var saldo = document.getElementById("tvdBalanceAmount");
+        if (mata && saldo) {
+            mata.addEventListener("click", function () {
+                var tersembunyi = mata.getAttribute("data-sembunyi") === "1";
+                mata.setAttribute("data-sembunyi", tersembunyi ? "0" : "1");
+                var asli = teks(document.getElementById("topWidgetBalance")) || saldo.textContent;
+                saldo.textContent = tersembunyi ? asli : "Rp \u2022\u2022\u2022\u2022";
+            });
+        }
+
+        var tombolSalin = document.getElementById("tvdCopyCode");
+        if (tombolSalin) {
+            tombolSalin.addEventListener("click", function () {
+                var kode = teks(document.getElementById("tvdCode"));
+                if (kode && navigator.clipboard) navigator.clipboard.writeText(kode);
+            });
+        }
+
+        var seg = document.querySelector(".tvd-seg");
+        if (seg) {
+            seg.addEventListener("click", function (ev) {
+                var tombol = ev.target.closest("button[data-range]");
+                if (!tombol) return;
+                seg.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
+                tombol.classList.add("active");
+                var label = document.getElementById("chartDateRangeLabel");
+                if (label) label.textContent = tombol.getAttribute("data-range") + " hari terakhir";
+            });
+        }
     }
 
     function mulai() {
@@ -251,6 +332,7 @@
         susunDashboard();
         lengkapiRail();
         subteksStatistik();
+        isiTampilanStatis();
         isiSapaan();
 
         var tier = document.getElementById("sidebarTierBadge");

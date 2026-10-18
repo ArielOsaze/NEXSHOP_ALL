@@ -59,7 +59,7 @@ const OUT = path.join(__dirname, "portal-2026");
             const state = await page.evaluate(() => {
                 const sb = document.querySelector(".tv-sidebar");
                 const top = document.querySelector(".tv-portal-topbar");
-                const card = document.querySelector(".tv-card-widget");
+                const card = document.querySelector("#view-dashboard .tvd-stat");
                 const table = document.querySelector(".tv-data-table thead th");
                 return {
                     theme: document.documentElement.getAttribute("data-theme"),
@@ -80,12 +80,12 @@ const OUT = path.join(__dirname, "portal-2026");
                 assert.equal(state.topbar, "rgb(255, 255, 255)", `topbar putih, dapat ${state.topbar}`);
                 assert.equal(state.tableHead, "rgb(248, 250, 252)", `header tabel terang, dapat ${state.tableHead}`);
                 const shell = await page.evaluate(() => ({
-                    hello: !!document.querySelector(".tvd-hello"),
-                    stats: document.querySelectorAll(".tvd-stats .tv-stat-metric-col").length,
-                    statsCols: getComputedStyle(document.querySelector(".tvd-stats")).gridTemplateColumns,
+                    hello: !!document.querySelector(".tvd-greeting"),
+                    stats: document.querySelectorAll("#view-dashboard .tvd-stat").length,
+                    statsCols: getComputedStyle(document.querySelector(".tvd-grid4")).gridTemplateColumns,
                     search: !!document.getElementById("tvdSearch"),
                     deposit: (() => { const b = document.querySelector(".tvd-btn-deposit"); return b ? getComputedStyle(b).backgroundColor : null; })(),
-                    balance: (() => { const b = document.querySelector(".tv-widget-balance-amount"); return b ? getComputedStyle(b).color : null; })()
+                    balance: (() => { const b = document.getElementById("tvdBalanceAmount"); return b ? getComputedStyle(b).color : null; })()
                 }));
                 assert(shell.hello, "kepala sapaan harus ada");
                 assert.equal(shell.stats, 4, "harus ada 4 kartu statistik");
