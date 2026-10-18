@@ -733,3 +733,129 @@ html body.rs-portal-page.rs-portal-page #view-products .tv-product-render-more:h
     border-color: #0E6A9B !important;
     color: #0E6A9B !important;
 }
+
+
+/* ── Kontras: temuan audit pada katalog besar ─────────────────────────
+   Kartu produk dan tombol unduhan masih memakai gaya tema gelap lama,
+   sehingga teks gelap jatuh di atas latar gelap (rasio < 3:1). Semua
+   permukaan di halaman ini dibuat terang dan teksnya dinaikkan. */
+
+/* Tombol unduhan di kepala halaman. */
+html body.rs-portal-page.rs-portal-page #view-products .tv-dl-split {
+    display: flex !important;
+    gap: 8px !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-dl-split .tvp-btn-ghost,
+html body.rs-portal-page.rs-portal-page #view-products #btnDownloadPriceList {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #DCE1EA !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-dl-split .tvp-btn-ghost svg,
+html body.rs-portal-page.rs-portal-page #view-products #btnDownloadPriceList svg {
+    stroke: #475569 !important;
+    color: #475569 !important;
+}
+
+/* Kartu produk (mode grid). */
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-card-item {
+    background: #FFFFFF !important;
+    border: 1px solid #E4E8F0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .05) !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-name,
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-card-item .tv-product-name {
+    color: #0F172A !important;
+    font-weight: 700 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-operator,
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-card-item .tv-product-operator {
+    color: #334155 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-card-item code,
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-meta-row code {
+    color: #334155 !important;
+    background: #F1F5F9 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-price-line,
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-price-line span,
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-price-line s {
+    color: #475569 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-price-line-reseller strong {
+    color: #0F172A !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-saving {
+    color: #3F4B5B !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-card-item .tv-badge-status {
+    background: #F1F5F9 !important;
+    color: #334155 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-card-item .tv-badge-sukses {
+    background: #DCFCE7 !important;
+    color: #166534 !important;
+}
+
+/* Hitungan jumlah di daftar operator kiri. */
+html body.rs-portal-page.rs-portal-page #view-products .tvp-list-scroll .pr-teks-kecil {
+    color: #4B5563 !important;
+}
+
+
+/* Tombol unduhan: aturan lama mengecat <span> di dalamnya biru. */
+html body.rs-portal-page.rs-portal-page #view-products .tv-dl-split .tvp-btn-ghost,
+html body.rs-portal-page.rs-portal-page #view-products .tv-dl-split .tvp-btn-ghost * {
+    background: transparent !important;
+    color: #0F172A !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-dl-split .tvp-btn-ghost {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE1EA !important;
+}
+
+/* Baris operator di kartu menumpang di atas foto dengan lapisan gelap;
+   diberi alas terang supaya teksnya terbaca. */
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-card-item .pr-isi-lentur {
+    background: rgba(255, 255, 255, .94) !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-card-item .tv-product-operator {
+    color: #1F2937 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tv-product-card-item .tv-product-operator * {
+    color: #1F2937 !important;
+}
+
+
+/* Aturan lama di portal-reseller-2026.css mengecat tombol unduhan biru
+   dengan teks biru gelap. Selector ini ditambah :has() agar menang. */
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products #btnDownloadPriceList,
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products #btnDownloadPriceList * {
+    background: transparent !important;
+    color: #0F172A !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products #btnDownloadPriceList {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE1EA !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products #btnDownloadPriceList svg,
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products #btnDownloadPriceList svg * {
+    stroke: #475569 !important;
+    fill: none !important;
+}
