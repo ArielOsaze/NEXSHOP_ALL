@@ -897,3 +897,59 @@ html body.rs-portal-page.rs-portal-page #view-products .tvp-rangka-ikon,
 html body.rs-portal-page.rs-portal-page #view-products .tvp-rangka-teks {
     animation: tvp-denyut 1.2s ease-in-out infinite !important;
 }
+
+
+/* Panel detail kini punya gulir sendiri (flex column), jadi anak-anaknya
+   tidak boleh ikut menyusut — tanpa ini baris varian terhimpit sampai 13px
+   dan pil-nya menumpuk baris "Tampilkan:". */
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-detail > * {
+    flex: 0 0 auto !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-variants {
+    flex: 0 0 auto !important;
+    min-height: 46px !important;
+    align-items: center !important;
+}
+
+/* Semua pil varian tampil sama; hanya yang aktif diberi warna penuh. */
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-variants .tv-subvariant-btn,
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-variants .tv-subvariant-btn * {
+    background: #FFFFFF !important;
+    color: #334155 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-variants .tv-subvariant-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    height: 34px !important;
+    padding: 0 14px !important;
+    border: 1px solid #DCE1EA !important;
+    border-radius: 999px !important;
+    background: #FFFFFF !important;
+    color: #334155 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-variants .tv-subvariant-btn.active,
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-variants .tv-subvariant-btn.active * {
+    background: #0F172A !important;
+    border-color: #0F172A !important;
+    color: #FFFFFF !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-variants .tv-subvariant-btn:hover {
+    border-color: #0E6A9B !important;
+    color: #0E6A9B !important;
+}
+
+/* Bilah alat "Tampilkan:" berada di barisnya sendiri. */
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-toolbar {
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
