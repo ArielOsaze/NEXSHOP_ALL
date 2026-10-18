@@ -703,6 +703,27 @@
         });
         setInterval(segarkanChip, 1500);
 
+
+        // Panel kiri dan kanan di halaman Produk punya area gulir sendiri,
+        // jadi menggulir daftar game tidak menggeser panel detail dan
+        // sebaliknya. Tinggi panel dihitung dari sisa layar.
+        function aturTinggiProduk() {
+            var layar = document.getElementById("view-products");
+            if (!layar || !layar.classList.contains("active")) return;
+            var belah = layar.querySelector(".tvp-split");
+            if (!belah) return;
+            if (window.matchMedia("(max-width: 1023px)").matches) {
+                layar.style.removeProperty("--tvp-panel-h");
+                return;
+            }
+            var atas = belah.getBoundingClientRect().top;
+            var tinggi = Math.max(520, Math.round(window.innerHeight - atas - 24));
+            layar.style.setProperty("--tvp-panel-h", tinggi + "px");
+        }
+        aturTinggiProduk();
+        window.addEventListener("resize", aturTinggiProduk);
+        setInterval(aturTinggiProduk, 1200);
+
         var cariGlobal = document.getElementById("tvdSearch");
         if (cariGlobal) {
             cariGlobal.addEventListener("input", function () {

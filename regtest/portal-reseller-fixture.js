@@ -103,6 +103,18 @@ const katalog = (() => {
         { nama: "Telkomsel", kategori: "Pulsa", kode: "TSEL", harga: [5600, 10600, 20600] },
         { nama: "PLN", kategori: "PLN", kode: "PLN", harga: [52500, 102500] },
     ];
+    // Operator tambahan supaya daftar di panel kiri cukup panjang untuk
+    // menguji perilaku gulir (produksi memuat ratusan operator).
+    const kategoriTambahan = ["Topup Game", "Voucher Game", "Pulsa", "Paket Data", "E-Wallet", "Hiburan"];
+    for (let i = 1; i <= 44; i++) {
+        const kategori = kategoriTambahan[i % kategoriTambahan.length];
+        operator.push({
+            nama: `Operator Uji ${String(i).padStart(2, "0")}`,
+            kategori,
+            kode: `OP${String(i).padStart(2, "0")}`,
+            harga: [1000 + i * 10, 2500 + i * 10, 5000 + i * 10, 10000 + i * 10]
+        });
+    }
     const daftar = [];
     operator.forEach((op) => {
         daftar.push({
