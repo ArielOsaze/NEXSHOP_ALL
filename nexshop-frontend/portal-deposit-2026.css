@@ -485,3 +485,47 @@ html body.rs-portal-page.rs-portal-page #view-deposit .tvd-btn-teks {
     min-height: 34px !important;
     padding: 0 10px !important;
 }
+
+
+/* ── Metode & chip nominal: kontras dikunci (defensif) ───────────────────
+   Aturan lama (tema gelap) sempat mengecat teks putih di atas kotak putih.
+   Selector ini memakai :has() + id ganda agar menang, dan berlaku untuk
+   seluruh isi tombol (teks maupun ikon). */
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option,
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option * {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: #DCE1EA !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option svg,
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option svg * {
+    stroke: #0F172A !important;
+    fill: none !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option.is-selected,
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option.is-selected * {
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+    border-color: #0E6A9B !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option.is-selected svg,
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option.is-selected svg * {
+    stroke: #FFFFFF !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit button.tv-btn-deposit-action:not([data-deposit-method]),
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit button.tv-btn-deposit-action:not([data-deposit-method]) * {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: #DCE1EA !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit button.tv-btn-deposit-action:not([data-deposit-method]).is-selected,
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit button.tv-btn-deposit-action:not([data-deposit-method]).is-selected * {
+    background: #0F172A !important;
+    color: #FFFFFF !important;
+    border-color: #0F172A !important;
+}
