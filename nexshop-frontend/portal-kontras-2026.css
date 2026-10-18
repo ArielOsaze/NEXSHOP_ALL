@@ -805,3 +805,39 @@ html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard
     background: rgba(255, 255, 255, .12) !important;
     border-color: rgba(255, 255, 255, .3) !important;
 }
+
+/* ── Bar samping: garis-garis putih kotak dihapus ──────────────────────
+   Beberapa elemen menggambar garis 1px terang (220,231,238) di atas navy
+   sehingga terlihat seperti outline kotak yang tidak selesai. Semuanya
+   dihilangkan; pemisah antar grup cukup dari jarak. */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-sidebar-brand {
+    border-bottom: 0 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-brand-tag {
+    border: 0 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-nav-secondary-group {
+    border: 0 !important;
+    border-top: 0 !important;
+    border-left: 0 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-sidebar-user {
+    border-top: 0 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-sidebar-toggle {
+    border: 0 !important;
+    background: transparent !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-sidebar-toggle:hover {
+    background: rgba(255, 255, 255, .1) !important;
+}
+
+/* Tombol "Lainnya" aktif tidak perlu garis kotak, cukup latar. */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-nav-more[aria-expanded="true"] {
+    border: 0 !important;
+}
