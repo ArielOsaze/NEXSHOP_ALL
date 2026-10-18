@@ -647,12 +647,33 @@
         [900, 2500, 5000].forEach(function (ms) { setTimeout(salinHeader, ms); });
 
         var tanggal = document.getElementById("tvdDate");
-        if (tanggal) {
-            var now = new Date();
-            var wib = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
-            tanggal.textContent = hari[wib.getDay()] + ", " + wib.getDate() + " " +
-                bulan[wib.getMonth()] + " " + wib.getFullYear() + " · Ringkasan aktivitas toko kamu";
+        function tanggalWib() {
+            if (!tanggal) return;
+            var sekarang = new Date();
+            var bagian = new Intl.DateTimeFormat("id-ID", {
+                weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta"
+            }).format(sekarang);
+            tanggal.textContent = bagian + " · Ringkasan aktivitas toko kamu";
         }
+        tanggalWib();
+
+        // Sapaan mengikuti jam WIB saat halaman dibuka, dan ikut berubah
+        // kalau halaman dibiarkan terbuka melewati pergantian waktu.
+        var kepalaSapaan = document.querySelector(".tvd-greeting");
+        function sapaanWib() {
+            if (!kepalaSapaan || !kepalaSapaan.firstChild || kepalaSapaan.firstChild.nodeType !== 3) return;
+            var jam = Number(new Intl.DateTimeFormat("en-GB", {
+                hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta"
+            }).format(new Date()));
+            var kata = jam < 11 ? "Selamat pagi" : (jam < 15 ? "Selamat siang" : (jam < 19 ? "Selamat sore" : "Selamat malam"));
+            var baru = kata + ", ";
+            if (kepalaSapaan.firstChild.nodeValue !== baru) kepalaSapaan.firstChild.nodeValue = baru;
+        }
+        sapaanWib();
+        setInterval(function () { sapaanWib(); tanggalWib(); }, 30000);
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) { sapaanWib(); tanggalWib(); }
+        });
 
         function salinOmzet() {
             var sumber = document.getElementById("statThisMonthAmount");
@@ -661,6 +682,26 @@
         }
         salinOmzet();
         [1200, 3000, 6000].forEach(function (ms) { setTimeout(salinOmzet, ms); });
+
+
+        // Tandai chip nominal yang cocok dengan isian, agar jelas mana aktif.
+        function segarkanChip() {
+            var input = document.getElementById("inputDepositAmount");
+            if (!input) return;
+            var nilai = parseInt(String(input.value || "").replace(/[^0-9]/g, ""), 10) || 0;
+            document.querySelectorAll("button.tv-btn-deposit-action").forEach(function (b) {
+                if (b.dataset && b.dataset.depositMethod) return;
+                var angka = parseInt((b.textContent || "").replace(/[^0-9]/g, ""), 10) || 0;
+                if (!angka) return;
+                b.classList.toggle("is-selected", angka === nilai);
+            });
+        }
+        segarkanChip();
+        ["input", "change", "keyup"].forEach(function (ev) {
+            var i = document.getElementById("inputDepositAmount");
+            if (i) i.addEventListener(ev, segarkanChip);
+        });
+        setInterval(segarkanChip, 1500);
 
         var cariGlobal = document.getElementById("tvdSearch");
         if (cariGlobal) {

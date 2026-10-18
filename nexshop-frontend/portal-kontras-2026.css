@@ -543,3 +543,244 @@ html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .ax-hero 
         font-size: 26px !important;
     }
 }
+
+/* ── Kolom pencarian: sebelumnya tanpa garis & placeholder samar ─────── */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tvd-search {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE1EA !important;
+    border-radius: 10px !important;
+    height: 42px !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04) !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tvd-search:focus-within {
+    border-color: #0E6A9B !important;
+    box-shadow: 0 0 0 3px rgba(14, 106, 155, .16) !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tvd-search svg {
+    width: 17px !important;
+    height: 17px !important;
+    stroke: #5A6478 !important;
+    color: #5A6478 !important;
+    flex: 0 0 auto !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tvd-search input {
+    font-size: 13.5px !important;
+    color: #0F172A !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tvd-search input::placeholder {
+    color: #5A6478 !important;
+    opacity: 1 !important;
+}
+
+/* ── Bar samping: irama jarak dirapikan ─────────────────────────────── */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-brand-title {
+    line-height: 1.25 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-brand-sub {
+    line-height: 1.4 !important;
+    margin-top: 2px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .pr-navlabel {
+    margin: 22px 0 8px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .pr-navlabel:first-child {
+    margin-top: 4px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-nav-link {
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 2px 0 0 !important;
+    border-left: 3px solid transparent !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-nav-link:first-of-type {
+    margin-top: 0 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-nav-link.active {
+    border-left-color: #C6A43A !important;
+    background: rgba(255, 255, 255, .07) !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-sidebar-menu {
+    padding-bottom: 18px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-sidebar-user {
+    margin-top: 14px !important;
+    padding-top: 14px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-user-name {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    margin-bottom: 4px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-user-badges {
+    gap: 8px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tvd-vip p,
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tvd-vip p strong {
+    line-height: 1.5 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tvd-vip .tvd-bar {
+    height: 6px !important;
+    margin: 10px 0 8px !important;
+}
+
+/* ── View Deposit: status terpilih yang jelas ───────────────────────── */
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE1EA !important;
+    color: #0F172A !important;
+    font-weight: 600 !important;
+    height: 42px !important;
+    border-radius: 10px !important;
+    padding: 0 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option.is-selected {
+    background: #0E6A9B !important;
+    border-color: #0E6A9B !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 16px rgba(14, 106, 155, .22) !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option.is-selected svg {
+    stroke: #FFFFFF !important;
+    color: #FFFFFF !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit .tv-deposit-method-option:hover {
+    border-color: #0E6A9B !important;
+}
+
+/* Chip nominal: yang cocok dengan isian ditandai. */
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit button.tv-btn-deposit-action:not([data-deposit-method]) {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE1EA !important;
+    color: #0F172A !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit button.tv-btn-deposit-action:not([data-deposit-method]).is-selected {
+    background: #0F172A !important;
+    border-color: #0F172A !important;
+    color: #FFFFFF !important;
+}
+
+/* Tombol utama deposit. */
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit #btnSubmitDeposit {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 44px !important;
+    padding: 0 20px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: #0E6A9B !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit #btnSubmitDeposit svg {
+    stroke: #FFFFFF !important;
+    color: #FFFFFF !important;
+    width: 18px !important;
+    height: 18px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit #btnSubmitDeposit:hover {
+    background: #0B5A85 !important;
+}
+
+/* ── Bar samping: rel kiri/kanan & jarak disamakan ──────────────────── */
+/* Label grup sejajar dengan kolom ikon item (kiri 27px dari panel). */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .pr-navlabel {
+    padding-left: 15px !important;
+    margin: 26px 4px 6px !important;
+    letter-spacing: 1px !important;
+}
+
+/* Item menu sejajar dengan kartu (margin 16px), jarak antar item 2px. */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-nav-link {
+    margin: 2px 4px 0 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-nav-link:first-of-type {
+    margin-top: 0 !important;
+}
+
+/* Wordmark: subjudul jangan terpotong. */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-brand-text {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-brand-sub {
+    font-size: 10.5px !important;
+    letter-spacing: .6px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-brand-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+/* Baris profil: kolom teks fleksibel supaya nama tidak terpotong sia-sia. */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-user-details {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-user-name {
+    margin-bottom: 6px !important;
+    line-height: 1.25 !important;
+}
+
+/* Nama panjang tampil sampai dua baris penuh, bukan ellipsis di tengah. */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-user-name {
+    white-space: normal !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-btn-logout-icon {
+    flex: 0 0 auto !important;
+}
+
+/* Versi di kaki bar samping tidak mepet tepi bawah (aman untuk safe-area). */
+html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .pr-sidebar-version {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    margin-top: 12px !important;
+}
