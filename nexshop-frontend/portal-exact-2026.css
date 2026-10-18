@@ -1123,3 +1123,87 @@ html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-seg butto
         min-height: 200px !important;
     }
 }
+
+/* ── Mobile: kerapian dashboard ──────────────────────────────────────── */
+@media (max-width: 900px) {
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-chart-head {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-chart-head h2 {
+        font-size: 15px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-seg {
+        align-self: flex-start !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-quick {
+        padding: 18px 18px 20px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-quick-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-quick-row button {
+        width: 100% !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard {
+        padding-bottom: 160px !important;
+    }
+
+    .rs-portal-page #sectionAuth .tv-auth-card {
+        padding-bottom: 140px !important;
+    }
+}
+
+/* Ikon bantuan lebih kecil di ponsel. */
+@media (max-width: 900px) {
+    .rs-portal-page .tv-help-fab,
+    .rs-portal-page #btnHelp,
+    .rs-portal-page .pr-help-button {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        right: 14px !important;
+        bottom: 14px !important;
+    }
+}
+
+/* Panel kiri halaman akses: jarak teks tidak mepet di lebar sempit. */
+@media (min-width: 901px) and (max-width: 1280px) {
+    html body.rs-portal-page #sectionAuth .tv-auth-intro {
+        padding: 32px 32px 40px !important;
+    }
+
+    html body.rs-portal-page #sectionAuth .ax-hero svg {
+        max-width: 320px !important;
+    }
+
+    html body.rs-portal-page #sectionAuth .ax-headline {
+        font-size: 26px !important;
+        line-height: 1.25 !important;
+    }
+
+    html body.rs-portal-page #sectionAuth .ax-sub {
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+    }
+
+    html body.rs-portal-page #sectionAuth .ax-stats {
+        margin-bottom: 8px !important;
+    }
+}
+
+html body.rs-portal-page #sectionAuth .ax-headline {
+    line-height: 1.25 !important;
+}
+
+html body.rs-portal-page #sectionAuth .ax-sub {
+    line-height: 1.6 !important;
+}

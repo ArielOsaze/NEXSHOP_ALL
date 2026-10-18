@@ -365,6 +365,18 @@
     }
 
     // Merek untuk tampilan ponsel: elemen baru supaya tidak terkena aturan lama.
+    function placeholderRingkas() {
+        var input = document.getElementById("tvdSearch");
+        if (!input) return;
+        function pas() {
+            input.setAttribute("placeholder", window.innerWidth <= 640
+                ? "Cari produk atau transaksi"
+                : "Cari produk, transaksi, atau ref ID...");
+        }
+        pas();
+        window.addEventListener("resize", pas);
+    }
+
     function merekPonsel() {
         var papan = document.querySelector("#sectionAuth .tv-auth-card");
         if (!papan || papan.querySelector(".ax-mobile-brand")) return;
@@ -416,6 +428,7 @@
         isiTampilanStatis();
         judulTabAuth();
         merekPonsel();
+        placeholderRingkas();
         kepalaHalaman();
         isiSapaan();
 
