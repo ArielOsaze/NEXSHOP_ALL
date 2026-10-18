@@ -519,3 +519,38 @@ html body.rs-portal-page #sectionAuth .ax-brand-mark {
     padding: 4px !important;
     box-sizing: border-box !important;
 }
+
+/* Mobile: merek tetap tampil di atas form. */
+@media (max-width: 900px) {
+    html body.rs-portal-page #sectionAuth .tv-auth-card-head {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 400px !important;
+        margin: 0 auto 18px !important;
+    }
+
+    html body.rs-portal-page #sectionAuth .tv-auth-card-logo {
+        display: block !important;
+        width: 36px !important;
+        height: 36px !important;
+        object-fit: contain !important;
+    }
+
+    html body.rs-portal-page #sectionAuth .tv-auth-card-title {
+        font-size: 22px !important;
+    }
+}
+
+/* Teks bantu & footer sedikit lebih gelap. */
+html body.rs-portal-page #sectionAuth .ax-bantuan,
+html body.rs-portal-page #sectionAuth small.ax-bantuan {
+    color: #4B5563 !important;
+    font-size: 12.5px !important;
+    -webkit-text-fill-color: #4B5563 !important;
+}
+
+html body.rs-portal-page #sectionAuth .auth-turnstile {
+    margin: 14px 0 6px !important;
+}
