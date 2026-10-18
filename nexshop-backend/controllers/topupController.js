@@ -3436,8 +3436,8 @@ exports.createDeposit = async (req, res) => {
 
     const nominal = Number(req.body?.nominal);
     const kode = String(req.body?.kode || "").trim();
-    if (!Number.isSafeInteger(nominal) || nominal < 1000 || nominal > 100000000) {
-        return res.status(400).json({ message: "Nominal deposit harus bilangan bulat antara Rp1.000 dan Rp100.000.000." });
+    if (!Number.isSafeInteger(nominal) || nominal < 100000 || nominal > 100000000) {
+        return res.status(400).json({ message: "Minimal deposit Rp 100.000 (maksimal Rp100.000.000)." });
     }
     if (!TOKOVOUCHER_DEPOSIT_CODES.has(kode)) {
         return res.status(400).json({ message: "Pilih metode pembayaran deposit yang tersedia." });

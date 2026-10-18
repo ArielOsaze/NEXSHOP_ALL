@@ -6588,17 +6588,17 @@ function initWalletUI() {
             return false;
         }
 
-        if (amount < 10000) {
+        if (amount < 100000) {
             if (wrapper) wrapper.classList.add("invalid");
             if (errorText) {
-                errorText.textContent = "Minimal top up Rp 10.000";
+                errorText.textContent = "Minimal top up Rp 100.000";
                 errorText.style.display = "inline";
             }
             if (helperText) helperText.style.display = "none";
             if (submitBtn) {
                 submitBtn.disabled = true;
                 const textSpan = document.getElementById("btnSubmitTopupText");
-                if (textSpan) textSpan.textContent = "Minimal Rp 10.000";
+                if (textSpan) textSpan.textContent = "Minimal Rp 100.000";
             }
             return false;
         }
@@ -6623,7 +6623,7 @@ function initWalletUI() {
         if (errorText) errorText.style.display = "none";
         if (helperText) {
             helperText.style.display = "inline";
-            helperText.textContent = "Min. Rp 10.000 • Maks. Rp 10.000.000";
+            helperText.textContent = "Min. Rp 100.000 • Maks. Rp 10.000.000";
         }
         if (submitBtn) {
             submitBtn.disabled = false;

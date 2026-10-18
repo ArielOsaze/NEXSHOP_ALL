@@ -85,15 +85,15 @@
     <link rel="stylesheet" href="/portal-reseller-2026.css?v=20261018-editor">
     <link rel="stylesheet" href="/portal-login-2026.css?v=20261018-login">
     <link rel="stylesheet" href="/portal-dash-2026.css?v=20261018-dash">
-    <link rel="stylesheet" href="/portal-tv-2026.css?v=20261018-tv22">
-    <link rel="stylesheet" href="/portal-exact-2026.css?v=20261018-tv22">
-    <link rel="stylesheet" href="/portal-auth-exact-2026.css?v=20261018-tv22">
-    <link rel="stylesheet" href="/portal-list-2026.css?v=20261018-tv22">
+    <link rel="stylesheet" href="/portal-tv-2026.css?v=20261018-tv23">
+    <link rel="stylesheet" href="/portal-exact-2026.css?v=20261018-tv23">
+    <link rel="stylesheet" href="/portal-auth-exact-2026.css?v=20261018-tv23">
+    <link rel="stylesheet" href="/portal-list-2026.css?v=20261018-tv23">
 
 <script src="/csp-display.js?v=20261018-editor"></script>
     <script defer src="/csp-legacy-handlers.js?v=20261018-editor"></script>
 <script defer src="/portal-reseller-ui.js?v=20261018-editor"></script>
-<script defer src="/portal-dash-2026.js?v=20261018-tv22"></script>
+<script defer src="/portal-dash-2026.js?v=20261018-tv23"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -1155,11 +1155,11 @@
 
                             <div data-csp-style="se7da744a288024">
                                 <label class="form-label" for="inputDepositAmount">Nominal Deposit (Rp)</label>
-                                <input type="number" id="inputDepositAmount" value="100000" min="20000" step="10000" class="form-control" data-csp-style="sf2644808982644">
+                                <input type="number" id="inputDepositAmount" value="100000" min="100000" step="10000" class="form-control" data-csp-style="sf2644808982644">
+                                <small class="ax-bantuan">Minimal deposit Rp 100.000.</small>
                             </div>
 
                             <div data-csp-style="s21b5b90537a34d">
-                                <button type="button" class="tv-btn-deposit-action" data-csp-onclick="h3c768efc9077c5">Rp 50.000</button>
                                 <button type="button" class="tv-btn-deposit-action" data-csp-onclick="h2470867054c99e">Rp 100.000</button>
                                 <button type="button" class="tv-btn-deposit-action" data-csp-onclick="h503492bbc7e131">Rp 250.000</button>
                                 <button type="button" class="tv-btn-deposit-action" data-csp-onclick="h7a6422d974f27d">Rp 500.000</button>
@@ -1243,7 +1243,7 @@
                             <ul data-csp-style="s640bac6948e554">
                                 <li data-csp-style="sc500155b62b4a0">Pembayaran via QRIS terverifikasi otomatis secara instan dalam hitungan detik tanpa biaya admin tambahan.</li>
                                 <li data-csp-style="sc500155b62b4a0">Saldo deposit langsung bertambah di konsol Anda dan siap digunakan untuk transaksi API.</li>
-                                <li data-csp-style="sc500155b62b4a0">Minimal deposit Rp 10.000. Tidak ada batas masa berlaku saldo.</li>
+                                <li data-csp-style="sc500155b62b4a0">Minimal deposit Rp 100.000. Tidak ada batas masa berlaku saldo.</li>
                                 <li data-csp-style="sc500155b62b4a0">Setelah transfer, status pembayaran akan otomatis terdeteksi tanpa perlu refresh halaman.</li>
                             </ul>
                         </div>
@@ -4180,7 +4180,8 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
             // Tanpa penanda ini, grafik menggambar 7 hari bernilai 0 dan
             // hasilnya: grid kosong dengan sumbu Y 0-4 yang terlihat seperti
             // GRAFIK RUSAK, padahal artinya "belum ada transaksi".
-            const dataKosong = !dailyData || !dailyData.length;
+            const dataKosong = !dailyData || !dailyData.length ||
+                dailyData.every(d => !(Number(d && d.count) || 0));
 
             let list = dailyData;
             if (dataKosong) {
@@ -4219,7 +4220,7 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
             const rawMax = Math.max(...list.map(d => Number(d.count) || 0));
             const maxVal = rawMax> 0 ? (rawMax % 2 === 0 ? rawMax : rawMax + 1) : 4;
 
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
+            ctx.strokeStyle = "rgba(17, 24, 39, 0.08)";
             ctx.lineWidth = 1;
             for (let i = 0; i <= 4; i++) {
                 const y = padding.top + (plotH / 4) * i;
@@ -4595,8 +4596,8 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
             }
 
             const amount = parseInt(document.getElementById("inputDepositAmount")?.value, 10);
-            if (!amount || amount < 10000) {
-                showToast("Nominal deposit minimal Rp 10.000");
+            if (!amount || amount < 100000) {
+                showToast("Nominal deposit minimal Rp 100.000");
                 return;
             }
 
