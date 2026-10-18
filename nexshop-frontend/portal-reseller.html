@@ -89,7 +89,8 @@
     <link rel="stylesheet" href="/portal-exact-2026.css?v=20261018-tv33">
     <link rel="stylesheet" href="/portal-auth-exact-2026.css?v=20261018-tv33">
     <link rel="stylesheet" href="/portal-list-2026.css?v=20261018-tv33">
-    <link rel="stylesheet" href="/portal-kontras-2026.css?v=20261018-tv39">
+    <link rel="stylesheet" href="/portal-produk-2026.css?v=20261018-tv44">
+    <link rel="stylesheet" href="/portal-kontras-2026.css?v=20261018-tv41">
 
 <script src="/csp-display.js?v=20261018-editor"></script>
     <script defer src="/csp-legacy-handlers.js?v=20261018-editor"></script>
@@ -1005,49 +1006,51 @@
             <!-- VIEW 2: PRODUK (KATALOG TOKOVOUCHER GOLD PRODUCT MATRIX)   -->
             <!-- =========================================================== -->
             <div id="view-products" class="tv-console-view">
-                <div class="tv-table-card" data-csp-style="sd4727e3df8408a">
-                    
-                    <!-- 1. Header Row (Title & Action Buttons) -->
-                    <div data-csp-style="s3641c866df35ca">
-                        <div data-csp-style="sc4f140a8098106">
-                            <h2 data-csp-style="sced740d8b6a949">Katalog Produk &amp; Harga Modal Reseller</h2>
-                            <!-- Klaim "termurah se-Indonesia" dihapus: itu
-                                 pernyataan pemasaran yang tidak bisa
-                                 dibuktikan dan bukan informasi yang berguna
-                                 di konsol kerja mitra. -->
-                            <p data-csp-style="seb76c21511d0cf">Harga modal sesuai tingkatan akunmu, tersinkron langsung dengan katalog NexShop.</p>
+                <div class="tvp-page">
+
+                    <!-- 1. Kepala halaman -->
+                    <header class="tvp-head">
+                        <div class="tvp-head-text">
+                            <h1 class="tvp-title">Produk</h1>
+                            <p class="tvp-subtitle" id="tvpSubtitle">Memuat katalog produk&hellip;</p>
                         </div>
-                        <div data-csp-style="saf08793cbb3e47">
-                            <button type="button" class="tv-btn-deposit-action" data-csp-onclick="h3c669b33755a18" data-csp-style="s956db22dfc65d8">
+                        <div class="tvp-head-actions">
+                            <button type="button" class="tvp-btn-ghost" data-csp-onclick="h3c669b33755a18">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 8.6v6.8"/><path d="M8.6 12h6.8"/></svg>
-                                <span>Request Produk</span>
+                                <span>Request produk</span>
                             </button>
-                            <button type="button" class="tv-btn-deposit-action" data-csp-onclick="he6a7823da8b7b4" data-csp-style="sad2de5f62fc3ae">
+                            <button type="button" class="tvp-btn-ghost" data-csp-onclick="he6a7823da8b7b4">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 3.6H7.2a1.6 1.6 0 0 0-1.6 1.6v13.6a1.6 1.6 0 0 0 1.6 1.6h9.6a1.6 1.6 0 0 0 1.6-1.6V8.4z"/><path d="M13.6 3.6v4.8h4.8"/><path d="M12 11.4v5"/><path d="m9.8 14.4 2.2 2.2 2.2-2.2"/></svg>
-                                <span>Unduh Harga Tier Saya</span>
+                                <span>Download pricelist</span>
                             </button>
-                            <!-- Unduhan rincian harga untuk SEMUA level.
-                                 Angkanya dihitung server (endpoint
-                                 /portal/price-list) supaya identik dengan
-                                 harga yang ditagih saat checkout. -->
+                            <!-- Unduhan rincian harga untuk SEMUA level. Angkanya
+                                 dihitung server (/portal/price-list) supaya identik
+                                 dengan harga yang ditagih saat checkout. -->
                             <div class="tv-dl-split">
-                                <button type="button" id="btnDownloadPriceList" class="tv-btn-deposit-action" data-csp-onclick="h8a13282b7d814a"
-                                    title="Unduh rincian harga untuk semua level reseller (CSV siap dibuka di Excel)" data-csp-style="sa4234d0ef12da2">
+                                <button type="button" id="btnDownloadPriceList" class="tvp-btn-ghost" data-csp-onclick="h8a13282b7d814a"
+                                    title="Unduh rincian harga untuk semua level reseller (CSV siap dibuka di Excel)">
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.4" width="16" height="15.2" rx="2"/><path d="M4 9.2h16"/><path d="M9.6 9.2v10.4"/><path d="M4 14h16"/></svg>
-                                    <span>Rincian Harga Semua Level</span>
+                                    <span>Semua level</span>
                                 </button>
-                                <button type="button" class="tv-btn-deposit-action tv-dl-split-alt" data-csp-onclick="h18ee31b2a3e36d"
+                                <button type="button" class="tvp-btn-ghost tv-dl-split-alt" data-csp-onclick="h18ee31b2a3e36d"
                                     title="Unduh versi JSON untuk diproses otomatis oleh sistem tokomu"
-                                    aria-label="Unduh rincian harga semua level dalam format JSON" data-csp-style="sa4234d0ef12da2">
+                                    aria-label="Unduh rincian harga semua level dalam format JSON">
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8.4 5.8 12 9 15.6"/><path d="m15 8.4 3.2 3.6L15 15.6"/><path d="M13 6.6 11 17.4"/></svg>
                                     <span>JSON</span>
                                 </button>
                             </div>
                         </div>
+                    </header>
+
+                    <!-- 2. Pencarian produk -->
+                    <div class="tvp-search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+                        <input aria-label="Cari produk, kode SKU, atau operator" type="text" id="inputSearchProduct"
+                            placeholder="Cari produk, kode (ML86), atau operator&hellip;" data-csp-oninput="h0d946258cf7080">
                     </div>
 
-                    <!-- 2. Horizontal Category Tabs Filter -->
-                    <div class="tv-prod-category-tabs-scroll" id="tvCategoryTabsScroll">
+                    <!-- 3. Kategori -->
+                    <div class="tvp-categories tv-prod-category-tabs-scroll" id="tvCategoryTabsScroll">
                         <button type="button" class="tv-cat-tab-btn active" data-csp-onclick="ha653325c41a73d">Semua Kategori</button>
                         <button type="button" class="tv-cat-tab-btn" data-csp-onclick="h7c176691fe78bd">Topup Game</button>
                         <button type="button" class="tv-cat-tab-btn" data-csp-onclick="hafa84800d93dad">Voucher Game</button>
@@ -1062,69 +1065,79 @@
                         <button type="button" class="tv-cat-tab-btn" data-csp-onclick="hf1d9f6322ad0b7">Transfer Dana</button>
                     </div>
 
-                    <!-- 3. Operator Search Bar -->
-                    <div data-csp-style="s5d6e5a9c918513">
-                        <div class="tv-search-input-wrap" data-csp-style="s000d7b68ecb970">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 8.4h8.8a5.2 5.2 0 0 1 0 10.4H7.6a5.2 5.2 0 0 1 0-10.4Z"/><path d="M8.4 12v2.4"/><path d="M7.2 13.2h2.4"/><circle cx="15.6" cy="13.2" r=".9"/></svg>
-                            <input aria-label="Cari Operator / Game (misal: Free Fire, Mobile Legends, Telkomsel, PLN, DANA)..." type="text" id="inputSearchOperator" placeholder="Cari Operator / Game..." data-csp-oninput="h0c43c7b8e4d7cc">
-                        </div>
-                    </div>
+                    <!-- 4. Dua panel: daftar game | detail produk -->
+                    <div class="tvp-split">
+                        <aside class="tvp-list" aria-label="Daftar game dan operator">
+                            <div class="tvp-list-search">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+                                <input aria-label="Cari game atau operator" type="text" id="inputSearchOperator"
+                                    placeholder="Cari game&hellip;" data-csp-oninput="h0c43c7b8e4d7cc">
+                            </div>
+                            <div class="tvp-list-scroll tv-operator-grid-box" id="tvOperatorGridBox">
+                                <div class="pr-teks-kosong">Memuat daftar operator &amp; game&hellip;</div>
+                            </div>
+                        </aside>
 
-                    <!-- 4. Interactive Operator Badges Grid (With Logos) -->
-                    <div class="tv-operator-grid-box" id="tvOperatorGridBox">
-                        <div data-csp-style="s30dbad31780f25">Memuat daftar operator &amp; game...</div>
-                    </div>
+                        <section class="tvp-detail" aria-label="Detail produk">
+                            <header class="tvp-detail-head">
+                                <img id="tvpDetailThumb" class="tvp-detail-thumb" src="/images/nexshop-logo.webp" alt="" width="48" height="48">
+                                <div class="tvp-detail-text">
+                                    <div class="tvp-detail-title">
+                                        <h2 id="tvpDetailName">Semua Operator</h2>
+                                        <span class="tvp-chip" id="tvpDetailStatus">Aktif</span>
+                                    </div>
+                                    <p class="tvp-detail-meta" id="tvpDetailMeta">Pilih game di kiri untuk melihat daftar produknya.</p>
+                                </div>
+                            </header>
 
-                    <!-- 5. Sub-variant / Denom Tabs Bar -->
-                    <div class="tv-subvariant-tabs-scroll" id="tvSubvariantTabsScroll" data-csp-style="sd0466aa33fa806">
-                        <!-- Generated Dynamically -->
-                    </div>
+                            <div class="tvp-info" id="tvpInfo" hidden>
+                                <div class="tvp-info-head">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4"/><path d="M12 7.8h.01"/></svg>
+                                    <span>Informasi</span>
+                                </div>
+                                <ul class="tvp-info-list" id="tvpInfoList"></ul>
+                                <p class="tvp-info-note" id="tvpInfoNote"></p>
+                            </div>
 
-                    <!-- 6. View Mode Toggle & SKU Search -->
-                    <div data-csp-style="s8a1c79c8b792ed">
-                        <div data-csp-style="s68443324e11c71">
-                            <span data-csp-style="scd824982a2ef64">Tampilan:</span>
-                            <button type="button" id="btnViewGrid" class="tv-btn-deposit-action" data-csp-style="sc660a4208159e6" data-csp-onclick="h941a242d6ca3d5">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.4" width="16" height="15.2" rx="2"/><path d="M4 12h16"/><path d="M12 4.4v15.2"/></svg> Grid Foto
-                            </button>
-                            <button type="button" id="btnViewTable" class="tv-btn-deposit-action" data-csp-style="s4a72685d2f82e2" data-csp-onclick="h33f66a62c3a2a2">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 6.4h11.2"/><path d="M8.4 12h11.2"/><path d="M8.4 17.6h11.2"/><path d="M4.8 6.4h.01"/><path d="M4.8 12h.01"/><path d="M4.8 17.6h.01"/></svg> Tabel Rinci
-                            </button>
-                            <span id="labelTotalFilteredProducts" data-csp-style="s7ba512e43750d3">0 Produk</span>
-                        </div>
-                        <div class="tv-search-input-wrap" data-csp-style="s85b149ccc5f308">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
-                            <input aria-label="Cari Kode SKU / Denom..." type="text" id="inputSearchProduct" placeholder="Cari Kode SKU / Denom..." data-csp-oninput="h0d946258cf7080">
-                        </div>
-                    </div>
+                            <div class="tvp-variants tv-subvariant-tabs-scroll" id="tvSubvariantTabsScroll" data-csp-style="sd0466aa33fa806">
+                                <!-- Diisi otomatis -->
+                            </div>
 
-                    <!-- 7. Product Cards Grid View -->
-                    <div id="tvProductCatalogProgress" class="tv-product-catalog-progress" aria-live="polite">Katalog akan dimuat saat tab dibuka.</div>
-                    <div id="tvProductsGridView" class="tv-product-cards-grid">
-                        <div data-csp-style="s4e223036c3bb3f">Memuat katalog produk dengan foto...</div>
-                    </div>
-                    <button type="button" id="tvProductRenderMoreButton" class="tv-product-render-more" hidden>Muat produk berikutnya</button>
+                            <div class="tvp-toolbar">
+                                <span class="tvp-toolbar-label">Tampilan:</span>
+                                <button type="button" id="btnViewGrid" class="tvp-btn-ghost tvp-btn-sm" data-csp-onclick="h941a242d6ca3d5">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.4" width="16" height="15.2" rx="2"/><path d="M4 12h16"/><path d="M12 4.4v15.2"/></svg> Grid Foto
+                                </button>
+                                <button type="button" id="btnViewTable" class="tvp-btn-ghost tvp-btn-sm" data-csp-onclick="h33f66a62c3a2a2">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 6.4h11.2"/><path d="M8.4 12h11.2"/><path d="M8.4 17.6h11.2"/><path d="M4.8 6.4h.01"/><path d="M4.8 12h.01"/><path d="M4.8 17.6h.01"/></svg> Tabel Rinci
+                                </button>
+                                <span id="labelTotalFilteredProducts" class="tvp-count">0 Produk</span>
+                            </div>
 
-                    <!-- 8. Dense Table View -->
-                    <div id="tvProductsTableView" data-csp-style="s947a090cd01e76">
-                        <table class="tv-data-table">
-                            <thead>
-                                <tr>
-                                    <th>Foto</th>
-                                    <th>Kode SKU</th>
-                                    <th>Nama Produk</th>
-                                    <th>Operator</th>
-                                    <th>Harga Normal</th>
-                                    <th>Harga Modal Reseller</th>
-                                    <th>Diskon</th>
-                                    <th>Status</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tvProductsTableBody"></tbody>
-                        </table>
-                    </div>
+                            <div id="tvProductCatalogProgress" class="tv-product-catalog-progress" aria-live="polite">Katalog akan dimuat saat tab dibuka.</div>
 
+                            <div id="tvProductsTableView" class="tvp-table-wrap">
+                                <table class="tv-data-table tvp-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Produk</th>
+                                            <th>Harga umum</th>
+                                            <th>Harga kamu</th>
+                                            <th>Diskon tier</th>
+                                            <th>Status</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tvProductsTableBody"></tbody>
+                                </table>
+                            </div>
+
+                            <div id="tvProductsGridView" class="tv-product-cards-grid">
+                                <div class="pr-teks-kosong">Memuat katalog produk dengan foto&hellip;</div>
+                            </div>
+                            <button type="button" id="tvProductRenderMoreButton" class="tv-product-render-more" hidden>Muat produk berikutnya</button>
+                        </section>
+                    </div>
                 </div>
             </div>
 
@@ -2345,7 +2358,7 @@
                 });
             });
 
-            if (detectedVariants.size> 1) {
+            if (detectedVariants.size >= 1) {
                 let html = `<button type="button" class="tv-subvariant-btn ${activeSubvariant === 'all' ? 'active' : ''}" data-subvariant-index="0">Semua Varian</button>`;
                 Array.from(detectedVariants).forEach((variant, index) => {
                     html += `<button type="button" class="tv-subvariant-btn ${activeSubvariant === variant ? 'active' : ''}" data-subvariant-index="${index + 1}">${escapeHtml(variant)}</button>`;
@@ -2418,6 +2431,71 @@
             };
         }
 
+
+        // ── Kepala halaman, panel detail, dan kotak informasi ──
+        function namaTierAktif() {
+            const t = activeTierInfo || {};
+            return String(t.name || t.code || "").trim();
+        }
+
+        function perbaruiKepalaProduk() {
+            const sub = document.getElementById("tvpSubtitle");
+            if (!sub) return;
+            if (!allProducts.length) { sub.textContent = "Memuat katalog produk…"; return; }
+            const operator = new Set(allProducts.map(p => p.operator || p.kategori || "Lainnya"));
+            const tier = namaTierAktif();
+            sub.textContent = `${allProducts.length.toLocaleString("id-ID")} produk aktif dari ${operator.size} operator. Harga sesuai level kamu${tier ? ` (${tier.toUpperCase()})` : ""}.`;
+        }
+
+        function perbaruiDetailProduk() {
+            const namaEl = document.getElementById("tvpDetailName");
+            const metaEl = document.getElementById("tvpDetailMeta");
+            const chipEl = document.getElementById("tvpDetailStatus");
+            const thumbEl = document.getElementById("tvpDetailThumb");
+            const infoBox = document.getElementById("tvpInfo");
+            const infoList = document.getElementById("tvpInfoList");
+            const infoNote = document.getElementById("tvpInfoNote");
+            if (!namaEl) return;
+
+            const operatorAktif = activeOperator === "all" ? "" : activeOperator;
+            const sumber = operatorAktif
+                ? allProducts.filter(p => (p.operator || p.kategori) === operatorAktif)
+                : allProducts;
+
+            if (!sumber.length) {
+                namaEl.textContent = "Semua Operator";
+                if (metaEl) metaEl.textContent = "Pilih game di kiri untuk melihat daftar produknya.";
+                if (chipEl) chipEl.hidden = true;
+                if (infoBox) infoBox.hidden = true;
+                return;
+            }
+
+            const kategori = sumber[0].kategori || "Produk digital";
+            namaEl.textContent = operatorAktif || "Semua Operator";
+            if (metaEl) metaEl.textContent = `${kategori} · ${sumber.length.toLocaleString("id-ID")} produk`;
+            if (chipEl) chipEl.hidden = false;
+
+            const contoh = sumber.slice(0, 3).map(p => p.kode_produk).filter(Boolean);
+            const diskonMaks = sumber.reduce((maks, p) => Math.max(maks, Number(p.diskon_persen) || 0), 0);
+            const tier = namaTierAktif();
+            if (infoList) {
+                const baris = [
+                    `${sumber.length.toLocaleString("id-ID")} produk tersedia untuk operator ini`,
+                    contoh.length ? `Contoh kode: ${contoh.join(", ")}` : "",
+                    tier ? `Harga modal mengikuti level ${tier}` : "Harga modal mengikuti level akunmu",
+                    diskonMaks > 0 ? `Diskon maksimum tier kamu ${diskonMaks}%` : ""
+                ].filter(Boolean);
+                infoList.innerHTML = baris.map(t => `<li>${escapeHtml(t)}</li>`).join("");
+            }
+            if (infoNote) infoNote.textContent = "Pilih produk di tabel untuk melanjutkan pembelian; harga mengikuti katalog NexShop.";
+            if (infoBox) infoBox.hidden = false;
+
+            if (thumbEl) {
+                const foto = getOperatorLogo(operatorAktif || kategori, sumber[0].operator_logo);
+                thumbEl.src = foto || "/images/nexshop-logo.webp";
+            }
+        }
+
         function filterAndRenderProducts() {
             const q = (document.getElementById("inputSearchProduct")?.value || "").toLowerCase().trim();
 
@@ -2444,6 +2522,8 @@
                 if (tbody) tbody.innerHTML = "";
                 renderGridCards(visibleProducts);
             }
+            perbaruiDetailProduk();
+            perbaruiKepalaProduk();
         }
 
         function renderGridCards(products) {
@@ -2521,27 +2601,32 @@
             if (!tbody) return;
 
             if (!products.length) {
-                tbody.innerHTML = `<tr><td colspan="9" class="pr-teks-kosong">Tidak ada produk ditemukan.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="pr-teks-kosong">Tidak ada produk ditemukan.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = products.map((p, index) => {
                 const photo = getProductPhoto(p);
+                const diskon = Number(p.diskon_persen) || 0;
                 return `
                     <tr>
-                            <td data-label="Foto"><img src="${escapeHtml(photo)}" class="pr-avatar-kecil" data-table-product-image alt=""></td>
-                        <td data-label="Kode"><code class="pr-nilai-aksen">${p.kode_produk}</code></td>
-                        <td data-label="Produk" class="pr-nilai-terang">${p.nama}</td>
-                        <td data-label="Operator"><span class="tv-stat-nominal-pill">${p.operator || p.kategori}</span></td>
-                        <td data-label="Harga umum" class="pr-teks-coret">Rp ${(p.harga_normal || 0).toLocaleString("id-ID")}</td>
-                        <td data-label="Harga modal" class="pr-nilai-utama">Rp ${(p.harga_modal_reseller || 0).toLocaleString("id-ID")}</td>
-                        <td data-label="Diskon">${Number(p.diskon_persen)> 0
-                            ? `<span class="tv-badge-status tv-badge-sukses">-${Number(p.diskon_persen)}%</span>`
-                            : '<span class="tv-badge-status">Harga umum</span>'}</td>
-                        <td data-label="Status"><span class="tv-badge-status tv-badge-sukses">Tersedia</span></td>
+                        <td data-label="Produk" class="tvp-cell-produk">
+                            <img src="${escapeHtml(photo)}" class="tvp-row-thumb" data-table-product-image alt="">
+                            <div class="tvp-row-text">
+                                <span class="tvp-row-name">${escapeHtml(p.nama || "Produk NexShop")}</span>
+                                <code class="tvp-row-code">${escapeHtml(p.kode_produk || "-")}</code>
+                            </div>
+                        </td>
+                        <td data-label="Harga umum" class="tvp-harga-umum">Rp ${(Number(p.harga_normal) || 0).toLocaleString("id-ID")}</td>
+                        <td data-label="Harga kamu" class="tvp-harga-kamu">Rp ${(Number(p.harga_modal_reseller) || 0).toLocaleString("id-ID")}</td>
+                        <td data-label="Diskon tier">${diskon > 0
+                            ? `<span class="tvp-badge tvp-badge-emas">-${diskon}%</span>`
+                            : '<span class="tvp-badge">Harga umum</span>'}</td>
+                        <td data-label="Status"><span class="tvp-status"><i aria-hidden="true"></i>Tersedia</span></td>
                         <td data-label="Aksi">
-                            <button type="button" class="tv-btn-deposit-action tv-btn-buy" data-product-index="${index}" data-product-action="buy">
-                                Beli
+                            <button type="button" class="tvp-btn-beli" data-product-index="${index}" data-product-action="buy">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.6" cy="19.2" r="1.4"/><circle cx="17.6" cy="19.2" r="1.4"/><path d="M3.2 4.4h2.8l2 10.4h9.6l2-7.6H6.4"/></svg>
+                                <span>Beli</span>
                             </button>
                         </td>
                     </tr>

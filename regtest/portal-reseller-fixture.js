@@ -92,7 +92,49 @@ function json(res, status, body) {
     res.end(payload);
 }
 
+// Katalog contoh untuk QA tata letak halaman Produk. Bentuk responsnya
+// mengikuti resellerController (/reseller/portal/products).
+const katalog = (() => {
+    const operator = [
+        { nama: "Free Fire", kategori: "Topup Game", kode: "FF", harga: [844, 1694, 1909, 3200, 6400, 12800] },
+        { nama: "Mobile Legends", kategori: "Topup Game", kode: "ML", harga: [1500, 2900, 5800, 11500] },
+        { nama: "PUBG Mobile", kategori: "Topup Game", kode: "PUBG", harga: [1700, 3400, 6800] },
+        { nama: "Genshin Impact", kategori: "Voucher Game", kode: "GI", harga: [1600, 3200, 9600] },
+        { nama: "Telkomsel", kategori: "Pulsa", kode: "TSEL", harga: [5600, 10600, 20600] },
+        { nama: "PLN", kategori: "PLN", kode: "PLN", harga: [52500, 102500] },
+    ];
+    const daftar = [];
+    operator.forEach((op) => {
+        daftar.push({
+            kode_produk: `CEK${op.kode}`,
+            nama: `Cek ID ${op.nama}`,
+            operator: op.nama,
+            kategori: op.kategori,
+            harga_normal: 100,
+            harga_modal_reseller: 5,
+            diskon_persen: 0,
+            status: "tersedia"
+        });
+        op.harga.forEach((harga, i) => {
+            daftar.push({
+                kode_produk: `${op.kode}${(i + 1) * 5}`,
+                nama: `${(i + 1) * 5} Diamond ${op.nama}`,
+                operator: op.nama,
+                kategori: op.kategori,
+                harga_normal: Math.round(harga / 0.86),
+                harga_modal_reseller: harga,
+                diskon_persen: 4,
+                status: "tersedia"
+            });
+        });
+    });
+    return daftar;
+})();
+
 function apiFor(pathname) {
+    if (pathname === "/api/reseller/portal/products") {
+        return { products: katalog, total_products: katalog.length, catalog_total_products: katalog.length, has_more: false };
+    }
     if (pathname === "/api/reseller/portal/overview") return overview;
     if (pathname === "/api/reseller/tiers") return [
         { code: "silver", name: "Silver", discount_percent: 2, min_monthly: 0, description: "Tingkat awal untuk mitra baru." },
