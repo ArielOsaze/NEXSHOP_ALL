@@ -529,3 +529,75 @@ html body.rs-portal-page.rs-portal-page:has(#view-deposit) #view-deposit button.
     color: #FFFFFF !important;
     border-color: #0F172A !important;
 }
+
+/* ── Panel hasil pencarian global ──────────────────────────────────────── */
+html body.rs-portal-page.rs-portal-page .tvd-topbar-cari {
+    position: relative !important;
+}
+
+html body.rs-portal-page.rs-portal-page .tvd-cari-hasil {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 0 !important;
+    width: min(520px, 100%) !important;
+    max-height: 420px !important;
+    overflow-y: auto !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E4E8F0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, .16) !important;
+    padding: 8px !important;
+    z-index: 60 !important;
+}
+
+html body.rs-portal-page.rs-portal-page .tvd-cari-grup {
+    padding: 8px 10px 4px !important;
+    color: #5A6478 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: .6px !important;
+    text-transform: uppercase !important;
+}
+
+html body.rs-portal-page.rs-portal-page .tvd-cari-baris {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+    width: 100% !important;
+    padding: 9px 10px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    text-align: left !important;
+    cursor: pointer !important;
+}
+
+html body.rs-portal-page.rs-portal-page .tvd-cari-baris:hover,
+html body.rs-portal-page.rs-portal-page .tvd-cari-baris:focus-visible {
+    background: #F1F5F9 !important;
+}
+
+html body.rs-portal-page.rs-portal-page .tvd-cari-judul {
+    color: #0F172A !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+}
+
+html body.rs-portal-page.rs-portal-page .tvd-cari-ket {
+    color: #475569 !important;
+    font-size: 12.5px !important;
+}
+
+html body.rs-portal-page.rs-portal-page .tvd-cari-kosong {
+    padding: 14px 12px !important;
+    color: #475569 !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+/* Kotak cari tanpa hasil tetap terlihat hidup */
+html body.rs-portal-page.rs-portal-page .tvd-search:focus-within {
+    border-color: #0E6A9B !important;
+    box-shadow: 0 0 0 3px rgba(14, 106, 155, .16) !important;
+}

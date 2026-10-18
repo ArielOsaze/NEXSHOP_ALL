@@ -478,7 +478,7 @@
         function pas() {
             input.setAttribute("placeholder", window.innerWidth <= 640
                 ? "Cari produk atau transaksi"
-                : "Cari produk, transaksi, atau ref ID...");
+                : "Cari produk, kode SKU, ID transaksi, atau mutasi...");
         }
         pas();
         window.addEventListener("resize", pas);
@@ -752,16 +752,163 @@
         tandaiTampilanProduk();
         setInterval(tandaiTampilanProduk, 1200);
 
-        var cariGlobal = document.getElementById("tvdSearch");
-        if (cariGlobal) {
-            cariGlobal.addEventListener("input", function () {
-                var kata = cariGlobal.value.trim().toLowerCase();
-                document.querySelectorAll(".tv-nav-link").forEach(function (btn) {
-                    var cocok = !kata || teks(btn).toLowerCase().indexOf(kata) !== -1;
-                    btn.style.display = cocok ? "" : "none";
+
+        // ── Pencarian global: produk, transaksi, dan mutasi ───────────────
+        // Sebelumnya kotak cari hanya menyaring menu samping sehingga terasa
+        // "tidak bisa mencari apa-apa". Sekarang hasilnya nyata dan bisa
+        // diklik untuk membuka halaman terkait.
+        var pencarianTimer = null;
+
+        function rupiahCari(nilai) {
+            return "Rp " + (Number(nilai) || 0).toLocaleString("id-ID");
+        }
+
+        function daftarDari(nilai, kunci) {
+            if (Array.isArray(nilai)) return nilai;
+            if (nilai && Array.isArray(nilai[kunci])) return nilai[kunci];
+            if (nilai && Array.isArray(nilai.items)) return nilai.items;
+            if (nilai && Array.isArray(nilai.data)) return nilai.data;
+            return [];
+        }
+
+        function kumpulanPencarian() {
+            var hasil = [];
+            var produk = daftarDari(window.allProducts, "products");
+            var pesanan = daftarDari(window.allOrders, "orders");
+            var mutasi = daftarDari(window.depositRiwayat || window.saldoMutasi, "mutations");
+
+            produk.forEach(function (p) {
+                hasil.push({
+                    jenis: "Produk",
+                    judul: (p.nama || "Produk"),
+                    keterangan: (p.kode_produk || "-") + (p.operator ? " · " + p.operator : ""),
+                    nilai: (p.kode_produk || "") + " " + (p.nama || "") + " " + (p.operator || "") + " " + (p.kategori || ""),
+                    aksi: function () {
+                        var pindah = document.querySelector('.tv-nav-link[data-view="view-products"]');
+                        if (pindah) pindah.click();
+                        var kotak = document.getElementById("inputSearchProduct");
+                        if (kotak) {
+                            kotak.value = p.kode_produk || p.nama || "";
+                            kotak.dispatchEvent(new Event("input", { bubbles: true }));
+                        }
+                    }
+                });
+            });
+
+            pesanan.forEach(function (o) {
+                hasil.push({
+                    jenis: "Transaksi",
+                    judul: o.product_name || o.produk || "Transaksi",
+                    keterangan: [o.id, o.target, o.status].filter(Boolean).join(" · "),
+                    nilai: [o.id, o.product_name, o.target, o.status].filter(Boolean).join(" "),
+                    aksi: function () {
+                        var pindah = document.querySelector('.tv-nav-link[data-view="view-transactions"]');
+                        if (pindah) pindah.click();
+                    }
+                });
+            });
+
+            mutasi.forEach(function (m) {
+                hasil.push({
+                    jenis: "Mutasi",
+                    judul: (m.description || m.deskripsi || "Mutasi saldo"),
+                    keterangan: [rupiahCari(m.amount), (m.created_at || "").slice(0, 10)].filter(Boolean).join(" · "),
+                    nilai: [m.description, m.id, m.amount].filter(Boolean).join(" "),
+                    aksi: function () {
+                        var pindah = document.querySelector('.tv-nav-link[data-view="view-mutations"]');
+                        if (pindah) pindah.click();
+                    }
+                });
+            });
+
+            return hasil;
+        }
+
+        function tutupHasilCari() {
+            var panel = document.getElementById("tvSearchResults");
+            var kotak = document.getElementById("tvdSearch");
+            if (panel) { panel.hidden = true; panel.innerHTML = ""; }
+            if (kotak) kotak.setAttribute("aria-expanded", "false");
+        }
+
+        function gambarHasilCari(kata) {
+            var panel = document.getElementById("tvSearchResults");
+            var kotak = document.getElementById("tvdSearch");
+            if (!panel || !kotak) return;
+
+            var kunci = String(kata || "").trim().toLowerCase();
+            if (!kunci) { tutupHasilCari(); return; }
+
+            var semua = kumpulanPencarian();
+            var cocok = semua.filter(function (x) { return x.nilai.toLowerCase().indexOf(kunci) !== -1; });
+
+            // Kelompokkan per jenis, ambil maksimal 6 tiap jenis.
+            var jenis = {};
+            cocok.forEach(function (x) {
+                jenis[x.jenis] = jenis[x.jenis] || [];
+                if (jenis[x.jenis].length < 6) jenis[x.jenis].push(x);
+            });
+
+            var isi = "";
+            Object.keys(jenis).forEach(function (nama) {
+                isi += '<div class="tvd-cari-grup">' + nama + '</div>';
+                jenis[nama].forEach(function (x) {
+                    isi += '<button type="button" class="tvd-cari-baris" role="option" data-cari-jenis="' + nama + '" data-cari-nilai="' +
+                        String(x.nilai).replace(/"/g, "&quot;") + '">' +
+                        '<span class="tvd-cari-judul">' + (x.judul || "-") + '</span>' +
+                        '<span class="tvd-cari-ket">' + (x.keterangan || "") + '</span></button>';
+                });
+            });
+
+            if (!isi) {
+                isi = '<div class="tvd-cari-kosong">Tidak ada hasil untuk “' + kata.replace(/[<>&]/g, "") + '”. Coba kode SKU, nama produk, ID transaksi, atau keterangan mutasi.</div>';
+            }
+
+            panel.innerHTML = isi;
+            panel.hidden = false;
+            kotak.setAttribute("aria-expanded", "true");
+
+            panel.querySelectorAll("[data-cari-jenis]").forEach(function (tombol) {
+                tombol.addEventListener("click", function () {
+                    var nilai = tombol.dataset.cariNilai;
+                    var target = semua.filter(function (x) { return x.nilai === nilai; })[0];
+                    tutupHasilCari();
+                    if (target && typeof target.aksi === "function") target.aksi();
                 });
             });
         }
+
+        function pasangPencarianGlobal() {
+            var kotak = document.getElementById("tvdSearch");
+            if (!kotak || kotak.dataset.tvdCari === "1") return;
+            kotak.dataset.tvdCari = "1";
+
+            kotak.addEventListener("input", function () {
+                clearTimeout(pencarianTimer);
+                var kata = kotak.value;
+                pencarianTimer = setTimeout(function () { gambarHasilCari(kata); }, 160);
+            });
+
+            kotak.addEventListener("keydown", function (ev) {
+                if (ev.key === "Escape") { kotak.value = ""; tutupHasilCari(); }
+                if (ev.key === "Enter") {
+                    ev.preventDefault();
+                    var pertama = document.querySelector("#tvSearchResults [data-cari-jenis]");
+                    if (pertama) pertama.click();
+                }
+            });
+
+            kotak.addEventListener("focus", function () {
+                if (kotak.value.trim()) gambarHasilCari(kotak.value);
+            });
+
+            document.addEventListener("click", function (ev) {
+                if (!ev.target.closest(".tvd-topbar-cari")) tutupHasilCari();
+            });
+        }
+
+        pasangPencarianGlobal();
+        setInterval(pasangPencarianGlobal, 2000);
         new MutationObserver(warnaiCookie).observe(document.body, { childList: true, subtree: true });
     }
 

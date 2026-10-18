@@ -89,14 +89,14 @@
     <link rel="stylesheet" href="/portal-exact-2026.css?v=20261018-tv33">
     <link rel="stylesheet" href="/portal-auth-exact-2026.css?v=20261018-tv33">
     <link rel="stylesheet" href="/portal-list-2026.css?v=20261018-tv33">
-    <link rel="stylesheet" href="/portal-deposit-2026.css?v=20261018-tv64">
+    <link rel="stylesheet" href="/portal-deposit-2026.css?v=20261018-tv65">
     <link rel="stylesheet" href="/portal-produk-2026.css?v=20261018-tv62">
     <link rel="stylesheet" href="/portal-kontras-2026.css?v=20261018-tv47">
 
 <script src="/csp-display.js?v=20261018-editor"></script>
     <script defer src="/csp-legacy-handlers.js?v=20261018-editor"></script>
 <script defer src="/portal-reseller-ui.js?v=20261018-editor"></script>
-<script defer src="/portal-dash-2026.js?v=20261018-tv63"></script>
+<script defer src="/portal-dash-2026.js?v=20261018-tv67"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -738,12 +738,14 @@
                         <p id="tvPageSubtitle" class="tv-page-subtitle">Ringkasan performa, saldo, dan aktivitas terbaru akun reseller.</p>
                     </div>
                 </div>
-                <div class="tvd-topbar-right">
+                <div class="tvd-topbar-right tvd-topbar-cari">
                     <label class="tvd-search" for="tvdSearch">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg>
-                        <input id="tvdSearch" type="search" placeholder="Cari produk, transaksi, atau ref ID..." autocomplete="off">
+                        <input id="tvdSearch" type="search" placeholder="Cari produk, kode SKU, ID transaksi, atau mutasi..." autocomplete="off"
+                            role="combobox" aria-expanded="false" aria-controls="tvSearchResults" aria-autocomplete="list">
                         <kbd>Ctrl K</kbd>
                     </label>
+                    <div id="tvSearchResults" class="tvd-cari-hasil" role="listbox" aria-label="Hasil pencarian" hidden></div>
                     <button type="button" class="tvd-btn-deposit" data-csp-onclick="h0a767897a96027">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.4v13.2"/><path d="M5.4 12h13.2"/></svg>
                         <span>Deposit</span>
@@ -2214,6 +2216,19 @@
         pasangKendaliDeposit();
         setTimeout(muatRiwayatDeposit, 800);
 
+        // Data pencarian: katalog produk, pesanan, dan mutasi dimuat sekali di
+        // latar supaya kotak cari bisa menjawab tanpa membuka tabnya dulu.
+        window.allProducts = window.allProducts || [];
+        window.allOrders = window.allOrders || [];
+        setTimeout(function () {
+            try {
+                if (typeof loadPortalProducts === "function" && !(window.allProducts || []).length) loadPortalProducts();
+            } catch (_) {}
+            try {
+                if (typeof loadPortalOrders === "function") loadPortalOrders();
+            } catch (_) {}
+        }, 2500);
+
         // Pramuat katalog saat halaman senggang: tab Produk jadi tampil
         // seketika karena datanya sudah di memori sebelum diklik.
         function panaskanKatalogProduk() {
@@ -2285,6 +2300,8 @@
                         renderTerakhir = Date.now();
                         renderTertunda = null;
                         allProducts = Array.from(collected.values());
+                        // Cermin untuk modul lain (kotak cari global).
+                        window.allProducts = allProducts;
                         buildCategoryTabs();
                         buildOperatorGrid();
                         filterAndRenderProducts();
@@ -2547,6 +2564,7 @@
             } catch (_) {
                 depositRiwayat = [];
             }
+            window.depositRiwayat = depositRiwayat;
             perbaruiRingkasanDeposit();
             gambarRiwayatDeposit();
         }
@@ -4784,6 +4802,7 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 allOrders = await res.json().catch(() => ([]));
+                window.allOrders = Array.isArray(allOrders) ? allOrders : (allOrders.orders || []);
                 renderOrdersTable(allOrders);
             } catch (e) {
                 tbody.innerHTML = `<tr><td colspan="7" class="pr-teks-kosong is-gagal">Gagal memuat transaksi: ${escapeHtml(e.message)}</td></tr>`;
