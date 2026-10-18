@@ -89,6 +89,7 @@
     <link rel="stylesheet" href="/portal-exact-2026.css?v=20261018-tv33">
     <link rel="stylesheet" href="/portal-auth-exact-2026.css?v=20261018-tv33">
     <link rel="stylesheet" href="/portal-list-2026.css?v=20261018-tv33">
+    <link rel="stylesheet" href="/portal-deposit-2026.css?v=20261018-tv60">
     <link rel="stylesheet" href="/portal-produk-2026.css?v=20261018-tv57">
     <link rel="stylesheet" href="/portal-kontras-2026.css?v=20261018-tv47">
 
@@ -1145,7 +1146,63 @@
             <!-- VIEW 3: DEPOSIT (TOPUP SALDO MODAL RESELLER)               -->
             <!-- =========================================================== -->
             <div id="view-deposit" class="tv-console-view">
-                <div data-csp-style="s56aff50eaf4b65">
+                <div class="tvd-page">
+                    <!-- Kepala halaman -->
+                    <header class="tvd-dep-head">
+                        <div class="tvd-dep-head-text">
+                            <nav class="tvd-crumb" aria-label="Posisi halaman">
+                                <span>Saldo</span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.6 6.4 5.6 5.6-5.6 5.6"/></svg>
+                                <span class="tvd-crumb-aktif">Deposit</span>
+                            </nav>
+                            <h1 class="tvd-dep-title">Deposit</h1>
+                            <p class="tvd-dep-sub">Tambah saldo kredit via transfer bank, virtual account, QRIS, atau e-wallet.</p>
+                        </div>
+                        <div class="tvd-dep-actions">
+                            <button type="button" class="tvd-btn-ghost" data-view-target="view-api">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8.4-3.2 3.6L9 15.6"/><path d="m15 8.4 3.2 3.6L15 15.6"/></svg>
+                                <span>API Deposit</span>
+                            </button>
+                            <button type="button" id="btnDepositBaru" class="tvd-btn-primary">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.4v13.2"/><path d="M5.4 12h13.2"/></svg>
+                                <span>Deposit baru</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Tiga kartu ringkasan -->
+                    <section class="tvd-stats" aria-label="Ringkasan deposit">
+                        <article class="tvd-card tvd-card-navy">
+                            <div class="tvd-card-label">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="6.4" width="16.8" height="11.2" rx="2.4"/><path d="M3.6 10.4h16.8"/><path d="M7.2 14.4h3.2"/></svg>
+                                <span>Saldo kredit</span>
+                            </div>
+                            <strong class="tvd-card-angka" id="depSaldo">Rp 0</strong>
+                            <p class="tvd-card-note" id="depSaldoNote">Memuat saldo&hellip;</p>
+                        </article>
+                        <article class="tvd-card">
+                            <div class="tvd-card-label">
+                                <span>Deposit bulan ini</span>
+                                <span class="tvd-chip-ikon tvd-chip-hijau" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="m4.8 15.2 4-4 3.2 3.2 6.4-6.4"/><path d="M14.8 8h3.6v3.6"/></svg>
+                                </span>
+                            </div>
+                            <strong class="tvd-card-angka tvd-angka-gelap" id="depBulanIni">Rp 0</strong>
+                            <p class="tvd-card-note" id="depBulanIniNote">Belum ada deposit bulan ini</p>
+                        </article>
+                        <article class="tvd-card">
+                            <div class="tvd-card-label">
+                                <span>Metode favorit</span>
+                                <span class="tvd-chip-ikon tvd-chip-biru" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="m12 4.8 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 10.5l5.4-.8z"/></svg>
+                                </span>
+                            </div>
+                            <strong class="tvd-card-angka tvd-angka-gelap" id="depMetodeFavorit">&mdash;</strong>
+                            <p class="tvd-card-note" id="depMetodeNote">Belum ada data metode</p>
+                        </article>
+                    </section>
+
+                    <div data-csp-style="s56aff50eaf4b65">
                     <!-- CARD 1: FORM PENGISIAN DEPOSIT -->
                     <div class="tv-section-card" id="depositFormCard">
                         <div class="tv-section-title">
@@ -1248,6 +1305,49 @@
                         </div>
                     </div>
 
+                    <!-- RIWAYAT DEPOSIT -->
+                    <section class="tvd-card tvd-card-tabel" id="depositRiwayat">
+                        <div class="tvd-tabs" id="depTabs" role="tablist" aria-label="Status deposit">
+                            <button type="button" class="tvd-tab is-active" data-dep-status="semua" role="tab" aria-selected="true">Semua</button>
+                            <button type="button" class="tvd-tab" data-dep-status="pending" role="tab" aria-selected="false">Pending</button>
+                            <button type="button" class="tvd-tab" data-dep-status="sukses" role="tab" aria-selected="false">Sukses</button>
+                            <button type="button" class="tvd-tab" data-dep-status="gagal" role="tab" aria-selected="false">Gagal</button>
+                        </div>
+                        <div class="tvd-filter">
+                            <label class="tvd-select">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="5.4" width="16.4" height="14" rx="2.4"/><path d="M3.8 9.6h16.4"/><path d="M8.4 3.6v3.2"/><path d="M15.6 3.6v3.2"/></svg>
+                                <select id="depRentang" aria-label="Rentang tanggal deposit">
+                                    <option value="semua">Semua tanggal</option>
+                                    <option value="7">7 hari terakhir</option>
+                                    <option value="30">30 hari terakhir</option>
+                                    <option value="bulan">Bulan ini</option>
+                                </select>
+                            </label>
+                            <button type="button" id="depReset" class="tvd-btn-teks">Reset</button>
+                            <button type="button" id="depCari" class="tvd-btn-primary tvd-btn-cari">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></svg>
+                                <span>Cari</span>
+                            </button>
+                        </div>
+                        <div class="tvd-tabel-bungkus">
+                            <table class="tvd-tabel">
+                                <thead>
+                                    <tr>
+                                        <th>Deposit ID</th>
+                                        <th>Metode</th>
+                                        <th>Nominal</th>
+                                        <th>Status</th>
+                                        <th>Dibuat</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="depTbody">
+                                    <tr><td colspan="6" class="tvd-kosong">Memuat riwayat deposit&hellip;</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
                     <!-- PETUNJUK DEPOSIT -->
                     <div class="tv-section-card">
                         <div class="tv-section-title">
@@ -1262,6 +1362,7 @@
                             </ul>
                         </div>
                     </div>
+                </div>
                 </div>
             </div>
 
@@ -2096,6 +2197,9 @@
                 }
             } else if (viewId === "view-transactions" && !allOrders.length) {
                 loadPortalOrders();
+            } else if (viewId === "view-deposit") {
+                if (!depositRiwayat.length) muatRiwayatDeposit();
+                else { perbaruiRingkasanDeposit(); gambarRiwayatDeposit(); }
             } else if (viewId === "view-mutations") {
                 loadPortalMutations();
             } else if (viewId === "view-settings") {
@@ -2105,6 +2209,10 @@
             }
         }
 
+
+        // Ringkasan deposit diisi lebih awal supaya kartu angka tidak kosong.
+        pasangKendaliDeposit();
+        setTimeout(muatRiwayatDeposit, 800);
 
         // Pramuat katalog saat halaman senggang: tab Produk jadi tampil
         // seketika karena datanya sudah di memori sebelum diklik.
@@ -2284,6 +2392,200 @@
             if (kisi && !kisi.querySelector(".tv-product-card-item")) {
                 kisi.innerHTML = `<div class="pr-teks-kosong">Menyiapkan katalog…</div>`;
             }
+        }
+
+
+        // ── Halaman Deposit: ringkasan + riwayat ──────────────────────────
+        let depositRiwayat = [];
+        let depositStatusFilter = "semua";
+        let depositRentang = "semua";
+
+        function rupiahDeposit(nilai) {
+            return "Rp " + (Number(nilai) || 0).toLocaleString("id-ID");
+        }
+
+        function statusDeposit(mutasi) {
+            const teks = String(mutasi.status || mutasi.state || mutasi.tipe || "").toLowerCase();
+            if (teks.includes("pending") || teks.includes("menunggu")) return "pending";
+            if (teks.includes("gagal") || teks.includes("batal") || teks.includes("fail")) return "gagal";
+            return "sukses";
+        }
+
+        function metodeDeposit(mutasi) {
+            const teks = String(mutasi.description || mutasi.deskripsi || mutasi.metode || "");
+            if (/qris/i.test(teks)) return "QRIS";
+            const va = teks.match(/(BCA|BNI|BRI|Mandiri|Permata|CIMB|Danamon)/i);
+            if (va) return va[1].toUpperCase() + " Virtual Account";
+            if (/virtual|\bva\b/i.test(teks)) return "Virtual Account";
+            if (/transfer/i.test(teks)) return "Transfer Bank";
+            return "Saldo deposit";
+        }
+
+        function saldoSaatIni() {
+            const sumber = ["tvdBalanceAmount", "topWidgetBalance", "statBalance", "sidebarBalance"];
+            for (const id of sumber) {
+                const el = document.getElementById(id);
+                const teks = el ? (el.textContent || "").trim() : "";
+                if (teks && /\d/.test(teks) && !/^memuat/i.test(teks)) return teks;
+            }
+            return "Rp 0";
+        }
+
+        function perbaruiRingkasanDeposit() {
+            const deposit = depositRiwayat.filter((m) => statusDeposit(m) !== "gagal");
+            const sekarang = new Date();
+            const bulanIni = deposit.filter((m) => {
+                const t = new Date(m.created_at || m.tanggal || 0);
+                return t.getFullYear() === sekarang.getFullYear() && t.getMonth() === sekarang.getMonth();
+            });
+            const totalBulanIni = bulanIni.reduce((jml, m) => jml + (Number(m.amount ?? m.nominal) || 0), 0);
+
+            const saldo = document.getElementById("depSaldo");
+            if (saldo) saldo.textContent = saldoSaatIni();
+
+            const catatanSaldo = document.getElementById("depSaldoNote");
+            if (catatanSaldo) {
+                const terakhir = deposit[0];
+                if (terakhir) {
+                    const tgl = new Date(terakhir.created_at || terakhir.tanggal || Date.now());
+                    catatanSaldo.textContent = "Deposit terakhir " + new Intl.DateTimeFormat("id-ID", {
+                        day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta"
+                    }).format(tgl);
+                } else {
+                    catatanSaldo.textContent = "Belum ada deposit tercatat";
+                }
+            }
+
+            const angkaBulan = document.getElementById("depBulanIni");
+            if (angkaBulan) angkaBulan.textContent = rupiahDeposit(totalBulanIni);
+
+            const catatanBulan = document.getElementById("depBulanIniNote");
+            if (catatanBulan) {
+                const label = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(sekarang);
+                catatanBulan.textContent = bulanIni.length
+                    ? `${bulanIni.length} deposit · ${label}`
+                    : `Belum ada deposit · ${label}`;
+            }
+
+            const hitung = {};
+            deposit.forEach((m) => {
+                const nama = metodeDeposit(m);
+                hitung[nama] = (hitung[nama] || 0) + 1;
+            });
+            const urut = Object.entries(hitung).sort((a, b) => b[1] - a[1]);
+            const favorit = document.getElementById("depMetodeFavorit");
+            if (favorit) favorit.textContent = urut.length ? urut[0][0] : "—";
+            const catatanMetode = document.getElementById("depMetodeNote");
+            if (catatanMetode) {
+                catatanMetode.textContent = urut.length
+                    ? `${urut[0][1]} dari ${deposit.length} deposit`
+                    : "Belum ada data metode";
+            }
+        }
+
+        function gambarRiwayatDeposit() {
+            const tbody = document.getElementById("depTbody");
+            if (!tbody) return;
+
+            const batasHari = depositRentang === "7" ? 7 : (depositRentang === "30" ? 30 : 0);
+            const sekarang = new Date();
+            const cocok = depositRiwayat.filter((m) => {
+                if (depositStatusFilter !== "semua" && statusDeposit(m) !== depositStatusFilter) return false;
+                const t = new Date(m.created_at || m.tanggal || 0);
+                if (depositRentang === "bulan") {
+                    return t.getFullYear() === sekarang.getFullYear() && t.getMonth() === sekarang.getMonth();
+                }
+                if (batasHari) {
+                    const selisih = (sekarang.getTime() - t.getTime()) / 86400000;
+                    return selisih <= batasHari;
+                }
+                return true;
+            });
+
+            if (!cocok.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="tvd-kosong">Belum ada deposit pada filter ini.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = cocok.map((m, index) => {
+                const status = statusDeposit(m);
+                const labelStatus = status === "pending" ? "Pending" : (status === "gagal" ? "Gagal" : "Sukses");
+                const tgl = new Date(m.created_at || m.tanggal || Date.now());
+                const waktu = new Intl.DateTimeFormat("id-ID", {
+                    day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta"
+                }).format(tgl);
+                const id = m.id ?? m.reference ?? m.kode ?? (index + 1);
+                return `
+                    <tr>
+                        <td><span class="tvd-dep-id">#${escapeHtml(String(id))}</span></td>
+                        <td>${escapeHtml(metodeDeposit(m))}</td>
+                        <td class="tvd-nominal">${rupiahDeposit(m.amount ?? m.nominal)}</td>
+                        <td><span class="tvd-status tvd-status-${status}"><i aria-hidden="true"></i>${labelStatus}</span></td>
+                        <td>${escapeHtml(waktu)}</td>
+                        <td><button type="button" class="tvd-btn-teks" aria-label="Lihat mutasi saldo" data-ke-mutasi="1">Lihat</button></td>
+                    </tr>
+                `;
+            }).join("");
+
+            tbody.querySelectorAll("[data-ke-mutasi]").forEach((tombol) => {
+                tombol.addEventListener("click", () => {
+                    const tautan = document.querySelector('.tv-nav-link[data-view="view-mutations"]');
+                    if (tautan) tautan.click();
+                });
+            });
+        }
+
+        async function muatRiwayatDeposit() {
+            try {
+                const res = await fetch(`${API_BASE}/wallet/mutations`, { headers: portalJsonHeaders() });
+                const data = await res.json().catch(() => ({}));
+                const daftar = data.mutations || data.items || data.data || [];
+                depositRiwayat = daftar.filter((m) => {
+                    const tipe = String(m.type || m.tipe || "").toLowerCase();
+                    return tipe.includes("deposit") || Number(m.amount) > 0;
+                });
+            } catch (_) {
+                depositRiwayat = [];
+            }
+            perbaruiRingkasanDeposit();
+            gambarRiwayatDeposit();
+        }
+
+        function pasangKendaliDeposit() {
+            document.querySelectorAll("#depTabs [data-dep-status]").forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    depositStatusFilter = tab.dataset.depStatus;
+                    document.querySelectorAll("#depTabs .tvd-tab").forEach((t) => {
+                        const aktif = t === tab;
+                        t.classList.toggle("is-active", aktif);
+                        t.setAttribute("aria-selected", aktif ? "true" : "false");
+                    });
+                    gambarRiwayatDeposit();
+                });
+            });
+            const rentang = document.getElementById("depRentang");
+            if (rentang) rentang.addEventListener("change", () => { depositRentang = rentang.value; gambarRiwayatDeposit(); });
+            const reset = document.getElementById("depReset");
+            if (reset) reset.addEventListener("click", () => {
+                depositStatusFilter = "semua";
+                depositRentang = "semua";
+                if (rentang) rentang.value = "semua";
+                document.querySelectorAll("#depTabs .tvd-tab").forEach((t) => {
+                    const aktif = t.dataset.depStatus === "semua";
+                    t.classList.toggle("is-active", aktif);
+                    t.setAttribute("aria-selected", aktif ? "true" : "false");
+                });
+                gambarRiwayatDeposit();
+            });
+            const cari = document.getElementById("depCari");
+            if (cari) cari.addEventListener("click", () => { muatRiwayatDeposit(); showToast("Riwayat deposit diperbarui"); });
+            const baru = document.getElementById("btnDepositBaru");
+            if (baru) baru.addEventListener("click", () => {
+                const kartu = document.getElementById("depositFormCard");
+                if (kartu) kartu.scrollIntoView({ behavior: "smooth", block: "start" });
+                const isian = document.getElementById("inputDepositAmount");
+                if (isian) setTimeout(() => isian.focus(), 300);
+            });
         }
 
         function portalCategoryKey(value) {
