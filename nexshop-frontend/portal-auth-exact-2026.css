@@ -75,9 +75,9 @@
 }
 
 .rs-portal-page #sectionAuth .ax-brand-text small {
-    color: #9AA4C4 !important;
-    font-size: 11px !important;
-    letter-spacing: 1.4px !important;
+    color: #B9C7E0 !important;
+    font-size: 11.5px !important;
+    letter-spacing: 1.2px !important;
     text-transform: uppercase !important;
 }
 
@@ -111,36 +111,38 @@
 }
 
 .rs-portal-page #sectionAuth .ax-sub {
-    margin: 12px 0 0 !important;
-    color: #9CA3AF !important;
+    margin: 14px 0 0 !important;
+    color: #C2CBD9 !important;
     font-size: 16px !important;
     line-height: 1.55 !important;
     max-width: 500px !important;
 }
 
+/* Garis pemisah dihapus: tidak memisahkan konten apa pun, hanya membuat
+   blok bawah terasa mepet. Jarak vertikal diambil alih oleh .ax-stats. */
 .rs-portal-page #sectionAuth .ax-divider {
-    height: 1px !important;
-    margin: 24px 0 20px !important;
-    background: rgba(255, 255, 255, .14) !important;
+    display: none !important;
 }
 
 .rs-portal-page #sectionAuth .ax-stats {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 16px !important;
-    margin: 0 !important;
+    gap: 20px !important;
+    margin: 36px 0 0 !important;
 }
 
 .rs-portal-page #sectionAuth .ax-stats dt {
     color: #F2A93B !important;
-    font-size: 20px !important;
+    font-size: 21px !important;
     font-weight: 800 !important;
+    line-height: 1.2 !important;
 }
 
 .rs-portal-page #sectionAuth .ax-stats dd {
-    margin: 2px 0 0 !important;
-    color: #CBD5E1 !important;
-    font-size: 13px !important;
+    margin: 5px 0 0 !important;
+    color: #D7E2F1 !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
 }
 
 /* Sisa elemen lama di panel kiri tidak dipakai lagi. */
@@ -393,9 +395,12 @@ html body.rs-portal-page #sectionAuth .ax-stats {
 }
 
 html body.rs-portal-page #sectionAuth .ax-headline,
-html body.rs-portal-page #sectionAuth .ax-sub,
-html body.rs-portal-page #sectionAuth .ax-divider {
+html body.rs-portal-page #sectionAuth .ax-sub {
     display: block !important;
+}
+
+html body.rs-portal-page #sectionAuth .ax-divider {
+    display: none !important;
 }
 
 html body.rs-portal-page #sectionAuth .tv-auth-trust-list,
@@ -461,8 +466,8 @@ html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-headli
 
 html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-sub,
 html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-panel p {
-    color: #9CA3AF !important;
-    -webkit-text-fill-color: #9CA3AF !important;
+    color: #C2CBD9 !important;
+    -webkit-text-fill-color: #C2CBD9 !important;
 }
 
 html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-stats dt {
@@ -471,8 +476,10 @@ html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-stats 
 }
 
 html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-stats dd {
-    color: #CBD5E1 !important;
-    -webkit-text-fill-color: #CBD5E1 !important;
+    color: #D7E2F1 !important;
+    -webkit-text-fill-color: #D7E2F1 !important;
+    font-size: 13.5px !important;
+    margin-top: 5px !important;
 }
 
 /* Kolom form 400px dan tab di dalamnya. */

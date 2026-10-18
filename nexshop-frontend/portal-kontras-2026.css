@@ -490,3 +490,47 @@ html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard
     width: 17px !important;
     height: 17px !important;
 }
+
+
+/* ── Panel kiri login: ilustrasi menyesuaikan tinggi, konten tidak terpotong ── */
+html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .tv-auth-intro {
+    padding-bottom: 46px !important;
+    overflow: hidden !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .tv-auth-intro .ax-panel {
+    min-height: 0 !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .ax-hero {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 20px 0 24px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .ax-hero svg {
+    width: min(100%, 360px) !important;
+    height: auto !important;
+    max-height: 100% !important;
+}
+
+/* Layar pendek: ilustrasi mengecil supaya headline + statistik tetap utuh. */
+@media (min-width: 901px) and (max-height: 900px) {
+    html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .ax-hero svg {
+        width: min(100%, 300px) !important;
+    }
+}
+
+@media (min-width: 901px) and (max-height: 780px) {
+    html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .ax-hero {
+        padding: 8px 0 12px !important;
+    }
+
+    html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .ax-hero svg {
+        width: min(100%, 240px) !important;
+    }
+
+    html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .ax-headline {
+        font-size: 26px !important;
+    }
+}
