@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Kontras teks portal — hasil audit otomatis (tmp/audit-kontras-portal.js).
+   Semua pasangan di bawah target WCAG AA: >= 4.5:1 untuk teks kecil,
+   >= 3:1 untuk teks besar. Dimuat paling akhir supaya menang.
+   ========================================================================== */
+
+/* Sidebar: merek, sub-merek, label grup, versi. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-brand-name,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-sidebar-brand strong,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-brand-name * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-brand-sub,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .pr-navlabel,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .pr-sidebar-version {
+    color: #B9C7DC !important;
+    -webkit-text-fill-color: #B9C7DC !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-nav-link {
+    color: #C7D0E0 !important;
+    -webkit-text-fill-color: #C7D0E0 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-nav-link.active {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Avatar: latar emas, inisial gelap. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-user-avatar {
+    background: linear-gradient(160deg, #F2C14E, #C9A961) !important;
+    color: #0B1739 !important;
+    -webkit-text-fill-color: #0B1739 !important;
+    border-color: transparent !important;
+}
+
+/* Tombol aksi: teks gelap di latar putih; putih bila latarnya biru. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action * {
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action svg,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action svg * {
+    stroke: currentColor !important;
+    fill: none !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit *,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.active,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.active *,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action[aria-pressed="true"],
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action[aria-pressed="true"] * {
+    background-color: #2E7FCB !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: #2E7FCB !important;
+}
+
+/* Tautan & aksen emas yang tadinya terlalu terang di latar putih. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard a,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-level-link,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-portal-password-link,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-page-crumb b {
+    color: #1F6FB8 !important;
+    -webkit-text-fill-color: #1F6FB8 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-level-badge b,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-level-row b {
+    color: #7A5F12 !important;
+    -webkit-text-fill-color: #7A5F12 !important;
+}
+
+/* Chip keamanan. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-sec-chip {
+    background: #FFF3DC !important;
+    color: #7A4A00 !important;
+    -webkit-text-fill-color: #7A4A00 !important;
+}
+
+/* Teks abu di kanvas terang. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-stat small,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-date,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-page-head p,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-chart-head p,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-member > span,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-stat-top span,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tvd-level-note {
+    color: #4B5563 !important;
+    -webkit-text-fill-color: #4B5563 !important;
+}
+
+/* Tombol utama halaman akses. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard #sectionAuth .tv-auth-primary,
+html body.rs-portal-page.rs-portal-page #sectionDashboard #sectionAuth .tv-auth-primary * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard #sectionAuth .tv-auth-primary svg,
+html body.rs-portal-page.rs-portal-page #sectionDashboard #sectionAuth .tv-auth-primary svg * {
+    stroke: #FFFFFF !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard #sectionAuth .tv-auth-primary {
+    background: #0B5478 !important;
+    border-color: #0B5478 !important;
+}
+
+
+/* Merek sidebar (span tanpa kelas di dalam .tv-brand-title). */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-sidebar-brand .tv-brand-title span,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-sidebar-brand .tv-brand-title span * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-sidebar-brand .tv-brand-tag {
+    background: rgba(255, 255, 255, .12) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+
+/* Label grup navigasi. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .pr-navlabel {
+    color: #B9C7DC !important;
+    -webkit-text-fill-color: #B9C7DC !important;
+}
+
+/* Tombol masuk halaman akses. */
+html body.rs-portal-page.rs-portal-page #sectionAuth #btnLoginSubmit,
+html body.rs-portal-page.rs-portal-page #sectionAuth #btnLoginSubmit * {
+    background: #0B5478 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Tombol aksi berlatar biru (varian deposit / aktif / ada di split unduhan). */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-dl-split .tv-btn-deposit-action,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-dl-split .tv-btn-deposit-action *,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit-method-option,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit-method-option *,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.active,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.active * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Judul seksi di kanvas terang. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-section-title,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-section-title span,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-portal-tier-description,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-tier-requirement span {
+    color: #4B5563 !important;
+    -webkit-text-fill-color: #4B5563 !important;
+}
+
+
+/* Tombol simpan pengaturan keamanan: biru, teks putih. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard #btnSaveSettings,
+html body.rs-portal-page.rs-portal-page #sectionDashboard #btnSaveSettings * {
+    background: #2E7FCB !important;
+    background-color: #2E7FCB !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: #2E7FCB !important;
+}
+
+/* Tombol aksi dasar: latar putih, teks gelap (kecuali varian biru). */
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
+    border: 1px solid #D7DFE9 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit *,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit-method-option,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit-method-option *,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.active,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.active *,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action[aria-pressed="true"],
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action[aria-pressed="true"] * {
+    background-color: #2E7FCB !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: #2E7FCB !important;
+}
+
+
+/* Tombol simpan (pengaturan keamanan & profil) + metode deposit: biru tua. */
+html body.rs-portal-page.rs-portal-page #sectionDashboard [data-csp-style="s6e07a330028fb1"],
+html body.rs-portal-page.rs-portal-page #sectionDashboard [data-csp-style="s6e07a330028fb1"] *,
+html body.rs-portal-page.rs-portal-page #sectionDashboard #btnSaveSettings,
+html body.rs-portal-page.rs-portal-page #sectionDashboard #btnSaveSettings * {
+    background: #1F6FB8 !important;
+    background-color: #1F6FB8 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: #1F6FB8 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit *,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit-method-option,
+html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action.tv-deposit-method-option * {
+    background-color: #1F6FB8 !important;
+    border-color: #1F6FB8 !important;
+}
