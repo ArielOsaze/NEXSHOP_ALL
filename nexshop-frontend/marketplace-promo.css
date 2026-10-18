@@ -304,3 +304,12 @@
 @media print {
     .mktp-list { display: none; }
 }
+
+
+/* Ukuran minimum badge & teks promo (audit tata letak). */
+html body .mktp-badge,
+html body .mktp-badge *,
+html body .mktp-terms,
+html body .mktp-terms * {
+    font-size: 11.5px !important;
+}

@@ -1383,3 +1383,18 @@
         transition: none;
     }
 }
+
+/* Ukuran minimum meta pilihan di marketplace. */
+html body .marketplace-page .mkt-choice__meta,
+html body.marketplace-page .mkt-choice__meta,
+html body .marketplace-page .mkt-choice__meta *,
+html body.marketplace-page .mkt-choice__meta * {
+    font-size: 12px !important;
+}
+
+
+/* Ukuran minimum label aksi perbankan. */
+html body .mkt-banking-action span,
+html body .mkt-banking-action span * {
+    font-size: 11.5px !important;
+}
