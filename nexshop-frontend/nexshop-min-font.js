@@ -13,7 +13,7 @@
     "use strict";
 
     var MIN = 11.5;
-    var JEDA = 250;
+    var JEDA = 120;
     var timer = null;
 
     function periksaAkar(akar, sudah) {
@@ -28,8 +28,9 @@
 
             var c = getComputedStyle(el);
             if (c.display === "none" || c.visibility === "hidden") continue;
-            var r = el.getBoundingClientRect();
-            if (r.width < 4 || r.height < 4) continue;
+            // Elemen dengan content-visibility:auto baru punya kotak saat
+            // mendekati layar; cukup lewati yang benar-benar tanpa kotak.
+            if (!el.getClientRects().length) continue;
 
             var ukuran = parseFloat(c.fontSize) || 0;
             if (ukuran && ukuran < MIN) {
@@ -56,9 +57,16 @@
     function mulai() {
         periksa();
         [400, 1200, 2500, 4000, 6000, 9000].forEach(function (ms) { setTimeout(periksa, ms); });
+
+        // Widget yang muncul belakangan (chat, promo, banner) ikut dijaga.
+        var ulang = setInterval(periksa, 3000);
+        setTimeout(function () { clearInterval(ulang); }, 30000);
         if (window.MutationObserver) {
             new MutationObserver(jadwalkan).observe(document.body, { childList: true, subtree: true });
         }
+
+        // Konten yang muncul saat digulir (kartu di bawah layar).
+        window.addEventListener("scroll", jadwalkan, { passive: true });
     }
 
     if (document.readyState === "loading") {

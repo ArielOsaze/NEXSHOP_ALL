@@ -11006,3 +11006,17 @@ html body .nx-footer__legal-ids span,
 html body .nx-footer__legal-ids span * {
     font-size: 11.5px !important;
 }
+
+
+/* Kartu marketplace memakai utility Tailwind kecil dari JS; dinaikkan. */
+html body [class*='text-[clamp(0.55'],
+html body [class*='text-[0.55rem]'],
+html body [class*='text-[9px]'],
+html body [class*='text-[10px]'] {
+    font-size: 11.5px !important;
+}
+
+/* Gelembung sapaan chatbot. */
+html body .nexbot-speech-bubble {
+    font-size: 11.5px !important;
+}
