@@ -155,7 +155,9 @@ html body.rs-portal-page.rs-portal-page #view-products .tvp-list {
     flex-direction: column !important;
     padding: 12px !important;
     gap: 10px !important;
-    max-height: 720px !important;
+    /* Halaman ini menggulir sebagai satu halaman: panel kiri tidak punya
+       area gulir sendiri supaya daftar game tidak "tertahan" saat digulir. */
+    max-height: none !important;
 }
 
 html body.rs-portal-page.rs-portal-page #view-products .tvp-list-search {
@@ -193,8 +195,9 @@ html body.rs-portal-page.rs-portal-page #view-products .tvp-list-scroll {
     display: flex !important;
     flex-direction: column !important;
     gap: 2px !important;
-    overflow-y: auto !important;
-    padding-right: 4px !important;
+    overflow: visible !important;
+    max-height: none !important;
+    padding-right: 0 !important;
 }
 
 /* Baris daftar game: ikon + nama + jumlah */
@@ -579,7 +582,7 @@ html body.rs-portal-page.rs-portal-page #view-products .tvp-btn-beli:hover svg {
     }
 
     html body.rs-portal-page.rs-portal-page #view-products .tvp-list {
-        max-height: 320px !important;
+        max-height: none !important;
     }
 
     html body.rs-portal-page.rs-portal-page #view-products .tvp-title {
