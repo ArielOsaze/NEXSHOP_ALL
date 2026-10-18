@@ -1025,3 +1025,76 @@ html:has(#sectionDashboard) #sectionDashboard .tv-badge-tier {
 .rs-portal-page .pr-sidebar-version {
     color: #A8BBD2 !important;
 }
+
+/* ── Desktop: metrik mengikuti TokoVoucher (Inter, sidebar 230, bilah 60) ── */
+.rs-portal-page,
+.rs-portal-page button,
+.rs-portal-page input,
+.rs-portal-page select,
+.rs-portal-page textarea {
+    font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard.tv-console-layout,
+.rs-portal-page .tv-console-layout {
+    grid-template-columns: 230px minmax(0, 1fr) !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-sidebar {
+    width: 230px !important;
+    min-width: 230px !important;
+    max-width: 230px !important;
+}
+
+.rs-portal-page .tv-portal-topbar {
+    height: 60px !important;
+    padding: 0 24px !important;
+}
+
+.rs-portal-page .tv-brand-name {
+    font-size: 17px !important;
+    letter-spacing: 0 !important;
+}
+
+.rs-portal-page .tvd-hello-main h1 {
+    font-size: 24px !important;
+}
+
+.rs-portal-page .tv-widget-balance-amount,
+.rs-portal-page .tv-stat-count,
+.rs-portal-page .tv-stat-nominal-pill {
+    font-variant-numeric: tabular-nums !important;
+}
+
+.rs-portal-page .tv-section-card,
+.rs-portal-page .tv-table-card,
+.rs-portal-page .tvd-stats .tv-stat-metric-col,
+.rs-portal-page .tvd-rail > * {
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04) !important;
+}
+
+@media (max-width: 900px) {
+    .rs-portal-page .tv-portal-topbar {
+        height: 56px !important;
+    }
+}
+
+/* Baris grafik+rel harus selebar baris di atasnya. */
+html:has(#sectionDashboard) #sectionDashboard .tv-main-grid-row {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    padding: 0 24px 24px !important;
+}
+
+@media (max-width: 900px) {
+    html:has(#sectionDashboard) #sectionDashboard .tv-main-grid-row {
+        padding: 0 14px 20px !important;
+    }
+}
+
+/* Blok merek setinggi bilah atas agar garis atas rata. */
+.rs-portal-page .tv-sidebar-brand {
+    min-height: 60px !important;
+    padding: 12px 18px !important;
+}
