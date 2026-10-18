@@ -565,6 +565,15 @@
             return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
         }
 
+        // Ikon di tombol biru harus putih (aturan lama mewarnainya cokelat).
+        ["#btnLoginSubmit svg", "#btnLoginSubmit svg *", "#btnSubmitDeposit svg", "#btnSubmitDeposit svg *",
+         ".tv-auth-primary svg", ".tv-auth-primary svg *"].forEach(function (sel) {
+            document.querySelectorAll(sel).forEach(function (el) {
+                el.style.setProperty("stroke", "#FFFFFF", "important");
+                el.style.setProperty("fill", "none", "important");
+            });
+        });
+
         var kandidat = ["#FFFFFF", "#0F172A", "#5B7180", "#B9C7DC"];
         SELEKTOR.forEach(function (sel) {
             document.querySelectorAll(sel).forEach(function (el) {

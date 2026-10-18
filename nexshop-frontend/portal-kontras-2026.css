@@ -217,3 +217,179 @@ html body.rs-portal-page.rs-portal-page #sectionDashboard .tv-btn-deposit-action
     background-color: #1F6FB8 !important;
     border-color: #1F6FB8 !important;
 }
+
+/* ── Kerapian tata letak (dari tangkapan layar pengguna) ─────────────── */
+
+/* Sidebar & kolom grid harus sama lebar di semua ukuran desktop —
+   sebelumnya 230px vs 250px sehingga isi sidebar terpotong di kiri. */
+@media (min-width: 1024px) {
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard.tv-console-layout,
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-console-layout {
+        grid-template-columns: 250px minmax(0, 1fr) !important;
+    }
+
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar,
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar * {
+        box-sizing: border-box !important;
+    }
+
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar {
+        width: 250px !important;
+        min-width: 250px !important;
+        max-width: 250px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .pr-navlabel,
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .pr-navlabel * {
+        padding-left: 36px !important;
+        padding-right: 24px !important;
+        margin-left: 0 !important;
+    }
+}
+
+/* Bilah atas: pencarian dan tombol tidak boleh saling menimpa. */
+.rs-portal-page .tv-portal-topbar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 0 24px !important;
+}
+
+.rs-portal-page .tvd-search {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 480px !important;
+}
+
+.rs-portal-page .tvd-btn-deposit {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+}
+
+/* Chip pintasan "Ctrl K" dihapus — tidak ada fungsinya di layar ini. */
+.rs-portal-page .tvd-search kbd,
+.rs-portal-page .pr-menu-search kbd {
+    display: none !important;
+}
+
+/* Irama jarak kartu disamakan. */
+.rs-portal-page #view-dashboard .tvd-head {
+    margin-bottom: 24px !important;
+}
+
+.rs-portal-page #view-dashboard .tvd-top {
+    margin-bottom: 16px !important;
+}
+
+.rs-portal-page #view-dashboard .tvd-mid {
+    gap: 16px !important;
+}
+
+.rs-portal-page #view-dashboard .tvd-chart-head {
+    margin-bottom: 12px !important;
+}
+
+.rs-portal-page #view-dashboard .tvd-rail {
+    gap: 16px !important;
+}
+
+/* 901–1024px: sidebar jadi laci (off-canvas), konten satu kolom penuh.
+   Sebelumnya grid tetap 250px + 1fr sehingga konten terjepit 230px. */
+@media (max-width: 1023px) {
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard.tv-console-layout,
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-console-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-console-main,
+    html body.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-portal-topbar {
+        width: 100% !important;
+        max-width: none !important;
+    }
+}
+
+/* ── Halaman akses: jarak & perataan ─────────────────────────────────── */
+html body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-card form > div + div,
+html body.rs-portal-page.rs-portal-page #sectionAuth #authPaneLogin form > div + div {
+    margin-top: 14px !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth .form-label {
+    margin-bottom: 8px !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-bantuan,
+html body.rs-portal-page.rs-portal-page #sectionAuth small.ax-bantuan {
+    margin-bottom: 4px !important;
+}
+
+/* Panel kiri: semua teks rata kiri. */
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-headline,
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-sub,
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-stats,
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-stats dt,
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-stats dd {
+    text-align: left !important;
+}
+
+/* Ikon ikut tinggi baris teks, tidak jadi kotak. */
+html body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-primary svg,
+html body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-tab svg {
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px !important;
+    overflow: visible !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+}
+
+/* Form di tengah vertikal agar tidak menyisakan ruang kosong besar. */
+html body.rs-portal-page.rs-portal-page #sectionAuth .tv-guest-auth-wrap.tv-auth-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-height: 100svh !important;
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-tabs {
+    display: flex !important;
+    gap: 18px !important;
+    margin-bottom: 22px !important;
+}
+
+/* Halaman akses: jarak label/helper (pakai id agar pasti menang). */
+html body.rs-portal-page.rs-portal-page #sectionAuth #authPaneLogin .ax-bantuan,
+html body.rs-portal-page.rs-portal-page #sectionAuth #authPaneLogin #loginEmailBantuan {
+    margin: 6px 0 18px !important;
+    color: #4B5563 !important;
+    -webkit-text-fill-color: #4B5563 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth #authPaneLogin .form-label,
+html body.rs-portal-page.rs-portal-page #sectionAuth #authPaneLogin label {
+    margin-top: 4px !important;
+    margin-bottom: 8px !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth #authPaneLogin form > div,
+html body.rs-portal-page.rs-portal-page #sectionAuth #authPaneLogin form > * + * {
+    margin-top: 12px !important;
+}
+
+/* Ikon tombol masuk: garis putih, ukuran pas. */
+html body.rs-portal-page.rs-portal-page #sectionAuth #btnLoginSubmit svg,
+html body.rs-portal-page.rs-portal-page #sectionAuth #btnLoginSubmit svg * {
+    fill: none !important;
+    stroke: #FFFFFF !important;
+    stroke-width: 1.7 !important;
+    width: 17px !important;
+    height: 17px !important;
+}
