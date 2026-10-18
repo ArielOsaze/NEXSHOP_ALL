@@ -89,7 +89,7 @@
     <link rel="stylesheet" href="/portal-exact-2026.css?v=20261018-tv33">
     <link rel="stylesheet" href="/portal-auth-exact-2026.css?v=20261018-tv33">
     <link rel="stylesheet" href="/portal-list-2026.css?v=20261018-tv33">
-    <link rel="stylesheet" href="/portal-produk-2026.css?v=20261018-tv55">
+    <link rel="stylesheet" href="//portal-produk-2026.css?v=20261018-tv56">
     <link rel="stylesheet" href="/portal-kontras-2026.css?v=20261018-tv47">
 
 <script src="/csp-display.js?v=20261018-editor"></script>
@@ -2082,8 +2082,18 @@
                 document.getElementById("tvSidebar")?.classList.remove("open");
             }
 
-            if (viewId === "view-products" && !allProducts.length) {
-                loadPortalProducts();
+            if (viewId === "view-products") {
+                if (!allProducts.length) {
+                    tampilkanRangkaProduk();
+                    loadPortalProducts();
+                } else {
+                    // Katalog sudah ada di memori (hasil pramuat saat halaman
+                    // senggang): gambar ulang seketika, tanpa menunggu jaringan.
+                    buildCategoryTabs();
+                    buildOperatorGrid();
+                    buildSubvariantsTabs();
+                    filterAndRenderProducts();
+                }
             } else if (viewId === "view-transactions" && !allOrders.length) {
                 loadPortalOrders();
             } else if (viewId === "view-mutations") {
@@ -2093,6 +2103,21 @@
             } else if (viewId === "view-dashboard") {
                 renderDynamicChart(lastDailyChartData);
             }
+        }
+
+
+        // Pramuat katalog saat halaman senggang: tab Produk jadi tampil
+        // seketika karena datanya sudah di memori sebelum diklik.
+        function panaskanKatalogProduk() {
+            if (window.__katalogProdukDipanaskan) return;
+            if (!document.getElementById("view-products")) return;
+            window.__katalogProdukDipanaskan = true;
+            Promise.resolve().then(function () { loadPortalProducts(); }).catch(function () {});
+        }
+        if ("requestIdleCallback" in window) {
+            requestIdleCallback(panaskanKatalogProduk, { timeout: 2500 });
+        } else {
+            setTimeout(panaskanKatalogProduk, 1500);
         }
 
         function copyValue(elementId, label) {
@@ -2146,7 +2171,11 @@
                         hasMore = Boolean(data.has_more);
                     };
 
-                    const renderCatalog = (complete = false) => {
+                    let renderTerakhir = 0;
+                    let renderTertunda = null;
+                    const gambarKatalog = (complete) => {
+                        renderTerakhir = Date.now();
+                        renderTertunda = null;
                         allProducts = Array.from(collected.values());
                         buildCategoryTabs();
                         buildOperatorGrid();
@@ -2160,6 +2189,18 @@
                         } else {
                             progressEl.textContent = `Menampilkan ${allProducts.length.toLocaleString("id-ID")} produk, katalog lainnya sedang dimuat`;
                         }
+                    };
+
+                    // Setiap halaman tiba, jangan menggambar ulang beruntun:
+                    // tunda sedikit supaya antarmuka tetap responsif.
+                    const renderCatalog = (complete = false) => {
+                        if (complete) {
+                            if (renderTertunda) { clearTimeout(renderTertunda); renderTertunda = null; }
+                            return gambarKatalog(true);
+                        }
+                        const sisa = 150 - (Date.now() - renderTerakhir);
+                        if (sisa <= 0) return gambarKatalog(false);
+                        if (!renderTertunda) renderTertunda = setTimeout(() => gambarKatalog(false), sisa);
                     };
 
                     const cacheTier = String(activeTierInfo?.code || activeTierInfo?.name || "default").trim().toLowerCase() || "default";
@@ -2220,6 +2261,28 @@
                 return await portalProductsLoadPromise;
             } finally {
                 portalProductsLoadPromise = null;
+            }
+        }
+
+
+        // Rangka halaman Produk: tampil seketika saat tab dibuka, digantikan
+        // data begitu halaman katalog pertama tiba.
+        function tampilkanRangkaProduk() {
+            const kiri = document.getElementById("tvOperatorGridBox");
+            if (kiri) {
+                kiri.innerHTML = Array.from({ length: 9 }, (_, i) =>
+                    `<div class="tvp-rangka"><span class="tvp-rangka-ikon"></span><span class="tvp-rangka-teks" style="width:${58 + (i % 4) * 12}%"></span></div>`
+                ).join("");
+            }
+            const tabel = document.getElementById("tvProductsTableBody");
+            if (tabel) {
+                tabel.innerHTML = Array.from({ length: 6 }, () =>
+                    `<tr class="tvp-rangka-baris"><td colspan="6"><span class="tvp-rangka-teks" style="width:100%"></span></td></tr>`
+                ).join("");
+            }
+            const kisi = document.getElementById("tvProductsGridView");
+            if (kisi && !kisi.querySelector(".tv-product-card-item")) {
+                kisi.innerHTML = `<div class="pr-teks-kosong">Menyiapkan katalog…</div>`;
             }
         }
 
@@ -2290,7 +2353,7 @@
                 const isActive = activeOperator === op.name ? 'active' : '';
                 html += `
                     <button type="button" class="tv-operator-pill ${isActive}" data-operator-index="${index + 1}">
-                                <img src="${escapeHtml(op.logo)}" class="tv-operator-thumb" alt="${escapeHtml(op.name)}" data-operator-image>
+                                <img src="${escapeHtml(op.logo)}" class="tv-operator-thumb" alt="${escapeHtml(op.name)}" loading="lazy" decoding="async" data-operator-image>
                         <span class="pr-potong-teks">${escapeHtml(op.name)}</span>
                         <span class="pr-teks-kecil">(${op.count})</span>
                     </button>
@@ -2547,7 +2610,7 @@
                 return `
                     <div class="tv-product-card-item">
                         <div class="tv-prod-photo-wrap">
-                            <img src="${escapeHtml(photo)}" class="tv-product-photo" alt="${productName}" data-product-image>
+                            <img src="${escapeHtml(photo)}" class="tv-product-photo" alt="${productName}" loading="lazy" decoding="async" data-product-image>
                             <div class="pr-isi-lentur">
                                 <div class="tv-product-meta-row">
                                     <code>${productCode}</code>

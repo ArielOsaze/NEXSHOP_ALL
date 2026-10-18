@@ -859,3 +859,41 @@ html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products #btnD
     stroke: #475569 !important;
     fill: none !important;
 }
+
+/* Rangka pemuatan halaman Produk (berkedip halus). */
+html body.rs-portal-page.rs-portal-page #view-products .tvp-rangka {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 46px !important;
+    padding: 7px 10px !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tvp-rangka-ikon {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 8px !important;
+    background: #E9EDF3 !important;
+    flex: 0 0 auto !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tvp-rangka-teks {
+    display: inline-block !important;
+    height: 12px !important;
+    border-radius: 6px !important;
+    background: #E9EDF3 !important;
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tvp-rangka-baris td {
+    padding: 14px !important;
+}
+
+@keyframes tvp-denyut {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .55; }
+}
+
+html body.rs-portal-page.rs-portal-page #view-products .tvp-rangka-ikon,
+html body.rs-portal-page.rs-portal-page #view-products .tvp-rangka-teks {
+    animation: tvp-denyut 1.2s ease-in-out infinite !important;
+}
