@@ -2906,3 +2906,10 @@ html body .nws-side__head,
 html body .nws-side__head * {
     font-size: 11.5px !important;
 }
+
+
+/* Ukuran minimum meta daftar samping berita. */
+html body .nws-side-item__meta,
+html body .nws-side-item__meta * {
+    font-size: 11.5px !important;
+}
