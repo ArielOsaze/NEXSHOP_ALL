@@ -865,3 +865,98 @@ html:has(#sectionDashboard) #sectionDashboard .tvd-member strong,
 html:has(#sectionDashboard) #sectionDashboard .tvd-greeting {
     -webkit-text-fill-color: currentColor !important;
 }
+
+/* ── Palet dashboard disamakan dengan acuan ───────────────────────────── */
+html:has(#sectionDashboard) #sectionDashboard .tv-sidebar {
+    background: #0B1739 !important;
+}
+
+.rs-portal-page .tv-nav-link.active {
+    background: #1B2A57 !important;
+    box-shadow: inset 3px 0 0 #E9EDF7 !important;
+}
+
+.rs-portal-page .tvd-vip {
+    background: #141F45 !important;
+    border: 1px solid #223057 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-user-avatar {
+    background: linear-gradient(160deg, #F2C14E, #C9A961) !important;
+    color: #0B1739 !important;
+}
+
+.rs-portal-page .tvd-balance {
+    background: #13235A !important;
+}
+
+.rs-portal-page .tvd-balance-amount {
+    font-size: 40px !important;
+}
+
+.rs-portal-page .tvd-btn-gold {
+    background: #C9A961 !important;
+    border-color: #C9A961 !important;
+    color: #1A1A1A !important;
+    height: 44px !important;
+}
+
+.rs-portal-page .tvd-btn-ghost {
+    height: 44px !important;
+    border-color: rgba(255, 255, 255, .45) !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tvd-btn-deposit {
+    background: #0E1B3D !important;
+    color: #FFFFFF !important;
+}
+
+.rs-portal-page .tvd-level-bar i {
+    background: linear-gradient(90deg, #E9B949, #C9A961) !important;
+}
+
+.rs-portal-page .tvd-stat strong {
+    font-size: 22px !important;
+}
+
+.rs-portal-page .tvd-greeting {
+    font-size: 30px !important;
+}
+
+/* Tombol bantuan jadi FAB bulat dengan titik hijau. */
+.rs-portal-page .tv-help-fab,
+.rs-portal-page #btnHelp,
+.rs-portal-page .pr-help-button {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    z-index: 60 !important;
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: #13235A !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 10px 24px rgba(11, 23, 57, .28) !important;
+}
+
+.rs-portal-page .tv-help-fab::after,
+.rs-portal-page #btnHelp::after,
+.rs-portal-page .pr-help-button::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 6px !important;
+    right: 6px !important;
+    width: 11px !important;
+    height: 11px !important;
+    border-radius: 50% !important;
+    background: #22C55E !important;
+    border: 2px solid #FFFFFF !important;
+}
+
+.rs-portal-page .tv-help-fab span,
+.rs-portal-page #btnHelp span,
+.rs-portal-page .pr-help-button span {
+    display: none !important;
+}

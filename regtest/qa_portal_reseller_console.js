@@ -91,7 +91,7 @@ const OUT = path.join(__dirname, "portal-2026");
                 assert.equal(shell.stats, 4, "harus ada 4 kartu statistik");
                 assert.equal(shell.statsCols.split(" ").length, 2, `statistik 2 kolom, dapat ${shell.statsCols}`);
                 assert(shell.search, "pencarian global harus ada");
-                assert.equal(shell.deposit, "rgb(14, 106, 155)", `tombol deposit biru, dapat ${shell.deposit}`);
+                assert.equal(shell.deposit, "rgb(14, 27, 61)", `tombol deposit navy, dapat ${shell.deposit}`);
                 assert.equal(shell.balance, "rgb(255, 255, 255)", `saldo harus putih di kartu gelap, dapat ${shell.balance}`);
             }
             assert(state.name && !state.name.includes("Memuat"), "nama mitra harus terisi dari overview");
