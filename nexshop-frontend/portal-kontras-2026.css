@@ -494,8 +494,17 @@ html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard
 
 /* ── Panel kiri login: ilustrasi menyesuaikan tinggi, konten tidak terpotong ── */
 html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .tv-auth-intro {
-    padding-bottom: 46px !important;
+    padding: 44px 48px 46px !important;
     overflow: hidden !important;
+}
+
+/* Merek di atas panel kiri tidak menempel ke tepi. */
+html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .tv-auth-intro .ax-brand {
+    margin-top: 6px !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .tv-auth-intro .ax-brand-text {
+    row-gap: 4px !important;
 }
 
 html body.rs-portal-page.rs-portal-page:has(#sectionAuth) #sectionAuth .tv-auth-intro .ax-panel {
