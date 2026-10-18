@@ -1,7 +1,0 @@
-const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
-const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
-(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
-await p.evaluateOnNewDocument(()=>{sessionStorage.setItem("nexshop-reseller-token","fixture-token");sessionStorage.setItem("nexshop-reseller-user",JSON.stringify({fullname:"Ariel Osaze Koinda Budi",email:"mitra@nexshop.test",member_code:"NSX-MTRA-0042"}));});
-await p.setViewport({width:1440,height:1000});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});await new Promise(r=>setTimeout(r,1200));
-console.log(JSON.stringify(await p.evaluate(()=>{const hits=[...document.querySelectorAll("*")].filter(e=>e.children.length===0&&/Pengumuman dari admin/i.test(e.textContent||""));return hits.map(e=>{const r=e.getBoundingClientRect();const c=getComputedStyle(e);let chain=[],n=e;for(let i=0;i<5&&n;i++,n=n.parentElement)chain.push(n.tagName+"."+String(n.className).slice(0,40));return{text:e.textContent.trim().slice(0,80),rect:[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)],pos:c.position,ws:c.whiteSpace,chain};});}),null,2));
-await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

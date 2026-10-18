@@ -1,7 +1,0 @@
-const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
-const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
-(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
-await p.evaluateOnNewDocument(()=>{sessionStorage.setItem("nexshop-reseller-token","fixture-token");sessionStorage.setItem("nexshop-reseller-user",JSON.stringify({fullname:"Ariel"}));});
-await p.setViewport({width:390,height:844});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});await new Promise(r=>setTimeout(r,900));
-console.log(JSON.stringify(await p.evaluate(()=>{const bad=[];for(const e of document.querySelectorAll("#sectionDashboard *")){const r=e.getBoundingClientRect();if(r.width>0&&r.right>innerWidth+2){bad.push({tag:e.tagName,cls:String(e.className).slice(0,40),right:Math.round(r.right),w:Math.round(r.width)});}}return{ov:document.documentElement.scrollWidth-innerWidth,bad:bad.slice(0,12),stats:getComputedStyle(document.querySelector(".tvd-stats")).gridTemplateColumns,wallet:getComputedStyle(document.querySelector(".tv-top-widgets-grid")).gridTemplateColumns};}),null,2));
-await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

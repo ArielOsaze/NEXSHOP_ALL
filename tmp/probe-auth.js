@@ -1,6 +1,0 @@
-const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
-const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
-(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
-await p.setViewport({width:1440,height:900});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});await new Promise(r=>setTimeout(r,1200));
-console.log(JSON.stringify(await p.evaluate(()=>{const i=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();const c=getComputedStyle(e);return{x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),d:c.display,o:c.order,bg:c.backgroundColor}};return{layout:i(".tv-auth-layout"),intro:i(".tv-auth-intro"),card:i(".tv-auth-card"),brand:i(".ax-brand"),hero:i(".ax-hero"),stats:i(".ax-stats"),grid:getComputedStyle(document.querySelector(".tv-auth-layout")).gridTemplateColumns,cookie:(()=>{const e=document.querySelector(".nexshop-cookie-banner");return e?getComputedStyle(e).position:null})()};}),null,2));
-await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});
