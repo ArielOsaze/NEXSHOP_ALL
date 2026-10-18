@@ -307,6 +307,15 @@
             });
         }
 
+        function warnaiSeg() {
+            document.querySelectorAll(".tvd-seg button").forEach(function (b) {
+                var aktif = b.classList.contains("active");
+                b.style.setProperty("color", aktif ? "#0F172A" : "#475569", "important");
+                b.style.setProperty("-webkit-text-fill-color", aktif ? "#0F172A" : "#475569", "important");
+            });
+        }
+        warnaiSeg();
+
         var seg = document.querySelector(".tvd-seg");
         if (seg) {
             seg.addEventListener("click", function (ev) {
@@ -316,6 +325,7 @@
                 tombol.classList.add("active");
                 var label = document.getElementById("chartDateRangeLabel");
                 if (label) label.textContent = tombol.getAttribute("data-range") + " hari terakhir";
+                warnaiSeg();
             });
         }
     }

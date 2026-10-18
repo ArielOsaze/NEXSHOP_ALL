@@ -507,3 +507,15 @@ html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-c
         padding-bottom: 120px !important;
     }
 }
+
+/* Logo asli NexShop di panel kiri. */
+html body.rs-portal-page #sectionAuth .ax-brand-mark {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, .18) !important;
+    object-fit: contain !important;
+    padding: 4px !important;
+    box-sizing: border-box !important;
+}
