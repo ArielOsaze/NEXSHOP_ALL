@@ -85,15 +85,15 @@
     <link rel="stylesheet" href="/portal-reseller-2026.css?v=20261018-editor">
     <link rel="stylesheet" href="/portal-login-2026.css?v=20261018-login">
     <link rel="stylesheet" href="/portal-dash-2026.css?v=20261018-dash">
-    <link rel="stylesheet" href="/portal-tv-2026.css?v=20261018-tv21">
-    <link rel="stylesheet" href="/portal-exact-2026.css?v=20261018-tv21">
-    <link rel="stylesheet" href="/portal-auth-exact-2026.css?v=20261018-tv21">
-    <link rel="stylesheet" href="/portal-list-2026.css?v=20261018-tv21">
+    <link rel="stylesheet" href="/portal-tv-2026.css?v=20261018-tv22">
+    <link rel="stylesheet" href="/portal-exact-2026.css?v=20261018-tv22">
+    <link rel="stylesheet" href="/portal-auth-exact-2026.css?v=20261018-tv22">
+    <link rel="stylesheet" href="/portal-list-2026.css?v=20261018-tv22">
 
 <script src="/csp-display.js?v=20261018-editor"></script>
     <script defer src="/csp-legacy-handlers.js?v=20261018-editor"></script>
 <script defer src="/portal-reseller-ui.js?v=20261018-editor"></script>
-<script defer src="/portal-dash-2026.js?v=20261018-tv21"></script>
+<script defer src="/portal-dash-2026.js?v=20261018-tv22"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -764,12 +764,12 @@
 
 <section class="tvd-hello">
                 <div class="tvd-hello-main">
-                    <h1>Selamat <span id="tvdGreet">datang</span>, <strong id="tvdName">Mitra</strong></h1>
-                    <p id="tvdDate">—</p>
+                    <h1>Selamat <span id="tvdGreetLama">datang</span>, <strong id="tvdNameLama">Mitra</strong></h1>
+                    <p id="tvdDateLama">—</p>
                 </div>
                 <div class="tvd-code">
                     <span>Member code</span>
-                    <strong id="tvdCode">—</strong>
+                    <strong id="tvdCodeLama">—</strong>
                 </div>
             </section>
 
@@ -900,7 +900,7 @@
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.6v12.8"/><path d="M5.6 12h12.8"/></svg>
                                 Deposit
                             </button>
-                            <button type="button" class="tvd-btn-ghost" data-view-target="view-mutasi">
+                            <button type="button" class="tvd-btn-ghost" data-view-target="view-mutations">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 8.4h13.2l-3.2-3.2"/><path d="M19.6 15.6H6.4l3.2 3.2"/></svg>
                                 Mutasi
                             </button>
@@ -4170,7 +4170,7 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
 
             const w = rect.width;
             const h = 260;
-            const padding = { top: 20, right: 20, bottom: 35, left: 35 };
+            const padding = { top: 20, right: 14, bottom: 35, left: 42 };
             const plotW = w - padding.left - padding.right;
             const plotH = h - padding.top - padding.bottom;
 
@@ -4228,7 +4228,7 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
                 ctx.lineTo(w - padding.right, y);
                 ctx.stroke();
 
-                ctx.fillStyle = "#8B8B93";
+                ctx.fillStyle = "#475569";
                 ctx.font = "11px 'Plus Jakarta Sans', sans-serif";
                 ctx.textAlign = "right";
                 const valLabel = Math.round(maxVal - (maxVal / 4) * i);
@@ -4254,7 +4254,7 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
             grad.addColorStop(1, "rgba(56, 189, 248, 0.0)");
 
             // Batang, mengikuti acuan (batang navy, batang hari ini emas).
-            const lebarBar = Math.max(8, Math.min(34, (plotW / points.length) * 0.72));
+            const lebarBar = Math.max(10, Math.min(42, (plotW / points.length) * 0.84));
             points.forEach((p, i) => {
                 const tinggi = Math.max(0, padding.top + plotH - p.y);
                 const x = p.x - lebarBar / 2;
@@ -4287,12 +4287,12 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
 
             if (dataKosong) {
                 ctx.save();
-                ctx.fillStyle = "#A1A1AA";
+                ctx.fillStyle = "#334155";
                 ctx.font = "700 14px 'Plus Jakarta Sans', sans-serif";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillText("Belum ada transaksi pada rentang ini", padding.left + plotW / 2, padding.top + plotH / 2 - 11);
-                ctx.fillStyle = "#8B8B93";
+                ctx.fillStyle = "#475569";
                 ctx.font = "12px 'Plus Jakarta Sans', sans-serif";
                 ctx.fillText("Grafik akan terisi setelah transaksi pertama masuk.", padding.left + plotW / 2, padding.top + plotH / 2 + 13);
                 ctx.restore();

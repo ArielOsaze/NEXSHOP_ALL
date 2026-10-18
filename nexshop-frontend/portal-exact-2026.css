@@ -1207,3 +1207,81 @@ html body.rs-portal-page #sectionAuth .ax-headline {
 html body.rs-portal-page #sectionAuth .ax-sub {
     line-height: 1.6 !important;
 }
+
+/* ── Kontras & jarak teks: buang warna samar, beri napas ──────────────── */
+.rs-portal-page .tvd-stat small,
+.rs-portal-page .tvd-balance-note,
+.rs-portal-page .tvd-level-note,
+.rs-portal-page .tvd-chart-head p,
+.rs-portal-page .tvd-date,
+.rs-portal-page .tvd-page-head p,
+.rs-portal-page .tvd-stat-top span,
+.rs-portal-page .tvd-member > span {
+    color: #4B5563 !important;
+    -webkit-text-fill-color: #4B5563 !important;
+}
+
+.rs-portal-page .tvd-balance-note {
+    color: #C7D5E6 !important;
+    -webkit-text-fill-color: #C7D5E6 !important;
+}
+
+.rs-portal-page .tvd-stat small {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+}
+
+.rs-portal-page .tvd-stat-top span {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+}
+
+.rs-portal-page .tvd-page-head {
+    padding: 28px 24px 12px !important;
+}
+
+.rs-portal-page .tvd-chart-head h2 {
+    margin-bottom: 4px !important;
+}
+
+.rs-portal-page .tvd-chart-head p {
+    font-size: 12.5px !important;
+}
+
+.rs-portal-page .tvd-rail > section {
+    padding: 22px !important;
+}
+
+.rs-portal-page .tvd-sec-head {
+    margin-bottom: 14px !important;
+}
+
+.rs-portal-page .tvd-sec-body {
+    gap: 14px !important;
+}
+
+.rs-portal-page .tvd-quick-row button {
+    font-size: 13px !important;
+}
+
+.rs-portal-page .tvd-level-link,
+.rs-portal-page .tvd-member strong {
+    font-size: 12.5px !important;
+}
+
+.rs-portal-page .tvd-balance-label {
+    color: #E6ECF7 !important;
+    -webkit-text-fill-color: #E6ECF7 !important;
+}
+
+/* Kontras akhir: label sumbu grafik, tanggal rentang, catatan kartu navy. */
+html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-balance-note {
+    color: #D7E2F1 !important;
+    -webkit-text-fill-color: #D7E2F1 !important;
+}
+
+html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-chart-head p,
+html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-level-note {
+    color: #4B5563 !important;
+    -webkit-text-fill-color: #4B5563 !important;
+}

@@ -247,8 +247,25 @@
             tujuan.textContent = bersih ? bersih(nilai) : nilai;
         }
 
+        function namaAkun() {
+            var sumber = ["topWidgetFullName", "sidebarUserName", "prTopName"];
+            var cadangan = "";
+            try {
+                var simpan = JSON.parse(sessionStorage.getItem("nexshop-reseller-user") || "{}");
+                cadangan = simpan.fullname || simpan.name || "";
+            } catch (e) { cadangan = ""; }
+            for (var i = 0; i < sumber.length; i++) {
+                var el = document.getElementById(sumber[i]);
+                var nilai = el ? (el.textContent || "").trim() : "";
+                if (nilai && !/^Memuat/i.test(nilai) && nilai !== "—" && !/^mitra$/i.test(nilai)) return nilai;
+            }
+            return cadangan;
+        }
+
         function perbarui() {
-            salin("topWidgetFullName", "tvdName", function (v) { return v.split(" ")[0]; });
+            var tujuanNama = document.getElementById("tvdName");
+            var nama = namaAkun();
+            if (tujuanNama && nama) tujuanNama.textContent = nama.split(" ")[0];
             salin("topWidgetMemberCode", "tvdCode");
             salin("topWidgetBalance", "tvdBalanceAmount");
 
@@ -283,6 +300,15 @@
 
         perbarui();
         [400, 900, 1500, 2500, 4000, 6000, 9000, 13000].forEach(function (ms) { setTimeout(perbarui, ms); });
+        ["topWidgetFullName", "sidebarUserName"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el || el.dataset.tvdPantau === "1") return;
+            el.dataset.tvdPantau = "1";
+            if (window.MutationObserver) {
+                new MutationObserver(function () { perbarui(); }).observe(el, { childList: true, characterData: true, subtree: true });
+            }
+        });
+
         if (!window.__tvdIsiStatis) {
             window.__tvdIsiStatis = setInterval(perbarui, 2000);
             setTimeout(function () { clearInterval(window.__tvdIsiStatis); }, 40000);
@@ -365,6 +391,29 @@
     }
 
     // Merek untuk tampilan ponsel: elemen baru supaya tidak terkena aturan lama.
+    function pindahView(id) {
+        var nav = document.querySelector('.tv-nav-link[data-view="' + id + '"]');
+        if (nav) { nav.click(); return true; }
+        return false;
+    }
+
+    function pasangNavigasiTombol() {
+        if (window.__tvdNavTombol) return;
+        window.__tvdNavTombol = 1;
+        document.addEventListener("click", function (ev) {
+            var bertarget = ev.target.closest("[data-view-target]");
+            if (bertarget) {
+                ev.preventDefault();
+                pindahView(bertarget.getAttribute("data-view-target"));
+                return;
+            }
+            var deposit = ev.target.closest(".tvd-btn-deposit");
+            if (deposit && !deposit.hasAttribute("data-view-target")) {
+                pindahView("view-deposit");
+            }
+        }, true);
+    }
+
     function placeholderRingkas() {
         var input = document.getElementById("tvdSearch");
         if (!input) return;
@@ -429,6 +478,7 @@
         judulTabAuth();
         merekPonsel();
         placeholderRingkas();
+        pasangNavigasiTombol();
         kepalaHalaman();
         isiSapaan();
 
@@ -443,7 +493,7 @@
             var k = teks(kodeSumber);
             var elN = document.getElementById("tvdName");
             var elK = document.getElementById("tvdCode");
-            if (elN && n && !/^Memuat/i.test(n)) elN.textContent = n;
+            if (elN && n && !/^Memuat/i.test(n)) elN.textContent = n.split(" ")[0];
             if (elK && k && k !== "...") elK.textContent = k;
         }
         salinHeader();
