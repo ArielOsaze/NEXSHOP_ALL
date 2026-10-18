@@ -739,8 +739,8 @@ html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard
 }
 
 html body.rs-portal-page.rs-portal-page:has(#sectionDashboard) #sectionDashboard .tv-sidebar .tv-brand-sub {
-    font-size: 10.5px !important;
-    letter-spacing: .6px !important;
+    font-size: 11.5px !important;
+    letter-spacing: .2px !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
