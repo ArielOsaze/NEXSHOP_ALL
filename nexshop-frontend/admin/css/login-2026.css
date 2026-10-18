@@ -70,16 +70,16 @@ body.nx-login .nx-brand-text strong {
 }
 
 body.nx-login .nx-brand-sub {
-    margin-top: 3px;
-    font-size: 11px;
+    margin-top: 4px;
+    font-size: 12.5px;
     font-weight: 600;
     letter-spacing: 2px;
     color: #1B3B7A;
 }
 
 body.nx-login .nx-brand-note {
-    margin-top: 3px;
-    font-size: 8px;
+    margin-top: 4px;
+    font-size: 11.5px;
     letter-spacing: 1px;
     color: #8494AA;
 }
