@@ -63,7 +63,7 @@ const OUT = path.join(__dirname, "portal-2026");
                 const table = document.querySelector(".tv-data-table thead th");
                 return {
                     theme: document.documentElement.getAttribute("data-theme"),
-                    sidebar: sb ? getComputedStyle(sb).backgroundColor : null,
+                    sidebar: sb ? getComputedStyle(sb).backgroundImage : null,
                     topbar: top ? getComputedStyle(top).backgroundColor : null,
                     card: card ? getComputedStyle(card).backgroundColor : null,
                     tableHead: table ? getComputedStyle(table).backgroundColor : null,
@@ -76,9 +76,19 @@ const OUT = path.join(__dirname, "portal-2026");
             assert(state.overflow <= 1, `overflow ${width}: ${state.overflow}`);
             assert.equal(state.card, "rgb(255, 255, 255)", `kartu ${width} harus putih, dapat ${state.card}`);
             if (width === 1440) {
-                assert.equal(state.sidebar, "rgb(14, 95, 140)", `sidebar biru, dapat ${state.sidebar}`);
+                assert(/linear-gradient/.test(state.sidebar || ""), `sidebar harus gradien biru, dapat ${state.sidebar}`);
                 assert.equal(state.topbar, "rgb(255, 255, 255)", `topbar putih, dapat ${state.topbar}`);
-                assert.equal(state.tableHead, "rgb(14, 106, 155)", `header tabel biru, dapat ${state.tableHead}`);
+                assert.equal(state.tableHead, "rgb(63, 127, 191)", `header tabel biru acuan, dapat ${state.tableHead}`);
+                const shell = await page.evaluate(() => ({
+                    banner: !!document.querySelector(".pr-welcome"),
+                    clock: (document.getElementById("prClock") || {}).textContent || "",
+                    logoutBg: (() => { const b = document.querySelector(".pr-top-logout"); return b ? getComputedStyle(b).backgroundColor : null; })(),
+                    search: !!document.getElementById("prMenuSearch")
+                }));
+                assert(shell.banner, "banner sapaan harus ada");
+                assert(/^\d{2}:\d{2}:\d{2}$/.test(shell.clock.trim()), `jam harus hidup, dapat ${shell.clock}`);
+                assert.equal(shell.logoutBg, "rgb(224, 75, 75)", `logout merah, dapat ${shell.logoutBg}`);
+                assert(shell.search, "pencarian menu harus ada");
             }
             assert(state.name && !state.name.includes("Memuat"), "nama mitra harus terisi dari overview");
             await page.screenshot({ path: path.join(OUT, `console-${width}.png`), fullPage: false });
@@ -99,7 +109,7 @@ const OUT = path.join(__dirname, "portal-2026");
                     };
                 });
                 assert(table.visible, "view Transaksi harus tampil");
-                assert.equal(table.headBg, "rgb(14, 106, 155)", `header tabel biru, dapat ${table.headBg}`);
+                assert.equal(table.headBg, "rgb(63, 127, 191)", `header tabel biru acuan, dapat ${table.headBg}`);
                 assert.equal(table.headColor, "rgb(255, 255, 255)", "header tabel harus teks putih");
                 assert(table.overflow <= 1, `overflow tabel ${table.overflow}`);
                 await page.screenshot({ path: path.join(OUT, "transactions-1440.png"), fullPage: false });

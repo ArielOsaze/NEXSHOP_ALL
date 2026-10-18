@@ -838,3 +838,170 @@ html:has(#sectionDashboard) .nexshop-cookie-banner .nexshop-cookie-button--prima
     -webkit-text-fill-color: #FFFFFF !important;
     border: 1px solid #0E6A9B !important;
 }
+
+/* ── Kerapian grid (menang atas lapisan lama) ─────────────────────────── */
+html:has(#sectionDashboard) #sectionDashboard .tv-console-view {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 24px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-main-grid-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important;
+    gap: 24px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-top-widgets-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-card-widget {
+    min-width: 0 !important;
+    width: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Pencarian: ikon + input + Ctrl K satu baris, tidak pecah. */
+html:has(#sectionDashboard) #sectionDashboard .pr-menu-search {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 40px !important;
+    padding: 0 10px !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .pr-menu-search svg {
+    position: static !important;
+    flex: 0 0 14px !important;
+    width: 14px !important;
+    height: 14px !important;
+    margin: 0 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .pr-menu-search input {
+    position: static !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 30px !important;
+    min-height: 0 !important;
+    line-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .pr-menu-search kbd {
+    position: static !important;
+    float: none !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .pr-navlabel {
+    height: auto !important;
+    padding: 12px 10px 6px !important;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+}
+
+/* Kartu profil: ikon dan teks rapat, tidak ada celah 250px. */
+html:has(#sectionDashboard) #sectionDashboard .tv-widget-user-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-widget-user-meta {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-widget-user-meta > div:first-child {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+
+/* Empat metrik transaksi: kolom sama lebar, satu garis pemisah. */
+html:has(#sectionDashboard) #sectionDashboard .tv-transaksi-stats-row {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    border: 1px solid #E8EDF4 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-stat-metric-col {
+    border: 0 !important;
+    border-left: 1px solid #E8EDF4 !important;
+    padding: 14px 16px !important;
+    min-width: 0 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-stat-metric-col:first-child {
+    border-left: 0 !important;
+}
+
+/* Chart mengikuti lebar kartu setelah grid dirapikan. */
+html:has(#sectionDashboard) #sectionDashboard .tv-chart-container {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Banner dan baris kartu berada langsung di bawah bilah atas (di luar
+   .tv-console-view), jadi padding-nya diberikan di sini. */
+html:has(#sectionDashboard) #sectionDashboard .pr-welcome {
+    width: calc(100% - 48px) !important;
+    max-width: calc(100% - 48px) !important;
+    margin: 24px 24px 20px !important;
+    box-sizing: border-box !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-top-widgets-grid {
+    width: calc(100% - 48px) !important;
+    max-width: calc(100% - 48px) !important;
+    margin: 0 24px 20px !important;
+}
+
+@media (max-width: 900px) {
+    html:has(#sectionDashboard) #sectionDashboard .pr-welcome,
+    html:has(#sectionDashboard) #sectionDashboard .tv-top-widgets-grid {
+        width: calc(100% - 28px) !important;
+        max-width: calc(100% - 28px) !important;
+        margin: 14px 14px 16px !important;
+    }
+}
+
+/* Baris grid transaksi harus sejajar dengan banner/kartu di atasnya. */
+html:has(#sectionDashboard) #sectionDashboard .tv-main-grid-row {
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: start !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-main-grid-row > .tv-section-card {
+    margin: 0 !important;
+    min-width: 0 !important;
+}
+
+html:has(#sectionDashboard) #sectionDashboard .tv-portal-topbar {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
