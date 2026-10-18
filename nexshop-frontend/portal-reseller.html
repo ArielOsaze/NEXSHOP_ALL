@@ -85,6 +85,7 @@
     <link rel="stylesheet" href="/portal-reseller-2026.css?v=20261018-editor">
     <link rel="stylesheet" href="/portal-login-2026.css?v=20261018-login">
     <link rel="stylesheet" href="/portal-dash-2026.css?v=20261018-dash">
+    <link rel="stylesheet" href="/portal-tv-2026.css?v=20261018-tv">
 
 <script src="/csp-display.js?v=20261018-editor"></script>
     <script defer src="/csp-legacy-handlers.js?v=20261018-editor"></script>
@@ -604,7 +605,7 @@
 
             <!-- Sidebar Navigation Menu Items -->
             <nav class="tv-sidebar-menu" aria-label="Partner Portal">
-                <div class="pr-navlabel">Beranda</div>
+                <div class="pr-navlabel">Utama</div>
                 <button type="button" class="tv-nav-link active" data-view="view-dashboard" data-csp-onclick="h6df6860044a3f8">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 18.4a8.4 8.4 0 1 1 15.2 0"/><path d="m12 13.6 3.6-3.6"/><circle cx="12" cy="14.4" r="1.4"/></svg>
                     <span>Dashboard</span>
@@ -613,7 +614,7 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.2 12 4.4l8.4 3.8-8.4 3.8z"/><path d="M3.6 12.2 12 16l8.4-3.8"/><path d="M3.6 16.2 12 20l8.4-3.8"/></svg>
                     <span>Produk</span>
                 </button>
-                <div class="pr-navlabel">Keuangan</div>
+                <div class="pr-navlabel">Transaksi</div>
                 <button type="button" class="tv-nav-link" data-view="view-deposit" data-csp-onclick="h0a767897a96027">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.6h13.6a2.4 2.4 0 0 1 2.4 2.4v6.4a2.4 2.4 0 0 1-2.4 2.4H5.6A1.6 1.6 0 0 1 4 17.2Z"/><path d="M4 7.6V6.4A1.6 1.6 0 0 1 5.6 4.8h10"/><path d="M16.4 12.4h1.8"/></svg>
                     <span>Deposit</span>
@@ -648,7 +649,15 @@
                 </div>
             </nav>
 
-            <!-- Bottom User Profile Area in Sidebar -->
+<div class="tvd-vip">
+                <div class="tvd-vip-head">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.2"/><path d="m8.4 13.6-1.6 6.8 5.2-2.6 5.2 2.6-1.6-6.8"/></svg>
+                    <span>Tingkat kemitraan</span>
+                </div>
+                <strong id="tvdVipTier">Mitra</strong>
+                <p>Naikkan omzet bulanan untuk membuka harga modal lebih rendah.</p>
+            </div>
+                        <!-- Bottom User Profile Area in Sidebar -->
             <div class="tv-sidebar-user">
                 <div class="tv-user-avatar" id="sidebarAvatar" aria-hidden="true">--</div>
                 <div class="tv-user-details">
@@ -680,17 +689,15 @@
                         <p id="tvPageSubtitle" class="tv-page-subtitle">Ringkasan performa, saldo, dan aktivitas terbaru akun reseller.</p>
                     </div>
                 </div>
-                <div class="tv-portal-topbar-actions pr-top-actions">
-                    <span class="tv-topbar-status"><span class="tv-topbar-status-dot" aria-hidden="true"></span> Portal aktif</span>
-                    <a class="tv-topbar-link" href="/docs-reseller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.4 5.4 8.4 4.8 5.4 4.8v12.6c3 0 5 .6 6.6 1.8"/><path d="M12 6.6c1.6-1.2 3.6-1.8 6.6-1.8v12.6c-3 0-5 .6-6.6 1.8"/></svg><span>Dokumentasi</span></a>
-                    <div class="pr-top-id">
-                        <div class="pr-top-name" id="prTopName">Memuat…</div>
-                        <div class="pr-top-sub"><span id="prTopCode">—</span><span class="pr-top-role">mitra</span></div>
-                    </div>
-                    <div class="pr-top-avatar" id="prTopAvatar" aria-hidden="true">N</div>
-                    <button type="button" class="pr-top-logout" data-csp-onclick="hcce0dd2284e2f5">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 4.8h3.2a1.6 1.6 0 0 1 1.6 1.6v11.2a1.6 1.6 0 0 1-1.6 1.6h-3.2"/><path d="M9.6 12h9.6"/><path d="m13.2 8.4 3.6 3.6-3.6 3.6"/><path d="M4.8 4.8v14.4"/></svg>
-                        <span>Logout</span>
+                <div class="tvd-topbar-right">
+                    <label class="tvd-search" for="tvdSearch">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg>
+                        <input id="tvdSearch" type="search" placeholder="Cari produk, transaksi, atau ref ID..." autocomplete="off">
+                        <kbd>Ctrl K</kbd>
+                    </label>
+                    <button type="button" class="tvd-btn-deposit" data-csp-onclick="h0a767897a96027">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.4v13.2"/><path d="M5.4 12h13.2"/></svg>
+                        <span>Deposit</span>
                     </button>
                 </div>
             </header>
@@ -708,6 +715,17 @@
                         </div>
                     </div>
                 </section>
+
+<section class="tvd-hello">
+                <div class="tvd-hello-main">
+                    <h1>Selamat <span id="tvdGreet">datang</span>, <strong id="tvdName">Mitra</strong></h1>
+                    <p id="tvdDate">—</p>
+                </div>
+                <div class="tvd-code">
+                    <span>Member code</span>
+                    <strong id="tvdCode">—</strong>
+                </div>
+            </section>
 
             <!-- ── Top Header Widgets Row (3 Cards) ── -->
             <div class="tv-top-widgets-grid">
@@ -747,6 +765,8 @@
                         </button>
                     </div>
                 </div>
+
+                <div class="tvd-stats" id="tvdStats"></div>
 
                 <!-- Card 3: Indikator Keamanan Akun -->
                 <div class="tv-card-widget">

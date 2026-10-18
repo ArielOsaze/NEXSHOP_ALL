@@ -133,6 +133,32 @@
         btn.style.setProperty("border-color", "#0E6A9B", "important");
     }
 
+    function susunDashboard() {
+        var stats = document.querySelector(".tv-transaksi-stats-row");
+        var wadah = document.getElementById("tvdStats");
+        if (stats && wadah && stats.parentElement !== wadah) wadah.appendChild(stats);
+
+        var rail = document.querySelector("#view-dashboard .tv-main-grid-row > .tv-section-card:last-child");
+        if (rail) {
+            rail.classList.add("tvd-rail");
+            var widgets = document.querySelectorAll(".tv-top-widgets-grid > .tv-card-widget");
+            var keamanan = widgets[widgets.length - 1];
+            if (keamanan && keamanan.parentElement !== rail) {
+                rail.insertBefore(keamanan, rail.firstChild);
+                keamanan.classList.add("tvd-rail-card");
+            }
+        }
+    }
+
+    function isiSapaan() {
+        var now = new Date();
+        var wib = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
+        var jam = wib.getHours();
+        var kata = jam < 11 ? "pagi" : jam < 15 ? "siang" : jam < 19 ? "sore" : "malam";
+        var greet = document.getElementById("tvdGreet");
+        if (greet) greet.textContent = kata;
+    }
+
     function mulai() {
         isiJam();
         setInterval(isiJam, 1000);
@@ -142,6 +168,44 @@
         sambungIdentitas();
         sambungPencarian();
         warnaiCookie();
+        susunDashboard();
+        isiSapaan();
+
+        var tier = document.getElementById("sidebarTierBadge");
+        var vip = document.getElementById("tvdVipTier");
+        if (tier && vip && teks(tier)) vip.textContent = teks(tier);
+
+        var namaSumber = document.getElementById("topWidgetFullName");
+        var kodeSumber = document.getElementById("topWidgetMemberCode");
+        function salinHeader() {
+            var n = teks(namaSumber);
+            var k = teks(kodeSumber);
+            var elN = document.getElementById("tvdName");
+            var elK = document.getElementById("tvdCode");
+            if (elN && n && !/^Memuat/i.test(n)) elN.textContent = n;
+            if (elK && k && k !== "...") elK.textContent = k;
+        }
+        salinHeader();
+        [900, 2500, 5000].forEach(function (ms) { setTimeout(salinHeader, ms); });
+
+        var tanggal = document.getElementById("tvdDate");
+        if (tanggal) {
+            var now = new Date();
+            var wib = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
+            tanggal.textContent = hari[wib.getDay()] + ", " + wib.getDate() + " " +
+                bulan[wib.getMonth()] + " " + wib.getFullYear() + " · Ringkasan aktivitas toko kamu";
+        }
+
+        var cariGlobal = document.getElementById("tvdSearch");
+        if (cariGlobal) {
+            cariGlobal.addEventListener("input", function () {
+                var kata = cariGlobal.value.trim().toLowerCase();
+                document.querySelectorAll(".tv-nav-link").forEach(function (btn) {
+                    var cocok = !kata || teks(btn).toLowerCase().indexOf(kata) !== -1;
+                    btn.style.display = cocok ? "" : "none";
+                });
+            });
+        }
         new MutationObserver(warnaiCookie).observe(document.body, { childList: true, subtree: true });
     }
 

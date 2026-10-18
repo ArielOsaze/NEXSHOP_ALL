@@ -76,19 +76,23 @@ const OUT = path.join(__dirname, "portal-2026");
             assert(state.overflow <= 1, `overflow ${width}: ${state.overflow}`);
             assert.equal(state.card, "rgb(255, 255, 255)", `kartu ${width} harus putih, dapat ${state.card}`);
             if (width === 1440) {
-                assert(/linear-gradient/.test(state.sidebar || ""), `sidebar harus gradien biru, dapat ${state.sidebar}`);
+                assert.equal(state.sidebar, "none", `sidebar biru malam solid, dapat ${state.sidebar}`);
                 assert.equal(state.topbar, "rgb(255, 255, 255)", `topbar putih, dapat ${state.topbar}`);
-                assert.equal(state.tableHead, "rgb(63, 127, 191)", `header tabel biru acuan, dapat ${state.tableHead}`);
+                assert.equal(state.tableHead, "rgb(248, 250, 252)", `header tabel terang, dapat ${state.tableHead}`);
                 const shell = await page.evaluate(() => ({
-                    banner: !!document.querySelector(".pr-welcome"),
-                    clock: (document.getElementById("prClock") || {}).textContent || "",
-                    logoutBg: (() => { const b = document.querySelector(".pr-top-logout"); return b ? getComputedStyle(b).backgroundColor : null; })(),
-                    search: !!document.getElementById("prMenuSearch")
+                    hello: !!document.querySelector(".tvd-hello"),
+                    stats: document.querySelectorAll(".tvd-stats .tv-stat-metric-col").length,
+                    statsCols: getComputedStyle(document.querySelector(".tvd-stats")).gridTemplateColumns,
+                    search: !!document.getElementById("tvdSearch"),
+                    deposit: (() => { const b = document.querySelector(".tvd-btn-deposit"); return b ? getComputedStyle(b).backgroundColor : null; })(),
+                    balance: (() => { const b = document.querySelector(".tv-widget-balance-amount"); return b ? getComputedStyle(b).color : null; })()
                 }));
-                assert(shell.banner, "banner sapaan harus ada");
-                assert(/^\d{2}:\d{2}:\d{2}$/.test(shell.clock.trim()), `jam harus hidup, dapat ${shell.clock}`);
-                assert.equal(shell.logoutBg, "rgb(224, 75, 75)", `logout merah, dapat ${shell.logoutBg}`);
-                assert(shell.search, "pencarian menu harus ada");
+                assert(shell.hello, "kepala sapaan harus ada");
+                assert.equal(shell.stats, 4, "harus ada 4 kartu statistik");
+                assert.equal(shell.statsCols.split(" ").length, 2, `statistik 2 kolom, dapat ${shell.statsCols}`);
+                assert(shell.search, "pencarian global harus ada");
+                assert.equal(shell.deposit, "rgb(14, 106, 155)", `tombol deposit biru, dapat ${shell.deposit}`);
+                assert.equal(shell.balance, "rgb(255, 255, 255)", `saldo harus putih di kartu gelap, dapat ${shell.balance}`);
             }
             assert(state.name && !state.name.includes("Memuat"), "nama mitra harus terisi dari overview");
             await page.screenshot({ path: path.join(OUT, `console-${width}.png`), fullPage: false });
@@ -109,8 +113,8 @@ const OUT = path.join(__dirname, "portal-2026");
                     };
                 });
                 assert(table.visible, "view Transaksi harus tampil");
-                assert.equal(table.headBg, "rgb(63, 127, 191)", `header tabel biru acuan, dapat ${table.headBg}`);
-                assert.equal(table.headColor, "rgb(255, 255, 255)", "header tabel harus teks putih");
+                assert.equal(table.headBg, "rgb(248, 250, 252)", `header tabel terang, dapat ${table.headBg}`);
+                assert.equal(table.headColor, "rgb(100, 116, 139)", "header tabel harus teks abu gelap");
                 assert(table.overflow <= 1, `overflow tabel ${table.overflow}`);
                 await page.screenshot({ path: path.join(OUT, "transactions-1440.png"), fullPage: false });
             }
