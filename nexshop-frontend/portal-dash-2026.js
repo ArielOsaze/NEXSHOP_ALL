@@ -724,6 +724,34 @@
         window.addEventListener("resize", aturTinggiProduk);
         setInterval(aturTinggiProduk, 1200);
 
+
+        // Setelah katalog lengkap, baris hitung "… produk NexShop tersedia"
+        // tidak perlu tampil lagi karena jumlahnya sudah ada di subjudul,
+        // kotak informasi, dan bilah alat.
+        function sembunyikanProgresKatalog() {
+            var el = document.getElementById("tvProductCatalogProgress");
+            if (el && /tersedia/i.test(el.textContent || "")) el.hidden = true;
+        }
+        setTimeout(sembunyikanProgresKatalog, 6000);
+        setInterval(sembunyikanProgresKatalog, 4000);
+
+
+        // Tandai tombol tampilan yang sedang aktif (Grid Foto / Tabel Rinci)
+        // supaya terlihat jelas mana yang hidup.
+        function tandaiTampilanProduk() {
+            var grid = document.getElementById("btnViewGrid");
+            var tabel = document.getElementById("btnViewTable");
+            if (!grid || !tabel) return;
+            var kisi = document.getElementById("tvProductsGridView");
+            var modeKisi = kisi ? getComputedStyle(kisi).display !== "none" : true;
+            grid.classList.toggle("is-aktif", modeKisi);
+            tabel.classList.toggle("is-aktif", !modeKisi);
+            grid.setAttribute("aria-pressed", modeKisi ? "true" : "false");
+            tabel.setAttribute("aria-pressed", modeKisi ? "false" : "true");
+        }
+        tandaiTampilanProduk();
+        setInterval(tandaiTampilanProduk, 1200);
+
         var cariGlobal = document.getElementById("tvdSearch");
         if (cariGlobal) {
             cariGlobal.addEventListener("input", function () {

@@ -953,3 +953,29 @@ html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-
     align-items: center !important;
     gap: 10px !important;
 }
+
+
+/* Wadah pil varian: tanpa latar sendiri supaya tidak jadi kotak dalam kotak. */
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-variants {
+    background: transparent !important;
+    padding: 0 !important;
+    gap: 8px !important;
+    border-radius: 0 !important;
+}
+
+/* Pengalih tampilan: tombol yang sedang aktif diberi warna penuh. */
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-btn-sm.is-aktif,
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-btn-sm.is-aktif * {
+    background: #0F172A !important;
+    border-color: #0F172A !important;
+    color: #FFFFFF !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-btn-sm.is-aktif svg,
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-btn-sm.is-aktif svg * {
+    stroke: #FFFFFF !important;
+}
+
+html body.rs-portal-page.rs-portal-page:has(#view-products) #view-products .tvp-btn-sm.is-aktif {
+    border: 1px solid #0F172A !important;
+}
