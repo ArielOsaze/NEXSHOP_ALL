@@ -307,6 +307,15 @@
             });
         }
 
+        function warnaiTombol() {
+            document.querySelectorAll(".tvd-quick-row button, .tvd-btn-gold, .tvd-btn-ghost").forEach(function (b) {
+                if (b.classList.contains("tvd-btn-gold")) return;
+                b.style.setProperty("color", b.classList.contains("tvd-btn-ghost") ? "#FFFFFF" : "#0F172A", "important");
+                b.style.setProperty("-webkit-text-fill-color", b.classList.contains("tvd-btn-ghost") ? "#FFFFFF" : "#0F172A", "important");
+            });
+        }
+        warnaiTombol();
+
         function warnaiSeg() {
             document.querySelectorAll(".tvd-seg button").forEach(function (b) {
                 var aktif = b.classList.contains("active");

@@ -962,10 +962,12 @@ html:has(#sectionDashboard) #sectionDashboard .tvd-btn-deposit {
 }
 
 /* ── Kerapian: satu gutter, satu irama jarak ─────────────────────────── */
-.rs-portal-page .tvd-top,
-.rs-portal-page .tvd-mid {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
-    gap: 24px !important;
+@media (min-width: 1101px) {
+    .rs-portal-page .tvd-top,
+    .rs-portal-page .tvd-mid {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+        gap: 24px !important;
+    }
 }
 
 .rs-portal-page .tvd-grid4 {
@@ -1056,4 +1058,68 @@ html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-seg butto
     color: #0F172A !important;
     -webkit-text-fill-color: #0F172A !important;
     background: #FFFFFF !important;
+}
+
+/* ── Mobile dashboard: satu kolom, angka tidak terpotong, jarak banner ── */
+@media (max-width: 640px) {
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-grid4 {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: none !important;
+        gap: 12px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-stat {
+        padding: 16px 18px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-stat strong {
+        font-size: 22px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-balance-amount {
+        font-size: clamp(26px, 8.5vw, 34px) !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-mid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-chart .tv-chart-container {
+        height: 220px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard {
+        padding-bottom: 132px !important;
+    }
+
+    .rs-portal-page .tvd-search input {
+        text-overflow: ellipsis !important;
+    }
+
+    .rs-portal-page .tvd-search {
+        min-width: 0 !important;
+    }
+
+    .rs-portal-page .tvd-stat small {
+        color: #4B5563 !important;
+        -webkit-text-fill-color: #4B5563 !important;
+        font-size: 12.5px !important;
+    }
+}
+
+/* Mobile: kartu saldo & statistik menumpuk penuh. */
+@media (max-width: 1100px) {
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-top,
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-mid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-balance {
+        min-height: 200px !important;
+    }
 }
