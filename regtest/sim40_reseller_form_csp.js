@@ -207,6 +207,11 @@ function hashSepertiServer(berkas) {
         const re = new RegExp("<" + jenis + "(?![^>]*\\ssrc=)[^>]*>([\\s\\S]*?)<\\/" + jenis + ">", "gi");
         let m;
         while ((m = re.exec(isi))) {
+            // Blok data (mis. JSON-LD) tidak dieksekusi peramban dan sengaja
+            // TIDAK dihash oleh audit-inline-csp.py — samakan di sini supaya
+            // tes tidak menuntut hash yang memang tidak dipakai.
+            const tagPenuh = m[0].slice(0, m[0].indexOf(">") + 1);
+            if (/application\/ld\+json/i.test(tagPenuh)) continue;
             if (!m[1].trim()) continue;
             const h = "sha256-" + crypto.createHash("sha256").update(m[1], "utf8").digest("base64");
             (jenis === "style" ? gaya : skrip).add(h);

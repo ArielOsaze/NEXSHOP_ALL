@@ -3996,7 +3996,7 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
                         <h4 class="tv-portal-tier-title">${escapeHtml(t.name || t.code || "-")}</h4>
                         ${ini ? '<span class="tv-badge-status tv-badge-sukses">Tingkatan kamu</span>' : ""}
                     </div>
-                    <div class="tv-portal-tier-discount">Diskon hingga ${diskon}%</div>
+                    <div class="tv-portal-tier-discount">Diskon hingga ${diskon.toLocaleString("id-ID")}%</div>
                     <p class="tv-portal-tier-description">
                         ${escapeHtml(t.description || "Potongan otomatis di seluruh katalog NexShop.")}
                     </p>

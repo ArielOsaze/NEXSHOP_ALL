@@ -40,16 +40,19 @@ BACKUP = "/tmp/nexshop-before-inline-csp.conf"
 SITE = "/var/www/NEXSHOP_ALL/nexshop-frontend"
 
 # Halaman yang disajikan nginx dan punya blok inline.
-PAGES = [
-    "marketplace.html",
-    "portal-reseller.html",
-    "index.html",
-    "berita.html",
-    "reseller.html",
-    "admin/dashboard.html",
-    "admin/login.html",
-    "security.html",
-]
+# Daftar ini diisi otomatis: SEMUA berkas .html di situs + admin/, supaya
+# hash tidak pernah dipangkas untuk halaman yang lupa didaftarkan.
+def _semua_halaman():
+    hasil = []
+    for akar, _dir, berkas in os.walk(SITE):
+        for nama in berkas:
+            if nama.endswith(".html"):
+                rel = os.path.relpath(os.path.join(akar, nama), SITE)
+                hasil.append(rel.replace(os.sep, "/"))
+    return sorted(hasil)
+
+
+PAGES = _semua_halaman()
 
 
 def inline_blocks(text, tag):
@@ -78,6 +81,7 @@ def malformed(text):
 
 def main():
     apply_changes = "--apply" in sys.argv
+    prune = "--prune" in sys.argv
 
     csp_text = open(CONF).read()
     allowed = set(re.findall(r"sha256-[A-Za-z0-9+/=]{43}=", csp_text))
@@ -86,6 +90,8 @@ def main():
     print()
 
     missing = []   # (hash, halaman, cuplikan)
+    needed_script = set()
+    needed_style = set()
     checked = 0
     for rel in PAGES:
         path = os.path.join(SITE, rel)
@@ -95,6 +101,8 @@ def main():
         raw = open(path, encoding="utf-8").read()
         blocks = inline_blocks(raw, "script") + inline_blocks(raw, "style")
         checked += len(blocks)
+        for tag, h, _head in blocks:
+            (needed_script if tag == "script" else needed_style).add(h)
         bad = [(tag, h, head) for tag, h, head in blocks if h not in allowed]
         mark = "OK" if not bad else f"{len(bad)} TIDAK DIIZINKAN"
         print(f"  {rel:26s} {len(blocks):2d} blok inline   {mark}")
@@ -107,7 +115,38 @@ def main():
     print(f"total blok inline diperiksa: {checked}")
     print(f"blok yang DIBLOKIR CSP      : {len(missing)}")
 
-    if not missing:
+    # ── Pangkas hash basi (tidak lagi dipakai blok inline mana pun) ──────
+    removed = 0
+    if prune and apply_changes:
+        def pangkas_directive(teks, nama, dipakai):
+            nonlocal removed
+            pola = re.compile(rf"(\b{nama}\s+)([^;]*);")
+
+            def ganti(m):
+                nonlocal removed
+                awal, isi = m.group(1), m.group(2)
+                bagian = isi.split()
+                simpan = []
+                for token in bagian:
+                    cek = re.fullmatch(r"'(sha256-[A-Za-z0-9+/=]{43}=)'", token.strip())
+                    if cek and cek.group(1) not in dipakai:
+                        removed += 1
+                        continue
+                    simpan.append(token)
+                return awal + " ".join(simpan) + ";"
+
+            return pola.sub(ganti, teks)
+
+        for nama, dipakai in (("script-src-elem", needed_script),
+                              ("script-src", needed_script),
+                              ("style-src-elem", needed_style),
+                              ("style-src", needed_style)):
+            if re.search(rf"\b{nama}\s+[^;]*;", csp_text):
+                csp_text = pangkas_directive(csp_text, nama, dipakai)
+        if removed:
+            print(f"hash basi dipangkas        : {removed}")
+
+    if not missing and not removed:
         print("\nSemua blok inline diizinkan. Tidak ada yang perlu diubah.")
         return 0
 
@@ -150,7 +189,7 @@ def main():
         added += 1
         print(f"  + {directive}: {h}   ({rel})")
 
-    if not added:
+    if not added and not removed:
         print("  tidak ada yang ditambahkan")
         return 1
 

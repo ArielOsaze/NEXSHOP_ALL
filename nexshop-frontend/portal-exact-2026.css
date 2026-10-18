@@ -1420,3 +1420,29 @@ html:has(#sectionDashboard) body.rs-portal-page #sectionDashboard .tvd-level-not
     border-radius: 10px !important;
     font-variant-numeric: tabular-nums !important;
 }
+
+
+/* Tombol utama deposit: biru dengan teks putih, bukan gelap-di-atas-gelap. */
+#btnSubmitDeposit {
+    background: #2E7FCB !important;
+    border: 1px solid #2E7FCB !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-radius: 10px !important;
+    min-height: 44px !important;
+    font-weight: 700 !important;
+}
+
+/* Tombol panjang (API/unduhan) tidak terpotong di sisi kanan. */
+#view-api .tv-btn-deposit-action,
+#view-products .tv-btn-deposit-action {
+    padding: 0 16px !important;
+    gap: 8px !important;
+}
+
+#view-api .tv-btn-deposit-action svg,
+#view-products .tv-btn-deposit-action svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+}
