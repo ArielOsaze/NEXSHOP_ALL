@@ -1098,3 +1098,105 @@ html:has(#sectionDashboard) #sectionDashboard .tv-main-grid-row {
     min-height: 60px !important;
     padding: 12px 18px !important;
 }
+
+/* Kartu level + aksi cepat di rel kanan */
+.rs-portal-page .tvd-level-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+}
+
+.rs-portal-page .tvd-level-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    color: var(--tv-ink) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page .tvd-level-badge svg {
+    width: 18px !important;
+    height: 18px !important;
+    fill: none !important;
+    stroke: var(--tv-blue) !important;
+    stroke-width: 1.6 !important;
+}
+
+.rs-portal-page .tvd-level-link {
+    color: var(--tv-blue) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.rs-portal-page .tvd-level-sub {
+    margin: 6px 0 10px !important;
+    color: var(--tv-muted) !important;
+    font-size: 12px !important;
+}
+
+.rs-portal-page .tvd-level-bar {
+    height: 6px !important;
+    border-radius: 999px !important;
+    background: #E6EBF1 !important;
+    overflow: hidden !important;
+}
+
+.rs-portal-page .tvd-level-bar i {
+    display: block !important;
+    height: 100% !important;
+    width: 0 !important;
+    background: var(--tv-cyan) !important;
+}
+
+.rs-portal-page .tvd-level-note {
+    margin-top: 8px !important;
+    color: var(--tv-muted) !important;
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
+}
+
+.rs-portal-page .tvd-quick h3 {
+    margin: 0 0 10px !important;
+    color: var(--tv-ink) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page .tvd-quick-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+}
+
+.rs-portal-page .tvd-quick-row button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-height: 36px !important;
+    border: 1px solid var(--tv-line) !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    color: var(--tv-body) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    font-family: inherit !important;
+}
+
+.rs-portal-page .tvd-quick-row button svg {
+    width: 15px !important;
+    height: 15px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.6 !important;
+}
+
+.rs-portal-page .tvd-stat-sub {
+    display: block !important;
+    margin-top: 2px !important;
+    color: var(--tv-muted) !important;
+    font-size: 11px !important;
+}

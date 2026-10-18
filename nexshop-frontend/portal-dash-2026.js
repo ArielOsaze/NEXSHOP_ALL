@@ -159,6 +159,86 @@
         if (greet) greet.textContent = kata;
     }
 
+    function lengkapiRail() {
+        var rail = document.querySelector(".tvd-rail");
+        if (!rail || rail.dataset.lengkap === "1") return;
+        rail.dataset.lengkap = "1";
+
+        var tier = teks(document.getElementById("sidebarTierBadge")) || "Mitra";
+
+        var level = document.createElement("section");
+        level.className = "tvd-level";
+        level.innerHTML =
+            '<div class="tvd-level-head"><span class="tvd-level-badge">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.4 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></svg>' +
+            '<strong id="tvdLevelTier">' + tier.replace(/\s*·.*$/, "") + '</strong></span>' +
+            '<a href="#" class="tvd-level-link" data-view-target="view-tiers">Lihat benefit</a></div>' +
+            '<p class="tvd-level-sub">Tingkat akun kamu saat ini</p>' +
+            '<div class="tvd-level-bar"><i></i></div>' +
+            '<div class="tvd-level-note">Naikkan omzet bulanan untuk membuka level berikutnya.</div>';
+
+        var cepat = document.createElement("section");
+        cepat.className = "tvd-quick";
+        cepat.innerHTML =
+            '<h3>Aksi cepat</h3>' +
+            '<div class="tvd-quick-row">' +
+            '<button type="button" data-view-target="view-products">' +
+            '<svg viewBox="0 0 24 24"><path d="M3.6 8.2 12 4.4l8.4 3.8-8.4 3.8z"/><path d="M3.6 12.2 12 16l8.4-3.8"/><path d="M3.6 16.2 12 20l8.4-3.8"/></svg>Beli produk</button>' +
+            '<button type="button" data-view-target="view-api">' +
+            '<svg viewBox="0 0 24 24"><path d="M9 8.4 5.8 12 9 15.6"/><path d="m15 8.4 3.2 3.6L15 15.6"/></svg>API docs</button>' +
+            '</div>';
+
+        rail.insertBefore(level, rail.firstChild);
+        var daftarBerita = rail.querySelector(".tv-news-list");
+        if (daftarBerita && daftarBerita.parentElement === rail) {
+            rail.insertBefore(cepat, daftarBerita);
+        } else if (daftarBerita && daftarBerita.closest(".tv-section-card") !== rail) {
+            rail.insertBefore(cepat, daftarBerita.closest(".tv-section-card"));
+        } else {
+            rail.appendChild(cepat);
+        }
+
+        function perbaruiTier() {
+            var b = document.getElementById("sidebarTierBadge");
+            var t = document.getElementById("tvdLevelTier");
+            var nilai = teks(b);
+            if (t && nilai && nilai !== "—" && nilai !== "...") {
+                t.textContent = nilai.replace(/\s*·.*$/, "");
+            }
+        }
+        perbaruiTier();
+        [1000, 2500, 5000].forEach(function (ms) { setTimeout(perbaruiTier, ms); });
+
+        rail.querySelectorAll("[data-view-target]").forEach(function (el) {
+            el.addEventListener("click", function (ev) {
+                ev.preventDefault();
+                var target = el.getAttribute("data-view-target");
+                var nav = document.querySelector('.tv-nav-link[data-view="' + target + '"]');
+                if (nav) nav.click();
+            });
+        });
+    }
+
+    function subteksStatistik() {
+        var pasangan = [
+            ["statTodayCount", "statYesterdayCount", "vs kemarin"],
+            ["statTodayAmount", "statYesterdayAmount", "vs kemarin"],
+            ["statThisMonthCount", "statLastMonthCount", "bulan lalu"],
+            ["statThisMonthAmount", "statLastMonthAmount", "bulan lalu"]
+        ];
+        pasangan.forEach(function (p) {
+            var kartu = document.getElementById(p[0]);
+            if (!kartu) return;
+            var kolom = kartu.closest(".tv-stat-metric-col");
+            if (!kolom || kolom.querySelector(".tvd-stat-sub")) return;
+            var lain = document.getElementById(p[1]);
+            var sub = document.createElement("span");
+            sub.className = "tvd-stat-sub";
+            sub.textContent = p[2] + " " + (teks(lain) || "0");
+            kolom.appendChild(sub);
+        });
+    }
+
     function mulai() {
         isiJam();
         setInterval(isiJam, 1000);
@@ -169,6 +249,8 @@
         sambungPencarian();
         warnaiCookie();
         susunDashboard();
+        lengkapiRail();
+        subteksStatistik();
         isiSapaan();
 
         var tier = document.getElementById("sidebarTierBadge");
