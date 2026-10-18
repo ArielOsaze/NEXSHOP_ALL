@@ -554,3 +554,97 @@ html body.rs-portal-page #sectionAuth small.ax-bantuan {
 html body.rs-portal-page #sectionAuth .auth-turnstile {
     margin: 14px 0 6px !important;
 }
+
+/* Logo NexShop berwarna terang: beri dasar navy agar terlihat di latar putih. */
+html body.rs-portal-page #sectionAuth .tv-auth-card-logo {
+    background: #0B1437 !important;
+    border-radius: 10px !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+}
+
+html body.rs-portal-page #sectionAuth .tv-auth-card-head {
+    align-items: flex-start !important;
+}
+
+/* Jarak Turnstile dan kontras teks kecil. */
+html body.rs-portal-page #sectionAuth .auth-turnstile {
+    margin: 18px 0 18px !important;
+}
+
+html body.rs-portal-page #sectionAuth .ax-bantuan,
+html body.rs-portal-page #sectionAuth small.ax-bantuan {
+    margin: 8px 0 16px !important;
+    color: #374151 !important;
+    -webkit-text-fill-color: #374151 !important;
+}
+
+html body.rs-portal-page #sectionAuth .pr-footer,
+html body.rs-portal-page #sectionAuth .tv-auth-footer,
+html body.rs-portal-page #sectionAuth footer {
+    color: #4B5563 !important;
+    -webkit-text-fill-color: #4B5563 !important;
+}
+
+html body.rs-portal-page #sectionAuth .tv-auth-tab:not(.active) {
+    color: #4B5563 !important;
+    -webkit-text-fill-color: #4B5563 !important;
+}
+
+/* Dasar navy untuk logo agar tetap terlihat di latar putih. */
+#axLoginLogo,
+html body.rs-portal-page #sectionAuth #axLoginLogo {
+    background: #0B1437 !important;
+    border-radius: 10px !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+    object-fit: contain !important;
+    width: 36px !important;
+    height: 36px !important;
+}
+
+/* mix-blend-mode lighten membuat logo gelap hilang di latar putih. */
+#axLoginLogo,
+html body.rs-portal-page #sectionAuth #axLoginLogo,
+html body.rs-portal-page #sectionAuth .tv-auth-card-logo {
+    mix-blend-mode: normal !important;
+    background: #FFFFFF !important;
+    border-radius: 10px !important;
+    padding: 4px !important;
+    box-sizing: border-box !important;
+}
+
+/* Merek versi ponsel (elemen baru, bebas dari aturan lama). */
+.rs-portal-page #sectionAuth .ax-mobile-brand {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .rs-portal-page #sectionAuth .ax-mobile-brand {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 400px !important;
+        margin: 0 auto 16px !important;
+        padding: 0 !important;
+    }
+
+    .rs-portal-page #sectionAuth .ax-mobile-brand img {
+        width: 32px !important;
+        height: 32px !important;
+        object-fit: contain !important;
+        mix-blend-mode: normal !important;
+        padding: 3px !important;
+        box-sizing: border-box !important;
+        background: #0B1437 !important;
+        border-radius: 9px !important;
+    }
+
+    .rs-portal-page #sectionAuth .ax-mobile-brand span {
+        color: #0B1437 !important;
+        -webkit-text-fill-color: #0B1437 !important;
+        font-size: 16px !important;
+        font-weight: 800 !important;
+    }
+}

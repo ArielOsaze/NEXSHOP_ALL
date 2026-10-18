@@ -355,6 +355,16 @@
         });
     }
 
+    // Merek untuk tampilan ponsel: elemen baru supaya tidak terkena aturan lama.
+    function merekPonsel() {
+        var papan = document.querySelector("#sectionAuth .tv-auth-card");
+        if (!papan || papan.querySelector(".ax-mobile-brand")) return;
+        var el = document.createElement("div");
+        el.className = "ax-mobile-brand";
+        el.innerHTML = '<img src="/images/nexshop-logo.webp" alt="NexShop" width="32" height="32"><span>NexShop</span>';
+        papan.insertBefore(el, papan.firstChild);
+    }
+
     function judulTabAuth() {
         var judul = document.getElementById("axAuthTitle");
         var sub = document.getElementById("axAuthSubtitle");
@@ -396,6 +406,7 @@
         subteksStatistik();
         isiTampilanStatis();
         judulTabAuth();
+        merekPonsel();
         kepalaHalaman();
         isiSapaan();
 
