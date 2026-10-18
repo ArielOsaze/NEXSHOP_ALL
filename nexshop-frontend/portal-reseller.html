@@ -84,10 +84,12 @@
          ══════════════════════════════════════════════════════════════════ -->
     <link rel="stylesheet" href="/portal-reseller-2026.css?v=20261018-editor">
     <link rel="stylesheet" href="/portal-login-2026.css?v=20261018-login">
+    <link rel="stylesheet" href="/portal-dash-2026.css?v=20261018-dash">
 
 <script src="/csp-display.js?v=20261018-editor"></script>
     <script defer src="/csp-legacy-handlers.js?v=20261018-editor"></script>
 <script defer src="/portal-reseller-ui.js?v=20261018-editor"></script>
+<script defer src="/portal-dash-2026.js?v=20261018-dash"></script>
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -594,8 +596,15 @@
                 </button>
             </div>
 
+            <label class="pr-menu-search" for="prMenuSearch">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg>
+                <input id="prMenuSearch" type="search" placeholder="Cari menu" autocomplete="off">
+                <kbd>Ctrl K</kbd>
+            </label>
+
             <!-- Sidebar Navigation Menu Items -->
             <nav class="tv-sidebar-menu" aria-label="Partner Portal">
+                <div class="pr-navlabel">Beranda</div>
                 <button type="button" class="tv-nav-link active" data-view="view-dashboard" data-csp-onclick="h6df6860044a3f8">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 18.4a8.4 8.4 0 1 1 15.2 0"/><path d="m12 13.6 3.6-3.6"/><circle cx="12" cy="14.4" r="1.4"/></svg>
                     <span>Dashboard</span>
@@ -604,6 +613,7 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.2 12 4.4l8.4 3.8-8.4 3.8z"/><path d="M3.6 12.2 12 16l8.4-3.8"/><path d="M3.6 16.2 12 20l8.4-3.8"/></svg>
                     <span>Produk</span>
                 </button>
+                <div class="pr-navlabel">Keuangan</div>
                 <button type="button" class="tv-nav-link" data-view="view-deposit" data-csp-onclick="h0a767897a96027">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.6h13.6a2.4 2.4 0 0 1 2.4 2.4v6.4a2.4 2.4 0 0 1-2.4 2.4H5.6A1.6 1.6 0 0 1 4 17.2Z"/><path d="M4 7.6V6.4A1.6 1.6 0 0 1 5.6 4.8h10"/><path d="M16.4 12.4h1.8"/></svg>
                     <span>Deposit</span>
@@ -616,6 +626,7 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 3.4-3.6 3 2.6L19 8.4"/></svg>
                     <span>Transaksi</span>
                 </button>
+                <div class="pr-navlabel">Akun</div>
                 <button type="button" class="tv-nav-link tv-nav-more" aria-expanded="false" aria-controls="tvNavSecondary">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>
                     <span>Lainnya</span>
@@ -651,6 +662,10 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 4.8h3.2a1.6 1.6 0 0 1 1.6 1.6v11.2a1.6 1.6 0 0 1-1.6 1.6h-3.2"/><path d="M9.6 12h9.6"/><path d="m13.2 8.4 3.6 3.6-3.6 3.6"/><path d="M4.8 4.8v14.4"/></svg>
                 </button>
             </div>
+            <div class="pr-sidebar-version">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8.4-3.2 3.6L9 15.6"/><path d="m15 8.4 3.2 3.6L15 15.6"/></svg>
+                <span>Versi 1.0.0</span>
+            </div>
         </aside>
 
         <!-- ── Main Content Area ── -->
@@ -665,11 +680,34 @@
                         <p id="tvPageSubtitle" class="tv-page-subtitle">Ringkasan performa, saldo, dan aktivitas terbaru akun reseller.</p>
                     </div>
                 </div>
-                <div class="tv-portal-topbar-actions">
+                <div class="tv-portal-topbar-actions pr-top-actions">
                     <span class="tv-topbar-status"><span class="tv-topbar-status-dot" aria-hidden="true"></span> Portal aktif</span>
                     <a class="tv-topbar-link" href="/docs-reseller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.4 5.4 8.4 4.8 5.4 4.8v12.6c3 0 5 .6 6.6 1.8"/><path d="M12 6.6c1.6-1.2 3.6-1.8 6.6-1.8v12.6c-3 0-5 .6-6.6 1.8"/></svg><span>Dokumentasi</span></a>
+                    <div class="pr-top-id">
+                        <div class="pr-top-name" id="prTopName">Memuat…</div>
+                        <div class="pr-top-sub"><span id="prTopCode">—</span><span class="pr-top-role">mitra</span></div>
+                    </div>
+                    <div class="pr-top-avatar" id="prTopAvatar" aria-hidden="true">N</div>
+                    <button type="button" class="pr-top-logout" data-csp-onclick="hcce0dd2284e2f5">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 4.8h3.2a1.6 1.6 0 0 1 1.6 1.6v11.2a1.6 1.6 0 0 1-1.6 1.6h-3.2"/><path d="M9.6 12h9.6"/><path d="m13.2 8.4 3.6 3.6-3.6 3.6"/><path d="M4.8 4.8v14.4"/></svg>
+                        <span>Logout</span>
+                    </button>
                 </div>
             </header>
+
+                <section class="pr-welcome" aria-label="Sapaan">
+                    <div class="pr-welcome-main">
+                        <div class="pr-welcome-hello">Selamat Datang, <strong id="prWelcomeName">Mitra NexShop</strong></div>
+                        <div class="pr-welcome-date" id="prWelcomeDate">—</div>
+                        <div class="pr-welcome-rule" aria-hidden="true"></div>
+                    </div>
+                    <div class="pr-welcome-wedge" aria-hidden="true">
+                        <div class="pr-clock">
+                            <span class="pr-clock-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/></svg></span>
+                            <span id="prClock">--:--:--</span>
+                        </div>
+                    </div>
+                </section>
 
             <!-- ── Top Header Widgets Row (3 Cards) ── -->
             <div class="tv-top-widgets-grid">
@@ -763,6 +801,7 @@
             <!-- VIEW 1: DASHBOARD (TRANSAKSI STATS & CHART & NEWS)          -->
             <!-- =========================================================== -->
             <div id="view-dashboard" class="tv-console-view active">
+
                 <div class="tv-main-grid-row">
 
                     <!-- Left: Transaksi Metrics & Line Area Chart -->
