@@ -250,9 +250,9 @@
     margin: 0 !important;
     padding: 40px !important;
     background-color: #1D4C82 !important;
-    background-image: url("/images/login-hero.webp") !important;
+    background-image: url("/images/login-hero.webp?v=20261018-hero4") !important;
     background-size: cover !important;
-    background-position: center 38% !important;
+    background-position: center 45% !important;
     border: 0 !important;
     border-radius: 0 !important;
     overflow: hidden !important;
@@ -264,8 +264,8 @@
     position: absolute !important;
     inset: 0 !important;
     background:
-        radial-gradient(120% 90% at 50% 45%, rgba(20, 51, 89, .10), rgba(13, 39, 69, .55) 78%),
-        linear-gradient(180deg, rgba(24, 62, 104, .30), rgba(19, 49, 86, .52)) !important;
+        radial-gradient(120% 90% at 50% 45%, rgba(20, 51, 89, .04), rgba(13, 39, 69, .42) 78%),
+        linear-gradient(180deg, rgba(24, 62, 104, .22), rgba(19, 49, 86, .40)) !important;
     pointer-events: none !important;
 }
 
@@ -467,4 +467,20 @@
     body:has(.nexshop-cookie-banner) .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-guest-auth-wrap.tv-auth-card {
         padding-bottom: 240px !important;
     }
+}
+
+
+/* Scrim lokal di belakang teks: foto tetap jelas, teks tetap >=4.5:1. */
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pr-hero-welcome {
+    position: relative !important;
+    isolation: isolate !important;
+}
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pr-hero-welcome::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: -56px -80px !important;
+    z-index: -1 !important;
+    background: radial-gradient(58% 56% at 50% 44%, rgba(9, 30, 54, .58), rgba(9, 30, 54, 0) 72%) !important;
+    pointer-events: none !important;
 }

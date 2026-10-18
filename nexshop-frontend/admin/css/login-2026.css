@@ -218,9 +218,9 @@ body.nx-login .nx-hero {
     justify-content: center;
     overflow: hidden;
     background-color: #1D4C82;
-    background-image: url("/images/login-hero.webp");
+    background-image: url("/images/login-hero.webp?v=20261018-hero4");
     background-size: cover;
-    background-position: center 38%;
+    background-position: center 45%;
 }
 
 body.nx-login .nx-hero::after {
@@ -228,8 +228,8 @@ body.nx-login .nx-hero::after {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(120% 90% at 50% 45%, rgba(20, 51, 89, .10), rgba(13, 39, 69, .55) 78%),
-        linear-gradient(180deg, rgba(24, 62, 104, .30), rgba(19, 49, 86, .52));
+        radial-gradient(120% 90% at 50% 45%, rgba(20, 51, 89, .04), rgba(13, 39, 69, .42) 78%),
+        linear-gradient(180deg, rgba(24, 62, 104, .22), rgba(19, 49, 86, .40));
     pointer-events: none;
 }
 
@@ -312,4 +312,20 @@ body.nx-login .nx-hero-icons svg {
     body.nx-login .nx-brand {
         margin-bottom: 40px;
     }
+}
+
+
+/* Scrim lokal di belakang teks hero. */
+body.nx-login .nx-hero-inner {
+    position: relative;
+    isolation: isolate;
+}
+
+body.nx-login .nx-hero-inner::before {
+    content: "";
+    position: absolute;
+    inset: -56px -80px;
+    z-index: -1;
+    background: radial-gradient(58% 56% at 50% 44%, rgba(9, 30, 54, .58), rgba(9, 30, 54, 0) 72%);
+    pointer-events: none;
 }
