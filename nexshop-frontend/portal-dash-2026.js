@@ -320,6 +320,33 @@
         }
     }
 
+    function judulTabAuth() {
+        var judul = document.getElementById("axAuthTitle");
+        var sub = document.getElementById("axAuthSubtitle");
+        if (!judul) return;
+
+        function terapkan() {
+            var daftar = document.getElementById("authPaneRegister");
+            var masuk = document.getElementById("authPaneLogin");
+            var modeDaftar = daftar && !daftar.hidden && getComputedStyle(daftar).display !== "none";
+            var modeMasuk = masuk && !masuk.hidden && getComputedStyle(masuk).display !== "none";
+            if (modeDaftar && !modeMasuk) {
+                judul.textContent = "Buat akun reseller";
+                if (sub) sub.textContent = "Daftar gratis, mulai transaksi dengan harga modal mitra.";
+            } else {
+                judul.textContent = "Masuk ke akun";
+                if (sub) sub.textContent = "Selamat datang kembali. Masukkan email dan password untuk melanjutkan.";
+            }
+        }
+
+        ["tabBtnLogin", "tabBtnRegister"].forEach(function (id) {
+            var t = document.getElementById(id);
+            if (t) t.addEventListener("click", function () { setTimeout(terapkan, 60); });
+        });
+        terapkan();
+        [500, 1500, 3000].forEach(function (ms) { setTimeout(terapkan, ms); });
+    }
+
     function mulai() {
         isiJam();
         setInterval(isiJam, 1000);
@@ -333,6 +360,7 @@
         lengkapiRail();
         subteksStatistik();
         isiTampilanStatis();
+        judulTabAuth();
         isiSapaan();
 
         var tier = document.getElementById("sidebarTierBadge");

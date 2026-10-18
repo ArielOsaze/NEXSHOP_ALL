@@ -1,0 +1,509 @@
+/* ==========================================================================
+   Halaman akses portal — replika acuan (split 33/67, panel navy + form 400px)
+   Hanya tampilan; ID, Turnstile, dan alur tidak diubah.
+   ========================================================================== */
+
+.rs-portal-page:has(#sectionAuth:not([hidden])) {
+    background: #FFFFFF !important;
+}
+
+.rs-portal-page #sectionAuth {
+    background: #FFFFFF !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 33fr) minmax(0, 67fr) !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    min-height: 100svh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ── Panel kiri ───────────────────────────────────────────────────────── */
+.rs-portal-page #sectionAuth .tv-auth-intro {
+    display: flex !important;
+    flex-direction: column !important;
+    order: 0 !important;
+    padding: 40px 48px 48px !important;
+    background: #0B1437 !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    min-height: 100% !important;
+    overflow: hidden !important;
+}
+
+.rs-portal-page #sectionAuth .ax-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.rs-portal-page #sectionAuth .ax-brand-mark {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, .08) !important;
+    border: 1px solid rgba(242, 193, 78, .45) !important;
+}
+
+.rs-portal-page #sectionAuth .ax-brand-mark svg {
+    width: 22px !important;
+    height: 22px !important;
+    fill: none !important;
+    stroke: #F2C14E !important;
+    stroke-width: 1.6 !important;
+}
+
+.rs-portal-page #sectionAuth .ax-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    line-height: 1.15 !important;
+}
+
+.rs-portal-page #sectionAuth .ax-brand-text strong {
+    color: #FFFFFF !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.2px !important;
+}
+
+.rs-portal-page #sectionAuth .ax-brand-text small {
+    color: #9AA4C4 !important;
+    font-size: 11px !important;
+    letter-spacing: 1.4px !important;
+    text-transform: uppercase !important;
+}
+
+.rs-portal-page #sectionAuth .ax-hero {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 1 1 auto !important;
+    padding: 24px 0 !important;
+}
+
+.rs-portal-page #sectionAuth .ax-hero svg {
+    width: min(100%, 420px) !important;
+    height: auto !important;
+}
+
+.rs-portal-page #sectionAuth .ax-headline {
+    margin: 0 !important;
+    color: #FFFFFF !important;
+    font-size: 32px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+    letter-spacing: -.4px !important;
+    max-width: 490px !important;
+}
+
+.rs-portal-page #sectionAuth .ax-headline span {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: #FFFFFF !important;
+}
+
+.rs-portal-page #sectionAuth .ax-sub {
+    margin: 12px 0 0 !important;
+    color: #9CA3AF !important;
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+    max-width: 500px !important;
+}
+
+.rs-portal-page #sectionAuth .ax-divider {
+    height: 1px !important;
+    margin: 24px 0 20px !important;
+    background: rgba(255, 255, 255, .14) !important;
+}
+
+.rs-portal-page #sectionAuth .ax-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    margin: 0 !important;
+}
+
+.rs-portal-page #sectionAuth .ax-stats dt {
+    color: #F2A93B !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+}
+
+.rs-portal-page #sectionAuth .ax-stats dd {
+    margin: 2px 0 0 !important;
+    color: #CBD5E1 !important;
+    font-size: 13px !important;
+}
+
+/* Sisa elemen lama di panel kiri tidak dipakai lagi. */
+.rs-portal-page #sectionAuth .tv-auth-trust-list,
+.rs-portal-page #sectionAuth .pr-hero-welcome,
+.rs-portal-page #sectionAuth .tv-auth-kicker {
+    display: none !important;
+}
+
+/* ── Panel kanan ──────────────────────────────────────────────────────── */
+.rs-portal-page #sectionAuth .tv-guest-auth-wrap,
+.rs-portal-page #sectionAuth .tv-auth-card {
+    order: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 56px 24px 32px !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card > * {
+    width: 100% !important;
+    max-width: 400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 28px !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card-logo {
+    width: 34px !important;
+    height: 34px !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card-title {
+    margin: 0 !important;
+    color: #0B1437 !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.5px !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-card-subtitle {
+    margin: 6px 0 0 !important;
+    color: #6B7280 !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-tabs {
+    display: flex !important;
+    gap: 8px !important;
+    margin-bottom: 20px !important;
+    border-bottom: 1px solid #E5E7EB !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-tab {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    color: #6B7280 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 10px 2px !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-tab.active,
+.rs-portal-page #sectionAuth .tv-auth-tab[aria-selected="true"] {
+    color: #0B1437 !important;
+    border-bottom-color: #0B1437 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-separation-note {
+    background: #F8FAFC !important;
+    border: 1px solid #E5E7EB !important;
+    border-left: 3px solid #0E6A9B !important;
+    border-radius: 8px !important;
+    color: #475569 !important;
+    font-size: 12.5px !important;
+    padding: 10px 12px !important;
+    margin-bottom: 20px !important;
+}
+
+.rs-portal-page #sectionAuth .form-label,
+.rs-portal-page #sectionAuth label.form-label {
+    display: block !important;
+    margin-bottom: 6px !important;
+    color: #0B1437 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page #sectionAuth .form-control,
+.rs-portal-page #sectionAuth input.form-control,
+.rs-portal-page #sectionAuth select.form-control,
+.rs-portal-page #sectionAuth textarea.form-control {
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 9px 12px !important;
+    border: 1px solid #D1D5DB !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    color: #0B1437 !important;
+    font-size: 14px !important;
+}
+
+.rs-portal-page #sectionAuth .form-control::placeholder {
+    color: #9CA3AF !important;
+}
+
+.rs-portal-page #sectionAuth .form-control:focus {
+    border-color: #0E6A9B !important;
+    box-shadow: 0 0 0 3px rgba(14, 106, 155, .12) !important;
+    outline: 0 !important;
+}
+
+.rs-portal-page #sectionAuth .ax-bantuan,
+.rs-portal-page #sectionAuth small.ax-bantuan {
+    display: block !important;
+    margin-top: 6px !important;
+    color: #6B7280 !important;
+    font-size: 12px !important;
+}
+
+.rs-portal-page #sectionAuth .pw-lihat {
+    color: #0B1437 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    margin-top: 16px !important;
+    background: #0B1437 !important;
+    border: 1px solid #0B1437 !important;
+    border-radius: 8px !important;
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-primary svg {
+    width: 18px !important;
+    height: 18px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.7 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-portal-password-link {
+    display: block !important;
+    margin: 12px auto 0 !important;
+    color: #0B1437 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-error-message,
+.rs-portal-page #sectionAuth .auth-error {
+    margin: 0 0 14px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+}
+
+.rs-portal-page #sectionAuth .tv-auth-error-message:not(:empty) {
+    background: #FEF2F2 !important;
+    border: 1px solid #FECACA !important;
+    color: #B91C1C !important;
+    padding: 10px 12px !important;
+}
+
+/* Bukti kata sandi & kotak syarat */
+.rs-portal-page #sectionAuth .pw-strength,
+.rs-portal-page #sectionAuth .reg-requirements {
+    margin-top: 8px !important;
+    padding: 12px !important;
+    background: #F3F4F6 !important;
+    border-radius: 8px !important;
+}
+
+.rs-portal-page #sectionAuth .reg-requirements li,
+.rs-portal-page #sectionAuth .reg-requirements span {
+    color: #6B7280 !important;
+    font-size: 13px !important;
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .rs-portal-page #sectionAuth .tv-auth-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .rs-portal-page #sectionAuth .tv-auth-intro {
+        display: none !important;
+    }
+
+    .rs-portal-page #sectionAuth .tv-guest-auth-wrap,
+    .rs-portal-page #sectionAuth .tv-auth-card {
+        padding: 28px 18px 120px !important;
+    }
+
+    .rs-portal-page #sectionAuth .tv-auth-card-title {
+        font-size: 24px !important;
+    }
+}
+
+/* ── Penempatan paksa (mengalahkan lapisan lama yang memakai order) ──── */
+html body.rs-portal-page #sectionAuth .tv-auth-intro {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    order: 0 !important;
+    display: flex !important;
+}
+
+html body.rs-portal-page #sectionAuth .tv-guest-auth-wrap,
+html body.rs-portal-page #sectionAuth .tv-auth-card {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    order: 0 !important;
+    display: block !important;
+}
+
+html body.rs-portal-page #sectionAuth .ax-brand,
+html body.rs-portal-page #sectionAuth .ax-hero {
+    display: flex !important;
+}
+
+html body.rs-portal-page #sectionAuth .ax-stats {
+    display: grid !important;
+}
+
+html body.rs-portal-page #sectionAuth .ax-headline,
+html body.rs-portal-page #sectionAuth .ax-sub,
+html body.rs-portal-page #sectionAuth .ax-divider {
+    display: block !important;
+}
+
+html body.rs-portal-page #sectionAuth .tv-auth-trust-list,
+html body.rs-portal-page #sectionAuth .pr-hero-welcome,
+html body.rs-portal-page #sectionAuth .tv-auth-kicker {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    html body.rs-portal-page #sectionAuth .tv-auth-intro {
+        display: none !important;
+    }
+
+    html body.rs-portal-page #sectionAuth .tv-guest-auth-wrap,
+    html body.rs-portal-page #sectionAuth .tv-auth-card {
+        grid-column: 1 !important;
+    }
+}
+
+/* Isi panel kiri dibungkus agar tidak tersapu aturan lama. */
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-intro .ax-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-guest-auth-wrap,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-card {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    order: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 56px 24px 32px !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-card > * {
+    max-width: 400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Kontras teks panel kiri + ukuran kolom sesuai acuan. */
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-layout {
+    grid-template-columns: 33fr 67fr !important;
+}
+
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-brand-text strong,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-panel h1,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-headline,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-headline span {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    background: none !important;
+}
+
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-sub,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-panel p {
+    color: #9CA3AF !important;
+    -webkit-text-fill-color: #9CA3AF !important;
+}
+
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-stats dt {
+    color: #F2A93B !important;
+    -webkit-text-fill-color: #F2A93B !important;
+}
+
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .ax-stats dd {
+    color: #CBD5E1 !important;
+    -webkit-text-fill-color: #CBD5E1 !important;
+}
+
+/* Kolom form 400px dan tab di dalamnya. */
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth #authPaneLogin,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth #authPaneRegister,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-card-head,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-tabs,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-separation-note,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-card-title,
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-card-subtitle {
+    width: 100% !important;
+    max-width: 400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-card-title {
+    font-size: 30px !important;
+}
+
+html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-card-subtitle {
+    font-size: 14px !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: #6B7280 !important;
+    font-weight: 400 !important;
+}
+
+/* Banner cookie jangan menutupi kolom form saat login. */
+@media (min-width: 901px) {
+    body:has(.nexshop-cookie-banner) .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-card {
+        padding-bottom: 120px !important;
+    }
+}
