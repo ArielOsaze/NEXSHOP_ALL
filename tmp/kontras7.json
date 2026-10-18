@@ -1,0 +1,50 @@
+{
+ "total": 5,
+ "contoh": [
+  {
+   "halaman": "dashboard view-tiers",
+   "teks": "Silver",
+   "kelas": "tv-portal-tier-title",
+   "warna": "rgb(218,210,196)",
+   "latar": "rgb(241,246,249)",
+   "ukuran": 16,
+   "rasio": 1.38
+  },
+  {
+   "halaman": "dashboard view-tiers",
+   "teks": "Gold",
+   "kelas": "tv-portal-tier-title",
+   "warna": "rgb(232,199,102)",
+   "latar": "rgb(241,246,249)",
+   "ukuran": 16,
+   "rasio": 1.51
+  },
+  {
+   "halaman": "dashboard view-tiers",
+   "teks": "Platinum",
+   "kelas": "tv-portal-tier-title",
+   "warna": "rgb(205,213,222)",
+   "latar": "rgb(241,246,249)",
+   "ukuran": 16,
+   "rasio": 1.36
+  },
+  {
+   "halaman": "dashboard view-api",
+   "teks": "Simpan Pengaturan Keamanan",
+   "kelas": "",
+   "warna": "rgb(255,255,255)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 13.5,
+   "rasio": 1
+  },
+  {
+   "halaman": "dashboard view-settings",
+   "teks": "Simpan Perubahan",
+   "kelas": "",
+   "warna": "rgb(255,255,255)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 13.5,
+   "rasio": 1
+  }
+ ]
+}

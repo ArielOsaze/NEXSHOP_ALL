@@ -1,0 +1,10 @@
+const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
+const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
+(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
+p.on("pageerror",e=>console.log("PAGEERROR:",e.message,"\n",(e.stack||"").split("\n").slice(0,4).join("\n")));
+p.on("console",m=>{if(m.type()==="error")console.log("CONSOLE:",m.text().slice(0,300));});
+await p.evaluateOnNewDocument(()=>{sessionStorage.setItem("nexshop-reseller-token","fixture-token");sessionStorage.setItem("nexshop-reseller-user",JSON.stringify({fullname:"Ariel Budi",member_code:"M26001BQCNW46PT"}));});
+await p.setViewport({width:1440,height:900});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});
+await new Promise(r=>setTimeout(r,2500));
+console.log("status:",await p.evaluate(()=>{const a=document.getElementById("sectionAuth");const d=document.getElementById("sectionDashboard");return{auth:a?!a.hidden:null,dash:d?!d.hidden:null};}));
+await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

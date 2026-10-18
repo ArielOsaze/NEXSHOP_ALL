@@ -1,0 +1,8 @@
+const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
+const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
+(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
+await p.evaluateOnNewDocument(()=>{sessionStorage.setItem("nexshop-reseller-token","fixture-token");sessionStorage.setItem("nexshop-reseller-user",JSON.stringify({fullname:"Ariel Budi",member_code:"M26001BQCNW46PT"}));});
+await p.setViewport({width:1907,height:966});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});await new Promise(r=>setTimeout(r,1000));
+console.log(JSON.stringify(await p.evaluate(()=>{const g=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();const c=getComputedStyle(e);return{x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),pad:c.padding,mar:c.margin,disp:c.display,cols:c.gridTemplateColumns};};
+return{main:g(".tv-console-main"),view:g("#view-dashboard"),widgets:g(".tv-top-widgets-grid"),card:g(".tv-card-widget"),banner:g(".pr-welcome"),bannerWedge:g(".pr-welcome-wedge"),search:g(".pr-menu-search"),searchInput:g("#prMenuSearch"),searchIcon:g(".pr-menu-search svg"),navlabel:g(".pr-navlabel"),chart:g(".tv-chart-container"),doc:document.documentElement.scrollWidth,win:innerWidth};}),null,2));
+await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

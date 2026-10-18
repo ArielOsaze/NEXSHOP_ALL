@@ -1,0 +1,14 @@
+const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
+const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
+(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));
+await p.evaluateOnNewDocument(()=>{sessionStorage.setItem("nexshop-reseller-token","fixture-token");sessionStorage.setItem("nexshop-reseller-user",JSON.stringify({fullname:"Ariel Osaze Koinda Budi",member_code:"M26001BQCNW46PT"}));});
+await p.setViewport({width:1440,height:1000});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});await new Promise(r=>setTimeout(r,2500));
+const nama=await p.evaluate(()=>document.getElementById("tvdName").textContent.trim());
+await p.evaluate(()=>document.querySelector('.tvd-btn-ghost[data-view-target]').click());await new Promise(r=>setTimeout(r,900));
+const mut=await p.evaluate(()=>({aktif:document.querySelector(".tv-console-view.active")?.id,target:document.querySelector('.tvd-btn-ghost').getAttribute("data-view-target")}));
+await p.evaluate(()=>document.querySelector('.tvd-btn-gold[data-view-target]').click());await new Promise(r=>setTimeout(r,900));
+const dep=await p.evaluate(()=>document.querySelector(".tv-console-view.active")?.id);
+await p.evaluate(()=>{document.querySelector('.tv-nav-link[data-view="view-dashboard"]').click()});await new Promise(r=>setTimeout(r,900));
+await p.screenshot({path:"C:/Users/ariel/Documents/NexShop 1.2/tmp/fix-dash.png"});
+console.log(JSON.stringify({nama,mut,dep,errs},null,1));
+await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

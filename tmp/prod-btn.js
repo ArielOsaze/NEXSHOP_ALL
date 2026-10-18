@@ -1,0 +1,13 @@
+const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
+(async()=>{const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
+await p.setViewport({width:1440,height:900});await p.goto("https://nexshop.cloud/portal-reseller",{waitUntil:"networkidle2"});await new Promise(r=>setTimeout(r,3000));
+await p.evaluate(()=>{const a=document.getElementById("sectionAuth");if(a)a.hidden=true;const d=document.getElementById("sectionDashboard");if(d){d.hidden=false;d.style.setProperty("display","grid","important");}});
+await new Promise(r=>setTimeout(r,1200));
+const sebelum=await p.evaluate(()=>document.querySelector(".tv-console-view.active")?.id||null);
+await p.evaluate(()=>document.querySelector(".tvd-btn-ghost")?.click());await new Promise(r=>setTimeout(r,900));
+const mut=await p.evaluate(()=>document.querySelector(".tv-console-view.active")?.id||null);
+await p.evaluate(()=>document.querySelector('.tv-nav-link[data-view="view-dashboard"]')?.click());await new Promise(r=>setTimeout(r,700));
+await p.evaluate(()=>document.querySelector(".tvd-btn-gold")?.click());await new Promise(r=>setTimeout(r,900));
+const dep=await p.evaluate(()=>document.querySelector(".tv-console-view.active")?.id||null);
+console.log(JSON.stringify({sebelum,mut,dep}));
+await b.close();})().catch(e=>{console.error(e);process.exit(1)});

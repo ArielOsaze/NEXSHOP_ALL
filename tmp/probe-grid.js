@@ -1,0 +1,7 @@
+const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
+const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
+(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
+await p.evaluateOnNewDocument(()=>{sessionStorage.setItem("nexshop-reseller-token","fixture-token");sessionStorage.setItem("nexshop-reseller-user",JSON.stringify({fullname:"Ariel Budi",member_code:"M26001BQCNW46PT"}));});
+await p.setViewport({width:1600,height:1000});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});await new Promise(r=>setTimeout(r,1600));
+console.log(JSON.stringify(await p.evaluate(()=>{const g=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return{y:Math.round(r.y),h:Math.round(r.height),x:Math.round(r.x),w:Math.round(r.width)}};const seg=[...document.querySelectorAll(".tvd-seg button")].map(b=>[b.textContent.trim(),getComputedStyle(b).color,Math.round(b.getBoundingClientRect().width)]);return{top:g(".tvd-top"),bal:g(".tvd-balance"),grid4:g(".tvd-grid4"),mid:g(".tvd-mid"),chart:g(".tvd-chart"),rail:g(".tvd-rail"),lvl:g(".tvd-level"),seg};}),null,2));
+await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

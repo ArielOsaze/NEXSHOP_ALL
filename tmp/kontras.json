@@ -1,0 +1,365 @@
+{
+ "total": 89,
+ "contoh": [
+  {
+   "halaman": "login",
+   "teks": "Masuk",
+   "kelas": "",
+   "warna": "rgb(11,84,120)",
+   "latar": "rgb(46,127,203)",
+   "ukuran": 14,
+   "rasio": 1.96
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "NexShop",
+   "kelas": "",
+   "warna": "rgb(18,36,46)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 15,
+   "rasio": 1.1
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "Partner Portal",
+   "kelas": "tv-brand-sub",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 12.8,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "Utama",
+   "kelas": "pr-navlabel",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 10,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "Transaksi",
+   "kelas": "pr-navlabel",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 10,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "Akun",
+   "kelas": "pr-navlabel",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 10,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "AO",
+   "kelas": "tv-user-avatar",
+   "warna": "rgb(11,23,57)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 12,
+   "rasio": 1
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "Versi 1.0.0",
+   "kelas": "",
+   "warna": "rgb(95,103,133)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 11.5,
+   "rasio": 3.15
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "Gold",
+   "kelas": "",
+   "warna": "rgb(154,123,31)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 13,
+   "rasio": 4.02
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "Lihat benefit",
+   "kelas": "tvd-level-link",
+   "warna": "rgb(46,127,203)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 12.5,
+   "rasio": 4.19
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "7%",
+   "kelas": "",
+   "warna": "rgb(154,123,31)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 13,
+   "rasio": 4.02
+  },
+  {
+   "halaman": "dashboard",
+   "teks": "3 dari 4",
+   "kelas": "tvd-sec-chip",
+   "warna": "rgb(180,119,15)",
+   "latar": "rgb(255,246,229)",
+   "ukuran": 15,
+   "rasio": 3.5
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "NexShop",
+   "kelas": "",
+   "warna": "rgb(18,36,46)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 15,
+   "rasio": 1.1
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Partner Portal",
+   "kelas": "tv-brand-sub",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 12.8,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Utama",
+   "kelas": "pr-navlabel",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 10,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Transaksi",
+   "kelas": "pr-navlabel",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 10,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Akun",
+   "kelas": "pr-navlabel",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 10,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "AO",
+   "kelas": "tv-user-avatar",
+   "warna": "rgb(11,23,57)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 12,
+   "rasio": 1
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Versi 1.0.0",
+   "kelas": "",
+   "warna": "rgb(95,103,133)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 11.5,
+   "rasio": 3.15
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Produk",
+   "kelas": "",
+   "warna": "rgb(107,114,128)",
+   "latar": "rgb(241,246,249)",
+   "ukuran": 13,
+   "rasio": 4.44
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Request Produk",
+   "kelas": "",
+   "warna": "rgb(196,186,168)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 13.5,
+   "rasio": 1.92
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Unduh Harga Tier Saya",
+   "kelas": "",
+   "warna": "rgb(196,186,168)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 13.5,
+   "rasio": 1.92
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Rincian Harga Semua Level",
+   "kelas": "",
+   "warna": "rgb(11,84,120)",
+   "latar": "rgb(14,106,155)",
+   "ukuran": 13.5,
+   "rasio": 1.39
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "JSON",
+   "kelas": "",
+   "warna": "rgb(196,186,168)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 13.5,
+   "rasio": 1.92
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Grid Foto",
+   "kelas": "tv-btn-deposit-action",
+   "warna": "rgb(255,255,255)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 13.5,
+   "rasio": 1
+  },
+  {
+   "halaman": "dashboard view-products",
+   "teks": "Tabel Rinci",
+   "kelas": "tv-btn-deposit-action",
+   "warna": "rgb(196,186,168)",
+   "latar": "rgb(14,106,155)",
+   "ukuran": 13.5,
+   "rasio": 3.08
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "NexShop",
+   "kelas": "",
+   "warna": "rgb(18,36,46)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 15,
+   "rasio": 1.1
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Partner Portal",
+   "kelas": "tv-brand-sub",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 12.8,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Utama",
+   "kelas": "pr-navlabel",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 10,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Transaksi",
+   "kelas": "pr-navlabel",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 10,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Akun",
+   "kelas": "pr-navlabel",
+   "warna": "rgb(91,113,128)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 10,
+   "rasio": 3.44
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "AO",
+   "kelas": "tv-user-avatar",
+   "warna": "rgb(11,23,57)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 12,
+   "rasio": 1
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Versi 1.0.0",
+   "kelas": "",
+   "warna": "rgb(95,103,133)",
+   "latar": "rgb(11,23,57)",
+   "ukuran": 11.5,
+   "rasio": 3.15
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Transaksi",
+   "kelas": "",
+   "warna": "rgb(107,114,128)",
+   "latar": "rgb(241,246,249)",
+   "ukuran": 13,
+   "rasio": 4.44
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "QRIS Instan",
+   "kelas": "tv-btn-deposit-action tv-deposit-method-",
+   "warna": "rgb(255,255,255)",
+   "latar": "rgb(255,255,255)",
+   "ukuran": 13.5,
+   "rasio": 1
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "BCA VA",
+   "kelas": "tv-btn-deposit-action tv-deposit-method-",
+   "warna": "rgb(196,186,168)",
+   "latar": "rgb(14,106,155)",
+   "ukuran": 13.5,
+   "rasio": 3.08
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Mandiri VA",
+   "kelas": "tv-btn-deposit-action tv-deposit-method-",
+   "warna": "rgb(196,186,168)",
+   "latar": "rgb(14,106,155)",
+   "ukuran": 13.5,
+   "rasio": 3.08
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Rp 100.000",
+   "kelas": "tv-btn-deposit-action",
+   "warna": "rgb(196,186,168)",
+   "latar": "rgb(14,106,155)",
+   "ukuran": 13,
+   "rasio": 3.08
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Rp 250.000",
+   "kelas": "tv-btn-deposit-action",
+   "warna": "rgb(196,186,168)",
+   "latar": "rgb(14,106,155)",
+   "ukuran": 13,
+   "rasio": 3.08
+  },
+  {
+   "halaman": "dashboard view-deposit",
+   "teks": "Rp 500.000",
+   "kelas": "tv-btn-deposit-action",
+   "warna": "rgb(196,186,168)",
+   "latar": "rgb(14,106,155)",
+   "ukuran": 13,
+   "rasio": 3.08
+  }
+ ]
+}

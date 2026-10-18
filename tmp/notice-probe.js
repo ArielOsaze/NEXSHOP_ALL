@@ -1,0 +1,10 @@
+const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
+const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
+(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
+await p.setViewport({width:390,height:900});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});await p.waitForSelector("#sectionAuth",{visible:true});
+await p.evaluate(()=>document.getElementById("tabBtnRegister")?.click());await new Promise(r=>setTimeout(r,500));
+console.log(JSON.stringify(await p.evaluate(()=>{const n=document.querySelector(".tv-auth-separation-note, .reg-notice, #authSeparationNote")||document.querySelector("#sectionAuth .tv-auth-note");
+const s=n?getComputedStyle(n):null;const strong=n?n.querySelector("strong"):null;
+const bar=document.querySelector("#pwStrength .pw-strength-bar i");
+return{noteCls:n?String(n.className):null,noteBg:s?s.backgroundColor:null,noteColor:s?s.color:null,strong:strong?getComputedStyle(strong).color:null,barW:bar?getComputedStyle(bar).width:null,barVar:bar?bar.style.getPropertyValue("--pr-maju"):null};}),null,2));
+await p.screenshot({path:"C:/Users/ariel/Documents/NexShop 1.2/tmp/fix-390.png"});await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

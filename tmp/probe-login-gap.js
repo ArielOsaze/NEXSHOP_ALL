@@ -1,0 +1,6 @@
+const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
+const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
+(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
+await p.setViewport({width:1180,height:983});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});await new Promise(r=>setTimeout(r,1500));
+console.log(JSON.stringify(await p.evaluate(()=>{const h=document.getElementById("loginEmailBantuan");const l=document.querySelectorAll("#authPaneLogin label")[1];const inp=document.getElementById("loginPassword");const btn=document.getElementById("btnLoginSubmit");const svg=btn?btn.querySelector("svg"):null;const r=e=>e?e.getBoundingClientRect():null;return{gapHelperKeLabel:Math.round(r(l).top-r(h).bottom),gapLabelKeInput:Math.round(r(inp).top-r(l).bottom),svg:svg?[Math.round(svg.getBoundingClientRect().width),getComputedStyle(svg).stroke]:null};})));
+await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});

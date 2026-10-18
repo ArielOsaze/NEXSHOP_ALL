@@ -1,0 +1,7 @@
+const puppeteer=require("C:/Users/ariel/Documents/NexShop 1.2/node_modules/puppeteer-core");
+const {startPortalFixture}=require("C:/Users/ariel/Documents/NexShop 1.2/regtest/portal-reseller-fixture");
+(async()=>{const f=await startPortalFixture();const b=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new",args:["--no-sandbox"]});const p=await b.newPage();
+await p.evaluateOnNewDocument(()=>{sessionStorage.setItem("nexshop-reseller-token","fixture-token");sessionStorage.setItem("nexshop-reseller-user",JSON.stringify({fullname:"Ariel Budi",member_code:"M26001BQCNW46PT"}));});
+await p.setViewport({width:390,height:844});await p.goto(f.base+"/portal-reseller",{waitUntil:"networkidle2"});await new Promise(r=>setTimeout(r,1500));
+console.log(JSON.stringify(await p.evaluate(()=>{const el=document.getElementById("sectionDashboard");const hits=[];const walk=(rs,sheet)=>{for(const r of rs){if(r.cssRules)walk(r.cssRules,sheet);else if(r.style&&r.style.gridTemplateColumns){try{if(el.matches(r.selectorText))hits.push([sheet,r.selectorText.slice(0,110),r.style.getPropertyPriority("grid-template-columns")])}catch(e){}}}};for(const s of document.styleSheets){const h=(s.href||"inline").split("/").pop();try{walk(s.cssRules,h)}catch(e){}}return {hits,inline:el.getAttribute("style"),cls:el.className};}),null,2));
+await b.close();await new Promise(r=>f.server.close(r));})().catch(e=>{console.error(e);process.exit(1)});
