@@ -2913,3 +2913,78 @@ html body .nws-side-item__meta,
 html body .nws-side-item__meta * {
     font-size: 11.5px !important;
 }
+
+/* ==========================================================================
+   PERBAIKAN OVERFLOW RAIL TERPOPULER (terukur: 2px di 1024px)
+   Anak flex kolom punya min-width: auto, sehingga judul panjang mendorong
+   rail 2px melewati tepi dokumen. Solusi bakunya min-width: 0.
+   ========================================================================== */
+.nws-popular__item { min-width: 0; }
+.nws-popular__item > span { min-width: 0; }
+.nws-popular__title { overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   SKELETON GAMBAR
+   Kartu berita tampil lebih rapi saat jaringan lambat: wadah gambar sudah
+   punya bentuk (aspect-ratio) dan kilau halus, jadi tidak ada lompatan tata
+   letak ketika gambar selesai dimuat.
+   ========================================================================== */
+.article-card__media,
+.nws-side-item__media,
+.hero-media {
+    background: linear-gradient(100deg, var(--nws-band) 30%, rgba(255,255,255,.06) 50%, var(--nws-band) 70%);
+    background-size: 220% 100%;
+    animation: nwsKilau 1.4s var(--nws-ease, ease-in-out) infinite;
+}
+.article-card__media img,
+.nws-side-item__media img,
+.hero-media img { opacity: 0; transition: opacity .35s var(--nws-ease, ease-in-out); }
+.article-card__media img.nws-dimuat,
+.nws-side-item__media img.nws-dimuat,
+.hero-media img.nws-dimuat { opacity: 1; }
+.article-card__media:has(img.nws-dimuat),
+.nws-side-item__media:has(img.nws-dimuat),
+.hero-media:has(img.nws-dimuat) { animation: none; background: var(--nws-band); }
+
+@keyframes nwsKilau {
+    0% { background-position: 120% 0; }
+    100% { background-position: -20% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .article-card__media, .nws-side-item__media, .hero-media { animation: none; }
+    .article-card__media img, .nws-side-item__media img, .hero-media img { transition: none; }
+}
+
+/* ==========================================================================
+   SARAN PENCARIAN
+   Kotak saran menempel di bawah kolom cari. Latar solid + garis supaya
+   terbaca di atas konten apa pun (bukan bayangan transparan).
+   ========================================================================== */
+.nws-search { position: relative; }
+.nws-saran {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: var(--nws-paper, #ffffff);
+    border: 1px solid var(--nws-line);
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    overflow: hidden;
+}
+.nws-saran__item {
+    display: block;
+    padding: 0.5rem 0.7rem;
+    color: var(--nws-ink);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    text-decoration: none;
+    border-bottom: 1px solid var(--nws-line);
+}
+.nws-saran__item:last-child { border-bottom: 0; }
+.nws-saran__item:hover,
+.nws-saran__item:focus-visible {
+    background: var(--nws-band);
+    color: var(--nws-accent, #22D3EE);
+}

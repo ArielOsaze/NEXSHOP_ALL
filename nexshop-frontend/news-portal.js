@@ -1162,6 +1162,7 @@ function renderSubscribe() {
         }
         els.grid.innerHTML = articles.map(renderCard).join("");
         renderTopik(articles);
+        pantauGambar();
         sisipIklanDalamDaftar();
     }
 
@@ -1466,6 +1467,54 @@ function renderSubscribe() {
         });
     }
 
+    /* ─────────────────────────────────────────────────────────────────────
+       SARAN PENCARIAN (autocomplete)
+
+       Portal berita besar menyarankan judul saat pembaca mulai mengetik;
+       tanpa ini pembaca menebak kata kunci dan sering mendarat di
+       "tidak ada hasil". Saran diambil dari API yang sama dengan daftar.
+       ───────────────────────────────────────────────────────────────────── */
+    var kotakSaran = null;
+    function tutupSaran() {
+        if (kotakSaran && kotakSaran.parentNode) kotakSaran.parentNode.removeChild(kotakSaran);
+        kotakSaran = null;
+    }
+
+    function tampilkanSaran(daftar) {
+        tutupSaran();
+        if (!daftar.length || !els.searchInput || !els.searchInput.parentNode) return;
+        var kotak = document.createElement("div");
+        kotak.className = "nws-saran";
+        kotak.innerHTML = daftar.map(function (a) {
+            return '<a class="nws-saran__item" href="' + esc(articlePath(a.slug)) + '">'
+                + esc(a.title || "") + "</a>";
+        }).join("");
+        els.searchInput.parentNode.appendChild(kotak);
+        kotakSaran = kotak;
+    }
+
+    var jamSaran = null;
+    if (els.searchInput) {
+        els.searchInput.addEventListener("input", function () {
+            var kata = els.searchInput.value.trim();
+            if (jamSaran) clearTimeout(jamSaran);
+            if (kata.length < 3) { tutupSaran(); return; }
+            jamSaran = setTimeout(function () {
+                fetch(API_BASE + "/news/articles?search=" + encodeURIComponent(kata) + "&limit=5", { headers: { Accept: "application/json" } })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (j) { tampilkanSaran(((j && j.data) || []).slice(0, 5)); })
+                    .catch(tutupSaran);
+            }, 250);
+        });
+        els.searchInput.addEventListener("blur", function () { setTimeout(tutupSaran, 200); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") tutupSaran(); });
+        els.searchInput.addEventListener("keydown", function (e) {
+            if (e.key !== "Enter" || !kotakSaran) return;
+            var pertama = kotakSaran.querySelector(".nws-saran__item");
+            if (pertama) { e.preventDefault(); window.location.href = pertama.getAttribute("href"); }
+        });
+    }
+
     if (els.searchForm) {
         els.searchForm.addEventListener("submit", function (event) {
             event.preventDefault();
@@ -1479,6 +1528,19 @@ function renderSubscribe() {
     /* ─────────────────────────────────────────────────────────────────────
        Pemicu
        ───────────────────────────────────────────────────────────────────── */
+
+    /* Skeleton gambar: setiap gambar kartu diberi kelas setelah benar-benar
+       termuat, jadi kilau latar berhenti dan gambar memudar masuk. */
+    function pantauGambar() {
+        var daftar = document.querySelectorAll(".article-card__media img, .nws-side-item__media img, .hero-media img");
+        for (var i = 0; i < daftar.length; i += 1) {
+            (function (img) {
+                if (img.complete && img.naturalWidth > 0) { img.classList.add("nws-dimuat"); return; }
+                img.addEventListener("load", function () { img.classList.add("nws-dimuat"); }, { once: true });
+                img.addEventListener("error", function () { img.classList.add("nws-dimuat"); }, { once: true });
+            })(daftar[i]);
+        }
+    }
 
     renderMarket();
     renderPilihanEditor();

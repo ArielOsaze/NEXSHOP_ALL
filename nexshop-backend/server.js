@@ -293,6 +293,7 @@ app.get("/", (req, res) => {
 app.get("/berita/rss.xml", ssrController.renderRss);
 // Peta situs berita (seluruh artikel) — juga harus sebelum /berita/:slug
 app.get("/berita/sitemap.xml", ssrController.renderNewsSitemap);
+    app.get("/berita/news-sitemap.xml", ssrController.renderGoogleNewsSitemap);
 app.get("/berita/:slug", ssrController.renderArticle);
 
 // =========================

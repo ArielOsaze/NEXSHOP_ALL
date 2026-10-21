@@ -245,6 +245,54 @@ exports.renderRss = async (req, res) => {
 *   Berkas ini dibuat saat diminta (bukan berkas tetap) supaya selalu
 *   memuat artikel terbaru tanpa perlu diperbarui manual.
 */
+/**
+ * GET /berita/news-sitemap.xml
+ * Peta situs format Google News. Berbeda dari sitemap biasa:
+ *   - hanya artikel 48 jam terakhir (batas Google News)
+ *   - memakai namespace news: dengan nama media + bahasa
+ * Sitemap ini yang membuat artikel baru cepat terindeks di Google News.
+ */
+exports.renderGoogleNewsSitemap = async (req, res) => {
+try {
+const situs = "https://nexshop.cloud";
+const batas = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
+
+const { data, error } = await supabase
+    .from("news_articles")
+    .select("slug,title,published_at")
+    .eq("status", "published")
+    .gte("published_at", batas)
+    .lte("published_at", new Date().toISOString())
+    .order("published_at", { ascending: false })
+    .limit(1000);
+if (error) throw error;
+
+const baris = (a) => [
+    "  <url>",
+    `    <loc>${escapeHtml(`${situs}/berita/${encodeURIComponent(a.slug)}`)}</loc>`,
+    "    <news:news>",
+    "      <news:publication>",
+    "        <news:name>NexShop News</news:name>",
+    "        <news:language>id</news:language>",
+    "      </news:publication>",
+    `      <news:publication_date>${new Date(a.published_at).toISOString()}</news:publication_date>`,
+    `      <news:title>${escapeHtml(a.title || "")}</news:title>`,
+    "    </news:news>",
+    "  </url>"
+].join("\n");
+
+res.type("application/xml").send([
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">',
+    ...(data || []).map(baris),
+    "</urlset>"
+].join("\n"));
+} catch (err) {
+console.error("renderGoogleNewsSitemap error:", err && err.message);
+res.status(500).type("text/plain").send("Gagal memuat peta situs berita.");
+}
+};
+
 exports.renderNewsSitemap = async (req, res) => {
 try {
 const situs = "https://nexshop.cloud";
