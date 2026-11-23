@@ -84,6 +84,19 @@ input:focus,select:focus{outline:2px solid var(--cyan2);outline-offset:1px;borde
 .hnav a:hover{color:var(--ink)}
 .hnav a[aria-current="page"]{color:var(--ink);font-weight:600}
 @media(max-width:820px){.hnav{display:none}}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 20px;font-size:13px;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+.foot-col b{display:block;color:var(--ink);font-size:13px;margin-bottom:8px}
+.foot-col a{display:block;color:var(--muted);text-decoration:none;margin-bottom:6px}
+.foot-col a:hover{color:var(--ink)}
+.foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none}
+.foot-brand img{width:18px;height:18px;object-fit:contain}
+.foot-col p{margin:8px 0 0;font-size:12.5px;line-height:1.5}
+.foot-bawah{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:12.5px}
+.foot-xinet{margin-left:auto}
+.foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}.foot-xinet{margin-left:0}}
 </style>
 </head>
 <body>
@@ -154,16 +167,34 @@ input:focus,select:focus{outline:2px solid var(--cyan2);outline-offset:1px;borde
   </div>
 </main>
 
-<script src="/checkout-app.js?v=20261123-ck1" defer></script>
+<script src="/checkout-app.js?v=20261124-2" defer></script>
 <footer class="foot">
-  <div class="wrap foot-in">
-    <span class="foot-brand"><img src="/images/nexshop-logo.webp" alt="">NexShop</span>
-    <nav aria-label="Tautan footer">
+  <div class="wrap foot-grid">
+    <div class="foot-col">
+      <a class="foot-brand" href="/"><img src="/images/nexshop-logo.webp" alt="">NexShop</a>
+      <p>Top up game, pulsa, dan token dengan QRIS. Diproses otomatis 24 jam.</p>
+    </div>
+    <div class="foot-col">
+      <b>Navigasi</b>
       <a href="/">Beranda</a>
       <a href="/topup">Top Up</a>
       <a href="/marketplace">Marketplace</a>
       <a href="/berita">Berita</a>
-    </nav>
+    </div>
+    <div class="foot-col">
+      <b>Bantuan</b>
+      <a href="/syarat">Syarat &amp; Ketentuan</a>
+      <a href="/syarat#refund">Kebijakan Refund</a>
+      <a href="/syarat#kontak">Hubungi Kami</a>
+    </div>
+    <div class="foot-col">
+      <b>Pembayaran</b>
+      <a href="/syarat#pembayaran">QRIS</a>
+      <span style="display:block;color:var(--muted);font-size:12.5px">Merchant Xinet Group</span>
+    </div>
+  </div>
+  <div class="wrap foot-bawah">
+    <span>© 2026 NexShop</span>
     <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
   </div>
 </footer>

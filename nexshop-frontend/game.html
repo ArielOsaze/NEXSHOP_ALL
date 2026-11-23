@@ -62,6 +62,19 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
 .foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}.ringkas{position:static}.hnav{display:none}}
 @media(max-width:640px){.foot-xinet{margin-left:0;width:100%}.wrap{padding:20px 16px 40px}}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 20px;font-size:13px;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+.foot-col b{display:block;color:var(--ink);font-size:13px;margin-bottom:8px}
+.foot-col a{display:block;color:var(--muted);text-decoration:none;margin-bottom:6px}
+.foot-col a:hover{color:var(--ink)}
+.foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none}
+.foot-brand img{width:18px;height:18px;object-fit:contain}
+.foot-col p{margin:8px 0 0;font-size:12.5px;line-height:1.5}
+.foot-bawah{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:12.5px}
+.foot-xinet{margin-left:auto}
+.foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}.foot-xinet{margin-left:0}}
 </style>
 </head>
 <body>
@@ -89,18 +102,20 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
 
   <div class="grid2">
     <section class="card">
-      <h2>Pilih nominal</h2>
-      <div class="denoms" id="denoms"><p class="hint">Memuat nominal…</p></div>
-
-      <div class="field" style="margin-top:24px">
+      <h2>Masukkan ID</h2>
+      <div class="field">
         <label for="tujuan" id="labelTujuan">ID / nomor tujuan</label>
         <input id="tujuan" autocomplete="off" placeholder="Masukkan ID">
         <p class="hint" id="hintTujuan">Pastikan ID benar. Pesanan yang sudah diproses tidak bisa dibatalkan.</p>
       </div>
-      <div class="field" id="fieldServer" hidden style="margin-bottom:0">
+      <div class="field" id="fieldServer" hidden>
         <label for="server">Server ID</label>
         <input id="server" autocomplete="off" inputmode="numeric" placeholder="Contoh: 1234">
       </div>
+
+      <div style="height:28px"></div>
+      <h2>Pilih nominal</h2>
+      <div class="denoms" id="denoms"><p class="hint">Memuat nominal…</p></div>
     </section>
 
     <aside class="card ringkas">
@@ -120,18 +135,36 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <span class="foot-brand"><img src="/images/nexshop-logo.webp" alt="">NexShop</span>
-    <nav aria-label="Tautan footer">
+  <div class="wrap foot-grid">
+    <div class="foot-col">
+      <a class="foot-brand" href="/"><img src="/images/nexshop-logo.webp" alt="">NexShop</a>
+      <p>Top up game, pulsa, dan token dengan QRIS. Diproses otomatis 24 jam.</p>
+    </div>
+    <div class="foot-col">
+      <b>Navigasi</b>
       <a href="/">Beranda</a>
       <a href="/topup">Top Up</a>
       <a href="/marketplace">Marketplace</a>
       <a href="/berita">Berita</a>
-    </nav>
+    </div>
+    <div class="foot-col">
+      <b>Bantuan</b>
+      <a href="/syarat">Syarat &amp; Ketentuan</a>
+      <a href="/syarat#refund">Kebijakan Refund</a>
+      <a href="/syarat#kontak">Hubungi Kami</a>
+    </div>
+    <div class="foot-col">
+      <b>Pembayaran</b>
+      <a href="/syarat#pembayaran">QRIS</a>
+      <span style="display:block;color:var(--muted);font-size:12.5px">Merchant Xinet Group</span>
+    </div>
+  </div>
+  <div class="wrap foot-bawah">
+    <span>© 2026 NexShop</span>
     <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
   </div>
 </footer>
 
-<script src="/game-app.js?v=20261124-g1" defer></script>
+<script src="/game-app.js?v=20261124-2" defer></script>
 </body>
 </html>
