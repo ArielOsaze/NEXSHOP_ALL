@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Up Game & Voucher — NexShop</title>
+<meta name="description" content="Top up game, pulsa, token listrik, dan e-wallet di NexShop. Proses otomatis, harga jelas, pembayaran QRIS.">
+<link rel="stylesheet" href="/fonts/homepage-fonts.css?v=20261021-seo">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link rel="stylesheet" href="/nexshop-icons-2026.css?v=20261123-ik1">
+<style>
+:root{
+  --paper:#FBFAF7;--paper2:#F4F1EA;--ink:#0A1418;--ink2:#2E4045;--muted:#5B6B7C;
+  --line:#E6E1D8;--line2:#D6CFC2;--cyan:#0891B2;--cyan2:#00C2E8;--soft:#E4F7FB;
+  --r:10px;--r-sm:8px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk","Sora",system-ui,sans-serif;letter-spacing:-.03em;margin:0;font-style:normal}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:50}
+.top-in{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:17px;letter-spacing:-.02em;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:7px;display:block}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav a{padding:8px 12px;border-radius:var(--r-sm);text-decoration:none;color:var(--ink2);font-size:14px;font-weight:500}
+.nav a:hover{background:var(--paper2);color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.top-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:var(--r-sm);border:1px solid var(--line2);background:#fff;color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--ink2)}
+.btn-primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-primary:hover{background:#12242c}
+.hero{padding:40px 0 8px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;max-width:16ch}
+.hero p{color:var(--muted);margin:14px 0 0;max-width:52ch}
+.searchbar{display:flex;gap:10px;margin-top:26px;max-width:640px}
+.searchbar input{flex:1;height:50px;padding:0 16px;border:1px solid var(--line2);border-radius:var(--r);background:#fff;font:inherit;color:var(--ink)}
+.searchbar input:focus{outline:2px solid var(--cyan);outline-offset:2px}
+.searchbar .btn{height:50px;padding:0 22px}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:13px}
+.facts span{display:inline-flex;align-items:center;gap:7px}
+.facts i{color:var(--cyan);font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 0}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--ink2);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--cyan);color:#05505F;font-weight:600}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:34px 0 14px}
+.section-head h2{font-size:20px}
+.section-head span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;text-align:left;cursor:pointer;transition:border-color .14s ease,transform .14s ease}
+.card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.card img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--paper2)}
+.card b{font-size:14px;line-height:1.3;font-weight:600}
+.card small{color:var(--muted);font-size:12px}
+.card .price{margin-top:auto;font-size:12.5px;color:var(--ink2)}
+.card .price strong{color:var(--ink);font-size:14px}
+.panel{display:none;margin-top:26px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.panel.on{display:block}
+.panel-head{display:flex;gap:14px;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
+.panel-head img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.panel-head h2{font-size:18px}
+.panel-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.panel-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0}
+@media(max-width:860px){.panel-body{grid-template-columns:1fr}}
+.panel-main{padding:18px}
+.panel-side{border-left:1px solid var(--line);padding:18px;background:var(--paper2)}
+@media(max-width:860px){.panel-side{border-left:0;border-top:1px solid var(--line)}}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.field input,.field select{width:100%;height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:#fff;font:inherit;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.denoms{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:6px}
+.denom{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:#fff;text-align:left;cursor:pointer;font:inherit}
+.denom:hover{border-color:var(--cyan)}
+.denom[aria-pressed="true"]{border-color:var(--cyan);background:var(--soft);box-shadow:inset 0 0 0 1px var(--cyan)}
+.denom b{font-size:13.5px;font-weight:600}
+.denom span{font-size:12px;color:var(--muted)}
+.denom strong{font-size:14px;font-variant-numeric:tabular-nums}
+.side-title{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 12px}
+.side-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line2);font-size:13.5px}
+.side-row span{color:var(--muted)}
+.side-row b{font-weight:600;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 16px;font-size:14px}
+.total strong{font-size:22px;font-variant-numeric:tabular-nums}
+.cta{width:100%;height:48px;border:0;border-radius:var(--r-sm);background:var(--cyan);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.cta:hover{background:#0a7c99}
+.cta:disabled{background:#CBD5E1;color:#475569;cursor:not-allowed}
+.hint{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.5}
+.skeleton{height:150px;border-radius:var(--r);background:linear-gradient(90deg,var(--paper2),#fff,var(--paper2));background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><img src="/images/nexshop-logo.webp" alt="" width="30" height="30">NexShop</a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="/">Beranda</a>
+      <a href="/topup" aria-current="page">Top Up</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/berita">Berita</a>
+    </nav>
+    <div class="top-cta">
+      <a class="btn" href="/portal-reseller">Portal Mitra</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Top up game, pulsa, dan token — langsung masuk.</h1>
+    <p>Pilih layanan, masukkan ID, bayar dengan QRIS atau VA. Proses otomatis 24 jam dengan harga yang tertera di katalog.</p>
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="Cari game atau layanan…" autocomplete="off" aria-label="Cari layanan">
+      <button class="btn btn-primary" id="btnCari" type="button">Cari</button>
+    </div>
+    <div class="facts">
+      <span><i class="ph-duotone ph-lightning" aria-hidden="true"></i>Proses otomatis</span>
+      <span><i class="ph-duotone ph-shield-checkered" aria-hidden="true"></i>Pembayaran aman</span>
+      <span><i class="ph-duotone ph-seal-check" aria-hidden="true"></i>Katalog resmi</span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+  </section>
+
+  <div class="section-head">
+    <h2 id="judulGrid">Semua layanan</h2>
+    <span id="jumlahGrid">memuat…</span>
+  </div>
+  <div class="grid" id="grid" aria-busy="true">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </div>
+
+  <section class="panel" id="panel" aria-live="polite">
+    <div class="panel-head">
+      <img id="pIkon" alt="" width="52" height="52">
+      <div>
+        <h2 id="pNama">—</h2>
+        <p id="pKet">—</p>
+      </div>
+      <button class="btn" id="pTutup" type="button" style="margin-left:auto">Tutup</button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-main">
+        <div class="field">
+          <label for="tujuan" id="labelTujuan">ID / nomor tujuan</label>
+          <input id="tujuan" type="text" inputmode="numeric" placeholder="Masukkan ID" autocomplete="off">
+        </div>
+        <div class="field" id="fieldServer" hidden>
+          <label for="server">Server ID</label>
+          <input id="server" type="text" inputmode="numeric" placeholder="Contoh: 1234" autocomplete="off">
+        </div>
+        <p class="side-title" style="margin-top:18px">Pilih nominal</p>
+        <div class="denoms" id="denoms"></div>
+      </div>
+      <aside class="panel-side">
+        <p class="side-title">Ringkasan</p>
+        <div class="side-row"><span>Layanan</span><b id="rLayanan">—</b></div>
+        <div class="side-row"><span>Produk</span><b id="rProduk">—</b></div>
+        <div class="side-row"><span>Tujuan</span><b id="rTujuan">—</b></div>
+        <div class="total"><span>Total</span><strong id="rTotal">Rp 0</strong></div>
+        <button class="cta" id="btnLanjut" type="button" disabled>Lanjut ke pembayaran</button>
+        <p class="hint">Pembayaran diproses di halaman marketplace NexShop dengan metode QRIS, VA, atau e-wallet.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">NexShop — top up otomatis. Harga dan ketersediaan mengikuti katalog.</div></footer>
+
+<script>
+(function(){
+  var API = "/api";
+  var semua = [], kategori = "", terpilih = null, grup = null, produk = null;
+
+  function rupiah(n){ return "Rp " + (Number(n)||0).toLocaleString("id-ID"); }
+  function el(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function renderChips(){
+    var jenis = {};
+    semua.forEach(function(g){ var j = (g.jenis || g.type || "game"); jenis[j] = (jenis[j]||0)+1; });
+    var daftar = [["","Semua ("+semua.length+")"]];
+    Object.keys(jenis).forEach(function(j){ daftar.push([j, j.charAt(0).toUpperCase()+j.slice(1)+" ("+jenis[j]+")"]); });
+    el("chips").innerHTML = daftar.map(function(d){
+      return '<button class="chip" type="button" data-kat="'+esc(d[0])+'" aria-pressed="'+(kategori===d[0])+'">'+esc(d[1])+'</button>';
+    }).join("");
+  }
+
+  function renderGrid(){
+    var q = el("q").value.trim().toLowerCase();
+    var data = semua.filter(function(g){
+      var okKat = !kategori || (g.jenis||g.type||"game") === kategori;
+      var nama = (g.nama || g.name || "").toLowerCase();
+      return okKat && (!q || nama.indexOf(q) !== -1);
+    });
+    el("jumlahGrid").textContent = data.length + " layanan";
+    if (!data.length){
+      el("grid").innerHTML = '<p style="color:#5B6B7C">Tidak ada layanan yang cocok. Coba kata lain.</p>';
+      return;
+    }
+    el("grid").innerHTML = data.slice(0, 60).map(function(g){
+      var nama = g.nama || g.name || "Layanan";
+      var ikon = g.gambar || g.image || g.icon || "";
+      var ket = g.kategori || g.category || g.jenis || "";
+      var harga = g.harga_mulai || g.min_price || g.price || null;
+      return '<button class="card" type="button" data-id="'+esc(g.id)+'">'
+        + (ikon ? '<img src="'+esc(ikon)+'" alt="" loading="lazy">' : '<img alt="" src="/images/nexshop-logo.webp">')
+        + '<b>'+esc(nama)+'</b>'
+        + '<small>'+esc(ket)+'</small>'
+        + '<span class="price">'+(harga ? 'Mulai <strong>'+rupiah(harga)+'</strong>' : 'Lihat nominal')+'</span>'
+        + '</button>';
+    }).join("");
+  }
+
+  function muat(){
+    el("grid").setAttribute("aria-busy","true");
+    fetch(API + "/topup/catalog/operators?page=1&limit=120")
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        semua = (d.items || d.data || []).map(function(x){
+          return Object.assign({}, x, { nama: x.nama || x.name, jenis: x.jenis || x.type });
+        });
+        renderChips(); renderGrid();
+      })
+      .catch(function(){
+        el("grid").innerHTML = '<p style="color:#B42318">Katalog gagal dimuat. Coba muat ulang halaman.</p>';
+      })
+      .finally(function(){ el("grid").setAttribute("aria-busy","false"); });
+  }
+
+  function buka(g){
+    grup = g; terpilih = null; produk = null;
+    el("panel").classList.add("on");
+    el("pNama").textContent = g.nama || g.name || "Layanan";
+    el("pKet").textContent = g.kategori || g.category || g.jenis || "";
+    el("pIkon").src = g.gambar || g.image || g.icon || "/images/nexshop-logo.webp";
+    el("rLayanan").textContent = g.nama || g.name || "—";
+    el("rProduk").textContent = "—";
+    el("rTujuan").textContent = "—";
+    el("rTotal").textContent = "Rp 0";
+    el("btnLanjut").disabled = true;
+    el("denoms").innerHTML = '<p style="color:#5B6B7C">Memuat nominal…</p>';
+    el("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    fetch(API + "/topup/catalog/group/" + encodeURIComponent(g.jenis || "game") + "/" + encodeURIComponent(g.id) + "/products")
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        produk = d.items || d.data || [];
+        if (!produk.length){ el("denoms").innerHTML = '<p style="color:#5B6B7C">Belum ada nominal untuk layanan ini.</p>'; return; }
+        el("denoms").innerHTML = produk.slice(0, 40).map(function(p, i){
+          var nama = p.nama || p.name || p.kode_produk || "Nominal";
+          var harga = p.harga || p.price || p.harga_jual || 0;
+          return '<button class="denom" type="button" data-i="'+i+'" aria-pressed="false"><b>'+esc(nama)+'</b><strong>'+rupiah(harga)+'</strong></button>';
+        }).join("");
+      })
+      .catch(function(){ el("denoms").innerHTML = '<p style="color:#B42318">Gagal memuat nominal.</p>'; });
+  }
+
+  function pilih(i){
+    terpilih = produk[i];
+    Array.prototype.forEach.call(el("denoms").querySelectorAll(".denom"), function(b, idx){
+      b.setAttribute("aria-pressed", String(idx === i));
+    });
+    el("rProduk").textContent = terpilih.nama || terpilih.name || "—";
+    el("rTotal").textContent = rupiah(terpilih.harga || terpilih.price || 0);
+    segarkan();
+  }
+
+  function segarkan(){
+    var tujuan = el("tujuan").value.trim();
+    el("rTujuan").textContent = tujuan || "—";
+    el("btnLanjut").disabled = !(terpilih && tujuan);
+  }
+
+  el("q").addEventListener("input", renderGrid);
+  el("btnCari").addEventListener("click", renderGrid);
+  el("chips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    kategori = b.getAttribute("data-kat"); renderChips(); renderGrid();
+  });
+  el("grid").addEventListener("click", function(e){
+    var b = e.target.closest(".card"); if (!b) return;
+    var g = semua.filter(function(x){ return String(x.id) === b.getAttribute("data-id"); })[0];
+    if (g) buka(g);
+  });
+  el("denoms").addEventListener("click", function(e){
+    var b = e.target.closest(".denom"); if (!b || !produk) return;
+    pilih(Number(b.getAttribute("data-i")));
+  });
+  el("tujuan").addEventListener("input", segarkan);
+  el("pTutup").addEventListener("click", function(){ el("panel").classList.remove("on"); });
+  el("btnLanjut").addEventListener("click", function(){
+    if (!grup || !terpilih) return;
+    var q = "?layanan=" + encodeURIComponent(grup.id) + "&produk=" + encodeURIComponent(terpilih.kode_produk || terpilih.id || "") + "&tujuan=" + encodeURIComponent(el("tujuan").value.trim());
+    window.location.href = "/marketplace" + q;
+  });
+
+  muat();
+})();
+</script>
+</body>
+</html>
