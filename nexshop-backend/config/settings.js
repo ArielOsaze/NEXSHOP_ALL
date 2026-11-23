@@ -74,6 +74,7 @@ async function getApiKeys({ fresh = false } = {}) {
         ipaymu_is_production: data && data.ipaymu_is_production !== null
             ? data.ipaymu_is_production
             : (process.env.IPAYMU_IS_PRODUCTION === "true"),
+        qris_statis: (data && data.qris_statis) || process.env.QRIS_STATIS || "",
         tokovoucher_member_code: (data && data.tokovoucher_member_code) || process.env.TOKOVOUCHER_MEMBER_CODE || "",
         tokovoucher_secret: (data && data.tokovoucher_secret) || process.env.TOKOVOUCHER_SECRET || "",
         apigames_merchant_id: (data && data.apigames_merchant_id) || process.env.APIGAMES_MERCHANT_ID || "",

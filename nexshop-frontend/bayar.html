@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status Pembayaran — NexShop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/nexshop-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<style>
+:root{--ink:#0A1418;--ink2:#2E4045;--muted:#4A5A63;--line:#E2DCD0;--line2:#CFC7B8;--paper:#FBFAF7;--soft:#F1EDE4;--cyan:#067A93;--cyan2:#00A6C4;--ok:#0F7B4F;--bad:#B42318;--warn:#B54708}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{border-bottom:1px solid var(--line);background:rgba(251,250,247,.92);position:sticky;top:0;z-index:20}
+.top-in{max-width:720px;margin:0 auto;height:64px;padding:0 24px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:600 17px "Space Grotesk",sans-serif}
+.brand img{width:26px;height:26px;object-fit:contain}
+.top a.kembali{margin-left:auto;font-size:13.5px;color:var(--muted);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:32px 24px 64px}
+h1{font:600 26px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 24px;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.head b{font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+.badge.pending{background:#FFF7E6;border-color:#F5C26B;color:var(--warn)}
+.badge.ok{background:#ECFDF3;border-color:#A6F4C5;color:var(--ok)}
+.badge.bad{background:#FEF3F2;border-color:#FDA29B;color:var(--bad)}
+.qr{text-align:center;padding:8px 0 4px}
+.qr img{width:248px;height:248px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px}
+.nominal{font:700 26px "Space Grotesk",sans-serif;margin:14px 0 2px}
+.meta{font-size:13px;color:var(--muted);margin:2px 0}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:20px 0 0;font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:600}
+.aksi{display:flex;gap:8px;margin-top:20px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+.langkah{margin:20px 0 0;padding-left:20px;color:var(--ink2);font-size:13.5px}
+.langkah li{margin-bottom:6px}
+.statusline{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan2);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.pesan{border-radius:8px;padding:12px 14px;font-size:13.5px;margin-top:14px;display:none}
+.pesan.on{display:block}
+.pesan.err{background:#FEF3F2;color:var(--bad);border:1px solid #FDA29B}
+.pesan.ok{background:#ECFDF3;color:var(--ok);border:1px solid #A6F4C5}
+@media(max-width:820px){.wrap{padding:24px 16px 48px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><img src="/images/nexshop-logo.webp" alt="NexShop">NexShop</a>
+    <a class="kembali" href="/topup">Top up lagi</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 id="judul">Status pembayaran</h1>
+  <p class="sub" id="sub">Memuat pesanan…</p>
+
+  <div class="card">
+    <div class="head">
+      <b id="orderId">—</b>
+      <span class="badge pending" id="badge">Memuat</span>
+    </div>
+
+    <div class="qr" id="qrBox" hidden>
+      <img id="qrImg" alt="QRIS pembayaran" src="">
+      <p class="nominal" id="nominal">Rp 0</p>
+      <p class="meta">Nominal sudah terkunci di QR. Bayar tepat sejumlah ini.</p>
+      <span class="statusline"><span class="dot"></span><span id="statusline">Menunggu pembayaran…</span></span>
+    </div>
+
+    <dl>
+      <dt>Produk</dt><dd id="rProduk">—</dd>
+      <dt>Tujuan</dt><dd id="rTujuan">—</dd>
+      <dt>Dibuat</dt><dd id="rDibuat">—</dd>
+    </dl>
+
+    <ol class="langkah">
+      <li>Buka aplikasi e-wallet atau m-banking apa pun.</li>
+      <li>Pilih <b>Scan QRIS</b>, arahkan ke kode di atas.</li>
+      <li>Pastikan nama merchant <b>Xinet Group, Digital &amp; Kr</b> dan nominal sesuai.</li>
+      <li>Bayar. Halaman ini memperbarui status otomatis tiap 5 detik.</li>
+    </ol>
+
+    <div class="aksi">
+      <a class="btn ghost" id="btnSalin" href="#">Salin ID pesanan</a>
+      <a class="btn" href="/topup">Top up lagi</a>
+    </div>
+    <div class="pesan" id="pesan" role="status"></div>
+  </div>
+</main>
+
+<script src="/bayar-app.js?v=20261123-by1" defer></script>
+</body>
+</html>

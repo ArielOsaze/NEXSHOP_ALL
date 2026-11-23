@@ -48,3 +48,11 @@ public/
 .env*
 
 .vercel
+
+# Android signing & build
+mobile/gopay-notifier/keystore.properties
+mobile/gopay-notifier/*.keystore
+mobile/gopay-notifier/.gradle/
+mobile/gopay-notifier/build/
+mobile/gopay-notifier/app/build/
+mobile/gopay-notifier/local.properties

@@ -7,6 +7,8 @@ const webhookRelay = require("../services/webhookRelayService");
 const { recordDirectTokoVoucherHistory } = require("../services/tokovoucherDirectHistoryService");
 const { buildDirectTokoVoucherOrder } = require("../services/directTokovoucherPurchaseService");
 const { createRedirectPayment, checkTransactionStatus, createDirectPayment, isDirectPaymentMethod } = require("../config/ipaymu");
+const { bikinQrisDinamis } = require("../utils/qrisDinamis");
+const { getApiKeys } = require("../config/settings");
 
 const { checkNickname } = require("../config/apigames");
 const { notify } = require("../config/notify");
@@ -1827,6 +1829,8 @@ exports.create = async (req, res) => {
         if (!userId) {
             return res.status(401).json({ message: "Anda harus login untuk menggunakan saldo NexShop Wallet" });
         }
+    } else if (normalizedPaymentMethod === "qris_statis") {
+        // QRIS merchant sendiri: nominal disisipkan ke QR, tidak lewat iPaymu.
     } else {
         const ipaymuPaymentMethod = IPAYMU_PAYMENT_METHODS[normalizedPaymentMethod];
         if (!ipaymuPaymentMethod) {
@@ -2163,6 +2167,31 @@ exports.create = async (req, res) => {
             discountAmount
         );
 
+        // ── QRIS statis milik merchant: nominal dinamis, tanpa gateway ──
+        if (normalizedPaymentMethod === "qris_statis") {
+            const { qris_statis } = await getApiKeys();
+            if (!qris_statis) {
+                await supabase.from("topup_orders").update({ status: "failed" }).eq("id", orderId);
+                return res.status(503).json({ message: "QRIS merchant belum dikonfigurasi." });
+            }
+            let qrString;
+            try {
+                qrString = bikinQrisDinamis(qris_statis, total);
+            } catch (e) {
+                await supabase.from("topup_orders").update({ status: "failed" }).eq("id", orderId);
+                return res.status(500).json({ message: "QRIS merchant tidak valid: " + e.message });
+            }
+            await supabase.from("topup_orders").update({ qr_content: qrString, payment_flow: "static" }).eq("id", orderId);
+            notify("topup", `💎 Pesanan topup baru ${orderId}: ${product.nama} ke ${tujuan} senilai ${rupiahLog(total)} (QRIS dinamis)`);
+            return res.status(201).json({
+                message: "Pesanan topup berhasil dibuat",
+                orderId,
+                flow: "static",
+                qrString,
+                amount: total
+            });
+        }
+
         let isDirect = isDirectPaymentMethod(normalizedPaymentMethod);
 
         let payment;
@@ -2450,7 +2479,7 @@ exports.getPublicStatus = async (req, res) => {
     try {
         const { data, error } = await supabase
             .from("topup_orders")
-            .select("id, status, harga, nama_produk, tujuan, target_kind, payment_method")
+            .select("id, status, harga, nama_produk, tujuan, target_kind, payment_method, qr_content, created_at")
             .eq("id", req.params.id)
             .maybeSingle();
 
@@ -2461,6 +2490,9 @@ exports.getPublicStatus = async (req, res) => {
         // payment_method dipakai hanya untuk penyaring di atas -- jangan ikut
         // dikirim ke luar, biar bentuk responsnya tetap sama seperti sebelumnya.
         const { payment_method: _omitMethod, ...publicFields } = data;
+        // qr_content hanya berguna selama order belum dibayar; setelah itu
+        // tidak perlu lagi ikut dikirim ke publik.
+        if (String(data.status || "").toLowerCase() !== "pending") delete publicFields.qr_content;
         res.json({
             ...publicFields,
             tujuan: data.target_kind === "recipient_phone" ? null : data.tujuan,
@@ -4294,5 +4326,125 @@ exports.adminOrderAction = async (req, res) => {
     } catch (err) {
         console.error("topup adminOrderAction:", err);
         res.status(500).json({ code: "ADMIN_ORDER_ACTION_FAILED", message: "Aksi pesanan topup gagal diproses" });
+    }
+};
+
+// ===========================================================
+// WEBHOOK MUTASI QRIS (dari APK pemantau notifikasi merchant)
+//
+// Notifikasi GoPay Merchant tidak punya webhook resmi. APK membaca
+// notifikasi pembayaran di HP, menandatanganinya dengan HMAC, lalu
+// mengirim ke sini. Endpoint ini PUBLIK, jadi urutan pertahanannya:
+//   1. source id harus cocok,
+//   2. timestamp maksimal 5 menit,
+//   3. HMAC atas raw body harus valid,
+//   4. nominal harus cocok PERSIS dengan satu order pending,
+//   5. update status bersyarat (pending -> processing) supaya dua
+//      notifikasi bersamaan tidak memproses order dua kali.
+// ===========================================================
+function bacaNominalRupiah(teks) {
+    const s = String(teks || "");
+    const m = s.match(/(?:rp|idr)\.?\s*([0-9][0-9.,]*)/i);
+    if (!m) return null;
+    let angka = m[1].replace(/[^0-9.,]/g, "");
+    // Buang bagian desimal kalau ada (Rp 1.629,00 / IDR 1,629.00).
+    if (angka.includes(",") && angka.includes(".")) {
+        angka = angka.lastIndexOf(",") > angka.lastIndexOf(".") ? angka.split(",")[0] : angka.split(".")[0];
+    } else if (angka.includes(",")) {
+        const bagian = angka.split(",");
+        angka = bagian[bagian.length - 1].length === 3 ? angka.replace(/,/g, "") : bagian[0];
+    } else if (angka.includes(".")) {
+        const bagian = angka.split(".");
+        angka = bagian[bagian.length - 1].length === 3 ? angka.replace(/\./g, "") : bagian[0];
+    }
+    const n = Number(angka.replace(/[^0-9]/g, ""));
+    return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+exports.handleMutationWebhook = async (req, res) => {
+    const sourceId = String(req.params.sourceId || "").toLowerCase();
+    const secret = process.env.MUTATION_SECRET || "";
+    const sourceDiharapkan = String(process.env.MUTATION_SOURCE_ID || "gopay").toLowerCase();
+
+    if (!secret) return res.status(503).json({ message: "Webhook mutasi belum dikonfigurasi." });
+    if (sourceId !== sourceDiharapkan) return res.status(404).json({ message: "Source tidak dikenal." });
+
+    const ts = req.get("X-Qris-Timestamp");
+    const eventId = req.get("X-Qris-Event-Id");
+    const sig = req.get("X-Qris-Signature");
+    if (!ts || !eventId || !sig) return res.status(400).json({ message: "Header tanda tangan tidak lengkap." });
+
+    const now = Math.floor(Date.now() / 1000);
+    if (!Number.isFinite(Number(ts)) || Math.abs(now - Number(ts)) > 300) {
+        return res.status(400).json({ message: "Timestamp kedaluwarsa." });
+    }
+
+    const raw = req.rawBody ? req.rawBody.toString("utf8") : JSON.stringify(req.body || {});
+    const bodyHash = crypto.createHash("sha256").update(raw).digest("hex");
+    const canonical = `${ts}
+${eventId}
+${bodyHash}`;
+    const diharapkan = "v1=" + crypto.createHmac("sha256", secret).update(canonical).digest("hex");
+
+    const a = Buffer.from(sig);
+    const b = Buffer.from(diharapkan);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+        return res.status(401).json({ message: "Tanda tangan tidak valid." });
+    }
+
+    const body = req.body || {};
+    const teks = `${body.title || ""} ${body.text || ""}`;
+    const nominal = bacaNominalRupiah(teks);
+    if (!nominal) return res.status(422).json({ message: "Nominal tidak terbaca dari notifikasi." });
+
+    try {
+        const sejak = new Date(Date.now() - 90 * 60 * 1000).toISOString();
+        const { data: kandidat, error } = await supabase
+            .from("topup_orders")
+            .select("*")
+            .eq("status", "pending")
+            .eq("payment_method", "qris_statis")
+            .eq("harga", nominal)
+            .gte("created_at", sejak)
+            .order("created_at", { ascending: true })
+            .limit(1);
+
+        if (error) throw error;
+        if (!kandidat || !kandidat.length) {
+            return res.json({ matched: false, amount: nominal, message: "Tidak ada order pending dengan nominal itu." });
+        }
+
+        const order = kandidat[0];
+        const { data: terupdate, error: errUpdate } = await supabase
+            .from("topup_orders")
+            .update({ status: "processing", payment_status: "paid", updated_at: new Date().toISOString() })
+            .eq("id", order.id)
+            .eq("status", "pending")
+            .select();
+
+        if (errUpdate) throw errUpdate;
+        if (!terupdate || !terupdate.length) {
+            return res.json({ matched: false, amount: nominal, message: "Order sudah diproses notifikasi lain." });
+        }
+
+        notify("topup", `✅ QRIS lunas ${order.id}: ${order.nama_produk} ke ${order.tujuan} Rp ${nominal.toLocaleString("id-ID")} (notifikasi merchant)`);
+
+        try {
+            // MUTATION_DRY_RUN=1 dipakai saat menguji jalur notifikasi tanpa
+            // benar-benar memotong saldo supplier.
+            if (process.env.MUTATION_DRY_RUN === "1") {
+                console.log(`[mutasi] dry-run: order ${order.id} TIDAK dikirim ke supplier`);
+            } else {
+                await fulfillOrder({ ...order, status: "processing" });
+            }
+        } catch (e) {
+            console.log("mutation webhook: gagal kirim ke supplier:", e.message);
+            notify("security", `⚠️ Order ${order.id} sudah dibayar tapi gagal dikirim ke supplier: ${e.message}`);
+        }
+
+        res.json({ matched: true, orderId: order.id, amount: nominal });
+    } catch (err) {
+        console.log("handleMutationWebhook:", err.message);
+        res.status(500).json({ message: "Server Error" });
     }
 };

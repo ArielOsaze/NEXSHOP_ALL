@@ -139,7 +139,10 @@ app.use(cors({
  * tanpa alasan.
  */
 function captureRawBody(req, _res, buf) {
-    if (req.path.startsWith("/api/saybot/") && buf && buf.length) {
+    // SayBot butuh raw body untuk verifikasi tanda tangan; webhook mutasi QRIS
+    // juga, karena HMAC-nya dihitung atas byte persis yang dikirim HP.
+    const butuhRaw = req.path.startsWith("/api/saybot/") || req.path.startsWith("/api/pay/");
+    if (butuhRaw && buf && buf.length) {
         req.rawBody = buf.toString("utf8");
     }
 }
@@ -243,6 +246,7 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/promo", promoRoutes);
 app.use("/api/topup", topupRoutes);
+app.use("/api/pay", require("./routes/payRoutes"));
 app.use("/api/wallet", walletRoutes);
 app.use("/api/v1/reseller", resellerApiRoutes);
 app.use("/api/reseller", resellerRoutes);

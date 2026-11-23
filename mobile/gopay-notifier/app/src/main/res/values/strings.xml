@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">NexShop Notifier</string>
+    <string name="service_label">Pemantau notifikasi pembayaran</string>
+</resources>

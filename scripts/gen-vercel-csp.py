@@ -62,10 +62,10 @@ def kebijakan(skrip: list[str], gaya: list[str]) -> str:
         "https://challenges.cloudflare.com https://*.challenges.cloudflare.com "
         + " ".join(skrip),
         "script-src-attr 'none'",
-        "style-src-elem 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com "
+        "style-src-elem 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com "
         + " ".join(gaya),
         "style-src-attr 'unsafe-inline'",
-        "font-src 'self' data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com",
+        "font-src 'self' data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.gstatic.com",
         "img-src 'self' data: blob: https://thumb.wikimedia.org https://upload.wikimedia.org "
         "https://commons.wikimedia.org https://api.qrserver.com https://img.icons8.com "
         "https://cdn.aplikasikreasi.id https://cauklmkpjwsdwqoazqlx.supabase.co "

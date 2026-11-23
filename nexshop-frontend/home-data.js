@@ -1,14 +1,14 @@
 (function(){
   var grid = document.getElementById("populer");
-  fetch("/api/topup/catalog/operators?page=1&limit=12")
+  fetch("/api/topup/catalog/games?page=1&limit=12")
     .then(function(r){ return r.json(); })
     .then(function(d){
-      var items = d.items || [];
+      var items = (d.items || []).filter(function(x){ return (x.product_count === undefined) || Number(x.product_count) > 0; });
       if (!items.length){ grid.innerHTML = '<p style="color:#4A5A63">Katalog belum tersedia.</p>'; return; }
       var totalEl = document.getElementById("jumlahLayanan");
       if (totalEl && d.total) totalEl.textContent = d.total + " layanan aktif";
       grid.innerHTML = items.map(function(g){
-        var nama = g.name || g.nama || "Layanan";
+        var nama = g.name || g.nama || "Game";
         var logo = g.logo || g.gambar || "/images/nexshop-logo.webp";
         var harga = g.min_price || g.harga_mulai || null;
         return '<a class="card" href="/topup?layanan=' + encodeURIComponent(g.id) + '">'
