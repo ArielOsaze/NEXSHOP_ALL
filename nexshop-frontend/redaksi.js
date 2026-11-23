@@ -60,7 +60,7 @@
                         + esc("+" + data.kontakWa) + "</a></li>");
                 }
                 if (data.kontakEmail) {
-                    bagian.push('<li><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email: '
+                    bagian.push('<li><i class="ph-duotone ph-envelope" aria-hidden="true"></i> Email: '
                         + '<a href="mailto:' + esc(data.kontakEmail) + '">' + esc(data.kontakEmail) + "</a></li>");
                 }
                 if (daftar && bagian.length) {

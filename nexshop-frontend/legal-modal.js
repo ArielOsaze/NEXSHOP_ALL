@@ -16,10 +16,10 @@
         overlay.innerHTML = `
             <div class="modal policy-modal shared-legal-modal" role="dialog" aria-modal="true" aria-labelledby="sharedLegalTitle">
                 <button type="button" class="modal-close" data-legal-close aria-label="Tutup informasi legalitas">
-                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    <i class="ph-duotone ph-x" aria-hidden="true"></i>
                 </button>
                 <div class="shared-legal-heading">
-                    <span class="shared-legal-mark" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></span>
+                    <span class="shared-legal-mark" aria-hidden="true"><i class="ph-duotone ph-scales"></i></span>
                     <div>
                         <p>Informasi resmi NexShop</p>
                         <h2 id="sharedLegalTitle">Informasi Legalitas</h2>
@@ -31,7 +31,7 @@
                     <div><dt>NIB</dt><dd><code>1408260072494</code></dd></div>
                     <div><dt>Skala Usaha</dt><dd>Usaha Mikro</dd></div>
                     <div><dt>KBLI</dt><dd>60390 (Aktivitas Situs Jejaring Sosial dan Distribusi Konten Lainnya)</dd></div>
-                    <div><dt>Status</dt><dd class="shared-legal-status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Aktif &amp; Terverifikasi</dd></div>
+                    <div><dt>Status</dt><dd class="shared-legal-status"><i class="ph-duotone ph-check-circle" aria-hidden="true"></i> Aktif &amp; Terverifikasi</dd></div>
                 </dl>
                 <p class="shared-legal-note">Seluruh kegiatan transaksi dan operasional NexShop tunduk pada hukum yang berlaku di Republik Indonesia. Kami berkomitmen memberikan layanan yang aman, legal, dan mematuhi standar perundang-undangan.</p>
             </div>`;

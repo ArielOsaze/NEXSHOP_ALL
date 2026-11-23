@@ -63,11 +63,11 @@ function getLeaderboardAvatarUrl(url) {
 }
 
 const PAYMENT_METHODS = [
-    { id: "wallet", label: "NexShop Wallet", desc: "Bayar instan pakai Saldo Akun", icon: "fa-wallet" },
-    { id: "qris", label: "QRIS", desc: "Scan dengan m-banking atau e-wallet", icon: "fa-qrcode" },
-    { id: "va", label: "Virtual Account", desc: "BCA, BRI, Mandiri, dan bank lain", icon: "fa-building-columns" },
+    { id: "wallet", label: "NexShop Wallet", desc: "Bayar instan pakai Saldo Akun", icon: "ph-wallet" },
+    { id: "qris", label: "QRIS", desc: "Scan dengan m-banking atau e-wallet", icon: "ph-qr-code" },
+    { id: "va", label: "Virtual Account", desc: "BCA, BRI, Mandiri, dan bank lain", icon: "ph-bank" },
     { id: "banktransfer", label: "Transfer Bank", desc: "Transfer langsung dari rekening bank", icon: "fa-money-bill-transfer" },
-    { id: "card", label: "Kartu Kredit/Debit", desc: "Visa dan Mastercard", icon: "fa-credit-card" }
+    { id: "card", label: "Kartu Kredit/Debit", desc: "Visa dan Mastercard", icon: "ph-credit-card" }
 ];
 
 /* Metode "Saldo Deposit Tokcer" — khusus akun pemilik.
@@ -220,7 +220,7 @@ function applyTheme(theme, persist = false) {
         btn.setAttribute("aria-pressed", String(isLight));
         btn.setAttribute("aria-label", isLight ? "Aktifkan mode gelap" : "Aktifkan mode terang");
         btn.title = isLight ? "Aktifkan mode gelap" : "Aktifkan mode terang";
-        if (icon) icon.innerHTML = `<i class="fa-solid ${isLight ? "fa-sun" : "fa-moon"}" aria-hidden="true"></i>`;
+        if (icon) icon.innerHTML = `<i class="ph-duotone ${isLight ? "ph-sun" : "ph-moon"}" aria-hidden="true"></i>`;
         if (label) label.textContent = isLight ? "Mode terang" : "Mode gelap";
     });
 
@@ -267,8 +267,8 @@ function priceBlockHtml(p, size = "sm") {
 const stars = (rating) => {
     const penuh = Math.round(Number(rating) || 0);
     const aman = Math.max(0, Math.min(5, penuh));
-    return '<i class="fa-solid fa-star" aria-hidden="true"></i>'.repeat(aman)
-        + '<i class="fa-regular fa-star" aria-hidden="true"></i>'.repeat(5 - aman);
+    return '<i class="ph-duotone ph-star" aria-hidden="true"></i>'.repeat(aman)
+        + '<i class="ph-duotone ph-star" aria-hidden="true"></i>'.repeat(5 - aman);
 };
 
 function safeJSONParse(value, fallback) {
@@ -330,10 +330,10 @@ function toast(message, type = "default") {
     const container = getToastContainer();
     const el = document.createElement("div");
     el.className = "toast" + (type !== "default" ? " " + type : "");
-    const icon = type === "success" ? "fa-circle-check" : type === "error" ? "fa-circle-exclamation" : "fa-circle-info";
+    const icon = type === "success" ? "ph-check-circle" : type === "error" ? "ph-warning-circle" : "ph-info";
     el.setAttribute("role", type === "error" ? "alert" : "status");
     el.innerHTML = `
-        <span class="toast-icon" aria-hidden="true"><i class="fa-solid ${icon}"></i></span>
+        <span class="toast-icon" aria-hidden="true"><i class="ph-duotone ${icon}"></i></span>
         <span class="toast-message">${escapeHtml(String(message))}</span>
     `;
     container.appendChild(el);
@@ -699,24 +699,24 @@ function renderHomeProductCard(p) {
             <div class="relative w-full aspect-[4/3] rounded-t-2xl sm:rounded-t-3xl overflow-hidden bg-transparent shrink-0">
                 <img src="${escapeHtml(safeUrl(p.image))}" alt="${escapeHtml(p.name)}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 fallback-clear" loading="lazy" decoding="async">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 pointer-events-none"></div>
-                ${(isFlashSaleActive(p) || p.badge) ? `<div class="absolute top-2 left-2 flex flex-col gap-1">${isFlashSaleActive(p) ? '<span class="bg-red-500 text-white text-[8px] sm:text-[10px] font-bold px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full shadow-lg backdrop-blur-md flex items-center gap-1 border border-white/10"><i class="fa-solid fa-bolt text-[8px] sm:text-[10px]" aria-hidden="true"></i> FLASH SALE</span>' : ""}${p.badge ? `<span class="bg-black/50 backdrop-blur-md text-white text-[8px] sm:text-[10px] font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase tracking-widest border border-white/10">${escapeHtml(p.badge)}</span>` : ""}</div>` : ""}
+                ${(isFlashSaleActive(p) || p.badge) ? `<div class="absolute top-2 left-2 flex flex-col gap-1">${isFlashSaleActive(p) ? '<span class="bg-red-500 text-white text-[8px] sm:text-[10px] font-bold px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full shadow-lg backdrop-blur-md flex items-center gap-1 border border-white/10"><i class="ph-duotone ph-lightning text-[8px] sm:text-[10px]" aria-hidden="true"></i> FLASH SALE</span>' : ""}${p.badge ? `<span class="bg-black/50 backdrop-blur-md text-white text-[8px] sm:text-[10px] font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase tracking-widest border border-white/10">${escapeHtml(p.badge)}</span>` : ""}</div>` : ""}
             </div>
             <div class="p-[clamp(6px,2vw,20px)] flex flex-col flex-1">
                 <div class="flex-1">
                     ${p.category ? `<div class="text-[clamp(0.5rem,1.5vw,0.625rem)] font-bold text-brand-indigo dark:text-brand-cyan uppercase tracking-wider mb-1 truncate">${escapeHtml(p.category)}</div>` : ""}
                     <h4 class="font-bold text-gray-900 dark:text-white text-[clamp(0.65rem,2.2vw,1.125rem)] leading-tight line-clamp-2 group-hover:text-brand-indigo dark:group-hover:text-brand-cyan transition-colors">${escapeHtml(p.name)}</h4>
                     <div class="flex items-center gap-1 text-[clamp(0.55rem,1.7vw,0.75rem)] text-gray-500 dark:text-gray-400 mt-1 sm:mt-2 font-medium">
-                        <i class="fa-solid fa-star text-amber-400 text-[clamp(0.5rem,1.5vw,0.75rem)]" aria-hidden="true"></i> <span>${p.rating || 5} · ${p.sold || 0} sold</span>
+                        <i class="ph-duotone ph-star text-amber-400 text-[clamp(0.5rem,1.5vw,0.75rem)]" aria-hidden="true"></i> <span>${p.rating || 5} · ${p.sold || 0} sold</span>
                     </div>
                 </div>
                 <div class="flex items-center justify-between mt-2 sm:mt-4 shrink-0">
                     <div class="font-bold text-gray-900 dark:text-white text-[clamp(0.65rem,2vw,1rem)] truncate">${priceBlockHtml(p, "sm")}</div>
                     <div class="flex gap-1 sm:gap-2 relative z-10 shrink-0">
                         <button class="w-[clamp(24px,5vw,32px)] h-[clamp(24px,5vw,32px)] rounded-full bg-brand-indigo/10 dark:bg-white/5 flex items-center justify-center text-brand-indigo dark:text-brand-cyan hover:bg-brand-indigo hover:text-white transition-colors" data-product-action="add" data-id="${p.id}" title="Tambah ke keranjang">
-                            <i class="fa-solid fa-cart-plus text-[clamp(0.75rem,2.5vw,1rem)]" aria-hidden="true"></i>
+                            <i class="ph-duotone ph-shopping-cart-simple text-[clamp(0.75rem,2.5vw,1rem)]" aria-hidden="true"></i>
                         </button>
                         <button class="w-[clamp(24px,5vw,32px)] h-[clamp(24px,5vw,32px)] rounded-full bg-gray-900 dark:bg-white flex items-center justify-center text-white dark:text-gray-900 hover:scale-110 transition-transform" data-product-action="buy" data-id="${p.id}" title="Beli sekarang">
-                            <i class="fa-solid fa-bag-shopping text-[clamp(0.75rem,2.5vw,1rem)]" aria-hidden="true"></i>
+                            <i class="ph-duotone ph-bag text-[clamp(0.75rem,2.5vw,1rem)]" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -758,7 +758,7 @@ function renderHomeProductProgress() {
             <p class="home-product-progress-copy">Menampilkan ${visibleHomeProductCount} dari ${activeHomeProducts.length} Produk</p>
             <p class="home-product-progress-remaining">${remaining} produk lainnya tersedia</p>
             <button type="button" id="homeProductLoadMoreBtn" class="home-product-loadmore-btn">
-                <i class="fa-solid fa-plus" aria-hidden="true"></i> Muat ${Math.min(HOME_PRODUCT_BATCH_SIZE, remaining)} Produk Lagi
+                <i class="ph-duotone ph-plus" aria-hidden="true"></i> Muat ${Math.min(HOME_PRODUCT_BATCH_SIZE, remaining)} Produk Lagi
             </button>
             <span id="homeProductLoadMoreSentinel" aria-hidden="true"></span>
         </div>
@@ -800,10 +800,10 @@ function renderProducts() {
         if (activeHomeProducts.length === 0) {
             grid.innerHTML = `
                 <div class="catalog-empty-state">
-                    <div class="empty-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></div>
+                    <div class="empty-icon"><i class="ph-duotone ph-package" aria-hidden="true"></i></div>
                     <h4>Produk Tidak Ditemukan</h4>
                     <p>${searchQuery ? `Tidak ada hasil untuk "<strong>${escapeHtml(searchQuery)}</strong>"` : "Belum ada produk untuk kategori ini."}</p>
-                    ${searchQuery || selectedCategory !== "Semua" ? `<button type="button" class="btn-primary btn-sm reset-search-btn" id="resetSearchBtn"><i class="fa-solid fa-rotate-left"></i> Reset Filter</button>` : ""}
+                    ${searchQuery || selectedCategory !== "Semua" ? `<button type="button" class="btn-primary btn-sm reset-search-btn" id="resetSearchBtn"><i class="ph-duotone ph-arrow-counter-clockwise"></i> Reset Filter</button>` : ""}
                 </div>
             `;
             disconnectHomeProductObserver();
@@ -1181,7 +1181,7 @@ function refreshAccountUI() {
         const headerAvatar = document.getElementById("accountBtnAvatar");
         renderAvatar(headerAvatar, currentUser, { header: true });
         renderAvatar(accountAvatar, currentUser);
-        accountAvatar.insertAdjacentHTML("beforeend", '<button type="button" class="account-avatar-edit" id="accountAvatarEditBtn" aria-label="Ganti foto profil"><i class="fa-solid fa-camera"></i></button>');
+        accountAvatar.insertAdjacentHTML("beforeend", '<button type="button" class="account-avatar-edit" id="accountAvatarEditBtn" aria-label="Ganti foto profil"><i class="ph-duotone ph-camera"></i></button>');
         document.getElementById("accountName").textContent = currentUser.fullname;
         document.getElementById("accountEmail").textContent = currentUser.email;
         attachAvatarUploadListeners();
@@ -1207,7 +1207,7 @@ function attachAvatarUploadListeners() {
             const token = localStorage.getItem(PUBLIC_TOKEN_STORAGE_KEY);
             if (!token) throw new Error("Silakan login terlebih dahulu");
 
-            editBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            editBtn.innerHTML = '<i class="ph-duotone ph-spinner-gap"></i>';
             const formData = new FormData();
             formData.append("image", file);
 
@@ -1243,7 +1243,7 @@ function attachAvatarUploadListeners() {
         } catch (err) {
             console.error("Avatar upload error:", err);
             alert("Gagal upload foto profil: " + err.message);
-            editBtn.innerHTML = '<i class="fa-solid fa-camera"></i>';
+            editBtn.innerHTML = '<i class="ph-duotone ph-camera"></i>';
         } finally {
             fileInput.value = "";
         }
@@ -1974,7 +1974,7 @@ async function openSecurityActivityModal() {
         return;
     }
 
-    body.innerHTML = '<p class="security-loading"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Memuat riwayat login...</p>';
+    body.innerHTML = '<p class="security-loading"><i class="ph-duotone ph-spinner-gap" aria-hidden="true"></i> Memuat riwayat login...</p>';
 
     try {
         const response = await fetch(`${API_BASE}/auth/login-activity?limit=10`, {
@@ -2048,12 +2048,12 @@ function renderCheckoutPaymentMethods() {
 
     grid.innerHTML = paymentMethodsFor(currentUser).map((method) => `
         <button type="button" class="checkout-payment-card ${selectedPaymentMethod === method.id ? "selected" : ""}" data-payment-method="${method.id}" aria-pressed="${twState.payment === method.id}" ${method.available === false ? "disabled" : ""}>
-            <span class="checkout-payment-icon checkout-payment-icon--${method.id}" aria-hidden="true"><i class="fa-solid ${method.icon}"></i></span>
+            <span class="checkout-payment-icon checkout-payment-icon--${method.id}" aria-hidden="true"><i class="ph-duotone ${method.icon}"></i></span>
             <span class="checkout-payment-copy">
                 <strong>${method.label}</strong>
                 <small>${method.desc}</small>
             </span>
-            <span class="checkout-payment-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            <span class="checkout-payment-check" aria-hidden="true"><i class="ph-duotone ph-check"></i></span>
         </button>
         ${method.id === "tokovoucher_deposit" && selectedPaymentMethod === "tokovoucher_deposit" ? `
             <div class="mt-1 mb-4 p-4 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50/60 dark:bg-amber-500/10">
@@ -2360,7 +2360,7 @@ async function showPaidOrderSuccess(orderData, isTopup) {
     const orderId = orderData.id || orderData.orderId || orderData.reference_id;
     const trackingNote = currentUser
         ? `Kamu bisa cek status di "Pesanan Saya".`
-        : `<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Kamu checkout tanpa akun — catat Order ID ini baik-baik, karena tidak tersimpan di riwayat manapun: <strong>${escapeHtml(orderId)}</strong>`;
+        : `<i class="ph-duotone ph-warning" aria-hidden="true"></i> Kamu checkout tanpa akun — catat Order ID ini baik-baik, karena tidak tersimpan di riwayat manapun: <strong>${escapeHtml(orderId)}</strong>`;
 
     document.getElementById("checkoutSuccessMsg").innerHTML =
         `Terima kasih, pesanan kamu senilai ${rupiah(orderData.total || 0)} telah lunas. ${trackingNote}`;
@@ -2445,7 +2445,7 @@ async function renderRatingPrompt(orderData, container) {
             // Tampilkan status "sudah dirating" agar user tahu
             container.innerHTML = `
                 <div data-csp-style="sf77fb4918dcb8b">
-                    <i class="fa-solid fa-star-half-stroke" data-csp-style="sa013b8b517563c"></i>
+                    <i class="ph-duotone ph-star-half" data-csp-style="sa013b8b517563c"></i>
                     Rating sudah diberikan untuk pesanan ini. Terima kasih!
                 </div>`;
             container.classList.remove("hidden");
@@ -2457,13 +2457,13 @@ async function renderRatingPrompt(orderData, container) {
     // Inject HTML rating form sepenuhnya ke container
     // (innerHTML di-reset sehingga tidak ada duplicate listener lama)
     container.innerHTML = `
-        <h4 data-csp-style="s1fee06f0d807b5"><i class="fa-solid fa-star" aria-hidden="true"></i> Bagaimana pengalamanmu berbelanja di NexShop?</h4>
+        <h4 data-csp-style="s1fee06f0d807b5"><i class="ph-duotone ph-star" aria-hidden="true"></i> Bagaimana pengalamanmu berbelanja di NexShop?</h4>
         <p data-csp-style="sb9abdd477e5d33">Masukan kamu membantu kami meningkatkan layanan.</p>
         <div id="rp_stars_${uid}" data-csp-style="s91bfab96183152">
             ${[1, 2, 3, 4, 5].map(n => `
                 <button type="button" class="rp-star" data-score="${n}" aria-label="Bintang ${n}"
                     data-csp-style="s513fbeb438c6f8">
-                    <i class="fa-regular fa-star"></i>
+                    <i class="ph-duotone ph-star"></i>
                 </button>`).join("")}
         </div>
         <div id="rp_form_${uid}" class="hidden">
@@ -2490,7 +2490,7 @@ async function renderRatingPrompt(orderData, container) {
         </div>
         <div id="rp_done_${uid}" class="hidden"
             data-csp-style="sda7ee5a2779501">
-            <i class="fa-solid fa-check-circle" data-csp-style="s6fbf2d30b5b584"></i>Terima kasih atas penilaian Anda!
+            <i class="ph-duotone ph-check-circle" data-csp-style="s6fbf2d30b5b584"></i>Terima kasih atas penilaian Anda!
         </div>
     `;
     container.classList.remove("hidden");
@@ -2522,8 +2522,8 @@ async function renderRatingPrompt(orderData, container) {
             selectedScore = parseInt(star.dataset.score, 10);
             stars.forEach(s => {
                 s.innerHTML = parseInt(s.dataset.score, 10) <= selectedScore
-                    ? '<i class="fa-solid fa-star" data-csp-style="sfecc85c94a43a3"></i>'
-                    : '<i class="fa-regular fa-star"></i>';
+                    ? '<i class="ph-duotone ph-star" data-csp-style="sfecc85c94a43a3"></i>'
+                    : '<i class="ph-duotone ph-star"></i>';
             });
             form.classList.remove("hidden");
             errDiv.classList.add("hidden");
@@ -2676,7 +2676,7 @@ function renderNexshopNews(items) {
                 </div>
                 <div class="p-5 flex flex-col flex-1 relative z-10">
                     <div class="flex items-center gap-2 mb-2 text-xs text-gray-500 dark:text-gray-400 font-medium">
-                        <i class="fa-regular fa-calendar-alt"></i>
+                        <i class="ph-duotone fa-calendar-alt"></i>
                         <span>${escapeHtml(formatNewsDate(item.published_at))}</span>
                     </div>
                     <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 group-hover:text-brand-indigo transition-colors leading-snug">
@@ -2688,7 +2688,7 @@ function renderNexshopNews(items) {
                     <div class="mt-auto flex items-center justify-between text-sm font-bold text-brand-indigo group-hover:text-brand-cyan transition-colors">
                         <span>Baca Selengkapnya</span>
                         <div class="w-8 h-8 rounded-full bg-brand-indigo/10 flex items-center justify-center group-hover:bg-brand-indigo/20 transition-colors">
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                            <i class="ph-duotone ph-arrow-right text-xs"></i>
                         </div>
                     </div>
                 </div>
@@ -2730,8 +2730,8 @@ function testimonialInitials(name) {
 
 function testimonialCardHtml(item) {
     const score = Math.max(1, Math.min(5, parseInt(item.score, 10) || 5));
-    const stars = '<i class="fa-solid fa-star" aria-hidden="true"></i>'.repeat(score)
-        + '<i class="fa-regular fa-star" aria-hidden="true"></i>'.repeat(5 - score);
+    const stars = '<i class="ph-duotone ph-star" aria-hidden="true"></i>'.repeat(score)
+        + '<i class="ph-duotone ph-star" aria-hidden="true"></i>'.repeat(5 - score);
     // Testimoni kustom (dibuat admin dari dashboard) bisa punya foto profil
     // asli (item.avatar) -- kalau ada, tampilkan foto itu; kalau tidak
     // (rating asli dari pembeli), fallback ke inisial seperti sebelumnya.
@@ -2922,14 +2922,14 @@ function renderTrackResult(data, options = {}) {
                 <div class="track-token-box">
                     <div class="row"><span>No Token</span><span>${escapeHtml(data.token_number)}</span></div>
                     ${data.token_keterangan ? `<div class="row"><span>Keterangan</span><span>${escapeHtml(data.token_keterangan)}</span></div>` : ""}
-                    ${data.serial_instruction ? `<div class="track-token-note"><i class="fa-solid fa-circle-info"></i><span>${escapeHtml(data.serial_instruction)}</span></div>` : ""}
+                    ${data.serial_instruction ? `<div class="track-token-note"><i class="ph-duotone ph-info"></i><span>${escapeHtml(data.serial_instruction)}</span></div>` : ""}
                 </div>
             `;
         } else if (data.serial_number) {
             serialHtml = `
                 <div class="track-token-box">
                     <div class="row"><span>Kode/SN</span><span>${escapeHtml(data.serial_number)}</span></div>
-                    ${data.serial_instruction ? `<div class="track-token-note"><i class="fa-solid fa-circle-info"></i><span>${escapeHtml(data.serial_instruction)}</span></div>` : ""}
+                    ${data.serial_instruction ? `<div class="track-token-note"><i class="ph-duotone ph-info"></i><span>${escapeHtml(data.serial_instruction)}</span></div>` : ""}
                 </div>
             `;
         }
@@ -2958,7 +2958,7 @@ function renderTrackResult(data, options = {}) {
         const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(prefill)}`;
         waCta = `
             <div class="track-wa-cta">
-                <p class="otp-info"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Pembayaran sudah terverifikasi. Produk game ini diproses manual oleh admin. ${fromPaymentReturn ? "Klik tombol di bawah lalu lampirkan screenshot/bukti pembayaran iPaymu di chat." : `Sertakan <strong>No. Transaksi ${escapeHtml(data.id)}</strong> saat chat admin.`}</p>
+                <p class="otp-info"><i class="ph-duotone ph-check-circle" aria-hidden="true"></i> Pembayaran sudah terverifikasi. Produk game ini diproses manual oleh admin. ${fromPaymentReturn ? "Klik tombol di bawah lalu lampirkan screenshot/bukti pembayaran iPaymu di chat." : `Sertakan <strong>No. Transaksi ${escapeHtml(data.id)}</strong> saat chat admin.`}</p>
                 <a href="${waHref}" target="_blank" rel="noopener" class="btn-primary track-wa-btn"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat Admin via WhatsApp</a>
             </div>
         `;
@@ -3139,9 +3139,9 @@ async function loadMyTransactions() {
             // order untuk cek.
             let ratingBadge = "";
             if (isPaid && t.has_rating === false) {
-                ratingBadge = `<span class="track-mine-rating-badge needed"><i class="fa-regular fa-star" aria-hidden="true"></i> Beri Rating</span>`;
+                ratingBadge = `<span class="track-mine-rating-badge needed"><i class="ph-duotone ph-star" aria-hidden="true"></i> Beri Rating</span>`;
             } else if (isPaid && t.has_rating === true) {
-                ratingBadge = `<span class="track-mine-rating-badge done"><i class="fa-solid fa-star" aria-hidden="true"></i> Sudah Dinilai</span>`;
+                ratingBadge = `<span class="track-mine-rating-badge done"><i class="ph-duotone ph-star" aria-hidden="true"></i> Sudah Dinilai</span>`;
             }
 
             return `
@@ -3339,7 +3339,7 @@ async function loadStoreSettings() {
             if (footerAddress) {
                 footerAddress.replaceChildren();
                 const addressIcon = document.createElement("i");
-                addressIcon.className = "fa-solid fa-location-dot";
+                addressIcon.className = "ph-duotone ph-map-pin";
                 addressIcon.setAttribute("aria-hidden", "true");
                 footerAddress.append(addressIcon, document.createTextNode(` ${s.address}`));
             }
@@ -3911,9 +3911,9 @@ function setTopupRouteStatus(state, message = "") {
     status.classList.toggle("hidden", state === "ready");
     if (detail) detail.classList.toggle("hidden", state !== "ready");
     if (state === "loading") {
-        status.innerHTML = `<div class="topup-route-card"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><h1>Memuat operator…</h1><p>Menyiapkan produk dan harga terbaru dari katalog NexShop.</p></div>`;
+        status.innerHTML = `<div class="topup-route-card"><i class="ph-duotone ph-spinner-gap" aria-hidden="true"></i><h1>Memuat operator…</h1><p>Menyiapkan produk dan harga terbaru dari katalog NexShop.</p></div>`;
     } else if (state === "error") {
-        status.innerHTML = `<div class="topup-route-card"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><h1>Operator tidak ditemukan</h1><p>${escapeHtml(message || "Operator ini belum tersedia atau sudah tidak aktif.")}</p><a class="btn-primary btn-cyan" href="/">Kembali ke katalog</a></div>`;
+        status.innerHTML = `<div class="topup-route-card"><i class="ph-duotone ph-warning-circle" aria-hidden="true"></i><h1>Operator tidak ditemukan</h1><p>${escapeHtml(message || "Operator ini belum tersedia atau sudah tidak aktif.")}</p><a class="btn-primary btn-cyan" href="/">Kembali ke katalog</a></div>`;
     } else {
         status.innerHTML = "";
     }
@@ -3976,10 +3976,10 @@ function renderTopupGameGrid() {
     if (!data.length) {
         grid.innerHTML = `
             <div class="catalog-empty-state col-span-full">
-                <div class="empty-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+                <div class="empty-icon"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i></div>
                 <h4>Game Tidak Ditemukan</h4>
                 <p>${query ? `Tidak ada hasil untuk "<strong>${escapeHtml(topupSearchQuery)}</strong>"` : "Belum ada game topup tersedia saat ini."}</p>
-                ${query ? `<button type="button" class="btn-primary btn-sm reset-search-btn" id="topupResetSearchBtn"><i class="fa-solid fa-rotate-left"></i> Reset Pencarian</button>` : ""}
+                ${query ? `<button type="button" class="btn-primary btn-sm reset-search-btn" id="topupResetSearchBtn"><i class="ph-duotone ph-arrow-counter-clockwise"></i> Reset Pencarian</button>` : ""}
             </div>
         `;
         const resetBtn = document.getElementById("topupResetSearchBtn");
@@ -4012,20 +4012,20 @@ function renderTopupGameGrid() {
                     ` : `
                     <div class="absolute inset-0 bg-gradient-to-br from-brand-indigo/20 to-brand-cyan/20"></div>
                     <div class="absolute inset-0 flex items-center justify-center">
-                        <i class="fa-solid fa-gamepad text-3xl sm:text-5xl text-white/50" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-game-controller text-3xl sm:text-5xl text-white/50" aria-hidden="true"></i>
                     </div>
                     `}
                     <span class="absolute top-2 left-2 home-glass-badge !text-[9px] !px-2 !py-0.5 !shadow-sm">INSTAN</span>
                 </div>
                 <h4 class="text-[clamp(0.65rem,2.2vw,0.85rem)] leading-tight font-bold text-gray-900 dark:text-white line-clamp-2 mb-1 sm:mb-2 group-hover:text-brand-indigo dark:group-hover:text-brand-cyan transition-colors" title="${escapeHtml(kategori)}">${escapeHtml(kategori)}</h4>
                 <div class="flex items-center gap-1 text-[clamp(0.55rem,1.7vw,0.75rem)] text-gray-500 dark:text-gray-400 mb-2 sm:mb-4 font-medium">
-                    <i class="fa-solid fa-layer-group text-[clamp(0.6rem,1.9vw,0.9rem)]" aria-hidden="true"></i> <span class="topup-game-card-count">${jumlahProduk} Produk</span>
+                    <i class="ph-duotone ph-stack text-[clamp(0.6rem,1.9vw,0.9rem)]" aria-hidden="true"></i> <span class="topup-game-card-count">${jumlahProduk} Produk</span>
                 </div>
             </div>
             <div class="flex items-center justify-between mt-auto">
                 ${minPrice !== null ? `<div class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan text-[clamp(0.65rem,2vw,0.875rem)]">Mulai ${rupiah(minPrice)}</div>` : "<div></div>"}
                 <div class="w-[clamp(20px,5vw,32px)] h-[clamp(20px,5vw,32px)] rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-brand-indigo hover:text-white transition-colors relative z-10 shrink-0">
-                    <i class="fa-solid fa-arrow-right text-[clamp(0.7rem,2.3vw,0.9rem)]" aria-hidden="true"></i>
+                    <i class="ph-duotone ph-arrow-right text-[clamp(0.7rem,2.3vw,0.9rem)]" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
@@ -4065,7 +4065,7 @@ function renderTopupLoadMore() {
     const sisa = Math.max(topupTotal - TOPUP_GAMES.length, 0);
     zona.innerHTML = `
         <button type="button" class="topup-loadmore-btn" id="topupLoadMoreBtn">
-            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            <i class="ph-duotone ph-arrow-down" aria-hidden="true"></i>
             <span class="topup-loadmore-label">Tampilkan Semua Produk</span>
             <span class="topup-loadmore-sisa">${sisa} lainnya</span>
         </button>
@@ -4179,7 +4179,7 @@ async function openGameDetail(kategori, overrideGame = null, returnView = 'grid'
     const checkBtn = document.getElementById("twCheckBtn");
     if (checkBtn) {
         checkBtn.disabled = false;
-        checkBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Cek Nickname Akun';
+        checkBtn.innerHTML = '<i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i> Cek Nickname Akun';
     }
 
     renderTopupProductGrid();
@@ -4367,7 +4367,7 @@ document.getElementById("twCheckBtn").addEventListener("click", async () => {
 
     const btn = document.getElementById("twCheckBtn");
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Mengecek...';
+    btn.innerHTML = '<i class="ph-duotone ph-spinner-gap" aria-hidden="true"></i> Mengecek...';
 
     try {
         const res = await fetch(`${API_BASE}/topup/check-nickname`, {
@@ -4390,35 +4390,35 @@ document.getElementById("twCheckBtn").addEventListener("click", async () => {
             if (data.is_valid) {
                 twState.nickname = data.username || "";
                 resultEl.className = "tw-account-result valid";
-                resultEl.innerHTML = `<span class="tw-check-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span> Akun ditemukan: <strong>${escapeHtml(data.username || "-")}</strong>`;
+                resultEl.innerHTML = `<span class="tw-check-icon"><i class="ph-duotone ph-check-circle" aria-hidden="true"></i></span> Akun ditemukan: <strong>${escapeHtml(data.username || "-")}</strong>`;
             } else {
                 twState.nickname = null;
                 resultEl.className = "tw-account-result invalid";
-                resultEl.innerHTML = `<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> User ID${twState.needsServerId ? "/Server ID" : ""} tidak ditemukan. Periksa kembali sebelum melanjutkan.`;
+                resultEl.innerHTML = `<i class="ph-duotone ph-x-circle" aria-hidden="true"></i> User ID${twState.needsServerId ? "/Server ID" : ""} tidak ditemukan. Periksa kembali sebelum melanjutkan.`;
             }
         } else {
             twState.nicknameSupported = false;
             twState.nickname = null;
             resultEl.className = "tw-account-result warning";
             if (data.reason === "game_unsupported") {
-                resultEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Verifikasi nickname otomatis belum tersedia untuk game ini. Pastikan User ID${twState.needsServerId ? " dan Server ID" : ""} sudah benar sebelum melanjutkan.`;
+                resultEl.innerHTML = `<i class="ph-duotone ph-warning" aria-hidden="true"></i> Verifikasi nickname otomatis belum tersedia untuk game ini. Pastikan User ID${twState.needsServerId ? " dan Server ID" : ""} sudah benar sebelum melanjutkan.`;
                 twState.nicknameCheckDisabledReason = "game_unsupported";
             } else if (data.reason === "service_not_configured") {
-                resultEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Verifikasi nickname sedang belum diaktifkan. Pastikan data akun sudah benar sebelum melanjutkan.`;
+                resultEl.innerHTML = `<i class="ph-duotone ph-warning" aria-hidden="true"></i> Verifikasi nickname sedang belum diaktifkan. Pastikan data akun sudah benar sebelum melanjutkan.`;
                 twState.nicknameCheckDisabledReason = "service_not_configured";
             } else {
-                resultEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Layanan verifikasi nickname sedang mengalami gangguan. Kamu tetap dapat melanjutkan setelah memastikan data akun benar.`;
+                resultEl.innerHTML = `<i class="ph-duotone ph-warning" aria-hidden="true"></i> Layanan verifikasi nickname sedang mengalami gangguan. Kamu tetap dapat melanjutkan setelah memastikan data akun benar.`;
             }
         }
     } catch (err) {
         resultEl.classList.remove("hidden");
         resultEl.className = "tw-account-result warning";
-        resultEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Layanan verifikasi nickname sedang mengalami gangguan. Kamu tetap dapat melanjutkan setelah memastikan data akun benar.`;
+        resultEl.innerHTML = `<i class="ph-duotone ph-warning" aria-hidden="true"></i> Layanan verifikasi nickname sedang mengalami gangguan. Kamu tetap dapat melanjutkan setelah memastikan data akun benar.`;
     } finally {
         if (twState.nicknameCheckDisabledReason !== "game_unsupported" && twState.nicknameCheckDisabledReason !== "service_not_configured") {
             btn.disabled = false;
         }
-        btn.innerHTML = '<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Cek Nickname Akun';
+        btn.innerHTML = '<i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i> Cek Nickname Akun';
     }
 });
 
@@ -4481,11 +4481,11 @@ function updateTwDestinationFields() {
 function renderTwProductCard(p) {
     return `
         <button type="button" class="tw-product-card ${twState.product && twState.product.kode_produk === p.kode_produk ? "selected" : ""}" data-kode="${escapeHtml(p.kode_produk)}" aria-pressed="${Boolean(twState.product && twState.product.kode_produk === p.kode_produk)}" ${isTwProductAvailable(p) ? "" : "disabled"} aria-label="Pilih ${escapeHtml(p.nama)} seharga ${escapeHtml(rupiah(p.harga_jual))}" title="${escapeHtml(p.nama)}">
-            ${p.item_icon ? `<img class="tw-product-icon" src="${escapeHtml(safeUrl(p.item_icon))}" alt="${escapeHtml(p.nama)}" loading="lazy">` : `<span class="diamond-icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>`}
+            ${p.item_icon ? `<img class="tw-product-icon" src="${escapeHtml(safeUrl(p.item_icon))}" alt="${escapeHtml(p.nama)}" loading="lazy">` : `<span class="diamond-icon"><i class="ph-duotone ph-diamond" aria-hidden="true"></i></span>`}
             <h5>${escapeHtml(p.nama)}</h5>
             ${isTwProductAvailable(p) ? "" : '<span class="tw-unavailable">Sedang tidak tersedia</span>'}
             <div class="tw-product-price">${rupiah(p.harga_jual)}${hargaResellerHtml(p)}</div>
-            <span class="tw-product-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span class="tw-product-check"><i class="ph-duotone ph-check" aria-hidden="true"></i></span>
         </button>
     `;
 }
@@ -4525,12 +4525,12 @@ function renderTopupPaymentGrid() {
 
     grid.innerHTML = paymentMethodsFor(currentUser).map((method) => `
         <button type="button" class="tw-payment-card ${twState.payment === method.id ? "selected" : ""}" data-payment-method="${method.id}" aria-pressed="${twState.payment === method.id}" ${method.available === false ? "disabled" : ""}>
-            <span class="tw-payment-icon tw-payment-icon--${method.id}" aria-hidden="true"><i class="fa-solid ${method.icon}"></i></span>
+            <span class="tw-payment-icon tw-payment-icon--${method.id}" aria-hidden="true"><i class="ph-duotone ${method.icon}"></i></span>
             <span>
                 <h5>${method.label}</h5>
                 <p>${method.desc}</p>
             </span>
-            <span class="tw-payment-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            <span class="tw-payment-check" aria-hidden="true"><i class="ph-duotone ph-check"></i></span>
         </button>
         ${method.id === "wallet" && twState.payment === "wallet" ? `
             <div class="mt-1 mb-3 p-3 rounded-xl border border-brand-indigo/30 bg-brand-indigo/10 text-xs">
@@ -4544,7 +4544,7 @@ function renderTopupPaymentGrid() {
                     const requiredBalance = twState.product.harga_jual + transferNominal;
                     return window.currentUserWallet.balance >= requiredBalance ? `
                         <div class="text-emerald-500 font-semibold mt-1 flex items-center gap-1">
-                            <i class="fa-solid fa-circle-check text-xs" aria-hidden="true"></i>
+                            <i class="ph-duotone ph-check-circle text-xs" aria-hidden="true"></i>
                             <span>Saldo mencukupi. Sisa setelah transaksi: <strong>${rupiah(window.currentUserWallet.balance - requiredBalance)}</strong></span>
                         </div>
                     ` : `
@@ -4692,7 +4692,7 @@ function renderTwSummary({ resetKonfirmasi = false } = {}) {
                     </div>
                     <div data-csp-style="s1fcff4da4d54fe">
                         <button type="button" class="btn-wallet-action primary" data-wallet-trigger data-csp-style="s7d7af16b1a9ace">
-                            <i class="fa-solid fa-plus"></i> + Top Up Saldo Sekarang
+                            <i class="ph-duotone ph-plus"></i> + Top Up Saldo Sekarang
                         </button>
                     </div>
                 `;
@@ -4962,7 +4962,7 @@ document.querySelectorAll(".toggle-password").forEach(btn => {
         input.type = showing ? "password" : "text";
         btn.classList.toggle("showing", !showing);
         const icon = btn.querySelector("i");
-        if (icon) icon.className = `fa-solid ${showing ? "fa-eye" : "fa-eye-slash"}`;
+        if (icon) icon.className = `ph-duotone ${showing ? "ph-eye" : "fa-eye-slash"}`;
         btn.setAttribute("aria-label", showing ? "Tampilkan password" : "Sembunyikan password");
     });
 });
@@ -5044,7 +5044,7 @@ function showDirectPaymentModal(paymentData, orderId, isTopup) {
         const copyHandler = () => {
             navigator.clipboard.writeText(paymentData.paymentNo).then(() => {
                 const originalText = copyBtn.innerHTML;
-                copyBtn.innerHTML = `<i class="fa-solid fa-check"></i> Disalin!`;
+                copyBtn.innerHTML = `<i class="ph-duotone ph-check"></i> Disalin!`;
                 setTimeout(() => { copyBtn.innerHTML = originalText; }, 2000);
             });
         };
@@ -5479,9 +5479,9 @@ function renderLeaderboard(data) {
     const getAvatar = (user) => {
         const avatarUrl = getLeaderboardAvatarUrl(safeUrl(user?.avatar_url || ""));
         if (!avatarUrl) {
-            return '<span class="hof-avatar-media"><span class="hof-avatar-fallback" aria-hidden="true"><i class="fa-solid fa-user"></i></span></span>';
+            return '<span class="hof-avatar-media"><span class="hof-avatar-fallback" aria-hidden="true"><i class="ph-duotone ph-user"></i></span></span>';
         }
-        return `<span class="hof-avatar-media"><img src="${escapeHtml(avatarUrl)}" width="170" height="170" sizes="170px" class="hof-avatar-image fallback-remove" alt="" loading="lazy" decoding="async"><span class="hof-avatar-fallback" aria-hidden="true"><i class="fa-solid fa-user"></i></span></span>`;
+        return `<span class="hof-avatar-media"><img src="${escapeHtml(avatarUrl)}" width="170" height="170" sizes="170px" class="hof-avatar-image fallback-remove" alt="" loading="lazy" decoding="async"><span class="hof-avatar-fallback" aria-hidden="true"><i class="ph-duotone ph-user"></i></span></span>`;
     };
 
     // Helper untuk rank badge
@@ -5521,7 +5521,7 @@ function renderLeaderboard(data) {
                 </div>
                 ${getRankBadge(1)}
                 <div class="absolute left-1/2 -translate-x-1/2 text-xl md:text-3xl animate-bounce" data-csp-style="s2e7ddd3247a3af">
-                    <i class="fa-solid fa-crown drop-shadow-[0_0_10px_rgba(251,191,36,0.8)]"></i>
+                    <i class="ph-duotone ph-crown drop-shadow-[0_0_10px_rgba(251,191,36,0.8)]"></i>
                 </div>
             </div>
             <div class="hof-podium-card hof-podium-card--1 glass-panel w-full p-3 md:p-8 text-center border-t-4 border-amber-400 relative overflow-hidden group shadow-[0_0_30px_rgba(139,92,246,0.1)]">
@@ -5559,7 +5559,7 @@ function renderLeaderboard(data) {
         listHtml = `
         <div class="glass-panel p-4 md:p-6 overflow-hidden max-w-3xl mx-auto">
             <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-brand-indigo"></i> Top 10 Spenders
+                <i class="ph-duotone ph-ranking text-brand-indigo"></i> Top 10 Spenders
             </h3>
             <div class="space-y-3">
         `;
@@ -5867,7 +5867,7 @@ async function initMusicPlayer() {
                     isPlaying = false;
                     if (musicPlayIcon) {
                         musicPlayIcon.classList.remove("fa-pause");
-                        musicPlayIcon.classList.add("fa-play", "ml-1");
+                        musicPlayIcon.classList.add("ph-play", "ml-1");
                     }
                     if (musicDisc) musicDisc.classList.remove("animate-spin-slow");
                 });
@@ -5880,7 +5880,7 @@ async function initMusicPlayer() {
                     isPlaying = false;
                     if (musicPlayIcon) {
                         musicPlayIcon.classList.remove("fa-pause");
-                        musicPlayIcon.classList.add("fa-play", "ml-1");
+                        musicPlayIcon.classList.add("ph-play", "ml-1");
                     }
                     if (musicDisc) musicDisc.classList.remove("animate-spin-slow");
                     if (typeof showToast === "function") {
@@ -5897,7 +5897,7 @@ async function initMusicPlayer() {
                         isPlaying = false;
                         if (musicPlayIcon) {
                             musicPlayIcon.classList.remove("fa-pause");
-                            musicPlayIcon.classList.add("fa-play", "ml-1");
+                            musicPlayIcon.classList.add("ph-play", "ml-1");
                         }
                         if (musicDisc) musicDisc.classList.remove("animate-spin-slow");
                     } else {
@@ -5908,7 +5908,7 @@ async function initMusicPlayer() {
                         heroAudioPlayer.play().then(() => {
                             isPlaying = true;
                             if (musicPlayIcon) {
-                                musicPlayIcon.classList.remove("fa-play", "ml-1");
+                                musicPlayIcon.classList.remove("ph-play", "ml-1");
                                 musicPlayIcon.classList.add("fa-pause");
                             }
                             if (musicDisc) musicDisc.classList.add("animate-spin-slow");
@@ -5917,7 +5917,7 @@ async function initMusicPlayer() {
                             isPlaying = false;
                             if (musicPlayIcon) {
                                 musicPlayIcon.classList.remove("fa-pause");
-                                musicPlayIcon.classList.add("fa-play", "ml-1");
+                                musicPlayIcon.classList.add("ph-play", "ml-1");
                             }
                             if (musicDisc) musicDisc.classList.remove("animate-spin-slow");
                             const msg = err && err.name === "NotAllowedError"
@@ -5976,7 +5976,7 @@ async function loadOneStopCatalog() {
         grid.innerHTML = `
             <div class="col-span-full text-center py-12">
                 <div class="w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mx-auto mb-4 text-red-500">
-                    <i class="fa-solid fa-circle-exclamation text-3xl" aria-hidden="true"></i>
+                    <i class="ph-duotone ph-warning-circle text-3xl" aria-hidden="true"></i>
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Gagal Memuat Katalog</h3>
                 <p class="text-gray-500 dark:text-gray-400">Silakan periksa koneksi internet atau refresh halaman.</p>
@@ -6033,7 +6033,7 @@ function renderOneStopOperators() {
             const matchCategory = matchesQuery(categoryObj.category);
             const matchOperator = matchesQuery(op.operator);
 
-            const fallbackIcon = `<i class="fa-solid fa-gamepad text-4xl text-gray-400" aria-hidden="true"></i>`;
+            const fallbackIcon = `<i class="ph-duotone ph-game-controller text-4xl text-gray-400" aria-hidden="true"></i>`;
             const imgHtml = op.operator_logo
                 ? `<img src="${safeUrl(op.operator_logo)}" alt="${op.operator}" data-csp-onerror="this.outerHTML='${fallbackIcon}'" class="w-full h-full object-contain drop-shadow-lg" loading="lazy">`
                 : fallbackIcon;
@@ -6066,7 +6066,7 @@ function renderOneStopOperators() {
                         <div class="mt-auto w-full pt-3 border-t border-gray-200 dark:border-white/10 flex justify-between items-center relative z-10">
                             ${priceHtml}
                             <div class="w-6 h-6 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-600 dark:text-gray-300 group-hover:bg-brand-indigo group-hover:text-white transition-colors shrink-0">
-                                <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+                                <i class="ph-duotone ph-arrow-right text-sm" aria-hidden="true"></i>
                             </div>
                         </div>
                     </div>
@@ -6090,7 +6090,7 @@ function renderOneStopOperators() {
                                 <div class="mt-auto w-full pt-3 border-t border-gray-200 dark:border-white/10 flex justify-between items-center relative z-10">
                                     <div class="font-bold text-gray-900 dark:text-white">${rupiah(p.harga_jual)}${hargaResellerHtml(p, "tw-price-normal")}</div>
                                     <div class="w-6 h-6 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-600 dark:text-gray-300 group-hover:bg-brand-indigo group-hover:text-white transition-colors shrink-0">
-                                        <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+                                        <i class="ph-duotone ph-arrow-right text-sm" aria-hidden="true"></i>
                                     </div>
                                 </div>
                             </div>
@@ -6117,7 +6117,7 @@ function renderOneStopOperators() {
         html = `
             <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
                 <div class="w-20 h-20 bg-gray-100 dark:bg-white/5 rounded-full flex items-center justify-center mb-4">
-                    <i class="fa-solid fa-magnifying-glass-minus text-4xl text-gray-400" aria-hidden="true"></i>
+                    <i class="ph-duotone ph-magnifying-glass-minus text-4xl text-gray-400" aria-hidden="true"></i>
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Yah, layanan yang kamu cari belum ditemukan.</h3>
                 <p class="text-gray-500 dark:text-gray-400 max-w-md">Coba cari dengan kata kunci lain atau pilih kategori yang tersedia.</p>
@@ -6349,7 +6349,7 @@ async function loadWalletMutations() {
             listEl.innerHTML = `
                 <div class="nx-mutations-empty">
                     <div class="nx-empty-icon-box">
-                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <i class="ph-duotone ph-clock-counter-clockwise"></i>
                     </div>
                     <span class="nx-empty-title">Belum Ada Riwayat Transaksi</span>
                     <span class="nx-empty-desc">Transaksi dan top up saldo kamu akan tercatat di sini.</span>
@@ -6372,12 +6372,12 @@ async function loadWalletMutations() {
             const isIn = m.direction === "IN";
             const label = TYPE_LABELS[m.type] || m.type;
             const dateStr = m.created_at ? new Date(m.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "-";
-            const iconClass = isIn ? "fa-arrow-trend-up" : "fa-arrow-trend-down";
+            const iconClass = isIn ? "ph-trend-up" : "ph-trend-down";
             return `
                 <div class="wallet-mutation-item">
                     <div data-csp-style="s4f4fe079274452">
                         <div class="wallet-mutation-icon ${isIn ? 'in' : 'out'}">
-                            <i class="fa-solid ${iconClass}"></i>
+                            <i class="ph-duotone ${iconClass}"></i>
                         </div>
                         <div>
                             <div class="wallet-mutation-desc">${escapeHtml(label)}</div>
@@ -6710,7 +6710,7 @@ function initWalletUI() {
             const paymentMethod = methodInput ? methodInput.value : "qris";
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Menyiapkan Tagihan...</span>`;
+            submitBtn.innerHTML = `<i class="ph-duotone ph-circle-notch"></i> <span>Menyiapkan Tagihan...</span>`;
 
             try {
                 const res = await fetch(`${API_BASE}/wallet/topup`, {
@@ -6795,7 +6795,7 @@ function initWalletUI() {
                 else alert("Gagal memproses top up: " + err.message);
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = `<span id="btnSubmitTopupText">Lanjutkan Pembayaran</span> <i class="fa-solid fa-arrow-right nx-cta-arrow"></i>`;
+                submitBtn.innerHTML = `<span id="btnSubmitTopupText">Lanjutkan Pembayaran</span> <i class="ph-duotone ph-arrow-right nx-cta-arrow"></i>`;
             }
         });
     }

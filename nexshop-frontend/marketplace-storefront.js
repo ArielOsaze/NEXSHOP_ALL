@@ -420,7 +420,7 @@
         var meta = targetMeta();
         field.classList.remove("is-valid", "is-invalid");
         if (!clean) {
-            if (els.targetStatus) els.targetStatus.className = "mkt-field__status fa-solid fa-circle-info";
+            if (els.targetStatus) els.targetStatus.className = "mkt-field__status ph-duotone ph-info";
             if (els.targetHint) els.targetHint.textContent = "Pastikan " + meta.label + " benar sebelum membayar.";
             return;
         }
@@ -430,7 +430,7 @@
         field.classList.add(ok ? "is-valid" : "is-invalid");
         if (els.targetStatus) {
             els.targetStatus.className = "mkt-field__status "
-                + (ok ? "fa-solid fa-circle-check" : "fa-solid fa-circle-exclamation");
+                + (ok ? "ph-duotone ph-check-circle" : "ph-duotone ph-warning-circle");
         }
         if (els.targetHint) {
             els.targetHint.textContent = ok

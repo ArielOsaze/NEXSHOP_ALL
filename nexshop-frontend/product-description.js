@@ -5,58 +5,58 @@
         {
             type: "benefits",
             keywords: ["keunggulan", "keuntungan", "benefit", "fitur"],
-            icon: "fa-solid fa-circle-check",
+            icon: "ph-duotone ph-check-circle",
             className: "sd-benefits",
-            itemIcon: "fa-solid fa-check"
+            itemIcon: "ph-duotone ph-check"
         },
         {
             type: "important",
             keywords: ["catatan penting", "perhatian", "penting"],
-            icon: "fa-solid fa-triangle-exclamation",
+            icon: "ph-duotone ph-warning",
             className: "sd-important",
-            itemIcon: "fa-solid fa-circle-exclamation"
+            itemIcon: "ph-duotone ph-warning-circle"
         },
         {
             type: "terms",
             keywords: ["ketentuan", "syarat"],
-            icon: "fa-solid fa-clipboard-list",
+            icon: "ph-duotone ph-clipboard-text",
             className: "sd-terms",
-            itemIcon: "fa-solid fa-chevron-right"
+            itemIcon: "ph-duotone ph-caret-right"
         },
         {
             type: "usage",
             keywords: ["cara penggunaan", "cara aktivasi", "cara topup", "cara pakai", "cara"],
-            icon: "fa-solid fa-bolt",
+            icon: "ph-duotone ph-lightning",
             className: "sd-usage",
-            itemIcon: "fa-solid fa-chevron-right"
+            itemIcon: "ph-duotone ph-caret-right"
         },
         {
             type: "compatibility",
             keywords: ["kompatibilitas", "device", "perangkat"],
-            icon: "fa-solid fa-desktop",
+            icon: "ph-duotone ph-desktop",
             className: "sd-compatibility",
-            itemIcon: "fa-solid fa-chevron-right"
+            itemIcon: "ph-duotone ph-caret-right"
         },
         {
             type: "warranty",
             keywords: ["garansi", "keamanan", "safety"],
-            icon: "fa-solid fa-shield-halved",
+            icon: "ph-duotone ph-shield-checkered",
             className: "sd-warranty",
-            itemIcon: "fa-solid fa-chevron-right"
+            itemIcon: "ph-duotone ph-caret-right"
         },
         {
             type: "delivery",
             keywords: ["pengiriman", "proses", "waktu"],
-            icon: "fa-solid fa-box",
+            icon: "ph-duotone ph-package",
             className: "sd-delivery",
-            itemIcon: "fa-solid fa-chevron-right"
+            itemIcon: "ph-duotone ph-caret-right"
         },
         {
             type: "general",
             keywords: ["tentang produk", "deskripsi", "informasi", "info", "faq", "detail"],
-            icon: "fa-solid fa-circle-info",
+            icon: "ph-duotone ph-info",
             className: "sd-general",
-            itemIcon: "fa-solid fa-circle-dot"
+            itemIcon: "ph-duotone ph-circle"
         }
     ];
 
@@ -80,9 +80,9 @@
         }
         return {
             type: "general",
-            icon: "fa-solid fa-circle-info",
+            icon: "ph-duotone ph-info",
             className: "sd-general",
-            itemIcon: "fa-solid fa-circle-dot"
+            itemIcon: "ph-duotone ph-circle"
         };
     }
 

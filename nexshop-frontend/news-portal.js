@@ -169,7 +169,7 @@
         var src = safeUrl(url);
         if (!src) {
             return '<div class="' + className + " " + className + '--empty" aria-hidden="true">'
-                + '<i class="fa-regular fa-newspaper"></i></div>';
+                + '<i class="ph-duotone ph-newspaper"></i></div>';
         }
         return '<div class="' + className + '">'
             + '<img src="' + esc(src) + '" alt="' + esc(alt || "") + '" loading="lazy" decoding="async">'
@@ -206,7 +206,7 @@
                 + esc(article.image_alt || article.title || "") + '" loading="eager" decoding="async">'
                 + badge + "</div>"
             : '<div class="hero-media"><div class="hero-media__empty">'
-                + '<i class="fa-regular fa-newspaper" aria-hidden="true"></i></div>' + badge + "</div>";
+                + '<i class="ph-duotone ph-newspaper" aria-hidden="true"></i></div>' + badge + "</div>";
 
         return '<a class="hero-article" href="' + esc(articlePath(article.slug)) + '">'
             + media
@@ -233,7 +233,7 @@
         var media = src
             ? '<span class="nws-side-item__media"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></span>'
             : '<span class="nws-side-item__media nws-side-item__media--empty" aria-hidden="true">'
-                + '<i class="fa-regular fa-newspaper"></i></span>';
+                + '<i class="ph-duotone ph-newspaper"></i></span>';
         return '<a class="nws-side-item" href="' + esc(articlePath(article.slug)) + '">'
             + media
             + "<span>"
@@ -251,7 +251,7 @@
                 ? '<div class="article-card__media"><img src="' + esc(src) + '" alt="'
                     + esc(article.image_alt || article.title || "") + '" loading="lazy" decoding="async"></div>'
                 : '<div class="article-card__media article-card__media--empty" aria-hidden="true">'
-                    + '<i class="fa-regular fa-newspaper"></i></div>')
+                    + '<i class="ph-duotone ph-newspaper"></i></div>')
             + (article.category
                 ? '<span class="article-cat-badge">' + esc(article.category) + "</span>"
                 : "")
@@ -440,18 +440,18 @@
         els.webinar.innerHTML = '<div class="nws-shell"><div class="nws-webinar">'
             + "<div>"
             + '<span class="nws-webinar__badge">'
-            + '<i class="fa-regular fa-calendar" aria-hidden="true"></i>' + esc(cfg.badge || "Webinar")
+            + '<i class="ph-duotone fa-calendar" aria-hidden="true"></i>' + esc(cfg.badge || "Webinar")
             + (cfg.sample ? " &middot; " + sampleFlag(true) : "")
             + "</span>"
             + '<h2 class="nws-webinar__title">' + esc(cfg.title || "") + "</h2>"
             + (cfg.body ? '<p class="nws-webinar__body">' + esc(cfg.body) + "</p>" : "")
             + (cfg.dateLabel
-                ? '<span class="nws-webinar__date"><i class="fa-regular fa-clock" aria-hidden="true"></i>'
+                ? '<span class="nws-webinar__date"><i class="ph-duotone ph-clock" aria-hidden="true"></i>'
                     + esc(cfg.dateLabel) + "</span>"
                 : "")
             + "</div>"
             + '<a class="nws-webinar__cta" href="' + esc(safeUrl(cfg.ctaUrl) || "#") + '">'
-            + esc(cfg.ctaLabel || "Daftar") + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>'
+            + esc(cfg.ctaLabel || "Daftar") + ' <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>'
             + "</div></div>";
     }
 
@@ -506,7 +506,7 @@
         btn.disabled = false;
         btn.classList.add("nws-push__btn--mati");
         btn.setAttribute("data-aksi", "matikan");
-        btn.innerHTML = '<i class="fa-solid fa-bell-slash" aria-hidden="true"></i> Matikan notifikasi';
+        btn.innerHTML = '<i class="ph-duotone ph-bell-slash" aria-hidden="true"></i> Matikan notifikasi';
         setStatusPush(status, "Notifikasi aktif di perangkat ini. Kamu akan diberi tahu setiap ada berita baru.", "ok");
     }
 
@@ -514,7 +514,7 @@
         btn.disabled = false;
         btn.classList.remove("nws-push__btn--mati");
         btn.setAttribute("data-aksi", "aktifkan");
-        btn.innerHTML = '<i class="fa-solid fa-bell" aria-hidden="true"></i> Aktifkan notifikasi';
+        btn.innerHTML = '<i class="ph-duotone ph-bell" aria-hidden="true"></i> Aktifkan notifikasi';
         setStatusPush(status, "", null);
     }
 
@@ -706,10 +706,10 @@ function renderSubscribe() {
 
         // Tombol notifikasi (Web Push) — jalan utama.
         var blokPush = '<div class="nws-push">'
-            + '<div class="nws-push__head"><i class="fa-solid fa-bell" aria-hidden="true"></i> Notifikasi langsung di HP</div>'
+            + '<div class="nws-push__head"><i class="ph-duotone ph-bell" aria-hidden="true"></i> Notifikasi langsung di HP</div>'
             + '<p class="nws-push__hint">' + esc(cfg.pushHint || "Sekali tekan, notifikasi muncul di layar HP kamu setiap ada berita baru — langsung dari web, tanpa aplikasi.") + "</p>"
             + '<button type="button" class="nws-push__btn" id="nwsPushBtn" data-aksi="aktifkan">'
-            + '<i class="fa-solid fa-bell" aria-hidden="true"></i> Aktifkan notifikasi</button>'
+            + '<i class="ph-duotone ph-bell" aria-hidden="true"></i> Aktifkan notifikasi</button>'
             + '<p class="nws-push__status" id="nwsPushStatus" role="status"></p>'
             + "</div>";
 
@@ -925,7 +925,7 @@ function renderSubscribe() {
 
         if (!articles.length) {
             els.lead.innerHTML = emptyBlock(
-                "fa-regular fa-newspaper",
+                "ph-duotone ph-newspaper",
                 "Belum ada artikel",
                 "Redaksi belum menerbitkan tulisan."
             );
@@ -1010,7 +1010,7 @@ function renderSubscribe() {
         var html = '<button class="page-btn" data-news-page="' + (page - 1) + '"'
             + (page <= 1 ? " disabled" : "")
             + ' aria-label="Halaman sebelumnya">'
-            + '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>';
+            + '<i class="ph-duotone ph-caret-left" aria-hidden="true"></i></button>';
 
         for (var i = 1; i <= totalPages; i += 1) {
             var near = Math.abs(i - page) <= 1;
@@ -1026,7 +1026,7 @@ function renderSubscribe() {
         html += '<button class="page-btn" data-news-page="' + (page + 1) + '"'
             + (page >= totalPages ? " disabled" : "")
             + ' aria-label="Halaman berikutnya">'
-            + '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+            + '<i class="ph-duotone ph-caret-right" aria-hidden="true"></i></button>';
 
         els.pagination.innerHTML = html;
     }
@@ -1152,7 +1152,7 @@ function renderSubscribe() {
         if (!els.grid) return;
         if (!articles.length) {
             els.grid.innerHTML = emptyBlock(
-                "fa-solid fa-magnifying-glass",
+                "ph-duotone ph-magnifying-glass",
                 state.search ? "Tidak ada hasil" : "Belum ada artikel",
                 state.search
                     ? 'Tidak ada artikel yang cocok dengan "' + state.search + '". Coba kata kunci lain.'
@@ -1379,7 +1379,7 @@ function renderSubscribe() {
             .catch(function () {
                 if (els.grid) {
                     els.grid.innerHTML = emptyBlock(
-                        "fa-solid fa-triangle-exclamation",
+                        "ph-duotone ph-warning",
                         "Gagal memuat berita",
                         "Server berita sedang tidak bisa dihubungi. Coba muat ulang halaman."
                     );

@@ -212,7 +212,7 @@
         const meta = articleMeta();
         button.disabled = true;
         button.classList.add("is-busy");
-        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Menyiapkan kartu…';
+        button.innerHTML = '<i class="ph-duotone ph-spinner-gap" aria-hidden="true"></i> Menyiapkan kartu…';
         try {
             const blob = await createShareCard(meta);
             const filename = `nexshop-news-${meta.slug.replace(/[^a-z0-9-]/gi, "-")}.png`;

@@ -175,3 +175,53 @@
     background: #222B36;
     box-shadow: 0 0 0 3px rgba(90, 106, 130, 0.4);
 }
+
+/* ── Layar lebar: banner jadi bilah bawah, tidak menutupi formulir ──────── */
+@media (min-width: 900px) {
+    .nexshop-cookie-banner {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-width: none;
+        margin: 0;
+        border-radius: 14px 14px 0 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 24px;
+        row-gap: 4px;
+        padding: 14px 28px calc(14px + env(safe-area-inset-bottom));
+    }
+
+    .nexshop-cookie-banner h2 {
+        grid-column: 1;
+        margin: 0 0 2px;
+        font-size: .95rem;
+    }
+
+    .nexshop-cookie-banner p {
+        grid-column: 1;
+        max-width: 860px;
+        font-size: .84rem;
+        line-height: 1.5;
+    }
+
+    .nexshop-cookie-banner .nexshop-cookie-actions {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        margin: 0;
+        align-self: center;
+        flex-wrap: nowrap;
+    }
+}
+
+/* Ruang bawah agar bilah tidak menutupi isi terakhir */
+body:has(.nexshop-cookie-banner:not([hidden])) {
+    padding-bottom: 96px;
+}
+
+@media (max-width: 899px) {
+    body:has(.nexshop-cookie-banner:not([hidden])) {
+        padding-bottom: 240px;
+    }
+}

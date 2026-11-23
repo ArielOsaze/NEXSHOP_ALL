@@ -33,15 +33,15 @@ function nexbotFetch(url, options) {
 const NEXBOT_REQUEST_TIMEOUT_MS = 16000;
 
 const NEXBOT_QUICK_TOPICS = [
-    { icon: "fa-shield-halved", topic: "Apakah NexShop aman?" },
-    { icon: "fa-scale-balanced", topic: "Apakah NexShop legal?" },
-    { icon: "fa-wallet", topic: "Pembayaran pakai apa?" },
-    { icon: "fa-handshake-angle", topic: "Ada escrow?" },
-    { icon: "fa-cart-shopping", topic: "Cara membeli produk?" },
-    { icon: "fa-circle-question", topic: "Cara top up?" },
-    { icon: "fa-shop", topic: "Apa itu Marketplace NexShop?" },
-    { icon: "fa-handshake", topic: "Cara daftar reseller?" },
-    { icon: "fa-rotate-left", topic: "Kebijakan refund?" },
+    { icon: "ph-shield-checkered", topic: "Apakah NexShop aman?" },
+    { icon: "ph-scales", topic: "Apakah NexShop legal?" },
+    { icon: "ph-wallet", topic: "Pembayaran pakai apa?" },
+    { icon: "ph-handshake", topic: "Ada escrow?" },
+    { icon: "ph-shopping-cart", topic: "Cara membeli produk?" },
+    { icon: "ph-question", topic: "Cara top up?" },
+    { icon: "ph-storefront", topic: "Apa itu Marketplace NexShop?" },
+    { icon: "ph-handshake", topic: "Cara daftar reseller?" },
+    { icon: "ph-arrow-counter-clockwise", topic: "Kebijakan refund?" },
     { icon: "fa-brands fa-whatsapp", topic: "Hubungi Customer Service" }
 ];
 
@@ -79,7 +79,7 @@ function ensureNexBotWidget() {
     if (document.getElementById("nexbotWidget")) return;
 
     const pills = NEXBOT_QUICK_TOPICS.map((q) => {
-        const kelasIkon = q.icon.startsWith("fa-brands") ? q.icon : `fa-solid ${q.icon}`;
+        const kelasIkon = q.icon.startsWith("fa-brands") ? q.icon : `ph-duotone ${q.icon}`;
         return `<button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="${q.topic}"><i class="${kelasIkon}"></i> ${q.topic}</button>`;
     }).join("");
 
@@ -110,7 +110,7 @@ function ensureNexBotWidget() {
                         <div class="nexbot-status"><span class="nexbot-status-dot"></span> Online 24/7</div>
                     </div>
                 </div>
-                <button type="button" class="nexbot-close-btn" id="nexbotCloseBtn" aria-label="Tutup NexBot"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="nexbot-close-btn" id="nexbotCloseBtn" aria-label="Tutup NexBot"><i class="ph-duotone ph-x"></i></button>
             </div>
             <div class="nexbot-body" id="nexbotBody">
                 <div class="nexbot-msg nexbot-msg--bot">
@@ -126,7 +126,7 @@ function ensureNexBotWidget() {
             <div class="nexbot-footer">
                 <form id="nexbotForm" class="nexbot-input-row">
                     <input type="text" id="nexbotInput" placeholder="Tanyakan seputar produk, transaksi, akun, atau layanan..." autocomplete="off">
-                    <button type="submit" id="nexbotSendBtn" aria-label="Kirim"><i class="fa-solid fa-paper-plane"></i></button>
+                    <button type="submit" id="nexbotSendBtn" aria-label="Kirim"><i class="ph-duotone ph-paper-plane-tilt"></i></button>
                 </form>
             </div>
         </div>
@@ -810,10 +810,10 @@ function attachNexBotCopy(msgDiv, rawText) {
             try { document.execCommand("copy"); } catch (e) { /* clipboard gak tersedia */ }
             helper.remove();
         }
-        btn.innerHTML = `<i class="fa-solid fa-check"></i> Tersalin`;
+        btn.innerHTML = `<i class="ph-duotone ph-check"></i> Tersalin`;
         btn.classList.add("is-copied");
         setTimeout(() => {
-            btn.innerHTML = `<i class="fa-regular fa-copy"></i> Salin`;
+            btn.innerHTML = `<i class="ph-duotone ph-copy"></i> Salin`;
             btn.classList.remove("is-copied");
         }, 1800);
     });
@@ -853,7 +853,7 @@ function appendNexBotMessage(text, sender, cards = [], handoff = false) {
                     <span class="nexbot-card-title">${nexbotEscape(c.title || "")}</span>
                     <span class="nexbot-card-sub">${nexbotEscape(c.price || c.desc || "")}</span>
                 </span>
-                <span class="nexbot-card-cta">Lihat <i class="fa-solid fa-arrow-right"></i></span>
+                <span class="nexbot-card-cta">Lihat <i class="ph-duotone ph-arrow-right"></i></span>
             </a>`;
         });
         html += `</div>`;
@@ -872,7 +872,7 @@ function appendNexBotMessage(text, sender, cards = [], handoff = false) {
 
     if (isBot) {
         html += `<div class="nexbot-msg-actions">
-            <button type="button" class="nexbot-copy-btn" title="Salin jawaban"><i class="fa-regular fa-copy"></i> Salin</button>
+            <button type="button" class="nexbot-copy-btn" title="Salin jawaban"><i class="ph-duotone ph-copy"></i> Salin</button>
         </div>`;
     } else {
         html += `<div class="nexbot-msg-time nexbot-msg-time--user">${nexbotTimeLabel()}</div>`;

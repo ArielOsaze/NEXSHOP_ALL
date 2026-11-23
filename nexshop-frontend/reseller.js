@@ -606,10 +606,10 @@
         const status = shell.querySelector("[data-simulator-status]");
         const icon = shell.querySelector(".rs-simulator-icon i");
         const data = {
-            "Pulsa": { product: "Pulsa Telkomsel 50.000", target: "Tujuan: 08••••••21", price: "Rp50.850", icon: "fa-mobile-screen-button" },
-            "PLN": { product: "Token PLN 100.000", target: "Meter: 5123••••890", price: "Rp101.200", icon: "fa-plug" },
-            "E-wallet": { product: "DANA Top Up 100.000", target: "Tujuan: 08••••••21", price: "Rp99.500", icon: "fa-wallet" },
-            "Game": { product: "ML Diamond 86", target: "User ID: 1234••••", price: "Rp21.340", icon: "fa-gamepad" }
+            "Pulsa": { product: "Pulsa Telkomsel 50.000", target: "Tujuan: 08••••••21", price: "Rp50.850", icon: "ph-device-mobile" },
+            "PLN": { product: "Token PLN 100.000", target: "Meter: 5123••••890", price: "Rp101.200", icon: "ph-plug" },
+            "E-wallet": { product: "DANA Top Up 100.000", target: "Tujuan: 08••••••21", price: "Rp99.500", icon: "ph-wallet" },
+            "Game": { product: "ML Diamond 86", target: "User ID: 1234••••", price: "Rp21.340", icon: "ph-game-controller" }
         };
         let pending = null;
         const setCategory = (category) => {
@@ -622,11 +622,11 @@
             product.textContent = item.product;
             target.textContent = item.target;
             price.textContent = item.price;
-            if (icon) icon.className = `fa-solid ${item.icon}`;
-            status.innerHTML = '<i class="fa-solid fa-spinner" aria-hidden="true"></i> Mengirim contoh transaksi';
+            if (icon) icon.className = `ph-duotone ${item.icon}`;
+            status.innerHTML = '<i class="ph-duotone ph-spinner-gap" aria-hidden="true"></i> Mengirim contoh transaksi';
             shell.classList.add("is-processing");
             if (pending) window.clearTimeout(pending);
-            pending = window.setTimeout(() => { status.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Transaksi berhasil'; shell.classList.remove("is-processing"); }, reducedMotion.matches ? 0 : 650);
+            pending = window.setTimeout(() => { status.innerHTML = '<i class="ph-duotone ph-check-circle" aria-hidden="true"></i> Transaksi berhasil'; shell.classList.remove("is-processing"); }, reducedMotion.matches ? 0 : 650);
         };
         shell.querySelectorAll("[data-simulator-category]").forEach((button) => button.addEventListener("click", () => setCategory(button.dataset.simulatorCategory)));
     };

@@ -4123,7 +4123,7 @@ function initThemeToggle() {
         document.querySelectorAll("#themeToggle, .theme-toggle").forEach(btn => {
             const icon = btn.querySelector(".theme-toggle-icon");
             const label = btn.querySelector(".theme-toggle-label");
-            if (icon) icon.innerHTML = isLight ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>' : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+            if (icon) icon.innerHTML = isLight ? '<i class="ph-duotone ph-sun" aria-hidden="true"></i>' : '<i class="ph-duotone ph-moon" aria-hidden="true"></i>';
             if (label) label.textContent = isLight ? "Mode terang" : "Mode gelap";
             btn.setAttribute("aria-pressed", isLight ? "true" : "false");
         });

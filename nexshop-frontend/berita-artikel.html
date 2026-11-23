@@ -30,7 +30,8 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261021-seo">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link rel="stylesheet" href="/nexshop-icons-2026.css?v=20261123-ik1">
 <script src="/theme-init.js?v=20261021-seo"></script>
 <script defer src="/clean-url.js?v=20261021-seo"></script>
 <script defer src="/legal-modal.js?v=20261021-seo"></script>
@@ -639,7 +640,7 @@
         <span class="nx-news">News</span>
     </a>
     <a href="/berita" class="nav-back" aria-label="Kembali ke daftar berita">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <i class="ph-duotone ph-arrow-left" aria-hidden="true"></i>
         <span>Berita</span>
     </a>
 </nav>
@@ -697,7 +698,7 @@
                 </div>
 
             <a href="/legalitas" class="nx-footer__legal-link">
-                    Informasi legalitas <i class="fa-solid fa-arrow-right"></i>
+                    Informasi legalitas <i class="ph-duotone ph-arrow-right"></i>
                 </a>
             </div>
         </div>
@@ -783,8 +784,8 @@ function judulPendek(judul, batas) {
 }
 
 function categoryIcon(cat) {
-    const m = { "Esports":"fa-trophy","Gaming":"fa-gamepad","Xbox":"fa-xbox","PlayStation":"fa-playstation","PC":"fa-computer","Mobile":"fa-mobile-screen","Teknologi":"fa-microchip","Update Game":"fa-rotate","Industri Game":"fa-building" };
-    return m[cat] || "fa-newspaper";
+    const m = { "Esports":"fa-trophy","Gaming":"ph-game-controller","Xbox":"fa-xbox","PlayStation":"fa-playstation","PC":"fa-computer","Mobile":"ph-device-mobile","Teknologi":"fa-microchip","Update Game":"fa-rotate","Industri Game":"fa-building" };
+    return m[cat] || "ph-newspaper";
 }
 
 // ── SEO updater ─────────────────────────────────────────────
@@ -894,11 +895,11 @@ function renderArticle(article, related) {
     // Build sources HTML
     const sourcesHtml = article.sources && article.sources.length
         ? `<div class="sources-section" aria-label="Sumber referensi">
-                <h4><i class="fa-solid fa-link" aria-hidden="true"></i> Sumber Referensi</h4>
+                <h4><i class="ph-duotone ph-link" aria-hidden="true"></i> Sumber Referensi</h4>
                 <ul class="sources-list">
                     ${article.sources.map(s => `
                         <li>
-                            <i class="fa-regular fa-circle-dot" aria-hidden="true"></i>
+                            <i class="ph-duotone ph-circle" aria-hidden="true"></i>
                             <a href="${safeText(s.source_url, 500)}" target="_blank" rel="noopener noreferrer" title="${safeText(s.source_title||s.source_name,200)}">
                                 ${safeText(s.source_name, 80)}${s.source_title ? ` — ${safeText(s.source_title, 100)}` : ""}
                             </a>
@@ -927,8 +928,8 @@ function renderArticle(article, related) {
                         <a href="${articlePath(r.slug)}" class="related-card" aria-label="Baca: ${safeText(r.title,80)}">
                             <div class="related-img">
                                 ${r.image_url
-                                    ? `<img src="${safeText(r.image_url,500)}" alt="${safeText(r.image_alt||r.title||'',100)}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=\\'related-img-placeholder\\'><i class=\\'fa-solid fa-gamepad\\'></i></div>'">`
-                                    : `<div class="related-img-placeholder"><i class="fa-solid ${categoryIcon(r.category)}" aria-hidden="true"></i></div>`
+                                    ? `<img src="${safeText(r.image_url,500)}" alt="${safeText(r.image_alt||r.title||'',100)}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=\\'related-img-placeholder\\'><i class=\\'ph-duotone ph-game-controller\\'></i></div>'">`
+                                    : `<div class="related-img-placeholder"><i class="ph-duotone ${categoryIcon(r.category)}" aria-hidden="true"></i></div>`
                                 }
                             </div>
                             <div class="related-body">
@@ -946,7 +947,7 @@ function renderArticle(article, related) {
     const isUpdated = article.updated_at && article.published_at
         && new Date(article.updated_at) > new Date(article.published_at);
     const updatedBadge = isUpdated
-        ? `<span class="updated-badge"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Diperbarui ${relativeDate(article.updated_at)}</span>`
+        ? `<span class="updated-badge"><i class="ph-duotone ph-pencil-simple" aria-hidden="true"></i> Diperbarui ${relativeDate(article.updated_at)}</span>`
         : "";
 
     // Image credit
@@ -956,7 +957,7 @@ function renderArticle(article, related) {
     const kreditBersih = String(article.image_credit || "").replace(/^\s*(credit|foto|photo|sumber)\s*[:：]\s*/i, "").trim();
     const imgCredit = kreditBersih
         ? `<p class="img-credit">
-               <i class="fa-regular fa-image" aria-hidden="true"></i>
+               <i class="ph-duotone fa-image" aria-hidden="true"></i>
                Foto: ${safeText(kreditBersih, 120)}
            </p>`
         : "";
@@ -1045,7 +1046,7 @@ function renderArticle(article, related) {
     const sidebarHtml = `
         <aside class="article-sidebar" aria-label="Berita terpopuler">
             <div class="sidebar-widget">
-                <h3 class="sidebar-widget__title"><i class="fa-solid fa-fire" aria-hidden="true"></i> Terpopuler</h3>
+                <h3 class="sidebar-widget__title"><i class="ph-duotone ph-fire" aria-hidden="true"></i> Terpopuler</h3>
                 <ol class="sidebar-popular" id="sidebarPopuler">
                     <li class="sidebar-popular__item"><span class="sidebar-popular__rank">1</span><div class="sidebar-popular__body"><span class="sidebar-popular__title">Memuat berita terpopuler…</span></div></li>
                 </ol>
@@ -1079,17 +1080,17 @@ function renderArticle(article, related) {
                 <!-- Meta -->
                 <div class="article-meta" aria-label="Informasi artikel">
                     <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-                        <i class="fa-regular fa-user" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-user" aria-hidden="true"></i>
                         <span itemprop="name">${safeText(article.author||"NexShop Editorial",80)}</span>
                     </span>
                     <span class="dot" aria-hidden="true"></span>
                     <time datetime="${article.published_at||""}" itemprop="datePublished">
-                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                        <i class="ph-duotone fa-calendar" aria-hidden="true"></i>
                         ${fullDate(article.published_at)}
                     </time>
                     <span class="dot" aria-hidden="true"></span>
-                    <span><i class="fa-regular fa-clock" aria-hidden="true"></i> ${rt}</span>
-                    ${article.view_count > 0 ? `<span><i class="fa-regular fa-eye" aria-hidden="true"></i> ${article.view_count} dilihat</span>` : ""}
+                    <span><i class="ph-duotone ph-clock" aria-hidden="true"></i> ${rt}</span>
+                    ${article.view_count > 0 ? `<span><i class="ph-duotone ph-eye" aria-hidden="true"></i> ${article.view_count} dilihat</span>` : ""}
                     ${updatedBadge}
                 </div>
 
@@ -1102,7 +1103,7 @@ function renderArticle(article, related) {
                     </div>
                     <button type="button" class="article-tools__btn article-tools__simpan" id="simpanArtikelBtn"
                             aria-pressed="false" aria-label="Simpan artikel ini untuk dibaca nanti">
-                        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-bookmark-simple" aria-hidden="true"></i>
                         <span id="simpanArtikelLabel">Simpan</span>
                     </button>
                 </div>
@@ -1111,8 +1112,8 @@ function renderArticle(article, related) {
             <!-- Hero image -->
             <div class="article-hero-img-wrap">
                 ${article.image_url
-                    ? `<img src="${safeText(article.image_url,500)}" alt="${safeText(article.image_alt||article.title||'',255)}" loading="eager" itemprop="image" onerror="this.parentNode.innerHTML='<div class=\\'article-hero-img-placeholder\\'><i class=\\'fa-solid fa-gamepad\\'></i></div>'">`
-                    : `<div class="article-hero-img-placeholder"><i class="fa-solid ${categoryIcon(article.category)}" aria-hidden="true"></i></div>`
+                    ? `<img src="${safeText(article.image_url,500)}" alt="${safeText(article.image_alt||article.title||'',255)}" loading="eager" itemprop="image" onerror="this.parentNode.innerHTML='<div class=\\'article-hero-img-placeholder\\'><i class=\\'ph-duotone ph-game-controller\\'></i></div>'">`
+                    : `<div class="article-hero-img-placeholder"><i class="ph-duotone ${categoryIcon(article.category)}" aria-hidden="true"></i></div>`
                 }
             </div>
             ${imgCredit}
@@ -1129,10 +1130,10 @@ function renderArticle(article, related) {
 
             <!-- Share -->
             <div class="share-section">
-                <h4><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Bagikan Artikel</h4>
+                <h4><i class="ph-duotone ph-share-network" aria-hidden="true"></i> Bagikan Artikel</h4>
                 <div class="share-buttons">
                     <button class="share-btn" id="copyLinkBtn" onclick="copyLink('${safeText(canon,500)}')" aria-label="Salin link artikel">
-                        <i class="fa-regular fa-copy" aria-hidden="true"></i> Salin Link
+                        <i class="ph-duotone ph-copy" aria-hidden="true"></i> Salin Link
                     </button>
                     <a class="share-btn" href="${shareX}" target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke X (Twitter)">
                         <i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X / Twitter
@@ -1174,10 +1175,10 @@ function copyLink(url) {
         const btn = document.getElementById("copyLinkBtn");
         if (!btn) return;
         btn.classList.add("copied");
-        btn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Disalin!';
+        btn.innerHTML = '<i class="ph-duotone ph-check" aria-hidden="true"></i> Disalin!';
         setTimeout(() => {
             btn.classList.remove("copied");
-            btn.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i> Salin Link';
+            btn.innerHTML = '<i class="ph-duotone ph-copy" aria-hidden="true"></i> Salin Link';
         }, 2000);
     }).catch(() => {});
 }
@@ -1187,11 +1188,11 @@ function renderNotFound() {
     document.getElementById("articleMain").innerHTML = `
         <div class="article-page">
             <div class="state-block" role="alert">
-                <div class="state-icon"><i class="fa-regular fa-file-circle-xmark" aria-hidden="true"></i></div>
+                <div class="state-icon"><i class="ph-duotone fa-file-circle-xmark" aria-hidden="true"></i></div>
                 <h4>Artikel Tidak Ditemukan</h4>
                 <p>Artikel yang kamu cari mungkin sudah dihapus atau belum dipublikasikan.</p>
                 <a href="/berita" class="tag-chip" style="margin-top:0.5rem; display:inline-flex; align-items:center; gap:0.4rem;">
-                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Berita
+                    <i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Kembali ke Berita
                 </a>
             </div>
         </div>`;
@@ -1202,7 +1203,7 @@ function renderError() {
     document.getElementById("articleMain").innerHTML = `
         <div class="article-page">
             <div class="state-block" role="alert">
-                <div class="state-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
+                <div class="state-icon"><i class="ph-duotone ph-warning" aria-hidden="true"></i></div>
                 <h4>Gagal Memuat Artikel</h4>
                 <p>Terjadi kesalahan jaringan. Coba lagi beberapa saat.</p>
                 <button class="tag-chip" onclick="loadArticle()" style="margin-top:0.5rem; cursor:pointer;">Coba Lagi</button>
@@ -1297,7 +1298,7 @@ function pasangAlatBaca(article) {
         const ada = sudahDisimpan();
         tombol.classList.toggle("is-aktif", ada);
         tombol.setAttribute("aria-pressed", ada ? "true" : "false");
-        tombol.querySelector("i").className = ada ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark";
+        tombol.querySelector("i").className = ada ? "ph-duotone ph-bookmark-simple" : "ph-duotone ph-bookmark-simple";
         if (label) label.textContent = ada ? "Tersimpan" : "Simpan";
     };
 

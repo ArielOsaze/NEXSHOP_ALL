@@ -1,0 +1,138 @@
+/* ============================================================================
+   NexShop — lapisan marketplace & topup 2026
+   Efek diadaptasi dari React Bits (Spotlight Card, Glare Hover) tanpa React,
+   plus perbaikan teks yang sebelumnya terpotong ("…") di panel beli cepat.
+   ========================================================================== */
+
+:root {
+    --nxm-ink: #0f172a;
+    --nxm-line: #e6e9f0;
+    --nxm-line-kuat: #d7dce6;
+    --nxm-muted: #64748b;
+    --nxm-radius: 14px;
+    --nxm-bayang: 0 1px 2px rgba(15, 23, 42, .05);
+    --nxm-bayang-naik: 0 14px 32px rgba(15, 23, 42, .10);
+}
+
+/* ── Teks yang sebelumnya terpotong ─────────────────────────────────────── */
+.mkt-step__label,
+.mkt-step__note,
+.mkt-field__note,
+.mkt-summary__note,
+.mkt-summary__foot,
+.mkt-help p,
+.mkt-announce__text {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+}
+
+.mkt-step__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Tombol ringkasan jangan memotong label */
+.mkt-summary button,
+.mkt-summary .mkt-btn,
+.mkt-summary a.mkt-btn {
+    white-space: normal !important;
+    height: auto !important;
+    min-height: 44px;
+    padding: 10px 16px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* ── Spotlight Card ─────────────────────────────────────────────────────── */
+.market-card,
+.mkt-pay-card,
+.mkt-bank-selected-card {
+    position: relative;
+    border-radius: var(--nxm-radius);
+    border: 1px solid var(--nxm-line);
+    background: #fff;
+    box-shadow: var(--nxm-bayang);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    overflow: hidden;
+}
+
+.market-card::after,
+.mkt-pay-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .22s ease;
+    background: radial-gradient(240px circle at var(--nx-x, 50%) var(--nx-y, 0%), rgba(14, 165, 233, .10), transparent 62%);
+}
+
+.market-card:hover::after,
+.mkt-pay-card:hover::after {
+    opacity: 1;
+}
+
+.market-card:hover,
+.mkt-pay-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--nxm-bayang-naik);
+    border-color: var(--nxm-line-kuat);
+}
+
+/* ── Glare Hover pada tombol utama ──────────────────────────────────────── */
+.mkt-hero button,
+.mkt-summary button,
+.mkt-step button,
+#mktSearchBtn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.mkt-hero button::before,
+.mkt-summary button::before,
+.mkt-step button::before,
+#mktSearchBtn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+    transform: skewX(-18deg);
+    transition: left .5s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.mkt-hero button:hover::before,
+.mkt-summary button:hover::before,
+.mkt-step button:hover::before,
+#mktSearchBtn:hover::before {
+    left: 120%;
+}
+
+/* ── Hormati preferensi gerak minimal ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .market-card,
+    .mkt-pay-card,
+    .market-card:hover,
+    .mkt-pay-card:hover {
+        transform: none;
+        transition: none;
+    }
+
+    .mkt-hero button::before,
+    .mkt-summary button::before,
+    .mkt-step button::before,
+    #mktSearchBtn::before {
+        display: none;
+    }
+}
