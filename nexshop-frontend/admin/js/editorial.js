@@ -19,7 +19,7 @@
         // Fallback
         const h = window.location.hostname;
         const base = (h === "localhost" || h === "127.0.0.1")
-            ? "http://localhost:3000/api"
+            ? "/api"
             : "/api";
         return `${base}/news/admin/articles`;
     }

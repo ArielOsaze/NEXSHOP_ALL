@@ -1,0 +1,33 @@
+{
+  "name": "nexshop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NexShop — marketplace, portal reseller, dan CMS berita. Deploy Vercel (statis + satu fungsi Express).",
+  "scripts": {
+    "build": "node scripts/vercel-build.js",
+    "csp": "python scripts/gen-vercel-csp.py",
+    "dev": "node scripts/vercel-dev.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.110.7",
+    "axios": "^1.19.0",
+    "bcrypt": "^6.0.0",
+    "cheerio": "^1.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.6.1",
+    "google-auth-library": "^10.9.1",
+    "jsonwebtoken": "^9.0.3",
+    "marked": "^4.3.0",
+    "multer": "^2.2.0",
+    "nodemailer": "^9.0.4",
+    "puppeteer-core": "^25.8.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.3",
+    "web-push": "^3.6.7"
+  }
+}

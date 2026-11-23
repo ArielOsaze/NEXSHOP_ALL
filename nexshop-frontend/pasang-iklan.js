@@ -21,7 +21,7 @@
     var API_BASE = (function () {
         var h = window.location.hostname;
         if (h === "nexshop.cloud" || h === "www.nexshop.cloud") return "https://nexshop.cloud/api";
-        return "http://localhost:3000/api";
+        return "/api";
     })();
 
     function el(id) { return document.getElementById(id); }

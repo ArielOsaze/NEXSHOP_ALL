@@ -23,7 +23,7 @@ const token = sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY);
 let adminPinResolver = null;
 let adminLogoutResolver = null;
 const API_BASE = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
-    ? (window.location.port === "3000" ? "/api" : "http://localhost:3000/api")
+    ? (window.location.port === "3000" ? "/api" : "/api")
     : (window.location.protocol.startsWith("http") ? "/api" : "https://nexshop.cloud/api");
 
 if (!token) {

@@ -33,7 +33,7 @@
     var API = (function () {
         var host = window.location.hostname;
         if (host === "nexshop.cloud" || host === "www.nexshop.cloud") return "https://nexshop.cloud/api";
-        return "http://localhost:3000/api";
+        return "/api";
     })();
 
     var els = {

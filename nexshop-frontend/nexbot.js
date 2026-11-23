@@ -18,7 +18,7 @@
 function nexbotApiBase() {
     const host = window.location.hostname;
     if (host === "localhost" || host === "127.0.0.1") {
-        return window.location.port === "3000" ? "/api" : "http://localhost:3000/api";
+        return window.location.port === "3000" ? "/api" : "/api";
     }
     return window.location.protocol.startsWith("http") ? "/api" : "https://nexshop.cloud/api";
 }

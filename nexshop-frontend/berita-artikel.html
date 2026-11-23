@@ -29,14 +29,14 @@
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/fonts/google-fonts.css?v=20261018-editor">
+<link rel="stylesheet" href="/fonts/google-fonts.css?v=20261021-seo">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous">
-<script src="/theme-init.js?v=20261018-editor"></script>
-<script defer src="/clean-url.js?v=20261018-editor"></script>
-<script defer src="/legal-modal.js?v=20261018-editor"></script>
-    <script defer src="/cookie-consent.js?v=20261018-editor"></script>
-    <link rel="stylesheet" href="/style.css?v=20261018-editor">
-    <link rel="stylesheet" href="/news-instagram-card.css?v=20261018-editor">
+<script src="/theme-init.js?v=20261021-seo"></script>
+<script defer src="/clean-url.js?v=20261021-seo"></script>
+<script defer src="/legal-modal.js?v=20261021-seo"></script>
+    <script defer src="/cookie-consent.js?v=20261021-seo"></script>
+    <link rel="stylesheet" href="/style.css?v=20261021-seo">
+    <link rel="stylesheet" href="/news-instagram-card.css?v=20261021-seo">
 <style>
 /* =============================
    NexShop News — berita-artikel.html
@@ -624,8 +624,8 @@
     .related-grid { grid-template-columns: 1fr; }
 }
 </style>
-<link rel="stylesheet" href="/inline-styles.css?v=20261018-editor">
-<script defer src="/csp-legacy-handlers.js?v=20261018-editor"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261021-seo">
+<script defer src="/csp-legacy-handlers.js?v=20261021-seo"></script>
 </head>
 <body>
 
@@ -719,7 +719,7 @@ const API_BASE = (() => {
     if (hostname === "nexshop.cloud" || hostname === "www.nexshop.cloud") {
         return "https://nexshop.cloud/api";
     }
-    return "http://localhost:3000/api";
+    return "/api";
 })();
 
 // Baca slug dari URL
@@ -1441,6 +1441,6 @@ if (!SLUG || !/^[a-z0-9][a-z0-9\-]*[a-z0-9]$/.test(SLUG)) {
     loadArticle();
 }
 </script>
-<script src="/news-instagram-card.js?v=20261018-editor"></script>
+<script src="/news-instagram-card.js?v=20261021-seo"></script>
 </body>
 </html>

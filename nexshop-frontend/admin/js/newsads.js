@@ -26,7 +26,7 @@
     function apiBase() {
         if (typeof API_BASE !== "undefined") return API_BASE + "/news/admin/ads";
         var h = window.location.hostname;
-        var base = (h === "localhost" || h === "127.0.0.1") ? "http://localhost:3000/api" : "/api";
+        var base = (h === "localhost" || h === "127.0.0.1") ? "/api" : "/api";
         return base + "/news/admin/ads";
     }
 

@@ -338,6 +338,9 @@ async function syncWaGatewayRuntimeConfig(attempt = 0) {
     }
 }
 
+// Di Vercel, Express dibungkus sebagai satu fungsi (api/index.js) dan
+// platform yang menangani HTTP — jangan buka port sendiri.
+if (process.env.VERCEL !== "1") {
 app.listen(PORT, () => {
     console.log("=================================");
     console.log("🚀 NexShop Backend Running");
@@ -374,3 +377,6 @@ app.listen(PORT, () => {
         console.log("⏸️  Background pollers dimatikan (set ENABLE_POLLERS=1 untuk mengaktifkan)");
     }
 });
+}
+
+module.exports = app;

@@ -19,7 +19,7 @@
 
     var h = window.location.hostname;
     var API_BASE = (h === "localhost" || h === "127.0.0.1")
-        ? "http://localhost:3000/api"
+        ? "/api"
         : "/api";
 
     function el(id) { return document.getElementById(id); }

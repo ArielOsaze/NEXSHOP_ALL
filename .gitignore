@@ -41,3 +41,5 @@ tmp/tulis/
 # Berkas sampah Windows (redirect ke perangkat nul)
 nul
 tmp/nul
+
+public/
