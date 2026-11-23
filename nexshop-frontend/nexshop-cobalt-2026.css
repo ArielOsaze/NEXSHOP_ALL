@@ -337,3 +337,47 @@ html body.rs-portal-page.rs-portal-page #view-deposit .tvd-card,
 html body.rs-portal-page.rs-portal-page #view-deposit .tvd-stat {
     border-radius: 8px !important;
 }
+
+/* ── Statistik panel login: tiga kolom rapi, tidak terpotong ────────────── */
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-stats > * {
+    min-width: 0 !important;
+    padding: 0 14px !important;
+    overflow-wrap: anywhere;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-stats > *:first-child {
+    padding-left: 0 !important;
+}
+
+/* Panel diberi ruang bawah supaya statistik tidak tertutup banner cookie */
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-panel {
+    padding-bottom: 96px !important;
+}
+
+/* ── Kontras teks kecil di form ─────────────────────────────────────────── */
+html body.rs-portal-page #sectionAuth ::placeholder {
+    color: #5B6B7C !important;
+    opacity: 1;
+}
+
+html body.rs-portal-page #sectionAuth .tv-auth-tab:not(.active) {
+    color: #475569 !important;
+}
+
+html body.rs-portal-page #sectionAuth .ax-sub,
+html body.rs-portal-page #sectionAuth small {
+    color: #3F5163 !important;
+}
+
+html body.rs-portal-page #sectionAuth .ax-panel .ax-sub,
+html body.rs-portal-page #sectionAuth .ax-panel small {
+    color: #CBD8E8 !important;
+}
