@@ -143,3 +143,10 @@
         transition: none;
     }
 }
+
+/* Saat banner cookie tampil, bilah beli disembunyikan agar tidak bertumpuk */
+@media (max-width: 767px) {
+    body:has(.nexshop-cookie-banner:not([hidden])) .nx-bilah {
+        display: none !important;
+    }
+}
