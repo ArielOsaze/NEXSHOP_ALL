@@ -37,15 +37,17 @@ a{color:inherit}
 .hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;max-width:16ch}
 .hero p{color:var(--muted);margin:14px 0 0;max-width:52ch}
 .searchbar{display:flex;gap:10px;margin-top:26px;max-width:640px}
-.searchbar input{flex:1;height:50px;padding:0 16px;border:1px solid var(--line2);border-radius:var(--r);background:#fff;font:inherit;color:var(--ink)}
+.searchbar{position:relative}
+.searchbar .cari-ikon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#5B6B7C;font-size:18px;pointer-events:none}
+.searchbar input{flex:1;padding-left:44px;height:50px;padding:0 16px;border:1px solid var(--line2);border-radius:var(--r);background:#fff;font:inherit;color:var(--ink)}
 .searchbar input:focus{outline:2px solid var(--cyan);outline-offset:2px}
 .searchbar .btn{height:50px;padding:0 22px}
-.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:13px}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;color:#3F5163;font-size:13px;font-weight:500}
 .facts span{display:inline-flex;align-items:center;gap:7px}
 .facts i{color:var(--cyan);font-size:16px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 0}
 .chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--ink2);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--cyan);color:#05505F;font-weight:600}
+.chip[aria-pressed="true"]{background:#D7F1F7;border:1.5px solid #067A93;color:#04414D;font-weight:700}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:34px 0 14px}
 .section-head h2{font-size:20px}
 .section-head span{color:var(--muted);font-size:13px}
@@ -117,6 +119,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var
     <h1>Top up game, pulsa, dan token — langsung masuk.</h1>
     <p>Pilih layanan, masukkan ID, bayar dengan QRIS atau VA. Proses otomatis 24 jam dengan harga yang tertera di katalog.</p>
     <div class="searchbar">
+      <i class="ph-duotone ph-magnifying-glass cari-ikon" aria-hidden="true"></i>
       <input id="q" type="search" placeholder="Cari game atau layanan…" autocomplete="off" aria-label="Cari layanan">
       <button class="btn btn-primary" id="btnCari" type="button">Cari</button>
     </div>
@@ -207,7 +210,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var
     }
     el("grid").innerHTML = data.slice(0, 60).map(function(g){
       var nama = g.nama || g.name || "Layanan";
-      var ikon = g.gambar || g.image || g.icon || "";
+      var ikon = g.logo || g.gambar || g.image || g.icon || "";
       var ket = g.kategori || g.category || g.jenis || "";
       var harga = g.harga_mulai || g.min_price || g.price || null;
       return '<button class="card" type="button" data-id="'+esc(g.id)+'">'
@@ -240,7 +243,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var
     el("panel").classList.add("on");
     el("pNama").textContent = g.nama || g.name || "Layanan";
     el("pKet").textContent = g.kategori || g.category || g.jenis || "";
-    el("pIkon").src = g.gambar || g.image || g.icon || "/images/nexshop-logo.webp";
+    el("pIkon").src = g.logo || g.gambar || g.image || g.icon || "/images/nexshop-logo.webp";
     el("rLayanan").textContent = g.nama || g.name || "—";
     el("rProduk").textContent = "—";
     el("rTujuan").textContent = "—";
