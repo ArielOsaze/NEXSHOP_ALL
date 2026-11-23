@@ -9,6 +9,7 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.provider.Settings
 import android.text.InputType
+import android.text.method.PasswordTransformationMethod
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
@@ -43,6 +44,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         QrisNotificationService.onLog = { msg -> runOnUiThread { tambahLog(msg) } }
+        muatKonfigurasiBerkas()
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -171,6 +173,27 @@ class MainActivity : Activity() {
         perbaruiStatus()
     }
 
+    /**
+     * Provisioning sekali jalan: kalau berkas config.json ada di folder
+     * eksternal aplikasi, nilainya dipakai saat prefs masih kosong. Berguna
+     * untuk pemasangan massal lewat adb tanpa mengetik rahasia di layar.
+     */
+    private fun muatKonfigurasiBerkas() {
+        try {
+            val f = java.io.File(getExternalFilesDir(null), "config.json")
+            if (!f.exists()) return
+            val j = JSONObject(f.readText())
+            if (AppPrefs.getSourceSecret(this).isBlank() && j.has("secret")) {
+                AppPrefs.setServerUrl(this, j.optString("server", AppPrefs.getServerUrl(this)))
+                AppPrefs.setSourceId(this, j.optString("source_id", AppPrefs.getSourceId(this)))
+                AppPrefs.setSourceSecret(this, j.optString("secret", ""))
+                AppPrefs.setPackages(this, j.optString("packages", AppPrefs.getPackages(this)))
+            }
+        } catch (_: Exception) {
+            // Konfigurasi berkas opsional; jangan gagalkan aplikasi.
+        }
+    }
+
     // ── Pembantu tampilan ────────────────────────────────────────
     private fun kotak(warna: Int, garis: Int, radius: Int): GradientDrawable =
         GradientDrawable().apply {
@@ -198,8 +221,11 @@ class MainActivity : Activity() {
             setPadding(0, dp(8), 0, dp(6))
         })
         val e = EditText(this).apply {
-            setText(nilai)
             inputType = tipe
+            if (tipe == (InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)) {
+                transformationMethod = PasswordTransformationMethod.getInstance()
+            }
+            setText(nilai)
             textSize = 13.5f
             setSingleLine(true)
             setTextColor(ink)
