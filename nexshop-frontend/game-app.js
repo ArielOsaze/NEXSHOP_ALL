@@ -1,0 +1,102 @@
+/* Halaman detail layanan: /game?slug=<slug> */
+(function () {
+  "use strict";
+  var API = "/api";
+  var el = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var slug = (params.get("slug") || location.pathname.split("/").filter(Boolean).pop() || "").trim();
+  var grup = null, produk = [], terpilih = null;
+
+  function rupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function pesan(t) { var p = el("pesan"); p.textContent = t; p.className = "pesan on err"; }
+
+  function segarkan() {
+    var tujuan = el("tujuan").value.trim();
+    var server = el("server").value.trim();
+    var butuhServer = !!(grup && grup.butuh_server_id);
+    el("rTujuan").textContent = tujuan || "—";
+    if (grup && grup.butuh_server_id) {
+      el("barisServer").hidden = false; el("rServer").hidden = false;
+      el("rServer").textContent = server || "—";
+    }
+    var siap = !!(terpilih && tujuan && (!butuhServer || server));
+    var btn = el("btnLanjut");
+    btn.setAttribute("aria-disabled", String(!siap));
+    btn.style.pointerEvents = siap ? "auto" : "none";
+    btn.style.opacity = siap ? "1" : ".45";
+    if (siap) {
+      var q = "?slug=" + encodeURIComponent(slug) + "&produk=" + encodeURIComponent(terpilih.kode_produk) + "&tujuan=" + encodeURIComponent(tujuan);
+      if (server) q += "&server=" + encodeURIComponent(server);
+      btn.href = "/checkout" + q;
+    } else {
+      btn.removeAttribute("href");
+    }
+  }
+
+  function pilih(i) {
+    terpilih = produk[i];
+    Array.prototype.forEach.call(el("denoms").querySelectorAll(".denom"), function (b, idx) {
+      b.setAttribute("aria-pressed", String(idx === i));
+    });
+    el("rProduk").textContent = terpilih.nama || terpilih.kode_produk;
+    el("rTotal").textContent = rupiah(terpilih.harga_jual);
+    segarkan();
+  }
+
+  function tampil(d) {
+    grup = d;
+    el("nama").textContent = d.name || d.nama || "Layanan";
+    el("ket").textContent = (d.category || d.kategori || "") + (d.butuh_server_id ? " · butuh Server ID" : "");
+    el("rGame").textContent = d.name || d.nama || "—";
+    if (d.logo) el("ikon").src = d.logo;
+    document.title = (d.name || "Top Up") + " — NexShop";
+
+    if (d.butuh_server_id) {
+      el("fieldServer").hidden = false;
+      el("labelTujuan").textContent = "User ID";
+      el("hintTujuan").textContent = "Masukkan User ID akun game, bukan nickname.";
+    }
+
+    produk = (d.products || []).filter(function (p) {
+      return p.is_active !== false && String(p.status || "").toLowerCase() !== "inactive";
+    });
+    if (!produk.length) {
+      el("denoms").innerHTML = '<p class="hint">Belum ada nominal untuk layanan ini.</p>';
+      return;
+    }
+    el("denoms").innerHTML = produk.map(function (p, i) {
+      return '<button class="denom" type="button" data-i="' + i + '" aria-pressed="false">' +
+        "<b>" + esc(p.nama || p.kode_produk) + "</b><strong>" + rupiah(p.harga_jual) + "</strong></button>";
+    }).join("");
+    pilih(0);
+  }
+
+  function muat() {
+    if (!slug) { pesan("Slug layanan tidak ada di URL."); el("nama").textContent = "Layanan tidak ditemukan"; return; }
+    fetch(API + "/topup/catalog/group/game/slug/" + encodeURIComponent(slug))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d) return d;
+        return fetch(API + "/topup/catalog/group/operator/slug/" + encodeURIComponent(slug)).then(function (r) { return r.ok ? r.json() : null; });
+      })
+      .then(function (d) {
+        if (!d) throw new Error("tidak ditemukan");
+        tampil(d);
+      })
+      .catch(function () {
+        el("nama").textContent = "Layanan tidak ditemukan";
+        pesan("Layanan tidak ditemukan. Kembali ke katalog dan pilih ulang.");
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    el("denoms").addEventListener("click", function (e) {
+      var b = e.target.closest(".denom");
+      if (b) pilih(Number(b.getAttribute("data-i")));
+    });
+    el("tujuan").addEventListener("input", segarkan);
+    el("server").addEventListener("input", segarkan);
+    muat();
+  });
+})();

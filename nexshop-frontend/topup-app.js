@@ -128,31 +128,34 @@
   }
 
   function buka(g){
-    grup = g; terpilih = null; produk = null;
-    el("panel").classList.add("on");
-    el("pNama").textContent = g.nama || g.name || "Layanan";
-    el("pKet").textContent = g.kategori || g.category || g.jenis || "";
-    el("pIkon").src = g.logo || g.gambar || g.image || g.icon || "/images/nexshop-logo.webp";
-    el("rLayanan").textContent = g.nama || g.name || "—";
-    el("rProduk").textContent = "—";
-    el("rTujuan").textContent = "—";
-    el("rTotal").textContent = "Rp 0";
-    el("btnLanjut").disabled = true;
-    el("denoms").innerHTML = '<p style="color:#5B6B7C">Memuat nominal…</p>';
-    el("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    // Kartu langsung membuka halaman layanan sendiri, bukan panel yang
+    // menggulung halaman ke bawah.
+    var slug = g.slug || String(g.id || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    location.href = "/game?slug=" + encodeURIComponent(slug);
+  }
 
-    fetch(API + "/topup/catalog/group/" + encodeURIComponent(g.jenis || "game") + "/" + encodeURIComponent(g.id) + "/products")
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        produk = (d.products || d.items || d.data || []).filter(function(x){ return x.is_active !== false && String(x.status || "").toLowerCase() !== "inactive"; });
-        if (!produk.length){ el("denoms").innerHTML = '<p style="color:#5B6B7C">Belum ada nominal untuk layanan ini.</p>'; return; }
-        el("denoms").innerHTML = produk.map(function(p, i){
-          var nama = p.nama || p.name || p.kode_produk || "Nominal";
-          var harga = p.harga || p.price || p.harga_jual || 0;
-          return '<button class="denom" type="button" data-i="'+i+'" aria-pressed="false"><b>'+esc(nama)+'</b><strong>'+rupiah(harga)+'</strong></button>';
-        }).join("");
+  function muat(){
+    el("grid").setAttribute("aria-busy","true");
+    (async function(){
+      var kumpul = [], hal = 1, lanjut = true;
+      while (lanjut && hal <= 5) {
+        var r = await fetch(API + "/topup/catalog/games?page=" + hal + "&limit=60");
+        var d = await r.json();
+        kumpul = kumpul.concat(d.items || d.data || []);
+        lanjut = !!d.has_more; hal++;
+      }
+      return kumpul;
+    })()
+      .then(function(items){
+        semua = items.filter(function(x){ return (x.product_count === undefined) || Number(x.product_count) > 0; }).map(function(x){
+          return Object.assign({}, x, { nama: x.nama || x.name, jenis: "game" });
+        });
+        renderChips(); renderPopuler(); renderGrid();
       })
-      .catch(function(){ el("denoms").innerHTML = '<p style="color:#B42318">Gagal memuat nominal.</p>'; });
+      .catch(function(){
+        el("grid").innerHTML = '<p style="color:#B42318">Katalog gagal dimuat. Coba muat ulang halaman.</p>';
+      })
+      .finally(function(){ el("grid").setAttribute("aria-busy","false"); });
   }
 
   function pilih(i){
