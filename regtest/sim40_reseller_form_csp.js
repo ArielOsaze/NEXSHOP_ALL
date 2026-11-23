@@ -277,11 +277,21 @@ test("keamanan tidak dilonggarkan", () => {
 test("tidak ada hash basi menumpuk", () => {
     const diCsp = new Set(cspPenuh.match(/sha256-[A-Za-z0-9+/=]+/g) || []);
     const butuh = new Set();
-    for (const berkas of fs.readdirSync(FRONTEND).filter((f) => f.endsWith(".html"))) {
-        const { skrip, gaya } = hashSepertiServer(path.join(FRONTEND, berkas));
-        skrip.forEach((h) => butuh.add(h));
-        gaya.forEach((h) => butuh.add(h));
-    }
+    // Semua halaman, termasuk admin/ dan subfolder lain. Versi lama hanya
+    // membaca folder teratas, sehingga hash halaman admin dianggap basi.
+    const jelajah = (dir) => {
+        for (const entri of fs.readdirSync(dir, { withFileTypes: true })) {
+            const penuh = path.join(dir, entri.name);
+            if (entri.isDirectory()) {
+                if (entri.name !== "node_modules") jelajah(penuh);
+            } else if (entri.name.endsWith(".html")) {
+                const { skrip, gaya } = hashSepertiServer(penuh);
+                skrip.forEach((h) => butuh.add(h));
+                gaya.forEach((h) => butuh.add(h));
+            }
+        }
+    };
+    jelajah(FRONTEND);
     const basi = [...diCsp].filter((h) => !butuh.has(h));
     if (basi.length > 2) throw new Error(basi.length + " hash basi — jalankan scripts/csp-sync.js");
 });

@@ -1,0 +1,14 @@
+# Hash CSP dihitung dari byte yang benar-benar disajikan. Windows checkout
+# dengan core.autocrlf=true mengubah CRLF/LF, dan itu menggeser hash sehingga
+# blok inline diblokir browser. Semua berkas teks dipaksa LF di mana pun.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.mp4 binary
+*.zip binary
