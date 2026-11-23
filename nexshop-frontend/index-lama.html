@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Up Game Murah &amp; Aman - Diamond, Voucher, Game Pass</title>
+<meta name="description" content="Top up game murah dan instan di NexShop. Diamond MLBB, Free Fire, PUBG, Valorant, Game Pass, voucher digital, dan PPOB aman 24/7.">
+<link rel="canonical" href="https://nexshop.cloud/">
+<meta name="author" content="Ariel">
+<link rel="preconnect" href="https://cauklmkpjwsdwqoazqlx.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" href="/api/promo" as="fetch" crossorigin>
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexshop.cloud/">
+<meta property="og:title" content="NexShop | Top Up Game Murah, Cepat &amp; Aman">
+<meta property="og:description" content="Diamond game, Game Pass, voucher digital, dan PPOB instan. Aman, cepat, dan siap 24/7.">
+<meta property="og:image" content="https://nexshop.cloud/api/seo/thumbnail?page=home">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:site_name" content="NexShop">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://nexshop.cloud/">
+<meta name="twitter:title" content="NexShop | Top Up Game Murah, Cepat &amp; Aman">
+<meta name="twitter:description" content="Top up game, Game Pass, voucher digital, dan PPOB instan—aman dan cepat 24/7.">
+<meta name="twitter:image" content="https://nexshop.cloud/api/seo/thumbnail?page=home">
+
+<!-- Manifest & Icon -->
+<link rel="manifest" href="/manifest.json?v=20260827-brand">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20260827-brand">
+    <link rel="apple-touch-icon" sizes="192x192" href="/images/nexshop-logo-192.png?v=20260827-brand">
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "NexShop",
+  "alternateName": ["NexShop Gaming Marketplace", "NexShop Top Up Game"],
+  "description": "Top up game murah dan instan untuk diamond game, Game Pass, voucher digital, dan PPOB.",
+  "url": "https://nexshop.cloud/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://nexshop.cloud/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "NexShop",
+  "alternateName": ["NexShop Gaming Marketplace", "NexShop Top Up Game"],
+  "url": "https://nexshop.cloud/",
+  "description": "Marketplace top up game, voucher digital, Game Pass, dan PPOB yang aman dan cepat.",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://nexshop.cloud/images/nexshop-logo-512.png?v=20260827-brand",
+    "width": 512,
+    "height": 512
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Ariel"
+  }
+}
+</script>
+<link rel="preload" href="/fonts/font-153fc85b70298bee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/homepage-fonts.css?v=20261021-seo">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link rel="stylesheet" href="/nexshop-icons-2026.css?v=20261123-ik1">
+<script defer src="/lazy-styles.js?v=20261021-seo"></script>
+<script src="/theme-init.js?v=20261021-seo"></script>
+<script defer src="/clean-url.js?v=20261021-seo"></script>
+<script defer src="/cookie-consent.js?v=20261021-seo"></script>
+<script defer src="/product-description.js?v=20261021-seo"></script>
+<link rel="stylesheet" href="/style.css?v=20261021-seo">
+<link rel="stylesheet" href="/tailwind.css?v=20261021-seo">
+<link rel="stylesheet" href="/buyer-experience.css?v=20261021-seo">
+
+<style>
+    /* Subtle Film Grain */
+    .bg-grain-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        pointer-events: none; z-index: 9999; opacity: 0.05;
+        background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        background-repeat: repeat;
+    }
+    html.dark .bg-grain-overlay { opacity: 0.03; }
+    /* Glassmorphism utility */
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    html:not(.dark) .glass-panel {
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    .shape-clip-1 { clip-path: polygon(0 0, 100% 5%, 100% 100%, 5% 95%); }
+    .shape-clip-2 { clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+    @keyframes floatSlow {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(1deg); }
+    }
+    @keyframes revealUp {
+        from { opacity: 0; transform: translateY(30px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+    .reveal-up { animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .delay-100 { animation-delay: 100ms; }
+    .delay-200 { animation-delay: 200ms; }
+    .delay-300 { animation-delay: 300ms; }
+    .delay-400 { animation-delay: 400ms; }
+    @keyframes scrollText { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .animate-scroll-text { animation: scrollText 30s linear infinite; }
+    .btn-magnetic { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .btn-magnetic:hover { transform: scale(1.05) translateY(-2px); }
+</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/inline-styles.css?v=20261021-seo">
+<script defer src="/csp-legacy-handlers.js?v=20261021-seo"></script>
+    <script defer src="/nexshop-min-font.js?v=20261021-seo"></script>
+<link rel="stylesheet" href="/nexshop-marketplace-2026.css?v=20261123-mk1">
+<link rel="stylesheet" href="/nexshop-cobalt-2026.css?v=20261123-cb2">
+<link rel="stylesheet" href="/nexshop-bits-2026.css?v=20261123-bits3">
+<link rel="stylesheet" href="/nexshop-deslop-2026.css?v=20261123-ds1">
+</head>
+<body class="font-sans antialiased bg-transparent text-gray-800 dark:text-gray-300 selection:bg-brand-indigo/30 overflow-x-hidden">
+<!-- Ambient Background -->
+<div class="fixed inset-0 z-[-1] pointer-events-none">
+    <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-brand-indigo/5 dark:bg-brand-indigo/10 blur-[120px] rounded-full mix-blend-multiply dark:mix-blend-color-dodge"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-brand-cyan/5 dark:bg-brand-cyan/10 blur-[150px] rounded-full mix-blend-multiply dark:mix-blend-color-dodge"></div>
+</div>
+<div class="bg-grain-overlay opacity-20 dark:opacity-50"></div>
+
+<div class="app-loader is-visible" id="appLoader" role="status" aria-live="polite" aria-busy="true">
+    <div class="app-loader-glow app-loader-glow--violet"></div>
+    <div class="app-loader-glow app-loader-glow--cyan"></div>
+    <div class="app-loader-card">
+        <div class="app-loader-logo-wrap">
+            <span class="app-loader-orbit app-loader-orbit--one"></span>
+            <span class="app-loader-orbit app-loader-orbit--two"></span>
+            <img class="app-loader-logo" src="/images/nexshop-logo-192.webp" width="192" height="192" alt="NexShop">
+        </div>
+        <div class="app-loader-brand">Nex<span>Shop</span></div>
+        <p class="app-loader-message" id="appLoaderMessage">Menyiapkan pengalaman gaming kamu...</p>
+        <div class="app-loader-progress" aria-hidden="true"><span></span></div>
+        <div class="app-loader-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+</div>
+
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="ambient-assets" id="ambientAssets" aria-hidden="true">
+    <span class="ambient-asset ambient-asset--gem" data-csp-style="s25dc7b8b1042cd">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-diamond"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--xbox icon-outline" data-csp-style="s31119eb6db6b8d">
+        <span class="ambient-asset-glyph"><i class="fa-brands fa-xbox"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--gamepad" data-csp-style="s94a8b48c706aac">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-game-controller"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--key" data-csp-style="sb467baeb6fc21a">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-key"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--coins" data-csp-style="sc772c5677d0c38">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-coins"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--ticket" data-csp-style="s6c8ae2eecc6a20">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-ticket"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--gift" data-csp-style="se1e658f4e22093">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-gift"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--bolt" data-csp-style="sd5989ed537bd38">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-lightning"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--dice" data-csp-style="sae621dbb3d7478">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-dice-five"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--mobile" data-csp-style="s57e8a8183e7124">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-device-mobile"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--shield" data-csp-style="se1a8c38701de5d">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-shield-checkered"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--crown" data-csp-style="s2b05539e32baba">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-crown"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--box" data-csp-style="s8be04e4bafe360">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-package"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--desktop-only ambient-asset--disc" data-csp-style="sf3b420cf49b631">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-disc"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--desktop-only ambient-asset--puzzle" data-csp-style="s3ccca0191a335b">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-puzzle-piece"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--desktop-only ambient-asset--rocket" data-csp-style="s95849f6573afda">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-rocket-launch"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--desktop-only ambient-asset--star" data-csp-style="sfe44b6a133af6e">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-star"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--desktop-only ambient-asset--cart" data-csp-style="s7cc812b73d0156">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-shopping-cart"></i></span>
+    </span>
+    <span class="ambient-asset ambient-asset--desktop-only ambient-asset--lock" data-csp-style="sd35f56923a91f2">
+        <span class="ambient-asset-glyph"><i class="ph-duotone ph-lock"></i></span>
+    </span>
+</div>
+
+<nav class="fixed w-full z-50 top-0 transition-all duration-300 px-[clamp(12px,3vw,32px)] py-3 sm:py-4 glass-panel border-b-0 border-x-0 border-t-0" id="mainNav">
+<div class="nx-nav-inner">
+<div class="flex items-center gap-2 sm:gap-3 group cursor-pointer shrink-0 nx-brand-lockup">
+<div class="nx-topup-brand-mark nx-brand-mark w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-indigo to-brand-cyan p-[1px] group-hover:rotate-90 transition-transform duration-500 shrink-0">
+<div class="w-full h-full bg-brand-light dark:bg-[var(--bg-void)] rounded-xl flex items-center justify-center">
+<img id="storeLogoImg" src="/images/nexshop-logo-192.webp" width="192" height="192" alt="NexShop" class="w-full h-full object-contain rounded-lg">
+</div>
+</div>
+<span class="font-extrabold text-base sm:text-xl tracking-tighter text-gray-900 dark:text-white uppercase shrink-0 nx-brand-name" id="storeNameText">NexShop</span>
+</div>
+<div class="nx-main-nav-desktop gap-4 xl:gap-10 items-center min-w-0 flex-shrink">
+<a class="text-sm font-bold text-gray-900 dark:text-white relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-brand-indigo after:scale-x-100 transition-all" href="#games">Katalog</a>
+<a class="text-sm font-semibold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-brand-cyan after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left" href="#topup">Topup Diamond</a>
+<a class="text-sm font-semibold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-brand-indigo after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left" href="/berita">Portal Berita</a>
+<a class="text-sm font-semibold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-brand-cyan after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left" href="/marketplace" id="headerOneStopBtn">Marketplace</a>
+<a class="text-sm font-semibold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-brand-indigo after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left" href="/reseller">Reseller</a>
+<a class="text-sm font-semibold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-amber-400 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left" href="#leaderboardSection">Top Spenders</a>
+<button type="button" class="text-sm font-semibold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors" id="trackOrderBtn">Cek Transaksi</button>
+</div>
+<div class="nx-nav-actions flex items-center gap-1 sm:gap-2 shrink-0">
+<button class="nx-main-nav-mobile min-w-[38px] min-h-[38px] sm:min-w-[44px] sm:min-h-[44px] rounded-full flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/10 transition-colors shrink-0" id="mobileMenuBtn" aria-label="Menu Navigasi">
+<i class="ph-duotone ph-list text-gray-600 dark:text-gray-300 text-xl" aria-hidden="true"></i>
+</button>
+<button class="min-w-[38px] min-h-[38px] sm:min-w-[44px] sm:min-h-[44px] rounded-full flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/10 transition-colors relative shrink-0" id="cartBtn" aria-label="Keranjang Belanja">
+<i class="ph-duotone ph-bag text-gray-600 dark:text-gray-300 text-xl" aria-hidden="true"></i>
+<span class="absolute top-2 right-2 w-2 h-2 bg-brand-cyan rounded-full animate-ping hidden" id="cartCount"></span>
+</button>
+<button class="theme-toggle min-w-[38px] min-h-[38px] sm:min-w-[44px] sm:min-h-[44px] rounded-full hidden md:flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/10 transition-colors shrink-0" id="themeToggle" aria-label="Ganti Tema">
+<span class="theme-toggle-icon text-gray-600 dark:text-gray-300 text-xl" id="theme-toggle-icon"><i class="ph-duotone ph-moon"></i></span>
+</button>
+
+<!-- Premium NexShop Wallet Header Button -->
+<button type="button" class="nx-wallet-nav-btn shrink-0" data-wallet-trigger aria-label="Buka NexShop Wallet" aria-haspopup="dialog" title="Buka NexShop Wallet">
+    <div class="nx-wallet-nav-icon-wrap" aria-hidden="true">
+        <i class="ph-duotone ph-wallet"></i>
+    </div>
+    <div class="nx-wallet-nav-info">
+        <span class="nx-wallet-nav-label">NexShop Wallet</span>
+        <span class="nx-wallet-nav-val headerWalletBalanceVal">Rp 0</span>
+    </div>
+    <i class="ph-duotone ph-caret-right nx-wallet-nav-chevron" aria-hidden="true"></i>
+</button>
+
+<div class="nx-account-nav-btn h-8 w-8 sm:h-10 sm:w-auto px-0 sm:pl-2.5 sm:pr-5 rounded-full border border-gray-200 dark:border-white/10 cursor-pointer hover:border-brand-indigo transition-colors ml-0.5 sm:ml-1 shrink-0 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200 whitespace-nowrap overflow-hidden sm:max-w-[130px]" id="accountBtn" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-label="Akun saya">
+    <span id="accountBtnAvatar" class="is-empty relative h-8 w-8 sm:h-8 sm:w-8 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-gray-100 dark:bg-gray-800 text-gray-500" aria-hidden="true"></span>
+    <span id="accountBtnLabel" class="hidden sm:inline truncate">Login</span>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- Mobile Menu Drawer -->
+<div class="overlay" id="mobileMenuOverlay">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle">
+        <div class="drawer-header">
+            <h3 id="mobileMenuTitle" class="font-extrabold tracking-tighter uppercase">Menu</h3>
+            <button class="modal-close" data-close="mobileMenuOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="drawer-body flex flex-col gap-4 p-6">
+            <!-- Mobile Drawer Quick Wallet Card -->
+            <div class="drawer-wallet-card" data-wallet-trigger role="button" tabindex="0" aria-label="Buka NexShop Wallet">
+                <div class="drawer-wallet-card-header">
+                    <div class="drawer-wallet-card-brand">
+                        <span class="drawer-wallet-icon-box"><i class="ph-duotone ph-wallet"></i></span>
+                        <div>
+                            <div class="drawer-wallet-title">NexShop Wallet</div>
+                            <div class="drawer-wallet-subtitle">Saldo Siap Pakai</div>
+                        </div>
+                    </div>
+                    <button type="button" class="drawer-wallet-topup-btn" data-wallet-trigger aria-label="Top Up Saldo">
+                        <i class="ph-duotone ph-plus"></i> Top Up
+                    </button>
+                </div>
+                <div class="drawer-wallet-amount-row">
+                    <div class="drawer-wallet-amount headerWalletBalanceVal">Rp 0</div>
+                    <div class="drawer-wallet-action-link">Buka Dompet <i class="ph-duotone ph-caret-right"></i></div>
+                </div>
+            </div>
+
+            <a class="text-lg font-bold text-gray-900 dark:text-white" href="#games" id="menuKatalogBtn">Katalog</a>
+            <a class="text-lg font-bold text-gray-900 dark:text-white" href="#topup" id="menuTopupBtn">Topup Diamond</a>
+            <a class="text-lg font-bold text-gray-900 dark:text-white" href="/berita">Portal Berita</a>
+            <a class="text-lg font-bold text-gray-900 dark:text-white" href="/marketplace" id="menuOneStopBtn">Marketplace</a>
+            <a class="text-lg font-bold text-gray-900 dark:text-white" href="/reseller">Reseller</a>
+            <a class="text-lg font-bold text-gray-900 dark:text-white" href="#leaderboardSection" id="menuLeaderboardBtn">Top Spenders</a>
+            <button type="button" class="text-left text-lg font-bold text-gray-900 dark:text-white" id="menuTrackBtn">Cek Transaksi</button>
+        </div>
+    </div>
+</div>
+
+<header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-[clamp(12px,3vw,32px)] overflow-hidden" id="top">
+<div class="max-w-7xl mx-auto">
+<div class="buyer-hero-grid grid grid-cols-[1.3fr_1fr] lg:grid-cols-12 gap-3 sm:gap-8 lg:gap-12 items-start lg:items-center relative">
+<div class="buyer-hero-copy lg:col-span-7 z-10 space-y-6 sm:space-y-8 reveal-up">
+<h1 class="text-[clamp(1.8rem,5.5vw,5rem)] font-black text-gray-900 dark:text-white tracking-tighter leading-[1.05]">
+<span class="sr-only">NexShop — </span>PLAY <span class="text-brand-indigo">MORE</span>,<br/>
+PAY <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">LESS.</span>
+</h1>
+<p class="text-[clamp(0.85rem,1.8vw,1.15rem)] text-gray-600 dark:text-gray-400 max-w-lg font-medium leading-relaxed border-l-2 border-brand-cyan pl-4 sm:pl-6 tracking-tight">
+Top up game, beli voucher dan game pass, atau isi pulsa. Pilih layanan yang kamu butuhkan.
+</p>
+<div class="buyer-hero-actions flex flex-col sm:flex-row gap-5 pt-4">
+<a href="#topup" class="btn-magnetic group relative px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-extrabold rounded-2xl overflow-hidden shadow-xl shadow-gray-900/20 dark:shadow-white/10 tracking-tight flex items-center justify-center">
+<div class="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-indigo to-brand-cyan opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<span class="relative z-10 flex items-center gap-2">Pilih Game <i class="ph-duotone ph-arrow-right text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true"></i></span>
+</a>
+<button type="button" id="heroTrackBtn" class="btn-magnetic px-8 py-4 glass-panel text-gray-900 dark:text-white font-bold rounded-2xl hover:bg-gray-100 dark:hover:bg-white/5 transition-colors tracking-tight">
+Cek Transaksi
+</button>
+</div>
+</div>
+<div class="relative w-full max-w-none ml-auto lg:col-span-5 reveal-up delay-200 mt-0" id="musicPlayerWrapper">
+<div class="w-full" data-csp-style="sdb94f006ec2285"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-indigo/20 to-brand-cyan/20 blur-3xl rounded-full animate-pulse"></div>
+    <div class="relative w-full h-full rounded-full animate-float-slow">
+        <div id="musicDisc" class="music-disc-shell relative w-full h-full rounded-full flex items-center justify-center overflow-hidden group transition-transform duration-700 ease-linear">
+    
+            <img id="musicCoverImg" class="music-cover-image" src="" width="640" height="640" alt="Cover lagu aktif" loading="eager" fetchpriority="high" decoding="async">
+            <div class="absolute inset-[10%] rounded-full border border-white/5"></div>
+            <div class="absolute inset-[15%] rounded-full border border-white/5"></div>
+            <div class="absolute inset-[20%] rounded-full border border-white/5"></div>
+            <div class="absolute inset-[25%] rounded-full border border-white/5"></div>
+            <div class="music-disc-center relative w-[40%] h-[40%] rounded-full flex items-center justify-center">
+                <i class="ph-duotone ph-disc text-3xl sm:text-5xl text-white/10" aria-hidden="true"></i>
+                <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-900 rounded-full border border-[#222] shadow-inner"></span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/20 pointer-events-none mix-blend-overlay"></div>
+
+            <!-- Play/Pause button remains functional without changing the disc artwork. -->
+            <button type="button" id="musicPlayBtn" class="hidden absolute z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/30 backdrop-blur-sm border border-white/10 items-center justify-center text-white hover:bg-black/50 hover:scale-110 transition-all shadow-[0_0_20px_rgba(0,0,0,0.3)]" aria-label="Putar musik">
+                <i class="ph-duotone ph-play text-xl sm:text-2xl ml-1" id="musicPlayIcon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="heroAudioPlayer" src="" preload="none" crossorigin="anonymous"></audio>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full overflow-hidden py-4 border-y border-gray-200 dark:border-white/5 bg-gray-50/80 dark:bg-[#0a0a0c]/80 backdrop-blur-md" id="trustBar">
+<div class="flex whitespace-nowrap animate-scroll-text text-xs font-bold text-gray-500 uppercase tracking-widest" id="tickerTrack" data-csp-style="s6e22c58a7a6a60">
+    <div class="ticker-group flex gap-8 pr-8" id="tickerGroup1"></div>
+    <div class="ticker-group flex gap-8 pr-8" id="tickerGroup2" aria-hidden="true"></div>
+</div>
+</div>
+
+
+</header>
+
+<main class="max-w-7xl mx-auto px-[clamp(10px,3vw,32px)] py-12 sm:py-20 space-y-24 sm:space-y-32">
+
+<nav class="buyer-shortcuts" aria-label="Pilih layanan">
+    <a href="#topup"><i class="ph-duotone ph-game-controller" aria-hidden="true"></i><span>Top Up Game<small>Diamond &amp; item game</small></span><span aria-hidden="true">&rarr;</span></a>
+    <a href="#games"><i class="ph-duotone ph-ticket" aria-hidden="true"></i><span>Game &amp; Voucher<small>Game pass &amp; produk digital</small></span><span aria-hidden="true">&rarr;</span></a>
+    <a href="/marketplace"><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i><span>Pulsa &amp; Tagihan<small>Paket data, e-wallet &amp; lainnya</small></span><span aria-hidden="true">&rarr;</span></a>
+</nav>
+
+<!-- Promo Banner Carousel -->
+<section class="pt-2 pb-4 hidden" id="promoCarouselSection">
+    <div class="promo-carousel-container relative rounded-3xl overflow-hidden bg-gray-900 shadow-2xl group border border-white/10">
+        <div id="promoCarouselInner" class="w-full h-full flex transition-transform duration-500 ease-out">
+            <!-- Slides injected by JS -->
+        </div>
+        
+        <!-- Controls -->
+        <button id="promoPrev" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 backdrop-blur text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-brand-indigo z-10 border border-white/20 shadow-lg">
+            <i class="ph-duotone ph-caret-left text-sm sm:text-base"></i>
+        </button>
+        <button id="promoNext" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 backdrop-blur text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-brand-indigo z-10 border border-white/20 shadow-lg">
+            <i class="ph-duotone ph-caret-right text-sm sm:text-base"></i>
+        </button>
+        
+        <!-- Indicators -->
+        <div id="promoIndicators" class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 sm:gap-2 z-10 bg-black/30 backdrop-blur px-3 py-1.5 rounded-full border border-white/10">
+            <!-- Dots injected by JS -->
+        </div>
+    </div>
+</section>
+
+<!-- Top-Up Section -->
+<section class="reveal-up delay-200" id="topup">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
+        <div>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="w-8 h-[2px] bg-brand-cyan"></span>
+                <span class="text-brand-cyan font-bold uppercase tracking-widest text-sm">Instan & Otomatis</span>
+            </div>
+            <h2 id="topupCatalogTitle" class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter">Top-Up <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">Terpopuler</span></h2>
+            <p id="topupCatalogDescription" class="text-gray-500 dark:text-gray-400 text-sm mt-2">Menampilkan game yang paling banyak dicari lebih dulu</p>
+        </div>
+
+        <div class="flex gap-4 catalog-controls">
+            <div class="relative catalog-search-wrap">
+                <i class="ph-duotone ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true"></i>
+                <input type="text" id="topupSearchInput" aria-label="Cari game atau produk topup" placeholder="Cari game atau produk topup..." class="w-full md:w-64 pl-12 pr-4 py-3 bg-white dark:bg-[#0a0a0c] border border-gray-200 dark:border-white/10 rounded-xl focus:border-brand-indigo dark:focus:border-brand-cyan outline-none transition-colors text-gray-900 dark:text-white font-medium" />
+                <button type="button" id="topupSearchClearBtn" aria-label="Hapus pencarian game" class="search-clear-btn hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900 dark:hover:text-white"><i class="ph-duotone ph-x"></i></button>
+            </div>
+            <div class="search-meta hidden" id="topupSearchMeta" role="status" aria-live="polite">
+                <span class="search-count-badge" id="topupSearchCountBadge">0 Game</span>
+            </div>
+        </div>
+    </div>
+    <div class="topup-game-grid grid gap-[clamp(6px,1.5vw,16px)]" id="topupGameGrid">
+    </div>
+    <!-- Hanya 20 kartu awal yang dirender. Seluruh sisanya baru dimuat dan
+         dirender setelah pengguna menekan tombol eksplisit di zona ini. -->
+    <div class="topup-loadmore-zone" id="topupLoadMoreZone"></div>
+</section>
+
+<!-- Produk & Voucher -->
+<section class="reveal-up delay-300" id="games">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="w-8 h-[2px] bg-brand-indigo"></span>
+                <span class="text-brand-indigo font-bold uppercase tracking-widest text-sm">Katalog Lengkap</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter">Produk Game & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">Gamepass</span></h2>
+        </div>
+        
+        <div class="flex gap-4 catalog-controls">
+            <div class="relative catalog-search-wrap">
+                <i class="ph-duotone ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true"></i>
+                <input type="text" id="searchProductInput" aria-label="Cari produk game dan game pass" placeholder="Cari game..." class="w-full md:w-64 pl-12 pr-4 py-3 bg-white dark:bg-[#0a0a0c] border border-gray-200 dark:border-white/10 rounded-xl focus:border-brand-indigo dark:focus:border-brand-cyan outline-none transition-colors text-gray-900 dark:text-white font-medium" />
+                <button type="button" id="searchClearBtn" aria-label="Hapus pencarian produk" class="search-clear-btn hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900 dark:hover:text-white"><i class="ph-duotone ph-x"></i></button>
+            </div>
+            <div class="search-meta hidden" id="searchMeta">
+                <span class="search-count-badge" id="searchCountBadge">0 Produk</span>
+            </div>
+        </div>
+    </div>
+    <div class="category-filter flex gap-2 mb-8 overflow-x-auto pb-4 hide-scrollbar" id="categoryFilter"></div>
+    <div class="card-grid grid grid-cols-2 min-[480px]:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-[clamp(6px,1.5vw,16px)]" id="cardGrid"></div>
+    <div class="home-product-loadmore-zone" id="homeProductLoadMoreZone" aria-live="polite"></div>
+</section>
+
+<!-- One Stop Solution (Full Catalog) -->
+<section class="reveal-up delay-200 hidden pb-24" id="view-onestop">
+    <div class="flex flex-col items-center justify-center mb-12 text-center pt-32">
+        <div class="flex items-center gap-2 mb-3">
+            <span class="w-8 h-[2px] bg-brand-cyan"></span>
+            <span class="text-brand-cyan font-bold uppercase tracking-widest text-sm">One Stop Solution</span>
+            <span class="w-8 h-[2px] bg-brand-cyan"></span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter">Katalog <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">Lengkap</span></h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-lg mx-auto">Semua produk game, pulsa, dan tagihan dalam satu tempat.</p>
+    </div>
+
+    <!-- Categories nav -->
+    <div class="mb-8 overflow-x-auto pb-4 hide-scrollbar">
+        <div class="flex gap-2 justify-center min-w-max px-4" id="oneStopCategoryNav">
+            <!-- Populated via JS -->
+        </div>
+    </div>
+
+    <!-- Search Box -->
+    <div class="max-w-xl mx-auto mb-10 px-4">
+        <div class="relative catalog-search-wrap">
+            <i class="ph-duotone ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true"></i>
+            <input type="text" id="oneStopSearchInput" placeholder="Cari operator atau produk..." class="w-full pl-12 pr-4 py-3 bg-white dark:bg-[#0a0a0c] border border-gray-200 dark:border-white/10 rounded-xl focus:border-brand-indigo dark:focus:border-brand-cyan outline-none transition-colors text-gray-900 dark:text-white font-medium" />
+        </div>
+    </div>
+
+    <!-- Operator Grid -->
+    <div class="grid grid-cols-2 min-[480px]:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-[clamp(8px,1.5vw,20px)] px-[clamp(10px,3vw,32px)]" id="oneStopOperatorGrid">
+        <!-- Populated via JS -->
+    </div>
+</section>
+
+<!-- Topup Detail (halaman penuh, bukan modal) -->
+<section class="topup-route-status hidden" id="topupRouteStatus" aria-live="polite"></section>
+<section class="topup-detail hidden" id="topupDetail">
+    <div class="topup-detail-inner">
+        <button type="button" class="tw-back" id="twBackBtn">&larr; Kembali ke daftar game</button>
+
+        <div class="tw-banner" id="twBanner">
+            <div class="tw-banner-overlay"></div>
+            <div class="tw-banner-content">
+                <img class="tw-logo" id="twLogo" src="" alt="">
+                <div>
+                    <h2 id="twGameName"></h2>
+                    <p id="twGameDesc"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tw-stepper" id="twStepper" aria-label="Langkah top up">
+            <div class="tw-step-dot active" data-step="1"><span class="tw-dot-num">1</span>Akun &amp; Nominal</div>
+            <div class="tw-step-line"></div>
+            <div class="tw-step-dot" data-step="2"><span class="tw-dot-num">2</span>Pembayaran</div>
+            <div class="tw-step-line"></div>
+            <div class="tw-step-dot" data-step="3"><span class="tw-dot-num">3</span>Review</div>
+        </div>
+        <p id="twProgress" class="tw-progress" role="status" aria-live="polite"></p>
+
+        <div class="tw-panels">
+            <div class="tw-panel" data-panel="1">
+                <div class="tw-account-card">
+                    <div class="tw-account-header">
+                        <span class="tw-account-header-icon" aria-hidden="true"><i class="ph-duotone ph-shield-check"></i></span>
+                        <div>
+                            <h4>Informasi Akun Game</h4>
+                            <p>Isi ID akun sebelum memilih nominal. Email dan WhatsApp dipakai untuk bukti transaksi.</p>
+                        </div>
+                    </div>
+                    <div class="tw-form-grid">
+                        <div class="tw-field-group">
+                            <label for="twUserId">User ID</label>
+                            <div class="tw-input-wrap">
+                                <span class="tw-input-icon" aria-hidden="true"><i class="ph-duotone ph-game-controller"></i></span>
+                                <input type="text" id="twUserId" placeholder="Masukkan User ID">
+                            </div>
+                        </div>
+                        <div class="tw-field-group hidden" id="twServerWrap">
+                            <label for="twServerId">Server ID</label>
+                            <div class="tw-input-wrap">
+                                <span class="tw-input-icon" aria-hidden="true"><i class="ph-duotone ph-hard-drives"></i></span>
+                                <input type="text" id="twServerId" placeholder="Masukkan Server ID">
+                            </div>
+                        </div>
+                        <div class="tw-field-group hidden" id="twNominalWrap">
+                            <label for="twNominal">Nominal Transfer</label>
+                            <div class="tw-input-wrap">
+                                <span class="tw-input-icon" aria-hidden="true"><i class="ph-duotone ph-money"></i></span>
+                                <input type="number" id="twNominal" placeholder="Contoh: 10000" min="10000" step="1000">
+                            </div>
+                        </div>
+                        <div class="tw-field-group">
+                            <label for="twEmail">Email Bukti Transaksi</label>
+                            <div class="tw-input-wrap">
+                                <span class="tw-input-icon" aria-hidden="true"><i class="ph-duotone ph-envelope"></i></span>
+                                <input type="email" id="twEmail" required placeholder="kamu@email.com" autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="tw-field-group">
+                            <label for="twPhone">Nomor HP (WhatsApp)</label>
+                            <div class="tw-input-wrap">
+                                <span class="tw-input-icon" aria-hidden="true"><i class="ph-duotone ph-phone"></i></span>
+                                <input type="tel" id="twPhone" required placeholder="08xxxxxxxxxx" pattern="0[0-9]{8,14}">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tw-account-actions">
+                        <button type="button" class="tw-check-btn" id="twCheckBtn"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i> Cek Nickname Akun</button>
+                    </div>
+                    <div class="tw-account-result hidden" id="twAccountResult"></div>
+                    <p class="auth-error" id="twStep1Error" role="alert"></p>
+                </div>
+
+
+                <div class="tw-nominal-block">
+                <h4 class="tw-nominal-heading">Pilih nominal top up</h4>
+                <p class="tw-panel-sub">Pilih paket di bawah setelah memasukkan User ID dan Server ID.</p>
+                <div class="tw-product-grid" id="twProductGrid"></div>
+                <p class="auth-error" id="twProductError" role="alert"></p>
+                </div>
+            </div>
+            <!-- Pilih metode pembayaran -->
+            <div class="tw-panel hidden" data-panel="2">
+                <h4>Pilih Metode Pembayaran</h4>
+                <p class="tw-panel-sub">Pilih metode di NexShop. Setelah itu kamu akan diarahkan ke halaman pembayaran iPaymu sesuai pilihanmu.</p>
+                <div class="tw-payment-grid" id="twPaymentGrid"></div>
+                <p class="auth-error" id="twPaymentError" role="alert"></p>
+            </div>
+
+            <!-- Review sebelum membuat pesanan -->
+            <div class="tw-panel hidden" data-panel="3">
+                <h4>Ringkasan Pesanan</h4>
+                <p class="tw-panel-sub">Periksa ID akun, nominal, dan metode pembayaran sebelum melanjutkan.</p>
+                <div class="promo-code-row">
+                    <input type="text" id="twPromoCodeInput" placeholder="Punya kode promo?">
+                    <button type="button" id="twApplyPromoBtn">Terapkan</button>
+                </div>
+                <p class="promo-code-msg" id="twPromoCodeMsg"></p>
+                <div class="tw-summary" id="twSummary"></div>
+
+                <!-- Mode test order — hanya tampil untuk pemilik toko (server
+                     yang menentukan). Pesanan uji tidak memanggil gateway,
+                     tidak diteruskan ke supplier, dan tidak mengirim
+                     notifikasi apa pun. -->
+                <label class="checkout-test-mode hidden" id="twTestModeRow">
+                    <input type="checkbox" id="twTestMode">
+                    <span>
+                        <strong>Mode Test (khusus pemilik)</strong> — buat pesanan uji
+                        tanpa pembayaran, tanpa diteruskan ke supplier, dan tanpa notifikasi.
+                    </span>
+                </label>
+
+                <label class="tw-confirm-check">
+                    <input type="checkbox" id="twConfirmCheck">
+                    Saya memastikan seluruh data sudah benar.
+                </label>
+                <p class="auth-error" id="twStep3Error"></p>
+            </div>
+        </div>
+
+        <div class="tw-nav">
+            <button type="button" class="btn-ghost hidden" id="twPrevBtn">Kembali</button>
+            <button type="button" class="btn-primary btn-cyan tw-next" id="twNextBtn">Pilih Pembayaran</button>
+        </div>
+    </div>
+</section>
+
+<!-- Leaderboard Section (NEW) -->
+<section class="reveal-up delay-100 mb-16" id="leaderboardSection">
+    <div class="flex flex-col items-center justify-center mb-12 text-center">
+        <div class="flex items-center gap-2 mb-3">
+            <span class="w-8 h-[2px] bg-brand-indigo"></span>
+            <span class="text-brand-indigo font-bold uppercase tracking-widest text-sm">Community Leaderboard</span>
+            <span class="w-8 h-[2px] bg-brand-indigo"></span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter">Hall of <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">Fame</span></h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-lg mx-auto">Customer terbaik kami dengan total spending tertinggi.</p>
+    </div>
+
+    <div id="leaderboardContent" class="max-w-5xl mx-auto">
+        <!-- JS akan populate ini (Podium + List) -->
+    </div>
+</section>
+
+<!-- NexShop News -->
+<section class="reveal-up delay-400" id="news" aria-labelledby="newsTitle">
+    <div class="flex items-end justify-between mb-12">
+        <div>
+            <div class="flex items-center gap-2 mb-3">
+                <span class="w-8 h-[2px] bg-brand-cyan"></span>
+                <span class="text-brand-cyan font-bold uppercase tracking-widest text-sm">Pilihan Redaksi</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter" id="newsTitle">NexShop <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">News</span></h2>
+        </div>
+        <a href="/berita" class="hidden md:flex items-center gap-2 text-brand-indigo hover:text-brand-cyan transition-colors font-bold group">
+            Lihat Semua Berita <i class="ph-duotone ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+        </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="newsGrid" aria-live="polite"></div>
+</section>
+
+<!-- Apa Kata Mereka (Testimonials) -->
+<section class="reveal-up delay-500" id="testimonials" aria-labelledby="testimonialsTitle">
+    <div class="mb-12 text-center">
+        <div class="flex items-center justify-center gap-2 mb-3">
+            <span class="w-8 h-[2px] bg-brand-cyan"></span>
+            <span class="text-brand-cyan font-bold uppercase tracking-widest text-sm">Testimoni Pembeli</span>
+            <span class="w-8 h-[2px] bg-brand-cyan"></span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter" id="testimonialsTitle">Apa Kata <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-cyan">Mereka</span></h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-lg mx-auto text-sm md:text-base">Rating &amp; ulasan asli dari pembeli produk maupun topup NexShop.</p>
+    </div>
+    <div class="testimonial-marquee" id="testimonialMarquee">
+        <div class="testimonial-track" id="testimonialRow1"></div>
+        <div class="testimonial-track testimonial-track--reverse" id="testimonialRow2"></div>
+    </div>
+</section>
+
+
+</main>
+
+<style>
+@media (min-width: 1024px) {
+    .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+</style>
+<footer class="nx-footer">
+    <div class="nx-footer__container">
+        <div class="nx-footer__grid">
+            <!-- Brand -->
+            <div>
+                <div class="nx-footer__brand-logo">
+                    <img src="/images/nexshop-logo-192.webp" width="192" height="192" alt="NexShop Logo" class="nx-footer__brand-icon"> NexShop
+                </div>
+                <p class="nx-footer__brand-desc">
+                    Marketplace gaming digital terpercaya. Transaksi aman, proses cepat.
+                </p>
+            </div>
+            
+            <!-- Layanan -->
+            <div>
+                <h4 class="nx-footer__heading">Layanan</h4>
+                <ul class="nx-footer__link-list">
+                    <li><a href="#games" class="nx-footer__link">Katalog Toko</a></li>
+                    <li><a href="#topup" class="nx-footer__link">Flash Sale</a></li>
+                    <li><button type="button" id="trackOrderBtnFooter" class="nx-footer__link">Cek Transaksi</button></li>
+                </ul>
+            </div>
+            
+            <!-- Bantuan -->
+            <div>
+                <h4 class="nx-footer__heading">Bantuan</h4>
+                <ul class="nx-footer__link-list">
+                    <li><button type="button" class="nx-footer__link" data-policy-tab="faq">FAQ</button></li>
+                    <li><button type="button" class="nx-footer__link" data-policy-tab="terms">Terms of Service</button></li>
+                    <li><button type="button" class="nx-footer__link" data-policy-tab="refund">Refund Policy</button></li>
+                    <li><button type="button" class="nx-footer__link" data-policy-tab="contact">Contact Us</button></li>
+                </ul>
+            </div>
+            
+            <!-- Pembayaran Aman -->
+            <div>
+                <h4 class="nx-footer__heading">Pembayaran Aman</h4>
+                <div class="nx-footer__link-list">
+                    <span class="nx-footer__link" data-csp-style="s023e69287043e1">QRIS</span>
+                    <span class="nx-footer__link" data-csp-style="s023e69287043e1">E-Wallet</span>
+                    <span class="nx-footer__link" data-csp-style="s023e69287043e1">Virtual Account</span>
+                    <span class="nx-footer__link" data-csp-style="s023e69287043e1">Transfer Bank</span>
+                </div>
+            </div>
+            
+            <!-- Legalitas -->
+            <div class="nx-footer__legal">
+                <h4 class="nx-footer__heading">Legalitas</h4>
+                
+                <div class="nx-footer__legal-name">
+                    <strong>NexShop</strong>
+                    <span>&middot;</span>
+                    <span>Usaha Mikro</span>
+                </div>
+                
+                <div class="nx-footer__legal-ids">
+                    <span>NIB 1408260072494</span>
+                    <span>KBLI 60390</span>
+                </div>
+                
+                <div class="nx-footer__legal-oss">
+                    <img src="/images/oss-logo.webp" width="180" height="101" alt="OSS Logo" loading="lazy" decoding="async">
+                    <span>Terdaftar melalui OSS</span>
+                </div>
+
+                <button type="button" data-policy-tab="legal" class="nx-footer__legal-link">
+                    Informasi legalitas <i class="ph-duotone ph-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="nx-footer__bottom">
+            <p>&copy; 2026 NexShop. All Rights Reserved. <span class="nx-footer__credit">Part of <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a>.</span></p>
+        </div>
+    </div>
+</footer>
+<!-- Testimonial Spotlight: muncul BESAR & DI TENGAH LAYAR saat kartu
+     testimoni diklik. Pakai sistem .overlay/.modal yang sama dipakai
+     modal-modal lain di project ini (bukan bikin overlay sendiri) --
+     itu juga kenapa markup-nya HARUS di sini (di luar <main>/.reveal-up),
+     bukan nested di dalam <section id="testimonials">: .reveal-up
+     nge-set animation ... forwards, dan fill-mode forwards itu bikin
+     transform akhirnya (translateY(0) scale(1)) NEMPEL permanen di
+     section itu -- transform apapun di ancestor (walau keliatan "netral")
+     bikin ancestor itu jadi containing block buat position:fixed, jadi
+     overlay-nya bakal ke-jebak di dalam box section itu (bukan viewport
+     asli) kalau ditaruh di dalam sana. Isinya di-clone dari kartu yang
+     diklik lewat setupTestimonialSpotlight di script.js. -->
+<div class="overlay" id="testimonialSpotlightOverlay">
+    <div class="modal testimonial-spotlight-modal" id="testimonialSpotlightModal" role="dialog" aria-modal="true" aria-label="Detail testimoni">
+        <button class="modal-close" data-close="testimonialSpotlightOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        <div class="testimonial-spotlight-modal__body" id="testimonialSpotlightBody"></div>
+    </div>
+</div>
+
+<!-- FAQ / Terms / Refund / Kontak Modal -->
+<div class="overlay" id="policyOverlay">
+    <div class="modal policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+        <button class="modal-close" data-close="policyOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        <div class="policy-tabs">
+            <button class="policy-tab active" data-policy-tab="faq">FAQ</button>
+            <button class="policy-tab" data-policy-tab="terms">Syarat &amp; Ketentuan</button>
+            <button class="policy-tab" data-policy-tab="refund">Kebijakan Refund</button>
+            <button class="policy-tab" data-policy-tab="legal">Legalitas</button>
+            <button class="policy-tab" data-policy-tab="contact">Hubungi Kami</button>
+        </div>
+
+        <div class="policy-panel" id="policyFaq">
+            <h3 id="policyTitle">Pertanyaan yang Sering Diajukan (FAQ)</h3>
+            <div class="faq-list" id="faqList">
+                <!-- diisi otomatis oleh JS dari /api/settings/store, dikelola admin -->
+            </div>
+        </div>
+
+        <div class="policy-panel hidden" id="policyTerms">
+            <h3>Syarat &amp; Ketentuan</h3>
+            <div class="policy-content" id="termsContent">
+                <ol class="policy-list">
+                    <li>Dengan melakukan pemesanan di NexShop, kamu dianggap telah membaca dan menyetujui seluruh syarat &amp; ketentuan ini.</li>
+                    <li>Seluruh transaksi diproses melalui payment gateway resmi <strong>iPaymu</strong> (QRIS, Virtual Account/Transfer Bank, E-Wallet, dan Kartu Kredit/Debit). NexShop tidak menerima pembayaran manual di luar sistem.</li>
+                    <li>Pastikan data akun/email yang kamu daftarkan sudah benar. Pesanan akan diproses dan dikirim ke email yang terdaftar setelah pembayaran terverifikasi oleh iPaymu.</li>
+                    <li>Waktu proses pesanan umumnya beberapa menit hingga maksimal 24 jam pada jam kerja, tergantung ketersediaan stok.</li>
+                    <li>Produk yang dijual berupa akun/akses/kode digital maupun topup diamond/voucher game. Dilarang keras memperjualbelikan kembali, membagikan, atau mengubah kredensial akun tanpa izin — pelanggaran membatalkan garansi.</li>
+                    <li>Untuk produk Topup Diamond, pastikan ID/Server tujuan yang dimasukkan sudah benar. NexShop tidak bertanggung jawab atas kesalahan input ID dari pembeli.</li>
+                    <li>NexShop berhak menolak atau membatalkan pesanan yang terindikasi penyalahgunaan, transaksi mencurigakan, atau melanggar kebijakan ini.</li>
+                    <li>NexShop dapat memperbarui syarat &amp; ketentuan ini sewaktu-waktu; perubahan berlaku sejak dipublikasikan di halaman ini.</li>
+                    <li>Untuk pertanyaan seputar transaksi, hubungi admin melalui WhatsApp atau email yang tercantum di halaman Kontak.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="policy-panel hidden" id="policyRefund">
+            <h3>Kebijakan Refund</h3>
+            <div class="policy-content" id="refundContent">
+                <ol class="policy-list">
+                    <li>Refund/pengembalian dana dapat diajukan apabila: pembayaran berhasil terpotong namun pesanan tidak diproses, produk yang diterima tidak sesuai deskripsi, atau akun/kode yang diberikan tidak valid/tidak bisa digunakan.</li>
+                    <li>Pengajuan refund wajib disertai bukti pembayaran (order ID / bukti transaksi iPaymu) dan dilaporkan ke admin maksimal <strong>1x24 jam</strong> setelah pesanan diterima.</li>
+                    <li>Refund <strong>tidak berlaku</strong> apabila akun/kode sudah digunakan, kredensial (email/password) sudah diubah oleh pembeli, atau ID/Server tujuan topup yang dimasukkan salah dari sisi pembeli.</li>
+                    <li>Refund <strong>tidak berlaku</strong> untuk kesalahan input data dari pembeli (misalnya email tujuan atau ID game salah) setelah pesanan berhasil diproses.</li>
+                    <li>Dana yang disetujui untuk direfund akan dikembalikan ke metode pembayaran asal melalui sistem iPaymu, dengan estimasi proses 3–14 hari kerja tergantung kebijakan bank/e-wallet/penyedia pembayaran terkait.</li>
+                    <li>Untuk mengajukan refund atau komplain, hubungi admin melalui kontak yang tercantum di halaman Kontak dengan menyertakan Order ID.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Kontak -->
+        <div id="policyContact" class="policy-content hidden">
+            <h3 id="contactTitle" data-csp-style="s68227a91299029">Hubungi Kami</h3>
+            <div data-csp-style="se487b2f3cc4b1a">
+                <span>Telepon / WhatsApp: <a href="https://wa.me/6287792634063" id="contactWaLink" target="_blank" rel="noopener">0877-9263-4063</a></span>
+                <span data-csp-style="s2c929ac941c87a">(Jam Kerja: 08.00 - 22.00 WIB)</span>
+                <span>Email: <a href="mailto:nexshop.my.id@gmail.com" id="contactEmailLink">nexshop.my.id@gmail.com</a></span>
+                <span data-csp-style="s2c929ac941c87a">(Balasan maksimal 2x24 jam kerja)</span>
+                <span>Email 2: <a href="mailto:" id="contactEmailLinkSecondary"></a></span>
+                <span data-csp-style="s2c929ac941c87a">(Balasan maksimal 2x24 jam kerja)</span>
+                <span>Instagram: <a href="https://www.instagram.com/nexshop_id" id="contactIgLink" target="_blank" rel="noopener">@nexshop_id</a></span>
+            </div>
+        </div>
+
+        <!-- Legalitas -->
+        <div id="policyLegal" class="policy-content hidden">
+            <h3 data-csp-style="se12e213489f747">Informasi Legalitas</h3>
+            <div class="space-y-4 text-sm text-gray-700 dark:text-gray-300">
+                <p>NexShop adalah platform layanan marketplace produk digital dan top up game yang terdaftar secara resmi di Indonesia melalui sistem <strong>Online Single Submission (OSS)</strong> yang diselenggarakan oleh Kementerian Investasi/BKPM.</p>
+                
+                <div class="bg-gray-50 dark:bg-gray-800/50 p-5 rounded-xl border border-gray-200 dark:border-gray-700 space-y-3">
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="font-bold text-gray-900 dark:text-white">Nama Usaha</div>
+                        <div class="col-span-2">NexShop</div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="font-bold text-gray-900 dark:text-white">NIB</div>
+                        <div class="col-span-2 font-mono">1408260072494</div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="font-bold text-gray-900 dark:text-white">Skala Usaha</div>
+                        <div class="col-span-2">Usaha Mikro</div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="font-bold text-gray-900 dark:text-white">KBLI</div>
+                        <div class="col-span-2">60390 (Aktivitas Situs Jejaring Sosial dan Distribusi Konten Lainnya)</div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="font-bold text-gray-900 dark:text-white">Status</div>
+                        <div class="col-span-2 text-green-600 dark:text-green-400 font-medium"><i class="ph-duotone ph-check-circle mr-1"></i> Aktif & Terverifikasi</div>
+                    </div>
+                </div>
+
+                <p class="text-xs text-gray-500 mt-4 leading-relaxed">
+                    Seluruh kegiatan transaksi dan operasional layanan NexShop tunduk pada hukum yang berlaku di wilayah Republik Indonesia. Kami berkomitmen penuh dalam memberikan layanan yang aman, legal, dan mematuhi standar perundang-undangan.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="overlay" id="productOverlay">
+    <div class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+        <button class="modal-close" data-close="productOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        <div class="product-modal-body">
+            <div class="product-modal-img">
+                <img id="pmImage" src="" alt="">
+                <span class="badge-flash hidden" id="pmFlashFlag"><i class="ph-duotone ph-lightning" aria-hidden="true"></i> FLASH SALE</span>
+                <span class="badge-tag" id="pmBadge"></span>
+            </div>
+            <div class="product-modal-info">
+                <span class="pm-category" id="pmCategory">Produk digital</span>
+                <h3 id="pmTitle"></h3>
+                <div class="pm-rating">
+                    <span id="pmStars"></span>
+                    <span class="pm-sold" id="pmSold"></span>
+                </div>
+                <p class="pm-desc" id="pmDesc"></p>
+                <ul class="pm-benefits" aria-label="Keunggulan transaksi">
+                    <li><i class="ph-duotone ph-lightning" aria-hidden="true"></i><span><strong>Produk digital</strong><small>Detail pesanan tercatat otomatis.</small></span></li>
+                    <li><i class="ph-duotone ph-shield-checkered" aria-hidden="true"></i><span><strong>Pembayaran terverifikasi</strong><small>Status pembayaran dapat dicek kapan saja.</small></span></li>
+                </ul>
+                <div class="pm-price" id="pmPrice"></div>
+
+                <div class="pm-qty">
+                    <span>Jumlah</span>
+                    <div class="qty-control">
+                        <button id="pmQtyMinus" aria-label="Kurangi jumlah" type="button">âˆ’</button>
+                        <input type="number" id="pmQtyValue" inputmode="numeric" min="1" max="99" value="1" aria-label="Jumlah item">
+                        <button id="pmQtyPlus" aria-label="Tambah jumlah" type="button">+</button>
+                    </div>
+                </div>
+
+                <div class="pm-actions">
+                    <button class="btn-secondary pm-add" id="pmAddBtn" type="button"><i class="ph-duotone ph-shopping-cart-simple" aria-hidden="true"></i> Tambah ke Keranjang</button>
+                    <button class="btn-primary pm-buy-now" id="pmBuyNowBtn" type="button"><i class="ph-duotone ph-lightning" aria-hidden="true"></i> Beli Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="overlay" id="cartOverlay">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="drawer-header">
+            <h3 id="cartTitle">Keranjang</h3>
+            <button class="modal-close" data-close="cartOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="drawer-body" id="cartItems">
+            <!-- populated by JS -->
+        </div>
+        <div class="drawer-footer">
+            <div class="cart-total-row">
+                <span>Total</span>
+                <span id="cartTotal">Rp0</span>
+            </div>
+            <button class="btn-primary" id="checkoutBtn"><i class="ph-duotone ph-lock" aria-hidden="true"></i> Bayar Sekarang</button>
+        </div>
+    </div>
+</div>
+
+<!-- Login / Register Modal -->
+<div class="overlay" id="authOverlay">
+    <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="modal-close" data-close="authOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Masuk</button>
+            <button class="auth-tab" data-tab="register">Daftar</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+            <h3 id="authTitle">Selamat Datang Kembali</h3>
+            <label>Email
+                <input type="email" id="loginEmail" required placeholder="kamu@email.com">
+            </label>
+            <label>Kata Sandi
+                <div class="password-field">
+                    <input type="password" id="loginPassword" required minlength="4" placeholder="••••••••">
+                    <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Tampilkan password"><i class="ph-duotone ph-eye" aria-hidden="true"></i></button>
+                </div>
+            </label>
+            <button type="button" class="otp-resend forgot-password-link" id="forgotPasswordLink">Lupa password?</button>
+            <p class="auth-error" id="loginError"></p>
+            <div class="auth-turnstile" id="loginTurnstile" hidden></div>
+            <p class="auth-error hidden" id="loginTurnstileStatus" role="alert" aria-live="polite"></p>
+            <button type="submit" class="btn-primary">Masuk</button>
+            <div class="auth-provider-divider" aria-hidden="true"><span>atau</span></div>
+            <button type="button" class="auth-google-button" id="googleLoginBtn">
+                <i class="fa-brands fa-google" aria-hidden="true"></i> Lanjutkan dengan Google
+            </button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+            <h3>Buat Akun Baru</h3>
+            <label>Nama
+                <input type="text" id="regName" required placeholder="Nama kamu">
+            </label>
+            <label>Email
+                <input type="email" id="regEmail" required placeholder="kamu@email.com">
+            </label>
+            <label>Nomor WhatsApp
+                <input type="tel" id="regWhatsapp" required placeholder="081234567890" inputmode="tel" autocomplete="tel">
+            </label>
+            <label>Kata Sandi
+                <div class="password-field">
+                    <input type="password" id="regPassword" required minlength="8" placeholder="Minimal 8 karakter">
+                    <button type="button" class="toggle-password" data-target="regPassword" aria-label="Tampilkan password"><i class="ph-duotone ph-eye" aria-hidden="true"></i></button>
+                </div>
+            </label>
+            <p class="auth-error" id="regError"></p>
+            <div class="auth-turnstile" id="registerTurnstile" hidden></div>
+            <p class="auth-error hidden" id="registerTurnstileStatus" role="alert" aria-live="polite"></p>
+            <button type="submit" class="btn-primary">Daftar</button>
+            <div class="auth-provider-divider" aria-hidden="true"><span>atau</span></div>
+            <button type="button" class="auth-google-button" id="googleRegisterBtn">
+                <i class="fa-brands fa-google" aria-hidden="true"></i> Daftar dengan Google
+            </button>
+        </form>
+
+        <form id="otpForm" class="auth-form hidden">
+            <h3>Verifikasi Kode OTP</h3>
+            <p class="otp-info">Kode 6 digit sudah dikirim ke <strong id="otpEmailLabel"></strong>. Kode berlaku 5 menit dan hanya dapat dipakai sekali.</p>
+            <input type="hidden" id="otpEmail">
+            <label>Kode OTP
+                <input type="text" id="otpCode" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="6 digit kode">
+            </label>
+            <p class="auth-error" id="otpError"></p>
+            <button type="submit" class="btn-primary">Verifikasi</button>
+            <button type="button" class="otp-resend" id="otpResendBtn">Kirim ulang kode</button>
+        </form>
+
+        <form id="forgotPasswordForm" class="auth-form hidden">
+            <h3>Lupa Password</h3>
+            <p class="otp-info">Masukkan email akun kamu. Kalau terdaftar, link reset unik akan dikirim ke email dan WhatsApp yang tersimpan. Link berlaku 5 menit dan hanya bisa dipakai sekali.</p>
+            <label>Email
+                <input type="email" id="forgotPasswordEmail" required placeholder="kamu@email.com">
+            </label>
+            <p class="auth-error" id="forgotPasswordError"></p>
+            <p class="auth-success hidden" id="forgotPasswordSuccess"></p>
+            <button type="submit" class="btn-primary" id="forgotPasswordSubmitBtn">Kirim Link Reset</button>
+            <button type="button" class="otp-resend" id="backToLoginFromForgotBtn">Kembali ke Login</button>
+        </form>
+
+        <form id="resetPasswordForm" class="auth-form hidden">
+            <h3>Buat Password Baru</h3>
+            <p class="otp-info">Link reset unik ini berlaku 5 menit dan hanya bisa dipakai sekali.</p>
+            <input type="hidden" id="resetPasswordToken">
+            <label>Password Baru
+                <div class="password-field">
+                    <input type="password" id="resetPasswordNew" required minlength="8" placeholder="Minimal 8 karakter">
+                    <button type="button" class="toggle-password" data-target="resetPasswordNew" aria-label="Tampilkan password"><i class="ph-duotone ph-eye" aria-hidden="true"></i></button>
+                </div>
+            </label>
+            <label>Ulangi Password Baru
+                <div class="password-field">
+                    <input type="password" id="resetPasswordConfirm" required minlength="4" placeholder="Ketik ulang password">
+                    <button type="button" class="toggle-password" data-target="resetPasswordConfirm" aria-label="Tampilkan password"><i class="ph-duotone ph-eye" aria-hidden="true"></i></button>
+                </div>
+            </label>
+            <p class="auth-error" id="resetPasswordError"></p>
+            <p class="auth-success hidden" id="resetPasswordSuccess"></p>
+            <button type="submit" class="btn-primary" id="resetPasswordSubmitBtn">Ganti Password</button>
+        </form>
+    </div>
+</div>
+
+<!-- Input Phone Modal -->
+<div class="overlay" id="phoneOverlay">
+    <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="phoneTitle">
+        <!-- User cannot close this modal, they MUST enter the phone number to proceed or we can let them close it? "dimintain an di save langsung... jdi pas payment gaperliu minta no wa lagi". We will let them close but if they close, they won't have it saved. Better to show close button for UX, but prompt pops up on checkout if missing. -->
+        <button class="modal-close" data-close="phoneOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        <form id="phoneForm" class="auth-form">
+            <h3 id="phoneTitle">Lengkapi Akun</h3>
+            <p class="otp-info">Konfirmasi nama dan verifikasi nomor WhatsApp satu kali untuk notifikasi transaksi dan pembayaran.</p>
+            <label>Nama lengkap
+                <input type="text" id="phoneOnboardingName" required maxlength="100" autocomplete="name">
+            </label>
+            <label>Nomor WhatsApp
+                <input type="tel" id="userPhoneInput" required placeholder="08xxxxxxxxxx" inputmode="tel" autocomplete="tel">
+            </label>
+            <p class="auth-error" id="phoneError"></p>
+            <button type="submit" class="btn-primary" id="phoneSubmitBtn">Kirim Kode OTP</button>
+        </form>
+        <form id="phoneVerifyForm" class="auth-form hidden">
+            <h3>Verifikasi WhatsApp</h3>
+            <p class="otp-info">Masukkan kode 6 digit yang dikirim ke nomor WhatsApp kamu.</p>
+            <label>Kode OTP
+                <input type="text" id="phoneOtpCode" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code">
+            </label>
+            <p class="auth-error" id="phoneVerifyError"></p>
+            <button type="submit" class="btn-primary" id="phoneVerifySubmitBtn">Verifikasi Nomor</button>
+            <button type="button" class="otp-resend" id="phoneOtpResendBtn">Kirim ulang kode</button>
+        </form>
+    </div>
+</div>
+
+<!-- Cek Transaksi Modal -->
+<div class="overlay" id="trackOverlay">
+    <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+        <button class="modal-close" data-close="trackOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-track-tab="byid">Cek by Order ID</button>
+            <button class="auth-tab" data-track-tab="mine">Riwayat Saya</button>
+        </div>
+
+        <form id="trackForm" class="auth-form" data-track-panel="byid">
+            <h3 id="trackTitle">Cek Status Transaksi</h3>
+            <p class="otp-info">Masukkan Order ID kamu (contoh: <strong>TP1234567890</strong> untuk topup, atau ID pesanan produk biasa).</p>
+            <label>Order ID
+                <input type="text" id="trackOrderId" required placeholder="Masukkan Order ID">
+            </label>
+            <p class="auth-error" id="trackError"></p>
+            <button type="submit" class="btn-primary" id="trackSubmitBtn">Cek Transaksi</button>
+        </form>
+        <div class="track-result hidden" id="trackResult"></div>
+
+        <div class="auth-form hidden" data-track-panel="mine">
+            <h3>Riwayat Transaksi Saya</h3>
+            <div id="trackMineBody"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Keamanan Akun Modal (Login Activity versi customer) -->
+<div class="overlay" id="securityOverlay">
+    <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle">
+        <button class="modal-close" data-close="securityOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        <div class="auth-form">
+            <h3 id="securityModalTitle"><i class="ph-duotone ph-shield-checkered" aria-hidden="true"></i> Keamanan Akun</h3>
+            <p class="otp-info">Riwayat login terbaru ke akun NexShop kamu. Kalau ada yang tidak kamu kenali, segera ganti password.</p>
+            <div id="securityActivityBody" class="security-activity"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Account Dropdown -->
+<div class="account-dropdown" id="accountDropdown">
+    <div class="account-info">
+        <div class="account-avatar" id="accountAvatar">
+            <button type="button" class="account-avatar-edit" id="accountAvatarEditBtn" aria-label="Ganti foto profil">
+                <i class="ph-duotone ph-camera"></i>
+            </button>
+        </div>
+        <input type="file" id="accountAvatarInput" accept="image/*" class="hidden">
+        <div data-csp-style="sc4f140a8098106">
+            <div class="account-name" id="accountName"></div>
+            <div class="account-email" id="accountEmail"></div>
+        </div>
+    </div>
+    <button class="dropdown-item" id="myOrdersBtn">Pesanan Saya</button>
+    <button class="dropdown-item" id="accountSecurityBtn"><i class="ph-duotone ph-shield-checkered" aria-hidden="true"></i> Keamanan Akun</button>
+    <button class="dropdown-item" id="linkGoogleBtn"><i class="fa-brands fa-google" aria-hidden="true"></i> Hubungkan Google</button>
+    <button class="dropdown-item logout" id="logoutBtn">Keluar</button>
+</div>
+
+<!-- Checkout Modal -->
+<div class="overlay" id="checkoutOverlay">
+    <div class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+        <button class="modal-close" data-close="checkoutOverlay" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        <div id="checkoutStep">
+            <h3 id="checkoutTitle">Selesaikan Pesanan</h3>
+            <form id="checkoutForm" novalidate>
+                <label>Nama Penerima
+                    <input type="text" id="checkoutName" required placeholder="Nama lengkap">
+                </label>
+                <label>Email
+                    <input type="email" id="checkoutEmail" required placeholder="kamu@email.com">
+                </label>
+                <label>Nomor HP (WhatsApp)
+                    <input type="tel" id="checkoutPhone" required placeholder="08xxxxxxxxxx" pattern="0[0-9]{8,14}">
+                </label>
+                <div class="checkout-guest-note" id="checkoutGuestNote">
+                    <strong><i class="ph-duotone ph-user" aria-hidden="true"></i> Belanja tanpa akun</strong>
+                    <p>
+                        Kamu tetap bisa checkout tanpa daftar. Tapi tanpa akun, Order ID cuma
+                        ditampilkan sekali di halaman ini setelah bayar — gak tersimpan di
+                        "Pesanan Saya". <button type="button" id="checkoutLoginLink">Login / Daftar dulu</button>
+                        kalau mau riwayat pesanan otomatis tersimpan.
+                    </p>
+                </div>
+                <div class="checkout-payment-note">
+                    <strong><i class="ph-duotone ph-credit-card" aria-hidden="true"></i> Pembayaran via iPaymu</strong>
+                    <p>Pilih metode pembayaran di bawah. Setelah itu kamu akan diarahkan ke iPaymu sesuai pilihanmu.</p>
+                </div>
+                <div class="checkout-payment-grid" id="checkoutPaymentGrid" aria-label="Pilih metode pembayaran"></div>
+
+                <!-- Mode test order — hanya dirender/ditampilkan untuk pemilik
+                     toko (akun admin yang emailnya terdaftar di server).
+                     Order test tidak melewati payment gateway, tidak
+                     mengirim notifikasi, dan tidak masuk laporan; jejaknya
+                     tetap tercatat di audit server. -->
+                <label class="checkout-test-mode hidden" id="checkoutTestModeRow">
+                    <input type="checkbox" id="checkoutTestMode">
+                    <span>
+                        <strong>Mode Test (khusus pemilik)</strong> — buat pesanan uji
+                        tanpa pembayaran &amp; tanpa notifikasi. Tidak masuk laporan.
+                    </span>
+                </label>
+
+                <div class="promo-code-row">
+                    <input type="text" id="promoCodeInput" placeholder="Punya kode promo?">
+                    <button type="button" id="applyPromoBtn">Terapkan</button>
+                </div>
+                <p class="promo-code-msg" id="promoCodeMsg"></p>
+                <div class="checkout-summary" id="checkoutSummary"></div>
+                <button type="submit" class="btn-primary">Bayar Sekarang</button>
+            </form>
+        </div>
+        <div id="checkoutSuccess" class="hidden">
+            <div class="success-icon"><i class="ph-duotone ph-check" aria-hidden="true"></i></div>
+            <h3>Pesanan Berhasil!</h3>
+            <p id="checkoutSuccessMsg">Terima kasih, pesanan kamu sedang diproses.</p>
+            
+            <!-- Rating card: konten diisi secara dinamis oleh renderRatingPrompt() di script.js -->
+            <div id="ratingCard" class="hidden" data-csp-style="s3ca6302e114a5d"></div>
+
+            <button class="btn-primary" data-close="checkoutOverlay" data-csp-style="s9a7472a9ec3ae0">Selesai</button>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Waiting Modal -->
+<div class="overlay" id="paymentWaitingOverlay">
+    <div class="modal payment-waiting-modal" role="dialog" aria-modal="true" aria-labelledby="paymentWaitingTitle">
+        <div class="modal-content" data-csp-style="sfee5aea3bcc8bd">
+            <i class="ph-duotone ph-spinner-gap" data-csp-style="sac90abb0f02d30"></i>
+            <h3 id="paymentWaitingTitle" data-csp-style="s3d43560d7f563f">Menunggu Pembayaran...</h3>
+            <p data-csp-style="s66d4e8b5639688">Silakan selesaikan pembayaran di jendela popup iPaymu yang baru saja terbuka.</p>
+            <button class="btn-secondary" id="paymentWaitingCloseBtn" data-csp-style="s37ab52c9d67ae0">Batalkan / Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- Direct Payment Modal -->
+<div class="overlay" id="directPaymentOverlay">
+    <div class="modal direct-payment-modal" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+        <div class="modal-header">
+            <h3 id="dpTitle">Selesaikan Pembayaran</h3>
+            <button class="modal-close" id="dpCloseBtn" aria-label="Tutup"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="modal-content" data-csp-style="s97d2491154960f">
+            <div id="dpQrisContainer" class="hidden">
+                <p data-csp-style="s1ee47789411c22">Scan QRIS di bawah ini dengan aplikasi E-Wallet atau M-Banking kamu.</p>
+                <div id="dpQrCode" data-csp-style="scb20b9a8fe1db3"></div>
+                <div>
+                    <button type="button" class="btn-secondary" id="dpDownloadQrBtn" data-csp-style="s065a8001330b05"><i class="ph-duotone ph-download-simple"></i> Download QR</button>
+                </div>
+            </div>
+            
+            <div id="dpVaContainer" class="hidden">
+                <p data-csp-style="sf56e426a38ecdd">Transfer ke Nomor Virtual Account berikut:</p>
+                <div data-csp-style="sbebf16ee75aa7e" id="dpVaNumber"></div>
+                <button type="button" class="btn-secondary" id="dpCopyVaBtn" data-csp-style="s065a8001330b05"><i class="ph-duotone ph-copy"></i> Salin Nomor</button>
+            </div>
+
+            <div data-csp-style="sc5f072cb91e987">
+                <p data-csp-style="s411eb9fbdc4f66">Total Tagihan:</p>
+                <div data-csp-style="sff067bcea40698" id="dpAmount"></div>
+            </div>
+
+            <div data-csp-style="s9a7472a9ec3ae0">
+                <p data-csp-style="s97dc74091f2887">Batas Waktu Pembayaran:</p>
+                <div data-csp-style="s5d71d9e6278eac" id="dpExpired"></div>
+            </div>
+
+            <div data-csp-style="s4f8dbc76c79461">
+                <i class="ph-duotone ph-spinner-gap" data-csp-style="s3c4daeca8b3322"></i> Menunggu pembayaran masuk otomatis...
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NexBot Floating Chatbot Widget -->
+<div class="nexbot-widget" id="nexbotWidget" data-csp-style="sf8f55c90a0a1b3">
+    <button type="button" class="nexbot-speech-bubble is-hidden" id="nexbotSpeechBubble" aria-label="Buka percakapan dengan NexBot" aria-live="polite">
+        <span id="nexbotSpeechText">Hii, NexBot di sini!</span>
+    </button>
+    <button type="button" class="nexbot-float-btn group" id="nexbotFloatBtn" aria-label="Buka NexBot">
+        <span class="nexbot-pet-sparks" aria-hidden="true"></span>
+        <span class="nexbot-float-btn-icon">
+            <span class="nexbot-mascot-frame-stack" aria-hidden="true">
+                <img data-src="/images/nexbot-mascot-128.webp" width="128" height="128" class="nexbot-mascot-image nexbot-mascot-image--float nexbot-mascot-frame--rest" alt="" aria-hidden="true" draggable="false">
+                <img data-src="/images/nexbot-mascot-wave-128.webp" width="128" height="128" class="nexbot-mascot-image nexbot-mascot-image--float nexbot-mascot-frame--wave" alt="" aria-hidden="true" draggable="false">
+            </span>
+        </span>
+    </button>
+
+    <div class="nexbot-window hidden" id="nexbotWindow">
+        <div class="nexbot-header">
+            <div class="nexbot-header-info">
+                <div class="nexbot-avatar"><img src="/images/nexbot-mascot-128.webp" width="128" height="128" class="nexbot-mascot-image" alt="" aria-hidden="true" draggable="false"></div>
+                <div>
+                    <strong>NexBot <span class="nexbot-badge">Official</span></strong>
+                    <div class="nexbot-status"><span class="nexbot-status-dot"></span> Online 24/7</div>
+                </div>
+            </div>
+            <button type="button" class="nexbot-close-btn" id="nexbotCloseBtn" aria-label="Tutup NexBot"><i class="ph-duotone ph-x"></i></button>
+        </div>
+
+        <div class="nexbot-body" id="nexbotBody">
+            <div class="nexbot-msg nexbot-msg--bot">
+                <div class="nexbot-msg-meta">
+                    <span class="nexbot-msg-avatar" aria-hidden="true"><img src="/images/nexbot-mascot-128.webp" width="128" height="128" class="nexbot-mascot-image" alt="" aria-hidden="true" draggable="false"></span>
+                    <span class="nexbot-msg-name">NexBot</span>
+                    <span class="nexbot-msg-time">Online</span>
+                </div>
+                <div class="nexbot-msg-content" id="nexbotWelcomeContent">
+                    <p>Halo, saya <strong>NexBot</strong>, asisten virtual resmi NexShop.</p>
+                    <p>Saya bisa bantu soal:</p>
+                    <ul class="nexbot-emoji-list">
+                        <li><span class="nexbot-emoji-icon" aria-hidden="true"><i class="ph-duotone ph-game-controller"></i></span><span>Produk Game</span></li>
+                        <li><span class="nexbot-emoji-icon" aria-hidden="true"><i class="ph-duotone ph-diamond"></i></span><span>Topup Diamond</span></li>
+                        <li><span class="nexbot-emoji-icon" aria-hidden="true"><i class="ph-duotone ph-gift"></i></span><span>Voucher &amp; Diskon</span></li>
+                        <li><span class="nexbot-emoji-icon" aria-hidden="true"><i class="ph-duotone ph-credit-card"></i></span><span>Pembayaran</span></li>
+                        <li><span class="nexbot-emoji-icon" aria-hidden="true"><i class="ph-duotone ph-package"></i></span><span>Status Pesanan</span></li>
+                        <li><span class="nexbot-emoji-icon" aria-hidden="true"><i class="ph-duotone ph-question"></i></span><span>Bantuan &amp; Kebijakan</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nexbot-quick-pills">
+                <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Apakah NexShop aman?"><i class="ph-duotone ph-shield-checkered"></i> Apakah NexShop aman?</button>
+                <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Apakah NexShop legal?"><i class="ph-duotone ph-scales"></i> Apakah NexShop legal?</button>
+                <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Pembayaran pakai apa?"><i class="ph-duotone ph-wallet"></i> Pembayaran pakai apa?</button>
+                <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Ada escrow?"><i class="ph-duotone ph-handshake"></i> Ada escrow?</button>
+                <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Cara membeli produk?"><i class="ph-duotone ph-shopping-cart"></i> Cara membeli produk?</button>
+                        <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Cara top up?"><i class="ph-duotone ph-question"></i> Cara top up?</button>
+                        <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Apa itu Marketplace NexShop?"><i class="ph-duotone ph-storefront"></i> Apa itu Marketplace NexShop?</button>
+                        <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Cara daftar reseller?"><i class="ph-duotone ph-handshake"></i> Cara daftar reseller?</button>
+                        <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Kebijakan refund?"><i class="ph-duotone ph-arrow-counter-clockwise"></i> Kebijakan refund?</button>
+                <button type="button" class="nexbot-pill nexbot-quick-btn" data-topic="Hubungi Customer Service"><i class="fa-brands fa-whatsapp"></i> Hubungi Customer Service</button>
+            </div>
+        </div>
+
+        <div class="nexbot-footer">
+            <form id="nexbotForm" class="nexbot-input-row">
+                <input type="text" id="nexbotInput" placeholder="Tanyakan seputar produk, transaksi, akun, atau layanan..." autocomplete="off">
+                <button type="submit" id="nexbotSendBtn" aria-label="Kirim"><i class="ph-duotone ph-paper-plane-tilt"></i></button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- NexShop Wallet Modal -->
+<div class="overlay wallet-modal-overlay" id="walletModalOverlay" aria-hidden="true">
+    <div class="modal wallet-modal nx-wallet-modal-card" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+        <!-- Header -->
+        <div class="modal-header nx-wallet-header">
+            <div class="nx-wallet-header-brand">
+                <div class="nx-wallet-header-icon-box">
+                    <i class="ph-duotone ph-wallet"></i>
+                </div>
+                <div class="nx-wallet-header-text">
+                    <h3 id="walletModalTitle" class="nx-wallet-header-title">NexShop Wallet</h3>
+                    <p class="nx-wallet-header-subtitle">Top up saldo dan belanja tanpa pembayaran berulang.</p>
+                </div>
+            </div>
+            <button class="modal-close nx-wallet-close-btn" data-close="walletModalOverlay" id="closeWalletModalBtn" aria-label="Tutup"><i class="ph-duotone ph-x"></i></button>
+        </div>
+
+        <div class="modal-body nx-wallet-modal-body">
+            <!-- Guest state: wallet remains a wallet surface; it never opens the account control. -->
+            <div id="walletViewGuest" class="nx-wallet-view">
+                <div class="nx-wallet-balance-card">
+                    <div class="nx-balance-eyebrow">
+                        <span>NexShop Wallet</span>
+                        <span class="nx-verified-badge"><i class="ph-duotone ph-wallet"></i> Dompet Resmi</span>
+                    </div>
+                    <div class="nx-balance-val">Rp 0</div>
+                </div>
+                <div class="nx-wallet-security-card">
+                    <div class="nx-security-icon-box">
+                        <i class="ph-duotone ph-lock"></i>
+                    </div>
+                    <div class="nx-security-text">
+                        <strong class="nx-security-title">Login diperlukan untuk membuka wallet</strong>
+                        <span class="nx-security-desc">Wallet dan akun adalah menu terpisah. Masuk untuk melihat saldo, mutasi, dan top up.</span>
+                    </div>
+                </div>
+                <div class="nx-wallet-actions-row">
+                    <button type="button" class="nx-btn-wallet-action primary" id="btnWalletGuestLogin">
+                        <i class="ph-duotone ph-sign-in"></i>
+                        <span>Login ke Akun</span>
+                        <i class="ph-duotone ph-arrow-right nx-btn-arrow"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- View 1: Overview & Mutations -->
+            <div id="walletViewOverview" class="nx-wallet-view">
+                <div class="nx-wallet-balance-card">
+                    <div class="nx-balance-eyebrow">
+                        <span>Saldo Tersedia</span>
+                        <span class="nx-verified-badge"><i class="ph-duotone ph-check-circle"></i> Resmi NexShop</span>
+                    </div>
+                    <div class="nx-balance-val" id="walletUserBalance">Rp 0</div>
+                </div>
+
+                <div class="nx-wallet-security-card">
+                    <div class="nx-security-icon-box">
+                        <i class="ph-duotone ph-shield-checkered"></i>
+                    </div>
+                    <div class="nx-security-text">
+                        <strong class="nx-security-title">Dompet Digital Aman &amp; Terenkripsi</strong>
+                        <span class="nx-security-desc">Transaksi saldo diproses secara otomatis &amp; terverifikasi.</span>
+                    </div>
+                </div>
+
+                <div class="nx-wallet-actions-row">
+                    <button type="button" class="nx-btn-wallet-action primary" id="btnOpenTopupView">
+                        <i class="ph-duotone ph-plus-circle"></i>
+                        <span>+ Top Up Saldo</span>
+                        <i class="ph-duotone ph-arrow-right nx-btn-arrow"></i>
+                    </button>
+                    <button type="button" class="nx-btn-wallet-action secondary" id="btnRefreshWallet" title="Perbarui Saldo" aria-label="Perbarui Saldo">
+                        <i class="ph-duotone ph-arrows-clockwise"></i>
+                    </button>
+                </div>
+
+                <div class="nx-wallet-mutations-section">
+                    <div class="nx-mutations-header">
+                        <h4>Mutasi Terakhir</h4>
+                        <span>Ledger Pembukuan</span>
+                    </div>
+                    <div class="nx-wallet-mutations-list" id="walletMutationsList">
+                        <div class="nx-mutations-empty">
+                            <div class="nx-empty-icon-box">
+                                <i class="ph-duotone ph-clock-counter-clockwise"></i>
+                            </div>
+                            <span class="nx-empty-title">Belum Ada Riwayat Transaksi</span>
+                            <span class="nx-empty-desc">Transaksi dan top up saldo kamu akan tercatat di sini.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 2: Form Top Up Saldo -->
+            <div id="walletViewTopup" class="nx-wallet-view" data-csp-style="sd0466aa33fa806">
+                <div class="nx-view-top-bar">
+                    <button type="button" class="nx-wallet-back-btn" id="btnBackToWalletOverview" aria-label="Kembali ke Ringkasan">
+                        <i class="ph-duotone ph-arrow-left"></i>
+                        <span>Kembali</span>
+                    </button>
+                    <span class="nx-view-tag">Isi Saldo</span>
+                </div>
+
+                <!-- Section: Nominal Presets -->
+                <div class="nx-form-section">
+                    <div class="nx-section-header">
+                        <span class="nx-section-title">Pilih Nominal Top Up</span>
+                    </div>
+                    <div class="nx-presets-grid" id="topupPresetGrid">
+                        <button type="button" class="nx-preset-card" data-amount="10000">
+                            <span class="nx-preset-check"><i class="ph-duotone ph-check"></i></span>
+                            <span class="nx-preset-val">Rp 100.000</span>
+                        </button>
+                        <button type="button" class="nx-preset-card" data-amount="25000">
+                            <span class="nx-preset-check"><i class="ph-duotone ph-check"></i></span>
+                            <span class="nx-preset-val">Rp 25.000</span>
+                        </button>
+                        <button type="button" class="nx-preset-card" data-amount="50000">
+                            <span class="nx-preset-check"><i class="ph-duotone ph-check"></i></span>
+                            <span class="nx-preset-val">Rp 100.000</span>
+                        </button>
+                        <button type="button" class="nx-preset-card selected" data-amount="100000">
+                            <span class="nx-preset-check"><i class="ph-duotone ph-check"></i></span>
+                            <span class="nx-preset-val">Rp 100.000</span>
+                        </button>
+                        <button type="button" class="nx-preset-card" data-amount="250000">
+                            <span class="nx-preset-check"><i class="ph-duotone ph-check"></i></span>
+                            <span class="nx-preset-val">Rp 250.000</span>
+                        </button>
+                        <button type="button" class="nx-preset-card" data-amount="500000">
+                            <span class="nx-preset-check"><i class="ph-duotone ph-check"></i></span>
+                            <span class="nx-preset-val">Rp 500.000</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Section: Custom Amount -->
+                <div class="nx-form-section">
+                    <div class="nx-section-header">
+                        <span class="nx-section-title">Nominal Lainnya</span>
+                    </div>
+                    <div class="nx-custom-amount-wrapper">
+                        <span class="nx-currency-prefix">Rp</span>
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            id="inputCustomTopupAmount"
+                            class="nx-custom-amount-input"
+                            placeholder="0"
+                            value="100.000"
+                        >
+                        <button type="button" class="nx-clear-amount-btn" id="btnClearCustomAmount" title="Hapus" aria-label="Hapus Nominal" data-csp-style="sd0466aa33fa806">
+                            <i class="ph-duotone ph-x-circle"></i>
+                        </button>
+                    </div>
+                    <div class="nx-amount-helper-row">
+                        <span class="nx-amount-helper-text" id="amountHelperText">Min. Rp 100.000 • Maks. Rp 10.000.000</span>
+                        <span class="nx-amount-error-text" id="amountErrorText" data-csp-style="sd0466aa33fa806"></span>
+                    </div>
+                </div>
+
+                <!-- Section: Payment Methods -->
+                <div class="nx-form-section">
+                    <div class="nx-section-header">
+                        <span class="nx-section-title">Metode Pembayaran</span>
+                    </div>
+                    <div class="nx-payment-methods-grid">
+                        <label class="nx-payment-method-card active" id="cardMethodQris">
+                            <input type="radio" name="walletTopupPaymentMethod" value="qris" checked data-csp-style="sd0466aa33fa806">
+                            <div class="nx-pm-icon-box qris">
+                                <i class="ph-duotone ph-qr-code"></i>
+                            </div>
+                            <div class="nx-pm-info">
+                                <strong class="nx-pm-title">QRIS Instan</strong>
+                                <span class="nx-pm-desc">BCA, GoPay, OVO, Dana, LinkAja</span>
+                            </div>
+                            <div class="nx-pm-radio">
+                                <i class="ph-duotone ph-check"></i>
+                            </div>
+                        </label>
+
+                        <label class="nx-payment-method-card" id="cardMethodVa">
+                            <input type="radio" name="walletTopupPaymentMethod" value="va" data-csp-style="sd0466aa33fa806">
+                            <div class="nx-pm-icon-box va">
+                                <i class="ph-duotone ph-bank"></i>
+                            </div>
+                            <div class="nx-pm-info">
+                                <strong class="nx-pm-title">Virtual Account</strong>
+                                <span class="nx-pm-desc">BCA, Mandiri, BRI, BNI & Bank Lain</span>
+                            </div>
+                            <div class="nx-pm-radio">
+                                <i class="ph-duotone ph-check"></i>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit CTA -->
+                <button type="button" class="nx-wallet-primary-cta" id="btnSubmitTopup">
+                    <span id="btnSubmitTopupText">Lanjutkan Pembayaran</span>
+                    <i class="ph-duotone ph-arrow-right nx-cta-arrow"></i>
+                </button>
+            </div>
+
+            <!-- View 3: Direct QRIS Display (Active Scan & Live Polling) -->
+            <div id="walletViewQris" class="nx-wallet-view" data-csp-style="s3365ad0ede053f">
+                <div class="nx-qris-top-banner">
+                    <div class="nx-qris-heading">Scan QRIS untuk Membayar</div>
+                    <div class="nx-qris-amount-val" id="qrisDisplayAmount">Rp 0</div>
+                </div>
+
+                <div class="nx-qris-code-container">
+                    <div class="nx-qris-frame">
+                        <img id="qrisImageElement" src="" alt="QRIS Code" class="nx-qris-img">
+                    </div>
+                </div>
+
+                <div class="nx-qris-status-box">
+                    <div class="nx-qris-pulse-indicator">
+                        <span class="nx-pulse-ring"></span>
+                        <span class="nx-pulse-core"></span>
+                    </div>
+                    <span class="nx-qris-status-text">Menunggu Pembayaran...</span>
+                </div>
+
+                <div class="nx-qris-instructions">
+                    <i class="ph-duotone ph-info"></i>
+                    <span>Buka BCA Mobile, GoPay, OVO, Dana, ShopeePay atau m-banking apa saja lalu scan QR di atas. Pastikan nominal pembayaran sesuai.</span>
+                </div>
+
+                <button type="button" class="nx-btn-cancel-qris" id="btnCancelQris">
+                    <i class="ph-duotone ph-x"></i>
+                    <span>Batalkan Top Up</span>
+                </button>
+            </div>
+
+            <!-- View 4: Top Up Success -->
+            <div id="walletViewSuccess" class="nx-wallet-view" data-csp-style="s3365ad0ede053f">
+                <div class="nx-success-icon-badge">
+                    <i class="ph-duotone ph-check"></i>
+                </div>
+                <h4 class="nx-success-title">Top Up Berhasil!</h4>
+                <p class="nx-success-copy" id="successTopupCopy">Saldo telah berhasil ditambahkan ke NexShop Wallet kamu.</p>
+                
+                <div class="nx-success-balance-box">
+                    <span class="nx-success-balance-label">Total Saldo Sekarang</span>
+                    <strong class="nx-success-balance-val" id="successNewBalance">Rp 0</strong>
+                </div>
+
+                <button type="button" class="nx-wallet-primary-cta" id="btnCloseSuccessWallet">
+                    <span>Selesai</span>
+                </button>
+            </div>
+
+            <!-- View 5: Expired / Error -->
+            <div id="walletViewExpired" class="nx-wallet-view" data-csp-style="s3365ad0ede053f">
+                <div class="nx-expired-icon-badge">
+                    <i class="ph-duotone ph-clock-counter-clockwise"></i>
+                </div>
+                <h4 class="nx-expired-title" id="expiredViewTitle">Pembayaran Kedaluwarsa</h4>
+                <p class="nx-expired-copy" id="expiredViewCopy">Waktu pembayaran QRIS telah habis atau tagihan dibatalkan.</p>
+                
+                <button type="button" class="nx-wallet-primary-cta" id="btnRetryTopup">
+                    <i class="ph-duotone ph-arrow-counter-clockwise"></i>
+                    <span>Buat Pembayaran Baru</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom logout confirmation -->
+<div class="overlay logout-confirm-overlay" id="logoutConfirmOverlay" aria-hidden="true">
+    <div class="logout-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="logoutConfirmTitle" aria-describedby="logoutConfirmDescription">
+        <div class="logout-confirm-icon" aria-hidden="true"><i class="ph-duotone ph-sign-out"></i></div>
+        <div class="logout-confirm-copy">
+            <span class="logout-confirm-eyebrow">Akun NexShop</span>
+            <h2 id="logoutConfirmTitle">Keluar dari NexShop?</h2>
+            <p id="logoutConfirmDescription">Sesi kamu akan diakhiri di perangkat ini. Kamu bisa login kembali kapan saja.</p>
+        </div>
+        <div class="logout-confirm-actions">
+            <button type="button" class="logout-confirm-btn logout-confirm-btn--cancel" id="logoutConfirmCancel">Batal</button>
+            <button type="button" class="logout-confirm-btn logout-confirm-btn--danger" id="logoutConfirmSubmit"><i class="ph-duotone ph-sign-out" aria-hidden="true"></i> Ya, Logout</button>
+        </div>
+    </div>
+</div>
+
+<script defer src="/nexbot.js?v=20261021-seo"></script>
+<script defer src="/auth-security.js?v=20261021-seo"></script>
+<script defer src="/checkout-identity.js?v=20261021-seo"></script>
+<script defer src="/script.js?v=20261021-seo"></script>
+<script src="/nexshop-marketplace-2026.js?v=20261123-mk1" defer></script>
+<script src="/nexshop-bits-2026.js?v=20261123-bits3" defer></script>
+</body>
+</html>
