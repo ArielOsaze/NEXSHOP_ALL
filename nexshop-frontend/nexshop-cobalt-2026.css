@@ -1,0 +1,339 @@
+/* Hallmark · genre: modern-minimal · theme: Cobalt · scope: seluruh NexShop
+ * Aturan inti: satu aksen (cobalt), kanvas hampir putih, garis rambut 1px,
+ * radius kecil (6–8px), tanpa gradien teks, tanpa glow, fokus selalu terlihat.
+ * Dimuat paling akhir; hanya menimpa tampilan.
+ */
+
+html body,
+html body.rs-portal-page {
+    --nx-radius: 8px;
+    --nx-radius-sm: 6px;
+}
+
+:root {
+    --nx-paper: oklch(99% 0.002 250);
+    --nx-paper-2: oklch(97.5% 0.004 250);
+    --nx-ink: oklch(21% 0.02 255);
+    --nx-ink-2: oklch(38% 0.018 255);
+    --nx-muted: oklch(52% 0.015 255);
+    --nx-line: oklch(91.5% 0.005 255);
+    --nx-line-2: oklch(86% 0.008 255);
+    --nx-accent: oklch(52% 0.19 258);
+    --nx-accent-ink: oklch(38% 0.16 258);
+    --nx-accent-soft: oklch(96% 0.02 258);
+    --nx-radius: 8px;
+    --nx-radius-sm: 6px;
+    --nx-shadow: 0 1px 2px oklch(21% 0.02 255 / .05);
+    --nx-font-display: "Space Grotesk", "Sora", system-ui, sans-serif;
+    --nx-font-body: "Inter", system-ui, -apple-system, sans-serif;
+    --nx-font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
+}
+
+/* ── Fokus selalu terlihat (gate 15) ────────────────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+.mkt-hero button:focus-visible,
+.mkt-summary button:focus-visible,
+.mkt-step button:focus-visible,
+#mktSearchBtn:focus-visible,
+.tvd-btn-primary:focus-visible,
+.tvd-btn-deposit:focus-visible {
+    outline: 2px solid var(--nx-accent) !important;
+    outline-offset: 2px !important;
+    border-radius: var(--nx-radius-sm);
+}
+
+/* ── Label yang bisa diklik tidak boleh dua baris (gate 49) ─────────────── */
+button,
+.btn,
+.mkt-btn,
+.tvd-btn-primary,
+.tvd-btn-ghost,
+.tvd-btn-gold,
+.tvd-btn-deposit,
+.tv-auth-tab,
+.tvd-tab,
+.tv-nav-link,
+.nx-nav a,
+nav a,
+header a {
+    white-space: nowrap;
+}
+
+/* Strip tab boleh digulir horizontal, bukan membungkus */
+.tv-auth-tabs,
+.tvd-tabs,
+.tv-cat-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+}
+
+.tv-auth-tabs::-webkit-scrollbar,
+.tvd-tabs::-webkit-scrollbar,
+.tv-cat-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Gradien teks dihapus (gate 2) ──────────────────────────────────────── */
+.mkt-hero-accent,
+[class*="gradient-text"],
+[style*="background-clip"] {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+/* ── Kanvas & tipografi dasar ───────────────────────────────────────────── */
+body {
+    font-family: var(--nx-font-body);
+    color: var(--nx-ink);
+    background-color: var(--nx-paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .ax-headline, .tvd-card h2, .mkt-hero h1 {
+    font-family: var(--nx-font-display);
+    font-style: normal;
+    letter-spacing: -0.03em;
+    color: var(--nx-ink);
+}
+
+p, li, label, small, .mkt-hero p {
+    color: var(--nx-ink-2);
+}
+
+/* Angka uang & statistik: tabular, mono untuk label teknis */
+.tvd-stat strong,
+.tvd-balance-amount,
+.tvd-card-angka,
+.mkt-price,
+[data-money] {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+code, kbd, .nx-mono {
+    font-family: var(--nx-font-mono);
+}
+
+/* ── Kartu: rata, bergaris rambut, tanpa bayangan tebal ─────────────────── */
+html body .market-card,
+html body .mkt-pay-card,
+html body .mkt-bank-selected-card,
+html body.rs-portal-page .tvd-card,
+html body.rs-portal-page .tvd-stat,
+html body .mkt-summary,
+html body .tv-card {
+    border-radius: 8px !important;
+    border: 1px solid var(--nx-line);
+    background: var(--nx-paper);
+    box-shadow: var(--nx-shadow);
+}
+
+.market-card:hover,
+.mkt-pay-card:hover,
+.tvd-card:hover,
+.tvd-stat:hover {
+    border-color: var(--nx-line-2);
+    box-shadow: var(--nx-shadow);
+    transform: none;
+}
+
+/* ── Tombol: satu bahasa bentuk, radius kecil ───────────────────────────── */
+.mkt-hero button,
+.mkt-summary button,
+.mkt-step button,
+#mktSearchBtn,
+.tvd-btn-primary,
+.tvd-btn-deposit,
+button[type="submit"] {
+    border-radius: var(--nx-radius-sm);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow: none;
+}
+
+.mkt-hero button::before,
+.mkt-summary button::before,
+.mkt-step button::before,
+#mktSearchBtn::before {
+    display: none;
+}
+
+/* ── Panel login portal: tanpa aurora, ganti kisi teknis ────────────────── */
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-panel::before {
+    display: none !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-panel {
+    background-color: var(--nx-ink) !important;
+    background-image:
+        linear-gradient(to right, oklch(100% 0 0 / .045) 1px, transparent 1px),
+        linear-gradient(to bottom, oklch(100% 0 0 / .045) 1px, transparent 1px) !important;
+    background-size: 56px 56px !important;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth .ax-headline {
+    color: #fff !important;
+    letter-spacing: -0.035em;
+}
+
+/* ── Sidebar portal: rata, tanpa gradien ────────────────────────────────── */
+.tv-sidebar {
+    background: var(--nx-ink) !important;
+    background-image: none !important;
+    border-right: 1px solid oklch(100% 0 0 / .08);
+}
+
+/* ── Chip & badge: monokrom + aksen tipis ───────────────────────────────── */
+.mkt-chip,
+.tv-chip,
+.mkt-badge {
+    border-radius: 999px;
+    border: 1px solid var(--nx-line);
+    background: var(--nx-paper-2);
+    color: var(--nx-ink-2);
+}
+
+/* ── Tabel: garis rambut, kepala tenang ─────────────────────────────────── */
+.tvd-card-tabel th,
+.mkt-table th {
+    background: var(--nx-paper-2);
+    color: var(--nx-ink-2);
+    border-bottom: 1px solid var(--nx-line);
+}
+
+.tvd-card-tabel td,
+.mkt-table td {
+    border-bottom: 1px solid var(--nx-line);
+}
+
+/* ── Hormati preferensi gerak ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+}
+
+/* ── Merek di footer tidak boleh pecah dua baris (gate 49) ──────────────── */
+.nx-footer__brand-logo,
+.nx-footer__brand-logo span,
+.mkt-brand-text,
+.mkt-nav-brand {
+    white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+    .nx-footer__brand-logo {
+        font-size: 13px;
+    }
+
+    .nx-footer__brand-logo span {
+        font-size: 13px;
+    }
+}
+
+/* Di layar sempit, label kedua pada lockup merek disembunyikan supaya
+   tautan footer tetap satu baris (gate 49). */
+@media (max-width: 480px) {
+    .nx-footer__brand .nx-footer__brand-logo span {
+        display: none;
+    }
+}
+
+/* Tab login portal: satu baris, boleh digulir mendatar (gate 49) */
+html body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+html body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* Dua id dipakai karena lapisan tema gelap memakai :has(#sectionAuth)
+   yang menambah satu id pada spesifisitasnya. */
+html body.rs-portal-page.rs-portal-page #sectionAuth#sectionAuth .tv-auth-tabs.tv-auth-tabs > .tv-auth-tab.tv-auth-tab {
+    flex: 0 0 auto;
+    white-space: nowrap !important;
+    word-break: keep-all;
+    overflow-wrap: normal;
+}
+
+/* ── Tombol utama: teks putih di atas aksen (kontras) ───────────────────── */
+.mkt-hero button,
+.mkt-search button,
+#mktSearchBtn,
+.mkt-summary button:not([disabled]),
+button[type="submit"] {
+    background-color: var(--nx-accent) !important;
+    color: #fff !important;
+    border-color: var(--nx-accent) !important;
+}
+
+.mkt-hero button:hover,
+.mkt-search button:hover,
+#mktSearchBtn:hover,
+button[type="submit"]:hover {
+    background-color: var(--nx-accent-ink) !important;
+}
+
+/* ── Judul hero: tinta, bukan biru (aksen dipakai sekali saja) ──────────── */
+.mkt-hero h1,
+.mkt-hero h1 span:not(.mkt-hero-accent) {
+    color: var(--nx-ink) !important;
+}
+
+.mkt-hero-accent {
+    color: var(--nx-accent-ink) !important;
+}
+
+/* ── Ikon: kontras cukup, ukuran konsisten ──────────────────────────────── */
+.market-card i.ph-duotone,
+.mkt-chip i.ph-duotone,
+.mkt-trust i.ph-duotone,
+.mkt-hero i.ph-duotone {
+    color: var(--nx-ink-2) !important;
+    font-size: 20px;
+    opacity: 1;
+}
+
+/* ── Chip terpilih jelas ────────────────────────────────────────────────── */
+.mkt-chip.is-active,
+.mkt-chip[aria-pressed="true"],
+.mkt-chip[aria-selected="true"] {
+    background: var(--nx-accent-soft) !important;
+    border-color: var(--nx-accent) !important;
+    color: var(--nx-accent-ink) !important;
+}
+
+/* ── Banner cookie: beri ruang agar isi tidak tertutup ──────────────────── */
+body:has(.nexshop-cookie-banner:not([hidden])) {
+    padding-bottom: 120px;
+}
+
+@media (max-width: 899px) {
+    body:has(.nexshop-cookie-banner:not([hidden])) {
+        padding-bottom: 260px;
+    }
+}
+
+/* Kartu dashboard berada di dalam #view-deposit dan dikunci 14px oleh
+   lapisan deposit; samakan ke radius Cobalt. */
+html body.rs-portal-page.rs-portal-page #view-deposit .tvd-card,
+html body.rs-portal-page.rs-portal-page #view-deposit .tvd-stat {
+    border-radius: 8px !important;
+}
