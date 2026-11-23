@@ -43,7 +43,13 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        QrisNotificationService.onLog = { msg -> runOnUiThread { tambahLog(msg) } }
+        QrisNotificationService.onLog = { msg ->
+            runOnUiThread {
+                tambahLog(msg)
+                // Status ikut diperbarui saat service connect/disconnect.
+                perbaruiStatus()
+            }
+        }
         muatKonfigurasiBerkas()
 
         val root = LinearLayout(this).apply {
