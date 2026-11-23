@@ -271,3 +271,98 @@ button[type="submit"]:hover {
     font-weight: 700;
     color: var(--nx-ink) !important;
 }
+
+/* ── Palet segar: kertas hangat, tinta dalam, cyan logo ─────────────────── */
+html body {
+    --nx-paper: #FBFAF7;
+    --nx-paper-2: #F4F1EA;
+    --nx-ink: #0A1418;
+    --nx-ink-2: #2E4045;
+    --nx-line: #E6E1D8;
+    --nx-line-2: #D6CFC2;
+    --nx-accent: #0891B2;
+    --nx-accent-kuat: #00C2E8;
+    --nx-accent-lembut: #E4F7FB;
+    background-color: var(--nx-paper);
+}
+
+/* ── BlurText ───────────────────────────────────────────────────────────── */
+.nx-blur .nx-blur-kata {
+    display: inline-block;
+    filter: blur(6px);
+    opacity: 0;
+    transform: translateY(6px);
+    animation: nx-tajam .55s cubic-bezier(.22, .61, .36, 1) forwards;
+    animation-delay: calc(var(--nx-i, 0) * 55ms);
+}
+
+@keyframes nx-tajam {
+    to { filter: blur(0); opacity: 1; transform: translateY(0); }
+}
+
+/* ── ClickSpark ─────────────────────────────────────────────────────────── */
+.nx-spark {
+    position: fixed;
+    z-index: 9999;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.nx-spark i {
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    background: var(--nx-accent-kuat);
+    border-radius: 2px;
+    transform: rotate(var(--nx-a)) translateY(0);
+    animation: nx-percik .5s ease-out forwards;
+}
+
+@keyframes nx-percik {
+    from { opacity: 1; transform: rotate(var(--nx-a)) translateY(0) scaleY(1); }
+    to   { opacity: 0; transform: rotate(var(--nx-a)) translateY(-18px) scaleY(.4); }
+}
+
+/* ── StarBorder: tepi berputar pada CTA utama ───────────────────────────── */
+.mkt-hero button,
+#mktSearchBtn {
+    position: relative;
+    isolation: isolate;
+}
+
+.mkt-hero button::after,
+#mktSearchBtn::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 8px;
+    background: conic-gradient(from 0deg, transparent 0 70%, rgba(255, 255, 255, .9) 78%, transparent 86%);
+    animation: nx-putar 3.2s linear infinite;
+    opacity: .9;
+}
+
+@keyframes nx-putar {
+    to { transform: rotate(1turn); }
+}
+
+/* ── FadeContent ────────────────────────────────────────────────────────── */
+.nx-fade {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .45s ease, transform .45s cubic-bezier(.22, .61, .36, 1);
+}
+
+.nx-fade-muncul {
+    opacity: 1;
+    transform: none;
+}
+
+/* ── Hormati preferensi gerak ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .nx-blur .nx-blur-kata { filter: none; opacity: 1; transform: none; animation: none; }
+    .nx-spark { display: none; }
+    .mkt-hero button::after, #mktSearchBtn::after { display: none; }
+    .nx-fade { opacity: 1; transform: none; transition: none; }
+}
