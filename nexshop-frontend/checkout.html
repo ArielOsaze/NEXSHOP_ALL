@@ -69,12 +69,33 @@ input:focus,select:focus{outline:2px solid var(--cyan2);outline-offset:1px;borde
   h1{font-size:24px}
   .wrap{padding:24px 16px 48px}
 }
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;font-size:13px;color:var(--muted)}
+.foot-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.foot-brand img{width:18px;height:18px;object-fit:contain}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot nav a{text-decoration:none;color:var(--muted)}
+.foot nav a:hover{color:var(--ink)}
+.foot-xinet{margin-left:auto}
+.foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
+@media(max-width:640px){.foot-xinet{margin-left:0;width:100%}}
+.hnav{display:flex;gap:16px;margin-left:8px}
+.hnav a{font-size:13.5px;color:var(--muted);text-decoration:none}
+.hnav a:hover{color:var(--ink)}
+.hnav a[aria-current="page"]{color:var(--ink);font-weight:600}
+@media(max-width:820px){.hnav{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="/"><img src="/images/nexshop-logo.webp" alt="NexShop">NexShop</a>
+    <nav class="hnav" aria-label="Navigasi utama">
+      <a href="/">Beranda</a>
+      <a href="/topup">Top Up</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/berita">Berita</a>
+    </nav>
     <a class="kembali" href="/topup"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i>Kembali ke katalog</a>
   </div>
 </header>
@@ -134,5 +155,18 @@ input:focus,select:focus{outline:2px solid var(--cyan2);outline-offset:1px;borde
 </main>
 
 <script src="/checkout-app.js?v=20261123-ck1" defer></script>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="foot-brand"><img src="/images/nexshop-logo.webp" alt="">NexShop</span>
+    <nav aria-label="Tautan footer">
+      <a href="/">Beranda</a>
+      <a href="/topup">Top Up</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/berita">Berita</a>
+    </nav>
+    <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
+  </div>
+</footer>
+
 </body>
 </html>

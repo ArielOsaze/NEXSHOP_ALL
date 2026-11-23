@@ -120,6 +120,25 @@ html,body{overflow-x:clip}
 img{max-width:100%}
 
 button,input,select{font:inherit;color:inherit}
+.populer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.populer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.pcard:hover{border-color:var(--cyan)}
+.pcard img{width:36px;height:36px;border-radius:8px;object-fit:cover;background:var(--soft);flex:none}
+.pcard b{display:block;font-size:13.5px;line-height:1.25}
+.pcard small{color:var(--muted);font-size:12px}
+#sentinel{height:1px}
+.muat{display:flex;justify-content:center;margin:20px 0 8px}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;font-size:13px;color:var(--muted)}
+.foot-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.foot-brand img{width:18px;height:18px;object-fit:contain}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot nav a{text-decoration:none;color:var(--muted)}
+.foot nav a:hover{color:var(--ink)}
+.foot-xinet{margin-left:auto}
+.foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
+@media(max-width:640px){.foot-xinet{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -155,6 +174,12 @@ button,input,select{font:inherit;color:inherit}
     
   </section>
 
+  <div class="section-head" id="kepalaPopuler" hidden>
+    <h2>Top up populer</h2>
+    <span>Paling sering dicari</span>
+  </div>
+  <div class="populer" id="populer" hidden></div>
+
   <div class="section-head">
     <h2 id="judulGrid">Semua game</h2>
     <span id="jumlahGrid">memuat…</span>
@@ -163,6 +188,8 @@ button,input,select{font:inherit;color:inherit}
     <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
     <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
   </div>
+  <div class="muat" id="muat" hidden><button class="btn ghost" id="btnMuat" type="button" style="width:auto">Muat lebih banyak</button></div>
+  <div id="sentinel" aria-hidden="true"></div>
 
   <section class="panel" id="panel" aria-live="polite">
     <div class="panel-head">
@@ -199,7 +226,18 @@ button,input,select{font:inherit;color:inherit}
   </section>
 </main>
 
-<footer><div class="wrap">NexShop — top up otomatis. Harga dan ketersediaan mengikuti katalog.</div></footer>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="foot-brand"><img src="/images/nexshop-logo.webp" alt="">NexShop</span>
+    <nav aria-label="Tautan footer">
+      <a href="/">Beranda</a>
+      <a href="/topup">Top Up</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/berita">Berita</a>
+    </nav>
+    <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
+  </div>
+</footer>
 
 <script src="/topup-app.js?v=20261123-js1" defer></script>
 </body>

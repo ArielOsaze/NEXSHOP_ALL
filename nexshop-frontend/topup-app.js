@@ -17,30 +17,90 @@
     }).join("");
   }
 
+  var TAMPIL = 0, BATCH = 20, HASIL = [], POPULER_ID = {};
+
+  function kartu(g){
+    var nama = g.nama || g.name || "Layanan";
+    var ikon = g.logo || g.gambar || g.image || g.icon || "";
+    var ket = g.kategori || g.category || g.jenis || "";
+    var harga = g.harga_mulai || g.min_price || g.price || null;
+    return '<button class="card" type="button" data-id="'+esc(g.id)+'">'
+      + (ikon ? '<img src="'+esc(ikon)+'" alt="" loading="lazy">' : '<img alt="" src="/images/nexshop-logo.webp">')
+      + '<b>'+esc(nama)+'</b>'
+      + '<small>'+esc(ket)+'</small>'
+      + '<span class="price">'+(harga ? 'Mulai <strong>'+rupiah(harga)+'</strong>' : 'Lihat nominal')+'</span>'
+      + '</button>';
+  }
+
+  function sisa(){ return TAMPIL < HASIL.length; }
+
+  function perbaruiMuat(){
+    var m = el("muat");
+    if (m) m.hidden = !sisa();
+  }
+
+  var terakhirTambah = 0;
+  function tambahBatch(){
+    var sekarang = Date.now();
+    if (sekarang - terakhirTambah < 300) return;
+    terakhirTambah = sekarang;
+    if (!sisa()) return;
+    var potong = HASIL.slice(TAMPIL, TAMPIL + BATCH);
+    el("grid").insertAdjacentHTML("beforeend", potong.map(kartu).join(""));
+    TAMPIL += potong.length;
+    perbaruiMuat();
+  }
+
   function renderGrid(){
     var q = el("q").value.trim().toLowerCase();
-    var data = semua.filter(function(g){
+    HASIL = semua.filter(function(g){
       var okKat = !kategori || (g.jenis||g.type||"game") === kategori;
       var nama = (g.nama || g.name || "").toLowerCase();
-      return okKat && (!q || nama.indexOf(q) !== -1);
+      return okKat && (q ? true : !POPULER_ID[g.id]) && (!q || nama.indexOf(q) !== -1);
     });
-    el("jumlahGrid").textContent = data.length + " layanan";
-    if (!data.length){
+    el("jumlahGrid").textContent = HASIL.length + " layanan";
+    TAMPIL = 0;
+    if (!HASIL.length){
       el("grid").innerHTML = '<p style="color:#5B6B7C">Tidak ada layanan yang cocok. Coba kata lain.</p>';
+      perbaruiMuat();
       return;
     }
-    el("grid").innerHTML = data.map(function(g){
-      var nama = g.nama || g.name || "Layanan";
-      var ikon = g.logo || g.gambar || g.image || g.icon || "";
-      var ket = g.kategori || g.category || g.jenis || "";
-      var harga = g.harga_mulai || g.min_price || g.price || null;
-      return '<button class="card" type="button" data-id="'+esc(g.id)+'">'
-        + (ikon ? '<img src="'+esc(ikon)+'" alt="" loading="lazy">' : '<img alt="" src="/images/nexshop-logo.webp">')
-        + '<b>'+esc(nama)+'</b>'
-        + '<small>'+esc(ket)+'</small>'
-        + '<span class="price">'+(harga ? 'Mulai <strong>'+rupiah(harga)+'</strong>' : 'Lihat nominal')+'</span>'
+    el("grid").innerHTML = "";
+    terakhirTambah = 0;
+    tambahBatch();
+  }
+
+  var POPULER_NAMA = [
+    "mobile legends", "pubg", "valorant", "free fire", "call of duty",
+    "genshin", "arena of valor", "magic chess", "delta force", "honor of kings"
+  ];
+
+  function renderPopuler(){
+    var box = el("populer"), kepala = el("kepalaPopuler");
+    if (!box) return;
+    var dipakai = {};
+    var populer = [];
+    POPULER_NAMA.forEach(function(kata){
+      var g = semua.filter(function(x){
+        var nama = (x.nama || x.name || "").toLowerCase();
+        return nama.indexOf(kata) !== -1 && !dipakai[x.id];
+      })[0];
+      if (g) { populer.push(g); dipakai[g.id] = true; }
+    });
+    POPULER_ID = dipakai;
+
+    if (!populer.length){ box.hidden = true; if (kepala) kepala.hidden = true; return; }
+    box.innerHTML = populer.map(function(g){
+      var nama = g.nama || g.name || "Game";
+      var ikon = g.logo || g.gambar || g.image || "";
+      var harga = g.harga_mulai || g.min_price || null;
+      return '<button class="pcard" type="button" data-id="'+esc(g.id)+'">'
+        + (ikon ? '<img src="'+esc(ikon)+'" alt="" loading="lazy">' : '<img src="/images/nexshop-logo.webp" alt="">')
+        + '<span><b>'+esc(nama)+'</b><small>'+(harga ? 'Mulai '+rupiah(harga) : 'Lihat nominal')+'</small></span>'
         + '</button>';
     }).join("");
+    box.hidden = false;
+    if (kepala) kepala.hidden = false;
   }
 
   function muat(){
@@ -59,7 +119,7 @@
         semua = items.filter(function(x){ return (x.product_count === undefined) || Number(x.product_count) > 0; }).map(function(x){
           return Object.assign({}, x, { nama: x.nama || x.name, jenis: "game" });
         });
-        renderChips(); renderGrid();
+        renderChips(); renderPopuler(); renderGrid();
       })
       .catch(function(){
         el("grid").innerHTML = '<p style="color:#B42318">Katalog gagal dimuat. Coba muat ulang halaman.</p>';
@@ -113,16 +173,27 @@
 
   el("q").addEventListener("input", renderGrid);
   el("btnCari").addEventListener("click", renderGrid);
+  var btnMuat = el("btnMuat");
+  if (btnMuat) btnMuat.addEventListener("click", tambahBatch);
+  var sentinel = el("sentinel");
+  if (sentinel && "IntersectionObserver" in window) {
+    new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) tambahBatch();
+    }, { rootMargin: "320px" }).observe(sentinel);
+  }
   var chips = el("chips");
   if (chips) chips.addEventListener("click", function(e){
     var b = e.target.closest(".chip"); if (!b) return;
-    kategori = b.getAttribute("data-kat"); renderChips(); renderGrid();
+    kategori = b.getAttribute("data-kat"); renderChips(); renderPopuler(); renderGrid();
   });
-  el("grid").addEventListener("click", function(e){
-    var b = e.target.closest(".card"); if (!b) return;
+  function klikKartu(e){
+    var b = e.target.closest(".card, .pcard"); if (!b) return;
     var g = semua.filter(function(x){ return String(x.id) === b.getAttribute("data-id"); })[0];
     if (g) buka(g);
-  });
+  }
+  el("grid").addEventListener("click", klikKartu);
+  var pop = el("populer");
+  if (pop) pop.addEventListener("click", klikKartu);
   el("denoms").addEventListener("click", function(e){
     var b = e.target.closest(".denom"); if (!b || !produk) return;
     pilih(Number(b.getAttribute("data-i")));

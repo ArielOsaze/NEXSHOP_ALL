@@ -236,7 +236,11 @@ async function bangunIndeks() {
             }
             const g = gameMap.get(kunci);
             if (!g.logo && p.operator_logo) g.logo = p.operator_logo;
-            g.products.push(produkBersih);
+            // Duplikat nyata dari supplier: nominal & harga sama, kode berbeda.
+            // Menampilkan dua kartu identik membingungkan, jadi simpan satu.
+            const cap = (produkBersih.nama || "") + "|" + (produkBersih.harga_jual || 0);
+            g._kunci = g._kunci || new Set();
+            if (!g._kunci.has(cap)) { g._kunci.add(cap); g.products.push(produkBersih); }
         } else {
             const nama = p.source_operator_name || p.kategori || "Unknown";
             const kunci = String(p.source_operator_id || nama).toLowerCase();
@@ -252,7 +256,9 @@ async function bangunIndeks() {
             }
             const o = operatorMap.get(kunci);
             if (!o.logo && p.operator_logo) o.logo = p.operator_logo;
-            o.products.push(produkBersih);
+            const cap = (produkBersih.nama || "") + "|" + (produkBersih.harga_jual || 0);
+            o._kunci = o._kunci || new Set();
+            if (!o._kunci.has(cap)) { o._kunci.add(cap); o.products.push(produkBersih); }
         }
     }
 

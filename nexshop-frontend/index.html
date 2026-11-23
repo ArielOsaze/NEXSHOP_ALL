@@ -100,6 +100,16 @@ html,body{overflow-x:clip}
 img{max-width:100%}
 
 button,input,select{font:inherit;color:inherit}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;font-size:13px;color:var(--muted)}
+.foot-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.foot-brand img{width:18px;height:18px;object-fit:contain}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot nav a{text-decoration:none;color:var(--muted)}
+.foot nav a:hover{color:var(--ink)}
+.foot-xinet{margin-left:auto}
+.foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
+@media(max-width:640px){.foot-xinet{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -174,14 +184,16 @@ button,input,select{font:inherit;color:inherit}
   </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap foot-in">
-    <span>NexShop</span>
-    <a href="/topup">Top Up</a>
-    <a href="/marketplace">Marketplace</a>
-    <a href="/berita">Berita</a>
-    <a href="/docs-reseller">Panduan mitra</a>
-    <span style="margin-left:auto">Harga mengikuti katalog.</span>
+    <span class="foot-brand"><img src="/images/nexshop-logo.webp" alt="">NexShop</span>
+    <nav aria-label="Tautan footer">
+      <a href="/">Beranda</a>
+      <a href="/topup">Top Up</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/berita">Berita</a>
+    </nav>
+    <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
   </div>
 </footer>
 
