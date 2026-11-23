@@ -62,7 +62,7 @@
 
     function stripEmojiAndMarkdown(text) {
         let cleaned = text;
-        cleaned = cleaned.replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D✓•\-\*✅📌🎮🔥⭐⚠️💡📦🛡️💳🚀\s]+/gu, '');
+        cleaned = cleaned.replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D•\-\*\s]+/gu, '');
         cleaned = cleaned.replace(/:$/, '');
         cleaned = cleaned.replace(/^#+\s+/g, '');
         cleaned = cleaned.replace(/\*\*/g, '');
@@ -97,7 +97,7 @@
         
         if (line.trim().endsWith(':')) return true;
         
-        const startsWithEmoji = /^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D✅📌🎮🔥⭐⚠️💡📦🛡️💳🚀]/u.test(line.trim());
+        const startsWithEmoji = /^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D]/u.test(line.trim());
         if (startsWithEmoji && line.length < 30) return true;
 
         return false;
@@ -150,7 +150,7 @@
                     currentParagraphBuffer.push(cleanedLine);
                 } else if (currentSection) {
                     // Check if it's a list item (starts with a bullet or emoji)
-                    const isListItem = /^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D✓•\-\*✅📌🎮🔥⭐⚠️💡📦🛡️💳🚀]/u.test(originalLine.trim()) || originalLine.startsWith("-") || originalLine.startsWith("*") || originalLine.startsWith("•");
+                    const isListItem = /^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D•\-\*]/u.test(originalLine.trim()) || originalLine.startsWith("-") || originalLine.startsWith("*") || originalLine.startsWith("•");
                     
                     if (isListItem) {
                         flushParagraph(currentSection.items);

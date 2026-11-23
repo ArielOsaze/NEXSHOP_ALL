@@ -1,0 +1,188 @@
+/* Hallmark · genre: modern-minimal · tema: NexShop Ink/Cyan (turunan Cobalt)
+ * Palet diambil dari logo: cyan #00C2E8, cyan dalam #0891B2, tinta #08131F.
+ * Aturan: satu aksen, garis rambut, radius kecil, tanpa gradien teks,
+ * tanpa glow, tanpa emoji. Efek gerak mengikuti pola React Bits.
+ */
+
+html body {
+    --nx-accent: #0891B2;
+    --nx-accent-kuat: #00C2E8;
+    --nx-accent-lembut: #E6F9FD;
+    --nx-ink: #08131F;
+    --nx-ink-2: #33475B;
+    --nx-muted: #64748B;
+    --nx-line: #E4E9EF;
+    --nx-line-2: #D3DBE4;
+    --nx-paper: #FCFDFE;
+    --nx-paper-2: #F5F8FB;
+    --nx-radius: 8px;
+    --nx-radius-sm: 6px;
+    --nx-shadow: 0 1px 2px rgba(8, 19, 31, .05);
+    --nx-font-display: "Space Grotesk", "Sora", system-ui, sans-serif;
+    --nx-font-body: "Inter", system-ui, -apple-system, sans-serif;
+    --nx-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* ── SplitText ──────────────────────────────────────────────────────────── */
+.nx-pecah .nx-kata {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.42em);
+    animation: nx-naik .5s cubic-bezier(.22, .61, .36, 1) forwards;
+    animation-delay: calc(var(--nx-i, 0) * 45ms);
+}
+
+@keyframes nx-naik {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TiltedCard ─────────────────────────────────────────────────────────── */
+[data-nx-tilt],
+.market-card,
+.mkt-produk-item {
+    transform: perspective(900px) rotateX(var(--nx-rx, 0deg)) rotateY(var(--nx-ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    will-change: transform;
+}
+
+/* ── Hero: pita tinta dengan satu garis cyan ────────────────────────────── */
+.mkt-hero {
+    background: var(--nx-ink) !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.mkt-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--nx-accent-kuat);
+}
+
+.mkt-hero h1,
+.mkt-hero h1 span,
+.mkt-hero-accent {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: none !important;
+}
+
+.mkt-hero p,
+.mkt-hero .mkt-hero-sub {
+    color: #A9BED0 !important;
+}
+
+.mkt-hero .mkt-eyebrow,
+.mkt-hero .mkt-hero-label {
+    color: var(--nx-accent-kuat) !important;
+    font-family: var(--nx-font-mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+/* Kotak cari di dalam hero tetap terang */
+.mkt-hero .mkt-search,
+.mkt-hero input {
+    background: #fff !important;
+    color: var(--nx-ink) !important;
+    border-color: transparent !important;
+}
+
+/* ── Kartu produk: rata, garis rambut, aksen di tepi ────────────────────── */
+.market-card,
+.mkt-produk-item {
+    border-radius: 8px !important;
+    border: 1px solid var(--nx-line) !important;
+    background: var(--nx-paper) !important;
+    box-shadow: var(--nx-shadow) !important;
+}
+
+.market-card:hover,
+.mkt-produk-item:hover {
+    border-color: var(--nx-accent) !important;
+    box-shadow: 0 6px 18px rgba(8, 19, 31, .08) !important;
+}
+
+/* Ikon kategori: kotak cyan lembut, ikon tinta */
+.market-card-icon,
+.mkt-produk-ikon {
+    background: var(--nx-accent-lembut) !important;
+    color: var(--nx-accent) !important;
+    border-radius: 6px !important;
+}
+
+.market-card i.ph-duotone,
+.mkt-produk-item i.ph-duotone {
+    color: var(--nx-accent) !important;
+}
+
+/* ── Harga: angka tegas, mono untuk satuan ──────────────────────────────── */
+.mkt-price,
+.mkt-produk-harga {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em;
+    color: var(--nx-ink) !important;
+    font-weight: 700;
+}
+
+/* ── Tombol utama: cyan penuh, teks tinta (kontras aman) ────────────────── */
+.mkt-hero button,
+.mkt-search button,
+#mktSearchBtn,
+button[type="submit"] {
+    background: var(--nx-accent-kuat) !important;
+    color: #06202B !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    font-weight: 700;
+}
+
+.mkt-hero button:hover,
+.mkt-search button:hover,
+#mktSearchBtn:hover,
+button[type="submit"]:hover {
+    background: #22D3EE !important;
+}
+
+/* ── Chip: netral, terpilih cyan lembut ─────────────────────────────────── */
+.mkt-chip,
+.mkt-filter-chip {
+    border-radius: 999px !important;
+    border: 1px solid var(--nx-line-2) !important;
+    background: #fff !important;
+    color: var(--nx-ink-2) !important;
+    font-size: 13px;
+}
+
+.mkt-chip.is-active,
+.mkt-chip[aria-pressed="true"],
+.mkt-filter-chip.is-active {
+    background: var(--nx-accent-lembut) !important;
+    border-color: var(--nx-accent) !important;
+    color: #05505F !important;
+}
+
+/* ── Hormati preferensi gerak ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .nx-pecah .nx-kata {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    [data-nx-tilt],
+    .market-card,
+    .mkt-produk-item {
+        transform: none !important;
+        transition: none;
+    }
+}

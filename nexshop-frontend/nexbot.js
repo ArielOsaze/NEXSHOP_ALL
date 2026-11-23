@@ -244,8 +244,8 @@ function attachNexBotInlineActions(scopeEl) {
     });
 }
 
-// Baris yang dimulai emoji, mis. "💳 Pembayaran"
-const NEXBOT_EMOJI_LINE = /^([‼-㊙\u{1F000}-\u{1FAFF}☀-➿][️⃣]?)\s+(.{2,})$/u;
+// Baris yang dimulai emoji, mis. " Pembayaran"
+const NEXBOT_EMOJI_LINE = /^([‼-㊙\u{1F000}-\u{1FAFF}-][⃣]?)\s+(.{2,})$/u;
 // Baris "Label: nilai" (mis. "Status: Sukses"). Panjang & karakter label
 // dibatasin biar kalimat biasa yang kebetulan ada titik duanya gak ikut.
 const NEXBOT_KV_LINE = /^\*{0,2}([A-Za-z0-9][A-Za-z0-9 ()\/&.'’-]{1,26})\*{0,2}\s*:\s*(?!\/\/)(\S.*)$/;
@@ -397,7 +397,7 @@ function parseMarkdownToHtml(text) {
                 break;
             case "emoji":
                 // Satu baris emoji + teks tebal = judul jawaban
-                // (mis. "💎 **Detail Topup TP...**"), bukan daftar 1 item.
+                // (mis. " **Detail Topup TP...**"), bukan daftar 1 item.
                 if (block.items.length === 1 && /^\*\*.+\*\*$/.test(block.items[0].text.trim())) {
                     html += `<div class="nexbot-heading nexbot-heading--1"><span class="nexbot-emoji-icon" aria-hidden="true">${nexbotEscape(
                         block.items[0].icon
@@ -619,7 +619,7 @@ function initNexBotMascotInteractions(floatBtn, windowEl, input) {
                 petTravel = 0;
                 lastPetReaction = Date.now();
                 floatBtn.classList.add("is-petted");
-                showNexBotPetBubble("Hehe, geli! Senang ketemu kamu ✨", 3600, "happy");
+                showNexBotPetBubble("Hehe, geli! Senang ketemu kamu ", 3600, "happy");
                 emitNexBotPetSparks(floatBtn, 7);
                 setTimeout(() => floatBtn.classList.remove("is-petted"), 760);
             }

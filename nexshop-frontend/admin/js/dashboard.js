@@ -863,7 +863,7 @@ function renderProducts() {
             ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" data-csp-style="s477ba6589a8fd3">`
             : "-"}
             </td>
-            <td><strong>${escapeHtml(product.name)}</strong>${product.is_flash_sale ? ' <span class="badge bg-danger">🔥 Flash Sale</span>' : ""}</td>
+            <td><strong>${escapeHtml(product.name)}</strong>${product.is_flash_sale ? ' <span class="badge bg-danger"> Flash Sale</span>' : ""}</td>
             <td>Rp ${Number(product.price).toLocaleString("id-ID")}</td>
             <td><span class="badge bg-primary">${escapeHtml(product.badge || "-")}</span></td>
             <td>${escapeHtml(product.category || "-")}</td>
@@ -3604,7 +3604,7 @@ function renderPcProductList(selectedIds) {
         ${topupProducts.map(p => `
             <div class="form-check">
                 <input class="form-check-input pc-product-checkbox" type="checkbox" value="${escapeHtml(p.kode_produk)}" id="pcProductTp${escapeHtml(p.kode_produk)}" ${selected.has(String(p.kode_produk)) ? "checked" : ""}>
-                <label class="form-check-label" for="pcProductTp${escapeHtml(p.kode_produk)}">💎 ${escapeHtml(p.nama)} <span class="text-muted">(${escapeHtml(p.kode_produk)})</span></label>
+                <label class="form-check-label" for="pcProductTp${escapeHtml(p.kode_produk)}"> ${escapeHtml(p.nama)} <span class="text-muted">(${escapeHtml(p.kode_produk)})</span></label>
             </div>
         `).join("")}
     ` : "";
@@ -4675,7 +4675,7 @@ let isKbLoading = false;
 function getKbModalInstance() {
     const el = document.getElementById("kbModal");
     if (!el) {
-        console.error("❌ Element #kbModal tidak ditemukan di DOM!");
+        console.error(" Element #kbModal tidak ditemukan di DOM!");
         return null;
     }
     return bootstrap.Modal.getOrCreateInstance(el);
@@ -4689,7 +4689,7 @@ async function loadKnowledgeBase() {
     tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted"><span class="spinner-border spinner-border-sm me-2 text-primary" role="status"></span>Memuat Knowledge Base...</td></tr>`;
 
     try {
-        console.log("🔍 Fetching Knowledge Base from /api/ai/knowledge...");
+        console.log(" Fetching Knowledge Base from /api/ai/knowledge...");
         const res = await apiFetch("/ai/knowledge");
         const json = await res.json().catch(() => ({}));
 
@@ -4698,12 +4698,12 @@ async function loadKnowledgeBase() {
         }
 
         knowledgeBaseList = json.data || [];
-        console.log(`✅ Loaded ${knowledgeBaseList.length} Knowledge Base items.`);
+        console.log(` Loaded ${knowledgeBaseList.length} Knowledge Base items.`);
         populateKbCategories();
         filterKnowledgeTable();
     } catch (err) {
         if (err.message === "unauthorized") return;
-        console.error("❌ Error loading Knowledge Base:", err);
+        console.error(" Error loading Knowledge Base:", err);
         tbody.innerHTML = `
             <tr>
                 <td colspan="6" class="text-center text-danger py-4">
@@ -4784,7 +4784,7 @@ function renderKnowledgeTable(itemsToRender = knowledgeBaseList) {
 }
 
 function openAddKnowledgeModal() {
-    console.log("➕ Opening Add Knowledge Modal...");
+    console.log(" Opening Add Knowledge Modal...");
     const modal = getKbModalInstance();
     if (!modal) {
         showToast("Modal #kbModal tidak ditemukan pada halaman!", true);
@@ -4807,7 +4807,7 @@ function openAddKnowledgeModal() {
 }
 
 function openEditKnowledgeModal(id) {
-    console.log(`✏️ Opening Edit Knowledge Modal for ID: ${id}...`);
+    console.log(` Opening Edit Knowledge Modal for ID: ${id}...`);
     const modal = getKbModalInstance();
     if (!modal) {
         showToast("Modal #kbModal tidak ditemukan pada halaman!", true);
@@ -4858,7 +4858,7 @@ async function saveKnowledge() {
         const url = id ? `/ai/knowledge/${id}` : "/ai/knowledge";
         const method = id ? "PUT" : "POST";
 
-        console.log(`💾 Saving Knowledge (${method} ${url})...`, payload);
+        console.log(` Saving Knowledge (${method} ${url})...`, payload);
         const res = await apiFetch(url, {
             method,
             headers: { "Content-Type": "application/json" },
@@ -4874,7 +4874,7 @@ async function saveKnowledge() {
 
         loadKnowledgeBase();
     } catch (err) {
-        console.error("❌ Error saving Knowledge:", err);
+        console.error(" Error saving Knowledge:", err);
         if (errorEl) errorEl.textContent = err.message;
     } finally {
         if (saveBtn) { saveBtn.disabled = false; saveBtn.innerHTML = '<i class="bi bi-floppy me-1"></i> Simpan Knowledge'; }
@@ -4884,7 +4884,7 @@ async function saveKnowledge() {
 async function deleteKnowledge(id) {
     if (!confirm("Apakah Anda yakin ingin menghapus entry knowledge ini?")) return;
     try {
-        console.log(`🗑️ Deleting Knowledge ID ${id}...`);
+        console.log(` Deleting Knowledge ID ${id}...`);
         const res = await apiFetch(`/ai/knowledge/${id}`, { method: "DELETE" });
         const json = await res.json().catch(() => ({}));
 
@@ -4893,7 +4893,7 @@ async function deleteKnowledge(id) {
         showToast(json.message || "Knowledge berhasil dihapus");
         loadKnowledgeBase();
     } catch (err) {
-        console.error("❌ Error deleting Knowledge:", err);
+        console.error(" Error deleting Knowledge:", err);
         showToast(err.message, true);
     }
 }
@@ -4904,7 +4904,7 @@ async function reseedKnowledgeBase() {
 
     try {
         if (seedBtn) { seedBtn.disabled = true; seedBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Generating...'; }
-        console.log("🪄 Auto-generating RAG Knowledge Base...");
+        console.log(" Auto-generating RAG Knowledge Base...");
 
         const res = await apiFetch("/ai/knowledge/reseed", { method: "POST" });
         const json = await res.json().catch(() => ({}));
@@ -4914,7 +4914,7 @@ async function reseedKnowledgeBase() {
         showToast(json.message || "Berhasil men-generate Knowledge Base otomatis!");
         loadKnowledgeBase();
     } catch (err) {
-        console.error("❌ Error reseeding Knowledge Base:", err);
+        console.error(" Error reseeding Knowledge Base:", err);
         showToast(err.message, true);
     } finally {
         if (seedBtn) { seedBtn.disabled = false; seedBtn.innerHTML = '<i class="bi bi-magic me-1"></i> Auto-Generate Knowledge'; }
@@ -4927,7 +4927,7 @@ async function generateProductFaqs() {
 
     try {
         if (faqBtn) { faqBtn.disabled = true; faqBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Generating FAQ...'; }
-        console.log("❓ Auto-generating Product FAQs...");
+        console.log(" Auto-generating Product FAQs...");
 
         const res = await apiFetch("/ai/faq/generate", { method: "POST" });
         const json = await res.json().catch(() => ({}));
@@ -4937,7 +4937,7 @@ async function generateProductFaqs() {
         showToast(json.message || "Berhasil men-generate FAQ produk otomatis!");
         loadKnowledgeBase();
     } catch (err) {
-        console.error("❌ Error generating product FAQs:", err);
+        console.error(" Error generating product FAQs:", err);
         showToast(err.message, true);
     } finally {
         if (faqBtn) { faqBtn.disabled = false; faqBtn.innerHTML = '<i class="bi bi-patch-question me-1"></i> Generate FAQ Produk'; }
@@ -4970,7 +4970,7 @@ function startAiHealthCheckTimer() {
     aiHealthCheckInterval = setInterval(() => {
         const viewEl = document.getElementById("view-aimgmt");
         if (viewEl && !viewEl.classList.contains("d-none")) {
-            console.log("⏱️ Executing 60s Auto AI Health Check...");
+            console.log("⏱ Executing 60s Auto AI Health Check...");
             loadMultiAiStatus();
         }
     }, 60000);
@@ -5055,11 +5055,11 @@ async function testSingleAiProvider(providerId) {
             throw new Error(json.message || json.error || `HTTP ${res.status}: Gagal menghubungi ${providerId}`);
         }
 
-        showToast(`✅ Uji Koneksi ${json.providerName || providerId} Berhasil! (${json.latency_ms} ms)`);
+        showToast(` Uji Koneksi ${json.providerName || providerId} Berhasil! (${json.latency_ms} ms)`);
         loadMultiAiStatus();
         loadMultiAiLogs();
     } catch (err) {
-        showToast(err.message || `❌ Uji koneksi ${providerId} gagal`, true);
+        showToast(err.message || ` Uji koneksi ${providerId} gagal`, true);
         loadMultiAiStatus();
         loadMultiAiLogs();
     }
@@ -5067,17 +5067,17 @@ async function testSingleAiProvider(providerId) {
 
 async function testAllAiProviders() {
     try {
-        showToast("🚀 Menguji koneksi ke seluruh AI Provider...");
+        showToast(" Menguji koneksi ke seluruh AI Provider...");
         const res = await apiFetch("/admin/ai/test", { method: "POST" });
         const json = await res.json().catch(() => ({}));
 
         if (!res.ok) throw new Error(json.message || "Gagal menguji seluruh provider");
 
-        showToast("✅ Pengujian seluruh AI Provider selesai!");
+        showToast(" Pengujian seluruh AI Provider selesai!");
         loadMultiAiStatus();
         loadMultiAiLogs();
     } catch (err) {
-        showToast(err.message || "❌ Gagal menguji provider", true);
+        showToast(err.message || " Gagal menguji provider", true);
         loadMultiAiStatus();
     }
 }
@@ -5092,7 +5092,7 @@ async function toggleAiProvider(providerId, enabled) {
         const json = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(json.message || "Gagal mengubah status provider");
 
-        showToast(`✅ Status ${providerId} berhasil diubah.`);
+        showToast(` Status ${providerId} berhasil diubah.`);
         loadMultiAiStatus();
     } catch (err) {
         showToast(err.message, true);
@@ -5197,12 +5197,12 @@ function copyApiKeyToClipboard() {
     const textToCopy = input.value.trim() || stats.masked_key || "";
 
     if (!textToCopy) {
-        showToast("⚠️ Tidak ada API Key yang dapat disalin.", true);
+        showToast(" Tidak ada API Key yang dapat disalin.", true);
         return;
     }
 
     navigator.clipboard.writeText(textToCopy).then(() => {
-        showToast("📋 API Key berhasil disalin ke clipboard!");
+        showToast(" API Key berhasil disalin ke clipboard!");
     }).catch(() => {
         showToast("Gagal menyalin key", true);
     });
@@ -5264,15 +5264,15 @@ async function testAiConnectionFromModal() {
 
         if (alertEl) {
             alertEl.className = "alert alert-success py-2 mb-3";
-            textEl.textContent = `✅ Connected! Latency: ${latencyVal} ms | HTTP ${httpVal} OK`;
+            textEl.textContent = ` Connected! Latency: ${latencyVal} ms | HTTP ${httpVal} OK`;
             badgeEl.className = "badge bg-success";
-            badgeEl.textContent = "🟢 Connected";
+            badgeEl.textContent = " Connected";
         }
         loadMultiAiStatus();
     } catch (err) {
         if (alertEl) {
             alertEl.className = "alert alert-danger py-2 mb-3";
-            textEl.textContent = `🔴 Disconnected: ${err.message}`;
+            textEl.textContent = ` Disconnected: ${err.message}`;
             badgeEl.className = "badge bg-danger";
             badgeEl.textContent = "Disconnected";
         }
@@ -5318,7 +5318,7 @@ async function saveAiApiKeyFromModal() {
 
         if (!res.ok) throw new Error(json.message || "Gagal menyimpan konfigurasi AI");
 
-        showToast(json.message || "✅ Konfigurasi AI berhasil disimpan!");
+        showToast(json.message || " Konfigurasi AI berhasil disimpan!");
 
         const modalEl = document.getElementById("modalApiKey");
         const modal = bootstrap.Modal.getInstance(modalEl);
@@ -5352,7 +5352,7 @@ async function deleteAiApiKeyFromModal() {
 
         if (!res.ok) throw new Error(json.message || "Gagal menghapus API Key");
 
-        showToast(`🗑️ API Key untuk ${providerTitle} berhasil dihapus.`);
+        showToast(` API Key untuk ${providerTitle} berhasil dihapus.`);
         const modalEl = document.getElementById("modalApiKey");
         const modal = bootstrap.Modal.getInstance(modalEl);
         if (modal) modal.hide();
@@ -6200,11 +6200,11 @@ async function refreshWaQr() {
         if (!res.ok) throw new Error(data.message || "Gagal ambil status WA");
 
         if (data.waConnected) {
-            badge.textContent = "✅ Terhubung";
+            badge.textContent = " Terhubung";
             badge.className = "badge bg-success";
             container.classList.add("d-none");
         } else if (data.qr) {
-            badge.textContent = "⚠️ Belum terhubung — scan QR";
+            badge.textContent = " Belum terhubung — scan QR";
             badge.className = "badge bg-warning text-dark";
             qrImg.src = data.qrImage || "";
             container.classList.remove("d-none");
@@ -6214,7 +6214,7 @@ async function refreshWaQr() {
             container.classList.add("d-none");
         }
     } catch (err) {
-        badge.textContent = "❌ Offline";
+        badge.textContent = " Offline";
         badge.className = "badge bg-danger";
         errEl.textContent = err.message;
         errEl.classList.remove("d-none");
@@ -6567,8 +6567,8 @@ async function verifyTestOrderAudit() {
             if (!res.ok) throw new Error(data.message || "Gagal memverifikasi jejak audit");
 
             const statusText = data.valid
-                ? `✅ Rantai utuh — ${data.checked} entri diperiksa, tidak ada yang diubah.`
-                : `⚠️ Rantai TIDAK valid — ${data.issues.length} masalah pada ${data.checked} entri yang diperiksa.`;
+                ? ` Rantai utuh — ${data.checked} entri diperiksa, tidak ada yang diubah.`
+                : ` Rantai TIDAK valid — ${data.issues.length} masalah pada ${data.checked} entri yang diperiksa.`;
             const issueList = (data.issues || []).slice(0, 5).map(i => `entri #${i.id}: ${i.code}`).join("; ");
             result.className = data.valid ? "small mb-3 text-success" : "small mb-3 text-danger";
             result.textContent = issueList ? `${statusText} (${issueList})` : statusText;

@@ -151,7 +151,7 @@
             // TAPI "flexible" punya lebar MINIMUM 300px. Kalau wadahnya lebih
             // sempit dari itu, widget akan MELUBER keluar.
             //
-            // ⚠ BUG YANG PERNAH TERJADI: ambangnya ditulis `< 320` dengan
+            //  BUG YANG PERNAH TERJADI: ambangnya ditulis `< 320` dengan
             // alasan "di layar 320px kolom hanya 240px". Padahal yang harus
             // dibandingkan adalah LEBAR WADAH, bukan lebar layar -- dan kolom
             // admin login hanya 314px. Karena 314 < 320 selalu benar, halaman
