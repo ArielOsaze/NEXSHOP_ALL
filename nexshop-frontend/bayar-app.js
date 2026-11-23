@@ -56,6 +56,7 @@
     // Tombol yang tidak relevan setelah lunas disembunyikan supaya tidak dobel.
     el("btnCek").style.display = "none";
     el("btnInvoice").style.display = "none";
+    el("linkRiwayat").style.display = "none";
     el("hitung").style.display = "none";
   }
 
