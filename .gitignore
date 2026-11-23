@@ -43,3 +43,8 @@ nul
 tmp/nul
 
 public/
+
+.vercel
+.env*
+
+.vercel
