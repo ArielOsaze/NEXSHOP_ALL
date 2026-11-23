@@ -1,105 +1,168 @@
 package cloud.nexshop.notifier
 
+import android.app.Activity
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.provider.Settings
 import android.text.InputType
+import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import android.app.Activity
 import org.json.JSONObject
 
 class MainActivity : Activity() {
 
-    private lateinit var status: TextView
+    private lateinit var statusChip: TextView
+    private lateinit var statusDetail: TextView
     private lateinit var logView: TextView
     private lateinit var inputServer: EditText
     private lateinit var inputSource: EditText
     private lateinit var inputSecret: EditText
     private lateinit var inputPackages: EditText
 
+    private val ink = Color.parseColor("#0A1418")
+    private val muted = Color.parseColor("#4A5A63")
+    private val line = Color.parseColor("#E2DCD0")
+    private val paper = Color.parseColor("#FBFAF7")
+    private val cyan = Color.parseColor("#067A93")
+    private val ok = Color.parseColor("#0F7B4F")
+    private val bad = Color.parseColor("#B42318")
+
+    private fun dp(n: Int): Int = (n * resources.displayMetrics.density).toInt()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        QrisNotificationService.onLog = { msg ->
-            runOnUiThread { tambahLog(msg) }
-        }
+        QrisNotificationService.onLog = { msg -> runOnUiThread { tambahLog(msg) } }
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(48, 48, 48, 48)
+            setPadding(dp(20), dp(24), dp(20), dp(32))
+            setBackgroundColor(paper)
         }
 
-        root.addView(TextView(this).apply {
+        // ── Kepala ────────────────────────────────────────────────
+        val kepala = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        kepala.addView(ImageView(this).apply {
+            setImageResource(R.mipmap.ic_launcher)
+            layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
+        })
+        val teksKepala = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), 0, 0, 0)
+        }
+        teksKepala.addView(TextView(this).apply {
             text = "NexShop Notifier"
-            textSize = 24f
+            textSize = 20f
+            setTextColor(ink)
             setTypeface(typeface, Typeface.BOLD)
         })
+        teksKepala.addView(TextView(this).apply {
+            text = "Pemantau pembayaran QRIS"
+            textSize = 12.5f
+            setTextColor(muted)
+        })
+        kepala.addView(teksKepala)
+        root.addView(kepala, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
         root.addView(TextView(this).apply {
-            text = "Membaca notifikasi pembayaran merchant (GoPay/DANA/bank) lalu mengirimkannya ke NexShop untuk mencocokkan pesanan."
-            textSize = 13f
-            setTextColor(Color.parseColor("#4A5A63"))
-            setPadding(0, 12, 0, 24)
+            text = "Aplikasi ini membaca notifikasi pembayaran dari aplikasi merchant (GoPay Merchant, DANA Bisnis, bank) lalu mengirimkannya ke NexShop untuk mencocokkan pesanan."
+            textSize = 12.5f
+            setTextColor(muted)
+            setPadding(0, dp(12), 0, dp(20))
+            setLineSpacing(dp(2).toFloat(), 1f)
         })
 
-        status = TextView(this).apply {
-            textSize = 13f
-            setPadding(0, 0, 0, 20)
+        // ── Kartu status ─────────────────────────────────────────
+        val kartuStatus = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = kotak(Color.WHITE, line, 12)
+            setPadding(dp(16), dp(16), dp(16), dp(16))
         }
-        root.addView(status)
+        val barisStatus = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        barisStatus.addView(TextView(this).apply {
+            text = "STATUS"
+            textSize = 11f
+            letterSpacing = 0.08f
+            setTextColor(muted)
+            setTypeface(typeface, Typeface.BOLD)
+        })
+        statusChip = TextView(this).apply {
+            text = "MEMUAT"
+            textSize = 11f
+            setTypeface(typeface, Typeface.BOLD)
+            setPadding(dp(10), dp(4), dp(10), dp(4))
+        }
+        barisStatus.addView(LinearLayout(this).apply { setPadding(dp(8), 0, 0, 0) })
+        barisStatus.addView(statusChip)
+        kartuStatus.addView(barisStatus)
+        statusDetail = TextView(this).apply {
+            text = "Memeriksa akses notifikasi…"
+            textSize = 13f
+            setTextColor(ink)
+            setPadding(0, dp(8), 0, 0)
+        }
+        kartuStatus.addView(statusDetail)
+        root.addView(kartuStatus)
 
+        // ── Konfigurasi ──────────────────────────────────────────
+        root.addView(judulBagian("KONEKSI"))
         inputServer = tambahField(root, "URL server", AppPrefs.getServerUrl(this), InputType.TYPE_TEXT_VARIATION_URI)
         inputSource = tambahField(root, "Source ID", AppPrefs.getSourceId(this), InputType.TYPE_CLASS_TEXT)
         inputSecret = tambahField(root, "Source secret", AppPrefs.getSourceSecret(this), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
         inputPackages = tambahField(root, "Package merchant (pisah koma)", AppPrefs.getPackages(this), InputType.TYPE_CLASS_TEXT)
 
-        root.addView(Button(this).apply {
-            text = "Simpan"
-            setOnClickListener {
-                AppPrefs.setServerUrl(this@MainActivity, inputServer.text.toString())
-                AppPrefs.setSourceId(this@MainActivity, inputSource.text.toString())
-                AppPrefs.setSourceSecret(this@MainActivity, inputSecret.text.toString())
-                AppPrefs.setPackages(this@MainActivity, inputPackages.text.toString())
-                tambahLog("[app] konfigurasi disimpan")
-                perbaruiStatus()
-            }
+        root.addView(tombol("Simpan pengaturan", cyan, Color.WHITE, null) {
+            AppPrefs.setServerUrl(this, inputServer.text.toString())
+            AppPrefs.setSourceId(this, inputSource.text.toString())
+            AppPrefs.setSourceSecret(this, inputSecret.text.toString())
+            AppPrefs.setPackages(this, inputPackages.text.toString())
+            tambahLog("[app] konfigurasi disimpan")
+            perbaruiStatus()
         })
-
-        root.addView(Button(this).apply {
-            text = "Buka akses notifikasi"
-            setOnClickListener {
-                startActivity(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
-            }
+        root.addView(tombol("Buka akses notifikasi", Color.WHITE, ink, line) {
+            startActivity(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
         })
+        root.addView(tombol("Kirim notifikasi uji", Color.WHITE, ink, line) { kirimUji() })
 
-        root.addView(Button(this).apply {
-            text = "Kirim notifikasi uji"
-            setOnClickListener { kirimUji() }
-        })
-
-        root.addView(TextView(this).apply {
-            text = "Log"
-            textSize = 13f
-            setTypeface(typeface, Typeface.BOLD)
-            setPadding(0, 32, 0, 8)
-        })
-
-        logView = TextView(this).apply {
-            textSize = 12f
-            setTextColor(Color.parseColor("#2E4045"))
-            setTextIsSelectable(true)
+        // ── Log ──────────────────────────────────────────────────
+        root.addView(judulBagian("LOG AKTIVITAS"))
+        val kartuLog = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = kotak(Color.WHITE, line, 12)
+            setPadding(dp(14), dp(12), dp(14), dp(12))
         }
-        root.addView(logView, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        logView = TextView(this).apply {
+            text = "Belum ada aktivitas."
+            textSize = 11.5f
+            setTextColor(Color.parseColor("#2E4045"))
+            typeface = Typeface.MONOSPACE
+            setTextIsSelectable(true)
+            setLineSpacing(dp(2).toFloat(), 1f)
+        }
+        kartuLog.addView(logView)
+        root.addView(kartuLog)
 
-        setContentView(ScrollView(this).apply { addView(root) })
+        setContentView(ScrollView(this).apply {
+            setBackgroundColor(paper)
+            addView(root)
+        })
+
         perbaruiStatus()
     }
 
@@ -108,39 +171,88 @@ class MainActivity : Activity() {
         perbaruiStatus()
     }
 
+    // ── Pembantu tampilan ────────────────────────────────────────
+    private fun kotak(warna: Int, garis: Int, radius: Int): GradientDrawable =
+        GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = dp(radius).toFloat()
+            setColor(warna)
+            setStroke(dp(1), garis)
+        }
+
+    private fun judulBagian(teks: String): TextView = TextView(this).apply {
+        text = teks
+        textSize = 11f
+        letterSpacing = 0.08f
+        setTextColor(muted)
+        setTypeface(typeface, Typeface.BOLD)
+        setPadding(0, dp(24), 0, dp(10))
+    }
+
     private fun tambahField(parent: LinearLayout, label: String, nilai: String, tipe: Int): EditText {
         parent.addView(TextView(this).apply {
             text = label
-            textSize = 13f
+            textSize = 12.5f
+            setTextColor(ink)
             setTypeface(typeface, Typeface.BOLD)
-            setPadding(0, 16, 0, 6)
+            setPadding(0, dp(8), 0, dp(6))
         })
         val e = EditText(this).apply {
             setText(nilai)
             inputType = tipe
-            textSize = 14f
+            textSize = 13.5f
             setSingleLine(true)
+            setTextColor(ink)
+            setHintTextColor(muted)
+            background = kotak(Color.WHITE, line, 10)
+            setPadding(dp(12), dp(10), dp(12), dp(10))
         }
-        parent.addView(e)
+        parent.addView(e, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         return e
+    }
+
+    private fun tombol(teks: String, latar: Int, warnaTeks: Int, garis: Int?, aksi: () -> Unit): Button {
+        val b = Button(this).apply {
+            text = teks
+            textSize = 13.5f
+            isAllCaps = false
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(warnaTeks)
+            background = kotak(latar, garis ?: latar, 10)
+            setOnClickListener { aksi() }
+        }
+        val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46))
+        lp.topMargin = dp(10)
+        b.layoutParams = lp
+        return b
     }
 
     private fun aksesNotifikasiAktif(): Boolean {
         val flat = Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: return false
         val komponen = ComponentName(this, QrisNotificationService::class.java).flattenToString()
-        return flat.contains(componentName?.packageName ?: packageName) || flat.contains(komponen)
+        return flat.contains(packageName) || flat.contains(komponen)
     }
 
     private fun perbaruiStatus() {
-        val akses = if (aksesNotifikasiAktif()) "AKTIF" else "BELUM AKTIF"
-        val service = if (QrisNotificationService.isConnected) "terhubung" else "menunggu"
-        status.text = "Akses notifikasi: $akses · Layanan: $service"
-        status.setTextColor(if (aksesNotifikasiAktif()) Color.parseColor("#0F7B4F") else Color.parseColor("#B42318"))
+        val akses = aksesNotifikasiAktif()
+        statusChip.text = if (akses) "AKTIF" else "BELUM AKTIF"
+        statusChip.setTextColor(if (akses) ok else bad)
+        statusChip.background = kotak(
+            if (akses) Color.parseColor("#ECFDF3") else Color.parseColor("#FEF3F2"),
+            if (akses) Color.parseColor("#A6F4C5") else Color.parseColor("#FDA29B"),
+            999
+        )
+        statusDetail.text = if (akses)
+            "Akses notifikasi aktif. Layanan " + (if (QrisNotificationService.isConnected) "terhubung." else "menunggu koneksi.")
+        else
+            "Akses notifikasi belum diberikan. Tekan tombol di bawah, lalu aktifkan NexShop Notifier."
     }
 
     private fun tambahLog(msg: String) {
         val waktu = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US).format(java.util.Date())
-        logView.text = "[$waktu] $msg\n${logView.text}"
+        val lama = logView.text.toString()
+        val isi = if (lama == "Belum ada aktivitas.") "" else lama
+        logView.text = "[$waktu] $msg\n$isi"
     }
 
     private fun kirimUji() {
@@ -163,7 +275,7 @@ class MainActivity : Activity() {
         Thread {
             try {
                 val res = QrisApiClient.sendMutationWebhook(server, source, secret, eventId, payload)
-                runOnUiThread { tambahLog("[uji] HTTP ${res.code}: ${res.body.take(200)}") }
+                runOnUiThread { tambahLog("[uji] HTTP ${res.code}: ${res.body.take(180)}") }
             } catch (e: Exception) {
                 runOnUiThread { tambahLog("[uji] gagal: ${e.message}") }
             }

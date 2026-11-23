@@ -51,6 +51,13 @@
     el("rGame").textContent = d.name || d.nama || "—";
     if (d.logo) el("ikon").src = d.logo;
     document.title = (d.name || "Top Up") + " — NexShop";
+    var url = "https://nexshop.cloud/game?slug=" + encodeURIComponent(slug);
+    var set = function (id, attr, nilai) { var n = document.getElementById(id); if (n) n.setAttribute(attr, nilai); };
+    set("canonicalUrl", "href", url);
+    set("ogUrl", "content", url);
+    set("ogTitle", "content", (d.name || "Top Up") + " — Nominal Lengkap | NexShop");
+    set("ogDesc", "content", "Top up " + (d.name || "game") + " dengan QRIS. Nominal lengkap, proses otomatis.");
+    if (d.logo) set("ogImage", "content", d.logo);
 
     if (d.butuh_server_id) {
       el("fieldServer").hidden = false;

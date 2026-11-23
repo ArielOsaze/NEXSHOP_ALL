@@ -4,7 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Top Up Game — NexShop</title>
-<meta name="description" content="Top up game, pulsa, token listrik, dan e-wallet di NexShop. Proses otomatis, harga jelas, pembayaran QRIS.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://nexshop.cloud/topup">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NexShop">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Top Up Game — Diamond, Voucher & Pass | NexShop">
+<meta property="og:description" content="Top up Mobile Legends, Free Fire, PUBG, Valorant, Genshin Impact dan 120+ game lain. Nominal lengkap, bayar QRIS, proses otomatis.">
+<meta property="og:url" content="https://nexshop.cloud/topup">
+<meta property="og:image" content="https://nexshop.cloud/images/nexshop-logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Top Up Game — Diamond, Voucher & Pass | NexShop">
+<meta name="twitter:description" content="Top up Mobile Legends, Free Fire, PUBG, Valorant, Genshin Impact dan 120+ game lain. Nominal lengkap, bayar QRIS, proses otomatis.">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://nexshop.cloud/"},{"@type":"ListItem","position":2,"name":"Top Up Game","item":"https://nexshop.cloud/topup"}]}]</script>
+
+<meta name="description" content="Top up Mobile Legends, Free Fire, PUBG, Valorant, Genshin Impact dan 120+ game lain. Nominal lengkap, bayar QRIS, proses otomatis.">
 <link rel="stylesheet" href="/fonts/homepage-fonts.css?v=20261021-seo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,8 +134,6 @@ html,body{overflow-x:clip}
 img{max-width:100%}
 
 button,input,select{font:inherit;color:inherit}
-.populer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-@media(max-width:900px){.populer{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pcard{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .pcard:hover{border-color:var(--cyan)}
 .pcard img{width:36px;height:36px;border-radius:8px;object-fit:cover;background:var(--soft);flex:none}
@@ -165,7 +177,8 @@ button,input,select{font:inherit;color:inherit}
       <a href="/berita">Berita</a>
     </nav>
     <div class="top-cta">
-      <a class="btn" href="/portal-reseller">Portal Mitra</a>
+      <a class="btn" href="/login">Masuk</a>
+      <a class="btn btn-ink" href="/topup">Top up sekarang</a>
     </div>
   </div>
 </header>
@@ -191,7 +204,7 @@ button,input,select{font:inherit;color:inherit}
     <h2>Top up populer</h2>
     <span>Paling sering dicari</span>
   </div>
-  <div class="populer" id="populer" hidden></div>
+  <div class="grid" id="populer" hidden></div>
 
   <div class="section-head">
     <h2 id="judulGrid">Semua game</h2>

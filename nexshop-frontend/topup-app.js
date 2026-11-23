@@ -90,15 +90,7 @@
     POPULER_ID = dipakai;
 
     if (!populer.length){ box.hidden = true; if (kepala) kepala.hidden = true; return; }
-    box.innerHTML = populer.map(function(g){
-      var nama = g.nama || g.name || "Game";
-      var ikon = g.logo || g.gambar || g.image || "";
-      var harga = g.harga_mulai || g.min_price || null;
-      return '<button class="pcard" type="button" data-id="'+esc(g.id)+'">'
-        + (ikon ? '<img src="'+esc(ikon)+'" alt="" loading="lazy">' : '<img src="/images/nexshop-logo.webp" alt="">')
-        + '<span><b>'+esc(nama)+'</b><small>'+(harga ? 'Mulai '+rupiah(harga) : 'Lihat nominal')+'</small></span>'
-        + '</button>';
-    }).join("");
+    box.innerHTML = populer.map(kartu).join("");
     box.hidden = false;
     if (kepala) kepala.hidden = false;
   }
