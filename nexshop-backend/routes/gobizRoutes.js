@@ -16,8 +16,8 @@ function kunciAdmin(req, res, next) {
 
 router.use(kunciAdmin);
 
-router.get("/status", (req, res) => {
-    const s = gobiz.bacaSesi();
+router.get("/status", async (req, res) => {
+    const s = await gobiz.bacaSesi();
     if (!s) return res.json({ connected: false });
     res.json({
         connected: true,
@@ -59,9 +59,20 @@ router.post("/poll", async (req, res) => {
     }
 });
 
-router.delete("/session", (req, res) => {
-    gobiz.hapusSesi();
+router.delete("/session", async (req, res) => {
+    await gobiz.hapusSesi();
     res.json({ connected: false });
 });
 
 module.exports = router;
+
+// Dipanggil cron eksternal (cron-job.org / Vercel Cron) tiap menit.
+// Header x-gobiz-key tetap wajib supaya endpoint tidak bisa dipicu publik.
+router.get("/cron", async (req, res) => {
+    try {
+        const hasil = await require("../services/gobizService").cocokkanPembayaran({ menit: 120 });
+        res.json({ ok: true, ...hasil, waktu: new Date().toISOString() });
+    } catch (e) {
+        res.status(e.status || 500).json({ ok: false, message: e.message });
+    }
+});

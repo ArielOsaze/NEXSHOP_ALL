@@ -4466,10 +4466,47 @@ exports.tandaiLunasGobiz = async (orderId, nominal, keterangan) => {
 
     notify("topup", `✅ QRIS lunas ${orderId}: ${order.nama_produk} ke ${order.tujuan} Rp ${Number(nominal).toLocaleString("id-ID")} (${keterangan || "GoBiz"})`);
     try {
-        await fulfillOrder({ ...order, status: "processing" });
+        if (process.env.GOBIZ_DRY_RUN === "1") {
+            console.log(`[gobiz] dry-run: order ${orderId} TIDAK dikirim ke supplier`);
+        } else {
+            await fulfillOrder({ ...order, status: "processing" });
+        }
     } catch (e) {
         console.log("tandaiLunasGobiz: gagal ke supplier:", e.message);
         notify("security", `⚠️ Order ${orderId} lunas tapi gagal dikirim ke supplier: ${e.message}`);
     }
     return { ok: true, orderId };
+};
+
+// Dipanggil halaman pembayaran saat masih pending: memicu pemeriksaan
+// riwayat GoBiz untuk SATU order saja, lalu mengembalikan status publiknya.
+exports.cekQrisOrder = async (req, res) => {
+    const id = String(req.params.id || "").trim();
+    if (!/^[A-Z0-9]{10,40}$/i.test(id)) return res.status(400).json({ message: "ID pesanan tidak valid" });
+    try {
+        const { data: order } = await supabase
+            .from("topup_orders")
+            .select("id,status,payment_method")
+            .eq("id", id)
+            .maybeSingle();
+        if (!order) return res.status(404).json({ message: "Pesanan tidak ditemukan" });
+        if (order.status === "pending" && order.payment_method === "qris_statis") {
+            try {
+                await require("../services/gobizService").cocokkanPembayaran({ menit: 180, orderId: id });
+            } catch (e) {
+                // Gagal cek GoBiz tidak boleh membuat halaman pembayaran error.
+                console.log("cekQrisOrder:", e.message);
+            }
+        }
+        const { data: segar } = await supabase
+            .from("topup_orders")
+            .select("id,status,harga,nama_produk,tujuan,target_kind,qr_content,created_at")
+            .eq("id", id)
+            .maybeSingle();
+        if (String(segar.status || "").toLowerCase() !== "pending") delete segar.qr_content;
+        res.json(segar);
+    } catch (err) {
+        console.log("cekQrisOrder:", err.message);
+        res.status(500).json({ message: "Server Error" });
+    }
 };

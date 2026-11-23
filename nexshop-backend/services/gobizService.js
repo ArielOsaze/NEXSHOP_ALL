@@ -18,7 +18,7 @@ const path = require("path");
 const crypto = require("crypto");
 const axios = require("axios");
 
-const SESSION_FILE = path.join(__dirname, "..", ".gobiz-session.json");
+const store = require("./gobizStore");
 const OTP_URL = "https://api.gobiz.co.id/goid/login/request";
 const TOKEN_URL = "https://api.gobiz.co.id/goid/token";
 const CONFIG_URL = "https://api.gobiz.co.id/goresto/v5/public/users/config";
@@ -59,23 +59,16 @@ function baseHeaders(deviceId) {
     };
 }
 
-function simpanSesi(sesi) {
-    fs.writeFileSync(SESSION_FILE, JSON.stringify(sesi, null, 2), { mode: 0o600 });
+async function simpanSesi(sesi) {
+    await store.simpan(sesi);
 }
 
-function bacaSesi() {
-    try {
-        if (!fs.existsSync(SESSION_FILE)) return null;
-        const s = JSON.parse(fs.readFileSync(SESSION_FILE, "utf8"));
-        if (!s.access_token) return null;
-        return s;
-    } catch {
-        return null;
-    }
+async function bacaSesi() {
+    return store.baca();
 }
 
-function hapusSesi() {
-    try { fs.unlinkSync(SESSION_FILE); } catch { /* abaikan */ }
+async function hapusSesi() {
+    await store.hapus();
 }
 
 async function requestOtp(phoneRaw) {
@@ -167,12 +160,48 @@ async function verifyOtp({ phone, otp, otpToken, deviceId }) {
         refresh_token: token.refresh_token || null,
         expires_at: new Date(Date.now() + Number(token.expires_in || 86400) * 1000).toISOString()
     };
-    simpanSesi(sesi);
+    await simpanSesi(sesi);
     return sesi;
 }
 
-async function ambilTransaksi({ menit = 90 } = {}) {
-    const sesi = bacaSesi();
+// Perpanjang token memakai refresh_token. GoBiz memberi umur token ~24 jam;
+// tanpa ini poller mati sendiri besok pagi.
+async function segarkanSesi() {
+    const sesi = await bacaSesi();
+    if (!sesi || !sesi.refresh_token) return null;
+    try {
+        const res = await axios.post(
+            TOKEN_URL,
+            {
+                client_id: "go-biz-web-new",
+                grant_type: "refresh_token",
+                data: {
+                    refresh_token: sesi.refresh_token,
+                    phone_number: normPhone(sesi.phone_number),
+                    country_code: "62"
+                }
+            },
+            { headers: baseHeaders(sesi.device_id), timeout: 20000 }
+        );
+        const t = res.data?.data || res.data || {};
+        if (!t.access_token) return null;
+        const baru = {
+            ...sesi,
+            access_token: t.access_token,
+            refresh_token: t.refresh_token || sesi.refresh_token,
+            expires_at: new Date(Date.now() + Number(t.expires_in || 86400) * 1000).toISOString()
+        };
+        await simpanSesi(baru);
+        console.log("[gobiz] token diperpanjang sampai", baru.expires_at);
+        return baru;
+    } catch (e) {
+        console.log("[gobiz] refresh gagal:", e.response?.status || e.message);
+        return null;
+    }
+}
+
+async function ambilTransaksi({ menit = 90, sudahRefresh = false } = {}) {
+    const sesi = await bacaSesi();
     if (!sesi) {
         const e = new Error("Sesi GoBiz belum ada. Login lewat halaman GoBiz dulu.");
         e.status = 401;
@@ -182,7 +211,9 @@ async function ambilTransaksi({ menit = 90 } = {}) {
     const mulai = new Date(now.getTime() - menit * 60 * 1000).toISOString();
     const selesai = new Date(now.getTime() + 2 * 60 * 1000).toISOString();
 
-    const res = await axios.get(TRX_URL, {
+    let res;
+    try {
+        res = await axios.get(TRX_URL, {
         headers: { ...baseHeaders(sesi.device_id), Authorization: `Bearer ${sesi.access_token}` },
         params: {
             from: 0,
@@ -193,8 +224,15 @@ async function ambilTransaksi({ menit = 90 } = {}) {
             end_time: selesai,
             merchant_ids: sesi.merchant_id || ""
         },
-        timeout: 20000
-    });
+            timeout: 20000
+        });
+    } catch (err) {
+        if (err.response?.status === 401 && !sudahRefresh) {
+            const baru = await segarkanSesi();
+            if (baru) return ambilTransaksi({ menit, sudahRefresh: true });
+        }
+        throw err;
+    }
 
     const isi = res.data?.data || res.data || {};
     const daftar = isi.transactions || isi.data || isi.items || [];
@@ -214,19 +252,21 @@ async function ambilTransaksi({ menit = 90 } = {}) {
     });
 }
 
-async function cocokkanPembayaran({ menit = 90 } = {}) {
+async function cocokkanPembayaran({ menit = 90, orderId = null } = {}) {
     const topupController = require("../controllers/topupController");
     const supabase = require("../config/db");
     const daftar = await ambilTransaksi({ menit });
     const lunas = daftar.filter((t) => ["SETTLEMENT", "CAPTURE"].includes(t.status));
 
     const sejak = new Date(Date.now() - menit * 60 * 1000).toISOString();
-    const { data: order } = await supabase
+    let kueri = supabase
         .from("topup_orders")
         .select("id,harga,created_at")
         .eq("status", "pending")
         .eq("payment_method", "qris_statis")
         .gte("created_at", sejak);
+    if (orderId) kueri = kueri.eq("id", orderId);
+    const { data: order } = await kueri;
 
     const hasil = [];
     for (const trx of lunas) {

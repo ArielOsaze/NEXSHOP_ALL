@@ -7,7 +7,7 @@ const gobiz = require("../services/gobizService");
 const INTERVAL_MS = 30 * 1000;
 
 async function sekali() {
-    if (!gobiz.bacaSesi()) return;
+    if (!(await gobiz.bacaSesi())) return;
     try {
         const hasil = await gobiz.cocokkanPembayaran({ menit: 90 });
         if (hasil.dicocokkan) console.log("[gobiz] order lunas dicocokkan:", hasil.dicocokkan);
