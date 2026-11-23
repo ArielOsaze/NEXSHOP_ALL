@@ -120,6 +120,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <section class="section">
     <div class="section-head">
       <h2>Layanan populer</h2>
+      <span id="jumlahLayanan" style="color:#4A5A63;font-size:13px"></span>
       <a href="/topup">Lihat semua</a>
     </div>
     <div class="grid" id="populer" aria-busy="true">
@@ -164,6 +165,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     .then(function(d){
       var items = d.items || [];
       if (!items.length){ grid.innerHTML = '<p style="color:#4A5A63">Katalog belum tersedia.</p>'; return; }
+      var totalEl = document.getElementById("jumlahLayanan");
+      if (totalEl && d.total) totalEl.textContent = d.total + " layanan aktif";
       grid.innerHTML = items.map(function(g){
         var nama = g.name || g.nama || "Layanan";
         var logo = g.logo || g.gambar || "/images/nexshop-logo.webp";
@@ -176,7 +179,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
           + '</a>';
       }).join("");
     })
-    .catch(function(){ grid.innerHTML = '<p style="color:#B42318">Katalog gagal dimuat.</p>'; })
+    .catch(function(){
+      grid.innerHTML = '<p style="color:#4A5A63">Katalog belum bisa dimuat. <a href="/topup" style="color:#067A93;font-weight:600">Buka halaman Top Up</a>.</p>';
+    })
     .finally(function(){ grid.setAttribute("aria-busy","false"); });
 })();
 </script>
