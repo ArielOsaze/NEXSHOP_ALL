@@ -63,6 +63,7 @@ router.post("/direct-tokovoucher", checkoutLimiter, authMiddleware, requireDirec
 
 // User
 router.get("/my", authMiddleware, topupController.getMyOrders);
+router.get("/:id/qr.png", topupController.qrOrderPng);
 router.get("/:id/cek-qris", publicCatalogLimiter, topupController.cekQrisOrder);
 router.get("/public-status/:id", topupController.getPublicStatus); // publik — buat halaman kembali dari pembayaran
 router.get("/track/:id", topupController.getPublicDetail); // publik — buat tab "Cek Transaksi"

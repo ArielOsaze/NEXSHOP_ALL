@@ -1,149 +1,139 @@
-/* Halaman status pembayaran — bisa dibuka ulang kapan saja lewat ?order=<id> */
 (function () {
   "use strict";
   var API = "/api";
   var el = function (id) { return document.getElementById(id); };
   var orderId = (new URLSearchParams(location.search).get("order") || "").trim();
-  var timer = null;
+  var timer = null, hitung = null, selesai = false, hargaTerakhir = 0;
 
   function rupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function pesan(t, jenis) { var p = el("pesan"); p.textContent = t; p.className = "pesan on " + (jenis || "err"); }
 
-  var STATUS = {
-    pending: { label: "Menunggu pembayaran", kelas: "pending" },
-    menunggu: { label: "Menunggu pembayaran", kelas: "pending" },
-    diproses: { label: "Diproses", kelas: "ok" },
-    processing: { label: "Diproses", kelas: "ok" },
-    paid: { label: "Lunas", kelas: "ok" },
-    sukses: { label: "Lunas", kelas: "ok" },
-    success: { label: "Lunas", kelas: "ok" },
-    completed: { label: "Selesai", kelas: "ok" },
-    gagal: { label: "Gagal", kelas: "bad" },
-    failed: { label: "Gagal", kelas: "bad" },
-    expired: { label: "Kedaluwarsa", kelas: "bad" },
-    cancelled: { label: "Dibatalkan", kelas: "bad" },
-    refund: { label: "Dikembalikan", kelas: "bad" }
-  };
-
-  var kedaluwarsa = null, tick = null;
-
-  function aturLangkah(kunci) {
-    var langkah = document.querySelectorAll(".step");
-    if (!langkah.length) return;
-    var tahap = 0;
-    if (kunci === "processing" || kunci === "diproses") tahap = 2;
-    else if (["paid", "sukses", "success", "completed"].indexOf(kunci) !== -1) tahap = 3;
-    langkah.forEach(function (n, i) {
-      n.className = "step" + (i < tahap ? " done" : i === tahap ? " on" : "");
-    });
+  function simpanRiwayat(d) {
+    try {
+      var kunci = "nexshop_orders";
+      var daftar = JSON.parse(localStorage.getItem(kunci) || "[]");
+      daftar = daftar.filter(function (x) { return x.id !== d.id; });
+      daftar.unshift({ id: d.id, produk: d.nama_produk, harga: d.harga, status: d.status, waktu: d.created_at });
+      localStorage.setItem(kunci, JSON.stringify(daftar.slice(0, 40)));
+    } catch (e) { /* localStorage bisa diblokir */ }
   }
 
-  function mulaiHitung(d) {
-    if (tick) clearInterval(tick);
-    if (!d.created_at || !d.qr_content) return;
-    kedaluwarsa = new Date(d.created_at).getTime() + 30 * 60 * 1000;
-    var elWaktu = el("qrExpired");
+  function mulaiHitung(createdAt) {
+    if (hitung) clearInterval(hitung);
+    var akhir = new Date(createdAt).getTime() + 30 * 60 * 1000;
     function gambar() {
-      var sisa = kedaluwarsa - Date.now();
-      if (sisa <= 0) { elWaktu.textContent = "QR sudah melewati 30 menit — buat pesanan baru bila belum dibayar."; clearInterval(tick); return; }
-      var m = Math.floor(sisa / 60000), det = Math.floor((sisa % 60000) / 1000);
-      elWaktu.textContent = "Berlaku " + m + ":" + String(det).padStart(2, "0");
+      var sisa = akhir - Date.now();
+      if (sisa <= 0) {
+        el("sisaWaktu").textContent = "kedaluwarsa";
+        el("hitung").style.display = "none";
+        clearInterval(hitung);
+        return;
+      }
+      var m = Math.floor(sisa / 60000), s = Math.floor((sisa % 60000) / 1000);
+      el("sisaWaktu").textContent = m + ":" + String(s).padStart(2, "0");
     }
     gambar();
-    tick = setInterval(gambar, 1000);
+    hitung = setInterval(gambar, 1000);
+  }
+
+  function tampilLunas(judul, sub) {
+    selesai = true;
+    if (timer) clearInterval(timer);
+    if (hitung) clearInterval(hitung);
+    el("blokQr").style.display = "none";
+    el("langkahScan").style.display = "none";
+    el("blokLunas").classList.add("on");
+    el("judulLunas").textContent = judul;
+    el("subLunas").textContent = sub;
+    el("nominalLunas").textContent = rupiah(hargaTerakhir);
+    el("btnInvoiceLunas").href = "/invoice?order=" + encodeURIComponent(orderId);
+    el("judulHalaman").textContent = judul;
+    el("subHalaman").textContent = sub;
+    el("statusBox").className = "status ok";
+    var titik = el("statusBox").querySelector(".dot");
+    if (titik) titik.className = "dot ok";
+    el("statusTeks").textContent = judul;
+    // Tombol yang tidak relevan setelah lunas disembunyikan supaya tidak dobel.
+    el("btnCek").style.display = "none";
+    el("btnInvoice").style.display = "none";
+    el("hitung").style.display = "none";
   }
 
   function render(d) {
     var kunci = String(d.status || "").toLowerCase();
-    var s = STATUS[kunci] || { label: d.status || "Tidak diketahui", kelas: "pending" };
-
-    el("orderId").textContent = d.id;
-    el("badge").textContent = s.label;
-    el("badge").className = "badge " + s.kelas;
+    el("kodeOrder").textContent = d.id;
     el("rProduk").textContent = d.nama_produk || "—";
     el("rTujuan").textContent = d.target_kind === "recipient_phone" ? "Voucher game" : (d.tujuan || "—");
-    el("nominal").textContent = rupiah(d.harga);
-    aturLangkah(kunci);
+    el("rEmail").textContent = d.email_samar || "—";
+    el("nominal").innerHTML = rupiah(d.harga) + "<small>Nominal sudah termasuk kode unik. Bayar tepat sejumlah ini.</small>";
+    el("rTotal").textContent = rupiah(d.harga);
+    hargaTerakhir = Number(d.harga || 0);
+    el("btnInvoice").href = "/invoice?order=" + encodeURIComponent(d.id);
+    simpanRiwayat(d);
 
-    if (d.created_at) {
-      var tgl = new Date(d.created_at);
-      el("rDibuat").textContent = isNaN(tgl) ? d.created_at : tgl.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+    if (d.qr_content && !selesai) {
+      el("qrImg").src = API + "/topup/" + encodeURIComponent(d.id) + "/qr.png";
+      mulaiHitung(d.created_at || new Date().toISOString());
     }
 
-    if (d.qr_content) {
-      el("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=248x248&data=" + encodeURIComponent(d.qr_content);
-      el("qrBox").hidden = false;
-      el("sub").textContent = "Pindai QRIS di bawah, lalu bayar tepat sesuai nominal.";
+    if (["processing", "diproses", "paid", "sukses", "success", "completed"].indexOf(kunci) !== -1) {
+      tampilLunas("Pembayaran diterima", "Pesanan sedang diproses otomatis.");
+      ambilSn();
+    } else if (["failed", "gagal", "expired", "cancelled"].indexOf(kunci) !== -1) {
+      tampilLunas("Pesanan " + kunci, "Hubungi admin bila kamu sudah membayar.");
+      el("statusBox").className = "status bad";
     } else {
-      el("qrBox").hidden = true;
-      if (kunci === "pending" || kunci === "menunggu") {
-        el("sub").textContent = "Pesanan ini tidak memakai QRIS dinamis. Cek status berkala di halaman ini.";
-      } else {
-        el("sub").textContent = "Pembayaran sudah tidak menunggu.";
-      }
-    }
-
-    if (s.kelas === "ok") {
-      el("statusline").textContent = "Pembayaran diterima. Pesanan diproses otomatis.";
-      if (timer) clearInterval(timer);
-      if (tick) clearInterval(tick);
-      ambilKode();
-    } else if (s.kelas === "bad") {
-      el("statusline").textContent = "Pesanan " + s.label.toLowerCase() + ".";
-      if (timer) clearInterval(timer);
-    } else {
-      el("statusline").textContent = "Menunggu pembayaran…";
+      el("statusTeks").textContent = "Menunggu pembayaran…";
     }
   }
 
-  function ambilKode() {
+  function ambilSn() {
     fetch(API + "/topup/track/" + encodeURIComponent(orderId))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (d && d.tv_sn) {
-          el("kodeSn").textContent = d.tv_sn;
-          el("kodeBox").classList.add("on");
+          el("snBox").hidden = false;
+          el("snBox").textContent = "SN: " + d.tv_sn;
         }
       })
       .catch(function () {});
   }
 
+  // Tampilkan data pesanan secepat mungkin (endpoint publik, tanpa memanggil
+  // GoBiz), baru kemudian picu pemeriksaan pembayaran di latar belakang.
+  function muatCepat() {
+    if (!orderId) return;
+    fetch(API + "/topup/public-status/" + encodeURIComponent(orderId))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) render(d); })
+      .catch(function () {});
+  }
+
   function muat() {
     if (!orderId) {
-      el("judul").textContent = "Pesanan tidak ditemukan";
-      el("sub").textContent = "URL tidak memuat ID pesanan.";
-      el("badge").className = "badge bad";
-      el("badge").textContent = "Error";
+      el("judulHalaman").textContent = "Pesanan tidak ditemukan";
+      el("subHalaman").textContent = "URL tidak memuat ID pesanan.";
       return;
     }
-    fetch(API + "/topup/public-status/" + encodeURIComponent(orderId))
+    fetch(API + "/topup/" + encodeURIComponent(orderId) + "/cek-qris")
       .then(function (r) { if (!r.ok) throw new Error("Pesanan tidak ditemukan"); return r.json(); })
-      .then(function (d) { render(d); if (d.qr_content) mulaiHitung(d); })
+      .then(render)
       .catch(function (e) {
-        el("badge").className = "badge bad";
-        el("badge").textContent = "Error";
-        pesan(e.message || "Gagal memuat status.");
+        el("statusBox").className = "status bad";
+        el("statusTeks").textContent = e.message;
+        pesan(e.message);
         if (timer) clearInterval(timer);
       });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     el("btnCek").addEventListener("click", function () {
-      pesan("Memeriksa status pembayaran…", "ok");
+      pesan("Memeriksa pembayaran…", "ok");
       muat();
-      setTimeout(function () { pesan("Belum ada perubahan. Status diperbarui otomatis tiap 5 detik.", "ok"); }, 2500);
+      setTimeout(function () { pesan("Belum ada perubahan. Halaman ini memeriksa otomatis tiap 5 detik.", "ok"); }, 2500);
     });
-    el("btnSalin").addEventListener("click", function (e) {
-      e.preventDefault();
-      if (!orderId) return;
-      navigator.clipboard.writeText(orderId).then(function () {
-        el("btnSalin").textContent = "ID disalin";
-      }).catch(function () {
-        pesan("ID pesanan: " + orderId);
-      });
-    });
-    muat();
-    timer = setInterval(muat, 5000);
+    muatCepat();
+    setTimeout(muat, 600);
+    timer = setInterval(function () { if (!selesai) muat(); }, 5000);
   });
 })();

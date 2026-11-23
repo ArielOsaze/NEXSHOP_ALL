@@ -2174,9 +2174,27 @@ exports.create = async (req, res) => {
                 await supabase.from("topup_orders").update({ status: "failed" }).eq("id", orderId);
                 return res.status(503).json({ message: "QRIS merchant belum dikonfigurasi." });
             }
+            // Kode unik 1–999: dua order dengan nominal sama tidak akan pernah
+            // bertabrakan, sehingga pencocokan transaksi tidak ambigu.
+            let kodeUnik = 0;
+            for (let c = 1; c <= 999; c++) {
+                const { data: bentrok } = await supabase
+                    .from("topup_orders")
+                    .select("id")
+                    .eq("payment_method", "qris_statis")
+                    .eq("harga", total + c)
+                    .gte("created_at", new Date(Date.now() - 24 * 3600 * 1000).toISOString())
+                    .limit(1);
+                if (!bentrok || !bentrok.length) { kodeUnik = c; break; }
+            }
+            const totalAkhir = total + kodeUnik;
+            if (kodeUnik > 0) {
+                await supabase.from("topup_orders").update({ harga: totalAkhir }).eq("id", orderId);
+            }
+
             let qrString;
             try {
-                qrString = bikinQrisDinamis(qris_statis, total);
+                qrString = bikinQrisDinamis(qris_statis, totalAkhir);
             } catch (e) {
                 await supabase.from("topup_orders").update({ status: "failed" }).eq("id", orderId);
                 return res.status(500).json({ message: "QRIS merchant tidak valid: " + e.message });
@@ -2188,7 +2206,8 @@ exports.create = async (req, res) => {
                 orderId,
                 flow: "static",
                 qrString,
-                amount: total
+                amount: totalAkhir,
+                kode_unik: kodeUnik
             });
         }
 
@@ -2479,7 +2498,7 @@ exports.getPublicStatus = async (req, res) => {
     try {
         const { data, error } = await supabase
             .from("topup_orders")
-            .select("id, status, harga, nama_produk, tujuan, target_kind, payment_method, qr_content, created_at")
+            .select("id, status, harga, nama_produk, tujuan, target_kind, payment_method, qr_content, created_at, recipient_email")
             .eq("id", req.params.id)
             .maybeSingle();
 
@@ -2493,8 +2512,13 @@ exports.getPublicStatus = async (req, res) => {
         // qr_content hanya berguna selama order belum dibayar; setelah itu
         // tidak perlu lagi ikut dikirim ke publik.
         if (String(data.status || "").toLowerCase() !== "pending") delete publicFields.qr_content;
+        // Email disamarkan: cukup untuk konfirmasi visual, tidak membocorkan alamat penuh.
+        const email = String(publicFields.recipient_email || "");
+        delete publicFields.recipient_email;
+        const emailSamar = email ? email.replace(/^(.).*(@.*)$/, "$1***$2") : null;
         res.json({
             ...publicFields,
+            email_samar: emailSamar,
             tujuan: data.target_kind === "recipient_phone" ? null : data.tujuan,
             target_label: data.target_kind === "recipient_phone" ? "Voucher Game" : "Tujuan"
         });
@@ -4451,13 +4475,15 @@ ${bodyHash}`;
 
 // Dipakai poller GoBiz: tandai satu order lunas lalu kirim ke supplier.
 // Sengaja diekspor supaya logika status tetap satu tempat dengan webhook lain.
-exports.tandaiLunasGobiz = async (orderId, nominal, keterangan) => {
+exports.tandaiLunasGobiz = async (orderId, nominal, keterangan, refTrx) => {
     const { data: order } = await supabase.from("topup_orders").select("*").eq("id", orderId).maybeSingle();
     if (!order || order.status !== "pending") return { ok: false, alasan: "order tidak pending" };
 
+    const patch = { status: "processing", payment_status: "paid", updated_at: new Date().toISOString() };
+    if (refTrx) patch.payment_no = "gobiz:" + refTrx;
     const { data: upd, error } = await supabase
         .from("topup_orders")
-        .update({ status: "processing", payment_status: "paid", updated_at: new Date().toISOString() })
+        .update(patch)
         .eq("id", orderId)
         .eq("status", "pending")
         .select();
@@ -4480,6 +4506,7 @@ exports.tandaiLunasGobiz = async (orderId, nominal, keterangan) => {
 
 // Dipanggil halaman pembayaran saat masih pending: memicu pemeriksaan
 // riwayat GoBiz untuk SATU order saja, lalu mengembalikan status publiknya.
+let cekTerakhir = 0;
 exports.cekQrisOrder = async (req, res) => {
     const id = String(req.params.id || "").trim();
     if (!/^[A-Z0-9]{10,40}$/i.test(id)) return res.status(400).json({ message: "ID pesanan tidak valid" });
@@ -4490,7 +4517,9 @@ exports.cekQrisOrder = async (req, res) => {
             .eq("id", id)
             .maybeSingle();
         if (!order) return res.status(404).json({ message: "Pesanan tidak ditemukan" });
-        if (order.status === "pending" && order.payment_method === "qris_statis") {
+        const sekarang = Date.now();
+        if (order.status === "pending" && order.payment_method === "qris_statis" && sekarang - cekTerakhir > 8000) {
+            cekTerakhir = sekarang;
             try {
                 await require("../services/gobizService").cocokkanPembayaran({ menit: 180, orderId: id });
             } catch (e) {
@@ -4500,13 +4529,36 @@ exports.cekQrisOrder = async (req, res) => {
         }
         const { data: segar } = await supabase
             .from("topup_orders")
-            .select("id,status,harga,nama_produk,tujuan,target_kind,qr_content,created_at")
+            .select("id,status,harga,nama_produk,tujuan,target_kind,qr_content,created_at,recipient_email")
             .eq("id", id)
             .maybeSingle();
         if (String(segar.status || "").toLowerCase() !== "pending") delete segar.qr_content;
+        const em = String(segar.recipient_email || "");
+        delete segar.recipient_email;
+        segar.email_samar = em ? em.replace(/^(.).*(@.*)$/, "$1***$2") : null;
         res.json(segar);
     } catch (err) {
         console.log("cekQrisOrder:", err.message);
         res.status(500).json({ message: "Server Error" });
+    }
+};
+
+// QR dibuat di server sendiri: tidak mengirim isi QRIS ke layanan pihak ketiga.
+exports.qrOrderPng = async (req, res) => {
+    try {
+        const { data } = await supabase
+            .from("topup_orders")
+            .select("id,status,qr_content")
+            .eq("id", req.params.id)
+            .maybeSingle();
+        if (!data || !data.qr_content) return res.status(404).end();
+        const QRCode = require("qrcode");
+        const buf = await QRCode.toBuffer(data.qr_content, { type: "png", width: 480, margin: 1, errorCorrectionLevel: "M" });
+        res.set("Content-Type", "image/png");
+        res.set("Cache-Control", "no-store");
+        res.send(buf);
+    } catch (err) {
+        console.log("qrOrderPng:", err.message);
+        res.status(500).end();
     }
 };

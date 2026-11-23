@@ -102,15 +102,42 @@
       });
   }
 
+  // Isi otomatis dari data yang tersimpan: kontak terakhir atau profil login.
+  function prefillKontak() {
+    var email = "", telepon = "";
+    try {
+      var k = JSON.parse(localStorage.getItem("nexshop_contact") || "{}");
+      email = k.email || ""; telepon = k.telepon || "";
+      if (!email || !telepon) {
+        var u = JSON.parse(localStorage.getItem("nexshop_user") || "null") || {};
+        email = email || u.email || "";
+        telepon = telepon || u.telepon || u.phone || u.whatsapp || "";
+      }
+    } catch (e) { /* localStorage bisa diblokir */ }
+    if (email && !el("email").value) el("email").value = email;
+    if (telepon && !el("telepon").value) el("telepon").value = telepon;
+  }
+
+  function simpanKontak() {
+    try {
+      localStorage.setItem("nexshop_contact", JSON.stringify({
+        email: el("email").value.trim(),
+        telepon: el("telepon").value.trim()
+      }));
+    } catch (e) { /* abaikan */ }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    prefillKontak();
     el("denoms").addEventListener("click", function (e) {
       var b = e.target.closest(".denom");
       if (b) pilih(Number(b.getAttribute("data-i")));
     });
     el("tujuan").addEventListener("input", segarkan);
     el("server").addEventListener("input", segarkan);
-    el("email").addEventListener("input", segarkan);
-    el("telepon").addEventListener("input", segarkan);
+    el("email").addEventListener("input", function () { simpanKontak(); segarkan(); });
+    el("telepon").addEventListener("input", function () { simpanKontak(); segarkan(); });
     muat();
+    segarkan();
   });
 })();

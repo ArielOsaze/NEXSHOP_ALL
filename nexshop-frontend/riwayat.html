@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riwayat pesanan — NexShop</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/images/nexshop-logo-transparent.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A1418;--ink2:#2E4045;--muted:#4A5A63;--line:#E2DCD0;--paper:#FBFAF7;--soft:#F1EDE4;--cyan:#067A93;--ok:#0F7B4F;--bad:#B42318;--warn:#B54708}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top-in{max-width:820px;margin:0 auto;height:66px;padding:0 24px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px}
+.brand img{width:32px;height:32px;object-fit:contain}
+.top a.kanan{margin-left:auto;font-size:13.5px;color:var(--muted);text-decoration:none}
+.wrap{max-width:820px;margin:0 auto;padding:28px 24px 56px}
+h1{font:600 26px "Space Grotesk",sans-serif;margin:0 0 6px}
+p.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.daftar{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:inherit}
+.item:hover{border-color:var(--cyan)}
+.item b{font-size:14.5px}
+.item small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.item .kanan{text-align:right}
+.item .harga{font:600 14px Inter,sans-serif}
+.badge{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.badge.ok{background:#ECFDF3;color:var(--ok);border-color:#A6F4C5}
+.badge.pending{background:#FFF7E6;color:var(--warn);border-color:#F5C26B}
+.badge.bad{background:#FEF3F2;color:var(--bad);border-color:#FDA29B}
+.kosong{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center;color:var(--muted)}
+.kosong a{color:var(--cyan);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/"><img src="/images/nexshop-logo-transparent.webp" alt="NexShop">NexShop</a>
+  <a class="kanan" href="/topup">Top up lagi</a>
+</div></header>
+<main class="wrap">
+  <h1>Riwayat pesanan</h1>
+  <p class="sub">Pesanan yang dibuat dari perangkat ini. Klik untuk membuka pembayaran atau invoice.</p>
+  <div class="daftar" id="daftar"><div class="kosong">Memuat…</div></div>
+</main>
+<footer style="max-width:760px;margin:18px auto 0;font-size:12px;color:#4A5A63;display:flex;gap:14px;flex-wrap:wrap"><span>© 2026 NexShop</span><a href="/syarat" style="color:#067A93;text-decoration:none">Syarat &amp; Ketentuan</a><span style="margin-left:auto">Powered by <a href="https://xinet.id" style="color:#067A93;text-decoration:none">Xinet Group</a></span></footer>
+<script src="/riwayat-app.js?v=20261124-rw1" defer></script>
+</body>
+</html>

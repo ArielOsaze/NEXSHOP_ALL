@@ -240,12 +240,13 @@ async function ambilTransaksi({ menit = 90, sudahRefresh = false } = {}) {
         const mentah =
             t.gross_amount ?? t.real_gross_amount ?? (typeof t.amount === "object" ? t.amount?.value : t.amount);
         const angka = Number(String(mentah ?? "").replace(/[^0-9]/g, "")) || 0;
-        // merchant-analytics mengirim sen (x100); sebagian endpoint mengirim rupiah.
-        const rupiah = angka > 100000000 ? Math.round(angka / 100) : angka;
+        // merchant-analytics mengirim gross_amount dalam SEN (x100), bukan rupiah.
+        // Contoh nyata: 162900 = Rp 1.629.
+        const rupiah = Math.round(angka / 100);
         return {
             id: t.id || t.transaction_id || t.reference_id || null,
             waktu: t.transaction_time || t.settlement_time || t.created_at || null,
-            status: String(t.status || "").toUpperCase(),
+            status: String(t.transaction_status || t.status || t.payment_status || "").toUpperCase(),
             nominal: rupiah,
             mentah: angka
         };
@@ -268,16 +269,26 @@ async function cocokkanPembayaran({ menit = 90, orderId = null } = {}) {
     if (orderId) kueri = kueri.eq("id", orderId);
     const { data: order } = await kueri;
 
+    // Transaksi yang sudah pernah dipakai order lain tidak boleh dipakai lagi.
+    const { data: terpakai } = await supabase
+        .from("topup_orders")
+        .select("payment_no")
+        .like("payment_no", "gobiz:%")
+        .gte("created_at", sejak);
+    const sudahDipakai = new Set((terpakai || []).map((o) => String(o.payment_no).replace("gobiz:", "")));
+
     const hasil = [];
     for (const trx of lunas) {
+        if (trx.id && sudahDipakai.has(String(trx.id))) continue;
         const kandidat = (order || []).filter((o) => Number(o.harga) === Number(trx.nominal));
         if (!kandidat.length) continue;
         kandidat.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
         const target = kandidat[0];
-        const r = await topupController.tandaiLunasGobiz(target.id, trx.nominal, "GoBiz " + (trx.id || ""));
+        const r = await topupController.tandaiLunasGobiz(target.id, trx.nominal, "GoBiz " + (trx.id || ""), trx.id);
         if (r.ok) {
             hasil.push(r);
             order.splice(order.indexOf(target), 1);
+            if (trx.id) sudahDipakai.add(String(trx.id));
         }
     }
     return { diperiksa: daftar.length, lunas: lunas.length, dicocokkan: hasil.length };

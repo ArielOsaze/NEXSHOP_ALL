@@ -11,6 +11,11 @@
   var server = (q.get("server") || "").trim();
   var email = (q.get("email") || "").trim();
   var telepon = (q.get("telepon") || "").trim();
+  try {
+    var kontak = JSON.parse(localStorage.getItem("nexshop_contact") || "{}");
+    email = email || kontak.email || "";
+    telepon = telepon || kontak.telepon || "";
+  } catch (e) { /* abaikan */ }
 
   var grup = null, produk = null;
 
@@ -18,9 +23,9 @@
   function pesan(t) { var p = el("pesan"); p.textContent = t; p.className = "pesan on err"; }
 
   function segarkan() {
-    var emailKini = email || (el("email") ? el("email").value.trim() : "");
+    var emailKini = email;
     var tujuanKini = tujuan || (el("tujuan") ? el("tujuan").value.trim() : "");
-    var hpKini = telepon || (el("telepon") ? el("telepon").value.trim() : "");
+    var hpKini = telepon;
     el("rEmail").textContent = emailKini || "belum diisi";
     el("rTujuan").textContent = tujuanKini || "belum diisi";
     el("rHp").textContent = hpKini || "belum diisi";
@@ -63,13 +68,9 @@
       el("formTujuan").hidden = false;
       el("tujuan").addEventListener("input", segarkan);
     }
-    if (!email) {
-      el("formEmail").hidden = false;
-      el("email").addEventListener("input", segarkan);
-    }
-    if (!telepon) {
-      el("formHp").hidden = false;
-      el("telepon").addEventListener("input", segarkan);
+    if (!email || !telepon) {
+      el("pesan").className = "pesan on err";
+      el("pesan").textContent = "Email/No. HP belum ada. Kembali ke halaman produk untuk melengkapinya.";
     }
     segarkan();
   }
@@ -94,9 +95,9 @@
 
   function bayar() {
     if (!produk) return;
-    var emailKini = email || (el("email") ? el("email").value.trim() : "");
+    var emailKini = email;
     var tujuanKini = tujuan || (el("tujuan") ? el("tujuan").value.trim() : "");
-    var hpKini = telepon || (el("telepon") ? el("telepon").value.trim() : "");
+    var hpKini = telepon;
     var tombol = el("btnBayar");
     tombol.disabled = true;
     tombol.textContent = "Membuat pesanan…";
