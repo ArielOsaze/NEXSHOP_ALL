@@ -14,19 +14,24 @@
   function segarkan() {
     var tujuan = el("tujuan").value.trim();
     var server = el("server").value.trim();
+    var email = el("email").value.trim();
+    var telepon = el("telepon").value.trim();
     var butuhServer = !!(grup && grup.butuh_server_id);
     el("rTujuan").textContent = tujuan || "—";
     if (grup && grup.butuh_server_id) {
       el("barisServer").hidden = false; el("rServer").hidden = false;
       el("rServer").textContent = server || "—";
     }
-    var siap = !!(terpilih && tujuan && (!butuhServer || server));
+    var hpBersih = telepon.replace(/[^0-9]/g, "");
+    var emailOk = email.indexOf("@") > 0 && email.indexOf(".") > email.indexOf("@");
+    var hpValid = hpBersih.length >= 10 && (hpBersih.indexOf("08") === 0 || hpBersih.indexOf("628") === 0);
+    var siap = !!(terpilih && tujuan && emailOk && hpValid && (!butuhServer || server));
     var btn = el("btnLanjut");
     btn.setAttribute("aria-disabled", String(!siap));
     btn.style.pointerEvents = siap ? "auto" : "none";
     btn.style.opacity = siap ? "1" : ".45";
     if (siap) {
-      var q = "?slug=" + encodeURIComponent(slug) + "&produk=" + encodeURIComponent(terpilih.kode_produk) + "&tujuan=" + encodeURIComponent(tujuan);
+      var q = "?slug=" + encodeURIComponent(slug) + "&produk=" + encodeURIComponent(terpilih.kode_produk) + "&tujuan=" + encodeURIComponent(tujuan) + "&email=" + encodeURIComponent(email) + "&telepon=" + encodeURIComponent(telepon);
       if (server) q += "&server=" + encodeURIComponent(server);
       btn.href = "/checkout" + q;
     } else {
@@ -104,6 +109,8 @@
     });
     el("tujuan").addEventListener("input", segarkan);
     el("server").addEventListener("input", segarkan);
+    el("email").addEventListener("input", segarkan);
+    el("telepon").addEventListener("input", segarkan);
     muat();
   });
 })();

@@ -1,127 +1,114 @@
-/* Checkout NexShop — halaman terpisah, dipanggil dengan ?slug=<layanan>&produk=<kode> */
+/* Konfirmasi pesanan: semua data sudah dipilih di halaman layanan. */
 (function () {
   "use strict";
-
   var API = "/api";
   var el = function (id) { return document.getElementById(id); };
-  var params = new URLSearchParams(location.search);
-  var slug = (params.get("slug") || "").trim();
-  var kodeAwal = (params.get("produk") || "").trim();
-  var tujuanAwal = (params.get("tujuan") || "").trim();
-  var serverAwal = (params.get("server") || "").trim();
+  var q = new URLSearchParams(location.search);
 
-  var grup = null;
-  var produk = [];
-  var terpilih = null;
-  var orderId = null;
-  var timer = null;
+  var slug = (q.get("slug") || "").trim();
+  var kode = (q.get("produk") || "").trim();
+  var tujuan = (q.get("tujuan") || "").trim();
+  var server = (q.get("server") || "").trim();
+  var email = (q.get("email") || "").trim();
+  var telepon = (q.get("telepon") || "").trim();
 
-  function rupiah(n) {
-    n = Number(n || 0);
-    return "Rp " + n.toLocaleString("id-ID");
-  }
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function pesan(teks, jenis) {
-    var p = el("pesan");
-    p.textContent = teks;
-    p.className = "pesan on " + (jenis || "err");
+  var grup = null, produk = null;
+
+  function rupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
+  function pesan(t) { var p = el("pesan"); p.textContent = t; p.className = "pesan on err"; }
+
+  function segarkan() {
+    var emailKini = email || (el("email") ? el("email").value.trim() : "");
+    var tujuanKini = tujuan || (el("tujuan") ? el("tujuan").value.trim() : "");
+    var hpKini = telepon || (el("telepon") ? el("telepon").value.trim() : "");
+    el("rEmail").textContent = emailKini || "belum diisi";
+    el("rTujuan").textContent = tujuanKini || "belum diisi";
+    el("rHp").textContent = hpKini || "belum diisi";
+    var hpBersih = hpKini.replace(/[^0-9]/g, "");
+    var emailOk = emailKini.indexOf("@") > 0 && emailKini.indexOf(".") > emailKini.indexOf("@");
+    var hpValid = hpBersih.length >= 10 && (hpBersih.indexOf("08") === 0 || hpBersih.indexOf("628") === 0);
+    var siap = !!(produk && tujuanKini && emailOk && hpValid);
+    el("btnBayar").disabled = !siap;
   }
 
-  function pilih(i) {
-    terpilih = produk[i];
-    Array.prototype.forEach.call(el("denoms").querySelectorAll(".denom"), function (b, idx) {
-      b.setAttribute("aria-pressed", String(idx === i));
-    });
-    el("rProduk").textContent = terpilih.nama || terpilih.kode_produk;
-    el("rTotal").textContent = rupiah(terpilih.harga_jual);
+  function tampil(d) {
+    grup = d;
+    el("namaLayanan").textContent = d.name || "Layanan";
+    el("ketLayanan").textContent = d.category || "";
+    if (d.logo) el("ikon").src = d.logo;
+    document.title = "Konfirmasi " + (d.name || "pesanan") + " — NexShop";
+
+    var daftar = (d.products || []).filter(function (p) { return p.is_active !== false; });
+    produk = daftar.filter(function (p) { return String(p.kode_produk) === kode; })[0] || null;
+
+    if (!produk) {
+      pesan("Nominal tidak ditemukan. Kembali dan pilih ulang.");
+      el("linkUbah").href = "/game?slug=" + encodeURIComponent(slug);
+      return;
+    }
+
+    el("rProduk").textContent = produk.nama || produk.kode_produk;
+    el("rTotal").textContent = rupiah(produk.harga_jual);
+    el("linkUbah").href = "/game?slug=" + encodeURIComponent(slug) +
+      (tujuan ? "&tujuan=" + encodeURIComponent(tujuan) : "") +
+      (server ? "&server=" + encodeURIComponent(server) : "");
+
+    if (d.butuh_server_id || server) {
+      el("dtServer").hidden = false;
+      el("rServer").hidden = false;
+      el("rServer").textContent = server || "belum diisi";
+    }
+
+    if (!tujuan) {
+      el("formTujuan").hidden = false;
+      el("tujuan").addEventListener("input", segarkan);
+    }
+    if (!email) {
+      el("formEmail").hidden = false;
+      el("email").addEventListener("input", segarkan);
+    }
+    if (!telepon) {
+      el("formHp").hidden = false;
+      el("telepon").addEventListener("input", segarkan);
+    }
     segarkan();
   }
 
-  function segarkan() {
-    var tujuan = el("tujuan").value.trim();
-    var email = el("email").value.trim();
-    var server = el("server").value.trim();
-    el("rTujuan").textContent = tujuan || "—";
-    var butuhServer = !!(grup && grup.butuh_server_id);
-    var lengkap = terpilih && tujuan && /\S+@\S+\.\S+/.test(email) && (!butuhServer || server);
-    el("btnBayar").disabled = !lengkap;
-  }
-
-  function renderProduk() {
-    if (!produk.length) {
-      el("denoms").innerHTML = '<p class="hint">Belum ada nominal untuk layanan ini.</p>';
-      return;
-    }
-    el("denoms").innerHTML = produk.map(function (p, i) {
-      var nama = p.nama || p.kode_produk || "Nominal";
-      return '<button class="denom" type="button" data-i="' + i + '" aria-pressed="false">' +
-        "<b>" + esc(nama) + "</b><strong>" + rupiah(p.harga_jual) + "</strong></button>";
-    }).join("");
-    var idx = 0;
-    if (kodeAwal) {
-      var ketemu = produk.findIndex(function (p) { return String(p.kode_produk) === kodeAwal; });
-      if (ketemu >= 0) idx = ketemu;
-    }
-    pilih(idx);
-  }
-
-  function tampilkanGrup(g) {
-    grup = g;
-    el("namaLayanan").textContent = g.name || g.nama || "Layanan";
-    el("ketLayanan").textContent = g.category || g.kategori || "";
-    if (g.logo) el("ikon").src = g.logo;
-    el("rLayanan").textContent = g.name || g.nama || "—";
-    document.title = (g.name || "Checkout") + " — Checkout NexShop";
-
-    if (g.butuh_server_id) {
-      el("fieldServer").hidden = false;
-      el("labelTujuan").textContent = "User ID";
-      el("hintTujuan").textContent = "Masukkan User ID akun game, bukan nickname.";
-    }
-    produk = (g.products || []).filter(function (p) {
-      return p.is_active !== false && String(p.status || "").toLowerCase() !== "inactive";
-    });
-    renderProduk();
-  }
-
   function muat() {
-    if (!slug) {
-      pesan("Slug layanan tidak ada di URL. Buka checkout dari halaman katalog.");
-      el("namaLayanan").textContent = "Layanan tidak ditemukan";
+    if (!slug || !kode) {
+      pesan("Data pesanan tidak lengkap. Kembali ke katalog.");
       return;
     }
     fetch(API + "/topup/catalog/group/game/slug/" + encodeURIComponent(slug))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (d) return d;
-        return fetch(API + "/topup/catalog/group/operator/slug/" + encodeURIComponent(slug))
-          .then(function (r) { return r.ok ? r.json() : null; });
+        return fetch(API + "/topup/catalog/group/operator/slug/" + encodeURIComponent(slug)).then(function (r) { return r.ok ? r.json() : null; });
       })
       .then(function (d) {
-        if (!d) throw new Error("Layanan tidak ditemukan");
-        tampilkanGrup(d);
+        if (!d) throw new Error("tidak ditemukan");
+        tampil(d);
       })
-      .catch(function () {
-        el("namaLayanan").textContent = "Layanan tidak ditemukan";
-        pesan("Layanan tidak ditemukan. Kembali ke katalog dan pilih ulang.");
-      });
+      .catch(function () { pesan("Layanan tidak ditemukan. Kembali ke katalog."); });
   }
 
   function bayar() {
-    if (!terpilih) return;
-    el("btnBayar").disabled = true;
-    el("btnBayar").textContent = "Membuat pesanan…";
+    if (!produk) return;
+    var emailKini = email || (el("email") ? el("email").value.trim() : "");
+    var tujuanKini = tujuan || (el("tujuan") ? el("tujuan").value.trim() : "");
+    var hpKini = telepon || (el("telepon") ? el("telepon").value.trim() : "");
+    var tombol = el("btnBayar");
+    tombol.disabled = true;
+    tombol.textContent = "Membuat pesanan…";
+
     var body = {
-      kode_produk: terpilih.kode_produk,
-      tujuan: el("tujuan").value.trim(),
-      recipient_email: el("email").value.trim(),
+      kode_produk: produk.kode_produk,
+      tujuan: tujuanKini,
+      recipient_email: emailKini,
+      recipient_phone: hpKini,
       payment_method: "qris_statis"
     };
-    if (grup && grup.butuh_server_id) body.server_id = el("server").value.trim();
+    if (grup && grup.butuh_server_id) body.server_id = server;
 
     fetch(API + "/topup", {
       method: "POST",
@@ -131,63 +118,20 @@
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.message || "Gagal membuat pesanan");
-        orderId = res.d.orderId;
-        if (res.d.flow === "static" || res.d.flow === "direct") {
-          // Halaman pembayaran terpisah: QR, nominal, dan status punya URL sendiri
-          // supaya bisa dibuka ulang tanpa membuat pesanan baru.
-          location.href = "/bayar?order=" + encodeURIComponent(orderId);
-        } else if (res.d.flow === "direct" && res.d.paymentData && res.d.paymentData.qrContent) {
-          var pd = res.d.paymentData;
-          el("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(pd.qrContent);
-          el("qrNominal").textContent = rupiah(pd.amount);
-          el("qrExpired").textContent = pd.expired ? "Berlaku sampai " + pd.expired : "";
-          el("qris").classList.add("on");
-          pesan("Pesanan " + orderId + " dibuat. Scan QRIS untuk membayar.", "ok");
-          pantau();
-        } else if (res.d.paymentUrl) {
-          location.href = res.d.paymentUrl;
+        if (res.d.orderId) {
+          location.href = "/bayar?order=" + encodeURIComponent(res.d.orderId);
         } else {
-          throw new Error("Respons pembayaran tidak dikenali");
+          throw new Error("Respons pesanan tidak dikenali");
         }
       })
       .catch(function (e) {
-        pesan(e.message || "Gagal membuat pesanan. Coba lagi.");
-        el("btnBayar").disabled = false;
-      })
-      .finally(function () { el("btnBayar").textContent = "Bayar dengan QRIS"; });
-  }
-
-  function pantau() {
-    if (timer) clearInterval(timer);
-    timer = setInterval(function () {
-      if (!orderId) return;
-      fetch(API + "/topup/public-status/" + encodeURIComponent(orderId))
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-          if (!d) return;
-          var s = String(d.status || "").toLowerCase();
-          if (s === "paid" || s === "success" || s === "completed" || s === "processing") {
-            el("qrStatus").textContent = "Pembayaran diterima. Pesanan diproses.";
-            clearInterval(timer);
-          } else if (s === "failed" || s === "expired" || s === "cancelled") {
-            el("qrStatus").textContent = "Pembayaran " + s + ".";
-            clearInterval(timer);
-          }
-        })
-        .catch(function () {});
-    }, 5000);
+        pesan(e.message || "Gagal membuat pesanan.");
+        tombol.disabled = false;
+        tombol.textContent = "Bayar dengan QRIS";
+      });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    if (tujuanAwal) el("tujuan").value = tujuanAwal;
-    if (serverAwal) el("server").value = serverAwal;
-    el("tujuan").addEventListener("input", segarkan);
-    el("email").addEventListener("input", segarkan);
-    el("server").addEventListener("input", segarkan);
-    el("denoms").addEventListener("click", function (e) {
-      var b = e.target.closest(".denom");
-      if (b) pilih(Number(b.getAttribute("data-i")));
-    });
     el("btnBayar").addEventListener("click", bayar);
     muat();
   });
