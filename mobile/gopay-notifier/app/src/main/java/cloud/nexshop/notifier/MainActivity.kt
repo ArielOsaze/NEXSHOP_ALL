@@ -166,6 +166,11 @@ class MainActivity : Activity() {
         })
 
         perbaruiStatus()
+
+        // Jalur uji otomatis: adb shell am start ... --ez test true
+        if (intent?.getBooleanExtra("test", false) == true) {
+            root.postDelayed({ kirimUji() }, 800)
+        }
     }
 
     override fun onResume() {
@@ -222,9 +227,6 @@ class MainActivity : Activity() {
         })
         val e = EditText(this).apply {
             inputType = tipe
-            if (tipe == (InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)) {
-                transformationMethod = PasswordTransformationMethod.getInstance()
-            }
             setText(nilai)
             textSize = 13.5f
             setSingleLine(true)
@@ -232,6 +234,10 @@ class MainActivity : Activity() {
             setHintTextColor(muted)
             background = kotak(Color.WHITE, line, 10)
             setPadding(dp(12), dp(10), dp(12), dp(10))
+            // Wajib paling akhir: setSingleLine() mereset transformationMethod.
+            if (tipe == (InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)) {
+                transformationMethod = PasswordTransformationMethod.getInstance()
+            }
         }
         parent.addView(e, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         return e
