@@ -274,16 +274,16 @@ button[type="submit"]:hover {
 
 /* ── Palet segar: kertas hangat, tinta dalam, cyan logo ─────────────────── */
 html body {
-    --nx-paper: #FBFAF7;
-    --nx-paper-2: #F4F1EA;
-    --nx-ink: #0A1418;
-    --nx-ink-2: #2E4045;
-    --nx-line: #E6E1D8;
-    --nx-line-2: #D6CFC2;
-    --nx-accent: #0891B2;
-    --nx-accent-kuat: #00C2E8;
-    --nx-accent-lembut: #E4F7FB;
-    background-color: var(--nx-paper);
+    --nx-paper: #FBFAF7 !important;
+    --nx-paper-2: #F4F1EA !important;
+    --nx-ink: #0A1418 !important;
+    --nx-ink-2: #2E4045 !important;
+    --nx-line: #E6E1D8 !important;
+    --nx-line-2: #D6CFC2 !important;
+    --nx-accent: #0891B2 !important;
+    --nx-accent-kuat: #00C2E8 !important;
+    --nx-accent-lembut: #E4F7FB !important;
+    background-color: #FBFAF7 !important;
 }
 
 /* ── BlurText ───────────────────────────────────────────────────────────── */
