@@ -1,0 +1,142 @@
+/* Hallmark · de-slop global · NexShop 2026
+ * Menghapus sinyal "AI generik" yang terukur:
+ *   - gradien ungu/indigo/violet  -> warna merek solid (cyan/tinta)
+ *   - teks bergradien             -> tinta solid
+ *   - glassmorphism               -> permukaan solid
+ *   - sudut besar + bayangan tebal-> radius 8px, garis rambut
+ *   - Plus Jakarta Sans           -> Inter (body) + Space Grotesk (judul)
+ * Dimuat paling akhir di setiap halaman.
+ */
+
+/* ── Tipografi ──────────────────────────────────────────────────────────── */
+html body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body h5,
+html body h6,
+html body .font-display,
+html body [class*="font-heading"] {
+    font-family: "Space Grotesk", "Sora", system-ui, sans-serif !important;
+    font-style: normal;
+    letter-spacing: -0.03em;
+}
+
+/* Ikon tidak boleh ikut terganti */
+html body i[class*="ph-"],
+html body i.ph,
+html body i.ph-duotone,
+html body i.ph-fill,
+html body .ph-duotone {
+    font-family: "Phosphor-Duotone" !important;
+}
+
+/* ── Gradien: semua latar bergradien jadi solid ─────────────────────────── */
+html body [class*="bg-gradient"],
+html body [class*="from-brand"],
+html body [class*="to-brand"],
+html body [class*="via-"] {
+    background-image: none !important;
+}
+
+/* Teks bergradien -> tinta solid, aksen hanya pada penanda */
+html body [class*="bg-clip-text"],
+html body [style*="background-clip: text"],
+html body [style*="-webkit-background-clip: text"] {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: #0A1418 !important;
+}
+
+/* ── Glassmorphism -> permukaan solid ───────────────────────────────────── */
+html body [class*="backdrop-blur"],
+html body [class*="backdrop-filter"],
+html body [style*="backdrop-filter"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* ── Radius & bayangan: satu bahasa bentuk ──────────────────────────────── */
+html body [class*="rounded-3xl"],
+html body [class*="rounded-2xl"],
+html body [class*="rounded-xl"],
+html body [class*="rounded-lg"] {
+    border-radius: 8px !important;
+}
+
+html body [class*="shadow-2xl"],
+html body [class*="shadow-xl"],
+html body [class*="shadow-lg"],
+html body [class*="shadow-md"] {
+    box-shadow: 0 1px 2px rgba(8, 19, 31, .06) !important;
+}
+
+/* ── Avatar stack "trusted by" -> dihapus, diganti baris fakta ──────────── */
+html body [class*="avatar-stack"],
+html body [class*="avatars-"],
+html body .trusted-avatars {
+    display: none !important;
+}
+
+/* ── Grid fitur 6 kolom -> 3 kolom, lebih lapang ────────────────────────── */
+@media (min-width: 1024px) {
+    html body [class*="grid-cols-6"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+/* ── Warna aksen merek menggantikan indigo/violet ───────────────────────── */
+html body [class*="text-brand-indigo"],
+html body [class*="text-indigo-"],
+html body [class*="text-violet-"],
+html body [class*="text-purple-"] {
+    color: #0891B2 !important;
+}
+
+html body [class*="bg-brand-indigo"],
+html body [class*="bg-indigo-"],
+html body [class*="bg-violet-"],
+html body [class*="bg-purple-"] {
+    background-color: #0891B2 !important;
+}
+
+html body [class*="border-indigo-"],
+html body [class*="border-violet-"],
+html body [class*="border-purple-"] {
+    border-color: #00C2E8 !important;
+}
+
+/* ── Variabel shadcn lama: samakan ke radius merek ──────────────────────── */
+:root {
+    --radius: 8px;
+}
+
+/* Panel kaca pada tombol/kartu: jadikan solid, bukan transparan blur */
+html body .glass-panel,
+html body [class*="glass-panel"] {
+    background: #FFFFFF !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: 1px solid #E6E1D8 !important;
+}
+
+/* Overlay modal tetap boleh gelap, tapi tanpa blur */
+html body .overlay {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(8, 19, 31, .55) !important;
+}
+
+/* Sisa warna ungu/indigo di mana pun */
+html body [style*="#6366f1"], html body [style*="#8b5cf6"],
+html body [style*="#a855f7"], html body [style*="#7c3aed"],
+html body [style*="#4f46e5"] {
+    background-color: #0891B2 !important;
+    background-image: none !important;
+}
