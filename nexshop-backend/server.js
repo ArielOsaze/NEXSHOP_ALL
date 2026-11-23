@@ -247,6 +247,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/promo", promoRoutes);
 app.use("/api/topup", topupRoutes);
 app.use("/api/pay", require("./routes/payRoutes"));
+app.use("/api/gobiz", require("./routes/gobizRoutes"));
 app.use("/api/wallet", walletRoutes);
 app.use("/api/v1/reseller", resellerApiRoutes);
 app.use("/api/reseller", resellerRoutes);
@@ -363,6 +364,7 @@ app.listen(PORT, () => {
     // ke provider live. Set ENABLE_POLLERS=1 di production untuk mengaktifkan.
     if (process.env.ENABLE_POLLERS === "1") {
         startTopupStatusPoller();
+    require("./jobs/gobizPoller").startGobizPoller();
         startRetryPoller();
         startScheduledPublishPoller();
         // Notifikasi berita: Web Push ke HP pembaca + digest WhatsApp/email

@@ -56,3 +56,5 @@ mobile/gopay-notifier/.gradle/
 mobile/gopay-notifier/build/
 mobile/gopay-notifier/app/build/
 mobile/gopay-notifier/local.properties
+
+nexshop-backend/.gobiz-session.json

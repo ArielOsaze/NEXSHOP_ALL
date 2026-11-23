@@ -4448,3 +4448,28 @@ ${bodyHash}`;
         res.status(500).json({ message: "Server Error" });
     }
 };
+
+// Dipakai poller GoBiz: tandai satu order lunas lalu kirim ke supplier.
+// Sengaja diekspor supaya logika status tetap satu tempat dengan webhook lain.
+exports.tandaiLunasGobiz = async (orderId, nominal, keterangan) => {
+    const { data: order } = await supabase.from("topup_orders").select("*").eq("id", orderId).maybeSingle();
+    if (!order || order.status !== "pending") return { ok: false, alasan: "order tidak pending" };
+
+    const { data: upd, error } = await supabase
+        .from("topup_orders")
+        .update({ status: "processing", payment_status: "paid", updated_at: new Date().toISOString() })
+        .eq("id", orderId)
+        .eq("status", "pending")
+        .select();
+    if (error) throw error;
+    if (!upd || !upd.length) return { ok: false, alasan: "sudah diproses" };
+
+    notify("topup", `✅ QRIS lunas ${orderId}: ${order.nama_produk} ke ${order.tujuan} Rp ${Number(nominal).toLocaleString("id-ID")} (${keterangan || "GoBiz"})`);
+    try {
+        await fulfillOrder({ ...order, status: "processing" });
+    } catch (e) {
+        console.log("tandaiLunasGobiz: gagal ke supplier:", e.message);
+        notify("security", `⚠️ Order ${orderId} lunas tapi gagal dikirim ke supplier: ${e.message}`);
+    }
+    return { ok: true, orderId };
+};
