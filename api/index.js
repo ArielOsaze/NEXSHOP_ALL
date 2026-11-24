@@ -16,6 +16,33 @@ process.env.VERCEL = process.env.VERCEL || "1";
 const app = require("../nexshop-backend/server");
 
 module.exports = function handler(req, res) {
+    if ((req.url || "").startsWith("/api/wa-cloud/webhook")) {
+        const wa = require("../nexshop-backend/services/waCloudApi");
+        if (req.method === "GET") {
+            const q = Object.fromEntries(new URL(req.url, "http://x").searchParams);
+            const cek = wa.verifikasiWebhook(q);
+            res.statusCode = cek.ok ? 200 : 403;
+            res.setHeader("Content-Type", "text/plain");
+            res.end(cek.ok ? cek.challenge : "forbidden");
+            return;
+        }
+        let body = req.body;
+        if (!body || typeof body !== "object") {
+            let mentah = "";
+            req.on("data", (c) => { mentah += c; });
+            req.on("end", () => {
+                try { body = JSON.parse(mentah || "{}"); } catch (e) { body = {}; }
+                const acara = wa.bacaEvent(body);
+                if (acara.length) console.log("WA webhook:", JSON.stringify(acara).slice(0, 500));
+                res.statusCode = 200; res.end("ok");
+            });
+            return;
+        }
+        const acara = wa.bacaEvent(body);
+        if (acara.length) console.log("WA webhook:", JSON.stringify(acara).slice(0, 500));
+        res.statusCode = 200; res.end("ok");
+        return;
+    }
     if ((req.url || "").startsWith("/api/_notify")) {
         (async () => {
             const hasil = { gateway: "?", fonnte: "?", email: "?" };

@@ -14,6 +14,7 @@
 
 const axios = require("axios");
 const { getWaApiConfig } = require("./settings");
+const waCloud = require("../services/waCloudApi");
 
 /**
  * Kirim notifikasi ke WhatsApp admin lewat WA API server.
@@ -24,6 +25,20 @@ const { getWaApiConfig } = require("./settings");
  * JANGAN ikut gagal.
  */
 async function sendWhatsAppNotification(message) {
+    // Prioritas: Cloud API resmi kalau kredensialnya ada — tidak butuh
+    // gateway lokal, tunnel, atau VPS.
+    if (waCloud.aktif()) {
+        try {
+            const { targetNumber } = await getWaApiConfig();
+            if (!targetNumber) { console.log("Nomor WA admin belum diisi."); return; }
+            const r = await waCloud.kirimTeks(targetNumber, message);
+            console.log("WA Cloud terkirim:", r.messageId || "ok");
+        } catch (e) {
+            console.log("WA Cloud gagal:", e.response?.data?.error?.message || e.message);
+        }
+        return;
+    }
+
     let url, key, targetNumber;
     try {
         ({ url, key, targetNumber } = await getWaApiConfig());
@@ -40,6 +55,14 @@ async function sendWhatsAppNotification(message) {
     // Jalur utama: gateway WA sendiri. Kalau tidak terjangkau (mis. backend
     // pindah ke Vercel sementara gateway di loopback VPS), pakai Fonnte
     // sebagai cadangan supaya notifikasi admin tidak hilang.
+    // Di Vercel, alamat loopback tidak mungkin dijangkau. Langsung pakai
+    // Fonnte supaya notifikasi tidak menunggu timeout 10 detik lebih dulu.
+    const loopbackDiVercel = process.env.VERCEL && /^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])/.test(url);
+    if (loopbackDiVercel) {
+        await kirimFonnte(message, targetNumber);
+        return;
+    }
+
     try {
         await axios.post(`${url}/send-message`, {
             phone: targetNumber,
@@ -58,6 +81,9 @@ async function sendWhatsAppNotification(message) {
 }
 
 async function kirimFonnte(message, targetNumber) {
+    // Fonnte hanya dipakai kalau sengaja diaktifkan; default mati supaya
+    // notifikasi tidak bergantung pada layanan pihak ketiga.
+    if (process.env.FONNTE_ENABLED !== "1") return false;
     let token = "";
     try {
         const keys = await require("./settings").getApiKeys({ fresh: true });
@@ -83,7 +109,7 @@ async function kirimFonnte(message, targetNumber) {
 }
 
 async function statusNotifikasi() {
-    const hasil = { gateway: "tidak diketahui", fonnte: "tidak diketahui", email: "tidak diketahui" };
+    const hasil = { gateway: "tidak diketahui", cloud: waCloud.aktif() ? "siap" : "belum dikonfigurasi", fonnte: "tidak diketahui", email: "tidak diketahui" };
     try {
         const { url, key } = await getWaApiConfig();
         const r = await axios.get(`${url}/health`, { headers: { "X-API-Key": key }, timeout: 2500 });
