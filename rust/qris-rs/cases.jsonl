@@ -1,0 +1,130 @@
+{"fn":"bikinQrisDinamis","args":[{},[]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[true,{"a":{"b":"c"}}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":["x",true],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":["x",["a",1]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[[],0],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":{"b":"c"}},true],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":"b"},0],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[["a",1],["a",1]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":{"b":"c"}},null],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[0,0],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":"b"},{}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[true,null],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":["x",{}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[[],true],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":{"b":"c"}},[]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[null,["a",1]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[null,{"a":"b"}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[0,{"a":{"b":"c"}}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[[],{"a":{"b":"c"}}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[true,{"a":"b"}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[true,[]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},null],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},{"a":{"b":"c"}}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[[],["a",1]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[null,"x"],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[true,{}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},0],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[[],null],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[true,["a",1]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[["a",1],0],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":["x",0],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":{"b":"c"}},"x"],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":"b"},true],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},"x"],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[[],{}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":"b"},["a",1]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[null,[]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[["a",1],null],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},true],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":"b"},null],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[null,{"a":{"b":"c"}}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[null,true],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":["x","x"],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":{"b":"c"}},0],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[["a",1],{"a":{"b":"c"}}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[null,{}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":["x",null],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[[],"x"],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},{"a":"b"}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[[],{"a":"b"}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[true,0],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[["a",1],{}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":"b"},[]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[true,true],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":["x",{"a":"b"}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"a":"b"},{"a":"b"}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[0,"x"],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[null,null],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[[3,1,2],[]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},[3,1,2]],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"bikinQrisDinamis","args":[{},{}],"error":"QRIS statis tidak valid: Bukan payload QRIS"}
+{"fn":"validasiQris","args":["x"],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[{}],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[["a",1]],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[0],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[{"a":"b"}],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[null],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[true],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[[]],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[{"a":{"b":"c"}}],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[[3,1,2]],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"bacaNominal","args":[null],"ok":null}
+{"fn":"bacaNominal","args":["x"],"ok":null}
+{"fn":"bacaNominal","args":[{"a":"b"}],"ok":null}
+{"fn":"bacaNominal","args":[true],"ok":null}
+{"fn":"bacaNominal","args":[0],"ok":null}
+{"fn":"bacaNominal","args":[{}],"ok":null}
+{"fn":"bacaNominal","args":[[]],"ok":null}
+{"fn":"bacaNominal","args":[["a",1]],"ok":null}
+{"fn":"bacaNominal","args":[{"a":{"b":"c"}}],"ok":null}
+{"fn":"bacaNominal","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null}
+{"fn":"bacaNominal","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null}
+{"fn":"bacaNominal","args":[[3,1,2]],"ok":null}
+{"fn":"crc16","args":[0],"ok":"FFFF"}
+{"fn":"crc16","args":[["a",1]],"error":"str.charCodeAt is not a function"}
+{"fn":"crc16","args":[null],"error":"Cannot read properties of null (reading 'length')"}
+{"fn":"crc16","args":[{"a":"b"}],"ok":"FFFF"}
+{"fn":"crc16","args":[true],"ok":"FFFF"}
+{"fn":"crc16","args":[{"a":{"b":"c"}}],"ok":"FFFF"}
+{"fn":"crc16","args":[[]],"ok":"FFFF"}
+{"fn":"crc16","args":["x"],"ok":"1E6F"}
+{"fn":"crc16","args":[{}],"ok":"FFFF"}
+{"fn":"crc16","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"FFFF"}
+{"fn":"crc16","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"FFFF"}
+{"fn":"crc16","args":[[3,1,2]],"error":"str.charCodeAt is not a function"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",1],"ok":"00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI520489995303360540115802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304C7FC"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",7],"ok":"00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI520489995303360540175802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A01630408FC"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",1629],"ok":"00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI520489995303360540416295802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304CFF6"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",1630],"ok":"00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI520489995303360540416305802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A0163046D77"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",50000],"ok":"00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605405500005802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A0163041B19"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",999999],"ok":"00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI52048999530336054069999995802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A01630415F0"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A","1629.4"],"ok":"00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI520489995303360540416295802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304CFF6"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A","1629.6"],"ok":"00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI520489995303360540416305802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A0163046D77"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",0],"error":"Nominal tidak valid"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",-5],"error":"Nominal tidak valid"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A","abc"],"error":"Nominal tidak valid"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",""],"error":"Nominal tidak valid"}
+{"fn":"bikinQrisDinamis","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A",null],"error":"Nominal tidak valid"}
+{"fn":"validasiQris","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A"],"ok":{"valid":true,"merchant":"Xinet Group, Digital & Kr","statis":true}}
+{"fn":"validasiQris","args":[""],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":[null],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":["000201"],"ok":{"valid":false,"alasan":"Tag CRC tidak lengkap"}}
+{"fn":"validasiQris","args":["abc"],"ok":{"valid":false,"alasan":"Bukan payload QRIS"}}
+{"fn":"validasiQris","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A0163040000"],"ok":{"valid":false,"alasan":"CRC tidak cocok"}}
+{"fn":"bacaNominal","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A"],"ok":null}
+{"fn":"bacaNominal","args":[""],"ok":null}
+{"fn":"bacaNominal","args":[null],"ok":null}
+{"fn":"bacaNominal","args":["000201"],"ok":null}
+{"fn":"crc16","args":[""],"ok":"FFFF"}
+{"fn":"crc16","args":["abc"],"ok":"514A"}
+{"fn":"crc16","args":["123456789"],"ok":"29B1"}
+{"fn":"crc16","args":["00020101021126610014COM.GO-JEK.WWW01189360091439029611890210G9029611890303UMI51440014ID.CO.QRIS.WWW0215ID10243153922570303UMI5204899953033605802ID5925Xinet Group, Digital & Kr6008SEMARANG61055026562070703A016304420A"],"ok":"5498"}

@@ -443,7 +443,7 @@
             kepala.className = "tvd-page-head";
             kepala.innerHTML =
                 '<nav class="tvd-page-crumb"><span>' + isi[0] + '</span><b>' + isi[1] + '</b></nav>' +
-                '<h1>' + isi[1] + '</h1><p>' + isi[2] + '</p>';
+                '<h2>' + isi[1] + '</h2><p>' + isi[2] + '</p>';
             view.insertBefore(kepala, view.firstChild);
         });
     }
@@ -489,7 +489,7 @@
         if (!papan || papan.querySelector(".ax-mobile-brand")) return;
         var el = document.createElement("div");
         el.className = "ax-mobile-brand";
-        el.innerHTML = '<img src="/images/nexshop-logo.webp" alt="NexShop" width="32" height="32"><span>NexShop</span>';
+        el.innerHTML = '<img src="/images/nexshop-logo-transparent.webp" alt="NexShop" width="32" height="32"><span>NexShop</span>';
         papan.insertBefore(el, papan.firstChild);
     }
 

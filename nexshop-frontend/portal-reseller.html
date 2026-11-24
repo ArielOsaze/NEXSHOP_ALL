@@ -117,7 +117,7 @@
             <section class="tv-auth-intro" aria-labelledby="portalAuthHeadline">
                 <div class="ax-panel pr-hero-welcome">
                 <div class="ax-brand">
-                    <img class="ax-brand-mark" src="/images/nexshop-logo.webp" alt="NexShop" width="40" height="40">
+                    <img class="ax-brand-mark" src="/images/nexshop-logo-transparent.webp" alt="NexShop" width="40" height="40">
                     <span class="ax-brand-text"><strong>NexShop</strong><small>Partner Portal</small></span>
                 </div>
 
@@ -164,7 +164,7 @@
                     </svg>
                 </div>
 
-                <h1 id="portalAuthHeadline" class="ax-headline">Satu portal untuk jualan produk digital.</h1>
+                <h1 id="portalAuthHeadline" class="ax-headline">Satu portal untuk jualan produk digital.</h2>
                 <p class="ax-sub">Harga modal mitra, katalog tersinkron, dan laporan transaksi dalam satu tempat.</p>
 
                 <div class="ax-divider"></div>
@@ -179,7 +179,7 @@
             </section>
             <div class="tv-guest-auth-wrap tv-auth-card">
                 <div class="tv-auth-card-head">
-                    <img class="tv-auth-card-logo" id="axLoginLogo" src="/images/nexshop-logo.webp" alt="NexShop" width="36" height="36">
+                    <img class="tv-auth-card-logo" id="axLoginLogo" src="/images/nexshop-logo-transparent.webp" alt="NexShop" width="36" height="36">
                     <div>
                         <h2 class="tv-auth-card-title" id="axAuthTitle">Masuk ke akun</h2>
                         <p class="tv-auth-card-subtitle" id="axAuthSubtitle">Selamat datang kembali. Masukkan email dan password untuk melanjutkan.</p>
@@ -639,7 +639,7 @@
         <aside class="tv-sidebar" id="tvSidebar">
             <div class="tv-sidebar-brand">
         <a href="/portal-reseller" class="tv-brand-logo-wrap">
-                    <img src="/images/nexshop-logo.webp" alt="NexShop" data-csp-style="sc155b01ceee6e6">
+                    <img src="/images/nexshop-logo-transparent.webp" alt="NexShop" data-csp-style="sc155b01ceee6e6">
                     <div class="tv-brand-text">
                         <div class="tv-brand-title">
                             <span>NexShop</span> <span class="tv-brand-tag" id="portalBrandTier">MITRA</span>
@@ -775,7 +775,7 @@
 
 <section class="tvd-hello">
                 <div class="tvd-hello-main">
-                    <h1>Selamat <span id="tvdGreetLama">datang</span>, <strong id="tvdNameLama">Mitra</strong></h1>
+                    <h2>Selamat <span id="tvdGreetLama">datang</span>, <strong id="tvdNameLama">Mitra</strong></h2>
                     <p id="tvdDateLama">—</p>
                 </div>
                 <div class="tvd-code">
@@ -881,7 +881,7 @@
 
                 <div class="tvd-head">
                     <div class="tvd-head-left">
-                        <h1 class="tvd-greeting">Halo, <span id="tvdName">Mitra</span> <span class="tvd-wave" aria-hidden="true">&#128075;</span></h1>
+                        <h2 class="tvd-greeting">Halo, <span id="tvdName">Mitra</span> <span class="tvd-wave" aria-hidden="true">&#128075;</span></h2>
                         <p class="tvd-date" id="tvdDate">Memuat tanggal&hellip;</p>
                     </div>
                     <div class="tvd-member">
@@ -1020,7 +1020,7 @@
                     <!-- 1. Kepala halaman -->
                     <header class="tvp-head">
                         <div class="tvp-head-text">
-                            <h1 class="tvp-title">Produk</h1>
+                            <h2 class="tvp-title">Produk</h2>
                             <p class="tvp-subtitle" id="tvpSubtitle">Memuat katalog produk&hellip;</p>
                         </div>
                         <div class="tvp-head-actions">
@@ -1089,7 +1089,7 @@
 
                         <section class="tvp-detail" aria-label="Detail produk">
                             <header class="tvp-detail-head">
-                                <img id="tvpDetailThumb" class="tvp-detail-thumb" src="/images/nexshop-logo.webp" alt="" width="48" height="48">
+                                <img id="tvpDetailThumb" class="tvp-detail-thumb" src="/images/nexshop-logo-transparent.webp" alt="" width="48" height="48">
                                 <div class="tvp-detail-text">
                                     <div class="tvp-detail-title">
                                         <h2 id="tvpDetailName">Semua Operator</h2>
@@ -1163,7 +1163,7 @@
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.6 6.4 5.6 5.6-5.6 5.6"/></svg>
                                 <span class="tvd-crumb-aktif">Deposit</span>
                             </nav>
-                            <h1 class="tvd-dep-title">Deposit</h1>
+                            <h2 class="tvd-dep-title">Deposit</h2>
                             <p class="tvd-dep-sub">Tambah saldo kredit via transfer bank, virtual account, QRIS, atau e-wallet.</p>
                         </div>
                         <div class="tvd-dep-actions">
@@ -1754,7 +1754,7 @@
             for (const key in LOGO_PRESETS) {
                 if (lower.includes(key)) return LOGO_PRESETS[key];
             }
-            return "/images/nexshop-logo.webp";
+            return "/images/nexshop-logo-transparent.webp";
         }
 
         function getProductPhoto(prod) {
@@ -2669,7 +2669,7 @@
 
             let html = `
                 <button type="button" class="tv-operator-pill ${activeOperator === 'all' ? 'active' : ''}" data-operator-index="0">
-                        <img src="/images/nexshop-logo.webp" class="tv-operator-thumb" alt="Semua">
+                        <img src="/images/nexshop-logo-transparent.webp" class="tv-operator-thumb" alt="Semua">
                     <span class="pr-lentur">Semua Operator</span>
                     <span class="pr-teks-kecil">(${filteredByCat.length})</span>
                 </button>
@@ -2694,7 +2694,7 @@
             });
             gridBox.querySelectorAll("img[data-operator-image]").forEach((image) => {
                 image.addEventListener("error", () => {
-                    image.src = "/images/nexshop-logo.webp";
+                    image.src = "/images/nexshop-logo-transparent.webp";
                     image.removeAttribute("data-operator-image");
                 }, { once: true });
             });
@@ -2881,7 +2881,7 @@
 
             if (thumbEl) {
                 const foto = getOperatorLogo(operatorAktif || kategori, sumber[0].operator_logo);
-                thumbEl.src = foto || "/images/nexshop-logo.webp";
+                thumbEl.src = foto || "/images/nexshop-logo-transparent.webp";
             }
         }
 
@@ -2979,7 +2979,7 @@
             });
             gridView.querySelectorAll("img[data-product-image]").forEach((image) => {
                 image.addEventListener("error", () => {
-                    image.src = "/images/nexshop-logo.webp";
+                    image.src = "/images/nexshop-logo-transparent.webp";
                     image.removeAttribute("data-product-image");
                 }, { once: true });
             });
@@ -3027,7 +3027,7 @@
             });
             tbody.querySelectorAll("img[data-table-product-image]").forEach((image) => {
                 image.addEventListener("error", () => {
-                    image.src = "/images/nexshop-logo.webp";
+                    image.src = "/images/nexshop-logo-transparent.webp";
                     image.removeAttribute("data-table-product-image");
                 }, { once: true });
             });
@@ -5254,6 +5254,8 @@ document.addEventListener("DOMContentLoaded", perbaruiSyaratKirim);
     </script>
     <script src="/nexshop-minimal-2026.js?v=20261123-min1" defer></script>
 <script src="/nexshop-bits-2026.js?v=20261123-bits3" defer></script>
+<div style="border-top:1px solid #E2DCD0;margin-top:32px;padding:18px 24px;font:500 12.5px Inter,system-ui,sans-serif;color:#4A5A63;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span>&copy; 2026 NexShop</span><span style="margin-left:auto">Powered by <a href="https://xinet.id" style="color:#067A93;text-decoration:none;font-weight:600">Xinet Group</a></span></div>
+<footer style="border-top:1px solid #E2DCD0;margin-top:32px;padding:18px 24px;font:500 12.5px Inter,system-ui,sans-serif;color:#4A5A63;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span>&copy; 2026 NexShop</span><span style="margin-left:auto">Powered by <a href="https://xinet.id" style="color:#067A93;text-decoration:none;font-weight:600">Xinet Group</a></span></footer>
 </body>
 
 </html>

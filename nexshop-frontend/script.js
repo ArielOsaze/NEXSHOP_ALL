@@ -3911,9 +3911,9 @@ function setTopupRouteStatus(state, message = "") {
     status.classList.toggle("hidden", state === "ready");
     if (detail) detail.classList.toggle("hidden", state !== "ready");
     if (state === "loading") {
-        status.innerHTML = `<div class="topup-route-card"><i class="ph-duotone ph-spinner-gap" aria-hidden="true"></i><h1>Memuat operator…</h1><p>Menyiapkan produk dan harga terbaru dari katalog NexShop.</p></div>`;
+        status.innerHTML = `<div class="topup-route-card"><i class="ph-duotone ph-spinner-gap" aria-hidden="true"></i><h2>Memuat operator…</h2><p>Menyiapkan produk dan harga terbaru dari katalog NexShop.</p></div>`;
     } else if (state === "error") {
-        status.innerHTML = `<div class="topup-route-card"><i class="ph-duotone ph-warning-circle" aria-hidden="true"></i><h1>Operator tidak ditemukan</h1><p>${escapeHtml(message || "Operator ini belum tersedia atau sudah tidak aktif.")}</p><a class="btn-primary btn-cyan" href="/">Kembali ke katalog</a></div>`;
+        status.innerHTML = `<div class="topup-route-card"><i class="ph-duotone ph-warning-circle" aria-hidden="true"></i><h2>Operator tidak ditemukan</h2><p>${escapeHtml(message || "Operator ini belum tersedia atau sudah tidak aktif.")}</p><a class="btn-primary btn-cyan" href="/">Kembali ke katalog</a></div>`;
     } else {
         status.innerHTML = "";
     }
