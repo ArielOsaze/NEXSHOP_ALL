@@ -20,6 +20,7 @@ if (process.env.NODE_ENV === "production") {
 
 require("./config/db");
 
+const imgRoutes = require("./routes/imgRoutes");
 const authRoutes = require("./routes/authRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const saybotRoutes = require("./routes/saybotRoutes");
@@ -245,6 +246,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/promo", promoRoutes);
+app.use("/api/img", imgRoutes);
 app.use("/api/topup", topupRoutes);
 app.use("/api/pay", require("./routes/payRoutes"));
 app.use("/api/gobiz", require("./routes/gobizRoutes"));

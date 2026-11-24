@@ -1,3 +1,12 @@
+
+  // Gambar operator dari CDN supplier diperkecil di server: kualitas tetap,
+  // byte yang diunduh jauh lebih kecil.
+  function nxImg(url, w) {
+    if (!url) return "";
+    if (url.charAt(0) === "/") return url;
+    return "/api/img?w=" + (w || 96) + "&u=" + encodeURIComponent(url);
+  }
+
 (function(){
   var grid = document.getElementById("populer");
   fetch("/api/topup/catalog/games?page=1&limit=12")
@@ -12,7 +21,7 @@
         var logo = g.logo || g.gambar || "/images/nexshop-logo.webp";
         var harga = g.min_price || g.harga_mulai || null;
         return '<a class="card" href="/topup?layanan=' + encodeURIComponent(g.id) + '">'
-          + '<img src="' + logo + '" alt="" loading="lazy">'
+          + '<img src="' + nxImg(logo, 96) + '" alt="" loading="lazy" decoding="async">'
           + '<b>' + nama + '</b>'
           + '<small>' + (g.category || "Layanan") + '</small>'
           + (harga ? '<small>Mulai Rp ' + Number(harga).toLocaleString("id-ID") + '</small>' : '')

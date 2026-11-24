@@ -1,3 +1,12 @@
+
+  // Gambar operator dari CDN supplier diperkecil di server: kualitas tetap,
+  // byte yang diunduh jauh lebih kecil.
+  function nxImg(url, w) {
+    if (!url) return "";
+    if (url.charAt(0) === "/") return url;
+    return "/api/img?w=" + (w || 96) + "&u=" + encodeURIComponent(url);
+  }
+
 (function(){
   var API = "/api";
   var semua = [], kategori = "", terpilih = null, grup = null, produk = null;
@@ -25,7 +34,7 @@
     var ket = g.kategori || g.category || g.jenis || "";
     var harga = g.harga_mulai || g.min_price || g.price || null;
     return '<button class="card" type="button" data-id="'+esc(g.id)+'">'
-      + (ikon ? '<img src="'+esc(ikon)+'" alt="" loading="lazy">' : '<img alt="" src="/images/nexshop-logo.webp">')
+      + (ikon ? '<img src="'+esc(nxImg(ikon, 96))+'" alt="" loading="lazy" decoding="async">' : '<img alt="" src="/images/nexshop-logo.webp">')
       + '<b>'+esc(nama)+'</b>'
       + '<small>'+esc(ket)+'</small>'
       + '<span class="price">'+(harga ? 'Mulai <strong>'+rupiah(harga)+'</strong>' : 'Lihat nominal')+'</span>'

@@ -1,6 +1,15 @@
 /* Marketplace: layanan non-game (pulsa, data, e-wallet, tagihan, PLN) */
 (function () {
   "use strict";
+
+  // Gambar operator dari CDN supplier diperkecil di server: kualitas tetap,
+  // byte yang diunduh jauh lebih kecil.
+  function nxImg(url, w) {
+    if (!url) return "";
+    if (url.charAt(0) === "/") return url;
+    return "/api/img?w=" + (w || 96) + "&u=" + encodeURIComponent(url);
+  }
+
   var API = "/api";
   var el = function (id) { return document.getElementById(id); };
   var semua = [], kategori = "", HASIL = [], TAMPIL = 0, BATCH = 20, terakhir = 0;
@@ -15,7 +24,7 @@
     var ket = g.kategori || g.category || "";
     var harga = g.harga_mulai || g.min_price || g.price || null;
     return '<button class="card" type="button" data-slug="' + esc(slug(g)) + '">'
-      + (ikon ? '<img src="' + esc(ikon) + '" alt="" loading="lazy">' : '<img src="/images/nexshop-logo.webp" alt="">')
+      + (ikon ? '<img src="' + esc(nxImg(ikon, 96)) + '" alt="" loading="lazy" decoding="async">' : '<img src="/images/nexshop-logo.webp" alt="">')
       + '<b>' + esc(nama) + '</b>'
       + '<small>' + esc(ket) + '</small>'
       + '<span class="price">' + (harga ? 'Mulai <strong>' + rupiah(harga) + '</strong>' : 'Lihat nominal') + '</span>'
