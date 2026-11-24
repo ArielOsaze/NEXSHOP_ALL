@@ -870,3 +870,5 @@ html, body { overflow-x: clip; }
   .docs-cta-actions { flex-wrap: wrap !important; max-width: 100% !important; }
   .docs-cta-actions a { max-width: 100% !important; }
 }
+
+img { max-width: 100%; height: auto; }

@@ -25,12 +25,14 @@
       : '<svg class="nx-theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>';
   }
 
-  function pasangTema(t) {
+  function pasangTema(t, simpan) {
     document.documentElement.setAttribute("data-theme", t);
-    try {
-      localStorage.setItem(KUNCI, t);
-      document.cookie = `nexshop_user_theme=${encodeURIComponent(t)}; Path=/; Max-Age=31536000; SameSite=Lax`;
-    } catch (e) { /* abaikan */ }
+    if (simpan) {
+      try {
+        localStorage.setItem(KUNCI, t);
+        document.cookie = `nexshop_user_theme=${encodeURIComponent(t)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+      } catch (e) { /* abaikan */ }
+    }
     var btn = document.getElementById("nx-theme");
     if (btn) {
       btn.setAttribute("aria-label", t === "dark" ? "Mode terang" : "Mode gelap");
@@ -39,6 +41,9 @@
   }
 
   function tombolTema() {
+    var path = location.pathname;
+    var terangPaksa = path.startsWith("/marketplace") || path === "/berita" || path.startsWith("/berita/") || path === "/pasang-iklan" || path.startsWith("/portal-reseller");
+    if (terangPaksa) return;
     var top = document.querySelector(".top-in, .header-inner, header .wrap");
     if (!top || document.getElementById("nx-theme")) return;
     var btn = document.createElement("button");
@@ -52,7 +57,7 @@
     var cta = top.querySelector(".top-cta, .header-actions");
     if (cta) top.insertBefore(btn, cta);
     else top.appendChild(btn);
-    pasangTema(document.documentElement.getAttribute("data-theme") || temaAwal());
+    pasangTema(document.documentElement.getAttribute("data-theme") || temaAwal(), false);
   }
 
   function bottomNav() {
@@ -75,7 +80,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    pasangTema(document.documentElement.getAttribute("data-theme") || temaAwal());
+    pasangTema(document.documentElement.getAttribute("data-theme") || temaAwal(), false);
     tombolTema();
     bottomNav();
   });

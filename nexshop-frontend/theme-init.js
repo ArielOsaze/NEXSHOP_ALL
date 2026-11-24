@@ -90,21 +90,6 @@
         }
         const storedTheme = localStorage.getItem(key);
         const cookieTheme = !isAdmin ? readCookie("nexshop_user_theme") : null;
-        // Portal reseller WAJIB GELAP.
-        //
-        // SEBELUMNYA di sini ada pengecualian yang memaksa halaman ini TERANG
-        // ("desain barunya light mode"). Pemilik toko sudah meminta dark:
-        // "kok jadi light theme ... aku kan mau dark aja".
-        //
-        // Dampak pengecualian lama itu tidak berhenti di warna latar:
-        // `auth-security.js` memilih tema widget Turnstile dengan
-        // `documentElement.classList.contains("dark")`. Karena halaman ini
-        // dipaksa terang, kelas "dark" tidak pernah dipasang, jadi Turnstile
-        // selalu dirender PUTIH di tengah kartu gelap.
-        //
-        // Sekarang: kelas "dark" DIPASANG, jadi Turnstile ikut gelap, dan
-        // preferensi tema tersimpan tidak bisa menimpanya.
-        const dipaksaGelap = document.documentElement.classList.contains("pr-dark");
         const theme = isAdmin
             ? ((storedTheme || cookieTheme) === "light" ? "light" : "dark")
             : ((storedTheme || cookieTheme) === "dark" ? "dark" : "light");
