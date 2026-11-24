@@ -12,11 +12,12 @@
 //
 // items: [{ id, name, price, quantity }, ...] -- harga per UNIT (belum dikali qty)
 // discountAmount: nominal diskon total (Rupiah, sudah dibulatkan idealnya)
+const RUST_AKTIF = process.env.NEXSHOP_RUST_DISABLE !== "1";
 let rustPromo = null;
 try { rustPromo = require("../vendor/promo-wasm"); } catch (e) { rustPromo = null; }
 
 function buildDiscountedIpaymuItems(items, discountAmount) {
-    if (rustPromo) return rustPromo.buildDiscountedIpaymuItems(items, discountAmount);
+    if (rustPromo && RUST_AKTIF) return rustPromo.buildDiscountedIpaymuItems(items, discountAmount);
     const lineTotals = items.map((it) => Math.round(it.price) * it.quantity);
     const subtotal = lineTotals.reduce((s, v) => s + v, 0);
     const discount = Math.max(0, Math.min(Math.round(discountAmount || 0), subtotal));
@@ -39,4 +40,4 @@ function buildDiscountedIpaymuItems(items, discountAmount) {
     });
 }
 
-module.exports = { buildDiscountedIpaymuItems, mesin: rustPromo ? "rust" : "js" };
+module.exports = { buildDiscountedIpaymuItems, mesin: (rustPromo && RUST_AKTIF) ? "rust" : "js" };

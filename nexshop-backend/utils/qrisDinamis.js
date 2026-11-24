@@ -3,6 +3,7 @@
 // Port Rust (WASM) dari modul ini. Kalau wasm tidak tersedia di platform
 // tertentu, implementasi JavaScript di bawah tetap dipakai — perilakunya
 // sudah dibuktikan identik lewat 110 rekaman kasus.
+const RUST_AKTIF = process.env.NEXSHOP_RUST_DISABLE !== "1";
 let rustQris = null;
 try {
     rustQris = require("../vendor/qris-wasm");
@@ -20,7 +21,7 @@ try {
  */
 
 function crc16(str) {
-    if (rustQris) return rustQris.crc16(str);
+    if (rustQris && RUST_AKTIF) return rustQris.crc16(str);
     let crc = 0xffff;
     for (let i = 0; i < str.length; i++) {
         crc ^= str.charCodeAt(i) << 8;
@@ -60,7 +61,7 @@ function normalisasiNominal(nominal) {
 
 /** Validasi payload QRIS: struktur TLV lengkap dan CRC cocok. */
 function validasiQris(payload) {
-    if (rustQris) return rustQris.validasiQris(payload);
+    if (rustQris && RUST_AKTIF) return rustQris.validasiQris(payload);
     const bersih = String(payload || "").trim();
     if (!bersih.startsWith("000201")) return { valid: false, alasan: "Bukan payload QRIS" };
     const idx = bersih.lastIndexOf("6304");
@@ -79,7 +80,7 @@ function validasiQris(payload) {
  * Tag 54 lama (kalau ada) dibuang, tag 63 dihitung ulang.
  */
 function bikinQrisDinamis(payloadStatis, nominal) {
-    if (rustQris) return rustQris.bikinQrisDinamis(payloadStatis, nominal);
+    if (rustQris && RUST_AKTIF) return rustQris.bikinQrisDinamis(payloadStatis, nominal);
     const cek = validasiQris(payloadStatis);
     if (!cek.valid) throw new Error("QRIS statis tidak valid: " + cek.alasan);
 
@@ -105,7 +106,7 @@ function bikinQrisDinamis(payloadStatis, nominal) {
 
 /** Ambil nominal dari QRIS dinamis (untuk verifikasi hasil). */
 function bacaNominal(payload) {
-    if (rustQris) return rustQris.bacaNominal(payload);
+    if (rustQris && RUST_AKTIF) return rustQris.bacaNominal(payload);
     const bersih = String(payload || "").trim();
     const idx = bersih.lastIndexOf("6304");
     if (idx < 0) return null;
@@ -113,4 +114,4 @@ function bacaNominal(payload) {
     return tag ? Number(tag.value) : null;
 }
 
-module.exports = { bikinQrisDinamis, validasiQris, bacaNominal, crc16, mesin: rustQris ? "rust" : "js" };
+module.exports = { bikinQrisDinamis, validasiQris, bacaNominal, crc16, mesin: (rustQris && RUST_AKTIF) ? "rust" : "js" };

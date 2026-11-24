@@ -11,6 +11,7 @@
 // 3. Harga reseller tidak akan pernah menyentuh atau berada di bawah harga modal supplier.
 // ===========================================================
 
+const RUST_AKTIF = process.env.NEXSHOP_RUST_DISABLE !== "1";
 let rustHarga = null;
 try { rustHarga = require("../vendor/reseller-wasm"); } catch (e) { rustHarga = null; }
 
@@ -18,13 +19,13 @@ const MIN_MARGIN_PERSEN = 1.0; // Minimal margin 1% dari modal
 const MIN_MARGIN_FLAT = 100;   // Minimal untung flat Rp 100 untuk produk nominal kecil
 
 function bulatkanRupiah(nilai) {
-    if (rustHarga) return rustHarga.bulatkanRupiah(nilai);
+    if (rustHarga && RUST_AKTIF) return rustHarga.bulatkanRupiah(nilai);
     return Math.round(Number(nilai) || 0);
 }
 
 // Batas terendah harga reseller: modal + margin minimum NexShop
 function lantaiHargaReseller(hargaBeli) {
-    if (rustHarga) return rustHarga.lantaiHargaReseller(hargaBeli);
+    if (rustHarga && RUST_AKTIF) return rustHarga.lantaiHargaReseller(hargaBeli);
     const modal = Number(hargaBeli) || 0;
     if (modal <= 0) return 0;
     const marginPersen = Math.ceil(modal * (1 + MIN_MARGIN_PERSEN / 100));
@@ -34,7 +35,7 @@ function lantaiHargaReseller(hargaBeli) {
 
 // Hitung harga reseller untuk 1 SKU produk
 function hitungHargaReseller(hargaJual, hargaBeli, persen) {
-    if (rustHarga) return rustHarga.hitungHargaReseller(hargaJual, hargaBeli, persen);
+    if (rustHarga && RUST_AKTIF) return rustHarga.hitungHargaReseller(hargaJual, hargaBeli, persen);
     const normal = bulatkanRupiah(hargaJual);
     const modal = bulatkanRupiah(hargaBeli);
     const diskonPersen = Number(persen) || 0;
@@ -88,4 +89,4 @@ function hitungHargaReseller(hargaJual, hargaBeli, persen) {
     };
 }
 
-module.exports = { MIN_MARGIN_PERSEN, MIN_MARGIN_FLAT, lantaiHargaReseller, hitungHargaReseller, bulatkanRupiah, mesin: rustHarga ? "rust" : "js" };
+module.exports = { MIN_MARGIN_PERSEN, MIN_MARGIN_FLAT, lantaiHargaReseller, hitungHargaReseller, bulatkanRupiah, mesin: (rustHarga && RUST_AKTIF) ? "rust" : "js" };
