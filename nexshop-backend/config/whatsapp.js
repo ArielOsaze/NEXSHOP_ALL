@@ -37,6 +37,9 @@ async function sendWhatsAppNotification(message) {
         return;
     }
 
+    // Jalur utama: gateway WA sendiri. Kalau tidak terjangkau (mis. backend
+    // pindah ke Vercel sementara gateway di loopback VPS), pakai Fonnte
+    // sebagai cadangan supaya notifikasi admin tidak hilang.
     try {
         await axios.post(`${url}/send-message`, {
             phone: targetNumber,
@@ -50,7 +53,51 @@ async function sendWhatsAppNotification(message) {
         });
     } catch (err) {
         console.log("Gagal kirim notifikasi WhatsApp (WA API):", err.response?.data || err.message);
+        await kirimFonnte(message, targetNumber);
     }
 }
 
-module.exports = { sendWhatsAppNotification };
+async function kirimFonnte(message, targetNumber) {
+    let token = "";
+    try {
+        const keys = await require("./settings").getApiKeys({ fresh: true });
+        token = String(keys.fonnte_token || process.env.FONNTE_TOKEN || "").trim();
+    } catch (e) {
+        token = String(process.env.FONNTE_TOKEN || "").trim();
+    }
+    if (!token) {
+        console.log("Fonnte tidak dikonfigurasi — notifikasi WhatsApp dilewati.");
+        return false;
+    }
+    try {
+        const r = await axios.post("https://api.fonnte.com/send",
+            new URLSearchParams({ target: targetNumber, message }),
+            { headers: { Authorization: token }, timeout: 15000 });
+        const ok = !!(r.data && r.data.status);
+        if (!ok) console.log("Fonnte menolak:", r.data && r.data.reason);
+        return ok;
+    } catch (e) {
+        console.log("Fonnte gagal:", e.response?.data || e.message);
+        return false;
+    }
+}
+
+async function statusNotifikasi() {
+    const hasil = { gateway: "tidak diketahui", fonnte: "tidak diketahui", email: "tidak diketahui" };
+    try {
+        const { url } = await getWaApiConfig();
+        const r = await axios.get(`${url}/status`, { timeout: 2500 });
+        hasil.gateway = r.status === 200 ? "ok" : "http " + r.status;
+    } catch (e) {
+        hasil.gateway = e.response ? "http " + e.response.status : "tidak terjangkau";
+    }
+    try {
+        const keys = await require("./settings").getApiKeys({ fresh: true });
+        hasil.fonnte = keys.fonnte_token ? "token ada" : "token kosong";
+    } catch (e) {
+        hasil.fonnte = "gagal baca konfigurasi";
+    }
+    return hasil;
+}
+
+module.exports = { sendWhatsAppNotification, statusNotifikasi };

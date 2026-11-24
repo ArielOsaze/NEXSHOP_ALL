@@ -16,6 +16,32 @@ process.env.VERCEL = process.env.VERCEL || "1";
 const app = require("../nexshop-backend/server");
 
 module.exports = function handler(req, res) {
+    if ((req.url || "").startsWith("/api/_notify")) {
+        (async () => {
+            const hasil = { gateway: "?", fonnte: "?", email: "?" };
+            try {
+                const wa = require("../nexshop-backend/config/whatsapp");
+                const st = await wa.statusNotifikasi();
+                hasil.gateway = st.gateway;
+                hasil.fonnte = st.fonnte;
+            } catch (e) { hasil.gateway = "error"; }
+            try {
+                const axios = require("../nexshop-backend/node_modules/axios");
+                const r = await axios.get("https://api.brevo.com/v3/account", {
+                    headers: { "api-key": process.env.BREVO_API_KEY || "" }, timeout: 8000
+                });
+                hasil.email = r.status === 200 ? "ok" : "http " + r.status;
+            } catch (e) {
+                const st = e.response && e.response.status;
+                hasil.email = st === 401 ? "kunci ditolak / IP belum diizinkan" : (st ? "http " + st : "tidak terjangkau");
+            }
+            res.statusCode = 200;
+            res.setHeader("Content-Type", "application/json");
+            res.setHeader("Cache-Control", "no-store");
+            res.end(JSON.stringify(hasil));
+        })();
+        return;
+    }
     if ((req.url || "").startsWith("/api/_engine")) {
         const mesin = {};
         try { mesin.qris = require("../nexshop-backend/utils/qrisDinamis").mesin; } catch (e) { mesin.qris = "error"; }
