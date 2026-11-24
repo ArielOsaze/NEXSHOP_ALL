@@ -1,0 +1,90 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\ariel\\Documents\\NexShop 1.2\\nexshop-backend",
+  "unit": "utils/qrisDinamis.js",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "qris_wasm",
+  "exports": [
+    {
+      "name": "bikinQrisDinamis",
+      "file": "utils/qrisDinamis.js",
+      "line": 69,
+      "params": [
+        {
+          "name": "payloadStatis",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "nominal",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validasiQris",
+      "file": "utils/qrisDinamis.js",
+      "line": 51,
+      "params": [
+        {
+          "name": "payload",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "bacaNominal",
+      "file": "utils/qrisDinamis.js",
+      "line": 94,
+      "params": [
+        {
+          "name": "payload",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "crc16",
+      "file": "utils/qrisDinamis.js",
+      "line": 12,
+      "params": [
+        {
+          "name": "str",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

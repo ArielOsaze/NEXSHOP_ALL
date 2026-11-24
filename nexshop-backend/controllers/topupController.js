@@ -4554,6 +4554,7 @@ exports.qrOrderPng = async (req, res) => {
         if (!data || !data.qr_content) return res.status(404).end();
         const QRCode = require("qrcode");
         const buf = await QRCode.toBuffer(data.qr_content, { type: "png", width: 480, margin: 1, errorCorrectionLevel: "M" });
+        res.set("X-Qris-Engine", require("../utils/qrisDinamis").mesin || "js");
         res.set("Content-Type", "image/png");
         res.set("Cache-Control", "no-store");
         res.send(buf);
