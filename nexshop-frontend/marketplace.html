@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/theme-init.js?v=20261125-r1"></script>
 <title>Marketplace — Pulsa, Data, E-Wallet & Tagihan | NexShop</title>
 <meta name="description" content="Beli pulsa, paket data, saldo e-wallet, token listrik, dan bayar tagihan di NexShop. Bayar QRIS, diproses otomatis.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -23,7 +24,7 @@
 <link rel="stylesheet" href="/fonts-local.css?v=20261124-f1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <style>
-:root{--ink:#0A1418;--ink2:#2E4045;--muted:#4A5A63;--line:#E2DCD0;--line2:#CFC7B8;--paper:#FBFAF7;--paper2:#F1EDE4;--soft:#F1EDE4;--cyan:#067A93;--cyan2:#00A6C4;--r-sm:8px}
+:root{--ink:var(--nx-text);--ink2:var(--nx-text-secondary);--muted:var(--nx-text-secondary);--line:var(--nx-border);--line2:var(--nx-border-strong);--paper:var(--nx-canvas);--paper2:var(--nx-surface-muted);--soft:var(--nx-action-soft);--cyan:var(--nx-action);--cyan2:var(--nx-action-hover);--r-sm:var(--nx-radius-sm)}
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -36,25 +37,25 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.01em}
 .nav{display:flex;gap:4px;margin-left:6px}
 .nav a{padding:8px 12px;border-radius:var(--r-sm);text-decoration:none;color:var(--ink2);font-size:15px;font-weight:500}
 .nav a:hover{background:var(--paper2);color:var(--ink)}
-.nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--nx-surface)}
 .top-cta{margin-left:auto;display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:var(--r-sm);background:#fff;color:var(--ink);font:600 13.5px Inter,sans-serif;text-decoration:none;cursor:pointer}
-.btn-ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--nx-surface);color:var(--ink);font:600 13.5px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn-ink{background:var(--ink);border-color:var(--ink);color:var(--nx-surface)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .hero{padding:40px 0 8px}
 .hero h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 12px;font-weight:600}
 .hero p{color:var(--ink2);font-size:16px;margin:0;max-width:620px}
 .cari{display:flex;gap:8px;margin:24px 0 0;max-width:560px}
-.cari input{flex:1;height:46px;border:1px solid var(--line2);border-radius:var(--r-sm);padding:0 14px;font:inherit;background:#fff}
+.cari input{flex:1;height:46px;border:1px solid var(--line2);border-radius:var(--r-sm);padding:0 14px;font:inherit;background:var(--nx-surface)}
 .cari input:focus{outline:2px solid var(--cyan2);outline-offset:1px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
-.chip{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 13px Inter,sans-serif;color:var(--ink2);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--nx-surface);font:600 13px Inter,sans-serif;color:var(--ink2);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--nx-surface)}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:32px 0 16px}
 .section-head h2{font-size:20px;margin:0}
 .section-head span{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,100%),1fr));gap:12px}
-.card{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--nx-surface);cursor:pointer;text-align:left;font:inherit;color:inherit}
 .card:hover{border-color:var(--cyan)}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--soft)}
 .card b{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/theme-init.js?v=20261125-r1"></script>
 <title>Konfirmasi pesanan — NexShop</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/images/nexshop-route-mark-small.svg" type="image/svg+xml">
@@ -13,7 +14,7 @@
 <link rel="stylesheet" href="/fonts-local.css?v=20261124-f1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <style>
-:root{--ink:#0A1418;--ink2:#2E4045;--muted:#4A5A63;--line:#E2DCD0;--line2:#CFC7B8;--paper:#FBFAF7;--soft:#F1EDE4;--cyan:#067A93;--cyan2:#00A6C4;--bad:#B42318}
+:root{--ink:var(--nx-text);--ink2:var(--nx-text-secondary);--muted:var(--nx-text-secondary);--line:var(--nx-border);--line2:var(--nx-border-strong);--paper:var(--nx-canvas);--soft:var(--nx-action-soft);--cyan:var(--nx-action);--cyan2:var(--nx-action-hover);--bad:var(--nx-danger)}
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -26,14 +27,14 @@ h1,h2{font-family:"Space Grotesk",sans-serif}
 .nav{display:flex;gap:4px;margin-left:6px}
 .nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink2);font-size:15px;font-weight:500}
 .nav a:hover{background:var(--soft);color:var(--ink)}
-.nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--nx-surface)}
 .top-cta{margin-left:auto;display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink);font:600 13.5px Inter,sans-serif;text-decoration:none;cursor:pointer}
-.btn-ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:8px;background:var(--nx-surface);color:var(--ink);font:600 13.5px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn-ink{background:var(--ink);border-color:var(--ink);color:var(--nx-surface)}
 .wrap{max-width:760px;margin:0 auto;padding:28px 24px 56px}
 h1{font-size:28px;margin:0 0 6px;letter-spacing:-.02em}
 .sub{color:var(--muted);margin:0 0 24px;font-size:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.card{background:var(--nx-surface);border:1px solid var(--line);border-radius:10px;padding:24px}
 .layanan{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
 .layanan img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--soft)}
 .layanan b{display:block;font-size:16px}
@@ -46,12 +47,12 @@ dd.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600}
 .total span{color:var(--muted)}
 .total b{font:700 22px "Space Grotesk",sans-serif}
 .aksi{margin-top:20px}
-.btn-bayar{width:100%;height:48px;border:0;border-radius:8px;background:var(--cyan);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+.btn-bayar{width:100%;height:48px;border:0;border-radius:8px;background:var(--cyan);color:var(--nx-surface);font:700 15px Inter,sans-serif;cursor:pointer}
 .btn-bayar:disabled{opacity:.5;cursor:not-allowed}
 .kembali{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--muted);text-decoration:none}
 .field{margin-top:16px}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink2)}
-input{width:100%;height:44px;border:1px solid var(--line2);border-radius:8px;padding:0 12px;font:inherit;background:#fff}
+input{width:100%;height:44px;border:1px solid var(--line2);border-radius:8px;padding:0 12px;font:inherit;background:var(--nx-surface)}
 input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(--cyan)}
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
 .pesan{border-radius:8px;padding:12px 14px;font-size:13.5px;margin-top:14px;display:none}

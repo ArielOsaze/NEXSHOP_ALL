@@ -105,9 +105,9 @@
         // Sekarang: kelas "dark" DIPASANG, jadi Turnstile ikut gelap, dan
         // preferensi tema tersimpan tidak bisa menimpanya.
         const dipaksaGelap = document.documentElement.classList.contains("pr-dark");
-        const theme = dipaksaGelap
-            ? "dark"
-            : ((storedTheme || cookieTheme) === "light" ? "light" : "dark");
+        const theme = isAdmin
+            ? ((storedTheme || cookieTheme) === "light" ? "light" : "dark")
+            : ((storedTheme || cookieTheme) === "dark" ? "dark" : "light");
         apply(theme, isAdmin);
     } catch {
         apply("light", true);

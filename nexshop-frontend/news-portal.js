@@ -1,7 +1,7 @@
 /* Gambar artikel dari sumber luar bisa 404; ganti dengan bidang netral. */
 (function () {
   var cadangan = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#F1EDE4"/><text x="50%" y="50%" font-family="Inter,sans-serif" font-size="18" fill="#4A5A63" text-anchor="middle">NexShop News</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#F5F7FB"/><text x="50%" y="50%" font-family="Inter,sans-serif" font-size="18" fill="#526176" text-anchor="middle">NexShop News</text></svg>'
   );
   document.addEventListener("error", function (e) {
     var t = e.target;

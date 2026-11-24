@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/theme-init.js?v=20261125-r1"></script>
 <title>Invoice — NexShop</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/images/nexshop-route-mark-small.svg" type="image/svg+xml">
@@ -12,10 +13,10 @@
 <link rel="stylesheet" href="/tokens.css?v=20261125-r1">
 <link rel="stylesheet" href="/fonts-local.css?v=20261124-f1">
 <style>
-:root{--ink:#0A1418;--ink2:#2E4045;--muted:#4A5A63;--line:#E2DCD0;--paper:#FBFAF7;--soft:#F1EDE4;--cyan:#067A93;--ok:#0F7B4F;--bad:#B42318}
+:root{--ink:var(--nx-text);--ink2:var(--nx-text-secondary);--muted:var(--nx-text-secondary);--line:var(--nx-border);--paper:var(--nx-canvas);--soft:var(--nx-action-soft);--cyan:var(--nx-action);--ok:var(--nx-success);--bad:var(--nx-danger)}
 *{box-sizing:border-box}
-body{margin:0;background:#EFEAE1;font:14px/1.55 Inter,system-ui,sans-serif;color:var(--ink);padding:24px}
-.lembar{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px 40px}
+body{margin:0;background:var(--paper);font:14px/1.55 Inter,system-ui,sans-serif;color:var(--ink);padding:24px}
+.lembar{max-width:760px;margin:0 auto;background:var(--nx-surface);border:1px solid var(--line);border-radius:12px;padding:36px 40px}
 .kepala{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:20px}
 .brand{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif}
 .brand img{width:36px;height:36px;object-fit:contain}
@@ -31,10 +32,10 @@ td.kanan,th.kanan{text-align:right}
 .status.pending{background:#FFF7E6;color:#B54708}
 .status.bad{background:#FEF3F2;color:var(--bad)}
 .aksi{max-width:760px;margin:16px auto 0;display:flex;gap:10px;justify-content:flex-end}
-.btn{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 13.5px Inter,sans-serif;text-decoration:none;cursor:pointer}
-.btn.utama{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--nx-surface);color:var(--ink);font:600 13.5px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.utama{background:var(--ink);color:var(--nx-surface);border-color:var(--ink)}
 .catatan{margin-top:24px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
-@media print{body{background:#fff;padding:0}.lembar{border:0;border-radius:0;padding:0;max-width:none}.aksi{display:none}}
+@media print{body{background:var(--nx-surface);padding:0}.lembar{border:0;border-radius:0;padding:0;max-width:none}.aksi{display:none}}
 @media(max-width:560px){.lembar{padding:22px 18px}.kepala{flex-direction:column}}
 </style>
 <link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">

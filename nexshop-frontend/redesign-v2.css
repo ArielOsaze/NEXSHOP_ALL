@@ -862,3 +862,11 @@ body:has(.nexshop-cookie-banner:not([hidden])) { padding-bottom: 168px; }
 @media (max-width: 820px) {
   body:has(.nexshop-cookie-banner:not([hidden])) { padding-bottom: 220px; }
 }
+
+/* Cegah scroll horizontal akibat elemen dekoratif sempit */
+html, body { overflow-x: clip; }
+.rs-subnav-cta { max-width: 100% !important; white-space: normal !important; text-align: center; }
+@media (max-width: 420px) {
+  .docs-cta-actions { flex-wrap: wrap !important; max-width: 100% !important; }
+  .docs-cta-actions a { max-width: 100% !important; }
+}

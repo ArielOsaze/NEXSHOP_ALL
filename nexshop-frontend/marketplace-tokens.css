@@ -32,7 +32,6 @@
     --nx-space-xl: var(--nx-space-9);
     --nx-space-2xl: var(--nx-space-11);
     --nx-radius: var(--nx-radius-md);
-    --nx-radius-lg: var(--nx-radius-lg);
     --nx-dur-micro: var(--nx-motion-fast);
     --nx-dur-short: var(--nx-motion-base);
     --nx-ease-out: var(--nx-ease);

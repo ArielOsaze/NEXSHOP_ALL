@@ -2,12 +2,19 @@
 (function () {
   "use strict";
 
-  var KUNCI = "nexshop_user_theme";
+  var KUNCI = "nexshop-public-theme";
 
   function temaAwal() {
     try {
       var t = localStorage.getItem(KUNCI);
       if (t === "dark" || t === "light") return t;
+      t = document.cookie.split("; ").find(function (item) {
+        return item.indexOf("nexshop_user_theme=") === 0;
+      });
+      if (t) {
+        t = decodeURIComponent(t.split("=").slice(1).join("="));
+        if (t === "dark" || t === "light") return t;
+      }
     } catch (e) { /* localStorage bisa diblokir */ }
     return "light";
   }
@@ -20,7 +27,10 @@
 
   function pasangTema(t) {
     document.documentElement.setAttribute("data-theme", t);
-    try { localStorage.setItem(KUNCI, t); } catch (e) { /* abaikan */ }
+    try {
+      localStorage.setItem(KUNCI, t);
+      document.cookie = `nexshop_user_theme=${encodeURIComponent(t)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    } catch (e) { /* abaikan */ }
     var btn = document.getElementById("nx-theme");
     if (btn) {
       btn.setAttribute("aria-label", t === "dark" ? "Mode terang" : "Mode gelap");

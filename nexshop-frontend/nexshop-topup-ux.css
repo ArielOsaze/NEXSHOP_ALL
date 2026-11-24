@@ -15,11 +15,11 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    border: 1px solid var(--nx-line, #E6E1D8);
+    border: 1px solid var(--nx-border, #DFE5EE);
     border-radius: 999px;
-    background: #fff;
+    background: var(--nx-surface);
     font-size: 12.5px;
-    color: var(--nx-ink-2, #2E4045);
+    color: var(--nx-text-secondary, #526176);
     white-space: nowrap;
 }
 
@@ -30,22 +30,22 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--nx-paper-2, #F4F1EA);
-    color: var(--nx-ink-2, #2E4045);
+    background: var(--nx-surface-muted, #EDF1F7);
+    color: var(--nx-text-secondary, #526176);
     font-size: 11px;
     font-weight: 700;
 }
 
 .nx-stepper__item.is-active {
-    border-color: var(--nx-accent, #0891B2);
-    background: var(--nx-accent-lembut, #E4F7FB);
-    color: #05505F;
+    border-color: var(--nx-action, #3157D5);
+    background: var(--nx-action-soft, #E4ECFF);
+    color: var(--nx-text);
     font-weight: 600;
 }
 
 .nx-stepper__item.is-active .nx-stepper__num {
-    background: var(--nx-accent, #0891B2);
-    color: #fff;
+    background: var(--nx-action, #3157D5);
+    color: var(--nx-on-action);
 }
 
 /* ── Tiga jaminan ───────────────────────────────────────────────────────── */
@@ -55,9 +55,9 @@
     gap: 8px 18px;
     margin: 0 0 14px;
     padding: 10px 14px;
-    border: 1px solid var(--nx-line, #E6E1D8);
+    border: 1px solid var(--nx-border, #DFE5EE);
     border-radius: 8px;
-    background: var(--nx-paper-2, #F4F1EA);
+    background: var(--nx-surface-muted, #EDF1F7);
 }
 
 .nx-jaminan__item {
@@ -66,11 +66,11 @@
     gap: 7px;
     font-size: 12.5px;
     font-weight: 500;
-    color: var(--nx-ink-2, #2E4045);
+    color: var(--nx-text-secondary, #526176);
 }
 
 .nx-jaminan__item i {
-    color: var(--nx-accent, #0891B2);
+    color: var(--nx-action, #3157D5);
     font-size: 16px;
 }
 
@@ -91,8 +91,8 @@
         justify-content: space-between;
         gap: 12px;
         padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-        background: #fff;
-        border-top: 1px solid var(--nx-line, #E6E1D8);
+        background: var(--nx-surface);
+        border-top: 1px solid var(--nx-border, #DFE5EE);
         box-shadow: 0 -6px 20px rgba(8, 19, 31, .08);
     }
 
@@ -110,7 +110,7 @@
     .nx-bilah__total strong {
         font-size: 16px;
         font-variant-numeric: tabular-nums;
-        color: var(--nx-ink, #0A1418);
+        color: var(--nx-text, #172033);
     }
 
     .nx-bilah__cta {
@@ -119,8 +119,8 @@
         padding: 0 18px;
         border: 0;
         border-radius: 8px;
-        background: var(--nx-accent, #0891B2);
-        color: #fff;
+        background: var(--nx-action, #3157D5);
+        color: var(--nx-on-action);
         font-size: 14px;
         font-weight: 700;
         cursor: pointer;

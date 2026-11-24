@@ -53,7 +53,7 @@
       "surface-muted": { "$type": "color", "$value": "{color.neutral.100}" },
       "text": { "$type": "color", "$value": "{color.neutral.900}" },
       "text-secondary": { "$type": "color", "$value": "{color.neutral.600}" },
-      "text-muted": { "$type": "color", "$value": "{color.neutral.500}" },
+      "text-muted": { "$type": "color", "$value": "{color.neutral.600}" },
       "border": { "$type": "color", "$value": "{color.neutral.200}" },
       "border-strong": { "$type": "color", "$value": "{color.neutral.300}" },
       "action": { "$type": "color", "$value": "{color.brand.600}" },

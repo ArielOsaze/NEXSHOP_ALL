@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/theme-init.js?v=20261125-r1"></script>
 <title>Riwayat pesanan — NexShop</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/images/nexshop-route-mark-small.svg" type="image/svg+xml">
@@ -12,7 +13,7 @@
 <link rel="stylesheet" href="/tokens.css?v=20261125-r1">
 <link rel="stylesheet" href="/fonts-local.css?v=20261124-f1">
 <style>
-:root{--ink:#0A1418;--ink2:#2E4045;--muted:#4A5A63;--line:#E2DCD0;--paper:#FBFAF7;--soft:#F1EDE4;--cyan:#067A93;--ok:#0F7B4F;--bad:#B42318;--warn:#B54708}
+:root{--ink:var(--nx-text);--ink2:var(--nx-text-secondary);--muted:var(--nx-text-secondary);--line:var(--nx-border);--paper:var(--nx-canvas);--soft:var(--nx-action-soft);--cyan:var(--nx-action);--ok:var(--nx-success);--bad:var(--nx-danger);--warn:var(--nx-warning)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
 .top{border-bottom:1px solid var(--line);background:var(--paper)}
@@ -24,7 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,syst
 h1{font:600 26px "Space Grotesk",sans-serif;margin:0 0 6px}
 p.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
 .daftar{display:grid;gap:10px}
-.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:inherit}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;background:var(--nx-surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:inherit}
 .item:hover{border-color:var(--cyan)}
 .item b{font-size:14.5px}
 .item small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
@@ -34,7 +35,7 @@ p.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
 .badge.ok{background:#ECFDF3;color:var(--ok);border-color:#A6F4C5}
 .badge.pending{background:#FFF7E6;color:var(--warn);border-color:#F5C26B}
 .badge.bad{background:#FEF3F2;color:var(--bad);border-color:#FDA29B}
-.kosong{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center;color:var(--muted)}
+.kosong{background:var(--nx-surface);border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center;color:var(--muted)}
 .kosong a{color:var(--cyan);font-weight:600;text-decoration:none}
 </style>
 <link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
