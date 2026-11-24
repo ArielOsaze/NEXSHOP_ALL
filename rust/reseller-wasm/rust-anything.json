@@ -1,0 +1,78 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\ariel\\Documents\\NexShop 1.2\\nexshop-backend",
+  "unit": "utils/resellerPricing.js",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "reseller_wasm",
+  "exports": [
+    {
+      "name": "lantaiHargaReseller",
+      "file": "utils/resellerPricing.js",
+      "line": 22,
+      "params": [
+        {
+          "name": "hargaBeli",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "hitungHargaReseller",
+      "file": "utils/resellerPricing.js",
+      "line": 31,
+      "params": [
+        {
+          "name": "hargaJual",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "hargaBeli",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "persen",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "bulatkanRupiah",
+      "file": "utils/resellerPricing.js",
+      "line": 17,
+      "params": [
+        {
+          "name": "nilai",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,94 @@
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":1}],0],"ok":[{"id":"A","name":"Produk","price":100,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":1}],1],"ok":[{"id":"A","name":"Produk","price":99,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":1}],10],"ok":[{"id":"A","name":"Produk","price":90,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":1}],50],"ok":[{"id":"A","name":"Produk","price":50,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":1}],100],"ok":[{"id":"A","name":"Produk","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":2}],0],"ok":[{"id":"A","name":"Produk ×2","price":200,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":2}],1],"ok":[{"id":"A","name":"Produk ×2","price":199,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":2}],20],"ok":[{"id":"A","name":"Produk ×2","price":180,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":2}],100],"ok":[{"id":"A","name":"Produk ×2","price":100,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":2}],200],"ok":[{"id":"A","name":"Produk ×2","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":3}],0],"ok":[{"id":"A","name":"Produk ×3","price":300,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":3}],1],"ok":[{"id":"A","name":"Produk ×3","price":299,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":3}],30],"ok":[{"id":"A","name":"Produk ×3","price":270,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":3}],150],"ok":[{"id":"A","name":"Produk ×3","price":150,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":100,"quantity":3}],300],"ok":[{"id":"A","name":"Produk ×3","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":1}],0],"ok":[{"id":"A","name":"Produk","price":999,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":1}],1],"ok":[{"id":"A","name":"Produk","price":998,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":1}],100],"ok":[{"id":"A","name":"Produk","price":899,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":1}],500],"ok":[{"id":"A","name":"Produk","price":499,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":1}],999],"ok":[{"id":"A","name":"Produk","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":2}],0],"ok":[{"id":"A","name":"Produk ×2","price":1998,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":2}],1],"ok":[{"id":"A","name":"Produk ×2","price":1997,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":2}],200],"ok":[{"id":"A","name":"Produk ×2","price":1798,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":2}],999],"ok":[{"id":"A","name":"Produk ×2","price":999,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":2}],1998],"ok":[{"id":"A","name":"Produk ×2","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":3}],0],"ok":[{"id":"A","name":"Produk ×3","price":2997,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":3}],1],"ok":[{"id":"A","name":"Produk ×3","price":2996,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":3}],300],"ok":[{"id":"A","name":"Produk ×3","price":2697,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":3}],1499],"ok":[{"id":"A","name":"Produk ×3","price":1498,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":999,"quantity":3}],2997],"ok":[{"id":"A","name":"Produk ×3","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":1}],0],"ok":[{"id":"A","name":"Produk","price":1629,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":1}],1],"ok":[{"id":"A","name":"Produk","price":1628,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":1}],163],"ok":[{"id":"A","name":"Produk","price":1466,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":1}],815],"ok":[{"id":"A","name":"Produk","price":814,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":1}],1629],"ok":[{"id":"A","name":"Produk","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":2}],0],"ok":[{"id":"A","name":"Produk ×2","price":3258,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":2}],1],"ok":[{"id":"A","name":"Produk ×2","price":3257,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":2}],326],"ok":[{"id":"A","name":"Produk ×2","price":2932,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":2}],1629],"ok":[{"id":"A","name":"Produk ×2","price":1629,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":2}],3258],"ok":[{"id":"A","name":"Produk ×2","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":3}],0],"ok":[{"id":"A","name":"Produk ×3","price":4887,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":3}],1],"ok":[{"id":"A","name":"Produk ×3","price":4886,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":3}],489],"ok":[{"id":"A","name":"Produk ×3","price":4398,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":3}],2444],"ok":[{"id":"A","name":"Produk ×3","price":2443,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":1629,"quantity":3}],4887],"ok":[{"id":"A","name":"Produk ×3","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":1}],0],"ok":[{"id":"A","name":"Produk","price":5000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":1}],1],"ok":[{"id":"A","name":"Produk","price":4999,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":1}],500],"ok":[{"id":"A","name":"Produk","price":4500,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":1}],2500],"ok":[{"id":"A","name":"Produk","price":2500,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":1}],5000],"ok":[{"id":"A","name":"Produk","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":2}],0],"ok":[{"id":"A","name":"Produk ×2","price":10000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":2}],1],"ok":[{"id":"A","name":"Produk ×2","price":9999,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":2}],1000],"ok":[{"id":"A","name":"Produk ×2","price":9000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":2}],5000],"ok":[{"id":"A","name":"Produk ×2","price":5000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":2}],10000],"ok":[{"id":"A","name":"Produk ×2","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":3}],0],"ok":[{"id":"A","name":"Produk ×3","price":15000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":3}],1],"ok":[{"id":"A","name":"Produk ×3","price":14999,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":3}],1500],"ok":[{"id":"A","name":"Produk ×3","price":13500,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":3}],7500],"ok":[{"id":"A","name":"Produk ×3","price":7500,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":5000,"quantity":3}],15000],"ok":[{"id":"A","name":"Produk ×3","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":1}],0],"ok":[{"id":"A","name":"Produk","price":10500,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":1}],1],"ok":[{"id":"A","name":"Produk","price":10499,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":1}],1050],"ok":[{"id":"A","name":"Produk","price":9450,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":1}],5250],"ok":[{"id":"A","name":"Produk","price":5250,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":1}],10500],"ok":[{"id":"A","name":"Produk","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":2}],0],"ok":[{"id":"A","name":"Produk ×2","price":21000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":2}],1],"ok":[{"id":"A","name":"Produk ×2","price":20999,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":2}],2100],"ok":[{"id":"A","name":"Produk ×2","price":18900,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":2}],10500],"ok":[{"id":"A","name":"Produk ×2","price":10500,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":2}],21000],"ok":[{"id":"A","name":"Produk ×2","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":3}],0],"ok":[{"id":"A","name":"Produk ×3","price":31500,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":3}],1],"ok":[{"id":"A","name":"Produk ×3","price":31499,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":3}],3150],"ok":[{"id":"A","name":"Produk ×3","price":28350,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":3}],15750],"ok":[{"id":"A","name":"Produk ×3","price":15750,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":10500,"quantity":3}],31500],"ok":[{"id":"A","name":"Produk ×3","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":1}],0],"ok":[{"id":"A","name":"Produk","price":50000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":1}],1],"ok":[{"id":"A","name":"Produk","price":49999,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":1}],5000],"ok":[{"id":"A","name":"Produk","price":45000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":1}],25000],"ok":[{"id":"A","name":"Produk","price":25000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":1}],50000],"ok":[{"id":"A","name":"Produk","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":2}],0],"ok":[{"id":"A","name":"Produk ×2","price":100000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":2}],1],"ok":[{"id":"A","name":"Produk ×2","price":99999,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":2}],10000],"ok":[{"id":"A","name":"Produk ×2","price":90000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":2}],50000],"ok":[{"id":"A","name":"Produk ×2","price":50000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":2}],100000],"ok":[{"id":"A","name":"Produk ×2","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":3}],0],"ok":[{"id":"A","name":"Produk ×3","price":150000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":3}],1],"ok":[{"id":"A","name":"Produk ×3","price":149999,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":3}],15000],"ok":[{"id":"A","name":"Produk ×3","price":135000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":3}],75000],"ok":[{"id":"A","name":"Produk ×3","price":75000,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Produk","price":50000,"quantity":3}],150000],"ok":[{"id":"A","name":"Produk ×3","price":0,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Satu","price":1000,"quantity":1},{"id":"B","name":"Dua","price":2500,"quantity":2},{"id":"C","name":"Tiga","price":500,"quantity":1}],0],"ok":[{"id":"A","name":"Satu","price":1000,"quantity":1},{"id":"B","name":"Dua ×2","price":5000,"quantity":1},{"id":"C","name":"Tiga","price":500,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Satu","price":1000,"quantity":1},{"id":"B","name":"Dua","price":2500,"quantity":2},{"id":"C","name":"Tiga","price":500,"quantity":1}],100],"ok":[{"id":"A","name":"Satu","price":985,"quantity":1},{"id":"B","name":"Dua ×2","price":4923,"quantity":1},{"id":"C","name":"Tiga","price":492,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Satu","price":1000,"quantity":1},{"id":"B","name":"Dua","price":2500,"quantity":2},{"id":"C","name":"Tiga","price":500,"quantity":1}],5000],"ok":[{"id":"A","name":"Satu","price":231,"quantity":1},{"id":"B","name":"Dua ×2","price":1154,"quantity":1},{"id":"C","name":"Tiga","price":115,"quantity":1}]}
+{"fn":"buildDiscountedIpaymuItems","args":[[{"id":"A","name":"Satu","price":1000,"quantity":1},{"id":"B","name":"Dua","price":2500,"quantity":2},{"id":"C","name":"Tiga","price":500,"quantity":1}],99999],"ok":[{"id":"A","name":"Satu","price":0,"quantity":1},{"id":"B","name":"Dua ×2","price":0,"quantity":1},{"id":"C","name":"Tiga","price":0,"quantity":1}]}

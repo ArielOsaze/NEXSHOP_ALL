@@ -1,0 +1,270 @@
+{"fn":"lantaiHargaReseller","args":[null],"ok":0}
+{"fn":"lantaiHargaReseller","args":[{"a":"b"}],"ok":0}
+{"fn":"lantaiHargaReseller","args":[[]],"ok":0}
+{"fn":"lantaiHargaReseller","args":["x"],"ok":0}
+{"fn":"lantaiHargaReseller","args":[{}],"ok":0}
+{"fn":"lantaiHargaReseller","args":[0],"ok":0}
+{"fn":"lantaiHargaReseller","args":[true],"ok":101}
+{"fn":"lantaiHargaReseller","args":[["a",1]],"ok":0}
+{"fn":"lantaiHargaReseller","args":[{"a":{"b":"c"}}],"ok":0}
+{"fn":"lantaiHargaReseller","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":0}
+{"fn":"lantaiHargaReseller","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":0}
+{"fn":"lantaiHargaReseller","args":[[3,1,2]],"ok":0}
+{"fn":"hitungHargaReseller","args":[0,0,"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{},[],{"a":{"b":"c"}}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":{"b":"c"}},{"a":"b"},true],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":"b"},{"a":"b"},null],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":{"b":"c"}},null,"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{},{"a":{"b":"c"}},true],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":["x",{},{"a":{"b":"c"}}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":{"b":"c"}},0,{}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[null,{"a":"b"},["a",1]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{},true,{}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":{"b":"c"}},{},[]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},null],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[null,{},true],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[["a",1],{"a":{"b":"c"}},{"a":"b"}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,true,{"a":"b"}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":"b"},null,null],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[null,{"a":"b"},{}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[["a",1],[],[]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[[],"x","x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{},["a",1],"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[null,[],{"a":"b"}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":{"b":"c"}},{},0],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,{},["a",1]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[null,"x",[]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[[],0,[]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":{"b":"c"}},true,[]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":["x",{"a":"b"},"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{},null,true],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[["a",1],0,["a",1]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[null,"x","X"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[["a",1],{},{"a":{"b":"c"}}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[["a",1],null,true],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,{},{}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":"b"},[],{}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[[],{},[]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":"b"}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[null,true,"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[["a",1],{"a":"b"},true],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[null,{"a":"b"},0],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{},{"a":{"b":"c"}},null],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0,"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0,"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[[3,1,2],0,"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[{},0,"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,[3,1,2],"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,{},"x"],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,0,[3,1,2]],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[0,0,{}],"ok":{"harga":null,"harga_normal":0,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"bulatkanRupiah","args":[["a",1]],"ok":0}
+{"fn":"bulatkanRupiah","args":["x"],"ok":0}
+{"fn":"bulatkanRupiah","args":[0],"ok":0}
+{"fn":"bulatkanRupiah","args":[null],"ok":0}
+{"fn":"bulatkanRupiah","args":[{}],"ok":0}
+{"fn":"bulatkanRupiah","args":[[]],"ok":0}
+{"fn":"bulatkanRupiah","args":[{"a":"b"}],"ok":0}
+{"fn":"bulatkanRupiah","args":[true],"ok":1}
+{"fn":"bulatkanRupiah","args":[{"a":{"b":"c"}}],"ok":0}
+{"fn":"bulatkanRupiah","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":0}
+{"fn":"bulatkanRupiah","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":0}
+{"fn":"bulatkanRupiah","args":[[3,1,2]],"ok":0}
+{"fn":"hitungHargaReseller","args":[1629,0,0],"ok":{"harga":1629,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,0,1],"ok":{"harga":1613,"harga_normal":1629,"hemat":16,"persen_efektif":0.98,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,0,5],"ok":{"harga":1548,"harga_normal":1629,"hemat":81,"persen_efektif":4.97,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,0,10],"ok":{"harga":1466,"harga_normal":1629,"hemat":163,"persen_efektif":10.01,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,0,25],"ok":{"harga":1222,"harga_normal":1629,"hemat":407,"persen_efektif":24.98,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,0,100],"ok":{"harga":0,"harga_normal":1629,"hemat":1629,"persen_efektif":100,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1000,0],"ok":{"harga":1629,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1000,1],"ok":{"harga":1613,"harga_normal":1629,"hemat":16,"persen_efektif":0.98,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1000,5],"ok":{"harga":1548,"harga_normal":1629,"hemat":81,"persen_efektif":4.97,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1000,10],"ok":{"harga":1466,"harga_normal":1629,"hemat":163,"persen_efektif":10.01,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1000,25],"ok":{"harga":1222,"harga_normal":1629,"hemat":407,"persen_efektif":24.98,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1000,100],"ok":{"harga":1100,"harga_normal":1629,"hemat":529,"persen_efektif":32.47,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1500,0],"ok":{"harga":1629,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1500,1],"ok":{"harga":1613,"harga_normal":1629,"hemat":16,"persen_efektif":0.98,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1500,5],"ok":{"harga":1600,"harga_normal":1629,"hemat":29,"persen_efektif":1.78,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1500,10],"ok":{"harga":1600,"harga_normal":1629,"hemat":29,"persen_efektif":1.78,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1500,25],"ok":{"harga":1600,"harga_normal":1629,"hemat":29,"persen_efektif":1.78,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,1500,100],"ok":{"harga":1600,"harga_normal":1629,"hemat":29,"persen_efektif":1.78,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[1629,9000,0],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,9000,1],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,9000,5],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,9000,10],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,9000,25],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,9000,100],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,48000,0],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,48000,1],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,48000,5],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,48000,10],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,48000,25],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,48000,100],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,120000,0],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,120000,1],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,120000,5],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,120000,10],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,120000,25],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[1629,120000,100],"ok":{"harga":null,"harga_normal":1629,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,0,0],"ok":{"harga":5000,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,0,1],"ok":{"harga":4950,"harga_normal":5000,"hemat":50,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,0,5],"ok":{"harga":4750,"harga_normal":5000,"hemat":250,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,0,10],"ok":{"harga":4500,"harga_normal":5000,"hemat":500,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,0,25],"ok":{"harga":3750,"harga_normal":5000,"hemat":1250,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,0,100],"ok":{"harga":0,"harga_normal":5000,"hemat":5000,"persen_efektif":100,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1000,0],"ok":{"harga":5000,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1000,1],"ok":{"harga":4950,"harga_normal":5000,"hemat":50,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1000,5],"ok":{"harga":4750,"harga_normal":5000,"hemat":250,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1000,10],"ok":{"harga":4500,"harga_normal":5000,"hemat":500,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1000,25],"ok":{"harga":3750,"harga_normal":5000,"hemat":1250,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1000,100],"ok":{"harga":1100,"harga_normal":5000,"hemat":3900,"persen_efektif":78,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1500,0],"ok":{"harga":5000,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1500,1],"ok":{"harga":4950,"harga_normal":5000,"hemat":50,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1500,5],"ok":{"harga":4750,"harga_normal":5000,"hemat":250,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1500,10],"ok":{"harga":4500,"harga_normal":5000,"hemat":500,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1500,25],"ok":{"harga":3750,"harga_normal":5000,"hemat":1250,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,1500,100],"ok":{"harga":1600,"harga_normal":5000,"hemat":3400,"persen_efektif":68,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[5000,9000,0],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,9000,1],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,9000,5],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,9000,10],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,9000,25],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,9000,100],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,48000,0],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,48000,1],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,48000,5],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,48000,10],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,48000,25],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,48000,100],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,120000,0],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,120000,1],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,120000,5],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,120000,10],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,120000,25],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[5000,120000,100],"ok":{"harga":null,"harga_normal":5000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,0,0],"ok":{"harga":10000,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,0,1],"ok":{"harga":9900,"harga_normal":10000,"hemat":100,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,0,5],"ok":{"harga":9500,"harga_normal":10000,"hemat":500,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,0,10],"ok":{"harga":9000,"harga_normal":10000,"hemat":1000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,0,25],"ok":{"harga":7500,"harga_normal":10000,"hemat":2500,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,0,100],"ok":{"harga":0,"harga_normal":10000,"hemat":10000,"persen_efektif":100,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1000,0],"ok":{"harga":10000,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1000,1],"ok":{"harga":9900,"harga_normal":10000,"hemat":100,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1000,5],"ok":{"harga":9500,"harga_normal":10000,"hemat":500,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1000,10],"ok":{"harga":9000,"harga_normal":10000,"hemat":1000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1000,25],"ok":{"harga":7500,"harga_normal":10000,"hemat":2500,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1000,100],"ok":{"harga":1100,"harga_normal":10000,"hemat":8900,"persen_efektif":89,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1500,0],"ok":{"harga":10000,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1500,1],"ok":{"harga":9900,"harga_normal":10000,"hemat":100,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1500,5],"ok":{"harga":9500,"harga_normal":10000,"hemat":500,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1500,10],"ok":{"harga":9000,"harga_normal":10000,"hemat":1000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1500,25],"ok":{"harga":7500,"harga_normal":10000,"hemat":2500,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,1500,100],"ok":{"harga":1600,"harga_normal":10000,"hemat":8400,"persen_efektif":84,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,9000,0],"ok":{"harga":10000,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,9000,1],"ok":{"harga":9900,"harga_normal":10000,"hemat":100,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,9000,5],"ok":{"harga":9500,"harga_normal":10000,"hemat":500,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,9000,10],"ok":{"harga":9100,"harga_normal":10000,"hemat":900,"persen_efektif":9,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,9000,25],"ok":{"harga":9100,"harga_normal":10000,"hemat":900,"persen_efektif":9,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,9000,100],"ok":{"harga":9100,"harga_normal":10000,"hemat":900,"persen_efektif":9,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[10000,48000,0],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,48000,1],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,48000,5],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,48000,10],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,48000,25],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,48000,100],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,120000,0],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,120000,1],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,120000,5],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,120000,10],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,120000,25],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[10000,120000,100],"ok":{"harga":null,"harga_normal":10000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[50000,0,0],"ok":{"harga":50000,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,0,1],"ok":{"harga":49500,"harga_normal":50000,"hemat":500,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,0,5],"ok":{"harga":47500,"harga_normal":50000,"hemat":2500,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,0,10],"ok":{"harga":45000,"harga_normal":50000,"hemat":5000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,0,25],"ok":{"harga":37500,"harga_normal":50000,"hemat":12500,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,0,100],"ok":{"harga":0,"harga_normal":50000,"hemat":50000,"persen_efektif":100,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1000,0],"ok":{"harga":50000,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1000,1],"ok":{"harga":49500,"harga_normal":50000,"hemat":500,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1000,5],"ok":{"harga":47500,"harga_normal":50000,"hemat":2500,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1000,10],"ok":{"harga":45000,"harga_normal":50000,"hemat":5000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1000,25],"ok":{"harga":37500,"harga_normal":50000,"hemat":12500,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1000,100],"ok":{"harga":1100,"harga_normal":50000,"hemat":48900,"persen_efektif":97.8,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1500,0],"ok":{"harga":50000,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1500,1],"ok":{"harga":49500,"harga_normal":50000,"hemat":500,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1500,5],"ok":{"harga":47500,"harga_normal":50000,"hemat":2500,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1500,10],"ok":{"harga":45000,"harga_normal":50000,"hemat":5000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1500,25],"ok":{"harga":37500,"harga_normal":50000,"hemat":12500,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,1500,100],"ok":{"harga":1600,"harga_normal":50000,"hemat":48400,"persen_efektif":96.8,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,9000,0],"ok":{"harga":50000,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,9000,1],"ok":{"harga":49500,"harga_normal":50000,"hemat":500,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,9000,5],"ok":{"harga":47500,"harga_normal":50000,"hemat":2500,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,9000,10],"ok":{"harga":45000,"harga_normal":50000,"hemat":5000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,9000,25],"ok":{"harga":37500,"harga_normal":50000,"hemat":12500,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,9000,100],"ok":{"harga":9100,"harga_normal":50000,"hemat":40900,"persen_efektif":81.8,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,48000,0],"ok":{"harga":50000,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,48000,1],"ok":{"harga":49500,"harga_normal":50000,"hemat":500,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,48000,5],"ok":{"harga":48480,"harga_normal":50000,"hemat":1520,"persen_efektif":3.04,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,48000,10],"ok":{"harga":48480,"harga_normal":50000,"hemat":1520,"persen_efektif":3.04,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,48000,25],"ok":{"harga":48480,"harga_normal":50000,"hemat":1520,"persen_efektif":3.04,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,48000,100],"ok":{"harga":48480,"harga_normal":50000,"hemat":1520,"persen_efektif":3.04,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[50000,120000,0],"ok":{"harga":null,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[50000,120000,1],"ok":{"harga":null,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[50000,120000,5],"ok":{"harga":null,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[50000,120000,10],"ok":{"harga":null,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[50000,120000,25],"ok":{"harga":null,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[50000,120000,100],"ok":{"harga":null,"harga_normal":50000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[100000,0,0],"ok":{"harga":100000,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,0,1],"ok":{"harga":99000,"harga_normal":100000,"hemat":1000,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,0,5],"ok":{"harga":95000,"harga_normal":100000,"hemat":5000,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,0,10],"ok":{"harga":90000,"harga_normal":100000,"hemat":10000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,0,25],"ok":{"harga":75000,"harga_normal":100000,"hemat":25000,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,0,100],"ok":{"harga":0,"harga_normal":100000,"hemat":100000,"persen_efektif":100,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1000,0],"ok":{"harga":100000,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1000,1],"ok":{"harga":99000,"harga_normal":100000,"hemat":1000,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1000,5],"ok":{"harga":95000,"harga_normal":100000,"hemat":5000,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1000,10],"ok":{"harga":90000,"harga_normal":100000,"hemat":10000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1000,25],"ok":{"harga":75000,"harga_normal":100000,"hemat":25000,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1000,100],"ok":{"harga":1100,"harga_normal":100000,"hemat":98900,"persen_efektif":98.9,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1500,0],"ok":{"harga":100000,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1500,1],"ok":{"harga":99000,"harga_normal":100000,"hemat":1000,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1500,5],"ok":{"harga":95000,"harga_normal":100000,"hemat":5000,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1500,10],"ok":{"harga":90000,"harga_normal":100000,"hemat":10000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1500,25],"ok":{"harga":75000,"harga_normal":100000,"hemat":25000,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,1500,100],"ok":{"harga":1600,"harga_normal":100000,"hemat":98400,"persen_efektif":98.4,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,9000,0],"ok":{"harga":100000,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,9000,1],"ok":{"harga":99000,"harga_normal":100000,"hemat":1000,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,9000,5],"ok":{"harga":95000,"harga_normal":100000,"hemat":5000,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,9000,10],"ok":{"harga":90000,"harga_normal":100000,"hemat":10000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,9000,25],"ok":{"harga":75000,"harga_normal":100000,"hemat":25000,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,9000,100],"ok":{"harga":9100,"harga_normal":100000,"hemat":90900,"persen_efektif":90.9,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,48000,0],"ok":{"harga":100000,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,48000,1],"ok":{"harga":99000,"harga_normal":100000,"hemat":1000,"persen_efektif":1,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,48000,5],"ok":{"harga":95000,"harga_normal":100000,"hemat":5000,"persen_efektif":5,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,48000,10],"ok":{"harga":90000,"harga_normal":100000,"hemat":10000,"persen_efektif":10,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,48000,25],"ok":{"harga":75000,"harga_normal":100000,"hemat":25000,"persen_efektif":25,"kena_lantai":false,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,48000,100],"ok":{"harga":48480,"harga_normal":100000,"hemat":51520,"persen_efektif":51.52,"kena_lantai":true,"sellable":true}}
+{"fn":"hitungHargaReseller","args":[100000,120000,0],"ok":{"harga":null,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[100000,120000,1],"ok":{"harga":null,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[100000,120000,5],"ok":{"harga":null,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[100000,120000,10],"ok":{"harga":null,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[100000,120000,25],"ok":{"harga":null,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"hitungHargaReseller","args":[100000,120000,100],"ok":{"harga":null,"harga_normal":100000,"hemat":0,"persen_efektif":0,"kena_lantai":false,"sellable":false,"reason":"Harga jual tidak di atas modal supplier"}}
+{"fn":"lantaiHargaReseller","args":[0],"ok":0}
+{"fn":"lantaiHargaReseller","args":[1],"ok":101}
+{"fn":"lantaiHargaReseller","args":[500],"ok":600}
+{"fn":"lantaiHargaReseller","args":[1000],"ok":1100}
+{"fn":"lantaiHargaReseller","args":[10000],"ok":10100}
+{"fn":"lantaiHargaReseller","args":[99999],"ok":100999}
+{"fn":"bulatkanRupiah","args":[0],"ok":0}
+{"fn":"bulatkanRupiah","args":[1],"ok":1}
+{"fn":"bulatkanRupiah","args":[1629.4],"ok":1629}
+{"fn":"bulatkanRupiah","args":[1629.5],"ok":1630}
+{"fn":"bulatkanRupiah","args":[-2.5],"ok":-2}
+{"fn":"bulatkanRupiah","args":["1234"],"ok":1234}
+{"fn":"bulatkanRupiah","args":[null],"ok":0}
+{"fn":"bulatkanRupiah","args":["abc"],"ok":0}

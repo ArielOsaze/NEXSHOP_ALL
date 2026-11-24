@@ -1,0 +1,36 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\ariel\\Documents\\NexShop 1.2\\nexshop-backend",
+  "unit": "utils/promoDiscountSplit.js",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "promo_wasm",
+  "exports": [
+    {
+      "name": "buildDiscountedIpaymuItems",
+      "file": "utils/promoDiscountSplit.js",
+      "line": 15,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "discountAmount",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

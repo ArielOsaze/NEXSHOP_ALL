@@ -16,6 +16,18 @@ process.env.VERCEL = process.env.VERCEL || "1";
 const app = require("../nexshop-backend/server");
 
 module.exports = function handler(req, res) {
+    if ((req.url || "").startsWith("/api/_engine")) {
+        const mesin = {};
+        try { mesin.qris = require("../nexshop-backend/utils/qrisDinamis").mesin; } catch (e) { mesin.qris = "error"; }
+        try { mesin.harga = require("../nexshop-backend/utils/resellerPricing").mesin; } catch (e) { mesin.harga = "error"; }
+        try { mesin.telepon = require("../nexshop-backend/utils/phoneNumber").mesin; } catch (e) { mesin.telepon = "error"; }
+        try { mesin.promo = require("../nexshop-backend/utils/promoDiscountSplit").mesin; } catch (e) { mesin.promo = "error"; }
+        res.statusCode = 200;
+        res.setHeader("Content-Type", "application/json");
+        res.setHeader("Cache-Control", "no-store");
+        res.end(JSON.stringify(mesin));
+        return;
+    }
     if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
         if (typeof req.rawBody !== "string") {
             req.rawBody = JSON.stringify(req.body);

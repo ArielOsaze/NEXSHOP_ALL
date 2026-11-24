@@ -1,0 +1,81 @@
+{"fn":"normalizePhoneNumber","args":[{"a":"b"}],"ok":""}
+{"fn":"normalizePhoneNumber","args":[["a",1]],"ok":""}
+{"fn":"normalizePhoneNumber","args":["x"],"ok":""}
+{"fn":"normalizePhoneNumber","args":[0],"ok":""}
+{"fn":"normalizePhoneNumber","args":[{}],"ok":""}
+{"fn":"normalizePhoneNumber","args":[{"a":{"b":"c"}}],"ok":""}
+{"fn":"normalizePhoneNumber","args":[true],"ok":""}
+{"fn":"normalizePhoneNumber","args":[null],"ok":""}
+{"fn":"normalizePhoneNumber","args":[[]],"ok":""}
+{"fn":"normalizePhoneNumber","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":""}
+{"fn":"normalizePhoneNumber","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":""}
+{"fn":"normalizePhoneNumber","args":[[3,1,2]],"ok":""}
+{"fn":"toFonntePhone","args":[0],"ok":""}
+{"fn":"toFonntePhone","args":[{}],"ok":""}
+{"fn":"toFonntePhone","args":[true],"ok":""}
+{"fn":"toFonntePhone","args":[{"a":{"b":"c"}}],"ok":""}
+{"fn":"toFonntePhone","args":[[]],"ok":""}
+{"fn":"toFonntePhone","args":[["a",1]],"ok":""}
+{"fn":"toFonntePhone","args":[null],"ok":""}
+{"fn":"toFonntePhone","args":[{"a":"b"}],"ok":""}
+{"fn":"toFonntePhone","args":["x"],"ok":""}
+{"fn":"toFonntePhone","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":""}
+{"fn":"toFonntePhone","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":""}
+{"fn":"toFonntePhone","args":[[3,1,2]],"ok":""}
+{"fn":"toIpaymuPhone","args":["x"],"ok":""}
+{"fn":"toIpaymuPhone","args":[[]],"ok":""}
+{"fn":"toIpaymuPhone","args":[{}],"ok":""}
+{"fn":"toIpaymuPhone","args":[["a",1]],"ok":""}
+{"fn":"toIpaymuPhone","args":[{"a":{"b":"c"}}],"ok":""}
+{"fn":"toIpaymuPhone","args":[{"a":"b"}],"ok":""}
+{"fn":"toIpaymuPhone","args":[null],"ok":""}
+{"fn":"toIpaymuPhone","args":[0],"ok":""}
+{"fn":"toIpaymuPhone","args":[true],"ok":""}
+{"fn":"toIpaymuPhone","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":""}
+{"fn":"toIpaymuPhone","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":""}
+{"fn":"toIpaymuPhone","args":[[3,1,2]],"ok":""}
+{"fn":"normalizePhoneNumber","args":["081234567890"],"ok":"+6281234567890"}
+{"fn":"toFonntePhone","args":["081234567890"],"ok":"6281234567890"}
+{"fn":"toIpaymuPhone","args":["081234567890"],"ok":"081234567890"}
+{"fn":"normalizePhoneNumber","args":["+6281234567890"],"ok":"+6281234567890"}
+{"fn":"toFonntePhone","args":["+6281234567890"],"ok":"6281234567890"}
+{"fn":"toIpaymuPhone","args":["+6281234567890"],"ok":"081234567890"}
+{"fn":"normalizePhoneNumber","args":["6281234567890"],"ok":"+6281234567890"}
+{"fn":"toFonntePhone","args":["6281234567890"],"ok":"6281234567890"}
+{"fn":"toIpaymuPhone","args":["6281234567890"],"ok":"081234567890"}
+{"fn":"normalizePhoneNumber","args":["81234567890"],"ok":"+6281234567890"}
+{"fn":"toFonntePhone","args":["81234567890"],"ok":"6281234567890"}
+{"fn":"toIpaymuPhone","args":["81234567890"],"ok":"081234567890"}
+{"fn":"normalizePhoneNumber","args":["0812-3456-7890"],"ok":"+6281234567890"}
+{"fn":"toFonntePhone","args":["0812-3456-7890"],"ok":"6281234567890"}
+{"fn":"toIpaymuPhone","args":["0812-3456-7890"],"ok":"081234567890"}
+{"fn":"normalizePhoneNumber","args":["(0812) 3456 7890"],"ok":"+6281234567890"}
+{"fn":"toFonntePhone","args":["(0812) 3456 7890"],"ok":"6281234567890"}
+{"fn":"toIpaymuPhone","args":["(0812) 3456 7890"],"ok":"081234567890"}
+{"fn":"normalizePhoneNumber","args":["0812345"],"ok":""}
+{"fn":"toFonntePhone","args":["0812345"],"ok":""}
+{"fn":"toIpaymuPhone","args":["0812345"],"ok":""}
+{"fn":"normalizePhoneNumber","args":["08123456789012345"],"ok":""}
+{"fn":"toFonntePhone","args":["08123456789012345"],"ok":""}
+{"fn":"toIpaymuPhone","args":["08123456789012345"],"ok":""}
+{"fn":"normalizePhoneNumber","args":["++62812"],"ok":""}
+{"fn":"toFonntePhone","args":["++62812"],"ok":""}
+{"fn":"toIpaymuPhone","args":["++62812"],"ok":""}
+{"fn":"normalizePhoneNumber","args":["12ab34"],"ok":""}
+{"fn":"toFonntePhone","args":["12ab34"],"ok":""}
+{"fn":"toIpaymuPhone","args":["12ab34"],"ok":""}
+{"fn":"normalizePhoneNumber","args":[""],"ok":""}
+{"fn":"toFonntePhone","args":[""],"ok":""}
+{"fn":"toIpaymuPhone","args":[""],"ok":""}
+{"fn":"normalizePhoneNumber","args":["   "],"ok":""}
+{"fn":"toFonntePhone","args":["   "],"ok":""}
+{"fn":"toIpaymuPhone","args":["   "],"ok":""}
+{"fn":"normalizePhoneNumber","args":["+62 812 3456 7890"],"ok":"+6281234567890"}
+{"fn":"toFonntePhone","args":["+62 812 3456 7890"],"ok":"6281234567890"}
+{"fn":"toIpaymuPhone","args":["+62 812 3456 7890"],"ok":"081234567890"}
+{"fn":"normalizePhoneNumber","args":[null],"ok":""}
+{"fn":"toFonntePhone","args":[null],"ok":""}
+{"fn":"toIpaymuPhone","args":[null],"ok":""}
+{"fn":"normalizePhoneNumber","args":[81234567890],"ok":""}
+{"fn":"toFonntePhone","args":[81234567890],"ok":""}
+{"fn":"toIpaymuPhone","args":[81234567890],"ok":""}

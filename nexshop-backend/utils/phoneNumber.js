@@ -5,7 +5,11 @@
  * adapters convert that value only at their boundary; this prevents a mix of
  * 08..., 628..., and +628... from bypassing uniqueness checks.
  */
+let rustHp = null;
+try { rustHp = require("../vendor/phone-wasm"); } catch (e) { rustHp = null; }
+
 function normalizePhoneNumber(phone) {
+    if (rustHp) return rustHp.normalizePhoneNumber(phone);
     if (typeof phone !== "string") return "";
 
     const trimmed = phone.trim();
@@ -30,13 +34,15 @@ function normalizePhoneNumber(phone) {
 }
 
 function toFonntePhone(phone) {
+    if (rustHp) return rustHp.toFonntePhone(phone);
     const normalized = normalizePhoneNumber(phone);
     return normalized ? normalized.slice(1) : "";
 }
 
 function toIpaymuPhone(phone) {
+    if (rustHp) return rustHp.toIpaymuPhone(phone);
     const normalized = normalizePhoneNumber(phone);
     return normalized ? `0${normalized.slice(3)}` : "";
 }
 
-module.exports = { normalizePhoneNumber, toFonntePhone, toIpaymuPhone };
+module.exports = { normalizePhoneNumber, toFonntePhone, toIpaymuPhone, mesin: rustHp ? "rust" : "js" };
