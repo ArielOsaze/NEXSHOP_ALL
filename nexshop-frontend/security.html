@@ -15,38 +15,65 @@
 <link rel="stylesheet" href="/nexshop-cobalt-2026.css?v=20261123-cb2">
 <link rel="stylesheet" href="/nexshop-deslop-2026.css?v=20261123-ds1">
 <link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
+<link rel="stylesheet" href="/nexshop-akun-2026.css?v=20261124-a1">
 </head>
-<body class="public-login-page">
+<body class="public-login-page akun-page page-security">
 
-<main class="public-login-card" aria-labelledby="securityTitle">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><img src="/images/nexshop-logo-transparent.webp" alt="" width="30" height="30">NexShop</a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="/">Beranda</a>
+      <a href="/topup">Top Up</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/berita">Berita</a>
+    </nav>
+    <div class="top-cta">
+      <a class="btn" href="/login">Masuk</a>
+      <a class="btn btn-ink" href="/topup">Top up sekarang</a>
+    </div>
+  </div>
+</header>
+
+<main class="akun-main" aria-labelledby="securityTitle">
+  <section class="akun-card">
     <a class="public-login-brand" href="/" aria-label="Kembali ke beranda NexShop">
-        <img src="images/nexshop-logo-transparent.webp" alt="" width="44" height="44">
-        <span>Nex<span>Shop</span></span>
+      <img src="images/nexshop-logo-transparent.webp" alt="" width="34" height="34">
+      <span>Nex<span>Shop</span></span>
     </a>
 
-    <div class="public-login-copy">
-        <p class="eyebrow">Keamanan Akun</p>
-        <h1 id="securityTitle">Amankan Akun NexShop</h1>
-        <p id="securityIntro">Memeriksa tautan keamanan…</p>
-    </div>
+    <p class="eyebrow">Keamanan Akun</p>
+    <h1 id="securityTitle">Periksa aktivitas yang tidak kamu kenal</h1>
+    <p id="securityIntro" class="akun-lede">Memeriksa tautan keamanan…</p>
 
     <div id="securityContext" class="security-context hidden" aria-live="polite"></div>
 
     <p id="securityStatus" class="public-login-status" role="status" aria-live="polite"></p>
 
     <div id="securityActions" class="security-actions hidden">
-        <button type="button" id="secureAccountBtn" class="btn-primary">Ganti Password Sekarang</button>
-        <button type="button" id="dismissBtn" class="btn-secondary">Ini Saya, Tidak Perlu</button>
+      <button type="button" id="secureAccountBtn" class="btn-primary">Ganti Password Sekarang</button>
+      <button type="button" id="dismissBtn" class="btn-secondary">Ini Saya, Tidak Perlu</button>
     </div>
 
     <p class="public-login-help">
-        Butuh bantuan? <a href="/">Hubungi Customer Service NexShop</a>.
+      Butuh bantuan? <a href="/">Hubungi Customer Service NexShop</a>.
     </p>
+  </section>
 </main>
 
 <script src="security-action.js?v=20261021-seo"></script>
 
-<footer style="border-top:1px solid #E2DCD0;margin-top:32px;padding:18px 24px;font:500 12.5px Inter,system-ui,sans-serif;color:#4A5A63;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span>&copy; 2026 NexShop</span><span style="margin-left:auto">Powered by <a href="https://xinet.id" style="color:#067A93;text-decoration:none;font-weight:600">Xinet Group</a></span></footer>
+<footer class="foot">
+  <div class="foot-in">
+    <a class="foot-brand" href="/"><img src="/images/nexshop-logo-transparent.webp" alt="" width="20" height="20">NexShop</a>
+    <nav class="foot-nav" aria-label="Tautan footer">
+      <a href="/syarat">Syarat &amp; Ketentuan</a>
+      <a href="/syarat#refund">Kebijakan Refund</a>
+      <a href="/syarat#kontak">Kontak</a>
+    </nav>
+    <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
+  </div>
+</footer>
 <!-- Vercel Web Analytics + Speed Insights -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>

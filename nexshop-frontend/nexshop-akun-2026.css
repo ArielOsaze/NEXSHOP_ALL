@@ -1,0 +1,1143 @@
+/* ==========================================================================
+   NexShop — halaman akun & legal (login, security, syarat, gobiz)
+   Dimuat SETELAH redesign-v2.css, khusus 4 halaman ini (body.akun-page).
+   Semua warna memakai token cool-blue dari redesign-v2.css; tidak ada
+   krem/warm, tidak ada gradasi dekoratif. Tanpa inline style (CSP).
+   ========================================================================== */
+
+/* --- shell: header ------------------------------------------------------- */
+body.akun-page {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas) !important;
+  color: var(--ink);
+}
+
+body.akun-page .top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+body.akun-page .top-in {
+  max-width: var(--container, 1200px);
+  margin: 0 auto;
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+body.akun-page .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body.akun-page .brand img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex: none;
+}
+
+body.akun-page .nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+body.akun-page .nav a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body.akun-page .nav a:hover {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+body.akun-page .nav a[aria-current="page"] {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+body.akun-page .top-cta {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.akun-page .top-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Label khusus halaman internal (gobiz) */
+body.akun-page .internal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- shell: footer ------------------------------------------------------- */
+body.akun-page .foot {
+  margin-top: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+body.akun-page .foot-in {
+  max-width: var(--container, 1200px);
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+body.akun-page .foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.akun-page .foot-brand img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+body.akun-page .foot-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+body.akun-page .foot-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+body.akun-page .foot-nav a:hover {
+  color: var(--blue);
+}
+
+body.akun-page .foot-xinet {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+body.akun-page .foot-xinet a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.akun-page .foot-xinet a:hover {
+  text-decoration: underline;
+}
+
+/* --- kerangka halaman ---------------------------------------------------- */
+body.page-login,
+body.page-security {
+  display: flex;
+  flex-direction: column;
+  place-items: initial;
+  padding: 0;
+  min-height: 100dvh;
+}
+
+body.akun-page .akun-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+}
+
+body.akun-page .akun-main--top {
+  place-items: start center;
+}
+
+body.akun-page .eyebrow {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+body.akun-page h1 {
+  margin: 0 0 12px;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+body.akun-page .akun-lede {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* --- login --------------------------------------------------------------- */
+body.akun-page .akun-panel {
+  width: min(100%, 920px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+body.page-login .akun-panel__intro {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  background: var(--blue-soft);
+  border-right: 1px solid var(--line);
+}
+
+body.page-login .akun-panel__form {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+body.page-login .public-login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  text-decoration: none;
+}
+
+body.page-login .public-login-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  filter: none;
+  object-fit: contain;
+}
+
+body.page-login .public-login-brand span span {
+  color: var(--blue);
+}
+
+body.page-login .akun-points {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+body.page-login .akun-points li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--ink2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body.page-login .akun-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--blue);
+  opacity: .16;
+}
+
+body.page-login .akun-points li::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 9px;
+  width: 6px;
+  height: 3px;
+  border-left: 2px solid var(--blue);
+  border-bottom: 2px solid var(--blue);
+  transform: rotate(-45deg);
+}
+
+body.page-login .public-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+body.page-login .akun-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+body.page-login .akun-field label {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body.page-login .public-login-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 16px;
+}
+
+body.page-login .pw-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+body.page-login .pw-wrap > input {
+  width: 100%;
+  padding-right: 112px;
+}
+
+body.page-login .pw-lihat {
+  position: absolute !important;
+  top: 50% !important;
+  right: 5px !important;
+  transform: translateY(-50%);
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-width: 92px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 10px !important;
+  border: 1px solid var(--line2) !important;
+  border-radius: 7px !important;
+  background: var(--soft) !important;
+  color: var(--ink2) !important;
+  -webkit-text-fill-color: var(--ink2) !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+body.page-login .pw-lihat:hover {
+  border-color: var(--blue) !important;
+  color: var(--blue) !important;
+  -webkit-text-fill-color: var(--blue) !important;
+}
+
+body.page-login .pw-lihat[aria-pressed="true"] {
+  background: var(--blue-soft) !important;
+  border-color: var(--blue) !important;
+  color: var(--blue) !important;
+  -webkit-text-fill-color: var(--blue) !important;
+}
+
+body.page-login .public-login-status {
+  min-height: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+body.page-login .public-login-status:empty {
+  display: none;
+}
+
+body.page-login .public-login-status.is-error {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  color: var(--danger);
+  font-weight: 600;
+}
+
+body.page-login .auth-turnstile {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+}
+
+body.page-login .auth-turnstile[hidden] {
+  display: none;
+}
+
+body.page-login #loginButton {
+  width: 100%;
+  min-height: 48px;
+  height: 48px;
+  padding: 0 18px !important;
+  border: 1px solid var(--blue) !important;
+  border-radius: 9px !important;
+  background: var(--blue) !important;
+  background-image: none !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+body.page-login #loginButton:hover {
+  background: var(--blue-dark) !important;
+  border-color: var(--blue-dark) !important;
+}
+
+body.page-login #loginButton:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+body.page-login .auth-provider-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+body.page-login .auth-provider-divider::before,
+body.page-login .auth-provider-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+body.page-login .auth-provider-divider span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+body.page-login .auth-google-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px !important;
+  height: 48px !important;
+  padding: 0 16px;
+  border: 1px solid var(--line2) !important;
+  border-radius: 9px !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans);
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+body.page-login .auth-google-button:hover {
+  border-color: var(--blue) !important;
+  background: var(--blue-soft) !important;
+  color: var(--blue) !important;
+}
+
+body.page-login .auth-google-button svg {
+  flex: none;
+}
+
+body.page-login .public-login-help {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+body.page-login .public-login-help a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.page-login .public-login-help a:hover {
+  text-decoration: underline;
+}
+
+/* --- keamanan akun ------------------------------------------------------- */
+body.page-security .akun-card {
+  width: min(100%, 600px);
+  padding: 40px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow);
+}
+
+body.page-security .public-login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.page-security .public-login-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+body.page-security .public-login-brand span span {
+  color: var(--blue);
+}
+
+body.page-security .security-context {
+  margin: 0 0 20px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--canvas);
+}
+
+body.page-security .security-context-title {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+body.page-security .security-context-list {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+body.page-security .security-context-list > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+body.page-security .security-context-list dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+body.page-security .security-context-list dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+body.page-security .public-login-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+body.page-security .public-login-status:empty {
+  display: none;
+}
+
+body.page-security .public-login-status.is-error {
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  color: var(--danger);
+  font-weight: 600;
+}
+
+body.page-security .security-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+body.page-security .security-actions .btn-primary,
+body.page-security .security-actions .btn-secondary {
+  flex: 1 1 220px;
+  min-height: 48px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.page-security .security-actions .btn-primary {
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+body.page-security .security-actions .btn-primary:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+body.page-security .security-actions .btn-secondary {
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+body.page-security .security-actions .btn-secondary:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+body.page-security .security-actions button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+body.page-security .public-login-help {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+body.page-security .public-login-help a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.page-security .public-login-help a:hover {
+  text-decoration: underline;
+}
+
+/* --- syarat & ketentuan -------------------------------------------------- */
+body.page-syarat .legal-wrap {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+body.page-syarat .legal-head {
+  margin-bottom: 24px;
+}
+
+body.page-syarat h1 {
+  font-size: 38px;
+}
+
+body.page-syarat .legal-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+body.page-syarat .legal-card {
+  padding: 36px 40px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow);
+}
+
+body.page-syarat h2 {
+  margin: 34px 0 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+body.page-syarat h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+body.page-syarat p,
+body.page-syarat li {
+  color: var(--ink2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+body.page-syarat p {
+  margin: 0 0 12px;
+}
+
+body.page-syarat ol,
+body.page-syarat ul {
+  margin: 0 0 4px;
+  padding-left: 22px;
+}
+
+body.page-syarat li {
+  margin-bottom: 10px;
+}
+
+body.page-syarat li::marker {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-syarat strong {
+  color: var(--ink);
+}
+
+body.page-syarat .legal-kontak {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 4px 0 16px;
+}
+
+body.page-syarat .legal-kontak a {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+body.page-syarat .legal-kontak a:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+body.page-syarat .legal-kontak a small {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+body.page-syarat .legal-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* --- gobiz (alat internal) ---------------------------------------------- */
+body.page-gobiz .gobiz-wrap {
+  width: min(100%, 600px);
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+body.page-gobiz h1 {
+  font-size: 30px;
+}
+
+body.page-gobiz .gobiz-card {
+  margin-top: 22px;
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow);
+}
+
+body.page-gobiz .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+body.page-gobiz .badge.ok {
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+body.page-gobiz .badge.bad {
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  color: var(--danger);
+}
+
+body.page-gobiz .gobiz-status {
+  margin: 10px 0 4px;
+  color: var(--ink2);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+body.page-gobiz .gobiz-field {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+body.page-gobiz .gobiz-field label {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body.page-gobiz .gobiz-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 16px;
+}
+
+body.page-gobiz .gobiz-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+body.page-gobiz button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--blue);
+  border-radius: 9px;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.page-gobiz button:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+body.page-gobiz button.ghost {
+  border-color: var(--line2);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body.page-gobiz button.ghost:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+body.page-gobiz button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+body.page-gobiz #bagianOtp {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+body.page-gobiz .pesan {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+body.page-gobiz .pesan.on {
+  display: block;
+}
+
+body.page-gobiz .pesan.err {
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  color: var(--danger);
+  font-weight: 600;
+}
+
+body.page-gobiz .pesan.ok {
+  border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+  background: var(--success-soft);
+  color: var(--success);
+  font-weight: 600;
+}
+
+body.page-gobiz .gobiz-note {
+  display: block;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+body.page-gobiz .gobiz-footlink {
+  margin-top: 18px;
+  font-size: 13.5px;
+}
+
+body.page-gobiz .gobiz-footlink a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.page-gobiz .gobiz-footlink a:hover {
+  text-decoration: underline;
+}
+
+/* --- mode gelap: teks tombol biru memakai tinta gelap -------------------- */
+[data-theme="dark"] body.page-login #loginButton,
+[data-theme="dark"] body.page-login #loginButton:hover,
+[data-theme="dark"] body.page-security .security-actions .btn-primary,
+[data-theme="dark"] body.page-security .security-actions .btn-primary:hover,
+[data-theme="dark"] body.page-gobiz button {
+  color: #0b1220;
+}
+
+/* --- responsif ----------------------------------------------------------- */
+@media (max-width: 900px) {
+  body.akun-page .top-in {
+    height: 64px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  body.akun-page .nav {
+    display: none;
+  }
+
+  body.akun-page .brand {
+    font-size: 17px;
+  }
+
+  body.akun-page .brand img {
+    width: 28px;
+    height: 28px;
+  }
+
+  body.page-login .akun-panel {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+  }
+
+  body.page-login .akun-panel__intro {
+    padding: 28px 24px 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  body.page-login .akun-panel__form {
+    padding: 26px 24px 30px;
+  }
+
+  body.page-login .public-login-brand {
+    margin-bottom: 18px;
+  }
+
+  body.page-login .akun-points {
+    display: none;
+  }
+
+  body.page-login h1 {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 640px) {
+  body.akun-page .top-cta .btn:first-child {
+    display: none;
+  }
+
+  body.akun-page .akun-main {
+    padding: 24px 14px 32px;
+  }
+
+  body.akun-page h1 {
+    font-size: 26px;
+  }
+
+  body.akun-page .foot-in {
+    padding: 18px 16px;
+    gap: 12px;
+  }
+
+  body.akun-page .foot-nav {
+    gap: 12px;
+  }
+
+  body.akun-page .foot-xinet {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  body.page-security .akun-card {
+    padding: 26px 20px;
+  }
+
+  body.page-security .security-context-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  body.page-syarat .legal-wrap {
+    padding: 28px 16px 44px;
+  }
+
+  body.page-syarat h1 {
+    font-size: 27px;
+  }
+
+  body.page-syarat .legal-card {
+    padding: 24px 20px;
+  }
+
+  body.page-syarat h2 {
+    font-size: 18px;
+    margin-top: 28px;
+    padding-top: 18px;
+  }
+
+  body.page-syarat p,
+  body.page-syarat li {
+    font-size: 14.5px;
+  }
+
+  body.page-gobiz .gobiz-wrap {
+    padding: 28px 16px 48px;
+  }
+
+  body.page-gobiz .gobiz-card {
+    padding: 20px 18px;
+  }
+
+  body.page-gobiz h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 400px) {
+  body.akun-page .internal-tag {
+    display: none;
+  }
+
+  body.page-login .pw-lihat {
+    min-width: 84px !important;
+    font-size: 12.5px !important;
+  }
+
+  body.page-login .pw-wrap > input {
+    padding-right: 100px;
+  }
+}
+
+/* --- cetak (syarat) ------------------------------------------------------ */
+@media print {
+  body.akun-page .top,
+  body.akun-page .foot,
+  body.akun-page .nx-bottom-nav {
+    display: none !important;
+  }
+
+  body.akun-page {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body.page-syarat .legal-wrap {
+    padding: 0;
+  }
+
+  body.page-syarat .legal-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  body.page-syarat h2 {
+    break-after: avoid;
+  }
+
+  body.page-syarat li {
+    break-inside: avoid;
+  }
+}

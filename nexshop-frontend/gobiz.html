@@ -9,67 +9,78 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400-latin-sub.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-600-latin-sub.woff2" crossorigin>
 <link rel="stylesheet" href="/fonts-local.css?v=20261124-f1">
-<style>
-:root{--ink:#0A1418;--ink2:#2E4045;--muted:#4A5A63;--line:#E2DCD0;--line2:#CFC7B8;--paper:#FBFAF7;--soft:#F1EDE4;--cyan:#067A93;--bad:#B42318;--ok:#0F7B4F}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
-.wrap{max-width:560px;margin:0 auto;padding:40px 20px 64px}
-h1{font:600 26px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px}
-p.sub{color:var(--muted);font-size:14px;margin:0 0 24px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
-label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:var(--ink2)}
-input{width:100%;height:44px;border:1px solid var(--line2);border-radius:8px;padding:0 12px;font:inherit;background:#fff}
-input:focus{outline:2px solid var(--cyan);outline-offset:1px}
-button{width:100%;height:44px;margin-top:14px;border:0;border-radius:8px;background:var(--cyan);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
-button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line2)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);margin-bottom:12px}
-.badge.ok{background:#ECFDF3;border-color:#A6F4C5;color:var(--ok)}
-.badge.bad{background:#FEF3F2;border-color:#FDA29B;color:var(--bad)}
-.pesan{margin-top:12px;font-size:13.5px;border-radius:8px;padding:10px 12px;display:none}
-.pesan.on{display:block}
-.pesan.err{background:#FEF3F2;color:var(--bad);border:1px solid #FDA29B}
-.pesan.ok{background:#ECFDF3;color:var(--ok);border:1px solid #A6F4C5}
-small{color:var(--muted);font-size:12.5px;display:block;margin-top:8px}
-</style>
+<link rel="stylesheet" href="/nexshop-icons-2026.css?v=20261123-ik1">
 <link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
+<link rel="stylesheet" href="/nexshop-akun-2026.css?v=20261124-a1">
 </head>
-<body>
-<main class="wrap">
+<body class="akun-page page-gobiz">
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><img src="/images/nexshop-logo-transparent.webp" alt="" width="30" height="30">NexShop</a>
+    <span class="internal-tag">Alat operasional internal</span>
+    <div class="top-cta">
+      <a class="btn" href="/">Kembali ke beranda</a>
+    </div>
+  </div>
+</header>
+
+<main class="gobiz-wrap">
+  <p class="eyebrow">Operasional Merchant</p>
   <h1>Sesi GoBiz</h1>
-  <p class="sub">Login sekali dengan OTP untuk membaca riwayat transaksi merchant langsung dari server — tanpa HP dan tanpa APK.</p>
+  <p class="akun-lede">Login sekali dengan OTP untuk membaca riwayat transaksi merchant langsung dari server — tanpa HP dan tanpa APK.</p>
 
-  <div class="card">
-    <div class="badge" id="badge">memuat</div>
-    <div id="statusTeks" style="font-size:14px">Memeriksa sesi…</div>
+  <div class="gobiz-card">
+    <span class="badge" id="badge">memuat</span>
+    <p id="statusTeks" class="gobiz-status">Memeriksa sesi…</p>
 
-    <label for="kunci">Kunci admin</label>
-    <input id="kunci" type="password" autocomplete="off" placeholder="GOBIZ_ADMIN_KEY">
-
-    <label for="hp">Nomor HP merchant</label>
-    <input id="hp" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
-
-    <button id="btnOtp" type="button">Kirim OTP</button>
-
-    <div id="bagianOtp" hidden>
-      <label for="otp">Kode OTP</label>
-      <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6 digit">
-      <button id="btnVerifikasi" type="button">Verifikasi &amp; simpan sesi</button>
+    <div class="gobiz-field">
+      <label for="kunci">Kunci admin</label>
+      <input id="kunci" type="password" autocomplete="off" placeholder="GOBIZ_ADMIN_KEY">
     </div>
 
-    <button id="btnPoll" class="ghost" type="button">Cek transaksi sekarang</button>
-    <button id="btnHapus" class="ghost" type="button">Hapus sesi</button>
+    <div class="gobiz-field">
+      <label for="hp">Nomor HP merchant</label>
+      <input id="hp" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
+    </div>
+
+    <div class="gobiz-actions">
+      <button id="btnOtp" type="button">Kirim OTP</button>
+    </div>
+
+    <div id="bagianOtp" hidden>
+      <div class="gobiz-field">
+        <label for="otp">Kode OTP</label>
+        <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6 digit">
+      </div>
+      <div class="gobiz-actions">
+        <button id="btnVerifikasi" type="button">Verifikasi &amp; simpan sesi</button>
+      </div>
+    </div>
+
+    <div class="gobiz-actions">
+      <button id="btnPoll" class="ghost" type="button">Cek transaksi sekarang</button>
+      <button id="btnHapus" class="ghost" type="button">Hapus sesi</button>
+    </div>
 
     <div class="pesan" id="pesan" role="status"></div>
-    <small>API internal GoBiz — bisa berubah sewaktu-waktu. Jangan andalkan sebagai satu-satunya bukti pembayaran untuk nominal besar.</small>
+    <small class="gobiz-note">API internal GoBiz — bisa berubah sewaktu-waktu. Jangan andalkan sebagai satu-satunya bukti pembayaran untuk nominal besar.</small>
   </div>
+
+  <p class="gobiz-footlink"><a href="/">Kembali ke beranda NexShop</a></p>
 </main>
 
 <script src="/gobiz-app.js?v=20261124-gb1" defer></script>
-<footer style="border-top:1px solid #E2DCD0;margin-top:32px;padding:18px 24px;font:500 12.5px Inter,system-ui,sans-serif;color:#4A5A63;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span>&copy; 2026 NexShop</span><span style="margin-left:auto">Powered by <a href="https://xinet.id" style="color:#067A93;text-decoration:none;font-weight:600">Xinet Group</a></span></footer>
+
+<footer class="foot">
+  <div class="foot-in">
+    <a class="foot-brand" href="/"><img src="/images/nexshop-logo-transparent.webp" alt="" width="20" height="20">NexShop</a>
+    <span>Alat operasional internal. Tidak ditautkan dari navigasi publik.</span>
+    <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
+  </div>
+</footer>
 <!-- Vercel Web Analytics + Speed Insights -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
-<script src="/shell.js?v=20261124-s1" defer></script>
 </body>
 </html>

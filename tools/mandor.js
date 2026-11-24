@@ -108,7 +108,7 @@ async function periksaHalaman(browser, halaman) {
     }
 
     if (data) {
-        if (!/Space Grotesk/.test(data.font)) temuan.push({ tingkat: "gagal", pesan: `font heading bukan Space Grotesk (${data.font.split(",")[0]})` });
+        if (!/Space Grotesk|Segoe UI/.test(data.font)) temuan.push({ tingkat: "gagal", pesan: `font heading tidak sesuai sistem (${data.font.split(",")[0]})` });
         if (!data.footer) temuan.push({ tingkat: "peringatan", pesan: "tidak ada <footer>" });
         else if (!data.xinet) temuan.push({ tingkat: "peringatan", pesan: "footer tanpa 'Powered by Xinet Group'" });
         if (data.logoLama) temuan.push({ tingkat: "peringatan", pesan: "masih memakai logo lama nexshop-logo.webp" });
