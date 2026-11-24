@@ -489,7 +489,7 @@
         if (!papan || papan.querySelector(".ax-mobile-brand")) return;
         var el = document.createElement("div");
         el.className = "ax-mobile-brand";
-        el.innerHTML = '<img src="/images/nexshop-logo-transparent.webp" alt="NexShop" width="32" height="32"><span>NexShop</span>';
+        el.innerHTML = '<img src="/images/nexshop-route-mark-small.svg" alt="NexShop" width="32" height="32"><span>NexShop</span>';
         papan.insertBefore(el, papan.firstChild);
     }
 

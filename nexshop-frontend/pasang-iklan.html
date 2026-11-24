@@ -12,12 +12,14 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nexshop.cloud/pasang-iklan">
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" href="/images/nexshop-route-mark-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/nexshop-route-192.png">
     <link rel="manifest" href="/manifest.json">
+    <script src="/theme-init.js?v=20261021-seo"></script>
+    <link rel="stylesheet" href="/tokens.css?v=20261125-r1">
     <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261021-seo">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <link rel="stylesheet" href="/nexshop-icons-2026.css?v=20261123-ik1">
-<script src="/theme-init.js?v=20261021-seo"></script>
     <script defer src="/clean-url.js?v=20261021-seo"></script>
     <script defer src="/legal-modal.js?v=20261021-seo"></script>
     <script defer src="/cookie-consent.js?v=20261021-seo"></script>
@@ -32,25 +34,28 @@
 
     <a class="nws-skip" href="#main-content">Lompat ke isi</a>
 
-    <!-- BAR ATAS -->
-    <div class="nws-utility">
-        <div class="nws-shell nws-utility__inner">
-            <ul class="nws-utility__links">
-                <li><a href="/">Beranda</a></li>
-                <li><a href="/berita">Berita</a></li>
-                <li><a href="/marketplace">Marketplace</a></li>
-                <li><a href="/reseller">Program Reseller</a></li>
-            </ul>
-            <span class="nws-utility__date" id="iklToday"></span>
+    <!-- HEADER SITUS -->
+    <header class="top">
+        <div class="wrap top-in">
+            <a class="brand" href="/"><img src="/images/nexshop-route-mark-small.svg" alt="" width="30" height="30">NexShop</a>
+            <nav class="nav" aria-label="Navigasi utama">
+                <a href="/">Beranda</a>
+                <a href="/topup">Top Up</a>
+                <a href="/marketplace">Marketplace</a>
+                <a href="/berita" aria-current="page">Berita</a>
+            </nav>
+            <div class="top-cta">
+                <a class="btn" href="/login">Masuk</a>
+                <a class="btn btn-ink" href="/topup">Top up sekarang</a>
+            </div>
         </div>
-    </div>
+    </header>
 
-    <!-- MASTHEAD -->
-    <header class="nws-masthead">
+    <!-- BAR BERITA -->
+    <div class="nws-masthead">
         <div class="nws-shell nws-masthead__inner">
             <div>
                 <a class="nws-masthead__brand" href="/berita" aria-label="NexShop News, halaman utama berita">
-                    <img src="/images/nexshop-logo-transparent.webp" alt="NexShop" width="36" height="36">
                     <span>Nex<em>Shop</em></span>
                     <span class="nws-masthead__suffix">News</span>
                 </a>
@@ -58,9 +63,10 @@
             </div>
             <div class="nws-masthead__aside">
                 <a class="nws-back" href="/berita"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Kembali ke Berita</a>
+                <span class="nws-masthead__date" id="iklToday"></span>
             </div>
         </div>
-    </header>
+    </div>
 
     <main id="main-content">
 
@@ -232,7 +238,7 @@
                 </div>
             </div>
             <div class="nx-footer__bottom">
-                <p>&copy; 2026 NexShop. All Rights Reserved. <span class="nx-footer__credit">Part of <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a>.</span></p>
+                <p>&copy; 2026 NexShop. All Rights Reserved. <span class="nx-footer__credit">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span></p>
                 <p class="nx-footer__bottom-note">Berita dan informasi gaming original. Semua artikel merupakan karya editorial NexShop.</p>
             </div>
         </div>
@@ -241,8 +247,7 @@
     <link rel="stylesheet" href="/inline-styles.css?v=20261021-seo">
     <script defer src="/csp-legacy-handlers.js?v=20261021-seo"></script>
     <script defer src="/pasang-iklan.js?v=20261021-seo"></script>
-<div style="border-top:1px solid #E2DCD0;margin-top:32px;padding:18px 24px;font:500 12.5px Inter,system-ui,sans-serif;color:#4A5A63;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span>&copy; 2026 NexShop</span><span style="margin-left:auto">Powered by <a href="https://xinet.id" style="color:#067A93;text-decoration:none;font-weight:600">Xinet Group</a></span></div>
-<!-- Vercel Web Analytics + Speed Insights -->
+    <!-- Vercel Web Analytics + Speed Insights -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script src="/shell.js?v=20261124-s1" defer></script>

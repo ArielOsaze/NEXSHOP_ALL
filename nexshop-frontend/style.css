@@ -1,46 +1,7 @@
-/* Brand motion: mark first, then a smooth text reveal with a calm interval. */
 .nx-brand-lockup {
-    --nx-brand-motion-duration: 7.2s;
     display: inline-flex;
     align-items: center;
     min-width: 0;
-}
-
-.nx-brand-mark {
-    transform-origin: 50% 50%;
-    animation: nxBrandMarkPulse var(--nx-brand-motion-duration) cubic-bezier(.22, 1, .36, 1) infinite;
-    will-change: transform, filter;
-}
-
-.nx-brand-name {
-    display: inline-block;
-    min-width: 0;
-    transform-origin: left center;
-    animation: nxBrandNameReveal var(--nx-brand-motion-duration) cubic-bezier(.22, 1, .36, 1) infinite;
-    will-change: transform, opacity, clip-path;
-}
-
-@keyframes nxBrandMarkPulse {
-    0%, 12%, 100% { transform: scale(1); filter: brightness(1); }
-    22% { transform: scale(1.045); filter: brightness(1.16) drop-shadow(0 0 12px rgba(0, 194, 232, .38)); }
-    34% { transform: scale(1); filter: brightness(1); }
-}
-
-@keyframes nxBrandNameReveal {
-    0%, 13% { opacity: 0; transform: translate3d(-12px, 0, 0); clip-path: inset(0 100% 0 0); }
-    28%, 72% { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(0 0 0 0); }
-    86%, 100% { opacity: 0; transform: translate3d(-6px, 0, 0); clip-path: inset(0 100% 0 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .nx-brand-mark,
-    .nx-brand-name {
-        animation: none;
-        transform: none;
-        clip-path: none;
-        opacity: 1;
-        will-change: auto;
-    }
 }
 
 
@@ -50,178 +11,80 @@
    Body: Inter (body, UI elements)
    Accent/numeric: Space Grotesk (badges, stat-like numbers)
    ========================================================= */
-:root {
-    color-scheme: dark;
-    --bg-void: #090B0F;
-    --bg-void-2: #0B0E14;
-    --bg-panel: #11151C;
-    --bg-panel-2: #181D26;
-    --bg-panel-3: #1E242C;
-    --line: #252C38;
-
-    /* Sembunyikan scrollbar di seluruh browser tanpa mematikan fungsi scroll */
-    html,
-    body,
-    *,
-    ::-webkit-scrollbar {
-        scrollbar-width: none !important;
-        -ms-overflow-style: none !important;
-    }
-
-    ::-webkit-scrollbar {
-        display: none !important;
-        width: 0 !important;
-        height: 0 !important;
-    }
-
-    --violet:#00C2E8;
-    --violet-2:#0891B2;
-    --cyan:#22D3EE;
-    --cyan-2:#0891B2;
-    --magenta:#0891B2;
-
-    --text:#F4F7FA;
-    --text-muted:#98A2B3;
-    --text-dim:#667085;
-
-    --success:#22C55E;
-    --danger:#EF4444;
-    --warning:#F59E0B;
-
-    --radius:16px;
-    --radius-sm:10px;
-
-    --glow-violet:0 0 24px rgba(0, 194, 232, .35);
-    --glow-cyan:0 0 24px rgba(34, 211, 238, .35);
-    --nav-bg:rgba(8, 11, 20, .75);
-    --ambient-violet:rgba(0, 194, 232, .21);
-    --ambient-cyan:rgba(34, 211, 238, .15);
-    --ambient-magenta:rgba(8, 145, 178, .10);
-    --grid-line:rgba(0, 194, 232, .09);
-    --loader-bg:rgba(6, 8, 18, .96);
-    --surface-highlight:rgba(255, 255, 255, .045);
-    --section-glow:rgba(0, 194, 232, .09);
-
-    --glass-topup:rgba(26, 32, 56, .55);
-    --glass-detail:rgba(18, 23, 41, .6);
-    --overlay-bg:rgba(4, 6, 12, .7);
-    --soft-border:rgba(255, 255, 255, .06);
-    --text-violet:#5EEAFB;
-    --text-cyan:#22D3EE;
-    --text-magenta:#0891B2;
-    --text-success:#22C55E;
-    --text-danger:#EF4444;
-    --text-warning:#F59E0B;
-    --hero-text:#FFFFFF;
-    --hero-text-muted:#CBD5E1;
-    --xbox-green:#55C443;
-    --xbox-green-600:#3EA033;
-
-    /* Theme-aware component backgrounds */
-    --modal-bg:linear-gradient(180deg, rgba(10, 14, 28, .98), rgba(16, 22, 41, .99));
-    --footer-bg:linear-gradient(180deg, rgba(8, 11, 23, .96) 0%, rgba(11, 15, 30, .98) 100%);
-    --hero-overlay:linear-gradient(90deg, rgba(8, 11, 20, .88) 18%, rgba(8, 11, 20, .32) 55%, rgba(8, 11, 20, .12));
-    --trust-stats-bg:linear-gradient(135deg, rgba(18, 24, 44, .98), rgba(16, 20, 40, .92));
-    --loader-card-bg:linear-gradient(180deg, rgba(8, 11, 19, .98), rgba(14, 18, 28, .96));
-    --hero-arrow-bg:rgba(8, 11, 20, .72);
-    --badge-tag-bg:rgba(15, 23, 42, .85);
-    --scroll-thumb:rgba(0, 194, 232, .28);
-    --scroll-thumb-hover:rgba(0, 194, 232, .45);
-
-    /* ---------------------------------------------------------------
-       Canonical NexShop design tokens (brand redesign, no purple).
-       These are the source of truth going forward -- new components
-       should reference these names. Legacy --violet/--cyan/--magenta
-       above are kept only so existing rules that already reference
-       them keep working; they now resolve to the same cyan values.
-       --------------------------------------------------------------- */
-    --color-brand: #00C2E8;         /* Electric Cyan -- primary */
-    --color-brand-hover: #22D3EE;   /* Brand hover */
-    --color-brand-deep: #0891B2;    /* Deep Cyan -- secondary/pressed */
-    --color-bg: var(--bg-void);
-    --color-surface: var(--bg-panel);
-    --color-surface-elevated: var(--bg-panel-2);
-    --color-border: var(--line);
-    --color-text-primary: var(--text);
-    --color-text-secondary: var(--text-muted);
-    --color-text-muted: var(--text-dim);
-    --color-success: var(--success);
-    --color-warning: var(--warning);
-    --color-error: var(--danger);
-    --color-info: var(--cyan);
-}
-
+:root,
 :root[data-theme="light"] {
     color-scheme: light;
-    --bg-void: #F8FAFC;
-    --bg-void-2: #F1F5F9;
-    --bg-panel: #FFFFFF;
-    --bg-panel-2: #F1F5F9;
-    --bg-panel-3: #E2E8F0;
-    --line: #E2E8F0;
+    --bg-void: var(--nx-canvas);
+    --bg-void-2: var(--nx-surface-subtle);
+    --bg-panel: var(--nx-surface);
+    --bg-panel-2: var(--nx-surface-muted);
+    --bg-panel-3: var(--nx-neutral-200);
+    --line: var(--nx-border);
+    --line-soft: var(--nx-border);
+    --violet: var(--nx-action);
+    --violet-2: var(--nx-action-hover);
+    --cyan: var(--nx-action);
+    --cyan-2: var(--nx-action-hover);
+    --magenta: var(--nx-action);
+    --text: var(--nx-text);
+    --text-muted: var(--nx-text-secondary);
+    --text-dim: var(--nx-text-secondary);
+    --text-violet: var(--nx-action);
+    --text-cyan: var(--nx-action);
+    --text-magenta: var(--nx-action);
+    --success: var(--nx-success);
+    --danger: var(--nx-danger);
+    --warning: var(--nx-warning);
+    --text-success: var(--nx-success);
+    --text-danger: var(--nx-danger);
+    --text-warning: var(--nx-warning);
+    --radius: var(--nx-radius-md);
+    --radius-sm: var(--nx-radius-sm);
+    --glow-violet: none;
+    --glow-cyan: none;
+    --nav-bg: color-mix(in srgb, var(--nx-surface) 92%, transparent);
+    --ambient-violet: color-mix(in srgb, var(--nx-action) 14%, transparent);
+    --ambient-cyan: color-mix(in srgb, var(--nx-action) 10%, transparent);
+    --ambient-magenta: color-mix(in srgb, var(--nx-action) 6%, transparent);
+    --grid-line: color-mix(in srgb, var(--nx-action) 9%, transparent);
+    --loader-bg: color-mix(in srgb, var(--nx-canvas) 96%, transparent);
+    --surface-highlight: var(--nx-surface);
+    --section-glow: transparent;
+    --glass-topup: color-mix(in srgb, var(--nx-surface) 82%, transparent);
+    --glass-detail: color-mix(in srgb, var(--nx-surface) 90%, transparent);
+    --overlay-bg: color-mix(in srgb, var(--nx-neutral-950) 62%, transparent);
+    --soft-border: var(--nx-border);
+    --hero-text: var(--nx-neutral-0);
+    --hero-text-muted: var(--nx-neutral-100);
+    --xbox-green: #55C443;
+    --xbox-green-600: #3EA033;
+    --modal-bg: var(--nx-surface);
+    --footer-bg: var(--nx-surface);
+    --hero-overlay: linear-gradient(90deg, color-mix(in srgb, var(--nx-neutral-950) 84%, transparent) 18%, color-mix(in srgb, var(--nx-neutral-950) 46%, transparent) 55%, color-mix(in srgb, var(--nx-neutral-950) 12%, transparent));
+    --trust-stats-bg: var(--nx-surface);
+    --loader-card-bg: var(--nx-surface);
+    --hero-arrow-bg: color-mix(in srgb, var(--nx-surface) 82%, transparent);
+    --badge-tag-bg: var(--nx-surface);
+    --scroll-thumb: color-mix(in srgb, var(--nx-action) 22%, transparent);
+    --scroll-thumb-hover: color-mix(in srgb, var(--nx-action) 38%, transparent);
+    --color-brand: var(--nx-action);
+    --color-brand-hover: var(--nx-action-hover);
+    --color-brand-deep: var(--nx-action-hover);
+    --color-bg: var(--nx-canvas);
+    --color-surface: var(--nx-surface);
+    --color-surface-elevated: var(--nx-surface-subtle);
+    --color-border: var(--nx-border);
+    --color-text-primary: var(--nx-text);
+    --color-text-secondary: var(--nx-text-secondary);
+    --color-text-muted: var(--nx-text-secondary);
+    --color-success: var(--nx-success);
+    --color-warning: var(--nx-warning);
+    --color-error: var(--nx-danger);
+    --color-info: var(--nx-action);
+}
 
-    --violet: #0891B2;
-    --violet-2: #0E7490;
-    --cyan: #0E7490;
-    --cyan-2: #155E75;
-    --magenta: #0E7490;
-    --success: #15803D;
-    --danger: #B91C1C;
-    --warning: #B45309;
-
-    --text: #0F172A;
-    --text-muted: #475569;
-    --text-dim: #64748B;
-
-    --glow-violet: 0 0 24px rgba(8, 145, 178, .20);
-    --glow-cyan: 0 0 24px rgba(14, 165, 196, .18);
-    --nav-bg: rgba(248, 250, 252, .9);
-    --ambient-violet: rgba(8, 145, 178, .22);
-    --ambient-cyan: rgba(14, 165, 196, .12);
-    --ambient-magenta: rgba(14, 116, 144, .07);
-    --grid-line: rgba(8, 145, 178, .14);
-    --loader-bg: rgba(248, 250, 252, .97);
-    --surface-highlight: rgba(255, 255, 255, .78);
-    --section-glow: rgba(8, 145, 178, .11);
-
-    --glass-topup: rgba(255, 255, 255, .72);
-    --glass-detail: rgba(255, 255, 255, .84);
-    --overlay-bg: rgba(15, 23, 42, .48);
-    --soft-border: rgba(15, 23, 42, .12);
-    --text-violet: #0891B2;
-    --text-cyan: #0E7490;
-    --text-magenta: #0E7490;
-    --text-success: #15803D;
-    --text-danger: #C6283D;
-    --text-warning: #A16207;
-    --hero-text: #FFFFFF;
-    --hero-text-muted: #F1F5F9;
-
-    /* Theme-aware component backgrounds (light) */
-    --modal-bg: linear-gradient(180deg, rgba(255, 255, 255, .99), rgba(241, 245, 249, .98));
-    --footer-bg: linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
-    --hero-overlay: linear-gradient(90deg, rgba(15, 23, 42, .82) 18%, rgba(15, 23, 42, .42) 55%, rgba(15, 23, 42, .12));
-    --trust-stats-bg: linear-gradient(135deg, rgba(255, 255, 255, .98), rgba(241, 245, 249, .92));
-    --loader-card-bg: linear-gradient(180deg, rgba(255, 255, 255, .99), rgba(241, 245, 249, .97));
-    --hero-arrow-bg: rgba(255, 255, 255, .82);
-    --badge-tag-bg: rgba(255, 255, 255, .88);
-    --scroll-thumb: rgba(8, 145, 178, .22);
-    --scroll-thumb-hover: rgba(8, 145, 178, .38);
-
-    --color-brand: #0891B2;
-    --color-brand-hover: #0E7490;
-    --color-brand-deep: #155E75;
-    --color-bg: var(--bg-void);
-    --color-surface: var(--bg-panel);
-    --color-surface-elevated: var(--bg-panel-2);
-    --color-border: var(--line);
-    --color-text-primary: var(--text);
-    --color-text-secondary: var(--text-muted);
-    --color-text-muted: var(--text-dim);
-    --color-success: var(--success);
-    --color-warning: var(--warning);
-    --color-error: var(--danger);
-    --color-info: var(--cyan);
+:root[data-theme="dark"] {
+    color-scheme: dark;
 }
 
 * {

@@ -30,8 +30,8 @@ self.addEventListener("push", function (event) {
     var judul = data.title || "Berita baru di NexShop News";
     var opsi = {
         body: data.body || "Ada berita baru di portal NexShop News.",
-        icon: data.icon || "/images/nexshop-logo-192.png",
-        badge: data.badge || "/images/nexshop-logo-192.png",
+        icon: data.icon || "/images/nexshop-route-192.png",
+        badge: data.badge || "/images/nexshop-route-192.png",
         tag: data.tag || "nexshop-news",
         data: { url: data.url || "/berita" }
     };

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">NexShop N-bridge monokrom</title>
+  <rect x="8" y="8" width="10" height="48" rx="5" fill="currentColor"/>
+  <rect x="46" y="8" width="10" height="48" rx="5" fill="currentColor"/>
+  <path d="M20 47 46 17" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="square"/>
+  <rect x="27" y="27" width="10" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+</svg>

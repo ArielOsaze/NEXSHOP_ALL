@@ -8,79 +8,79 @@
       selektor :has() dengan kekhususan tinggi. ─────────────────────────── */
 .rs-portal-page,
 .rs-portal-page body {
-    --pr-surface: #FFFFFF !important;
-    --pr-surface-2: #F5F9FC !important;
-    --pr-surface-3: #E9F2F8 !important;
-    --pr-ink: #12242E !important;
-    --pr-ink-2: #3E5563 !important;
-    --pr-muted: #5B7180 !important;
-    --pr-mid: #4A6272 !important;
-    --pr-line: #DCE7EE !important;
-    --pr-line-2: #C9D9E3 !important;
-    --pr-accent: #0E6A9B !important;
-    --pr-accent-strong: #0B5478 !important;
-    --pr-accent-soft: #E7F4FB !important;
-    --pr-accent-line: #BFDDEE !important;
+    --pr-surface: var(--nx-neutral-0) !important;
+    --pr-surface-2: var(--nx-neutral-50) !important;
+    --pr-surface-3: var(--nx-neutral-100) !important;
+    --pr-ink: var(--nx-text) !important;
+    --pr-ink-2: var(--nx-text-secondary) !important;
+    --pr-muted: var(--nx-text-secondary) !important;
+    --pr-mid: var(--nx-text-secondary) !important;
+    --pr-line: var(--nx-border) !important;
+    --pr-line-2: var(--nx-border-strong) !important;
+    --pr-accent: var(--nx-action) !important;
+    --pr-accent-strong: var(--nx-action-hover) !important;
+    --pr-accent-soft: var(--nx-action-soft) !important;
+    --pr-accent-line: var(--nx-brand-200) !important;
 
-    --dk-surface: #FFFFFF !important;
-    --dk-surface-2: #F5F9FC !important;
-    --dk-surface-3: #E9F2F8 !important;
-    --dk-void: #F1F6F9 !important;
-    --dk-canvas: #F1F6F9 !important;
-    --dk-ink: #12242E !important;
-    --dk-ink-2: #3E5563 !important;
-    --dk-ink-3: #5B7180 !important;
-    --dk-line: #DCE7EE !important;
-    --dk-line-2: #C9D9E3 !important;
-    --dk-accent: #0E6A9B !important;
-    --dk-accent-hi: #0B5478 !important;
-    --dk-accent-lo: #094864 !important;
-    --dk-accent-ink: #FFFFFF !important;
-    --dk-accent-dim: #E7F4FB !important;
-    --dk-accent-line: #BFDDEE !important;
-    --dk-ok: #0F6B45 !important;
-    --dk-warn: #96630E !important;
-    --dk-danger: #B43E3E !important;
+    --dk-surface: var(--nx-neutral-0) !important;
+    --dk-surface-2: var(--nx-neutral-50) !important;
+    --dk-surface-3: var(--nx-neutral-100) !important;
+    --dk-void: var(--nx-neutral-50) !important;
+    --dk-canvas: var(--nx-neutral-50) !important;
+    --dk-ink: var(--nx-text) !important;
+    --dk-ink-2: var(--nx-text-secondary) !important;
+    --dk-ink-3: var(--nx-text-secondary) !important;
+    --dk-line: var(--nx-border) !important;
+    --dk-line-2: var(--nx-border-strong) !important;
+    --dk-accent: var(--nx-action) !important;
+    --dk-accent-hi: var(--nx-action-hover) !important;
+    --dk-accent-lo: var(--nx-brand-800) !important;
+    --dk-accent-ink: var(--nx-on-action) !important;
+    --dk-accent-dim: var(--nx-action-soft) !important;
+    --dk-accent-line: var(--nx-brand-200) !important;
+    --dk-ok: var(--nx-success) !important;
+    --dk-warn: var(--nx-warning) !important;
+    --dk-danger: var(--nx-danger) !important;
 
-    --ax-accent: #0E6A9B !important;
-    --ax-ink: #12242E !important;
-    --ax-ink-2: #3E5563 !important;
-    --ax-ink-3: #5B7180 !important;
-    --ax-line: #DCE7EE !important;
-    --ax-surface: #FFFFFF !important;
-    --ax-surface-2: #F5F9FC !important;
+    --ax-accent: var(--nx-action) !important;
+    --ax-ink: var(--nx-text) !important;
+    --ax-ink-2: var(--nx-text-secondary) !important;
+    --ax-ink-3: var(--nx-text-secondary) !important;
+    --ax-line: var(--nx-border) !important;
+    --ax-surface: var(--nx-neutral-0) !important;
+    --ax-surface-2: var(--nx-neutral-50) !important;
 
-    --nx-void: #F1F6F9 !important;
-    --nx-canvas: #F1F6F9 !important;
-    --nx-surface: #FFFFFF !important;
-    --nx-surface-2: #F5F9FC !important;
-    --nx-surface-3: #E9F2F8 !important;
-    --nx-line: #DCE7EE !important;
-    --nx-line-2: #C9D9E3 !important;
-    --nx-ink: #12242E !important;
-    --nx-ink-2: #3E5563 !important;
-    --nx-ink-3: #5B7180 !important;
-    --nx-accent: #0E6A9B !important;
-    --nx-accent-hi: #0B5478 !important;
-    --nx-accent-ink: #FFFFFF !important;
-    --nx-accent-dim: #E7F4FB !important;
-    --nx-accent-soft: #E7F4FB !important;
-    --nx-accent-line: #BFDDEE !important;
+    --nx-void: var(--nx-neutral-50) !important;
+    --nx-canvas: var(--nx-neutral-50) !important;
+    --nx-surface: var(--nx-neutral-0) !important;
+    --nx-surface-2: var(--nx-neutral-50) !important;
+    --nx-surface-3: var(--nx-neutral-100) !important;
+    --nx-line: var(--nx-border) !important;
+    --nx-line-2: var(--nx-border-strong) !important;
+    --nx-ink: var(--nx-text) !important;
+    --nx-ink-2: var(--nx-text-secondary) !important;
+    --nx-ink-3: var(--nx-text-secondary) !important;
+    --nx-accent: var(--nx-action) !important;
+    --nx-accent-hi: var(--nx-action-hover) !important;
+    --nx-accent-ink: var(--nx-on-action) !important;
+    --nx-accent-dim: var(--nx-action-soft) !important;
+    --nx-accent-soft: var(--nx-action-soft) !important;
+    --nx-accent-line: var(--nx-brand-200) !important;
 
-    --portal-bg: #F1F6F9 !important;
-    --portal-ink: #12242E !important;
-    --portal-ink-soft: #3E5563 !important;
-    --portal-muted: #5B7180 !important;
-    --portal-line: #DCE7EE !important;
-    --portal-line-2: #C9D9E3 !important;
-    --portal-accent: #0E6A9B !important;
-    --portal-accent-soft: #E7F4FB !important;
-    --portal-nav-active-bg: #16719F !important;
-    --portal-nav-hover-bg: rgba(255, 255, 255, 0.12) !important;
+    --portal-bg: var(--nx-neutral-50) !important;
+    --portal-ink: var(--nx-text) !important;
+    --portal-ink-soft: var(--nx-text-secondary) !important;
+    --portal-muted: var(--nx-text-secondary) !important;
+    --portal-line: var(--nx-border) !important;
+    --portal-line-2: var(--nx-border-strong) !important;
+    --portal-accent: var(--nx-action) !important;
+    --portal-accent-soft: var(--nx-action-soft) !important;
+    --portal-nav-active-bg: var(--nx-brand-700) !important;
+    --portal-nav-hover-bg: color-mix(in srgb, var(--nx-neutral-0) 12%, transparent) !important;
 }
 
 html[data-theme="light"] body.rs-portal-page,
-body.rs-portal-page { background: #F1F6F9 !important; color: #12242E !important; }
+body.rs-portal-page { background: var(--nx-neutral-50) !important; color: var(--nx-text) !important; }
 
 /* Aurora & judul gradien: pola AI-slop, matikan. */
 .rs-portal-page .pr-aurora,
@@ -88,7 +88,7 @@ body.rs-portal-page { background: #F1F6F9 !important; color: #12242E !important;
 .rs-portal-page .pr-shiny {
     background: none !important;
     -webkit-text-fill-color: currentColor !important;
-    color: #12242E !important;
+    color: var(--nx-text) !important;
 }
 /* Sapuan gradien lama memaksa span judul transparan dengan !important dan
    selektor :has() ber-ID. Samakan bentuknya, lalu matikan gradiennya:
@@ -99,89 +99,89 @@ body.rs-portal-page { background: #F1F6F9 !important; color: #12242E !important;
     -webkit-background-clip: border-box !important;
     background-clip: border-box !important;
     -webkit-text-fill-color: currentColor !important;
-    color: #12242E !important;
+    color: var(--nx-text) !important;
     animation: none !important;
 }
 
 /* ── 2. Kerangka konsol ───────────────────────────────────────────────── */
 .rs-portal-page .tv-console-layout {
-    background: #F1F6F9 !important;
+    background: var(--nx-neutral-50) !important;
     grid-template-columns: 258px minmax(0, 1fr) !important;
 }
-.rs-portal-page .tv-console-main { background: #F1F6F9 !important; padding: 22px 26px 40px !important; }
+.rs-portal-page .tv-console-main { background: var(--nx-neutral-50) !important; padding: 22px 26px 40px !important; }
 
 /* Sidebar biru logo */
 /* Sidebar biru logo. Prefix html:has(...) menyamai kekhususan lapisan
    arah-baru yang memakai selektor sama tetapi lebih panjang. */
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-sidebar,
 .rs-portal-page .tv-sidebar {
-    background: #0E5F8C !important;
-    border-right: 1px solid #0A4A6D !important;
-    color: #E2F0F8 !important;
+    background: var(--nx-brand-700) !important;
+    border-right: 1px solid var(--nx-brand-800) !important;
+    color: var(--nx-neutral-100) !important;
     width: 258px !important;
 }
 .rs-portal-page .tv-sidebar-brand {
-    background: #FFFFFF !important;
+    background: var(--nx-neutral-0) !important;
     margin: 0 0 14px !important;
     padding: 16px 16px !important;
-    border-bottom: 1px solid #CFE6F2 !important;
+    border-bottom: 1px solid var(--nx-brand-200) !important;
 }
-.rs-portal-page .tv-brand-title { color: #0E4B6B !important; font-weight: 800 !important; }
-.rs-portal-page .tv-brand-sub { color: #5B7180 !important; }
+.rs-portal-page .tv-brand-title { color: var(--nx-brand-800) !important; font-weight: 800 !important; }
+.rs-portal-page .tv-brand-sub { color: var(--nx-text-secondary) !important; }
 .rs-portal-page .tv-brand-tag {
-    background: #E7F4FB !important; color: #0E6A9B !important;
-    border: 1px solid #BFDDEE !important;
+    background: var(--nx-action-soft) !important; color: var(--nx-action) !important;
+    border: 1px solid var(--nx-brand-200) !important;
 }
-.rs-portal-page .tv-sidebar-toggle { color: #0E4B6B !important; }
+.rs-portal-page .tv-sidebar-toggle { color: var(--nx-brand-800) !important; }
 .rs-portal-page .tv-sidebar-menu { gap: 2px !important; }
 .rs-portal-page .tv-nav-link {
-    color: #E2F0F8 !important;
+    color: var(--nx-neutral-100) !important;
     border-radius: 6px !important;
     min-height: 38px !important;
     font-size: 13px !important;
 }
 .rs-portal-page .tv-nav-link svg { stroke: currentColor !important; opacity: .95; }
 .rs-portal-page .tv-nav-link:hover,
-.rs-portal-page .tv-nav-link:focus-visible { background: rgba(255, 255, 255, 0.12) !important; color: #FFFFFF !important; }
+.rs-portal-page .tv-nav-link:focus-visible { background: rgba(255, 255, 255, 0.12) !important; color: var(--nx-neutral-0) !important; }
 .rs-portal-page .tv-nav-link.active {
-    background: #16719F !important;
-    color: #FFFFFF !important;
-    box-shadow: inset 3px 0 #FFFFFF !important;
+    background: var(--nx-brand-700) !important;
+    color: var(--nx-neutral-0) !important;
+    box-shadow: inset 3px 0 var(--nx-neutral-0) !important;
 }
 .rs-portal-page .tv-sidebar-user {
     border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
-    color: #E2F0F8 !important;
+    color: var(--nx-neutral-100) !important;
 }
-.rs-portal-page .tv-user-name { color: #FFFFFF !important; }
+.rs-portal-page .tv-user-name { color: var(--nx-neutral-0) !important; }
 .rs-portal-page .tv-user-badges .tv-badge-role,
 .rs-portal-page .tv-user-badges .tv-badge-tier {
     background: rgba(255, 255, 255, 0.14) !important;
-    color: #EFF8FC !important;
+    color: var(--nx-neutral-50) !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
 }
 
 /* Topbar putih */
 .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-topbar,
 .rs-portal-page .tv-portal-topbar {
-    background: #FFFFFF !important;
-    border: 1px solid #DCE7EE !important;
+    background: var(--nx-neutral-0) !important;
+    border: 1px solid var(--nx-border) !important;
     border-radius: 12px !important;
     padding: 14px 18px !important;
     margin-bottom: 16px !important;
-    box-shadow: 0 1px 2px rgb(16 35 46 / .04) !important;
+    box-shadow: var(--nx-shadow-sm) !important;
 }
-.rs-portal-page .tv-portal-breadcrumb, .rs-portal-page .tv-portal-breadcrumb a { color: #5B7180 !important; }
-.rs-portal-page .tv-portal-eyebrow { color: #0E6A9B !important; }
-.rs-portal-page .tv-page-title { color: #12242E !important; }
-.rs-portal-page .tv-page-subtitle { color: #5B7180 !important; }
+.rs-portal-page .tv-portal-breadcrumb, .rs-portal-page .tv-portal-breadcrumb a { color: var(--nx-text-secondary) !important; }
+.rs-portal-page .tv-portal-eyebrow { color: var(--nx-action) !important; }
+.rs-portal-page .tv-page-title { color: var(--nx-text) !important; }
+.rs-portal-page .tv-page-subtitle { color: var(--nx-text-secondary) !important; }
 .rs-portal-page .tv-topbar-status {
-    background: #E7F4FB !important; color: #0E6A9B !important;
-    border: 1px solid #BFDDEE !important;
+    background: var(--nx-action-soft) !important; color: var(--nx-action) !important;
+    border: 1px solid var(--nx-brand-200) !important;
 }
-.rs-portal-page .tv-topbar-status-dot { background: #1FA97A !important; }
+.rs-portal-page .tv-topbar-status-dot { background: var(--nx-success) !important; }
 .rs-portal-page .tv-topbar-link {
-    background: #FFFFFF !important; color: #0E6A9B !important;
-    border: 1px solid #BFDDEE !important; border-radius: 8px !important;
+    background: var(--nx-neutral-0) !important; color: var(--nx-action) !important;
+    border: 1px solid var(--nx-brand-200) !important; border-radius: 8px !important;
 }
 
 /* ── 3. Kartu ─────────────────────────────────────────────────────────── */
@@ -189,56 +189,56 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 .rs-portal-page .tv-section-card,
 .rs-portal-page .tv-table-card,
 .rs-portal-page .tv-stat-metric-col {
-    background: #FFFFFF !important;
-    border: 1px solid #DCE7EE !important;
+    background: var(--nx-neutral-0) !important;
+    border: 1px solid var(--nx-border) !important;
     border-radius: 12px !important;
-    box-shadow: 0 1px 2px rgb(16 35 46 / .05) !important;
-    color: #12242E !important;
+    box-shadow: var(--nx-shadow-sm) !important;
+    color: var(--nx-text) !important;
 }
 .rs-portal-page .tv-card-widget { padding: 16px 18px !important; }
 .rs-portal-page .tv-widget-avatar-box,
 .rs-portal-page .tv-widget-shield-icon {
-    background: #E7F4FB !important;
-    color: #0E6A9B !important;
+    background: var(--nx-action-soft) !important;
+    color: var(--nx-action) !important;
     border-radius: 11px !important;
 }
 .rs-portal-page .tv-widget-avatar-box svg,
-.rs-portal-page .tv-widget-shield-icon svg { stroke: #0E6A9B !important; }
-.rs-portal-page .tv-widget-user-name { color: #12242E !important; font-weight: 700 !important; }
+.rs-portal-page .tv-widget-shield-icon svg { stroke: var(--nx-action) !important; }
+.rs-portal-page .tv-widget-user-name { color: var(--nx-text) !important; font-weight: 700 !important; }
 .rs-portal-page .tv-widget-user-email,
 .rs-portal-page .tv-widget-member-label,
 .rs-portal-page .tv-widget-balance-label,
-.rs-portal-page .tv-security-title { color: #5B7180 !important; }
-.rs-portal-page .tv-widget-member-code { color: #3E5563 !important; }
-.rs-portal-page .tv-widget-balance-amount { color: #12242E !important; font-weight: 800 !important; }
-.rs-portal-page .tv-security-link-item { color: #3E5563 !important; }
-.rs-portal-page .tv-security-link-item svg { stroke: #0F6B45 !important; }
-.rs-portal-page .tv-badge-status { background: #E7F4FB !important; color: #0E6A9B !important; }
+.rs-portal-page .tv-security-title { color: var(--nx-text-secondary) !important; }
+.rs-portal-page .tv-widget-member-code { color: var(--nx-text-secondary) !important; }
+.rs-portal-page .tv-widget-balance-amount { color: var(--nx-text) !important; font-weight: 800 !important; }
+.rs-portal-page .tv-security-link-item { color: var(--nx-text-secondary) !important; }
+.rs-portal-page .tv-security-link-item svg { stroke: var(--nx-success) !important; }
+.rs-portal-page .tv-badge-status { background: var(--nx-action-soft) !important; color: var(--nx-action) !important; }
 
 .rs-portal-page .tv-btn-deposit-action,
 .rs-portal-page .tv-auth-primary {
-    background: #0E6A9B !important;
-    border: 1px solid #0E6A9B !important;
-    color: #FFFFFF !important;
+    background: var(--nx-action) !important;
+    border: 1px solid var(--nx-action) !important;
+    color: var(--nx-neutral-0) !important;
     border-radius: 8px !important;
     font-weight: 700 !important;
 }
 .rs-portal-page .tv-btn-deposit-action:hover,
-.rs-portal-page .tv-auth-primary:hover { background: #0B5478 !important; border-color: #0B5478 !important; }
+.rs-portal-page .tv-auth-primary:hover { background: var(--nx-action-hover) !important; border-color: var(--nx-action-hover) !important; }
 
 /* Judul section */
 .rs-portal-page .tv-section-title,
-.rs-portal-page .tv-section-title span { color: #12242E !important; font-weight: 800 !important; }
+.rs-portal-page .tv-section-title span { color: var(--nx-text) !important; font-weight: 800 !important; }
 .rs-portal-page .tv-section-title small,
 .rs-portal-page .tv-subtle,
-.rs-portal-page .pr-teks-bantu { color: #5B7180 !important; }
+.rs-portal-page .pr-teks-bantu { color: var(--nx-text-secondary) !important; }
 
 /* Statistik transaksi */
 .rs-portal-page .tv-stat-metric-col { padding: 14px 14px 12px !important; }
-.rs-portal-page .tv-stat-metric-date { color: #5B7180 !important; font-weight: 700 !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: .06em; }
-.rs-portal-page .tv-stat-count { color: #12242E !important; font-weight: 800 !important; font-size: 26px !important; }
+.rs-portal-page .tv-stat-metric-date { color: var(--nx-text-secondary) !important; font-weight: 700 !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: .06em; }
+.rs-portal-page .tv-stat-count { color: var(--nx-text) !important; font-weight: 800 !important; font-size: 26px !important; }
 .rs-portal-page .tv-stat-nominal-pill {
-    background: #E7F4FB !important; color: #0E6A9B !important;
+    background: var(--nx-action-soft) !important; color: var(--nx-action) !important;
     border-radius: 6px !important; font-weight: 700 !important;
 }
 
@@ -248,27 +248,27 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
    :not([hidden])) ...`, sehingga aturan biasa kalah walau berkas ini
    dimuat terakhir. Blok ini memakai bentuk selektor yang sama. */
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-topbar {
-    background: #FFFFFF !important;
-    border: 1px solid #DCE7EE !important;
+    background: var(--nx-neutral-0) !important;
+    border: 1px solid var(--nx-border) !important;
     border-radius: 12px !important;
-    box-shadow: 0 1px 2px rgb(16 35 46 / .04) !important;
+    box-shadow: var(--nx-shadow-sm) !important;
 }
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-card-widget,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-card,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-table-card,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-col {
-    background: #FFFFFF !important;
-    border: 1px solid #DCE7EE !important;
+    background: var(--nx-neutral-0) !important;
+    border: 1px solid var(--nx-border) !important;
     border-radius: 12px !important;
-    box-shadow: 0 1px 2px rgb(16 35 46 / .05) !important;
-    color: #12242E !important;
+    box-shadow: var(--nx-shadow-sm) !important;
+    color: var(--nx-text) !important;
 }
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-title,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-name,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-balance-amount,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-section-title,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-count {
-    color: #12242E !important;
+    color: var(--nx-text) !important;
 }
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-page-subtitle,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-portal-breadcrumb,
@@ -276,62 +276,62 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-widget-user-email,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-security-title,
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-stat-metric-date {
-    color: #5B7180 !important;
+    color: var(--nx-text-secondary) !important;
 }
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link {
-    color: #E2F0F8 !important;
+    color: var(--nx-neutral-100) !important;
     background: transparent !important;
     box-shadow: none !important;
 }
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link:hover {
     background: rgba(255, 255, 255, 0.12) !important;
-    color: #FFFFFF !important;
+    color: var(--nx-neutral-0) !important;
 }
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-nav-link.active {
-    background: #16719F !important;
-    color: #FFFFFF !important;
-    box-shadow: inset 3px 0 #FFFFFF !important;
+    background: var(--nx-brand-700) !important;
+    color: var(--nx-neutral-0) !important;
+    box-shadow: inset 3px 0 var(--nx-neutral-0) !important;
 }
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-data-table thead th {
-    background: #0E6A9B !important;
-    color: #FFFFFF !important;
+    background: var(--nx-action) !important;
+    color: var(--nx-neutral-0) !important;
 }
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-data-table td {
-    background: #FFFFFF !important;
-    color: #12242E !important;
-    border-bottom: 1px solid #E4EDF3 !important;
+    background: var(--nx-neutral-0) !important;
+    color: var(--nx-text) !important;
+    border-bottom: 1px solid var(--nx-border) !important;
 }
 html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .tv-data-table tr:hover td {
-    background: #F5FAFD !important;
+    background: var(--nx-neutral-50) !important;
 }
 
 /* Banner cookie: lapisan gelap memaksanya hitam; di konsol terang ia harus
    ikut kertas putih dan memakai aksi biru yang sama dengan tombol lain. */
 html:has(.rs-portal-page) .rs-portal-page .nexshop-cookie-banner {
-    background: #FFFFFF !important;
-    color: #12242E !important;
-    border: 1px solid #DCE7EE !important;
-    box-shadow: 0 18px 50px rgb(16 35 46 / .16) !important;
+    background: var(--nx-neutral-0) !important;
+    color: var(--nx-text) !important;
+    border: 1px solid var(--nx-border) !important;
+    box-shadow: var(--nx-shadow-lg) !important;
 }
-.rs-portal-page .nexshop-cookie-banner h2 { color: #12242E !important; }
-.rs-portal-page .nexshop-cookie-banner p { color: #3E5563 !important; }
+.rs-portal-page .nexshop-cookie-banner h2 { color: var(--nx-text) !important; }
+.rs-portal-page .nexshop-cookie-banner p { color: var(--nx-text-secondary) !important; }
 .rs-portal-page .nexshop-cookie-button {
-    background: #F5F9FC !important; color: #12242E !important;
-    border: 1px solid #C9D9E3 !important;
+    background: var(--nx-neutral-50) !important; color: var(--nx-text) !important;
+    border: 1px solid var(--nx-border-strong) !important;
 }
 /* Lapisan gelap memakai :not(.primary):not([data-cookie-accept]) yang juga
    mengenai tombol .nexshop-cookie-button--primary (kelasnya BUKAN .primary),
    sehingga label "Terima Semua" jadi putih di atas putih. Samakan bentuk
    selektornya supaya kedua tombol mendapat warna yang benar. */
 .rs-portal-page .nexshop-cookie-banner button:not(.primary):not([data-cookie-accept]) {
-    background: #F5F9FC !important;
-    color: #22323B !important;
-    border: 1px solid #C9D9E3 !important;
+    background: var(--nx-neutral-50) !important;
+    color: var(--nx-text-secondary) !important;
+    border: 1px solid var(--nx-border-strong) !important;
 }
 .rs-portal-page .nexshop-cookie-banner button.nexshop-cookie-button--primary:not(.primary):not([data-cookie-accept]) {
-    background: #0E6A9B !important;
-    color: #FFFFFF !important;
-    border: 1px solid #0E6A9B !important;
+    background: var(--nx-action) !important;
+    color: var(--nx-neutral-0) !important;
+    border: 1px solid var(--nx-action) !important;
 }
 
 /* Tiga kartu atas sama tinggi; keamanan diratakan per baris. */
@@ -362,17 +362,17 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 /* ── 4. Tabel ─────────────────────────────────────────────────────────── */
 .rs-portal-page .tv-table-header-bar,
 .rs-portal-page .tv-table-card > .tv-table-header-bar {
-    background: #FFFFFF !important;
-    border-bottom: 1px solid #DCE7EE !important;
+    background: var(--nx-neutral-0) !important;
+    border-bottom: 1px solid var(--nx-border) !important;
     padding: 14px 18px !important;
 }
 .rs-portal-page .tv-table-header-bar strong,
-.rs-portal-page .tv-table-header-bar h3 { color: #12242E !important; }
+.rs-portal-page .tv-table-header-bar h3 { color: var(--nx-text) !important; }
 .rs-portal-page .tv-data-table { width: 100% !important; border-collapse: collapse !important; }
 .rs-portal-page .tv-data-table thead th,
 .rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-data-table thead th {
-    background: #0E6A9B !important;
-    color: #FFFFFF !important;
+    background: var(--nx-action) !important;
+    color: var(--nx-neutral-0) !important;
     font-weight: 700 !important;
     font-size: 11.5px !important;
     letter-spacing: .02em;
@@ -382,15 +382,15 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 }
 .rs-portal-page .tv-data-table tbody td,
 .rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-data-table td {
-    background: #FFFFFF !important;
-    color: #12242E !important;
-    border-bottom: 1px solid #E4EDF3 !important;
+    background: var(--nx-neutral-0) !important;
+    color: var(--nx-text) !important;
+    border-bottom: 1px solid var(--nx-border) !important;
     padding: 13px 16px !important;
     font-size: 12.5px !important;
 }
 .rs-portal-page .tv-data-table tbody tr:hover td,
 .rs-portal-page:has(#sectionDashboard:not([hidden])) #sectionDashboard .tv-data-table tr:hover td {
-    background: #F5FAFD !important;
+    background: var(--nx-neutral-50) !important;
 }
 .rs-portal-page .tv-data-table .tv-status-badge,
 .rs-portal-page .tv-data-table .tv-badge-status { border-radius: 999px !important; }
@@ -399,7 +399,7 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 .rs-portal-page .tv-empty-state,
 .rs-portal-page .tv-data-empty,
 .rs-portal-page .tv-table-empty {
-    color: #5B7180 !important;
+    color: var(--nx-text-secondary) !important;
     font-style: italic;
 }
 
@@ -411,13 +411,13 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 .rs-portal-page input[type="email"],
 .rs-portal-page input[type="password"],
 .rs-portal-page input[type="number"] {
-    background: #FFFFFF !important;
-    color: #12242E !important;
-    border: 1px solid #C9D9E3 !important;
+    background: var(--nx-neutral-0) !important;
+    color: var(--nx-text) !important;
+    border: 1px solid var(--nx-border-strong) !important;
     border-radius: 8px !important;
 }
 .rs-portal-page .form-control::placeholder,
-.rs-portal-page input::placeholder { color: #7A8E9B !important; }
+.rs-portal-page input::placeholder { color: var(--nx-text-secondary) !important; }
 /* Ikon di dalam kolom pencarian memakai posisi absolut; tanpa padding kiri
    teks placeholder menabrak ikon (terlihat sebagai huruf pertama terpotong). */
 .rs-portal-page .tv-search-input-wrap { position: relative !important; }
@@ -427,54 +427,54 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
     left: 12px !important; top: 50% !important;
     transform: translateY(-50%) !important;
     width: 16px !important; height: 16px !important;
-    color: #5B7180 !important; stroke: currentColor !important;
+    color: var(--nx-text-secondary) !important; stroke: currentColor !important;
     pointer-events: none;
 }
-.rs-portal-page .form-label, .rs-portal-page label { color: #3E5563 !important; }
+.rs-portal-page .form-label, .rs-portal-page label { color: var(--nx-text-secondary) !important; }
 .rs-portal-page .tv-cat-tab-btn {
-    background: #FFFFFF !important; color: #3E5563 !important;
-    border: 1px solid #DCE7EE !important; border-radius: 8px !important;
+    background: var(--nx-neutral-0) !important; color: var(--nx-text-secondary) !important;
+    border: 1px solid var(--nx-border) !important; border-radius: 8px !important;
 }
 .rs-portal-page .tv-cat-tab-btn.active {
-    background: #E7F4FB !important; color: #0E6A9B !important;
-    border-color: #BFDDEE !important; font-weight: 700 !important;
+    background: var(--nx-action-soft) !important; color: var(--nx-action) !important;
+    border-color: var(--nx-brand-200) !important; font-weight: 700 !important;
 }
 
 /* ── 6. Halaman akses (login/daftar) ──────────────────────────────────── */
-.rs-portal-page .tv-auth-layout { background: #F1F6F9 !important; }
+.rs-portal-page .tv-auth-layout { background: var(--nx-neutral-50) !important; }
 .rs-portal-page .tv-auth-intro {
-    background: #FFFFFF !important;
-    border: 1px solid #DCE7EE !important;
+    background: var(--nx-neutral-0) !important;
+    border: 1px solid var(--nx-border) !important;
     border-radius: 14px !important;
-    color: #12242E !important;
+    color: var(--nx-text) !important;
 }
-.rs-portal-page .tv-auth-intro h1, .rs-portal-page .tv-auth-intro h2 { color: #12242E !important; }
+.rs-portal-page .tv-auth-intro h1, .rs-portal-page .tv-auth-intro h2 { color: var(--nx-text) !important; }
 .rs-portal-page .tv-auth-intro h1 { font-size: clamp(28px, 3vw, 40px) !important; line-height: 1.14 !important; letter-spacing: -0.02em !important; padding-right: 12px; }
-.rs-portal-page .tv-auth-intro p, .rs-portal-page .tv-auth-trust-list { color: #3E5563 !important; }
+.rs-portal-page .tv-auth-intro p, .rs-portal-page .tv-auth-trust-list { color: var(--nx-text-secondary) !important; }
 .rs-portal-page .tv-auth-kicker {
-    background: #E7F4FB !important; color: #0E6A9B !important;
-    border: 1px solid #BFDDEE !important; border-radius: 999px !important;
+    background: var(--nx-action-soft) !important; color: var(--nx-action) !important;
+    border: 1px solid var(--nx-brand-200) !important; border-radius: 999px !important;
 }
-.rs-portal-page .tv-auth-trust-icon { background: #E7F4FB !important; color: #0E6A9B !important; }
-.rs-portal-page .tv-auth-trust-icon svg { stroke: #0E6A9B !important; }
+.rs-portal-page .tv-auth-trust-icon { background: var(--nx-action-soft) !important; color: var(--nx-action) !important; }
+.rs-portal-page .tv-auth-trust-icon svg { stroke: var(--nx-action) !important; }
 .rs-portal-page .tv-auth-card, .rs-portal-page .tv-guest-auth-wrap {
-    background: #FFFFFF !important;
-    border: 1px solid #DCE7EE !important;
+    background: var(--nx-neutral-0) !important;
+    border: 1px solid var(--nx-border) !important;
     border-radius: 14px !important;
-    color: #12242E !important;
-    box-shadow: 0 1px 2px rgb(16 35 46 / .05) !important;
+    color: var(--nx-text) !important;
+    box-shadow: var(--nx-shadow-sm) !important;
 }
-.rs-portal-page .tv-auth-card-title { color: #12242E !important; }
-.rs-portal-page .tv-auth-card-subtitle { color: #5B7180 !important; }
-.rs-portal-page .tv-auth-tabs { background: #F5F9FC !important; border: 1px solid #DCE7EE !important; border-radius: 9px !important; }
-.rs-portal-page .tv-auth-tab { color: #3E5563 !important; }
+.rs-portal-page .tv-auth-card-title { color: var(--nx-text) !important; }
+.rs-portal-page .tv-auth-card-subtitle { color: var(--nx-text-secondary) !important; }
+.rs-portal-page .tv-auth-tabs { background: var(--nx-neutral-50) !important; border: 1px solid var(--nx-border) !important; border-radius: 9px !important; }
+.rs-portal-page .tv-auth-tab { color: var(--nx-text-secondary) !important; }
 .rs-portal-page .tv-auth-tab[aria-selected="true"],
-.rs-portal-page .tv-auth-tab.active { background: #FFFFFF !important; color: #0E6A9B !important; box-shadow: 0 1px 2px rgb(16 35 46 / .06) !important; }
-.rs-portal-page .tv-auth-separation-note { background: #F5F9FC !important; color: #3E5563 !important; border: 1px solid #DCE7EE !important; }
-.rs-portal-page .tv-auth-separation-note strong { color: #0E6A9B !important; text-decoration: none !important; }
+.rs-portal-page .tv-auth-tab.active { background: var(--nx-neutral-0) !important; color: var(--nx-action) !important; box-shadow: var(--nx-shadow-sm) !important; }
+.rs-portal-page .tv-auth-separation-note { background: var(--nx-neutral-50) !important; color: var(--nx-text-secondary) !important; border: 1px solid var(--nx-border) !important; }
+.rs-portal-page .tv-auth-separation-note strong { color: var(--nx-action) !important; text-decoration: none !important; }
 .rs-portal-page .tv-auth-tab.active,
-.rs-portal-page .tv-auth-tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 #0E6A9B !important; }
-.rs-portal-page .tv-portal-password-link { color: #0E6A9B !important; }
+.rs-portal-page .tv-auth-tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--nx-action) !important; }
+.rs-portal-page .tv-portal-password-link { color: var(--nx-action) !important; }
 
 /* ── 7. Ponsel ────────────────────────────────────────────────────────── */
 @media (max-width: 991px) {
@@ -504,9 +504,9 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
     gap: 8px !important;
     margin: 0 !important;
     padding: 6px 12px 6px 7px !important;
-    border: 1px solid #DCE7EE !important;
+    border: 1px solid var(--nx-border) !important;
     border-radius: 999px !important;
-    background: #F5F9FC !important;
+    background: var(--nx-neutral-50) !important;
     list-style: none !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step::marker {
@@ -516,8 +516,8 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
     content: none !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active {
-    background: #E7F4FB !important;
-    border-color: #A9CFE6 !important;
+    background: var(--nx-action-soft) !important;
+    border-color: var(--nx-brand-200) !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step-num,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-num {
@@ -527,29 +527,29 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
     width: 22px !important;
     height: 22px !important;
     border-radius: 50% !important;
-    background: #0E6A9B !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+    background: var(--nx-action) !important;
+    color: var(--nx-neutral-0) !important;
+    -webkit-text-fill-color: var(--nx-neutral-0) !important;
     font-size: 11.5px !important;
     font-weight: 700 !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active) .reg-step-num {
-    background: #DCE7EE !important;
-    color: #3E5563 !important;
-    -webkit-text-fill-color: #3E5563 !important;
+    background: var(--nx-border) !important;
+    color: var(--nx-text-secondary) !important;
+    -webkit-text-fill-color: var(--nx-text-secondary) !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step-label,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step.is-active .reg-step-label {
-    color: #0B5478 !important;
-    -webkit-text-fill-color: #0B5478 !important;
+    color: var(--nx-action-hover) !important;
+    -webkit-text-fill-color: var(--nx-action-hover) !important;
     font-size: 12.5px !important;
     font-weight: 700 !important;
     line-height: 1.3 !important;
     white-space: nowrap !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active) .reg-step-label {
-    color: #5B7180 !important;
-    -webkit-text-fill-color: #5B7180 !important;
+    color: var(--nx-text-secondary) !important;
+    -webkit-text-fill-color: var(--nx-text-secondary) !important;
     font-weight: 600 !important;
 }
 @media (max-width: 430px) {
@@ -565,31 +565,31 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
    "Tampilkan" masih amber (248,184,96) di atas biru muda — 1,54:1; teks
    bantuan abu (148,148,148) hanya 3,03:1. Semua dinaikkan ke token terang. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-teks strong {
-    color: #12242E !important;
-    -webkit-text-fill-color: #12242E !important;
+    color: var(--nx-text) !important;
+    -webkit-text-fill-color: var(--nx-text) !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .channel-teks small {
-    color: #5B7180 !important;
-    -webkit-text-fill-color: #5B7180 !important;
+    color: var(--nx-text-secondary) !important;
+    -webkit-text-fill-color: var(--nx-text-secondary) !important;
     font-size: 11.5px !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-hint,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-bantuan,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-group-hint,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-text {
-    color: #5B7180 !important;
-    -webkit-text-fill-color: #5B7180 !important;
+    color: var(--nx-text-secondary) !important;
+    -webkit-text-fill-color: var(--nx-text-secondary) !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-error-inline {
-    color: #B3261E !important;
-    -webkit-text-fill-color: #B3261E !important;
+    color: var(--nx-danger) !important;
+    -webkit-text-fill-color: var(--nx-danger) !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-lihat,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-lihat__teks {
-    color: #0B5478 !important;
-    -webkit-text-fill-color: #0B5478 !important;
-    background: #E7F4FB !important;
-    border-color: #BFDDEE !important;
+    color: var(--nx-action-hover) !important;
+    -webkit-text-fill-color: var(--nx-action-hover) !important;
+    background: var(--nx-action-soft) !important;
+    border-color: var(--nx-brand-200) !important;
     border-width: 1px !important;
     border-style: solid !important;
 }
@@ -598,9 +598,9 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
    ber-ID (#sakelarPasswordLogin span) sehingga menang atas aturan tema.
    Token amber lama ikut dimatikan supaya tidak ada sisa krem di halaman. */
 .rs-portal-page {
-    --ax-ink-3: #0B5478 !important;
-    --nx-accent-ink: #0B5478 !important;
-    --nx-accent: #0E6A9B !important;
+    --ax-ink-3: var(--nx-action-hover) !important;
+    --nx-accent-ink: var(--nx-action-hover) !important;
+    --nx-accent: var(--nx-action) !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword1,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword2,
@@ -608,22 +608,22 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword1 span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword2 span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPasswordLogin span {
-    color: #0B5478 !important;
-    -webkit-text-fill-color: #0B5478 !important;
+    color: var(--nx-action-hover) !important;
+    -webkit-text-fill-color: var(--nx-action-hover) !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword1,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPassword2,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #sakelarPasswordLogin {
-    background: #E7F4FB !important;
-    border: 1px solid #BFDDEE !important;
+    background: var(--nx-action-soft) !important;
+    border: 1px solid var(--nx-brand-200) !important;
 }
 /* Tombol utama formulir: teks harus putih di atas biru aksi. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-primary span,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLanjutStep2,
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth #btnLanjutStep2 span {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+    color: var(--nx-neutral-0) !important;
+    -webkit-text-fill-color: var(--nx-neutral-0) !important;
 }
 
 /* Judul grup + keterangan: dulu menyatu satu baris sehingga terbaca
@@ -698,8 +698,8 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 /* Langkah belum aktif: pil tetap terlihat, bukan lingkaran gelap tanpa
    wadah seperti sebelumnya. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-step:not(.is-active) {
-    background: #F2F7FA !important;
-    border-color: #CFE0E9 !important;
+    background: var(--nx-neutral-50) !important;
+    border-color: var(--nx-border) !important;
 }
 /* Badge "opsional" sejajar garis dasar label, tidak menempel. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .reg-opsional {
@@ -710,7 +710,7 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 }
 /* Placeholder harus tetap terbaca (4,9:1 di atas putih). */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .form-control::placeholder {
-    color: #5B7180 !important;
+    color: var(--nx-text-secondary) !important;
     opacity: 1 !important;
 }
 /* Pesan galat tidak menempel ke kartu di atas/bawahnya. */
@@ -748,14 +748,14 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-bar {
     height: 6px !important;
     border-radius: 999px !important;
-    background: #DCE7EE !important;
+    background: var(--nx-border) !important;
     overflow: hidden !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-bar i {
     display: block !important;
     height: 100% !important;
     border-radius: 999px !important;
-    background: #0E6A9B !important;
+    background: var(--nx-action) !important;
 }
 
 /* [hidden] harus menang. Lapisan lama memberi .reg-error-inline
@@ -785,35 +785,35 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
 /* Catatan "akun portal terpisah" dibuat panel, bukan teks mengambang:
    latar tipis + lajur kiri biru supaya terbaca sebagai keterangan. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note {
-    background: #F5F9FC !important;
-    border: 1px solid #DCE7EE !important;
-    border-left: 3px solid #0E6A9B !important;
+    background: var(--nx-neutral-50) !important;
+    border: 1px solid var(--nx-border) !important;
+    border-left: 3px solid var(--nx-action) !important;
     border-radius: 8px !important;
     padding: 10px 12px !important;
-    color: #3E5563 !important;
+    color: var(--nx-text-secondary) !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-separation-note strong {
-    color: #0B5478 !important;
-    -webkit-text-fill-color: #0B5478 !important;
+    color: var(--nx-action-hover) !important;
+    -webkit-text-fill-color: var(--nx-action-hover) !important;
     text-decoration: none !important;
 }
 /* Tombol consent: "Terima Semua" harus jelas primer, bukan kembar dengan
    "Hanya Esensial". Selektor lama mengecualikan [data-cookie-accept]. */
 .rs-portal-page .nexshop-cookie-banner .nexshop-cookie-button--primary,
 .rs-portal-page .nexshop-cookie-banner .nexshop-cookie-button--primary:not(.primary):not([data-cookie-accept]) {
-    background: #0E6A9B !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border: 1px solid #0E6A9B !important;
+    background: var(--nx-action) !important;
+    color: var(--nx-neutral-0) !important;
+    -webkit-text-fill-color: var(--nx-neutral-0) !important;
+    border: 1px solid var(--nx-action) !important;
 }
 /* Track meter netral; biru hanya untuk isi. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .pw-strength-bar {
-    background: #E2E8F0 !important;
+    background: var(--nx-border) !important;
 }
 /* Tab tidak aktif diredupkan agar status aktif terbaca dari warna juga. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) #sectionAuth .tv-auth-tab:not(.active):not([aria-selected="true"]) {
-    color: #5B7180 !important;
-    -webkit-text-fill-color: #5B7180 !important;
+    color: var(--nx-text-secondary) !important;
+    -webkit-text-fill-color: var(--nx-text-secondary) !important;
 }
 /* Lapisan gelap mematikan SEMUA button[type=button] di dalam #sectionAuth
    dengan :has(#sectionAuth) + !important, termasuk tombol banner cookie
@@ -821,14 +821,14 @@ html:has(.rs-portal-page) .rs-portal-page:has(#sectionDashboard:not([hidden])) .
    tombol primer ke biru. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) .nexshop-cookie-banner button.nexshop-cookie-button--primary,
 .rs-portal-page:has(#sectionAuth:not([hidden])) .nexshop-cookie-banner button.nexshop-cookie-button--primary:not(.primary) {
-    background: #0E6A9B !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border: 1px solid #0E6A9B !important;
+    background: var(--nx-action) !important;
+    color: var(--nx-neutral-0) !important;
+    -webkit-text-fill-color: var(--nx-neutral-0) !important;
+    border: 1px solid var(--nx-action) !important;
 }
 .rs-portal-page:has(#sectionAuth:not([hidden])) .nexshop-cookie-banner button.nexshop-cookie-button:not(.nexshop-cookie-button--primary) {
-    background: #F5F9FC !important;
-    color: #12242E !important;
-    -webkit-text-fill-color: #12242E !important;
-    border: 1px solid #C9D9E3 !important;
+    background: var(--nx-neutral-50) !important;
+    color: var(--nx-text) !important;
+    -webkit-text-fill-color: var(--nx-text) !important;
+    border: 1px solid var(--nx-border-strong) !important;
 }

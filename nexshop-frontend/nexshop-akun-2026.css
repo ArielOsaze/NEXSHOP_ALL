@@ -15,6 +15,12 @@ body.akun-page {
   color: var(--ink);
 }
 
+body.akun-page *,
+body.akun-page *::before,
+body.akun-page *::after {
+  box-sizing: border-box;
+}
+
 body.akun-page .top {
   position: sticky;
   top: 0;
@@ -237,6 +243,7 @@ body.akun-page .akun-panel {
 body.page-login .akun-panel__intro {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   padding: 40px;
   background: var(--blue-soft);
   border-right: 1px solid var(--line);
@@ -414,7 +421,13 @@ body.page-login .public-login-status.is-error {
 body.page-login .auth-turnstile {
   display: flex;
   justify-content: center;
+  width: 100%;
   min-height: 0;
+}
+
+body.page-login .auth-turnstile > div,
+body.page-login .auth-turnstile iframe {
+  max-width: 100%;
 }
 
 body.page-login .auth-turnstile[hidden] {
@@ -509,7 +522,8 @@ body.page-login .public-login-help {
 body.page-login .public-login-help a {
   color: var(--blue);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 body.page-login .public-login-help a:hover {
@@ -615,6 +629,10 @@ body.page-security .security-actions {
   margin: 20px 0 0;
 }
 
+body.page-security .security-actions.hidden {
+  display: none;
+}
+
 body.page-security .security-actions .btn-primary,
 body.page-security .security-actions .btn-secondary {
   flex: 1 1 220px;
@@ -658,12 +676,14 @@ body.page-security .public-login-help {
   margin: 22px 0 0;
   color: var(--muted);
   font-size: 13.5px;
+  text-align: left;
 }
 
 body.page-security .public-login-help a {
   color: var(--blue);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 body.page-security .public-login-help a:hover {
@@ -903,6 +923,18 @@ body.page-gobiz button.ghost:hover {
   background: var(--blue-soft);
 }
 
+/* Aksi destruktif: beda dari tombol netral, tetap outline (bukan merah solid) */
+body.page-gobiz #btnHapus {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--line2));
+  color: var(--danger);
+}
+
+body.page-gobiz #btnHapus:hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  color: var(--danger);
+}
+
 body.page-gobiz button:disabled {
   opacity: .55;
   cursor: not-allowed;
@@ -971,7 +1003,7 @@ body.page-gobiz .gobiz-footlink a:hover {
 [data-theme="dark"] body.page-security .security-actions .btn-primary,
 [data-theme="dark"] body.page-security .security-actions .btn-primary:hover,
 [data-theme="dark"] body.page-gobiz button {
-  color: #0b1220;
+  color: #0b1220 !important;
 }
 
 /* --- responsif ----------------------------------------------------------- */
@@ -980,6 +1012,13 @@ body.page-gobiz .gobiz-footlink a:hover {
     height: 64px;
     padding: 0 16px;
     gap: 12px;
+  }
+
+  /* Bottom nav mobile (shell.js) setinggi 57px: beri ruang supaya footer
+     tidak tertutup. Halaman gobiz tidak memuat bottom nav. */
+  body.page-login,
+  body.page-security {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 
   body.akun-page .nav {
@@ -1107,6 +1146,24 @@ body.page-gobiz .gobiz-footlink a:hover {
 
   body.page-login .pw-wrap > input {
     padding-right: 100px;
+  }
+}
+
+/* Spanduk cookie di halaman akun: dua pilihan sejajar supaya tidak
+   menutupi tombol utama pada layar ponsel. */
+@media (max-width: 520px) {
+  body.akun-page .nexshop-cookie-banner {
+    padding: 14px;
+  }
+
+  body.akun-page .nexshop-cookie-banner p {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  body.akun-page .nexshop-cookie-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 }
 

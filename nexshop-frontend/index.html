@@ -3,249 +3,274 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NexShop — top up otomatis, harga jelas</title>
+<link rel="icon" href="/images/nexshop-route-mark-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/nexshop-route-192.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#3157D5">
+<title>NexShop — Isi nomor. Terima produk.</title>
+<meta name="description" content="Top up game, pulsa, paket data, token listrik, dan e-wallet di NexShop. Katalog aktif, harga jelas, bayar QRIS, dan pesanan bisa dipantau.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nexshop.cloud/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NexShop">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="NexShop — Top Up Game, Pulsa & Token dengan QRIS">
-<meta property="og:description" content="Top up game, pulsa, paket data, token listrik, dan e-wallet di NexShop. Harga jelas, bayar QRIS, diproses otomatis 24 jam.">
+<meta property="og:title" content="NexShop — Isi nomor. Terima produk.">
+<meta property="og:description" content="Top up game, pulsa, data, token listrik, dan e-wallet dalam satu alur yang jelas.">
 <meta property="og:url" content="https://nexshop.cloud/">
-<meta property="og:image" content="https://nexshop.cloud/images/nexshop-logo-transparent.webp">
+<meta property="og:image" content="https://nexshop.cloud/images/nexshop-og-v3.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NexShop — Top Up Game, Pulsa & Token dengan QRIS">
-<meta name="twitter:description" content="Top up game, pulsa, paket data, token listrik, dan e-wallet di NexShop. Harga jelas, bayar QRIS, diproses otomatis 24 jam.">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"NexShop","url":"https://nexshop.cloud/","logo":"https://nexshop.cloud/images/nexshop-logo-transparent.webp","sameAs":["https://xinet.id"]},{"@context":"https://schema.org","@type":"WebSite","name":"NexShop","url":"https://nexshop.cloud/"}]</script>
-
-<meta name="description" content="Top up game, pulsa, paket data, token listrik, dan e-wallet di NexShop. Harga jelas, bayar QRIS, diproses otomatis 24 jam.">
+<meta name="twitter:title" content="NexShop — Isi nomor. Terima produk.">
+<meta name="twitter:description" content="Top up game, pulsa, data, token listrik, dan e-wallet dalam satu alur yang jelas.">
+<meta name="twitter:image" content="https://nexshop.cloud/images/nexshop-og-v3.jpg">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"NexShop","url":"https://nexshop.cloud/","logo":"https://nexshop.cloud/images/nexshop-route-512.png","sameAs":["https://xinet.id"]},{"@context":"https://schema.org","@type":"WebSite","name":"NexShop","url":"https://nexshop.cloud/"}]</script>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400-latin-sub.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-600-latin-sub.woff2" crossorigin>
-<link rel="stylesheet" href="/fonts-local.css?v=20261124-f1">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
-<link rel="stylesheet" href="/nexshop-icons-2026.css?v=20261123-ik1">
-<style>
-:root{--paper:#FBFAF7;--paper2:#F1EDE4;--ink:#0A1418;--ink2:#2E4045;--muted:#3A4A52;--line:#E2DCD0;--line2:#CFC7B8;--cyan:#067A93;--cyan2:#00A6C4;--soft:#E0F4F8;--r:12px;--r-sm:8px}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Space Grotesk","Sora",system-ui,sans-serif;letter-spacing:-.035em;margin:0;font-style:normal;font-weight:700}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.top{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:40}
-.top-in{display:flex;align-items:center;gap:24px;height:66px}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:"Space Grotesk";font-weight:700;font-size:17px}
-.brand img{width:30px;height:30px;border-radius:8px}
-.nav{display:flex;gap:4px;margin-left:6px}
-.nav a{padding:8px 12px;border-radius:var(--r-sm);text-decoration:none;color:var(--ink2);font-size:16px;font-weight:500}
-.nav a:hover{background:var(--paper2);color:var(--ink)}
-.nav a[aria-current="page"]{background:var(--ink);color:#fff}
-.top-cta{margin-left:auto;display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--line2);background:#fff;color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--ink2)}
-.btn-ink{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn-ink:hover{background:#132a33}
-.btn-cyan{background:var(--cyan2);border-color:var(--cyan2);color:#03252C}
-.btn-cyan:hover{background:#22D3EE}
-.hero{padding:64px 0 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
-@media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px;padding:40px 0 24px}}
-.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.02;max-width:15ch}
-.hero p{color:var(--muted);margin:16px 0 0;max-width:48ch;font-size:16.5px}
-.hero-cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
-.meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px;color:#2E4045;font-size:13.5px;font-weight:500}
-.meta span{display:inline-flex;align-items:center;gap:8px}
-.meta i{color:var(--cyan);font-size:17px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
-.panel h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:"Inter";font-weight:600}
-.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
-.quick a{display:flex;flex-direction:row;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--paper);transition:border-color .14s,transform .14s}
-.quick a .q-ikon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:var(--soft);flex:none}
-.quick a .q-ikon i{font-size:20px;color:var(--cyan)}
-.quick a .q-teks{display:flex;flex-direction:column;gap:4px;min-width:0}
-.quick a .q-panah{margin-left:auto;color:var(--line2);font-size:16px;flex:none}
-.quick a:hover{border-color:var(--cyan);transform:translateY(-4px)}
-.quick .q-ikon i{font-size:20px}
-.quick b{font-size:15px}
-.quick small{color:var(--muted);font-size:12px}
-.section{padding:32px 0}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
-.section-head h2{font-size:24px}
-.section-head a{color:var(--cyan);font-size:16px;font-weight:600;text-decoration:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;text-decoration:none;transition:border-color .14s,transform .14s}
-.card:hover{border-color:var(--cyan);transform:translateY(-4px)}
-.card img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--paper2)}
-.card b{font-size:16px;line-height:1.3}
-.card small{color:#3A4A52;font-size:12.5px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:800px){.steps{grid-template-columns:1fr}}
-.step{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.step span{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700}
-.step h3{font-size:15px;margin:12px 0 6px}
-.step p{margin:0;color:var(--muted);font-size:13.5px}
-.band{margin:36px 0;padding:24px;border-radius:16px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.band h2{font-size:24px;color:#fff}
-.band p{margin:6px 0 0;color:#B7C6CD;font-size:16px}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
-.foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.foot-in a{text-decoration:none;color:var(--ink2)}
-.skeleton{height:132px;border-radius:var(--r);background:linear-gradient(90deg,var(--paper2),#fff,var(--paper2));background-size:200% 100%;animation:sh 1.2s linear infinite}
-@keyframes sh{to{background-position:-200% 0}}
-@media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
-
-/* ── Ponsel: hilangkan luapan horizontal ──────────────────────────────── */
-html,body{overflow-x:clip}
-@media(max-width:820px){
-  .nav{display:none}
-  .top-in{gap:12px;height:60px;flex-wrap:nowrap}
-  .top-cta .btn:first-child{display:none}
-  .top-cta .btn{height:40px;padding:0 16px;font-size:13.5px}
-  .hero h1{font-size:clamp(24px,8vw,38px)}
-  .quick{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
-  .band{flex-direction:column;align-items:flex-start}
-}
-
-/* ── Anti-luapan: semua grid dan kartu dibatasi lebar induk ───────────── */
-.wrap,.grid,.card,.quick,.quick a,.band{max-width:100%}
-.grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))!important}
-.card{width:100%}
-img{max-width:100%}
-
-button,input,select{font:inherit;color:inherit}
-.foot{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;font-size:13px;color:var(--muted)}
-.foot-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
-.foot-brand img{width:18px;height:18px;object-fit:contain}
-.foot nav{display:flex;gap:16px;flex-wrap:wrap}
-.foot nav a{text-decoration:none;color:var(--muted)}
-.foot nav a:hover{color:var(--ink)}
-.foot-xinet{margin-left:auto}
-.foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
-@media(max-width:640px){.foot-xinet{margin-left:0;width:100%}}
-.foot{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 20px;font-size:13px;color:var(--muted)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
-.foot-col b{display:block;color:var(--ink);font-size:13px;margin-bottom:8px}
-.foot-col a{display:block;color:var(--muted);text-decoration:none;margin-bottom:6px}
-.foot-col a:hover{color:var(--ink)}
-.foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none}
-.foot-brand img{width:18px;height:18px;object-fit:contain}
-.foot-col p{margin:8px 0 0;font-size:12.5px;line-height:1.5}
-.foot-bawah{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:12.5px}
-.foot-xinet{margin-left:auto}
-.foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
-@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.foot-grid{grid-template-columns:1fr}.foot-xinet{margin-left:0}}
-</style>
-<link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-700-latin-sub.woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css?v=20261125-r1">
+<link rel="stylesheet" href="/redesign-v2.css?v=20261125-r3">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="/"><img src="/images/nexshop-logo-transparent.webp" alt="" width="30" height="30">NexShop</a>
-    <nav class="nav" aria-label="Navigasi utama">
+<a class="nx-skip-link" href="#konten">Lewati ke konten</a>
+
+<svg class="nx-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.5 7h9a5 5 0 0 1 4.8 6.4l-.7 3a2.6 2.6 0 0 1-4.4.9L14 15h-4l-2.2 2.3a2.6 2.6 0 0 1-4.4-.9l-.7-3A5 5 0 0 1 7.5 7Z"/><path d="M7 10v5M4.5 12.5h5M16.5 11h.01M19 13.5h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13.5 2-9 12h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 6.5h14a2 2 0 0 1 2 2V19H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13v3.5"/><path d="M16 11h6v5h-6a2.5 2.5 0 0 1 0-5Z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v19l-3-2-4 2-4-2-3 2V3Z"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 4h18l-1 6a3 3 0 0 1-4 1 3 3 0 0 1-4 0 3 3 0 0 1-4 0 3 3 0 0 1-4-1L3 4Z"/><path d="M9 21v-7h6v7"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 7 9 5 9-5M3 7v10l9 5 9-5V7M12 12v10"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></symbol>
+</svg>
+
+<header class="top nx-site-header">
+  <div class="top-in nx-header-inner">
+    <a class="brand nx-brand" href="/" aria-label="NexShop, beranda">
+      <img class="nx-logo-light" src="/images/nexshop-route-lockup.png" alt="NexShop" width="168" height="48">
+      <img class="nx-logo-dark" src="/images/nexshop-route-lockup-dark.png" alt="NexShop" width="168" height="48">
+    </a>
+    <nav class="nav nx-main-nav" aria-label="Navigasi utama">
       <a href="/" aria-current="page">Beranda</a>
       <a href="/topup">Top Up</a>
       <a href="/marketplace">Marketplace</a>
+      <a href="/portal-reseller">Mitra</a>
       <a href="/berita">Berita</a>
     </nav>
-    <div class="top-cta">
+    <div class="top-cta nx-header-actions">
       <a class="btn" href="/login">Masuk</a>
-      <a class="btn btn-ink" href="/topup">Top up sekarang</a>
+      <a class="btn nx-btn-primary" href="/topup">Top up sekarang</a>
     </div>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <h1>Isi diamond dan voucher game dalam satu menit.</h1>
-      <p>Masukkan ID, pilih nominal, bayar dengan QRIS. Pulsa, data, dan token ada di Marketplace. Harga yang kamu lihat adalah harga yang kamu bayar.</p>
-      <div class="hero-cta">
-        <a class="btn btn-ink" href="/topup">Mulai top up</a>
-        <a class="btn" href="/marketplace">Lihat marketplace</a>
+<main id="konten" class="nx-home-shell">
+  <section class="nx-hero" aria-labelledby="nx-hero-title">
+    <div class="nx-hero-copy">
+      <p class="nx-eyebrow">Top up &amp; PPOB · Indonesia</p>
+      <h1 id="nx-hero-title">Isi nomor.<br>Terima produk.</h1>
+      <p class="nx-hero-description">Game, pulsa, data, token listrik, dan e-wallet dalam satu tempat. Pilih layanan, masukkan tujuan, lalu pantau pesanan sampai selesai.</p>
+      <div class="nx-hero-actions">
+        <a class="btn nx-btn-primary" href="#katalog">Cari layanan <svg class="nx-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn nx-btn-secondary" href="/marketplace">Buka marketplace</a>
       </div>
-      <div class="meta">
-        <span><i class="ph-duotone ph-lightning" aria-hidden="true"></i>Proses otomatis</span>
-        <span><i class="ph-duotone ph-qr-code" aria-hidden="true"></i>Bayar via QRIS</span>
-        <span><i class="ph-duotone ph-seal-check" aria-hidden="true"></i>Katalog resmi</span>
+      <div class="nx-hero-note">
+        <span><svg class="nx-icon" aria-hidden="true"><use href="#i-shield"/></svg>Katalog resmi</span>
+        <span><svg class="nx-icon" aria-hidden="true"><use href="#i-clock"/></svg>Status pesanan</span>
+        <span><svg class="nx-icon" aria-hidden="true"><use href="#i-receipt"/></svg>Riwayat transaksi</span>
       </div>
     </div>
-    <aside class="panel">
-      <h2>Paling sering dicari</h2>
-      <div class="quick">
-        <a href="/topup?kategori=game"><span class="q-ikon"><i class="ph-duotone ph-game-controller" aria-hidden="true"></i></span><span class="q-teks"><b>Top up game</b><small>Diamond, voucher, pass</small></span><i class="ph-duotone ph-caret-right q-panah" aria-hidden="true"></i></a>
-        <a href="/marketplace?kategori=pulsa"><span class="q-ikon"><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i></span><span class="q-teks"><b>Pulsa &amp; data</b><small>Semua operator</small></span><i class="ph-duotone ph-caret-right q-panah" aria-hidden="true"></i></a>
-        <a href="/marketplace?kategori=pln"><span class="q-ikon"><i class="ph-duotone ph-lightning" aria-hidden="true"></i></span><span class="q-teks"><b>Token listrik</b><small>PLN prabayar</small></span><i class="ph-duotone ph-caret-right q-panah" aria-hidden="true"></i></a>
-        <a href="/marketplace?kategori=ewallet"><span class="q-ikon"><i class="ph-duotone ph-wallet" aria-hidden="true"></i></span><span class="q-teks"><b>E-wallet</b><small>DANA, OVO, GoPay</small></span><i class="ph-duotone ph-caret-right q-panah" aria-hidden="true"></i></a>
+
+    <aside class="nx-flow-board" aria-label="Alur transaksi NexShop">
+      <div class="nx-flow-head">
+        <span>Alur transaksi</span>
+        <span class="nx-flow-state"><i aria-hidden="true"></i>Satu alur</span>
+      </div>
+      <ol class="nx-flow-list">
+        <li class="nx-flow-step">
+          <span class="nx-flow-number">01</span>
+          <span class="nx-flow-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-box"/></svg></span>
+          <div><strong>Pilih layanan</strong><span>Katalog dan harga mengikuti data aktif.</span></div>
+        </li>
+        <li class="nx-flow-step">
+          <span class="nx-flow-number">02</span>
+          <span class="nx-flow-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <div><strong>Masukkan tujuan</strong><span>ID game, nomor HP, atau nomor meter.</span></div>
+        </li>
+        <li class="nx-flow-step">
+          <span class="nx-flow-number">03</span>
+          <span class="nx-flow-icon nx-flow-done"><svg class="nx-icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div><strong>Bayar dan pantau</strong><span>QRIS, status pesanan, dan riwayat.</span></div>
+        </li>
+      </ol>
+      <div class="nx-flow-foot">
+        <span><svg class="nx-icon" aria-hidden="true"><use href="#i-shield"/></svg>Data tujuan diperiksa sebelum pesanan dibuat</span>
       </div>
     </aside>
   </section>
 
-  <section class="section">
-    <div class="section-head">
-      <h2>Game populer</h2>
-      <span id="jumlahLayanan" style="color:#4A5A63;font-size:13px"></span>
-      <a href="/topup">Lihat semua</a>
+  <div class="nx-service-ribbon" aria-label="Kategori layanan">
+    <span>Game</span><i aria-hidden="true"></i><span>Pulsa</span><i aria-hidden="true"></i><span>Paket data</span><i aria-hidden="true"></i><span>Token PLN</span><i aria-hidden="true"></i><span>E-wallet</span><i aria-hidden="true"></i><span>Tagihan</span>
+  </div>
+
+  <section id="nxPromo" class="nx-promo" aria-labelledby="nxPromoTitle" hidden>
+    <div class="nx-promo-copy">
+      <p class="nx-eyebrow" id="nxPromoBadge">Promo aktif</p>
+      <h2 id="nxPromoTitle"></h2>
+      <p id="nxPromoDescription"></p>
     </div>
-    <div class="grid" id="populer" aria-busy="true">
-      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    <div class="nx-promo-code" id="nxPromoCodeWrap" hidden>
+      <span>Kode promo</span>
+      <strong id="nxPromoCode"></strong>
+      <button id="nxCopyPromo" class="nx-icon-button" type="button" aria-label="Salin kode promo">
+        <svg class="nx-icon" aria-hidden="true"><use href="#i-copy"/></svg>
+      </button>
+    </div>
+    <a id="nxPromoCta" class="btn nx-btn-primary" href="/marketplace">Lihat promo <svg class="nx-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </section>
+
+  <section class="nx-section nx-quick-section" aria-labelledby="nx-quick-title">
+    <div class="nx-section-heading">
+      <div>
+        <p class="nx-eyebrow">Akses cepat</p>
+        <h2 id="nx-quick-title">Mulai dari kebutuhanmu</h2>
+      </div>
+      <a class="nx-text-link" href="/marketplace">Semua layanan <svg class="nx-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="nx-quick-grid">
+      <a class="nx-quick-card" href="/topup">
+        <span class="nx-quick-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+        <span><strong>Top up game</strong><small>Diamond, voucher, dan pass</small></span>
+        <svg class="nx-icon nx-quick-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </a>
+      <a class="nx-quick-card" href="/marketplace?kategori=Pulsa">
+        <span class="nx-quick-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+        <span><strong>Pulsa &amp; data</strong><small>Operator yang aktif di katalog</small></span>
+        <svg class="nx-icon nx-quick-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </a>
+      <a class="nx-quick-card" href="/marketplace?kategori=PLN">
+        <span class="nx-quick-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+        <span><strong>Token listrik</strong><small>PLN prabayar</small></span>
+        <svg class="nx-icon nx-quick-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </a>
+      <a class="nx-quick-card" href="/marketplace?kategori=E-Wallet">
+        <span class="nx-quick-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
+        <span><strong>E-wallet</strong><small>Saldo dan transfer</small></span>
+        <svg class="nx-icon nx-quick-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </a>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Tiga langkah, selesai</h2></div>
-    <div class="steps">
-      <div class="step"><span>1</span><h3>Masukkan tujuan</h3><p>ID game, nomor HP, atau nomor meter. Sistem mengecek format sebelum lanjut.</p></div>
-      <div class="step"><span>2</span><h3>Pilih nominal</h3><p>Harga tampil apa adanya. Tidak ada biaya yang muncul tiba-tiba di akhir.</p></div>
-      <div class="step"><span>3</span><h3>Bayar &amp; terima</h3><p>Bayar dengan QRIS. Pesanan diproses otomatis dan statusnya bisa dilacak.</p></div>
+  <section id="katalog" class="nx-section nx-catalog-section" aria-labelledby="nx-catalog-title">
+    <div class="nx-section-heading nx-catalog-heading">
+      <div>
+        <p class="nx-eyebrow">Katalog aktif</p>
+        <h2 id="nx-catalog-title">Layanan yang tersedia</h2>
+        <p class="nx-section-description">Cari nama game, operator, atau kategori.</p>
+      </div>
+      <div class="nx-search-field">
+        <svg class="nx-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="nx-sr-only" for="catalogSearch">Cari layanan</label>
+        <input id="catalogSearch" type="search" placeholder="Cari layanan" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <div class="nx-catalog-toolbar">
+      <div id="catalogFilters" class="nx-filter-tabs" aria-label="Filter kategori">
+        <button class="nx-filter-tab is-active" type="button" data-category="all" aria-pressed="true">Semua</button>
+        <button class="nx-filter-tab" type="button" data-category="game" aria-pressed="false">Game</button>
+      </div>
+      <p id="catalogResult" class="nx-catalog-result" aria-live="polite">Memuat katalog…</p>
+    </div>
+    <div id="populer" class="nx-product-grid" aria-busy="true">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+    <div id="catalogEmpty" class="nx-empty-state" hidden>
+      <svg class="nx-icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <h3 id="catalogEmptyTitle">Layanan tidak ditemukan</h3>
+      <p id="catalogEmptyText">Coba kata lain atau buka seluruh katalog.</p>
+      <button id="catalogRetry" class="btn nx-btn-secondary" type="button">Muat ulang katalog</button>
+    </div>
+    <div class="nx-catalog-more">
+      <a id="catalogAll" class="nx-text-link" href="/marketplace">Lihat seluruh katalog <svg class="nx-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
   </section>
 
-  <section class="band">
+  <section class="nx-proof-strip" aria-label="Ringkasan layanan NexShop">
     <div>
-      <h2>Punya toko atau komunitas?</h2>
-      <p>Portal mitra memberi harga modal, katalog tersinkron, dan laporan transaksi.</p>
+      <span class="nx-proof-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <div><strong><span id="proofTransactions">—</span> transaksi selesai</strong><p>Angka diperbarui dari catatan transaksi publik.</p></div>
     </div>
-    <a class="btn btn-cyan" href="/portal-reseller">Buka portal mitra</a>
+    <div>
+      <span class="nx-proof-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+      <div><strong><span id="proofGames">—</span> game tersedia</strong><p>Pilihan game mengikuti katalog yang sedang aktif.</p></div>
+    </div>
+    <div>
+      <span class="nx-proof-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+      <div><strong>Pesanan tetap terlacak</strong><p>Buka riwayat untuk memeriksa status terbaru.</p></div>
+    </div>
+  </section>
+
+  <section class="nx-partner-banner" aria-labelledby="nx-partner-title">
+    <div class="nx-partner-copy">
+      <p class="nx-eyebrow">Portal mitra</p>
+      <h2 id="nx-partner-title">Jualan lebih rapi.<br>Margin lebih terbaca.</h2>
+      <p>Harga modal, harga jual, dan status pesanan diletakkan dalam satu alur kerja untuk reseller dan pemilik toko.</p>
+      <a class="btn nx-btn-primary" href="/portal-reseller">Buka portal mitra <svg class="nx-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="nx-partner-points">
+      <div><span class="nx-quick-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span><strong>Harga personal</strong><small>Harga reseller dihitung dari data akun, bukan cache bersama.</small></span></div>
+      <div><span class="nx-quick-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-box"/></svg></span><span><strong>Katalog tersinkron</strong><small>Produk aktif dan harga mengikuti katalog terbaru.</small></span></div>
+      <div><span class="nx-quick-icon"><svg class="nx-icon" aria-hidden="true"><use href="#i-store"/></svg></span><span><strong>Operasional satu tempat</strong><small>Pesanan, laporan, dan pengaturan toko dapat dipantau bersama.</small></span></div>
+    </div>
+  </section>
+
+  <section class="nx-section nx-news-section" aria-labelledby="nx-news-title">
+    <div class="nx-section-heading">
+      <div>
+        <p class="nx-eyebrow">Redaksi NexShop</p>
+        <h2 id="nx-news-title">Baca sebelum bertransaksi</h2>
+      </div>
+      <a class="nx-text-link" href="/berita">Semua berita <svg class="nx-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div id="homeNews" class="nx-news-grid" aria-busy="true">
+      <div class="nx-news-loading">Memuat artikel terbaru…</div>
+    </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div class="foot-col">
-      <a class="foot-brand" href="/"><img src="/images/nexshop-logo-transparent.webp" alt="">NexShop</a>
-      <p>Top up game, pulsa, dan token dengan QRIS. Diproses otomatis 24 jam.</p>
+<footer class="foot nx-site-footer">
+  <div class="nx-footer-grid">
+    <div class="nx-footer-brand">
+      <a class="nx-brand" href="/" aria-label="NexShop, beranda">
+        <img class="nx-logo-light" src="/images/nexshop-route-lockup.png" alt="NexShop" width="154" height="44">
+        <img class="nx-logo-dark" src="/images/nexshop-route-lockup-dark.png" alt="NexShop" width="154" height="44">
+      </a>
+      <p>Satu alur untuk top up game, pulsa, data, token listrik, e-wallet, dan kebutuhan reseller.</p>
+      <a class="nx-text-link" href="/riwayat">Lacak pesanan <svg class="nx-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
-    <div class="foot-col">
-      <b>Navigasi</b>
-      <a href="/">Beranda</a>
-      <a href="/topup">Top Up</a>
-      <a href="/marketplace">Marketplace</a>
-      <a href="/berita">Berita</a>
-    </div>
-    <div class="foot-col">
-      <b>Bantuan</b>
-      <a href="/syarat">Syarat &amp; Ketentuan</a>
-      <a href="/syarat#refund">Kebijakan Refund</a>
-      <a href="/syarat#kontak">Hubungi Kami</a>
-    </div>
-    <div class="foot-col">
-      <b>Pembayaran</b>
-      <a href="/syarat#pembayaran">QRIS</a>
-      <span style="display:block;color:var(--muted);font-size:12.5px">Merchant Xinet Group</span>
-    </div>
+    <nav class="nx-footer-links" aria-label="Tautan footer">
+      <div><strong>Layanan</strong><a href="/topup">Top Up</a><a href="/marketplace">Marketplace</a><a href="/reseller">Reseller</a><a href="/portal-reseller">Portal Mitra</a></div>
+      <div><strong>Informasi</strong><a href="/berita">Berita</a><a href="/pasang-iklan">Pasang Iklan</a><a href="/security">Keamanan</a><a href="/docs-reseller">Dokumentasi</a></div>
+      <div><strong>Bantuan</strong><a href="/syarat">Syarat &amp; Ketentuan</a><a href="/syarat#refund">Refund</a><a href="/syarat#kontak">Hubungi Kami</a><a href="/riwayat">Riwayat Pesanan</a></div>
+    </nav>
   </div>
-  <div class="wrap foot-bawah">
-    <span>© 2026 NexShop</span>
-    <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
+  <div class="nx-footer-bottom">
+    <span>© <span id="currentYear">2026</span> NexShop</span>
+    <span>Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
   </div>
 </footer>
 
-<script src="/home-data.js?v=20261123-js1" defer></script>
-<!-- Vercel Web Analytics + Speed Insights -->
+<div id="homeToast" class="nx-toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/home-data.js?v=20261124-r2" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
-<script src="/shell.js?v=20261124-s1" defer></script>
+<script src="/shell.js?v=20261124-s2" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://nexshop.cloud/portal-reseller">
     <meta property="og:title" content="NexShop Partner Portal — Konsol Distributor &amp; Developer API">
     <meta property="og:description" content="Dashboard distributor dan mitra reseller NexShop ala TokoVoucher Gold untuk integrasi website toko, API Key, dan katalog harga modal.">
-    <meta property="og:image" content="https://nexshop.cloud/api/seo/thumbnail?page=portal-reseller">
+    <meta property="og:image" content="https://nexshop.cloud/images/nexshop-og-v3.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
@@ -21,15 +21,17 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NexShop Partner Portal">
     <meta name="twitter:description" content="Konsol distributor dan developer API NexShop untuk transaksi, saldo, katalog, dan webhook.">
-    <meta name="twitter:image" content="https://nexshop.cloud/api/seo/thumbnail?page=portal-reseller">
+    <meta name="twitter:image" content="https://nexshop.cloud/images/nexshop-og-v3.jpg">
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" href="/images/nexshop-route-mark-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/nexshop-route-192.png">
     <link rel="manifest" href="/manifest.json">
+    <script src="/theme-init.js?v=20261021-seo"></script>
+    <link rel="stylesheet" href="/tokens.css?v=20261125-r1">
     <link rel="stylesheet" href="/fonts/google-fonts.css?v=20261021-seo">
     <!-- Ikon portal memakai Font Awesome 6 (bukan Material Symbols):
          satu keluarga ikon untuk seluruh konsol mitra, dan konsisten
          dengan halaman NexShop lainnya. -->
-<script src="/theme-init.js?v=20261021-seo"></script>
     <script defer src="/clean-url.js?v=20261021-seo"></script>
     <script defer src="/cookie-consent.js?v=20261021-seo"></script>
     <link rel="stylesheet" href="/style.css?v=20261021-seo">
@@ -104,6 +106,7 @@
 <link rel="stylesheet" href="/nexshop-bits-2026.css?v=20261123-bits3">
 <link rel="stylesheet" href="/nexshop-deslop-2026.css?v=20261123-ds1">
 <link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
+<link rel="stylesheet" href="/mitra-coolblue-2026.css?v=20261124-mc1">
 </head>
 
 <body class="tv-distributor-portal rs-portal-page">
@@ -114,11 +117,26 @@
     <!-- AUTH SECTION (GUEST / LOGIN / REGISTER)                         -->
     <!-- =============================================================== -->
     <div id="sectionAuth" data-csp-style="s6a091ae82c7ec9">
+        <header class="top">
+            <div class="wrap top-in">
+                <a class="brand" href="/"><img src="/images/nexshop-route-mark-small.svg" alt="" width="30" height="30">NexShop</a>
+                <nav class="nav" aria-label="Navigasi utama">
+                    <a href="/">Beranda</a>
+                    <a href="/topup">Top Up</a>
+                    <a href="/marketplace">Marketplace</a>
+                    <a href="/berita">Berita</a>
+                </nav>
+                <div class="top-cta">
+                    <a class="btn" href="/login">Masuk</a>
+                    <a class="btn btn-ink" href="/topup">Top up sekarang</a>
+                </div>
+            </div>
+        </header>
         <div class="tv-auth-layout">
             <section class="tv-auth-intro" aria-labelledby="portalAuthHeadline">
                 <div class="ax-panel pr-hero-welcome">
                 <div class="ax-brand">
-                    <img class="ax-brand-mark" src="/images/nexshop-logo-transparent.webp" alt="NexShop" width="40" height="40">
+                    <img class="ax-brand-mark" src="/images/nexshop-route-mark-small.svg" alt="NexShop" width="40" height="40">
                     <span class="ax-brand-text"><strong>NexShop</strong><small>Partner Portal</small></span>
                 </div>
 
@@ -180,7 +198,7 @@
             </section>
             <div class="tv-guest-auth-wrap tv-auth-card">
                 <div class="tv-auth-card-head">
-                    <img class="tv-auth-card-logo" id="axLoginLogo" src="/images/nexshop-logo-transparent.webp" alt="NexShop" width="36" height="36">
+                    <img class="tv-auth-card-logo" id="axLoginLogo" src="/images/nexshop-route-mark-small.svg" alt="NexShop" width="36" height="36">
                     <div>
                         <h2 class="tv-auth-card-title" id="axAuthTitle">Masuk ke akun</h2>
                         <p class="tv-auth-card-subtitle" id="axAuthSubtitle">Selamat datang kembali. Masukkan email dan password untuk melanjutkan.</p>
@@ -640,7 +658,7 @@
         <aside class="tv-sidebar" id="tvSidebar">
             <div class="tv-sidebar-brand">
         <a href="/portal-reseller" class="tv-brand-logo-wrap">
-                    <img src="/images/nexshop-logo-transparent.webp" alt="NexShop" data-csp-style="sc155b01ceee6e6">
+                    <img src="/images/nexshop-route-mark-small.svg" alt="NexShop" data-csp-style="sc155b01ceee6e6">
                     <div class="tv-brand-text">
                         <div class="tv-brand-title">
                             <span>NexShop</span> <span class="tv-brand-tag" id="portalBrandTier">MITRA</span>
@@ -1694,8 +1712,38 @@
     <script src="/portal-reseller-inline.js?v=20261124-pr1" defer></script>
     <script src="/nexshop-minimal-2026.js?v=20261123-min1" defer></script>
 <script src="/nexshop-bits-2026.js?v=20261123-bits3" defer></script>
-<div style="border-top:1px solid #E2DCD0;margin-top:32px;padding:18px 24px;font:500 12.5px Inter,system-ui,sans-serif;color:#4A5A63;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span>&copy; 2026 NexShop</span><span style="margin-left:auto">Powered by <a href="https://xinet.id" style="color:#067A93;text-decoration:none;font-weight:600">Xinet Group</a></span></div>
-<footer style="border-top:1px solid #E2DCD0;margin-top:32px;padding:18px 24px;font:500 12.5px Inter,system-ui,sans-serif;color:#4A5A63;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span>&copy; 2026 NexShop</span><span style="margin-left:auto">Powered by <a href="https://xinet.id" style="color:#067A93;text-decoration:none;font-weight:600">Xinet Group</a></span></footer>
+    <footer class="foot">
+        <div class="wrap foot-grid">
+            <div class="foot-col">
+                <a class="foot-brand" href="/"><img src="/images/nexshop-route-mark-small.svg" alt="">NexShop</a>
+                <p>Partner Portal untuk mitra distributor dan reseller produk digital NexShop.</p>
+            </div>
+            <div class="foot-col">
+                <b>Navigasi</b>
+                <a href="/">Beranda</a>
+                <a href="/topup">Top Up</a>
+                <a href="/marketplace">Marketplace</a>
+                <a href="/berita">Berita</a>
+            </div>
+            <div class="foot-col">
+                <b>Mitra</b>
+                <a href="/reseller">Program Reseller</a>
+                <a href="/portal-reseller?mode=login">Partner Portal</a>
+                <a href="/docs-reseller">Dokumentasi API</a>
+                <a href="/legalitas">Informasi legalitas</a>
+            </div>
+            <div class="foot-col">
+                <b>Bantuan</b>
+                <a href="/syarat">Syarat &amp; Ketentuan</a>
+                <a href="/syarat#refund">Kebijakan Refund</a>
+                <a href="/syarat#kontak">Hubungi Kami</a>
+            </div>
+        </div>
+        <div class="wrap foot-bawah">
+            <span>© 2026 NexShop. All Rights Reserved.</span>
+            <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
+        </div>
+    </footer>
 <!-- Vercel Web Analytics + Speed Insights -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>

@@ -1,0 +1,126 @@
+/* Admin console — penyelarasan dengan design system cool-blue v2. */
+
+:root {
+  --admin-canvas: #f7f9fc;
+  --admin-surface: #ffffff;
+  --admin-ink: #111827;
+  --admin-muted: #5f6b7f;
+  --admin-line: #e4e9f2;
+  --admin-blue: #1f4ed8;
+}
+
+body,
+.app-container {
+  background: var(--admin-canvas) !important;
+  color: var(--admin-ink) !important;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--admin-surface) !important;
+  border-right: 1px solid var(--admin-line) !important;
+  color: var(--admin-ink) !important;
+}
+.sidebar a,
+.sidebar .nav-link {
+  color: var(--admin-muted) !important;
+  border-radius: 8px;
+}
+.sidebar a:hover,
+.sidebar .nav-link:hover {
+  background: #eef3ff !important;
+  color: var(--admin-blue) !important;
+}
+.sidebar .nav-link.active,
+.sidebar a.active {
+  background: #eef3ff !important;
+  color: var(--admin-blue) !important;
+  font-weight: 700 !important;
+}
+
+/* Topbar */
+.topbar,
+.navbar,
+header.navbar {
+  background: var(--admin-surface) !important;
+  border-bottom: 1px solid var(--admin-line) !important;
+  color: var(--admin-ink) !important;
+}
+
+/* Kartu & panel */
+.card,
+.modal-content,
+.offcanvas,
+.dropdown-menu {
+  background: var(--admin-surface) !important;
+  border: 1px solid var(--admin-line) !important;
+  border-radius: 12px !important;
+  color: var(--admin-ink) !important;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, .06) !important;
+}
+.card-header,
+.modal-header,
+.modal-footer {
+  background: transparent !important;
+  border-color: var(--admin-line) !important;
+}
+
+/* Tombol */
+.btn-primary {
+  background: var(--admin-blue) !important;
+  border-color: var(--admin-blue) !important;
+  color: #fff !important;
+}
+.btn-primary:hover {
+  background: #173eaa !important;
+  border-color: #173eaa !important;
+}
+.btn-outline-secondary,
+.btn-outline-dark {
+  border-color: var(--admin-line) !important;
+  color: var(--admin-ink) !important;
+}
+
+/* Tabel */
+.table {
+  color: var(--admin-ink) !important;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--admin-line);
+}
+.table thead th {
+  color: var(--admin-muted) !important;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* Form */
+.form-control,
+.form-select {
+  border-color: var(--admin-line) !important;
+  border-radius: 8px !important;
+  min-height: 44px;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--admin-blue) !important;
+  box-shadow: 0 0 0 3px rgba(31, 78, 216, .15) !important;
+}
+
+/* Badge status tetap semantik */
+.badge.bg-success { background: #0f766e !important; }
+.badge.bg-danger { background: #b42318 !important; }
+.badge.bg-warning { background: #b45309 !important; color: #fff !important; }
+
+/* Mode gelap admin mengikuti token global */
+[data-theme="dark"] body,
+[data-theme="dark"] .app-container { background: #0b1220 !important; color: #f5f7fb !important; }
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .topbar,
+[data-theme="dark"] .card,
+[data-theme="dark"] .modal-content {
+  background: #121b2e !important;
+  color: #f5f7fb !important;
+  border-color: #26334a !important;
+}

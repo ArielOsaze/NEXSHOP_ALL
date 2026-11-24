@@ -1,58 +1,21 @@
-/* NexShop Marketplace tokens — IDENTITAS SENDIRI, TERANG SAJA.
- *
- * KENAPA FILE INI ADA
- *   Sebelumnya marketplace memakai cyan yang sama dengan halaman topup
- *   (--mkt-primary #00C2E8, --violet #00C2E8 di style.css), jadi keduanya
- *   terasa seperti halaman yang sama.
- *
- * DARI MANA ANGKA INI
- *   Diukur dari gambar referensi marketplace yang dikirim user
- *   (image_719cf1.png, 1358x1600):
- *     - 78% piksel terang, latar #FFFFFF / #F4F8FC  -> tema TERANG
- *     - aksen paling jenuh #0086E9 = oklch(61.3% 0.177 251) -> BIRU
- *   Jadi marketplace = terang + biru. Topup = gelap + cyan. Dua identitas
- *   yang berbeda, bukan variasi satu sama lain.
- *
- * TERANG SAJA
- *   Marketplace tidak punya pilihan tema lagi, jadi TIDAK ADA satu pun
- *   selector tema gelap di file ini. Dulu ada blok `[data-theme="dark"]`
- *   dan fallback `:not([data-theme="light"])` yang bernilai gelap; fallback
- *   itu berbahaya karena kalau atribut tema belum sempat dipasang, halaman
- *   justru tampil gelap. Sekarang nilai dasarnya sendiri sudah terang,
- *   sehingga hasilnya benar walau atribut tema tidak pernah dipasang.
- *
- * ATURAN KONTRA
- *   Satu hue (251) dipakai untuk semua biru; yang berubah hanya terangnya.
- *   - isi tombol  oklch(50.5% ...) -> label putih 5.8:1
- *   - teks di kertas terang sama nilainya, jadi aman untuk teks juga
- */
+/* Marketplace memakai permukaan terang dan token Route yang sama. */
 
 :root {
-    /* ---------- permukaan terang (identitas marketplace) ---------- */
-    --nx-paper: oklch(99.5% 0.002 235);
-    --nx-paper-raised: oklch(100% 0.001 235);
-    --nx-paper-tint: oklch(97.2% 0.016 240);
-    --nx-ink: oklch(21% 0.030 258);
-    --nx-ink-soft: oklch(42% 0.024 258);
-    --nx-muted: oklch(54% 0.018 258);
-    --nx-rule: oklch(90.2% 0.012 245);
-    --nx-rule-strong: oklch(79% 0.028 245);
-
-    /* ---------- aksen: biru hue 251 ---------- */
-    --nx-accent: oklch(50.5% 0.165 251);
-    --nx-accent-deep: oklch(44% 0.150 251);
-    --nx-accent-tint: oklch(95.5% 0.030 251);
-    --nx-accent-ink: oklch(100% 0.001 250);
-    --nx-focus: oklch(47% 0.165 251);
-
-    /* cahaya latar, satu nilai dipakai bertingkat */
-    --nx-glow-strong: oklch(61.3% 0.177 251 / 0.16);
-    --nx-glow: oklch(61.3% 0.177 251 / 0.10);
-    --nx-glow-soft: oklch(61.3% 0.177 251 / 0.06);
-
-    /* ---------- alias tema aktif ----------
-       Dipakai luas oleh marketplace-redesign.css. Karena hanya ada satu tema,
-       nilainya langsung menunjuk permukaan terang. */
+    --nx-paper: var(--nx-neutral-0);
+    --nx-paper-raised: var(--nx-neutral-0);
+    --nx-paper-tint: var(--nx-neutral-50);
+    --nx-ink: var(--nx-text);
+    --nx-ink-soft: var(--nx-text-secondary);
+    --nx-muted: var(--nx-text-secondary);
+    --nx-rule: var(--nx-border);
+    --nx-rule-strong: var(--nx-border-strong);
+    --nx-accent: var(--nx-action);
+    --nx-accent-deep: var(--nx-action-hover);
+    --nx-accent-tint: var(--nx-action-soft);
+    --nx-accent-ink: var(--nx-on-action);
+    --nx-glow-strong: color-mix(in srgb, var(--nx-action) 10%, transparent);
+    --nx-glow: color-mix(in srgb, var(--nx-action) 6%, transparent);
+    --nx-glow-soft: transparent;
     --nx-page-now: var(--nx-paper);
     --nx-raised-now: var(--nx-paper-raised);
     --nx-raised-2-now: var(--nx-paper-tint);
@@ -61,65 +24,29 @@
     --nx-muted-now: var(--nx-muted);
     --nx-rule-now: var(--nx-rule);
     --nx-tint-now: var(--nx-accent-tint);
-
-    --nx-font-display: var(--mkt-font-display, "Plus Jakarta Sans", sans-serif);
-    --nx-font-body: var(--mkt-font, "Plus Jakarta Sans", sans-serif);
-    --nx-space-2xs: 0.25rem;
-    --nx-space-xs: 0.5rem;
-    --nx-space-sm: 0.75rem;
-    --nx-space-md: 1rem;
-    --nx-space-lg: 1.5rem;
-    --nx-space-xl: 2.25rem;
-    --nx-space-2xl: 3.5rem;
-    --nx-radius-sm: 0.75rem;
-    --nx-radius: 1rem;
-    --nx-radius-lg: 1.5rem;
-    --nx-dur-micro: 120ms;
-    --nx-dur-short: 220ms;
-    --nx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --nx-space-2xs: var(--nx-space-2);
+    --nx-space-xs: var(--nx-space-3);
+    --nx-space-sm: var(--nx-space-5);
+    --nx-space-md: var(--nx-space-5);
+    --nx-space-lg: var(--nx-space-7);
+    --nx-space-xl: var(--nx-space-9);
+    --nx-space-2xl: var(--nx-space-11);
+    --nx-radius: var(--nx-radius-md);
+    --nx-radius-lg: var(--nx-radius-lg);
+    --nx-dur-micro: var(--nx-motion-fast);
+    --nx-dur-short: var(--nx-motion-base);
+    --nx-ease-out: var(--nx-ease);
 }
 
-/* ==========================================================================
-   Identitas marketplace untuk tema dasar.
-   marketplace-theme.css memakai token --mkt-* ini di 55+ tempat; menimpanya
-   di sini membuat SELURUH halaman marketplace berpindah identitas tanpa
-   menyentuh file topup atau file tema dasar itu sendiri.
-
-   CATATAN: marketplace-theme.css juga dipakai halaman reseller, jadi file itu
-   sendiri tidak boleh diubah — penimpaan lewat token inilah yang membuat
-   marketplace berbeda tanpa mengubah halaman reseller.
-   ========================================================================== */
-
-/* ==========================================================================
-   PENTING — KENAPA SELECTORNYA `:root:root:root[data-theme="light"]`
-
-   marketplace-theme.css mendefinisikan --mkt-primary dan --mkt-secondary di
-   dalam `:root[data-theme="light"]`, yaitu spesifisitas (0,2,0). Deklarasi
-   `:root` biasa hanya (0,1,0), jadi nilai milik marketplace-theme.css SELALU
-   menang dan identitas biru di bawah ini tidak pernah terpakai: halaman
-   marketplace masih memakai --mkt-primary #0891B2 (cyan sisa identitas topup).
-
-   marketplace-theme.css juga dipakai halaman reseller, jadi file itu TIDAK
-   boleh diubah. Mengulang `:root` menaikkan spesifisitas menjadi (0,3,0) tanpa
-   mengubah selector mana pun di file lain, sehingga penimpaan ini berlaku
-   khusus di halaman marketplace.
-   ========================================================================== */
+/* Alias khusus marketplace untuk token tema bersama. */
 :root:root:root[data-theme="light"] {
-    /* Nilai diukur supaya lulus AA di atas kertas terang (#FCFEFF) DAN di atas
-       latar footer yang sedikit bertint (#F2F6FA):
-         --mkt-primary  #0056A8 -> 7.17:1 di kertas, 6.68:1 di tint footer
-         --mkt-secondary #1B5FAF -> 6.29:1 di kertas, 5.86:1 di tint footer
-       Sebelumnya --mkt-secondary masih #0E9BB5 (teal sisa identitas topup) dan
-       hanya mencapai 3.39:1; "Hapus filter" di rail kategori memakainya. */
-    --mkt-primary: #0056A8;
-    --mkt-primary-soft: #4A9DEB;
-    --mkt-primary-strong: #00488C;
-    --mkt-secondary: #1B5FAF;
-    --mkt-glow: rgba(0, 86, 168, 0.24);
-    --mkt-glow-soft: rgba(0, 86, 168, 0.12);
-    --mkt-primary-tint: rgba(0, 86, 168, 0.10);
-    --mkt-secondary-tint: rgba(27, 95, 175, 0.10);
-    /* Garis ini juga masih bertint cyan (rgba(8,145,178,...)) dari identitas
-       topup, jadi disamakan ke keluarga biru marketplace. */
-    --mkt-line-strong: rgba(0, 86, 168, 0.28);
+    --mkt-primary: var(--nx-action);
+    --mkt-primary-soft: var(--nx-brand-400);
+    --mkt-primary-strong: var(--nx-action-hover);
+    --mkt-secondary: var(--nx-action);
+    --mkt-glow: color-mix(in srgb, var(--nx-action) 14%, transparent);
+    --mkt-glow-soft: color-mix(in srgb, var(--nx-action) 8%, transparent);
+    --mkt-primary-tint: var(--nx-action-soft);
+    --mkt-secondary-tint: var(--nx-action-soft);
+    --mkt-line-strong: color-mix(in srgb, var(--nx-action) 28%, transparent);
 }

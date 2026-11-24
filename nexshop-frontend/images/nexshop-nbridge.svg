@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 64" role="img" aria-labelledby="title desc">
+  <title id="title">NexShop</title>
+  <desc id="desc">Huruf N yang dibentuk dari dua jalur dan jembatan transaksi, dengan node produk di tengah</desc>
+  <rect x="6" y="8" width="10" height="48" rx="5" fill="#2447F5"/>
+  <rect x="48" y="8" width="10" height="48" rx="5" fill="#101828"/>
+  <path d="M18 47 48 17" fill="none" stroke="#2447F5" stroke-width="10" stroke-linecap="square"/>
+  <rect x="27" y="27" width="10" height="10" rx="3" fill="#F7F9FF" stroke="#2447F5" stroke-width="2"/>
+  <text x="76" y="45" fill="#101828" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" letter-spacing="-1.6">NexShop</text>
+</svg>

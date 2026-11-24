@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 64" role="img" aria-labelledby="title desc">
+  <title id="title">NexShop</title>
+  <desc id="desc">Logo N-bridge untuk latar gelap</desc>
+  <rect x="6" y="8" width="10" height="48" rx="5" fill="#7188FF"/>
+  <rect x="48" y="8" width="10" height="48" rx="5" fill="#F7F9FF"/>
+  <path d="M18 47 48 17" fill="none" stroke="#7188FF" stroke-width="10" stroke-linecap="square"/>
+  <rect x="27" y="27" width="10" height="10" rx="3" fill="#0B1020" stroke="#F7F9FF" stroke-width="2"/>
+  <text x="76" y="45" fill="#F7F9FF" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" letter-spacing="-1.6">NexShop</text>
+</svg>

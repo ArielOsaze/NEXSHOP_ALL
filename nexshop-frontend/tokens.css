@@ -1,0 +1,34 @@
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400-latin-sub.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-500-latin-sub.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600-latin-sub.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-700-latin-sub.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-500-latin-sub.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/space-grotesk-600-latin-sub.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-700-latin-sub.woff2) format("woff2")}
+
+:root{
+  --nx-brand-50:#F1F5FF;--nx-brand-100:#E4ECFF;--nx-brand-200:#C6D6FF;--nx-brand-300:#9BB7FF;--nx-brand-400:#6F93FF;--nx-brand-500:#466EF2;--nx-brand-600:#3157D5;--nx-brand-700:#2443AD;--nx-brand-800:#203887;--nx-brand-900:#1D306E;
+  --nx-neutral-0:#FFFFFF;--nx-neutral-25:#FBFCFF;--nx-neutral-50:#F5F7FB;--nx-neutral-100:#EDF1F7;--nx-neutral-200:#DFE5EE;--nx-neutral-300:#C8D1DF;--nx-neutral-400:#98A5B8;--nx-neutral-500:#6C7A90;--nx-neutral-600:#526176;--nx-neutral-700:#3C495D;--nx-neutral-800:#273346;--nx-neutral-900:#172033;--nx-neutral-950:#0C1424;
+  --nx-success:#087443;--nx-success-soft:#E9F8F0;--nx-warning:#925600;--nx-warning-soft:#FFF5DF;--nx-danger:#B92F2A;--nx-danger-soft:#FFF0EF;--nx-info:#2443AD;--nx-info-soft:#E4ECFF;
+  --nx-canvas:var(--nx-neutral-50);--nx-surface:var(--nx-neutral-0);--nx-surface-subtle:var(--nx-neutral-25);--nx-surface-muted:var(--nx-neutral-100);--nx-text:var(--nx-neutral-900);--nx-text-secondary:var(--nx-neutral-600);--nx-text-muted:var(--nx-neutral-500);--nx-border:var(--nx-neutral-200);--nx-border-strong:var(--nx-neutral-300);--nx-action:var(--nx-brand-600);--nx-action-hover:var(--nx-brand-700);--nx-action-soft:var(--nx-brand-100);--nx-on-action:var(--nx-neutral-0);--nx-focus:var(--nx-brand-500);
+  --nx-font-body:Inter,"Segoe UI",Arial,sans-serif;--nx-font-display:"Space Grotesk",Inter,"Segoe UI",sans-serif;--nx-font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --nx-text-xs:12px;--nx-text-sm:14px;--nx-text-base:16px;--nx-text-lg:18px;--nx-text-xl:22px;--nx-text-2xl:28px;--nx-text-3xl:36px;--nx-text-4xl:48px;--nx-text-5xl:64px;
+  --nx-space-1:2px;--nx-space-2:4px;--nx-space-3:8px;--nx-space-4:12px;--nx-space-5:16px;--nx-space-6:20px;--nx-space-7:24px;--nx-space-8:32px;--nx-space-9:40px;--nx-space-10:48px;--nx-space-11:64px;--nx-space-12:80px;--nx-space-13:96px;--nx-space-14:128px;
+  --nx-radius-sm:6px;--nx-radius-md:10px;--nx-radius-lg:14px;--nx-radius-xl:20px;--nx-radius-full:999px;
+  --nx-shadow-sm:0 1px 2px rgba(12,20,36,.05);--nx-shadow-md:0 8px 24px rgba(12,20,36,.07);--nx-shadow-lg:0 24px 64px rgba(12,20,36,.14);
+  --nx-motion-fast:120ms;--nx-motion-base:180ms;--nx-motion-slow:240ms;--nx-motion-expressive:360ms;--nx-ease:cubic-bezier(.2,.8,.2,1);
+  --nx-container:1200px;--nx-gutter:16px;--nx-touch:44px;
+  --nx-z-base:0;--nx-z-sticky:20;--nx-z-header:40;--nx-z-nav:60;--nx-z-overlay:80;--nx-z-modal:100;--nx-z-toast:120;
+  color-scheme:light;
+}
+
+[data-theme="dark"],html.dark,[data-theme-mode="dark"]{
+  --nx-canvas:var(--nx-neutral-950);--nx-surface:#111A2B;--nx-surface-subtle:#162237;--nx-surface-muted:#1C2A40;--nx-text:#F3F6FC;--nx-text-secondary:#B4C0D2;--nx-text-muted:#8F9DB3;--nx-border:#293950;--nx-border-strong:#40516B;--nx-action:#93ADFF;--nx-action-hover:#ADC2FF;--nx-action-soft:#1C2A40;--nx-on-action:var(--nx-neutral-950);--nx-focus:#AFC2FF;--nx-success:#67DDA4;--nx-success-soft:#102C25;--nx-warning:#F4C66B;--nx-warning-soft:#302716;--nx-danger:#FF9C95;--nx-danger-soft:#351D23;--nx-info:#AFC2FF;--nx-info-soft:#1C2A40;
+  --nx-shadow-sm:0 1px 2px rgba(0,0,0,.24);--nx-shadow-md:0 8px 24px rgba(0,0,0,.26);--nx-shadow-lg:0 24px 64px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+
+@media(min-width:768px){:root{--nx-gutter:24px}}
+@media(min-width:1024px){:root{--nx-gutter:32px}}
+
+@media(prefers-reduced-motion:reduce){:root{--nx-motion-fast:0ms;--nx-motion-base:0ms;--nx-motion-slow:0ms;--nx-motion-expressive:0ms}}
