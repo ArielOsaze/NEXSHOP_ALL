@@ -98,12 +98,19 @@
   function muat(){
     el("grid").setAttribute("aria-busy","true");
     (async function(){
-      var kumpul = [], hal = 1, lanjut = true;
-      while (lanjut && hal <= 5) {
-        var r = await fetch(API + "/topup/catalog/games?page=" + hal + "&limit=60");
-        var d = await r.json();
-        kumpul = kumpul.concat(d.items || d.data || []);
-        lanjut = !!d.has_more; hal++;
+      var r1 = await fetch(API + "/topup/catalog/games?page=1&limit=60");
+      var d1 = await r1.json();
+      var kumpul = (d1.items || d1.data || []).slice();
+      if (d1.has_more) {
+        // Sisa halaman diambil paralel: 129 layanan tidak perlu menunggu
+        // tiga putaran berurutan.
+        var sisa = await Promise.all([2,3,4,5].map(function(hal){
+          return fetch(API + "/topup/catalog/games?page=" + hal + "&limit=60")
+            .then(function(r){ return r.json(); })
+            .then(function(d){ return d.items || d.data || []; })
+            .catch(function(){ return []; });
+        }));
+        sisa.forEach(function(bagian){ kumpul = kumpul.concat(bagian); });
       }
       return kumpul;
     })()
@@ -124,30 +131,6 @@
     // menggulung halaman ke bawah.
     var slug = g.slug || String(g.id || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     location.href = "/game?slug=" + encodeURIComponent(slug);
-  }
-
-  function muat(){
-    el("grid").setAttribute("aria-busy","true");
-    (async function(){
-      var kumpul = [], hal = 1, lanjut = true;
-      while (lanjut && hal <= 5) {
-        var r = await fetch(API + "/topup/catalog/games?page=" + hal + "&limit=60");
-        var d = await r.json();
-        kumpul = kumpul.concat(d.items || d.data || []);
-        lanjut = !!d.has_more; hal++;
-      }
-      return kumpul;
-    })()
-      .then(function(items){
-        semua = items.filter(function(x){ return (x.product_count === undefined) || Number(x.product_count) > 0; }).map(function(x){
-          return Object.assign({}, x, { nama: x.nama || x.name, jenis: "game" });
-        });
-        renderChips(); renderPopuler(); renderGrid();
-      })
-      .catch(function(){
-        el("grid").innerHTML = '<p style="color:#B42318">Katalog gagal dimuat. Coba muat ulang halaman.</p>';
-      })
-      .finally(function(){ el("grid").setAttribute("aria-busy","false"); });
   }
 
   function pilih(i){

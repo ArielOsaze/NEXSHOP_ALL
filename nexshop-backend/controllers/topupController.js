@@ -3990,7 +3990,7 @@ exports.getCatalogGames = async (req, res) => {
         // Cache pendek di sisi klien/CDN: isi kartu sama untuk semua tamu.
         // Tidak dipasang kalau pemanggilnya reseller (harganya personal).
         if (!konteksReseller.isReseller) {
-            res.setHeader("Cache-Control", "public, max-age=60");
+            res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
         } else {
             res.setHeader("Cache-Control", "private, no-store");
         }
@@ -4023,7 +4023,7 @@ exports.getCatalogOperators = async (req, res) => {
         }
 
         if (!konteksReseller.isReseller) {
-            res.setHeader("Cache-Control", "public, max-age=60");
+            res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
         } else {
             res.setHeader("Cache-Control", "private, no-store");
         }
@@ -4056,7 +4056,7 @@ exports.getCatalogGroupBySlug = async (req, res) => {
         if (!grupLengkap) return res.status(404).json({ message: "Produk operator tidak ditemukan." });
         const products = grupLengkap.products.map((product) => ({ ...product }));
         terapkanHargaReseller(products, konteksReseller);
-        res.setHeader("Cache-Control", konteksReseller.isReseller ? "private, no-store" : "public, max-age=60");
+        res.setHeader("Cache-Control", konteksReseller.isReseller ? "private, no-store" : "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
         return res.json({ id: grup.id, name: grup.name, category: grup.category, logo: grup.logo || null, product_count: products.length, butuh_server_id: products.some((product) => product.butuh_server_id), products });
     } catch (err) {
         console.error("getCatalogGroupBySlug:", err.message);
@@ -4091,7 +4091,7 @@ exports.getCatalogGroupProducts = async (req, res) => {
         const produk = grup.products.map((p) => ({ ...p }));
         terapkanHargaReseller(produk, konteksReseller);
 
-        res.setHeader("Cache-Control", konteksReseller.isReseller ? "private, no-store" : "public, max-age=60");
+        res.setHeader("Cache-Control", konteksReseller.isReseller ? "private, no-store" : "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
         res.json({
             id: grup.id,
             name: grup.name,
