@@ -205,3 +205,48 @@ a.btn-ink:hover, .btn.btn-ink:hover, .btn-ink:hover, .btn-dark:hover, .btn-hitam
   background: linear-gradient(90deg, #eef2f9, #f7f9fc, #eef2f9) !important;
   background-size: 200% 100% !important;
 }
+
+/* CTA pembayaran memakai biru brand, bukan teal lama */
+.btn-bayar, .btn-pay, .bayar-btn {
+  background: var(--blue) !important;
+  border-color: var(--blue) !important;
+  color: #fff !important;
+}
+.btn-bayar:hover, .btn-pay:hover, .bayar-btn:hover {
+  background: var(--blue-dark) !important;
+  border-color: var(--blue-dark) !important;
+}
+
+/* --- tema & bottom nav ---------------------------------------------------- */
+.nx-theme-btn {
+  width: 44px; height: 44px; display: inline-grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer;
+}
+.nx-theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+.nx-bottom-nav { display: none; }
+@media (max-width: 820px) {
+  .nx-bottom-nav {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: var(--surface); border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .nx-bottom-nav a {
+    min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; color: var(--muted); font-size: 11px; font-weight: 600; text-decoration: none;
+  }
+  .nx-bottom-nav a span { font-size: 17px; line-height: 1; }
+  .nx-bottom-nav a[aria-current="page"] { color: var(--blue); }
+  body { padding-bottom: 64px; }
+}
+
+@media (max-width: 520px) {
+  .top-cta .btn, .header-actions .button { display: none !important; }
+  .top-in { gap: 10px !important; }
+  .brand { font-size: 17px !important; }
+}
+
+@media (max-width: 820px) {
+  main, .wrap, .store-container { padding-bottom: 96px !important; }
+}

@@ -60,6 +60,29 @@
     el("hitung").style.display = "none";
   }
 
+  function tampilGagal(judul, sub) {
+    selesai = true;
+    if (timer) clearInterval(timer);
+    if (hitung) clearInterval(hitung);
+    el("blokQr").style.display = "none";
+    el("langkahScan").style.display = "none";
+    el("blokLunas").classList.add("on");
+    el("judulLunas").textContent = judul;
+    el("subLunas").textContent = sub;
+    el("judulHalaman").textContent = judul;
+    el("subHalaman").textContent = sub;
+    el("statusBox").className = "status bad";
+    el("statusTeks").textContent = judul;
+    el("nominalLunas").textContent = rupiah(hargaTerakhir);
+    var lingkar = document.querySelector(".sukses-lingkar");
+    if (lingkar) { lingkar.style.background = "#FEF3F2"; lingkar.style.color = "#B42318"; }
+    var eyebrow = document.querySelector(".eyebrow");
+    if (eyebrow) { eyebrow.textContent = "Pesanan tidak aktif"; eyebrow.style.color = "#B42318"; }
+    el("btnCek").style.display = "none";
+    el("btnInvoice").style.display = "none";
+    el("linkRiwayat").style.display = "none";
+  }
+
   function render(d) {
     var kunci = String(d.status || "").toLowerCase();
     el("kodeOrder").textContent = d.id;
@@ -81,8 +104,7 @@
       tampilLunas("Pembayaran diterima", "Pesanan sedang diproses otomatis.");
       ambilSn();
     } else if (["failed", "gagal", "expired", "cancelled"].indexOf(kunci) !== -1) {
-      tampilLunas("Pesanan " + kunci, "Hubungi admin bila kamu sudah membayar.");
-      el("statusBox").className = "status bad";
+      tampilGagal("Pesanan " + kunci, "Hubungi admin bila kamu sudah membayar.");
     } else {
       el("statusTeks").textContent = "Menunggu pembayaran…";
     }
