@@ -4,7 +4,12 @@
   var API = "/api";
   var el = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
-  var slug = (params.get("slug") || location.pathname.split("/").filter(Boolean).pop() || "").trim();
+  var slug = (params.get("slug") || "").trim();
+  if (!slug) {
+    var ekor = location.pathname.split("/").filter(Boolean).pop() || "";
+    // /game.html atau /game tanpa ?slug= bukan nama layanan.
+    slug = /^game(\.html)?$/i.test(ekor) ? "" : ekor;
+  }
   var grup = null, produk = [], terpilih = null;
 
   function rupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
