@@ -267,6 +267,50 @@ app.use((req, res, next) => {
 // Endpoint bootstrap ini tidak memakai API key karena ia dipakai untuk membuat
 // key pertama. Ia aman karena gateway default bind 127.0.0.1 dan request harus
 // benar-benar berasal dari socket loopback (backend NexShop di VPS yang sama).
+
+const HALAMAN_QR = `<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WA API NexShop — Tautkan Perangkat</title>
+<style>
+body{margin:0;background:#0A1418;color:#FBFAF7;font:15px/1.5 Inter,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+.kartu{background:#fff;color:#0A1418;border-radius:16px;padding:26px;max-width:420px;width:calc(100% - 32px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h1{font-size:19px;margin:0 0 4px}p{color:#4A5A63;font-size:13px;margin:0 0 16px}
+img{width:260px;height:260px;image-rendering:pixelated;border:1px solid #E2DCD0;border-radius:12px;padding:8px;background:#fff}
+input{width:100%;box-sizing:border-box;height:42px;border:1px solid #CFC7B8;border-radius:8px;padding:0 12px;font:inherit;margin:14px 0 8px}
+button{height:42px;padding:0 16px;border:0;border-radius:8px;background:#067A93;color:#fff;font-weight:600;cursor:pointer}
+.status{margin-top:12px;font-size:13px;font-weight:600;color:#B54708}
+.status.ok{color:#0F7B4F}
+small{display:block;margin-top:10px;color:#4A5A63;font-size:11.5px}
+</style></head><body>
+<div class="kartu">
+  <h1>WA API NexShop</h1>
+  <p>WhatsApp → Perangkat tertaut → Tautkan perangkat</p>
+  <img id="qr" alt="QR WhatsApp" src="">
+  <div class="status" id="status">Memuat QR…</div>
+  <small>QR berganti otomatis tiap ±20 detik. Halaman ini memuat ulang sendiri.</small>
+</div>
+<script>
+(function(){
+  var el=function(i){return document.getElementById(i)};
+  function muat(){
+    fetch("/qr-public").then(function(r){return r.json().then(function(d){return {s:r.status,d:d}})}).then(function(x){
+      if(x.s!==200){el("status").textContent=x.d&&x.d.message?x.d.message:"Gagal memuat QR ("+x.s+")";el("status").className="status";return;}
+      if(x.d.waConnected){el("status").textContent="WhatsApp sudah tersambung.";el("status").className="status ok";el("qr").style.opacity=".25";return;}
+      if(x.d.qrImage){el("qr").src=x.d.qrImage;el("status").textContent="Menunggu scan… QR diperbarui otomatis.";el("status").className="status";}
+    }).catch(function(){el("status").textContent="Gateway tidak merespons.";});
+  }
+  muat();setInterval(muat,4000);
+})();
+</script></body></html>`;
+app.get("/qr-public", requireLocalBackend, (req, res) => {
+    res.json({ success: true, waConnected: connectionState === "open", qrImage: latestQrImage, state: connectionState });
+});
+
+app.get("/", (req, res) => {
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.end(HALAMAN_QR);
+});
+
 app.post("/internal/configure", requireLocalBackend, async (req, res) => {
     try {
         const nextKey = normalizeApiKey(req.body?.apiKey);

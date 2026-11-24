@@ -85,9 +85,9 @@ async function kirimFonnte(message, targetNumber) {
 async function statusNotifikasi() {
     const hasil = { gateway: "tidak diketahui", fonnte: "tidak diketahui", email: "tidak diketahui" };
     try {
-        const { url } = await getWaApiConfig();
-        const r = await axios.get(`${url}/status`, { timeout: 2500 });
-        hasil.gateway = r.status === 200 ? "ok" : "http " + r.status;
+        const { url, key } = await getWaApiConfig();
+        const r = await axios.get(`${url}/health`, { headers: { "X-API-Key": key }, timeout: 2500 });
+        hasil.gateway = r.status === 200 && r.data && r.data.waConnected ? "terhubung" : "belum tertaut";
     } catch (e) {
         hasil.gateway = e.response ? "http " + e.response.status : "tidak terjangkau";
     }
