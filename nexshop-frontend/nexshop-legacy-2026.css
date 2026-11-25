@@ -54,6 +54,28 @@ body:not(.nx26) .nx-brand {
   font-weight: 700 !important;
 }
 
+/**
+ * Satu logo untuk semua halaman lama.
+ *
+ * Sebelumnya header memakai mark 26×26 + teks "NexShop" yang dirender CSS,
+ * sementara beranda memakai lockup gambar. Dua perlakuan itu membuat logo
+ * terlihat berbeda antar halaman. Sekarang semuanya memakai lockup yang sama.
+ */
+body:not(.nx26) .brand img,
+body:not(.nx26) .nx-brand img {
+  width: auto !important;
+  height: 32px !important;
+  max-width: none !important;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  body:not(.nx26) .brand img,
+  body:not(.nx26) .nx-brand img {
+    height: 26px !important;
+  }
+}
+
 body:not(.nx26) .nav a,
 body:not(.nx26) .nx-main-nav a,
 body:not(.nx26) .foot-nav a {

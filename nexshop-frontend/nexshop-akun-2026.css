@@ -52,11 +52,11 @@ body.akun-page .brand {
 }
 
 body.akun-page .brand img {
-  width: 32px;
+  width: auto;
   height: 32px;
   object-fit: contain;
   flex: none;
-}
+  }
 
 body.akun-page .nav {
   display: flex;
@@ -1030,8 +1030,8 @@ body.page-gobiz .gobiz-footlink a:hover {
   }
 
   body.akun-page .brand img {
-    width: 28px;
-    height: 28px;
+    width: auto;
+    height: 26px;
   }
 
   body.page-login .akun-panel {

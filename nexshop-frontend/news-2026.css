@@ -133,14 +133,26 @@ body.news-page .nws-masthead__inner {
 
 body.news-page .nws-masthead__brand {
   display: inline-flex !important;
-  align-items: baseline !important;
-  gap: 8px !important;
+  align-items: center !important;
+  gap: 10px !important;
   font-family: "Plus Jakarta Sans", sans-serif !important;
   font-size: 34px !important;
   font-weight: 800 !important;
   letter-spacing: -.03em !important;
   color: var(--nws-primary) !important;
   text-decoration: none !important;
+}
+
+/**
+ * Nameplate memakai berkas lockup yang sama dengan header, bukan wordmark teks.
+ * Dua bentuk logo berbeda dalam satu layar membuat merek terlihat tidak konsisten.
+ */
+body.news-page .nws-masthead__brand img {
+  height: 42px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  display: block !important;
+  object-fit: contain;
 }
 body.news-page .nws-masthead__brand em {
   font-style: normal !important;
@@ -658,6 +670,7 @@ body.news-page .nx-footer--news {
   body.news-page .nws-shell { padding: 0 16px !important; }
   body.news-page .nws-masthead { padding: 18px 0 16px !important; }
   body.news-page .nws-masthead__brand { font-size: 26px !important; }
+  body.news-page .nws-masthead__brand img { height: 32px !important; }
   body.news-page .nws-masthead__inner { align-items: flex-start !important; }
   body.news-page .nws-search__input { width: auto !important; }
   body.news-page .nws-masthead__date { display: none !important; }
