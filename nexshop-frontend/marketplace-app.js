@@ -12,7 +12,7 @@
 
   var API = "/api";
   var el = function (id) { return document.getElementById(id); };
-  var semua = [], kategori = "", HASIL = [], TAMPIL = 0, BATCH = 20, terakhir = 0;
+  var semua = [], kategori = "", kategoriAwal = [], HASIL = [], TAMPIL = 0, BATCH = 20, terakhir = 0;
 
   function rupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -44,12 +44,23 @@
     el("muat").hidden = !sisa();
   }
 
+  /**
+   * Filter kategori dari tautan cepat beranda (?kategori=Pulsa,Paket%20Data).
+   * Chip di halaman tetap memakai satu kategori; filter URL boleh berisi beberapa
+   * supaya "Pulsa & Data" tidak perlu dua halaman terpisah.
+   */
+  function cocokKategori(kat) {
+    if (kategori) return kat === kategori;
+    if (kategoriAwal.length) return kategoriAwal.indexOf(kat) !== -1;
+    return true;
+  }
+
   function render() {
     var q = el("q").value.trim().toLowerCase();
     HASIL = semua.filter(function (g) {
       var kat = g.kategori || g.category || "";
       var nama = (g.nama || g.name || "").toLowerCase();
-      return (!kategori || kat === kategori) && (!q || nama.indexOf(q) !== -1);
+      return cocokKategori(kat) && (!q || nama.indexOf(q) !== -1);
     });
     el("jumlah").textContent = HASIL.length + " layanan";
     el("grid").innerHTML = "";
@@ -103,12 +114,17 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    try {
+      var awal = new URLSearchParams(location.search).get("kategori");
+      if (awal) kategoriAwal = awal.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    } catch (e) { /* tanpa URLSearchParams: tampilkan semua */ }
     el("q").addEventListener("input", render);
     el("btnCari").addEventListener("click", render);
     el("chips").addEventListener("click", function (e) {
       var b = e.target.closest(".chip");
       if (!b) return;
       kategori = b.getAttribute("data-kat");
+      kategoriAwal = [];
       renderChips();
       render();
     });
