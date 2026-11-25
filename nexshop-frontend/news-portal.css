@@ -45,7 +45,7 @@
  * ── TEMA ───────────────────────────────────────────────────────────────
  *   Halaman ini TERANG SAJA, seperti koran dan seperti marketplace. Nilai
  *   --cyan pada tema terang (#0E7490) mencapai 5,36:1 di atas kertas
- *   putih; nilai tema gelap (#22D3EE) hanya 1,81:1 dan tidak terbaca.
+ *   putih; portal berita kini memakai token Route yang telah diuji kontrasnya.
  *   Itu sebabnya tema terang dipaksa di theme-init.js, bukan diwarisi.
  */
 
@@ -2070,7 +2070,7 @@
 }
 
 .ikl-formulir__daftar i {
-    color: var(--nws-up, #15803D);
+    color: var(--nws-up, var(--nx-success));
     margin-top: 0.2rem;
 }
 
@@ -2679,7 +2679,7 @@
 
 .nws-ps5pc__kartu:hover .nws-ps5pc__judul,
 .nws-ps5pc__kartu:focus-visible .nws-ps5pc__judul {
-    color: var(--cyan, #22D3EE);
+    color: var(--cyan, var(--nx-action));
     text-decoration: underline;
 }
 
@@ -2704,7 +2704,7 @@
 .nws-section__head .nws-section__link {
     margin-left: auto;
     flex: 0 0 auto;
-    color: var(--nws-accent, #22D3EE);
+    color: var(--nws-accent, var(--nx-action));
     font-size: 0.78rem;
     font-weight: 700;
     text-decoration: none;
@@ -2749,8 +2749,8 @@
 }
 .nws-topik__chip:hover,
 .nws-topik__chip:focus-visible {
-    border-color: var(--nws-accent, #22D3EE);
-    color: var(--nws-accent, #22D3EE);
+    border-color: var(--nws-accent, var(--nx-action));
+    color: var(--nws-accent, var(--nx-action));
 }
 .nws-topik__jumlah {
     color: var(--nws-muted);
@@ -2762,7 +2762,7 @@
    (bawaan :visited membuat satu judul teal dan lainnya putih -- terlihat
    seperti dua gaya berbeda padahal satu komponen). */
 .nws-ps5pc__kartu:visited .nws-ps5pc__judul { color: var(--nws-on-bar); }
-.nws-ps5pc__kartu:visited:hover .nws-ps5pc__judul { color: var(--cyan, #22D3EE); }
+.nws-ps5pc__kartu:visited:hover .nws-ps5pc__judul { color: var(--cyan, var(--nx-action)); }
 
 /* ==========================================================================
    TAB RAIL KANAN (Terpopuler / Terbaru)
@@ -2802,11 +2802,11 @@
 }
 .nws-tab:hover { color: var(--nws-ink); }
 .nws-tab.is-active {
-    color: var(--nws-accent, #22D3EE);
+    color: var(--nws-accent, var(--nx-action));
     background: var(--nws-band);
 }
 .nws-tab:focus-visible {
-    outline: 2px solid var(--nws-accent, #22D3EE);
+    outline: 2px solid var(--nws-accent, var(--nx-action));
     outline-offset: 2px;
 }
 
@@ -2838,7 +2838,7 @@
     border-radius: 4px;
 }
 .nws-editor__kategori {
-    color: var(--nws-accent, #22D3EE);
+    color: var(--nws-accent, var(--nx-action));
     font-size: 0.66rem;
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -2852,7 +2852,7 @@
 }
 .nws-editor__kartu:hover .nws-editor__judul,
 .nws-editor__kartu:focus-visible .nws-editor__judul {
-    color: var(--nws-accent, #22D3EE);
+    color: var(--nws-accent, var(--nx-action));
 }
 
 /* Ukuran minimum ticker berita. */
@@ -2902,14 +2902,13 @@ html body .nws-side-item__meta * {
 /* ==========================================================================
    SKELETON GAMBAR
    Kartu berita tampil lebih rapi saat jaringan lambat: wadah gambar sudah
-   punya bentuk (aspect-ratio) dan kilau halus, jadi tidak ada lompatan tata
+   punya bentuk (aspect-ratio) dan denyut halus, jadi tidak ada lompatan tata
    letak ketika gambar selesai dimuat.
    ========================================================================== */
 .article-card__media,
 .nws-side-item__media,
 .hero-media {
-    background: linear-gradient(100deg, var(--nws-band) 30%, rgba(255,255,255,.06) 50%, var(--nws-band) 70%);
-    background-size: 220% 100%;
+    background: var(--nws-band);
     animation: nwsKilau 1.4s var(--nws-ease, ease-in-out) infinite;
 }
 .article-card__media img,
@@ -2923,8 +2922,7 @@ html body .nws-side-item__meta * {
 .hero-media:has(img.nws-dimuat) { animation: none; background: var(--nws-band); }
 
 @keyframes nwsKilau {
-    0% { background-position: 120% 0; }
-    100% { background-position: -20% 0; }
+    50% { opacity: .48; }
 }
 @media (prefers-reduced-motion: reduce) {
     .article-card__media, .nws-side-item__media, .hero-media { animation: none; }
@@ -2943,7 +2941,7 @@ html body .nws-side-item__meta * {
     left: 0;
     right: 0;
     z-index: 40;
-    background: var(--nws-paper, #ffffff);
+    background: var(--nws-paper, var(--nx-surface));
     border: 1px solid var(--nws-line);
     border-radius: 6px;
     box-shadow: 0 8px 20px rgba(0,0,0,.12);
@@ -2962,7 +2960,7 @@ html body .nws-side-item__meta * {
 .nws-saran__item:hover,
 .nws-saran__item:focus-visible {
     background: var(--nws-band);
-    color: var(--nws-accent, #22D3EE);
+    color: var(--nws-accent, var(--nx-action));
 }
 
 /* Mandor: cegah luapan horizontal di layar sempit */
@@ -3000,7 +2998,7 @@ h1, h2, h3, .nws-title, .nws-card__title { font-family: "Space Grotesk", Inter, 
 
    Aturan yang mengikat berkas ini:
      - Tanpa gradasi dekoratif, tanpa glow/neon, tanpa shadow tebal.
-     - Satu aksen biru (#1F4ED8); merah/hijau/kuning hanya untuk status.
+     - Satu aksen biru dari --nx-action; merah/hijau/kuning hanya untuk status.
      - Tanpa atribut style="..." baru (CSP produksi).
    ========================================================================== */
 
@@ -3010,69 +3008,69 @@ body.news-page {
     color-scheme: light;
 
     /* token redesign v2 */
-    --canvas: #f7f9fc;
-    --surface: #ffffff;
-    --paper: #ffffff;
-    --ink: #111827;
-    --ink2: #344054;
-    --muted: #5f6b7f;
-    --line: #e4e9f2;
-    --line2: #d7dfec;
-    --soft: #eef3ff;
-    --blue: #1f4ed8;
-    --blue-dark: #173eaa;
-    --blue-soft: #eef3ff;
+    --canvas: var(--nx-canvas);
+    --surface: var(--nx-surface);
+    --paper: var(--nx-surface);
+    --ink: var(--nx-text);
+    --ink2: var(--nx-text-secondary);
+    --muted: var(--nx-text-secondary);
+    --line: var(--nx-border);
+    --line2: var(--nx-border-strong);
+    --soft: var(--nx-action-soft);
+    --blue: var(--nx-action);
+    --blue-dark: var(--nx-action-hover);
+    --blue-soft: var(--nx-action-soft);
 
     /* token lama yang masih dibaca komponen style.css */
-    --bg-void: #f7f9fc;
-    --bg-void-2: #f7f9fc;
-    --bg-panel: #ffffff;
-    --bg-panel-2: #f7f9fc;
-    --bg-panel-3: #eef3ff;
-    --violet: #1f4ed8;
-    --violet-2: #173eaa;
-    --cyan: #1f4ed8;
-    --cyan-2: #173eaa;
-    --magenta: #1f4ed8;
-    --text: #111827;
-    --text-muted: #5f6b7f;
-    --text-dim: #5f6b7f;
-    --text-cyan: #1f4ed8;
-    --text-violet: #1f4ed8;
-    --success: #0f766e;
-    --danger: #b42318;
-    --warning: #b45309;
-    --nav-bg: #ffffff;
-    --footer-bg: #ffffff;
+    --bg-void: var(--nx-canvas);
+    --bg-void-2: var(--nx-canvas);
+    --bg-panel: var(--nx-surface);
+    --bg-panel-2: var(--nx-surface-muted);
+    --bg-panel-3: var(--nx-action-soft);
+    --violet: var(--nx-action);
+    --violet-2: var(--nx-action-hover);
+    --cyan: var(--nx-action);
+    --cyan-2: var(--nx-action-hover);
+    --magenta: var(--nx-action);
+    --text: var(--nx-text);
+    --text-muted: var(--nx-text-secondary);
+    --text-dim: var(--nx-text-secondary);
+    --text-cyan: var(--nx-action);
+    --text-violet: var(--nx-action);
+    --success: var(--nx-success);
+    --danger: var(--nx-danger);
+    --warning: var(--nx-warning);
+    --nav-bg: var(--nx-surface);
+    --footer-bg: var(--nx-surface);
     --glow-violet: none;
     --glow-cyan: none;
-    --radius: 12px;
-    --radius-sm: 8px;
+    --radius: var(--nx-radius-md);
+    --radius-sm: var(--nx-radius-sm);
 
     /* token portal berita */
-    --nws-paper: #ffffff;
-    --nws-paper-2: #f7f9fc;
-    --nws-band: #eef3ff;
-    --nws-ink: #111827;
-    --nws-ink-soft: #344054;
-    --nws-muted: #5f6b7f;
-    --nws-rule: #e4e9f2;
-    --nws-rule-strong: #d7dfec;
-    --nws-bar: #ffffff;
-    --nws-on-bar: #111827;
-    --nws-on-bar-soft: #5f6b7f;
-    --nws-red: #b42318;
-    --nws-red-tint: #fdf3f2;
-    --nws-cyan-bright: #173eaa;
-    --nws-up: #0f766e;
-    --nws-down: #b42318;
-    --nws-shadow-card: 0 8px 24px rgba(17, 24, 39, .06);
-    --nws-font-display: "Segoe UI", Arial, Helvetica, sans-serif;
-    --nws-font-body: "Segoe UI", Arial, Helvetica, sans-serif;
+    --nws-paper: var(--nx-surface);
+    --nws-paper-2: var(--nx-canvas);
+    --nws-band: var(--nx-action-soft);
+    --nws-ink: var(--nx-text);
+    --nws-ink-soft: var(--nx-text-secondary);
+    --nws-muted: var(--nx-text-secondary);
+    --nws-rule: var(--nx-border);
+    --nws-rule-strong: var(--nx-border-strong);
+    --nws-bar: var(--nx-surface);
+    --nws-on-bar: var(--nx-text);
+    --nws-on-bar-soft: var(--nx-text-secondary);
+    --nws-red: var(--nx-danger);
+    --nws-red-tint: var(--nx-danger-soft);
+    --nws-cyan-bright: var(--nx-action-hover);
+    --nws-up: var(--nx-success);
+    --nws-down: var(--nx-danger);
+    --nws-shadow-card: var(--nx-shadow-sm);
+    --nws-font-display: var(--nx-font-display);
+    --nws-font-body: var(--nx-font-body);
 
     background: var(--canvas) !important;
     color: var(--ink) !important;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
+    font-family: var(--nx-font-body) !important;
     font-size: 16px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -3104,7 +3102,7 @@ body.news-page .ikl-hero__judul,
 body.news-page .ikl-slot__nama,
 body.news-page .nx-footer__brand-logo,
 body.news-page .nx-footer__heading {
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
+    font-family: var(--nx-font-display) !important;
     font-weight: 700 !important;
     letter-spacing: -0.02em !important;
     color: var(--ink) !important;
@@ -3140,7 +3138,7 @@ body.news-page .hero-excerpt,
 body.news-page .idx-hero__isi,
 body.news-page .rdk-ringkas,
 body.news-page .ikl-hero__isi {
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
+    font-family: var(--nx-font-body) !important;
 }
 
 body.news-page .nws-section__count,
@@ -3254,7 +3252,7 @@ body.news-page .nws-masthead__inner {
 }
 
 body.news-page .nws-masthead__brand {
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
+    font-family: var(--nx-font-body) !important;
     font-size: 22px !important;
     font-weight: 700 !important;
     letter-spacing: -0.02em !important;
@@ -3339,7 +3337,7 @@ body.news-page .cat-btn:hover {
 body.news-page .cat-btn.active {
     background: var(--blue) !important;
     border-color: var(--blue) !important;
-    color: #fff !important;
+    color: var(--nx-on-action) !important;
     font-weight: 700;
 }
 
@@ -3426,7 +3424,7 @@ body.news-page .nws-section__head {
 
 body.news-page .nws-side__head {
     color: var(--muted);
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-family: var(--nx-font-body);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -3462,7 +3460,7 @@ body.news-page .nws-side-item:hover .nws-side-item__title {
 
 body.news-page .article-cat-badge {
     background: var(--blue) !important;
-    color: #fff !important;
+    color: var(--nx-on-action) !important;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
@@ -3476,7 +3474,7 @@ body.news-page .nws-popular__item {
 
 body.news-page .nws-popular__rank {
     color: var(--blue);
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-family: var(--nx-font-body);
 }
 
 body.news-page .nws-popular__title {
@@ -3528,8 +3526,8 @@ body.news-page .nws-push__btn {
     border: 1px solid var(--blue);
     border-radius: 9px;
     background: var(--blue);
-    color: #fff !important;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--nx-on-action) !important;
+    font-family: var(--nx-font-body);
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
@@ -3539,7 +3537,7 @@ body.news-page .nws-push__btn {
 body.news-page .nws-push__btn:hover {
     background: var(--blue-dark);
     border-color: var(--blue-dark);
-    color: #fff !important;
+    color: var(--nx-on-action) !important;
 }
 
 body.news-page .nws-push__btn--mati {
@@ -3576,15 +3574,15 @@ body.news-page .nws-form__label textarea {
     border-radius: 8px;
     background: var(--surface);
     color: var(--ink);
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-family: var(--nx-font-body);
 }
 
 body.news-page .nws-form__submit {
     min-height: 48px;
     border-radius: 9px;
     background: var(--blue);
-    color: #fff;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--nx-on-action);
+    font-family: var(--nx-font-body);
     font-size: 14px;
     font-weight: 700;
 }
@@ -3648,7 +3646,7 @@ body.news-page .nws-webinar__cta {
     background: var(--blue);
     border: 1px solid var(--blue);
     border-radius: 9px;
-    color: #fff;
+    color: var(--nx-on-action);
 }
 
 body.news-page .nws-webinar__cta:hover {
@@ -3676,7 +3674,7 @@ body.news-page .nws-ad__rumah:hover {
 
 body.news-page .nws-ad__rumah-judul {
     color: var(--blue);
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-family: var(--nx-font-body);
     font-weight: 700;
 }
 
@@ -3706,7 +3704,7 @@ body.news-page .idx-muat {
 
 body.news-page .idx-bulan__judul {
     border-bottom: 1px solid var(--line);
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-family: var(--nx-font-body);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -3757,7 +3755,7 @@ body.news-page .ikl-stat {
 
 body.news-page .ikl-stat__angka {
     color: var(--blue);
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-family: var(--nx-font-body);
     font-weight: 700;
 }
 
@@ -4028,7 +4026,7 @@ body.news-page .nexshop-cookie-banner {
 
 body.news-page .nexshop-cookie-banner h2 {
     color: var(--ink) !important;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
+    font-family: var(--nx-font-body) !important;
     font-weight: 700 !important;
 }
 
@@ -4041,7 +4039,7 @@ body.news-page .nexshop-cookie-button {
     background: var(--surface) !important;
     color: var(--ink) !important;
     border-radius: 9px !important;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
+    font-family: var(--nx-font-body) !important;
     font-weight: 600 !important;
 }
 
@@ -4070,6 +4068,6 @@ body.news-page .nexshop-cookie-button--primary {
 }
 
 /* Selaraskan aksen portal berita dengan sistem desain v2 */
-.nws-ticker__label { background: #1F4ED8 !important; color: #fff !important; }
-.nexshop-cookie-button--primary { background: #1F4ED8 !important; border-color: #1F4ED8 !important; color: #fff !important; }
-.nexshop-cookie-button--primary:hover { background: #173EAA !important; border-color: #173EAA !important; }
+.nws-ticker__label { background: var(--nx-action) !important; color: var(--nx-on-action) !important; }
+.nexshop-cookie-button--primary { background: var(--nx-action) !important; border-color: var(--nx-action) !important; color: var(--nx-on-action) !important; }
+.nexshop-cookie-button--primary:hover { background: var(--nx-action-hover) !important; border-color: var(--nx-action-hover) !important; }

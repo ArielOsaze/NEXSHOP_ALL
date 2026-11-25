@@ -11,19 +11,19 @@ html body.rs-portal-page {
 }
 
 :root {
-    --nx-paper: oklch(99% 0.002 250);
-    --nx-paper-2: oklch(97.5% 0.004 250);
-    --nx-ink: oklch(21% 0.02 255);
-    --nx-ink-2: oklch(38% 0.018 255);
-    --nx-muted: oklch(52% 0.015 255);
-    --nx-line: oklch(91.5% 0.005 255);
-    --nx-line-2: oklch(86% 0.008 255);
-    --nx-accent: oklch(52% 0.19 258);
-    --nx-accent-ink: oklch(38% 0.16 258);
-    --nx-accent-soft: oklch(96% 0.02 258);
+    --nx-paper: var(--nx-surface);
+    --nx-paper-2: var(--nx-surface-subtle);
+    --nx-ink: var(--nx-text);
+    --nx-ink-2: var(--nx-text-secondary);
+    --nx-muted: var(--nx-text-secondary);
+    --nx-line: var(--nx-border);
+    --nx-line-2: var(--nx-border-strong);
+    --nx-accent: var(--nx-action);
+    --nx-accent-ink: var(--nx-action-hover);
+    --nx-accent-soft: var(--nx-action-soft);
     --nx-radius: 8px;
     --nx-radius-sm: 6px;
-    --nx-shadow: 0 1px 2px oklch(21% 0.02 255 / .05);
+    --nx-shadow: 0 1px 2px color-mix(in srgb, var(--nx-neutral-950) 5%, transparent);
     --nx-font-display: "Space Grotesk", "Sora", system-ui, sans-serif;
     --nx-font-body: "Inter", system-ui, -apple-system, sans-serif;
     --nx-font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;

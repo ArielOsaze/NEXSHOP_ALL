@@ -26,7 +26,7 @@ a{color:inherit}
 .nav{display:flex;gap:4px;margin-left:6px}
 .nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink2);font-size:15px;font-weight:500}
 .nav a:hover{background:var(--soft);color:var(--ink)}
-.aman{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#0B6B45;background:#F3FDF7;border:1px solid #A6F4C5;border-radius:999px;padding:6px 12px}
+.aman{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ok);background:var(--nx-success-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:999px;padding:6px 12px}
 .wrap{max-width:1040px;margin:0 auto;padding:28px 24px 56px}
 .judul{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 h1{font:600 26px/1.2 "Space Grotesk",sans-serif;margin:0 0 4px;letter-spacing:-.02em}
@@ -41,7 +41,7 @@ h1{font:600 26px/1.2 "Space Grotesk",sans-serif;margin:0 0 4px;letter-spacing:-.
 .qrbox img{display:block;width:236px;height:236px}
 .nominal{font:700 34px/1.1 "Space Grotesk",sans-serif;margin:18px 0 2px;letter-spacing:-.02em}
 .nominal small{display:block;font:500 12.5px Inter,sans-serif;color:var(--muted);letter-spacing:0;margin-top:6px}
-.hitung{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--warn);background:#FFF7E6;border:1px solid #F5C26B;border-radius:999px;padding:6px 12px}
+.hitung{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--warn);background:var(--nx-warning-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:999px;padding:6px 12px}
 .langkah{list-style:none;padding:0;margin:22px 0 0;text-align:left;display:grid;gap:10px}
 .langkah li{display:flex;gap:10px;font-size:13.5px;color:var(--ink2)}
 .langkah span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
@@ -57,8 +57,8 @@ dd.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .status{display:flex;align-items:center;gap:10px;margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:13px;font-weight:600}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan2);animation:pulse 1.4s infinite;flex:none}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
-.status.ok{background:#ECFDF3;color:var(--ok)}
-.status.bad{background:#FEF3F2;color:var(--bad)}
+.status.ok{background:var(--nx-success-soft);color:var(--ok)}
+.status.bad{background:var(--nx-danger-soft);color:var(--bad)}
 .status .dot.ok{background:var(--ok);animation:none}
 .aksi{display:grid;gap:8px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--nx-surface);color:var(--ink);font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
@@ -66,19 +66,19 @@ dd.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .pesan{margin-top:14px;font-size:13.5px;border-radius:10px;padding:12px 14px;display:none}
 .pesan.on{display:block}
-.pesan.err{background:#FEF3F2;color:var(--bad);border:1px solid #FDA29B}
-.pesan.ok{background:#ECFDF3;color:var(--ok);border:1px solid #A6F4C5}
+.pesan.err{background:var(--nx-danger-soft);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.pesan.ok{background:var(--nx-success-soft);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
 .lunas{display:none;text-align:center;padding:8px 0}
 .lunas.on{display:block}
 .lunas{padding:6px 2px}
-.sukses-lingkar{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#D9FBE7,#ECFDF3 70%);color:var(--ok);display:inline-flex;align-items:center;justify-content:center;margin:6px 0 14px;box-shadow:0 0 0 8px rgba(15,123,79,.06);animation:masuk .45s cubic-bezier(.2,.7,.3,1) both}
-.eyebrow{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0B6B45}
+.sukses-lingkar{width:76px;height:76px;border-radius:50%;background:var(--nx-success-soft);color:var(--ok);display:inline-flex;align-items:center;justify-content:center;margin:6px 0 14px;box-shadow:0 0 0 8px color-mix(in srgb,var(--ok) 6%,transparent);animation:masuk .45s var(--nx-ease) both}
+.eyebrow{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ok)}
 .lunas h2{font:600 24px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px;letter-spacing:-.02em;text-wrap:balance}
 .nominal-lunas{font:700 30px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:14px 0 4px}
 .timeline{list-style:none;margin:22px 0 6px;padding:0;display:grid;gap:0;text-align:left}
 .timeline li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:0 0 18px;position:relative;color:var(--muted)}
 .timeline li:not(:last-child):before{content:"";position:absolute;left:10px;top:18px;bottom:0;width:2px;background:var(--line)}
-.timeline li.done:not(:last-child):before{background:#A6F4C5}
+.timeline li.done:not(:last-child):before{background:var(--ok)}
 .timeline .titik{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);background:var(--nx-surface);position:relative;z-index:1}
 .timeline li.done .titik{background:var(--ok);border-color:var(--ok)}
 .timeline li.done .titik:after{content:"";position:absolute;left:6px;top:4px;width:6px;height:10px;border:2px solid var(--nx-surface);border-top:0;border-left:0;transform:rotate(42deg)}
@@ -97,6 +97,7 @@ dd.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 @media(max-width:520px){.wrap{padding:20px 16px 40px}.kartu-qr{padding:18px}.nominal{font-size:28px}}
 </style>
 <link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
+<link rel="stylesheet" href="/nexshop-legacy-2026.css?v=20261127-r1">
 </head>
 <body>
 <header class="top">

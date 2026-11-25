@@ -1,61 +1,10 @@
-/* Hallmark · macrostructure: Cockpit Ledger · tone: utilitarian-humanist · anchor hue: 199 (teal NexShop)
- * genre: modern-minimal · nav: N3 side-rail (grouped, searchable) · footer: none (aplikasi, bukan halaman)
+/* Hallmark · macrostructure: Cockpit Ledger · tone: utilitarian-humanist
+ * genre: modern-minimal · nav: N3 side-rail (grouped, searchable)
  * states: default · hover · focus-visible · active · disabled · loading · empty · error
- * pre-emit critique: P5 H5 E5 S5 R5 V5
  *
- * ═══════════════════════════════════════════════════════════════════════════
- *  SATU LAPIS. MENGGANTIKAN TIGA LAPIS YANG SALING BERTABRAKAN.
- * ═══════════════════════════════════════════════════════════════════════════
- *  Sebelum berkas ini, dashboard admin memuat EMPAT stylesheet yang saling
- *  menimpa:
- *
- *    style.css             sidebar 260px  aksen #008191  radius  6/10/14
- *    admin-redesign.css    aksen   #0090A0  radius 6/10/14
- *    admin-workspace-v2.css sidebar 248px  aksen #176d78  radius  8/10/12
- *    admin-dashboard-v4.css radius 6px
- *
- *  Yang benar-benar dirender (diukur, bukan dikira):
- *    · sidebar 248px, tapi style.css masih menulis 260px  -> dua angka hidup
- *    · --accent #74cdd5 dan --accent-solid #176d78        -> dua aksen hidup
- *    · kartu metrik radius 0px, panel 6px, tombol 8px     -> tiga radius
- *    · .accent-violet / -cyan / -magenta semuanya render
- *      border-left rgb(69,96,109) yang SAMA               -> "lima warna" itu fiksi
- *    · 10 stylesheet, 6665 aturan untuk satu halaman
- *
- *  Berkas ini menetapkan SATU skala. Ia sengaja di-load terakhir supaya
- *  menang, dan hanya memakai nama token lama (--bg-void, --accent, dst.)
- *  yang sudah dipakai seluruh berkas lain — jadi tidak ada yang rusak,
- *  tapi sekarang cuma ada satu nilai untuk tiap peran.
- *
- * ── COLOR THEORY: KENAPA WARNA INI ───────────────────────────────────────
- *  Masalah lama: warna dipakai sebagai HIASAN. Empat kartu metrik punya
- *  empat nama warna (violet/cyan/cyan/magenta) padahal ketiganya menunjuk
- *  nilai yang sama. Akibatnya mata belajar "warna tidak berarti apa-apa",
- *  lalu berhenti membacanya. Begitu ada status bahaya sungguhan, merahnya
- *  ikut diabaikan.
- *
- *  Aturan yang dipakai sekarang — satu warna, satu arti:
- *
- *    HUE 199 (teal)   = AKSI. Segala yang bisa ditekan, dipilih, atau
- *                       jadi fokus. Satu warna, jadi "bisa diklik" langsung
- *                       terbaca tanpa membaca teks.
- *    HUE 155 (hijau)  = SELESAI / SEHAT. Hanya status.
- *    HUE 75  (amber)  = MENUNGGU TINDAKAN. Hanya status.
- *    HUE 27  (merah)  = MERUSAK / GAGAL. Hanya status.
- *
- *  Alasan hue 199: logo NexShop memakai cyan (~195). Diambil 199 supaya
- *  masih satu keluarga (terasa "NexShop") tapi sedikit ke biru — di atas
- *  permukaan putih, cyan murni sulit mencapai 4.5:1 tanpa jadi terlalu
- *  gelap dan kotor. Hue 199 bisa pekat sekaligus bersih.
- *
- *  Angka kontras di bawah DIHITUNG dengan rumus WCAG, bukan dikira.
- *
- * ── KENAPA HALAMAN INI TERANG ────────────────────────────────────────────
- *  Operator membuka dashboard ini 8 jam sehari sambil bolak-balik ke
- *  marketplace, WhatsApp, dan Excel — semuanya terang. Tema gelap yang
- *  dipaksakan membuat setiap perpindahan terasa seperti keluar-masuk gua.
- *  Tema terang adalah default; gelap tetap ada sebagai pilihan dan
- *  dipertahankan penuh (bukan ditambal).
+ * Satu skala warna Route untuk dashboard: aksi memakai --nx-action,
+ * status memakai token semantik, dan nama token lama dipertahankan sebagai
+ * alias. Tema terang dan gelap tetap tersedia; rail tetap gelap di keduanya.
  *
  * ── CSP: TIDAK ADA ATRIBUT style ─────────────────────────────────────────
  *  CSP produksi memuat `style-src-attr 'none'`. Jangan pernah menambahkan
@@ -82,52 +31,39 @@
 
 :root,
 :root[data-theme="light"] {
-    /* ── permukaan ──
-       Semua neutral memakai satu hue (199, sama dengan aksen) dengan saturasi
-       sangat rendah (0.004–0.016). Efeknya: abu-abu terasa "satu keluarga"
-       dengan teal, bukan abu-abu mati yang ditempel. Ini yang membuat tema
-       terasa dirancang, bukan hasil default framework. */
-    --bg-void: #F6F8F9;          /* kanvas halaman */
-    --bg-void-2: #EEF2F4;
-    --bg-panel: #FFFFFF;         /* kartu, sidebar, topbar */
-    --bg-panel-2: #F1F5F6;       /* baris hover, kolom tabel bergaris */
-    --bg-panel-3: #E4EBED;       /* keadaan aktif/tertekan */
-    --line: #C3CFD3;             /* 1.52:1 vs kanvas — garis harus TERLIHAT */
-    --line-soft: #DCE4E6;
+    /* ── permukaan dan teks ── */
+    --bg-void: var(--nx-canvas);
+    --bg-void-2: var(--nx-surface-muted);
+    --bg-panel: var(--nx-surface);
+    --bg-panel-2: var(--nx-surface-subtle);
+    --bg-panel-3: var(--nx-border);
+    --line: var(--nx-border-strong);
+    --line-soft: var(--nx-border);
 
-    --text: #0E1B21;             /* 16.9:1 di atas panel */
-    --text-muted: #4A5A62;       /*  7.4:1 — teks pendukung tetap terbaca */
-    --text-dim: #63737B;         /*  4.9:1 — batas bawah yang masih aman */
+    --text: var(--nx-text);
+    --text-muted: var(--nx-text-secondary);
+    --text-dim: var(--nx-text-secondary);
 
-    /* ── aksen: aksi ──
-       Hue 173 (hijau-tosca) — SATU keluarga dengan aksen rail dan tema gelap.
-       Versi sebelumnya memakai hue 199 (sian-biru); saat rail digeser ke
-       hijau-tosca, aksen konten yang tetap sian membuat halaman punya dua
-       keluarga warna sekaligus (rail hijau, isi biru).
-
-       Angka kontras dihitung dengan rumus WCAG di atas putih:
-         --accent        #0B7C6F  5.09:1  (aman untuk teks)
-         --accent-solid  #0A6B60  6.39:1  (label putih di atasnya 6.39:1) */
-    --accent: #0B7C6F;
-    --accent-solid: #0A6B60;
-    --accent-hover: #085A50;
-    --accent-soft: #E2F2EF;
-    --accent-ring: rgb(11 124 111 / 0.28);
-    --on-accent: #FFFFFF;
+    /* ── aksen: aksi ── */
+    --accent: var(--nx-action);
+    --accent-solid: var(--nx-action-hover);
+    --accent-hover: var(--nx-action-hover);
+    --accent-soft: var(--nx-action-soft);
+    --accent-ring: color-mix(in srgb, var(--nx-action) 28%, transparent);
+    --on-accent: var(--nx-on-action);
 
     /* ── status: hanya untuk arti, tidak pernah hiasan ── */
-    --success: #0F6B45;
-    --success-solid: #0E5F3E;
-    --success-soft: #E4F2EB;
-    --warning: #8A5300;
-    --warning-solid: #774700;
-    --warning-soft: #FBF0DC;
-    --danger: #B23A32;
-    --danger-solid: #9E3029;
-    --danger-soft: #FBE9E7;
-    /* info dulu sian (keluarga biru); sekarang ikut aksen hijau-tosca */
-    --info: #0B7C6F;
-    --info-soft: #E2F2EF;
+    --success: var(--nx-success);
+    --success-solid: var(--nx-success);
+    --success-soft: var(--nx-success-soft);
+    --warning: var(--nx-warning);
+    --warning-solid: var(--nx-warning);
+    --warning-soft: var(--nx-warning-soft);
+    --danger: var(--nx-danger);
+    --danger-solid: var(--nx-danger);
+    --danger-soft: var(--nx-danger-soft);
+    --info: var(--nx-info);
+    --info-soft: var(--nx-info-soft);
 
     /* ── nama lama ──
        style.css dan dashboard.js masih menunjuk --violet/--cyan/--magenta.
@@ -153,8 +89,8 @@
        Dashboard padat teks: bayangan besar menambah noise tanpa menambah
        informasi. Dipakai satu bahasa tipis saja, plus ring 1px sebagai
        pemisah utama (ring lebih tajam dari shadow di layar non-retina). */
-    --ad-shadow-sm: 0 1px 2px rgb(14 27 33 / 0.05);
-    --ad-shadow: 0 1px 3px rgb(14 27 33 / 0.07), 0 8px 20px -12px rgb(14 27 33 / 0.12);
+    --ad-shadow-sm: 0 1px 2px color-mix(in srgb, var(--nx-neutral-950) 5%, transparent);
+    --ad-shadow: 0 1px 3px color-mix(in srgb, var(--nx-neutral-950) 7%, transparent), 0 8px 20px -12px color-mix(in srgb, var(--nx-neutral-950) 12%, transparent);
 
     /* ── spasi: skala 4pt ── */
     --ad-space-1: 0.25rem;
@@ -176,101 +112,69 @@
     --topbar-h: 60px;
 
     /* ── rail navigasi (gelap, terang & gelap sama) ──
-       Rail sengaja GELAP di kedua tema. Di tema terang ia memisahkan "peta"
-       dari "kertas kerja"; di tema gelap ia tetap lebih gelap dari kanvas
-       supaya pemisahan itu tidak hilang. Karena itu nilainya tidak ikut
-       berubah saat tema berganti.
-
-       Warna rail NETRAL (kroma ~0, tanpa tint biru). Versi sebelumnya memakai
-       tint hue 199, jadi seluruh bidang navigasi terbaca biru tua — pemilik
-       meminta tema gelap bebas biru, dan karena rail ini muncul di kedua tema,
-       ia dibuat netral di kedua tema supaya tidak berubah warna saat tema
-       diganti. Aksennya hijau-tosca hue 173. */
-    --rail-bg: #131313;
-    --rail-edge: #262626;
-    --rail-line: #2C2C2C;
-    --rail-hover: #1E1E1E;
-    --rail-active: #262626;
-    --rail-field: #1C1C1C;
-    --rail-field-focus: #232323;
-    --rail-ink: #B4B4B4;         /* 8.4:1 di atas rail — netral, tanpa tint */
-    --rail-ink-strong: #F2F2F2;
-    --rail-ink-dim: #949494;     /* 5.6:1 */
-    --rail-accent: #4ECFB8;      /* 8.6:1 di atas rail */
-    --rail-danger: #F09A94;
-    --rail-danger-soft: #331F1E;
+       Rail memakai primitive netral agar tetap gelap di kedua tema. */
+    --rail-bg: var(--nx-neutral-950);
+    --rail-edge: var(--nx-neutral-800);
+    --rail-line: var(--nx-neutral-800);
+    --rail-hover: var(--nx-neutral-900);
+    --rail-active: var(--nx-neutral-800);
+    --rail-field: var(--nx-neutral-900);
+    --rail-field-focus: var(--nx-neutral-800);
+    --rail-ink: var(--nx-neutral-300);
+    --rail-ink-strong: var(--nx-neutral-0);
+    --rail-ink-dim: var(--nx-neutral-400);
+    --rail-accent: var(--nx-brand-400);
+    --rail-danger: color-mix(in srgb, var(--nx-danger) 45%, var(--nx-neutral-0));
+    --rail-danger-soft: color-mix(in srgb, var(--nx-danger) 14%, var(--nx-neutral-950));
 
     color-scheme: light;
 }
 
-/* ── tema gelap: TANPA BIRU ───────────────────────────────────────────────
-   Permintaan pemilik: tema gelap tidak boleh berwarna biru.
-
-   Yang diubah, dan kenapa bukan sekadar "ganti satu nilai":
-     1. PERMUKAAN jadi grafit NETRAL — kroma ~0, tanpa tint biru sama sekali.
-        Sebelumnya seluruh permukaan gelap diberi tint hue 199, jadi walau
-        nilainya gelap, halamannya terbaca biru tua.
-     2. AKSEN digeser dari biru-sian (hue 199) ke hijau-tosca (hue 173).
-        Hue 199 adalah keluarga biru; hue 173 terbaca "hijau tosca" dan tetap
-        satu keluarga dengan identitas sian NexShop tanpa menjadi biru.
-     3. --info tidak lagi memakai sian, supaya tidak ada satu pun token tema
-        gelap yang jatuh di rentang biru.
-
-   Angka kontras dihitung ulang dengan rumus WCAG (bukan disalin):
-     --accent    9.25:1 di atas panel
-     --text      15.58:1  --text-muted 8.95:1  --text-dim 5.85:1
-     --line      1.76:1 (garis harus terlihat, bukan menyatu)
-     tombol solid + label putih 5.09:1 */
+/* ── tema gelap ──────────────────────────────────────────────────────────
+   Permukaan, teks, garis, aksi, dan status mengikuti semantik Route. */
 :root[data-theme="dark"] {
-    /* permukaan: netral murni, kroma 0 — tidak ada biru */
-    --bg-void: #0F0F0F;          /* kanvas */
-    --bg-void-2: #131313;
-    --bg-panel: #181818;         /* kartu */
-    --bg-panel-2: #202020;       /* hover / baris bergaris */
-    --bg-panel-3: #292929;       /* tertekan */
-    --line: #3D3D3D;
-    --line-soft: #2A2A2A;
+    --bg-void: var(--nx-canvas);
+    --bg-void-2: var(--nx-surface-muted);
+    --bg-panel: var(--nx-surface);
+    --bg-panel-2: var(--nx-surface-subtle);
+    --bg-panel-3: var(--nx-border);
+    --line: var(--nx-border-strong);
+    --line-soft: var(--nx-border);
 
-    --text: #F0F0F0;
-    --text-muted: #B8B8B8;       /* 8.9:1 di atas panel */
-    --text-dim: #949494;         /* 5.8:1 — batas bawah yang masih lolos */
+    --text: var(--nx-text);
+    --text-muted: var(--nx-text-secondary);
+    --text-dim: var(--nx-text-secondary);
 
-    /* aksen: hijau-tosca hue 173, BUKAN biru */
-    --accent: #4ECFB8;           /* 9.1:1 di atas panel gelap */
-    --accent-solid: #0B7C6F;     /* label putih di atasnya 5.1:1 */
-    --accent-hover: #6DDCC8;
-    --accent-soft: #16302C;
-    --accent-ring: rgb(78 207 184 / 0.32);
-    --on-accent: #FFFFFF;
+    --accent: var(--nx-action);
+    --accent-solid: var(--nx-action-hover);
+    --accent-hover: var(--nx-action-hover);
+    --accent-soft: var(--nx-action-soft);
+    --accent-ring: color-mix(in srgb, var(--nx-action) 32%, transparent);
+    --on-accent: var(--nx-on-action);
 
-    --success: #5CC98D;
-    --success-solid: #0E5F3E;
-    --success-soft: #14302A;
-    --warning: #E0B155;
-    --warning-solid: #774700;
-    --warning-soft: #332A18;
-    --danger: #F0908A;
-    --danger-solid: #9E3029;
-    --danger-soft: #3A2321;
-    /* info dulu sian (keluarga biru); sekarang ikut aksen hijau-tosca */
-    --info: #4ECFB8;
-    --info-soft: #16302C;
+    --success: var(--nx-success);
+    --success-solid: var(--nx-success);
+    --success-soft: var(--nx-success-soft);
+    --warning: var(--nx-warning);
+    --warning-solid: var(--nx-warning);
+    --warning-soft: var(--nx-warning-soft);
+    --danger: var(--nx-danger);
+    --danger-solid: var(--nx-danger);
+    --danger-soft: var(--nx-danger-soft);
+    --info: var(--nx-info);
+    --info-soft: var(--nx-info-soft);
 
-    /* rail di tema gelap: ikut token rail netral di atas */
-    --rail-bg: #0D0D0D;
-    --rail-edge: #1E1E1E;
-    --rail-line: #262626;
-    --rail-hover: #161616;
-    --rail-active: #1E1E1E;
-    --rail-field: #171717;
-    --rail-field-focus: #1E1E1E;
-    --rail-accent: #4ECFB8;
+    /* Rail tetap memakai primitive netral dari blok tema terang. */
+    --rail-bg: var(--nx-neutral-950);
+    --rail-edge: var(--nx-neutral-800);
+    --rail-line: var(--nx-neutral-800);
+    --rail-hover: var(--nx-neutral-900);
+    --rail-active: var(--nx-neutral-800);
+    --rail-field: var(--nx-neutral-900);
+    --rail-field-focus: var(--nx-neutral-800);
+    --rail-accent: var(--nx-brand-400);
 
-    /* Nama token lama dari style.css diarahkan ke aksen tema ini.
-       style.css mendefinisikan --violet/--cyan/--magenta sebagai #0891B2
-       (biru-sian) di blok temanya sendiri; tanpa penyetelan ulang di sini,
-       setiap aturan lama yang memakai nama itu akan merender BIRU di tema
-       gelap — persis yang diminta untuk tidak ada. */
+    /* Nama token lama diarahkan ke aksen Route. */
     --violet: var(--accent);
     --violet-2: var(--accent-solid);
     --cyan: var(--accent);
@@ -279,8 +183,8 @@
     --text-violet: var(--accent);
     --text-cyan: var(--accent);
 
-    --ad-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --ad-shadow: 0 1px 3px rgb(0 0 0 / 0.45), 0 8px 20px -12px rgb(0 0 0 / 0.6);
+    --ad-shadow-sm: 0 1px 2px color-mix(in srgb, var(--nx-neutral-950) 40%, transparent);
+    --ad-shadow: 0 1px 3px color-mix(in srgb, var(--nx-neutral-950) 45%, transparent), 0 8px 20px -12px color-mix(in srgb, var(--nx-neutral-950) 60%, transparent);
 
     color-scheme: dark;
 }
@@ -2140,30 +2044,24 @@ body {
     box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
-/* Variabel Bootstrap sendiri. Mengganti nilai ini di akar menutup SEMUA
-   komponen Bootstrap yang belum sempat ditimpa satu per satu — alert,
-   dropdown, tabel, form, dsb. Lebih tahan lama daripada mengejar tiap
-   komponen: apa pun yang belum terpikirkan tetap ikut netral.
-
-   Nilai asli Bootstrap yang diganti: --bs-info #0dcaf0, --bs-info-rgb
-   13,202,240, --bs-dark #212529, --bs-secondary #6c757d,
-   --bs-body-color #212529. */
+/* Variabel Bootstrap mengikuti semantik Route. Triplet RGB dipertahankan
+   untuk kompatibilitas Bootstrap dan mencerminkan token tema gelap. */
 :root[data-theme="dark"] {
-    --bs-info: #4ECFB8;
-    --bs-info-rgb: 78, 207, 184;
-    --bs-info-text-emphasis: #4ECFB8;
-    --bs-info-bg-subtle: #16302C;
-    --bs-info-border-subtle: #1F4A43;
-    --bs-dark: #292929;
-    --bs-dark-rgb: 41, 41, 41;
-    --bs-secondary: #949494;
-    --bs-secondary-rgb: 148, 148, 148;
-    --bs-body-color: #F0F0F0;
-    --bs-body-color-rgb: 240, 240, 240;
-    --bs-secondary-color: #B8B8B8;
-    --bs-secondary-bg: #202020;
-    --bs-tertiary-bg: #292929;
-    --bs-border-color: #3D3D3D;
+    --bs-info: var(--nx-info);
+    --bs-info-rgb: 175, 194, 255;
+    --bs-info-text-emphasis: var(--nx-info);
+    --bs-info-bg-subtle: var(--nx-info-soft);
+    --bs-info-border-subtle: var(--nx-border-strong);
+    --bs-dark: var(--nx-surface);
+    --bs-dark-rgb: 17, 26, 43;
+    --bs-secondary: var(--nx-text-secondary);
+    --bs-secondary-rgb: 180, 192, 210;
+    --bs-body-color: var(--nx-text);
+    --bs-body-color-rgb: 243, 246, 252;
+    --bs-secondary-color: var(--nx-text-secondary);
+    --bs-secondary-bg: var(--nx-surface-subtle);
+    --bs-tertiary-bg: var(--nx-surface-muted);
+    --bs-border-color: var(--nx-border);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -2282,10 +2180,10 @@ body {
 /* Kontras tinggi: pertegas garis, matikan bayangan. */
 @media (prefers-contrast: more) {
     :root {
-        --line: #8A9BA2;
-        --line-soft: #B4C2C7;
-        --text-muted: #33454D;
-        --text-dim: #46585F;
+        --line: var(--nx-neutral-700);
+        --line-soft: var(--nx-neutral-500);
+        --text-muted: var(--nx-text);
+        --text-dim: var(--nx-text-secondary);
     }
 
     .card,

@@ -57,4 +57,11 @@ mobile/gopay-notifier/build/
 mobile/gopay-notifier/app/build/
 mobile/gopay-notifier/local.properties
 
+# Referensi desain, artefak kerja, dan cadangan lokal — jangan masuk repo/deploy
+.design-ref/
+tmp/
+regtest/
+*.bak-*
+nexshop-frontend/*.bak-*
+
 nexshop-backend/.gobiz-session.json

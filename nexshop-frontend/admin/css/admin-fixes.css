@@ -141,26 +141,26 @@
    ditata juga memakai warna sistem di tema terang, yang bisa tidak cocok
    dengan warna teks yang kita set. */
 
-/* ── A. Daftar <option> mengikuti tema gelap ── */
+/* ── A. Daftar <option> mengikuti token portal ── */
 .rs-portal-page select option,
 .rs-portal-page .form-select option,
 .rs-portal-page select optgroup,
 #sectionAuth select option,
 #sectionDashboard select option {
-    background-color: var(--dk-surface-2, #1b1b1f) !important;
-    color: var(--dk-ink, #f4f4f5) !important;
+    background-color: var(--pr-surface-2, var(--nx-surface-subtle)) !important;
+    color: var(--pr-ink, var(--nx-text)) !important;
 }
 
 /* Beberapa browser memakai latar <select> untuk daftarnya; pastikan
    <select>-nya sendiri juga konsisten. */
 .rs-portal-page select,
 .rs-portal-page .form-select {
-    background-color: var(--dk-surface-2, #1b1b1f) !important;
-    color: var(--dk-ink, #f4f4f5) !important;
-    border-color: var(--dk-line-2, rgba(255, 255, 255, 0.14)) !important;
+    background-color: var(--pr-surface-2, var(--nx-surface-subtle)) !important;
+    color: var(--pr-ink, var(--nx-text)) !important;
+    border-color: var(--pr-line-2, var(--nx-border-strong)) !important;
 }
 
-/* ── B. Autofill: pertahankan latar gelap + teks terang ──
+/* ── B. Autofill mengikuti permukaan portal ──
    Trik `box-shadow inset` dipakai karena Chrome mengabaikan
    `background-color` pada keadaan autofill. */
 .rs-portal-page input:-webkit-autofill,
@@ -171,44 +171,44 @@
 .rs-portal-page select:-webkit-autofill,
 #sectionAuth input:-webkit-autofill,
 #sectionDashboard input:-webkit-autofill {
-    -webkit-text-fill-color: var(--dk-ink, #f4f4f5) !important;
-    -webkit-box-shadow: 0 0 0 1000px var(--dk-surface-2, #1b1b1f) inset !important;
-    box-shadow: 0 0 0 1000px var(--dk-surface-2, #1b1b1f) inset !important;
-    caret-color: var(--dk-ink, #f4f4f5) !important;
+    -webkit-text-fill-color: var(--pr-ink, var(--nx-text)) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--pr-surface-2, var(--nx-surface-subtle)) inset !important;
+    box-shadow: 0 0 0 1000px var(--pr-surface-2, var(--nx-surface-subtle)) inset !important;
+    caret-color: var(--pr-ink, var(--nx-text)) !important;
     transition: background-color 9999s ease-in-out 0s !important;
 }
 
-/* ── C. Sama untuk halaman login admin (juga gelap) ── */
+/* ── C. Login admin tetap terang ── */
 .admin-turnstile ~ * select option,
 .login-page select option {
-    background-color: #16181d !important;
-    color: #e8eaed !important;
+    background-color: var(--nx-surface) !important;
+    color: var(--nx-text) !important;
 }
 
 .login-page input:-webkit-autofill,
 .login-page input:-webkit-autofill:hover,
 .login-page input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #e8eaed !important;
-    -webkit-box-shadow: 0 0 0 1000px #1b1d22 inset !important;
-    box-shadow: 0 0 0 1000px #1b1d22 inset !important;
-    caret-color: #e8eaed !important;
+    -webkit-text-fill-color: var(--nx-text) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--nx-surface) inset !important;
+    box-shadow: 0 0 0 1000px var(--nx-surface) inset !important;
+    caret-color: var(--nx-text) !important;
 }
 
-/* ── D. Halaman login publik (tema gelap) ── */
+/* ── D. Login publik tetap terang ── */
 .public-login-page select option,
 body.public-login-page select option {
-    background-color: #16181d !important;
-    color: #e8eaed !important;
+    background-color: var(--nx-surface) !important;
+    color: var(--nx-text) !important;
 }
 
 .public-login-page input:-webkit-autofill,
 .public-login-page input:-webkit-autofill:hover,
 .public-login-page input:-webkit-autofill:focus,
 body.public-login-page input:-webkit-autofill {
-    -webkit-text-fill-color: #e8eaed !important;
-    -webkit-box-shadow: 0 0 0 1000px #1b1d22 inset !important;
-    box-shadow: 0 0 0 1000px #1b1d22 inset !important;
-    caret-color: #e8eaed !important;
+    -webkit-text-fill-color: var(--nx-text) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--nx-surface) inset !important;
+    box-shadow: 0 0 0 1000px var(--nx-surface) inset !important;
+    caret-color: var(--nx-text) !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -236,16 +236,16 @@ body.public-login-page input:-webkit-autofill {
 html.dark .swal2-popup,
 html[data-theme="dark"] .swal2-popup,
 html[data-bs-theme="dark"] .swal2-popup {
-    background: var(--bg-void, #0d0f13) !important;
-    color: var(--ink-1, #e8eaed) !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+    background: var(--nx-surface) !important;
+    color: var(--nx-text) !important;
+    border: 1px solid var(--nx-border) !important;
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--nx-neutral-950) 65%, transparent) !important;
 }
 
 html.dark .swal2-title,
 html[data-theme="dark"] .swal2-title,
 html[data-bs-theme="dark"] .swal2-title {
-    color: var(--ink-1, #e8eaed) !important;
+    color: var(--nx-text) !important;
     /* 30px terlalu besar untuk dialog: judul panjang seperti
        "Hitung ulang harga jual 9 produk?" bisa melewati lebar dialog dan
        terpotong di tepi. 20px masih tegas tapi selalu muat. */
@@ -257,7 +257,7 @@ html[data-bs-theme="dark"] .swal2-title {
 html.dark .swal2-html-container,
 html[data-theme="dark"] .swal2-html-container,
 html[data-bs-theme="dark"] .swal2-html-container {
-    color: var(--ink-2, #a1a1aa) !important;
+    color: var(--nx-text-secondary) !important;
     font-size: 13px !important;
     line-height: 1.6 !important;
 }
@@ -265,43 +265,43 @@ html[data-bs-theme="dark"] .swal2-html-container {
 /* Isi dialog sering memakai <b> untuk menegaskan angka -- pastikan terbaca. */
 html.dark .swal2-html-container b,
 html[data-theme="dark"] .swal2-html-container b {
-    color: var(--ink-1, #e8eaed) !important;
+    color: var(--nx-text) !important;
 }
 
 /* Ikon peringatan: SweetAlert memakai lingkaran berwarna terang. Di tema
    gelap, kurangi intensitasnya supaya tidak menyilaukan tapi tetap jelas. */
 html.dark .swal2-icon.swal2-warning,
 html[data-theme="dark"] .swal2-icon.swal2-warning {
-    border-color: #f59e0b !important;
-    color: #f59e0b !important;
+    border-color: var(--nx-warning) !important;
+    color: var(--nx-warning) !important;
 }
 
 html.dark .swal2-icon.swal2-info,
 html[data-theme="dark"] .swal2-icon.swal2-info {
-    border-color: #38bdf8 !important;
-    color: #38bdf8 !important;
+    border-color: var(--nx-info) !important;
+    color: var(--nx-info) !important;
 }
 
 html.dark .swal2-icon.swal2-error,
 html[data-theme="dark"] .swal2-icon.swal2-error {
-    border-color: #f87171 !important;
-    color: #f87171 !important;
+    border-color: var(--nx-danger) !important;
+    color: var(--nx-danger) !important;
 }
 
 html.dark .swal2-icon.swal2-success,
 html[data-theme="dark"] .swal2-icon.swal2-success {
-    border-color: #34d399 !important;
-    color: #34d399 !important;
+    border-color: var(--nx-success) !important;
+    color: var(--nx-success) !important;
 }
 
 html.dark .swal2-icon.swal2-success [class^="swal2-success-line"],
 html[data-theme="dark"] .swal2-icon.swal2-success [class^="swal2-success-line"] {
-    background-color: #34d399 !important;
+    background-color: var(--nx-success) !important;
 }
 
 html.dark .swal2-icon.swal2-success .swal2-success-ring,
 html[data-theme="dark"] .swal2-icon.swal2-success .swal2-success-ring {
-    border-color: rgba(52, 211, 153, 0.4) !important;
+    border-color: color-mix(in srgb, var(--nx-success) 40%, transparent) !important;
 }
 
 /* ── Tombol ──
@@ -311,8 +311,8 @@ html[data-theme="dark"] .swal2-icon.swal2-success .swal2-success-ring {
 html.dark .swal2-confirm,
 html[data-theme="dark"] .swal2-confirm,
 html[data-bs-theme="dark"] .swal2-confirm {
-    background: #0891b2 !important;
-    color: #ffffff !important;
+    background: var(--nx-action) !important;
+    color: var(--nx-on-action) !important;
     border: 0 !important;
     border-radius: 8px !important;
     min-height: 40px !important;
@@ -324,20 +324,20 @@ html[data-bs-theme="dark"] .swal2-confirm {
 
 html.dark .swal2-confirm:hover,
 html[data-theme="dark"] .swal2-confirm:hover {
-    background: #0e7490 !important;
+    background: var(--nx-action-hover) !important;
 }
 
 html.dark .swal2-confirm:focus,
 html[data-theme="dark"] .swal2-confirm:focus {
-    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.35) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-action) 35%, transparent) !important;
 }
 
 html.dark .swal2-cancel,
 html[data-theme="dark"] .swal2-cancel,
 html[data-bs-theme="dark"] .swal2-cancel {
-    background: #232328 !important;
-    color: #e4e4e7 !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: var(--nx-surface-muted) !important;
+    color: var(--nx-text) !important;
+    border: 1px solid var(--nx-border-strong) !important;
     border-radius: 8px !important;
     min-height: 40px !important;
     padding: 10px 18px !important;
@@ -347,19 +347,19 @@ html[data-bs-theme="dark"] .swal2-cancel {
 
 html.dark .swal2-cancel:hover,
 html[data-theme="dark"] .swal2-cancel:hover {
-    background: #2e2e34 !important;
-    color: #f4f4f5 !important;
+    background: var(--nx-border) !important;
+    color: var(--nx-text) !important;
 }
 
 /* Tombol tutup (X) di pojok. */
 html.dark .swal2-close,
 html[data-theme="dark"] .swal2-close {
-    color: #a1a1aa !important;
+    color: var(--nx-text-secondary) !important;
 }
 
 html.dark .swal2-close:hover,
 html[data-theme="dark"] .swal2-close:hover {
-    color: #f4f4f5 !important;
+    color: var(--nx-text) !important;
 }
 
 /* ── Layar sempit ──

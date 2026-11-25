@@ -9,55 +9,45 @@
    variabel global buat halaman-halaman ini saja.
    ============================================================= */
 /* =============================================================
-   NexShop Marketplace — tampilan "glass / aurora"
-   Palet, skala tipografi, dan bentuk komponennya ngikutin desain
-   marketplace yang baru: permukaan gelap kebiruan (#051424), kartu kaca
-   transparan, aksen ungu lembut (#d0bcff) + cyan (#5de6ff).
-
-   Token di bawah SENGAJA nimpa variabel dari style.css cuma di halaman ini,
-   jadi komponen bersama (mis. footer .nx-footer*) tetap ikut warna baru
-   tanpa perlu di-fork.
+   NexShop Marketplace — tampilan "glass / aurora" terang.
+   Permukaan, teks, garis, dan aksi mengikuti token Route. Nama alias
+   Marketplace dipertahankan agar komponen bersama tidak perlu di-fork.
    ============================================================= */
 
 :root {
-    /* Palet DIAMBIL DARI NexShop utama (style.css), bukan palet lain --
-       supaya Marketplace kelihatan satu keluarga sama halaman utama:
-       ungu #00C2E8, cyan #22D3EE, latar #090B0F, panel #11151C/#181D26. */
-    --mkt-bg: #090B0F;
-    --mkt-bg-deep: #060810;
-    --mkt-surface: #11151C;
-    --mkt-surface-2: #181D26;
-    --mkt-surface-3: #1E242C;
-    --mkt-surface-4: #2A3357;
-    --mkt-primary: #00C2E8;
-    --mkt-primary-soft: #5EEAFB;
-    --mkt-primary-strong: #0891B2;
-    --mkt-secondary: #22D3EE;
-    --mkt-tertiary: #0891B2;
-    --mkt-text: #F4F7FA;
-    --mkt-text-dim: #ADB5C4;
-    --mkt-text-muted: #98A2B3;
-    --mkt-line: #252C38;
-    --mkt-line-strong: rgba(0, 194, 232, 0.35);
-    --mkt-glass: rgba(24, 29, 38, 0.55);
-    --mkt-glass-solid: rgba(18, 23, 41, 0.96);
+    /* Marketplace tetap terang; token primitive menjaga perilaku itu. */
+    --mkt-bg: var(--nx-neutral-50);
+    --mkt-bg-deep: var(--nx-neutral-100);
+    --mkt-surface: var(--nx-neutral-0);
+    --mkt-surface-2: var(--nx-neutral-50);
+    --mkt-surface-3: var(--nx-neutral-100);
+    --mkt-surface-4: var(--nx-neutral-200);
+    --mkt-primary: var(--nx-action);
+    --mkt-primary-soft: var(--nx-action-soft);
+    --mkt-primary-strong: var(--nx-action-hover);
+    --mkt-secondary: var(--nx-action);
+    --mkt-tertiary: var(--nx-action-hover);
+    --mkt-text: var(--nx-neutral-900);
+    --mkt-text-dim: var(--nx-neutral-600);
+    --mkt-text-muted: var(--nx-neutral-500);
+    --mkt-line: var(--nx-border);
+    --mkt-line-strong: color-mix(in srgb, var(--nx-action) 28%, transparent);
+    --mkt-glass: color-mix(in srgb, var(--nx-neutral-0) 75%, transparent);
+    --mkt-glass-solid: color-mix(in srgb, var(--nx-neutral-0) 97%, transparent);
     --mkt-radius: 16px;
     --mkt-radius-sm: 10px;
     --mkt-radius-lg: 22px;
-    --mkt-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    --mkt-shadow: 0 8px 32px color-mix(in srgb, var(--nx-neutral-950) 12%, transparent);
 
-    /* Lapisan "kinetic": permukaan kartu yang lebih pekat dari panel kaca,
-       garis tipis semi-transparan, dan cahaya ungu buat state hover.
-       Dipisah dari --mkt-surface* supaya kartu produk bisa punya kontras
-       sendiri tanpa ikut mengubah modal/nav yang pakai token lama. */
-    --mkt-card: #181D26;
-    --mkt-card-hover: #1C222C;
-    --mkt-stroke: rgba(255, 255, 255, 0.09);
-    --mkt-stroke-strong: rgba(255, 255, 255, 0.16);
-    --mkt-glow: rgba(0, 194, 232, 0.34);
-    --mkt-glow-soft: rgba(0, 194, 232, 0.16);
-    --mkt-primary-tint: rgba(0, 194, 232, 0.12);
-    --mkt-secondary-tint: rgba(34, 211, 238, 0.12);
+    /* Efek yang sudah ada dipertahankan; warnanya memakai token Route. */
+    --mkt-card: var(--nx-neutral-0);
+    --mkt-card-hover: var(--nx-neutral-50);
+    --mkt-stroke: color-mix(in srgb, var(--nx-neutral-900) 10%, transparent);
+    --mkt-stroke-strong: color-mix(in srgb, var(--nx-neutral-900) 18%, transparent);
+    --mkt-glow: color-mix(in srgb, var(--nx-action) 12%, transparent);
+    --mkt-glow-soft: color-mix(in srgb, var(--nx-action) 6%, transparent);
+    --mkt-primary-tint: color-mix(in srgb, var(--nx-action) 8%, transparent);
+    --mkt-secondary-tint: color-mix(in srgb, var(--nx-action) 8%, transparent);
 
     /* Lexend dipakai khusus judul & angka harga (bentuk angkanya lebih
        tegas), Inter tetap buat teks isi. */
@@ -67,11 +57,8 @@
     --bg: var(--mkt-bg);
     --bg-panel: var(--mkt-surface);
     --bg-panel-2: var(--mkt-surface-2);
-    /* Sebelumnya 0.75 alpha di atas bg yang mirip warna (#090B0F) bikin
-       nav nyaris nyatu sama konten di baliknya -- garis tepinya nyaris
-       gak kelihatan. Dinaikkan + ditambah sedikit base warna panel biar
-       nav kebaca sebagai lapisan terpisah, bukan cuma blur tipis. */
-    --nav-bg: linear-gradient(180deg, rgba(15, 19, 36, 0.94), rgba(10, 13, 24, 0.94));
+    /* Gradien nav yang sudah ada dipertahankan dengan permukaan terang. */
+    --nav-bg: linear-gradient(180deg, color-mix(in srgb, var(--nx-neutral-0) 94%, transparent), color-mix(in srgb, var(--nx-neutral-50) 94%, transparent));
     --mkt-nav-h: 4.25rem;
     --line: var(--mkt-line);
     --text: var(--mkt-text);
@@ -86,34 +73,34 @@
 
 /* Tema terang mengikuti mode terang NexShop utama. */
 :root[data-theme="light"] {
-    --mkt-bg: #F8FAFC;
-    --mkt-bg-deep: #F1F5F9;
-    --mkt-surface: #FFFFFF;
-    --mkt-surface-2: #F1F5F9;
-    --mkt-surface-3: #E2E8F0;
-    --mkt-surface-4: #E2E8F0;
-    --mkt-primary: #0891B2;
-    --mkt-primary-soft: #22D3EE;
-    --mkt-primary-strong: #0891B2;
-    --mkt-secondary: #0E9BB5;
-    --mkt-text: #0F172A;
-    --mkt-text-dim: #475569;
-    --mkt-text-muted: #64748B;
-    --mkt-line: rgba(15, 23, 42, 0.1);
-    --mkt-line-strong: rgba(8, 145, 178, 0.28);
-    --mkt-glass: rgba(255, 255, 255, 0.75);
-    --mkt-glass-solid: rgba(255, 255, 255, 0.97);
-    --mkt-shadow: 0 8px 32px rgba(15, 23, 42, 0.1);
-    --nav-bg: rgba(255, 255, 255, 0.92);
+    --mkt-bg: var(--nx-neutral-50);
+    --mkt-bg-deep: var(--nx-neutral-100);
+    --mkt-surface: var(--nx-neutral-0);
+    --mkt-surface-2: var(--nx-neutral-50);
+    --mkt-surface-3: var(--nx-neutral-100);
+    --mkt-surface-4: var(--nx-neutral-200);
+    --mkt-primary: var(--nx-action);
+    --mkt-primary-soft: var(--nx-action-soft);
+    --mkt-primary-strong: var(--nx-action-hover);
+    --mkt-secondary: var(--nx-action);
+    --mkt-text: var(--nx-neutral-900);
+    --mkt-text-dim: var(--nx-neutral-600);
+    --mkt-text-muted: var(--nx-neutral-500);
+    --mkt-line: var(--nx-border);
+    --mkt-line-strong: color-mix(in srgb, var(--nx-action) 28%, transparent);
+    --mkt-glass: color-mix(in srgb, var(--nx-neutral-0) 75%, transparent);
+    --mkt-glass-solid: color-mix(in srgb, var(--nx-neutral-0) 97%, transparent);
+    --mkt-shadow: 0 8px 32px color-mix(in srgb, var(--nx-neutral-950) 10%, transparent);
+    --nav-bg: color-mix(in srgb, var(--nx-neutral-0) 92%, transparent);
 
-    --mkt-card: #FFFFFF;
-    --mkt-card-hover: #F8FAFC;
-    --mkt-stroke: rgba(15, 23, 42, 0.1);
-    --mkt-stroke-strong: rgba(15, 23, 42, 0.18);
-    --mkt-glow: rgba(8, 145, 178, 0.18);
-    --mkt-glow-soft: rgba(8, 145, 178, 0.08);
-    --mkt-primary-tint: rgba(8, 145, 178, 0.08);
-    --mkt-secondary-tint: rgba(14, 155, 181, 0.1);
+    --mkt-card: var(--nx-neutral-0);
+    --mkt-card-hover: var(--nx-neutral-50);
+    --mkt-stroke: color-mix(in srgb, var(--nx-neutral-900) 10%, transparent);
+    --mkt-stroke-strong: color-mix(in srgb, var(--nx-neutral-900) 18%, transparent);
+    --mkt-glow: color-mix(in srgb, var(--nx-action) 12%, transparent);
+    --mkt-glow-soft: color-mix(in srgb, var(--nx-action) 6%, transparent);
+    --mkt-primary-tint: color-mix(in srgb, var(--nx-action) 8%, transparent);
+    --mkt-secondary-tint: color-mix(in srgb, var(--nx-action) 8%, transparent);
 }
 
 * {

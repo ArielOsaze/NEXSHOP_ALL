@@ -61,7 +61,7 @@ const API_BASE = window.location.origin + "/api";
             for (const key in LOGO_PRESETS) {
                 if (lower.includes(key)) return LOGO_PRESETS[key];
             }
-            return "/images/nexshop-logo-transparent.webp";
+            return "/images/nexshop-route-mark.svg";
         }
 
         function getProductPhoto(prod) {
@@ -976,7 +976,7 @@ const API_BASE = window.location.origin + "/api";
 
             let html = `
                 <button type="button" class="tv-operator-pill ${activeOperator === 'all' ? 'active' : ''}" data-operator-index="0">
-                        <img src="/images/nexshop-logo-transparent.webp" class="tv-operator-thumb" alt="Semua">
+                        <img src="/images/nexshop-route-mark.svg" class="tv-operator-thumb" alt="Semua">
                     <span class="pr-lentur">Semua Operator</span>
                     <span class="pr-teks-kecil">(${filteredByCat.length})</span>
                 </button>
@@ -1001,7 +1001,7 @@ const API_BASE = window.location.origin + "/api";
             });
             gridBox.querySelectorAll("img[data-operator-image]").forEach((image) => {
                 image.addEventListener("error", () => {
-                    image.src = "/images/nexshop-logo-transparent.webp";
+                    image.src = "/images/nexshop-route-mark.svg";
                     image.removeAttribute("data-operator-image");
                 }, { once: true });
             });
@@ -1188,7 +1188,7 @@ const API_BASE = window.location.origin + "/api";
 
             if (thumbEl) {
                 const foto = getOperatorLogo(operatorAktif || kategori, sumber[0].operator_logo);
-                thumbEl.src = foto || "/images/nexshop-logo-transparent.webp";
+                thumbEl.src = foto || "/images/nexshop-route-mark.svg";
             }
         }
 
@@ -1286,7 +1286,7 @@ const API_BASE = window.location.origin + "/api";
             });
             gridView.querySelectorAll("img[data-product-image]").forEach((image) => {
                 image.addEventListener("error", () => {
-                    image.src = "/images/nexshop-logo-transparent.webp";
+                    image.src = "/images/nexshop-route-mark.svg";
                     image.removeAttribute("data-product-image");
                 }, { once: true });
             });
@@ -1334,7 +1334,7 @@ const API_BASE = window.location.origin + "/api";
             });
             tbody.querySelectorAll("img[data-table-product-image]").forEach((image) => {
                 image.addEventListener("error", () => {
-                    image.src = "/images/nexshop-logo-transparent.webp";
+                    image.src = "/images/nexshop-route-mark.svg";
                     image.removeAttribute("data-table-product-image");
                 }, { once: true });
             });

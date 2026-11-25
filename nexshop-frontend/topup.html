@@ -3,294 +3,202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/theme-init.js?v=20261125-r1"></script>
-<title>Top Up Game — NexShop</title>
 <link rel="icon" href="/images/nexshop-route-mark-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/nexshop-route-192.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#00529C">
+<script src="/theme-init.js?v=20261125-r1"></script>
+<title>Top Up Game — Diamond, Voucher &amp; Pass | NexShop</title>
+<meta name="description" content="Top up Mobile Legends, Free Fire, PUBG, Valorant, Genshin Impact dan 120+ game lain. Nominal lengkap, bayar QRIS, proses otomatis.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nexshop.cloud/topup">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NexShop">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="Top Up Game — Diamond, Voucher & Pass | NexShop">
+<meta property="og:title" content="Top Up Game — Diamond, Voucher &amp; Pass | NexShop">
 <meta property="og:description" content="Top up Mobile Legends, Free Fire, PUBG, Valorant, Genshin Impact dan 120+ game lain. Nominal lengkap, bayar QRIS, proses otomatis.">
 <meta property="og:url" content="https://nexshop.cloud/topup">
 <meta property="og:image" content="https://nexshop.cloud/images/nexshop-og-v3.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Top Up Game — Diamond, Voucher & Pass | NexShop">
+<meta name="twitter:title" content="Top Up Game — Diamond, Voucher &amp; Pass | NexShop">
 <meta name="twitter:description" content="Top up Mobile Legends, Free Fire, PUBG, Valorant, Genshin Impact dan 120+ game lain. Nominal lengkap, bayar QRIS, proses otomatis.">
+<meta name="twitter:image" content="https://nexshop.cloud/images/nexshop-og-v3.jpg">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://nexshop.cloud/"},{"@type":"ListItem","position":2,"name":"Top Up Game","item":"https://nexshop.cloud/topup"}]}]</script>
-
-<meta name="description" content="Top up Mobile Legends, Free Fire, PUBG, Valorant, Genshin Impact dan 120+ game lain. Nominal lengkap, bayar QRIS, proses otomatis.">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400-latin-sub.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-600-latin-sub.woff2" crossorigin>
-<link rel="stylesheet" href="/tokens.css?v=20261125-r1">
-<link rel="stylesheet" href="/fonts-local.css?v=20261124-f1">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
-<link rel="stylesheet" href="/nexshop-icons-2026.css?v=20261123-ik1">
-<style>
-:root{
-  --paper:var(--nx-canvas);--paper2:var(--nx-surface-muted);--ink:var(--nx-text);--ink2:var(--nx-text-secondary);--muted:var(--nx-text-secondary);
-  --line:var(--nx-border);--line2:var(--nx-border-strong);--cyan:var(--nx-action);--cyan2:var(--nx-action-hover);--soft:var(--nx-action-soft);
-  --r:var(--nx-radius-md);--r-sm:var(--nx-radius-sm);
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Space Grotesk","Sora",system-ui,sans-serif;letter-spacing:-.03em;margin:0;font-style:normal}
-a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-.top{border-bottom:1px solid var(--line);background:var(--nx-surface);position:sticky;top:0;z-index:50}
-.top-in{display:flex;align-items:center;gap:24px;height:64px}
-.brand{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk";font-weight:700;font-size:17px;letter-spacing:-.02em;text-decoration:none}
-.brand img{width:30px;height:30px;border-radius:8px;display:block}
-.nav{display:flex;gap:4px;margin-left:8px}
-.nav a{padding:8px 12px;border-radius:var(--r-sm);text-decoration:none;color:var(--ink2);font-size:16px;font-weight:500}
-.nav a:hover{background:var(--paper2);color:var(--ink)}
-.nav a[aria-current="page"]{background:var(--ink);color:var(--nx-surface)}
-.top-cta{margin-left:auto;display:flex;gap:8px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--nx-surface);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
-.btn:hover{border-color:var(--ink2)}
-.btn-primary{background:var(--ink);border-color:var(--ink);color:var(--nx-surface)}
-.btn-primary:hover{background:#12242c}
-.hero{padding:40px 0 8px}
-.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;max-width:16ch}
-.hero p{color:var(--muted);margin:16px 0 0;max-width:52ch}
-.searchbar{display:flex;gap:8px;margin-top:24px;max-width:640px}
-.searchbar{position:relative}
-.searchbar .cari-ikon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#4A5A63;font-size:16px;pointer-events:none}
-.searchbar input{flex:1;padding-left:44px;height:50px;padding:0 16px;border:1px solid var(--line2);border-radius:var(--r);background:var(--nx-surface);font:inherit;color:var(--ink)}
-.searchbar input:focus{outline:4px solid var(--cyan);outline-offset:4px}
-.searchbar .btn{height:50px;padding:0 24px}
-.facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px;color:#3F5163;font-size:13px;font-weight:500}
-.facts span{display:inline-flex;align-items:center;gap:8px}
-.facts i{color:var(--cyan);font-size:16px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}
-.chip{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--nx-surface);color:var(--ink2);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--nx-action-soft);border:1.5px solid var(--nx-action);color:var(--nx-text);font-weight:700}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:32px 0 16px}
-.section-head h2{font-size:20px}
-.section-head span{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
-.card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--nx-surface);text-align:left;cursor:pointer;transition:border-color .14s ease,transform .14s ease}
-.card:hover{border-color:var(--cyan);transform:translateY(-4px)}
-.card:focus-visible{outline:4px solid var(--cyan);outline-offset:4px}
-.card img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--paper2)}
-.card b{font-size:16px;line-height:1.3;font-weight:600}
-.card small{color:var(--muted);font-size:12px}
-.card .price{margin-top:auto;font-size:12.5px;color:var(--ink2)}
-.card .price strong{color:var(--ink);font-size:16px}
-.panel{display:none;margin-top:24px;border:1px solid var(--line);border-radius:16px;background:var(--nx-surface);overflow:hidden}
-.panel.on{display:block}
-.panel-head{display:flex;gap:16px;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
-.panel-head img{width:52px;height:52px;border-radius:8px;object-fit:cover}
-.panel-head h2{font-size:16px}
-.panel-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.panel-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0}
-@media(max-width:860px){.panel-body{grid-template-columns:1fr}}
-.panel-main{padding:16px}
-.panel-side{border-left:1px solid var(--line);padding:16px;background:var(--paper2)}
-@media(max-width:860px){.panel-side{border-left:0;border-top:1px solid var(--line)}}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:6px}
-.field input,.field select{width:100%;height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--nx-surface);font:inherit;color:var(--ink)}
-.field input:focus,.field select:focus{outline:4px solid var(--cyan);outline-offset:1px}
-.denoms{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:6px}
-.denom{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--nx-surface);text-align:left;cursor:pointer;font:inherit}
-.denom:hover{border-color:var(--cyan)}
-.denom[aria-pressed="true"]{border-color:var(--cyan);background:var(--soft);box-shadow:inset 0 0 0 1px var(--cyan)}
-.denom b{font-size:13.5px;font-weight:600}
-.denom span{font-size:12px;color:var(--muted)}
-.denom strong{font-size:16px;font-variant-numeric:tabular-nums}
-.side-title{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 12px}
-.side-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line2);font-size:13.5px}
-.side-row span{color:var(--muted)}
-.side-row b{font-weight:600;text-align:right}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 16px;font-size:16px}
-.total strong{font-size:24px;font-variant-numeric:tabular-nums}
-.cta{width:100%;height:48px;border:0;border-radius:var(--r-sm);background:var(--cyan);color:var(--nx-on-action);font:inherit;font-weight:700;cursor:pointer}
-.cta:hover{background:var(--cyan2)}
-.cta:disabled{background:#CBD5E1;color:#475569;cursor:not-allowed}
-.hint{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.5}
-.skeleton{height:150px;border-radius:var(--r);background:var(--nx-surface-muted);animation:nxSkeletonPulse 1.4s var(--nx-ease) infinite}
-@keyframes nxSkeletonPulse{50%{opacity:.48}}
-@media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
-footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--muted);font-size:13px}
-
-/* ── Ponsel: hilangkan luapan horizontal ──────────────────────────────── */
-html,body{overflow-x:clip}
-@media(max-width:820px){
-  .nav{display:none}
-  .top-in{gap:12px;height:60px;flex-wrap:nowrap}
-  .top-cta .btn:first-child{display:none}
-  .top-cta .btn{height:40px;padding:0 16px;font-size:13.5px}
-  .hero h1{font-size:clamp(24px,8vw,38px)}
-  .quick{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
-  .band{flex-direction:column;align-items:flex-start}
-}
-
-/* ── Anti-luapan: semua grid dan kartu dibatasi lebar induk ───────────── */
-.wrap,.grid,.card,.quick,.quick a,.band{max-width:100%}
-.grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))!important}
-.card{width:100%}
-img{max-width:100%}
-
-button,input,select{font:inherit;color:inherit}
-.pcard{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--nx-surface);cursor:pointer;text-align:left;font:inherit;color:inherit}
-.pcard:hover{border-color:var(--cyan)}
-.pcard img{width:36px;height:36px;border-radius:8px;object-fit:cover;background:var(--soft);flex:none}
-.pcard b{display:block;font-size:13.5px;line-height:1.25}
-.pcard small{color:var(--muted);font-size:12px}
-#sentinel{height:1px}
-.muat{display:flex;justify-content:center;margin:20px 0 8px}
-.foot{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;font-size:13px;color:var(--muted)}
-.foot-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
-.foot-brand img{width:18px;height:18px;object-fit:contain}
-.foot nav{display:flex;gap:16px;flex-wrap:wrap}
-.foot nav a{text-decoration:none;color:var(--muted)}
-.foot nav a:hover{color:var(--ink)}
-.foot-xinet{margin-left:auto}
-.foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
-@media(max-width:640px){.foot-xinet{margin-left:0;width:100%}}
-.foot{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 20px;font-size:13px;color:var(--muted)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
-.foot-col b{display:block;color:var(--ink);font-size:13px;margin-bottom:8px}
-.foot-col a{display:block;color:var(--muted);text-decoration:none;margin-bottom:6px}
-.foot-col a:hover{color:var(--ink)}
-.foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none}
-.foot-brand img{width:18px;height:18px;object-fit:contain}
-.foot-col p{margin:8px 0 0;font-size:12.5px;line-height:1.5}
-.foot-bawah{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:12.5px}
-.foot-xinet{margin-left:auto}
-.foot-xinet a{color:var(--cyan);text-decoration:none;font-weight:600}
-@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.foot-grid{grid-template-columns:1fr}.foot-xinet{margin-left:0}}
-</style>
-<link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
+<link rel="stylesheet" href="/fonts-local.css?v=20261125-r1">
+<link rel="stylesheet" href="/fonts/google-fonts.css?v=20261125-r1">
+<link rel="stylesheet" href="/nexshop-fintech-2026.css?v=20261126-r2">
 </head>
-<body>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="/"><img src="/images/nexshop-route-mark-small.svg" alt="" width="30" height="30">NexShop</a>
-    <nav class="nav" aria-label="Navigasi utama">
+<body class="nx26">
+<a class="nx26-skip" href="#konten">Lewati ke konten</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13.5 2-9 12h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 11 10.5Z"/></symbol>
+</svg>
+
+<header class="nx26-header">
+  <div class="nx26-wrap nx26-header-in header-inner">
+    <a class="nx26-brand" href="/" aria-label="NexShop, beranda">
+      <img src="/images/nexshop-route-lockup.png" alt="NexShop" width="168" height="48">
+    </a>
+    <nav class="nx26-nav" aria-label="Navigasi utama">
       <a href="/">Beranda</a>
-      <a href="/topup" aria-current="page">Top Up</a>
-      <a href="/marketplace">Marketplace</a>
-      <a href="/berita">Berita</a>
+      <a href="/topup" aria-current="page">Top Up Game</a>
+      <a href="/marketplace">PPOB &amp; Tagihan</a>
+      <a href="/portal-reseller">Mitra Reseller</a>
+      <a href="/berita">Berita &amp; Artikel</a>
     </nav>
-    <div class="top-cta">
-      <a class="btn" href="/login">Masuk</a>
-      <a class="btn btn-ink" href="/topup">Top up sekarang</a>
+    <div class="nx26-header-actions header-actions">
+      <a class="nx26-btn nx26-btn--ghost nx26-btn--sm" href="/riwayat">Cek Transaksi</a>
+      <a class="nx26-btn nx26-btn--primary nx26-btn--sm" href="/login">Masuk / Daftar</a>
+      <button class="nx26-burger" type="button" aria-label="Buka menu" aria-expanded="false">
+        <svg class="nx26-ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <h1>Top up game, diamond dan voucher langsung masuk.</h1>
-    <p>Pilih game, masukkan ID, bayar dengan QRIS. Diamond dan voucher dikirim otomatis.</p>
-    <div class="searchbar">
-      <i class="ph-duotone ph-magnifying-glass cari-ikon" aria-hidden="true"></i>
-      <input id="q" type="search" placeholder="Cari game…" autocomplete="off" aria-label="Cari layanan">
-      <button class="btn btn-primary" id="btnCari" type="button">Cari</button>
+<main id="konten">
+  <section class="nx26-hero nx26-hero--compact">
+    <div class="nx26-wrap">
+      <p class="nx26-eyebrow">Katalog resmi · 129 game</p>
+      <h1 class="nx26-h1">Top up game, diamond dan voucher langsung masuk.</h1>
+      <p class="nx26-lead" style="margin-top:12px;max-width:60ch">Pilih game, masukkan ID, bayar dengan QRIS. Diamond dan voucher dikirim otomatis.</p>
+
+      <div class="nx26-searchbar">
+        <label class="nx26-sr-only" for="q">Cari game</label>
+        <input class="nx26-input" id="q" type="search" placeholder="Cari game…" autocomplete="off">
+        <button class="nx26-btn nx26-btn--primary" id="btnCari" type="button">Cari</button>
+      </div>
+
+      <div class="nx26-trust" style="margin-top:18px">
+        <span><svg class="nx26-ico nx26-ico--sm" aria-hidden="true"><use href="#i-bolt"/></svg>Proses otomatis</span>
+        <span><svg class="nx26-ico nx26-ico--sm" aria-hidden="true"><use href="#i-check"/></svg>Bayar via QRIS</span>
+        <span><svg class="nx26-ico nx26-ico--sm" aria-hidden="true"><use href="#i-check"/></svg>Katalog resmi</span>
+      </div>
     </div>
-    <div class="facts">
-      <span><i class="ph-duotone ph-lightning" aria-hidden="true"></i>Proses otomatis</span>
-      <span><i class="ph-duotone ph-qr-code" aria-hidden="true"></i>Bayar via QRIS</span>
-      <span><i class="ph-duotone ph-seal-check" aria-hidden="true"></i>Katalog resmi</span>
-    </div>
-    
   </section>
 
-  <div class="section-head" id="kepalaPopuler" hidden>
-    <h2>Top up populer</h2>
-    <span>Paling sering dicari</span>
-  </div>
-  <div class="grid" id="populer" hidden></div>
-
-  <div class="section-head">
-    <h2 id="judulGrid">Semua game</h2>
-    <span id="jumlahGrid">memuat…</span>
-  </div>
-  <div class="grid" id="grid" aria-busy="true">
-    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
-    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
-  </div>
-  <div class="muat" id="muat" hidden><button class="btn ghost" id="btnMuat" type="button" style="width:auto">Muat lebih banyak</button></div>
-  <div id="sentinel" aria-hidden="true"></div>
-
-  <section class="panel" id="panel" aria-live="polite">
-    <div class="panel-head">
-      <img id="pIkon" alt="" width="52" height="52">
+  <div class="nx26-wrap">
+    <div class="nx26-head" id="kepalaPopuler" hidden>
       <div>
-        <h2 id="pNama">—</h2>
-        <p id="pKet">—</p>
+        <p class="nx26-eyebrow">Paling sering dicari</p>
+        <h2 class="nx26-h2">Top up populer</h2>
       </div>
-      <button class="btn" id="pTutup" type="button" style="margin-left:auto">Tutup</button>
     </div>
-    <div class="panel-body">
-      <div class="panel-main">
-        <div class="field">
-          <label for="tujuan" id="labelTujuan">ID / nomor tujuan</label>
-          <input id="tujuan" type="text" inputmode="numeric" placeholder="Masukkan ID" autocomplete="off">
+    <div class="nx26-games" id="populer" hidden></div>
+  </div>
+
+  <section class="nx26-section" aria-labelledby="judulGrid">
+    <div class="nx26-wrap">
+      <div class="nx26-head">
+        <div>
+          <p class="nx26-eyebrow">Katalog lengkap</p>
+          <h2 class="nx26-h2" id="judulGrid">Semua game</h2>
         </div>
-        <div class="field" id="fieldServer" hidden>
-          <label for="server">Server ID</label>
-          <input id="server" type="text" inputmode="numeric" placeholder="Contoh: 1234" autocomplete="off">
-        </div>
-        <p class="side-title" style="margin-top:18px">Pilih nominal</p>
-        <div class="denoms" id="denoms"></div>
+        <span id="jumlahGrid" class="nx26-lead">memuat…</span>
       </div>
-      <aside class="panel-side">
-        <p class="side-title">Ringkasan</p>
-        <div class="side-row"><span>Layanan</span><b id="rLayanan">—</b></div>
-        <div class="side-row"><span>Produk</span><b id="rProduk">—</b></div>
-        <div class="side-row"><span>Tujuan</span><b id="rTujuan">—</b></div>
-        <div class="total"><span>Total</span><strong id="rTotal">Rp 0</strong></div>
-        <button class="cta" id="btnLanjut" type="button" disabled>Lanjut ke pembayaran</button>
-        <p class="hint">Pembayaran memakai QRIS. Scan sekali, pesanan langsung diproses.</p>
-      </aside>
+
+      <div class="nx26-games" id="grid" aria-busy="true">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+
+      <div id="muat" hidden style="text-align:center;margin-top:26px">
+        <button class="nx26-btn nx26-btn--secondary" id="btnMuat" type="button">Muat lebih banyak</button>
+      </div>
+      <div id="sentinel" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="nx26-section nx26-section--tight">
+    <div class="nx26-wrap">
+      <div class="nx26-panel" id="panel" aria-live="polite">
+        <div class="panel-head">
+          <img id="pIkon" alt="" width="52" height="52">
+          <div>
+            <h2 id="pNama">—</h2>
+            <p id="pKet">—</p>
+          </div>
+          <button class="nx26-btn nx26-btn--secondary nx26-btn--sm" id="pTutup" type="button" style="margin-left:auto">Tutup</button>
+        </div>
+        <div class="panel-body">
+          <div class="panel-main">
+            <div class="nx26-field">
+              <label class="nx26-label" for="tujuan" id="labelTujuan">ID / nomor tujuan</label>
+              <input class="nx26-input" id="tujuan" type="text" inputmode="numeric" placeholder="Masukkan ID" autocomplete="off">
+            </div>
+            <div class="nx26-field" id="fieldServer" hidden>
+              <label class="nx26-label" for="server">Server ID</label>
+              <input class="nx26-input" id="server" type="text" inputmode="numeric" placeholder="Contoh: 1234" autocomplete="off">
+            </div>
+            <p class="side-title" style="margin-top:18px">Pilih nominal</p>
+            <div class="denoms" id="denoms"></div>
+          </div>
+          <aside class="panel-side">
+            <p class="side-title">Ringkasan</p>
+            <div class="side-row"><span>Layanan</span><b id="rLayanan">—</b></div>
+            <div class="side-row"><span>Produk</span><b id="rProduk">—</b></div>
+            <div class="side-row"><span>Tujuan</span><b id="rTujuan">—</b></div>
+            <div class="total"><span>Total</span><strong id="rTotal">Rp 0</strong></div>
+            <button class="cta" id="btnLanjut" type="button" disabled>Lanjut ke pembayaran</button>
+            <p class="hint">Pembayaran memakai QRIS. Scan sekali, pesanan langsung diproses.</p>
+          </aside>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div class="foot-col">
-      <a class="foot-brand" href="/"><img src="/images/nexshop-route-mark-small.svg" alt="">NexShop</a>
-      <p>Top up game, pulsa, dan token dengan QRIS. Diproses otomatis 24 jam.</p>
+<footer class="nx26-footer">
+  <div class="nx26-wrap">
+    <div class="nx26-footer-grid">
+      <div class="nx26-footer-brand">
+        <a class="nx26-brand" href="/" aria-label="NexShop, beranda">
+          <img src="/images/nexshop-route-lockup.png" alt="NexShop" width="154" height="44">
+        </a>
+        <p>Platform transaksi digital terpercaya untuk top up game, pembayaran tagihan PPOB, serta ekosistem mitra reseller di Indonesia.</p>
+      </div>
+      <div>
+        <h4>Produk &amp; Layanan</h4>
+        <div class="nx26-footer-links">
+          <a href="/topup">Top Up Game</a>
+          <a href="/marketplace">PPOB &amp; Tagihan</a>
+          <a href="/riwayat">Cek Transaksi</a>
+        </div>
+      </div>
+      <div>
+        <h4>Reseller &amp; Bisnis</h4>
+        <div class="nx26-footer-links">
+          <a href="/portal-reseller">Mitra Reseller</a>
+          <a href="/berita">Berita &amp; Artikel</a>
+        </div>
+      </div>
+      <div>
+        <h4>Bantuan &amp; Legal</h4>
+        <div class="nx26-footer-links">
+          <a href="/syarat">Syarat &amp; Ketentuan</a>
+          <a href="/syarat#refund">Kebijakan Refund</a>
+          <a href="/syarat#kontak">Hubungi Kami</a>
+        </div>
+      </div>
     </div>
-    <div class="foot-col">
-      <b>Navigasi</b>
-      <a href="/">Beranda</a>
-      <a href="/topup">Top Up</a>
-      <a href="/marketplace">Marketplace</a>
-      <a href="/berita">Berita</a>
+    <div class="nx26-footer-bottom">
+      <span>© <span id="currentYear">2026</span> NexShop. Seluruh hak cipta dilindungi.</span>
+      <span>Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a> · QRIS Resmi</span>
     </div>
-    <div class="foot-col">
-      <b>Bantuan</b>
-      <a href="/syarat">Syarat &amp; Ketentuan</a>
-      <a href="/syarat#refund">Kebijakan Refund</a>
-      <a href="/syarat#kontak">Hubungi Kami</a>
-    </div>
-    <div class="foot-col">
-      <b>Pembayaran</b>
-      <a href="/syarat#pembayaran">QRIS</a>
-      <span style="display:block;color:var(--muted);font-size:12.5px">Merchant Xinet Group</span>
-    </div>
-  </div>
-  <div class="wrap foot-bawah">
-    <span>© 2026 NexShop</span>
-    <span class="foot-xinet">Powered by <a href="https://xinet.id" target="_blank" rel="noopener">Xinet Group</a></span>
   </div>
 </footer>
 
-<script src="/topup-app.js?v=20261124-2" defer></script>
-<!-- Vercel Web Analytics + Speed Insights -->
+<script src="/topup-app.js?v=20261126-r1" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
-<script src="/shell.js?v=20261124-s1" defer></script>
+<script src="/shell.js?v=20261126-r1" defer></script>
+<script src="/nav-mobile.js?v=20261127-r1" defer></script>
 </body>
 </html>

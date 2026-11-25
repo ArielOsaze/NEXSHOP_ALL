@@ -44,6 +44,37 @@ const TIPE = {
 
 process.env.VERCEL = "1";
 
+/**
+ * Muat kredensial backend dari `nexshop-backend/.env`.
+ *
+ * `server.js` memanggil dotenv tanpa path, sehingga yang dibaca adalah `.env` di direktori kerja
+ * (akar repo). Di mesin ini berkas itu tidak berisi kredensial, jadi setiap endpoint katalog
+ * menjawab "Gagal memuat daftar game" walaupun kode dan datanya benar. Memuat berkas backend
+ * secara eksplisit membuat preview lokal memakai kredensial yang sama dengan VPS.
+ *
+ * Nilai yang sudah ada di environment tidak ditimpa, supaya override dari shell tetap menang.
+ */
+function muatEnvBackend() {
+    const berkas = path.join(AKAR, "nexshop-backend", ".env");
+    if (!fs.existsSync(berkas)) return 0;
+
+    let jumlah = 0;
+    for (const baris of fs.readFileSync(berkas, "utf8").split(/\r?\n/)) {
+        const cocok = baris.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+        if (!cocok || process.env[cocok[1]] !== undefined) continue;
+
+        let nilai = cocok[2].trim();
+        if (nilai.length >= 2 && ((nilai[0] === '"' && nilai.endsWith('"')) || (nilai[0] === "'" && nilai.endsWith("'")))) {
+            nilai = nilai.slice(1, -1);
+        }
+        process.env[cocok[1]] = nilai;
+        jumlah++;
+    }
+    return jumlah;
+}
+
+muatEnvBackend();
+
 const app = require("../api/index.js");
 
 function berkasUntuk(urlPath) {

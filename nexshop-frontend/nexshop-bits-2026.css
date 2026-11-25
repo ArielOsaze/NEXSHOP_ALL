@@ -1,23 +1,23 @@
 /* Hallmark · genre: modern-minimal · tema: NexShop Ink/Cyan (turunan Cobalt)
- * Palet diambil dari logo: cyan #00C2E8, cyan dalam #0891B2, tinta #08131F.
+ * Warna mengikuti token semantik Route; nama alias lama dipertahankan.
  * Aturan: satu aksen, garis rambut, radius kecil, tanpa gradien teks,
  * tanpa glow, tanpa emoji. Efek gerak mengikuti pola React Bits.
  */
 
 html body {
-    --nx-accent: #0891B2;
-    --nx-accent-kuat: #00C2E8;
-    --nx-accent-lembut: #E6F9FD;
-    --nx-ink: #08131F;
-    --nx-ink-2: #33475B;
-    --nx-muted: #64748B;
-    --nx-line: #E4E9EF;
-    --nx-line-2: #D3DBE4;
-    --nx-paper: #FCFDFE;
-    --nx-paper-2: #F5F8FB;
+    --nx-accent: var(--nx-action);
+    --nx-accent-kuat: var(--nx-action-hover);
+    --nx-accent-lembut: var(--nx-action-soft);
+    --nx-ink: var(--nx-text);
+    --nx-ink-2: var(--nx-text-secondary);
+    --nx-muted: var(--nx-text-secondary);
+    --nx-line: var(--nx-border);
+    --nx-line-2: var(--nx-border-strong);
+    --nx-paper: var(--nx-surface);
+    --nx-paper-2: var(--nx-surface-subtle);
     --nx-radius: 8px;
     --nx-radius-sm: 6px;
-    --nx-shadow: 0 1px 2px rgba(8, 19, 31, .05);
+    --nx-shadow: 0 1px 2px color-mix(in srgb, var(--nx-neutral-950) 5%, transparent);
     --nx-font-display: "Space Grotesk", "Sora", system-ui, sans-serif;
     --nx-font-body: "Inter", system-ui, -apple-system, sans-serif;
     --nx-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -272,18 +272,18 @@ button[type="submit"]:hover {
     color: var(--nx-ink) !important;
 }
 
-/* ── Palet segar: kertas hangat, tinta dalam, cyan logo ─────────────────── */
+/* ── Palet Route: kertas netral, tinta dalam, satu aksi biru ─────────────── */
 html body {
-    --nx-paper: #FBFAF7 !important;
-    --nx-paper-2: #F4F1EA !important;
-    --nx-ink: #0A1418 !important;
-    --nx-ink-2: #2E4045 !important;
-    --nx-line: #E6E1D8 !important;
-    --nx-line-2: #D6CFC2 !important;
-    --nx-accent: #0891B2 !important;
-    --nx-accent-kuat: #00C2E8 !important;
-    --nx-accent-lembut: #E4F7FB !important;
-    background-color: #FBFAF7 !important;
+    --nx-paper: var(--nx-surface) !important;
+    --nx-paper-2: var(--nx-surface-subtle) !important;
+    --nx-ink: var(--nx-text) !important;
+    --nx-ink-2: var(--nx-text-secondary) !important;
+    --nx-line: var(--nx-border) !important;
+    --nx-line-2: var(--nx-border-strong) !important;
+    --nx-accent: var(--nx-action) !important;
+    --nx-accent-kuat: var(--nx-action-hover) !important;
+    --nx-accent-lembut: var(--nx-action-soft) !important;
+    background-color: var(--nx-surface-subtle) !important;
 }
 
 /* ── BlurText ───────────────────────────────────────────────────────────── */

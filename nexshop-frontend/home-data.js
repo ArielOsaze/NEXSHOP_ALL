@@ -124,13 +124,20 @@
     if (logoUrl) {
       const image = document.createElement("img");
       image.className = "nx-product-logo";
-      image.src = nxImg(logoUrl, 96);
+      /**
+       * Pasang handler SEBELUM `src`.
+       *
+       * Bila gambar gagal dari cache, event `error` bisa terjadi sebelum baris berikutnya sempat
+       * menempelkan listener — akibatnya fallback tidak pernah muncul dan yang terlihat hanya
+       * ikon gambar rusak.
+       */
+      image.addEventListener("error", () => image.replaceWith(productFallback(item)), { once: true });
+      image.src = nxImg(logoUrl, 640);
       image.alt = "";
       image.width = 48;
       image.height = 48;
       image.loading = "lazy";
       image.decoding = "async";
-      image.addEventListener("error", () => image.replaceWith(productFallback(item)), { once: true });
       link.appendChild(image);
     } else {
       link.appendChild(productFallback(item));
@@ -297,9 +304,29 @@
 
   async function loadStats() {
     try {
-      const payload = await fetchJson("/stats/public");
+      /**
+       * `total_game` di /stats/public hanya menghitung game yang punya transaksi (15), bukan game
+       * yang bisa dipesan. Label di halaman ini "game tersedia", jadi angkanya harus datang dari
+       * total katalog — kalau tidak, pengunjung melihat 15 padahal katalog berisi 129.
+       */
+      const [payload, katalog, operator] = await Promise.all([
+        fetchJson("/stats/public"),
+        fetchJson("/topup/catalog/games?limit=1").catch(() => null),
+        fetchJson("/topup/catalog/operators?limit=1").catch(() => null),
+      ]);
+
       byId("proofTransactions").textContent = Number(payload.total_transaksi_sukses || 0).toLocaleString("id-ID");
-      byId("proofGames").textContent = Number(payload.total_game || 0).toLocaleString("id-ID");
+
+      const totalKatalog = Number(katalog && katalog.total);
+      byId("proofGames").textContent = Number.isFinite(totalKatalog) && totalKatalog > 0
+        ? totalKatalog.toLocaleString("id-ID")
+        : Number(payload.total_game || 0).toLocaleString("id-ID");
+
+      const totalOperator = Number(operator && operator.total);
+      const proofServices = byId("proofServices");
+      if (proofServices && Number.isFinite(totalOperator) && totalOperator > 0) {
+        proofServices.textContent = totalOperator.toLocaleString("id-ID");
+      }
     } catch (_) {
       byId("proofTransactions").textContent = "—";
       byId("proofGames").textContent = "—";
@@ -333,17 +360,24 @@
     link.href = `/berita/${encodeURIComponent(slug)}`;
 
     let visual = storyPlaceholder();
-    if (featured && article.image_url) {
+    /**
+     * Semua kartu memakai gambar artikel bila tersedia, bukan hanya kartu unggulan.
+     *
+     * Sebelumnya hanya `featured` yang memuat gambar; dua kartu lain selalu menampilkan
+     * placeholder logo, sehingga baris berita terlihat setengah jadi.
+     */
+    if (article.image_url) {
       const imageVisual = document.createElement("span");
       imageVisual.className = "nx-story-visual";
       const image = document.createElement("img");
+      // Sama seperti kartu produk: handler dipasang sebelum `src` agar kegagalan dari cache tertangkap.
+      image.addEventListener("error", () => imageVisual.replaceWith(storyPlaceholder()), { once: true });
       image.src = nxImg(article.image_url, 720);
       image.alt = article.image_alt || "";
       image.width = 640;
       image.height = 400;
-      image.loading = "eager";
+      image.loading = featured ? "eager" : "lazy";
       image.decoding = "async";
-      image.addEventListener("error", () => imageVisual.replaceWith(storyPlaceholder()), { once: true });
       imageVisual.appendChild(image);
       visual = imageVisual;
     }

@@ -59,37 +59,37 @@
    dan pernah merusak landing /reseller. */
 
 .rs-portal-page:has(#sectionDashboard:not([hidden])) {
-    /* Kanvas & permukaan */
-    --dk-void:       #0A0A0B;   /* latar paling belakang */
-    --dk-canvas:     #0E0E10;   /* latar utama konten */
-    --dk-surface:    #151517;   /* kartu */
-    --dk-surface-2:  #1B1B1F;   /* kartu di atas kartu / hover */
-    --dk-surface-3:  #232328;   /* tertekan / aktif */
+    /* Kanvas & permukaan gelap netral */
+    --dk-void:       var(--nx-neutral-950);
+    --dk-canvas:     var(--nx-neutral-950);
+    --dk-surface:    var(--nx-neutral-900);
+    --dk-surface-2:  var(--nx-neutral-800);
+    --dk-surface-3:  var(--nx-neutral-700);
 
     /* Garis */
-    --dk-line:       #26262B;   /* garis pemisah halus */
-    --dk-line-2:     #33333A;   /* garis kontrol (input, tombol) */
+    --dk-line:       var(--nx-neutral-800);
+    --dk-line-2:     var(--nx-neutral-700);
 
     /* Teks */
-    --dk-ink:        #F4F4F5;   /* 17.6:1 di kanvas */
-    --dk-ink-2:      #B9B9C0;   /* 9.1:1 */
-    --dk-ink-3:      #8B8B93;   /* 5.4:1 -- batas bawah yang masih lolos */
+    --dk-ink:        var(--nx-neutral-0);
+    --dk-ink-2:      var(--nx-neutral-300);
+    --dk-ink-3:      var(--nx-neutral-400);
 
-    /* Aksen (cyan NexShop) */
-    --dk-accent:     var(--nx-accent);
-    --dk-accent-ink: var(--nx-accent-ink);   /* 5.36:1 dengan teks putih */
-    --dk-accent-hi:  var(--nx-accent-lo);
-    --dk-accent-lo:  var(--nx-accent-lo);
-    --dk-accent-dim: var(--nx-accent-dim);
-    --dk-accent-line:var(--nx-accent-line);
+    /* Aksi Route */
+    --dk-accent:     var(--nx-action);
+    --dk-accent-ink: var(--nx-on-action);
+    --dk-accent-hi:  var(--nx-action-hover);
+    --dk-accent-lo:  var(--nx-action-hover);
+    --dk-accent-dim: color-mix(in srgb, var(--nx-action) 14%, transparent);
+    --dk-accent-line:color-mix(in srgb, var(--nx-action) 32%, transparent);
 
     /* Semantik */
-    --dk-ok:         rgb(248, 184, 96);
-    --dk-ok-dim:     rgba(248, 184, 96, 0.14);
-    --dk-warn:       #FBBF24;
-    --dk-warn-dim:   rgba(251, 191, 36, 0.14);
-    --dk-danger:     #F87171;
-    --dk-danger-dim: rgba(248, 113, 113, 0.14);
+    --dk-ok:         var(--nx-success);
+    --dk-ok-dim:     color-mix(in srgb, var(--nx-success) 14%, transparent);
+    --dk-warn:       var(--nx-warning);
+    --dk-warn-dim:   color-mix(in srgb, var(--nx-warning) 14%, transparent);
+    --dk-danger:     var(--nx-danger);
+    --dk-danger-dim: color-mix(in srgb, var(--nx-danger) 14%, transparent);
 
     /* Radius -- HANYA 4 nilai, tanpa pil */
     --dk-r-xs:       6px;
@@ -1308,9 +1308,9 @@
 
 @media (prefers-contrast: more) {
     .rs-portal-page:has(#sectionDashboard:not([hidden])) {
-        --dk-ink-3: #A9A9B0;
-        --dk-line: #3A3A42;
-        --dk-line-2: #4A4A54;
+        --dk-ink-3: var(--nx-neutral-300);
+        --dk-line: var(--nx-neutral-800);
+        --dk-line-2: var(--nx-neutral-700);
     }
 }
 
@@ -1663,41 +1663,41 @@
 
 .rs-portal-page:has(#sectionDashboard:not([hidden])) {
     /* ── Latar ── */
-    --pr-bg:             #0A0A0B;
-    --pr-surface:        #151517;
-    --pr-surface-2:      #1B1B1F;
-    --pr-surface-3:      #232328;
+    --pr-bg:             var(--nx-neutral-950);
+    --pr-surface:        var(--nx-neutral-900);
+    --pr-surface-2:      var(--nx-neutral-800);
+    --pr-surface-3:      var(--nx-neutral-700);
     --pr-surface-accent: var(--nx-accent-soft);
 
     /* ── Teks ── */
-    --pr-ink:            #F4F4F5;
-    --pr-ink-2:          #D4D4D8;
-    --pr-muted:          #B4B4BC;
-    --pr-faint:          #8B8B93;
+    --pr-ink:            var(--nx-neutral-0);
+    --pr-ink-2:          var(--nx-neutral-300);
+    --pr-muted:          var(--nx-neutral-300);
+    --pr-faint:          var(--nx-neutral-400);
 
     /* ── Garis ── */
-    --pr-line:           #26262B;
-    --pr-line-2:         #33333A;
-    --pr-line-strong:    #43434C;
+    --pr-line:           var(--nx-neutral-800);
+    --pr-line-2:         var(--nx-neutral-700);
+    --pr-line-strong:    var(--nx-neutral-600);
 
-    /* ── Merek (cyan tetap dipertahankan) ── */
-    --pr-accent:         var(--nx-accent);
-    --pr-accent-strong:  var(--nx-accent-ink);
-    --pr-accent-bright:  var(--nx-accent-hi);
-    --pr-accent-soft:    var(--nx-accent-dim);
-    --pr-accent-line:    var(--nx-accent-line);
-    --pr-accent-ink:     #FFFFFF;
+    /* ── Merek Route ── */
+    --pr-accent:         var(--nx-action);
+    --pr-accent-strong:  var(--nx-action-hover);
+    --pr-accent-bright:  var(--nx-action-hover);
+    --pr-accent-soft:    var(--nx-action-soft);
+    --pr-accent-line:    color-mix(in srgb, var(--nx-action) 32%, transparent);
+    --pr-accent-ink:     var(--nx-on-action);
 
     /* ── Keadaan ── */
-    --pr-ok:             rgb(248, 184, 96);
-    --pr-ok-soft:        rgba(248, 184, 96, 0.14);
-    --pr-warn:           #FBBF24;
-    --pr-warn-line:      rgba(251, 191, 36, 0.34);
-    --pr-warn-soft:      rgba(251, 191, 36, 0.14);
-    --pr-danger:         #F87171;
-    --pr-danger-soft:    rgba(248, 113, 113, 0.14);
-    --pr-info:           var(--nx-accent-hi);
-    --pr-info-soft:      rgba(232, 163, 61, 0.14);
+    --pr-ok:             var(--nx-success);
+    --pr-ok-soft:        var(--nx-success-soft);
+    --pr-warn:           var(--nx-warning);
+    --pr-warn-line:      color-mix(in srgb, var(--nx-warning) 34%, transparent);
+    --pr-warn-soft:      var(--nx-warning-soft);
+    --pr-danger:         var(--nx-danger);
+    --pr-danger-soft:    var(--nx-danger-soft);
+    --pr-info:           var(--nx-info);
+    --pr-info-soft:      var(--nx-info-soft);
 
     /* ── Bentuk: TANPA PIL ── */
     --pr-r-sm:           8px;
@@ -1710,27 +1710,27 @@
     --pr-shadow-1:       none;
     --pr-shadow-2:       none;
     --pr-shadow-3:       none;
-    --pr-shadow-4:       0 20px 50px rgba(0, 0, 0, 0.55);   /* hanya dialog */
+    --pr-shadow-4:       0 20px 50px color-mix(in srgb, var(--nx-neutral-950) 55%, transparent);   /* hanya dialog */
 
     /* ── Token tema portal lain (portal-reseller-light.css & desain.css) ── */
-    --portal-bg:               #0A0A0B;
-    --portal-surface:          #151517;
-    --portal-surface-soft:     #232328;
-    --portal-surface-2:        #1B1B1F;
-    --portal-ink:              #F4F4F5;
-    --portal-ink-soft:         #D4D4D8;
-    --portal-muted:            #A1A1AA;
-    --portal-line:             #26262B;
-    --portal-line-2:           #33333A;
-    --portal-accent:           var(--nx-accent);
-    --portal-accent-soft:      var(--nx-accent-dim);
-    --portal-nav-hover-bg:     #1B1B1F;
-    --portal-nav-active-bg:    var(--nx-accent-dim);
+    --portal-bg:               var(--nx-neutral-950);
+    --portal-surface:          var(--nx-neutral-900);
+    --portal-surface-soft:     var(--nx-neutral-700);
+    --portal-surface-2:        var(--nx-neutral-800);
+    --portal-ink:              var(--nx-neutral-0);
+    --portal-ink-soft:         var(--nx-neutral-300);
+    --portal-muted:            var(--nx-neutral-400);
+    --portal-line:             var(--nx-neutral-800);
+    --portal-line-2:           var(--nx-neutral-700);
+    --portal-accent:           var(--nx-action);
+    --portal-accent-soft:      var(--nx-action-soft);
+    --portal-nav-hover-bg:     var(--nx-neutral-800);
+    --portal-nav-active-bg:    var(--nx-action-soft);
     --portal-shadow:           none;
 
     /* ── Token admin (selaras-admin.css memakai --pr-* juga) ── */
-    --pr-table-head-bg:        #1B1B1F;
-    --pr-table-row-hover:      #1B1B1F;
+    --pr-table-head-bg:        var(--nx-neutral-800);
+    --pr-table-row-hover:      var(--nx-neutral-800);
 }
 
 /* Penjaga: kalau ada aturan yang memaksa `background` putih pada THEAD

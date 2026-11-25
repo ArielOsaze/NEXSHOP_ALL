@@ -5,33 +5,15 @@
    Permintaan pemilik toko: "disamain ui nya kya admin dashboard nexshop
    tp disesuain bagusin".
 
-   Yang diadopsi dari admin (admin-cockpit.css), setelah membandingkan token:
-
-     ASPEK           ADMIN                        PORTAL (sebelum)
-     ─────────────   ──────────────────────────   ────────────────────────
-     garis           #C3CFD3  (1.52:1, TERLIHAT)  #e2e8f0 (nyaris tak ada)
-     bayangan kartu  box-shadow: none             glow cyan berlapis
-     radius kartu    10px                         12/16px
-     thead tabel     abu + KAPITAL 11px + spasi    biasa
-     badge           radius 5px, 11px bold        radius 999px
-
-   Yang DIPERTAHANKAN (identitas NexShop, bukan admin):
-     - aksen cyan var(--nx-accent-lo) (admin memakai teal rgb(140, 95, 35) untuk panel admin;
-       portal mitra tetap cyan supaya konsisten dengan situs publik)
-     - semua struktur & nama kelas (JS portal bergantung padanya)
-
-   PRINSIP dari admin yang paling berpengaruh: kartu TIDAK memakai bayangan,
-   tapi GARIS yang jelas. Di layar non-retina, ring 1px lebih tajam daripada
-   shadow — dan itulah yang membuat dashboard admin terasa rapi, bukan
-   "mengambang".
+   Portal dan admin memakai token Route yang sama untuk garis, aksi, status,
+   teks, dan permukaan. Struktur serta nama kelas tetap dipertahankan.
+   Kartu mengandalkan garis yang jelas, bukan glow atau bayangan berwarna.
    ══════════════════════════════════════════════════════════════════════════ */
 
 .rs-portal-page {
-    /* Garis: naikkan dari #e2e8f0 (tak terlihat) ke setara admin.
-       Dipakai lebih terang sedikit dari admin (rgb(218, 210, 196) vs #c3cfd3) supaya
-       tetap selaras dengan palet slate portal. */
-    --pr-line: rgb(218, 210, 196);
-    --pr-line-2: rgb(168, 157, 139);
+    /* Garis netral Route. */
+    --pr-line: var(--nx-border);
+    --pr-line-2: var(--nx-border-strong);
 
     /* Radius: ikuti skala admin (5/7/10/14) yang lebih rapat.
        Kartu 12px -> 10px, kecil 8px -> 7px, besar 16px -> 14px. */
@@ -40,12 +22,11 @@
     --pr-r-lg: 14px;
     --pr-r-xl: 18px;
 
-    /* Bayangan: admin memakai SATU bahasa tipis. Glow cyan dihapus karena
-       menambah noise tanpa menambah informasi. */
-    --pr-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --pr-shadow-2: 0 1px 3px rgba(15, 23, 42, 0.07), 0 8px 20px -12px rgba(26, 23, 20, 0.12);
-    --pr-shadow-3: 0 1px 3px rgba(26, 23, 20, 0.08), 0 12px 28px -14px rgba(26, 23, 20, 0.16);
-    --pr-shadow-4: 0 2px 6px rgba(26, 23, 20, 0.1), 0 24px 48px -20px rgba(26, 23, 20, 0.2);
+    /* Bayangan tipis dengan warna netral Route. */
+    --pr-shadow-1: 0 1px 2px color-mix(in srgb, var(--nx-neutral-950) 5%, transparent);
+    --pr-shadow-2: 0 1px 3px color-mix(in srgb, var(--nx-neutral-950) 7%, transparent), 0 8px 20px -12px color-mix(in srgb, var(--nx-neutral-950) 12%, transparent);
+    --pr-shadow-3: 0 1px 3px color-mix(in srgb, var(--nx-neutral-950) 8%, transparent), 0 12px 28px -14px color-mix(in srgb, var(--nx-neutral-950) 16%, transparent);
+    --pr-shadow-4: 0 2px 6px color-mix(in srgb, var(--nx-neutral-950) 10%, transparent), 0 24px 48px -20px color-mix(in srgb, var(--nx-neutral-950) 20%, transparent);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════

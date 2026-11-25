@@ -57,7 +57,7 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
 .pesan{border-radius:8px;padding:12px 14px;font-size:13.5px;margin-top:14px;display:none}
 .pesan.on{display:block}
-.pesan.err{background:#FEF3F2;color:var(--bad);border:1px solid #FDA29B}
+.pesan.err{background:var(--nx-danger-soft);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
 .foot{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 20px;font-size:13px;color:var(--muted)}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
 .foot-col b{display:block;color:var(--ink);font-size:13px;margin-bottom:8px}
@@ -72,6 +72,7 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr}.foot-xinet{margin-left:0}.wrap{padding:20px 16px 40px}}
 </style>
 <link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
+<link rel="stylesheet" href="/nexshop-legacy-2026.css?v=20261127-r1">
 </head>
 <body>
 <header class="top">
@@ -96,7 +97,7 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
 
   <div class="card">
     <div class="layanan">
-      <img id="ikon" alt="" src="/images/nexshop-logo-transparent.webp">
+      <img id="ikon" alt="" src="/images/nexshop-route-mark.svg">
       <div><b id="namaLayanan">Memuat…</b><small id="ketLayanan">—</small></div>
     </div>
 

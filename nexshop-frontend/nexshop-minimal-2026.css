@@ -8,20 +8,20 @@
 
 /* ── Token ───────────────────────────────────────────────────────────────── */
 body.rs-portal-page {
-    --nx-ink: #0f172a;
-    --nx-body: #334155;
-    --nx-muted: #64748b;
-    --nx-line: #e6e9f0;
-    --nx-line-kuat: #d7dce6;
-    --nx-kanvas: #f7f8fb;
-    --nx-putih: #ffffff;
-    --nx-biru: #0e6a9b;
-    --nx-biru-terang: #0ea5e9;
-    --nx-navy: #0b1730;
+    --nx-ink: var(--nx-text);
+    --nx-body: var(--nx-text-secondary);
+    --nx-muted: var(--nx-text-secondary);
+    --nx-line: var(--nx-border);
+    --nx-line-kuat: var(--nx-border-strong);
+    --nx-kanvas: var(--nx-neutral-50);
+    --nx-putih: var(--nx-neutral-0);
+    --nx-biru: var(--nx-action);
+    --nx-biru-terang: var(--nx-action);
+    --nx-navy: var(--nx-neutral-950);
     --nx-radius: 14px;
     --nx-radius-kecil: 10px;
-    --nx-bayang: 0 1px 2px rgba(15, 23, 42, .05);
-    --nx-bayang-naik: 0 10px 28px rgba(15, 23, 42, .09);
+    --nx-bayang: 0 1px 2px color-mix(in srgb, var(--nx-neutral-900) 5%, transparent);
+    --nx-bayang-naik: 0 10px 28px color-mix(in srgb, var(--nx-neutral-900) 9%, transparent);
 }
 
 /* ── Panel kiri login: aurora halus ──────────────────────────────────────── */

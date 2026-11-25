@@ -45,43 +45,42 @@
    1. TOKEN — satu sumber kebenaran untuk seluruh warna, jarak, dan bentuk
    ============================================================================ */
 :root {
-    /* Latar & permukaan */
-    --pr-bg: #f5f8fc;
-    --pr-surface: #ffffff;
-    --pr-surface-2: #f8fafc;
-    --pr-surface-3: #f1f5f9;
-    --pr-surface-accent: var(--nx-accent-soft);
+    /* Latar & permukaan terang */
+    --pr-bg: var(--nx-neutral-50);
+    --pr-surface: var(--nx-neutral-0);
+    --pr-surface-2: var(--nx-neutral-25);
+    --pr-surface-3: var(--nx-neutral-100);
+    --pr-surface-accent: var(--nx-action-soft);
 
     /* Teks */
-    --pr-ink: rgb(26, 23, 20);
-    --pr-ink-2: rgb(84, 57, 21);
-    --pr-muted: rgb(115, 105, 92);
-    --pr-faint: rgb(148, 138, 120);
+    --pr-ink: var(--nx-text);
+    --pr-ink-2: var(--nx-text-secondary);
+    --pr-muted: var(--nx-text-secondary);
+    --pr-faint: var(--nx-neutral-400);
 
     /* Garis */
-    --pr-line: #e2e8f0;
-    --pr-line-2: rgb(218, 210, 196);
-    --pr-line-strong: rgb(168, 157, 139);
+    --pr-line: var(--nx-border);
+    --pr-line-2: var(--nx-border-strong);
+    --pr-line-strong: var(--nx-neutral-400);
 
-    /* Merek (cyan) */
-    --pr-accent: var(--nx-accent-lo);
-    --pr-accent-strong: var(--nx-accent-ink);
-    --pr-accent-bright: var(--nx-accent-hi);
-    --pr-accent-soft: var(--nx-accent-soft);
-    --pr-accent-line: var(--nx-accent-line);
-    --pr-accent-ink: #ffffff;
+    /* Aksi Route */
+    --pr-accent: var(--nx-action);
+    --pr-accent-strong: var(--nx-action-hover);
+    --pr-accent-bright: var(--nx-action);
+    --pr-accent-soft: var(--nx-action-soft);
+    --pr-accent-line: color-mix(in srgb, var(--nx-action) 28%, transparent);
+    --pr-accent-ink: var(--nx-on-action);
 
     /* Keadaan */
-    --pr-ok: rgb(165, 112, 41);
-    --pr-ok-soft: rgb(247, 243, 236);
-    --pr-warn: #d97706;
-    --pr-warn-line: #fcd34d;   /* garis tepi kuning muda (dipakai banner peringatan) */
-
-    --pr-warn-soft: #fef3c7;
-    --pr-danger: #dc2626;
-    --pr-danger-soft: #fee2e2;
-    --pr-info: rgb(165, 112, 41);
-    --pr-info-soft: rgb(247, 243, 236);
+    --pr-ok: var(--nx-success);
+    --pr-ok-soft: var(--nx-success-soft);
+    --pr-warn: var(--nx-warning);
+    --pr-warn-line: color-mix(in srgb, var(--nx-warning) 35%, transparent);
+    --pr-warn-soft: var(--nx-warning-soft);
+    --pr-danger: var(--nx-danger);
+    --pr-danger-soft: var(--nx-danger-soft);
+    --pr-info: var(--nx-info);
+    --pr-info-soft: var(--nx-info-soft);
 
     /* Bentuk */
     --pr-r-sm: 8px;
@@ -91,10 +90,10 @@
     --pr-r-pill: 999px;
 
     /* Bayangan — lembut, tidak ada glow berlebihan */
-    --pr-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --pr-shadow-2: 0 4px 14px rgba(15, 23, 42, 0.07);
-    --pr-shadow-3: 0 12px 34px rgba(26, 23, 20, 0.1);
-    --pr-shadow-4: 0 24px 60px rgba(26, 23, 20, 0.14);
+    --pr-shadow-1: 0 1px 2px color-mix(in srgb, var(--nx-neutral-950) 5%, transparent);
+    --pr-shadow-2: 0 4px 14px color-mix(in srgb, var(--nx-neutral-950) 7%, transparent);
+    --pr-shadow-3: 0 12px 34px color-mix(in srgb, var(--nx-neutral-950) 10%, transparent);
+    --pr-shadow-4: 0 24px 60px color-mix(in srgb, var(--nx-neutral-950) 14%, transparent);
 
     /* Gerak */
     --pr-ease: cubic-bezier(0.23, 1, 0.32, 1);

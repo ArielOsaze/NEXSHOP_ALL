@@ -42,51 +42,54 @@
 
 :root{
     color-scheme:dark;
-    --bg-void:#090B0F;
-    --bg-void-2:#0B0E14;
-    --bg-panel:#11151C;
-    --bg-panel-2:#181D26;
-    --bg-panel-3:#1E242C;
-    --line:#252C38;
-    --violet:#00C2E8;
-    --violet-2:#0891B2;
-    --cyan:#22D3EE;
-    --cyan-2:#0891B2;
-    --magenta:#0891B2;
-    --text:#F4F7FA;
-    --text-muted:#98A2B3;
-    --text-dim:#667085;
-    --sidebar-bg:linear-gradient(180deg, rgba(8,11,23,.96) 0%, rgba(11,15,30,.98) 100%);
-    --modal-bg:linear-gradient(180deg, rgba(10,14,28,.98), rgba(16,22,41,.99));
-    --sidebar-text:#ffffff;
+    --bg-void:var(--nx-neutral-950);
+    --bg-void-2:var(--nx-neutral-900);
+    --bg-panel:var(--nx-neutral-900);
+    --bg-panel-2:var(--nx-neutral-800);
+    --bg-panel-3:var(--nx-neutral-700);
+    --line:var(--nx-neutral-800);
+    --violet:var(--nx-brand-400);
+    --violet-2:var(--nx-brand-500);
+    --cyan:var(--nx-brand-400);
+    --cyan-2:var(--nx-brand-500);
+    --magenta:var(--nx-brand-400);
+    --success:var(--nx-success);
+    --danger:var(--nx-danger);
+    --warning:var(--nx-warning);
+    --text:var(--nx-neutral-0);
+    --text-muted:var(--nx-neutral-300);
+    --text-dim:var(--nx-neutral-400);
+    --sidebar-bg:linear-gradient(180deg, color-mix(in srgb, var(--nx-neutral-950) 96%, transparent) 0%, color-mix(in srgb, var(--nx-neutral-950) 98%, transparent) 100%);
+    --modal-bg:linear-gradient(180deg, color-mix(in srgb, var(--nx-neutral-950) 98%, transparent), color-mix(in srgb, var(--nx-neutral-900) 99%, transparent));
+    --sidebar-text:var(--nx-neutral-0);
 }
 
 :root[data-theme="light"]{
     color-scheme:light;
-    --bg-void:#F8FAFC;
-    --bg-void-2:#F1F5F9;
-    --bg-panel:#FFFFFF;
-    --bg-panel-2:#F1F5F9;
-    --bg-panel-3:#E2E8F0;
-    --line:#E2E8F0;
+    --bg-void:var(--nx-canvas);
+    --bg-void-2:var(--nx-surface-muted);
+    --bg-panel:var(--nx-surface);
+    --bg-panel-2:var(--nx-surface-subtle);
+    --bg-panel-3:var(--nx-border);
+    --line:var(--nx-border);
 
-    --violet:#0891B2;
-    --violet-2:#0E7490;
-    --cyan:#0E7490;
-    --cyan-2:#155E75;
-    --magenta:#0E7490;
-    --success:#15803D;
-    --danger:#B91C1C;
-    --warning:#B45309;
+    --violet:var(--nx-action);
+    --violet-2:var(--nx-action-hover);
+    --cyan:var(--nx-action);
+    --cyan-2:var(--nx-action-hover);
+    --magenta:var(--nx-action);
+    --success:var(--nx-success);
+    --danger:var(--nx-danger);
+    --warning:var(--nx-warning);
 
-    --text:#0F172A;
-    --text-muted:#475569;
-    --text-dim:#64748B;
+    --text:var(--nx-text);
+    --text-muted:var(--nx-text-secondary);
+    --text-dim:var(--nx-text-secondary);
     --sidebar-bg:linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
-    --modal-bg:linear-gradient(180deg, rgba(252,250,255,.99), rgba(241,234,254,.98));
-    --sidebar-text:#0F172A;
-    --text-violet:#0891B2;
-    --text-cyan:#0E7490;
+    --modal-bg:linear-gradient(180deg, color-mix(in srgb, var(--nx-neutral-0) 99%, transparent), color-mix(in srgb, var(--nx-action-soft) 98%, transparent));
+    --sidebar-text:var(--nx-text);
+    --text-violet:var(--nx-action);
+    --text-cyan:var(--nx-action);
 }
 
 *{
@@ -269,11 +272,11 @@ h2{ color:var(--text); }
     color:var(--text);
     --bs-table-bg: transparent;
     --bs-table-color: var(--text);
-    --bs-table-striped-bg: rgba(255,255,255,.03);
+    --bs-table-striped-bg: color-mix(in srgb, var(--nx-text) 3%, transparent);
     --bs-table-striped-color: var(--text);
-    --bs-table-active-bg: rgba(0,194,232,.12);
+    --bs-table-active-bg: color-mix(in srgb, var(--nx-action) 12%, transparent);
     --bs-table-active-color: var(--text);
-    --bs-table-hover-bg: rgba(0,194,232,.08);
+    --bs-table-hover-bg: color-mix(in srgb, var(--nx-action) 8%, transparent);
     --bs-table-hover-color: var(--text);
     --bs-table-border-color: var(--line);
     background-color: transparent;

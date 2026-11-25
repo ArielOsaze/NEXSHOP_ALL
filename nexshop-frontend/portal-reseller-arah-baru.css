@@ -61,54 +61,44 @@
    `:root` itu seluruh situs dan pernah merusak halaman lain. */
 
 .rs-portal-page {
-    /* ── Kanvas: hitam HANGAT ──
-       Tiap tingkat naik ~5% kecerahan. Elevasi dibaca dari KECERAHAN, bukan
-       bayangan -- itu sebabnya tidak ada bayangan berwarna di sistem ini. */
-    --nx-void:        #0C0A08;   /* latar paling belakang */
-    --nx-canvas:      #12100D;   /* latar utama konten */
-    --nx-surface:     #1A1714;   /* kartu */
-    --nx-surface-2:   #221E19;   /* kartu di atas kartu / hover */
-    --nx-surface-3:   #2B2620;   /* tertekan / aktif */
+    /* ── Kanvas dan permukaan gelap netral ── */
+    --nx-void:        var(--nx-neutral-950);
+    --nx-canvas:      var(--nx-neutral-950);
+    --nx-surface:     var(--nx-neutral-900);
+    --nx-surface-2:   var(--nx-neutral-800);
+    --nx-surface-3:   var(--nx-neutral-700);
 
-    /* ── Garis: hangat, bukan abu netral ── */
-    --nx-line:        #2A251F;
-    --nx-line-2:      #3A332A;
-    --nx-line-3:      #4D4438;
+    /* ── Garis netral ── */
+    --nx-line:        var(--nx-neutral-800);
+    --nx-line-2:      var(--nx-neutral-700);
+    --nx-line-3:      var(--nx-neutral-600);
 
-    /* ── Teks: putih HANGAT, bukan putih murni ──
-       Putih murni (#FFF) di latar hangat terlihat dingin dan menyilaukan. */
-    --nx-ink:         #F7F3EC;   /* 16.9:1 di kanvas */
-    --nx-ink-2:       #C4BAA8;   /* 9.4:1 */
-    --nx-ink-3:       #948A78;   /* 5.2:1 -- batas bawah yang masih lolos */
+    /* ── Teks di atas permukaan gelap ── */
+    --nx-ink:         var(--nx-neutral-0);
+    --nx-ink-2:       var(--nx-neutral-300);
+    --nx-ink-3:       var(--nx-neutral-400);
 
-    /* ── Aksen: AMBER / KUNINGAN -- satu warna, dipakai hemat ──
-       #E8A33D di atas #12100D = 8.9:1 (lolos AA untuk teks normal).
-       Ini warna "emas" yang terbaca bernilai, bukan neon yang terbaca murah. */
-    --nx-accent:      #E8A33D;
-    --nx-accent-hi:   #F2B85C;   /* hover */
-    --nx-accent-lo:   #C9862A;   /* tertekan */
-    --nx-accent-ink:  #3A2408;   /* teks DI ATAS aksen (gelap, kontras 8.1:1) */
-    --nx-accent-dim:  rgba(232, 163, 61, 0.14);
-    --nx-accent-line: rgba(232, 163, 61, 0.32);
-    --nx-accent-soft: rgba(232, 163, 61, 0.07);
+    /* ── Aksi Route; nama amber lama dipertahankan sebagai alias ── */
+    --nx-accent:      var(--nx-action);
+    --nx-accent-hi:   var(--nx-action-hover);
+    --nx-accent-lo:   var(--nx-action-hover);
+    --nx-accent-ink:  var(--nx-on-action);
+    --nx-accent-dim:  color-mix(in srgb, var(--nx-action) 14%, transparent);
+    --nx-accent-line: color-mix(in srgb, var(--nx-action) 32%, transparent);
+    --nx-accent-soft: color-mix(in srgb, var(--nx-action) 7%, transparent);
 
-    /* ── Aksen kedua: TEMBAGA -- hanya untuk tingkat/peringkat, bukan UI ──
-       Dipakai SANGAT jarang: lencana tingkatan reseller, dan aksen platinum. */
-    --nx-copper:      #C77B4A;
-    --nx-copper-dim:  rgba(199, 123, 74, 0.14);
+    /* ── Peringkat: masih memakai skala brand, bukan aksen terpisah ── */
+    --nx-copper:      var(--nx-brand-400);
+    --nx-copper-dim:  color-mix(in srgb, var(--nx-brand-400) 14%, transparent);
 
-    /* ── Semantik ──
-       Warna keadaan (berhasil/gagal/peringatan) TIDAK memakai aksen. Kalau
-       memakai aksen, user tidak bisa membedakan "tombol utama" dari "pesan
-       berhasil" -- dua hal yang sangat berbeda. */
-    --nx-ok:          rgb(248, 184, 96);
-    --nx-ok-dim:      rgba(248, 184, 96, 0.14);
-    --nx-warn:        #FBBF24;
-    --nx-warn-dim:    rgba(251, 191, 36, 0.14);
-    --nx-danger:      #F87171;
-    --nx-danger-dim:  rgba(248, 113, 113, 0.14);
-    --nx-info:        rgb(248, 184, 96);
-    --nx-info-dim:    rgba(248, 184, 96, 0.14);
+    /* ── Semantik status Route ── */
+    --nx-ok:          var(--nx-success);
+    --nx-ok-dim:      color-mix(in srgb, var(--nx-success) 14%, transparent);
+    --nx-warn:        var(--nx-warning);
+    --nx-warn-dim:    color-mix(in srgb, var(--nx-warning) 14%, transparent);
+    /* --nx-danger dan --nx-info diwarisi dari tokens.css. */
+    --nx-danger-dim:  color-mix(in srgb, var(--nx-danger) 14%, transparent);
+    --nx-info-dim:    color-mix(in srgb, var(--nx-info) 14%, transparent);
 
     /* ── Bentuk: satu skala, 4 nilai, TANPA pil ── */
     --nx-r-xs:        6px;

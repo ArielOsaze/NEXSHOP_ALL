@@ -4,19 +4,19 @@
    ========================================================================== */
 
 .rs-portal-page {
-    --tv-ink: #0F172A;
-    --tv-body: #334155;
-    --tv-muted: #6B7280;
-    --tv-soft: #8A90A8;
-    --tv-line: #E9EBF1;
-    --tv-canvas: #F6F7FB;
-    --tv-navy: #0E1230;
-    --tv-navy-2: #151A3D;
-    --tv-active: #1A2150;
-    --tv-gold: #C9A227;
-    --tv-gold-2: #C6A43A;
-    --tv-blue: #0E6A9B;
-    --tv-cyan: #00B7E8;
+    --tv-ink: var(--nx-text);
+    --tv-body: var(--nx-text-secondary);
+    --tv-muted: var(--nx-text-secondary);
+    --tv-soft: var(--nx-neutral-400);
+    --tv-line: var(--nx-border);
+    --tv-canvas: var(--nx-neutral-50);
+    --tv-navy: var(--nx-neutral-950);
+    --tv-navy-2: var(--nx-neutral-900);
+    --tv-active: var(--nx-neutral-800);
+    --tv-gold: var(--nx-action);
+    --tv-gold-2: var(--nx-action-hover);
+    --tv-blue: var(--nx-action);
+    --tv-cyan: var(--nx-action);
 }
 
 /* ── Kanvas & sidebar ─────────────────────────────────────────────────── */

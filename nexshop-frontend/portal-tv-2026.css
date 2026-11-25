@@ -4,18 +4,18 @@
    rel kanan (tingkat, keamanan, berita). Dimuat paling akhir. */
 
 .rs-portal-page {
-    --tv-bg: #F5F7FA;
-    --tv-side: #0A1B33;
-    --tv-side-2: #101F38;
-    --tv-side-line: #223650;
-    --tv-blue: #0E6A9B;
-    --tv-blue-2: #2E7FCB;
-    --tv-cyan: #00B7E8;
-    --tv-ink: #0F1B2D;
-    --tv-body: #475569;
-    --tv-muted: #8494A8;
-    --tv-line: #E6EBF1;
-    --tv-shadow: 0 6px 24px rgba(15, 35, 60, .06);
+    --tv-bg: var(--nx-neutral-50);
+    --tv-side: var(--nx-brand-900);
+    --tv-side-2: var(--nx-brand-800);
+    --tv-side-line: var(--nx-brand-800);
+    --tv-blue: var(--nx-action);
+    --tv-blue-2: var(--nx-action);
+    --tv-cyan: var(--nx-action);
+    --tv-ink: var(--nx-text);
+    --tv-body: var(--nx-text-secondary);
+    --tv-muted: var(--nx-neutral-400);
+    --tv-line: var(--nx-border);
+    --tv-shadow: 0 6px 24px color-mix(in srgb, var(--nx-neutral-950) 6%, transparent);
 }
 
 /* ── Bingkai ─────────────────────────────────────────────────────────── */

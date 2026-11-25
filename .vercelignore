@@ -8,3 +8,8 @@ regtest
 *.tar
 *.log
 nul
+
+rust
+rust-anything
+tools
+mobile

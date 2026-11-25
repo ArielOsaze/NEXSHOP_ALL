@@ -5,17 +5,7 @@
   var KUNCI = "nexshop-public-theme";
 
   function temaAwal() {
-    try {
-      var t = localStorage.getItem(KUNCI);
-      if (t === "dark" || t === "light") return t;
-      t = document.cookie.split("; ").find(function (item) {
-        return item.indexOf("nexshop_user_theme=") === 0;
-      });
-      if (t) {
-        t = decodeURIComponent(t.split("=").slice(1).join("="));
-        if (t === "dark" || t === "light") return t;
-      }
-    } catch (e) { /* localStorage bisa diblokir */ }
+    // Situs publik hanya punya satu tema: terang. Preferensi lama di localStorage diabaikan.
     return "light";
   }
 
@@ -41,23 +31,13 @@
   }
 
   function tombolTema() {
-    var path = location.pathname;
-    var terangPaksa = path.startsWith("/marketplace") || path === "/berita" || path.startsWith("/berita/") || path === "/pasang-iklan" || path.startsWith("/portal-reseller");
-    if (terangPaksa) return;
-    var top = document.querySelector(".top-in, .header-inner, header .wrap");
-    if (!top || document.getElementById("nx-theme")) return;
-    var btn = document.createElement("button");
-    btn.id = "nx-theme";
-    btn.type = "button";
-    btn.className = "nx-theme-btn";
-    btn.addEventListener("click", function () {
-      var kini = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      pasangTema(kini);
-    });
-    var cta = top.querySelector(".top-cta, .header-actions");
-    if (cta) top.insertBefore(btn, cta);
-    else top.appendChild(btn);
-    pasangTema(document.documentElement.getAttribute("data-theme") || temaAwal(), false);
+    /**
+     * Tombol pindah tema dihapus: situs publik hanya punya tema terang.
+     *
+     * Kalau dibiarkan, shell.js akan menyuntik tombol baru ke header setiap kali `#nx-theme`
+     * tidak ada — jadi menghapus tombol dari HTML saja tidak cukup.
+     */
+    return;
   }
 
   function bottomNav() {

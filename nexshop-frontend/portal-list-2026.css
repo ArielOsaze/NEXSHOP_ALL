@@ -5,9 +5,9 @@
    ========================================================================== */
 
 .rs-portal-page {
-    --tv-blue: #2E7FCB;
-    --tv-blue-dark: #1F6FB8;
-    --tv-cyan: #00B7E8;
+    --tv-blue: var(--nx-action);
+    --tv-blue-dark: var(--nx-action-hover);
+    --tv-cyan: var(--nx-action);
 }
 
 /* ── Remah, judul, subjudul ───────────────────────────────────────────── */

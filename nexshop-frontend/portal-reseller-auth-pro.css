@@ -65,19 +65,19 @@
 /* Ditaruh di selektor halaman, BUKAN :root -- :root itu SELURUH SITUS dan
    pernah merusak landing /reseller. Pelajaran dari sesi sebelumnya. */
 .rs-portal-page:has(#sectionAuth:not([hidden])) {
-    --ax-void:      #0B0B0C;
-    --ax-panel:     #141416;
-    --ax-panel-2:   #1B1B1E;
-    --ax-panel-3:   #232327;
-    --ax-line:      #2E2E33;
-    --ax-line-2:    #3A3A41;
-    --ax-ink:       #F5F5F6;
-    --ax-ink-2:     #C3C3C8;
-    --ax-ink-3:     #94949B;
-    --ax-accent:    var(--nx-accent);
-    --ax-accent-ink:var(--nx-accent-ink);
-    --ax-accent-soft: var(--nx-accent-soft);
-    --ax-danger:    #F87171;
+    --ax-void:      var(--nx-neutral-950);
+    --ax-panel:     var(--nx-neutral-900);
+    --ax-panel-2:   var(--nx-neutral-800);
+    --ax-panel-3:   var(--nx-neutral-700);
+    --ax-line:      var(--nx-neutral-800);
+    --ax-line-2:    var(--nx-neutral-700);
+    --ax-ink:       var(--nx-neutral-0);
+    --ax-ink-2:     var(--nx-neutral-300);
+    --ax-ink-3:     var(--nx-neutral-400);
+    --ax-accent:    var(--nx-action);
+    --ax-accent-ink:var(--nx-on-action);
+    --ax-accent-soft: color-mix(in srgb, var(--nx-action) 14%, transparent);
+    --ax-danger:    var(--nx-danger);
     /* Satu skala radius untuk SELURUH portal: 6 / 8 / 12 / 16.
        Sebelumnya 7 / 10 / 14 -- berbeda dari skala dashboard (6/8/12),
        sehingga halaman login dan dashboard memakai bahasa bentuk yang
@@ -863,9 +863,9 @@
 
 @media (prefers-contrast: more) {
     .rs-portal-page:has(#sectionAuth:not([hidden])) {
-        --ax-ink-3: #B4B4BA;
-        --ax-line: #4A4A52;
-        --ax-line-2: #5A5A63;
+        --ax-ink-3: var(--nx-neutral-200);
+        --ax-line: var(--nx-neutral-600);
+        --ax-line-2: var(--nx-neutral-500);
     }
 }
 
