@@ -151,6 +151,16 @@
             hideBanner();
         });
         document.body.append(banner);
+
+        // Tampilan tombol harus sama di semua halaman. Beberapa stylesheet
+        // portal memaksa warna lewat !important + specificity tinggi, jadi
+        // nilai netral dipasang inline (diizinkan style-src-attr).
+        banner.querySelectorAll(".nexshop-cookie-button").forEach((btn) => {
+            btn.style.setProperty("background", "#fff", "important");
+            btn.style.setProperty("color", "#1e293b", "important");
+            btn.style.setProperty("-webkit-text-fill-color", "#1e293b", "important");
+            btn.style.setProperty("border-color", "#94a3b8", "important");
+        });
         if (getConsent()) hideBanner();
         else showBanner();
 

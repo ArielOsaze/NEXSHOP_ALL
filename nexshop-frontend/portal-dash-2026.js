@@ -120,19 +120,6 @@
         });
     }
 
-    // Tombol "Terima Semua" pada banner cookie: pastikan biru solid + teks
-    // putih. Lapisan lama memakai selektor ber-ID dengan !important,
-    // jadi nilai ini dipasang inline (diizinkan style-src-attr).
-    function warnaiCookie() {
-        var btn = document.querySelector(".nexshop-cookie-banner .nexshop-cookie-button--primary");
-        if (!btn || btn.dataset.prxWarna === "1") return;
-        btn.dataset.prxWarna = "1";
-        btn.style.setProperty("background", "#0E6A9B", "important");
-        btn.style.setProperty("color", "#FFFFFF", "important");
-        btn.style.setProperty("-webkit-text-fill-color", "#FFFFFF", "important");
-        btn.style.setProperty("border-color", "#0E6A9B", "important");
-    }
-
     function susunDashboard() {
         if (document.querySelector('#view-dashboard[data-static="1"]')) return;
         var stats = document.querySelector(".tv-transaksi-stats-row");
@@ -614,7 +601,6 @@
         setInterval(isiTanggal, 60000);
         sambungIdentitas();
         sambungPencarian();
-        warnaiCookie();
         susunDashboard();
         lengkapiRail();
         subteksStatistik();
@@ -909,7 +895,6 @@
 
         pasangPencarianGlobal();
         setInterval(pasangPencarianGlobal, 2000);
-        new MutationObserver(warnaiCookie).observe(document.body, { childList: true, subtree: true });
     }
 
     if (document.readyState === "loading") {

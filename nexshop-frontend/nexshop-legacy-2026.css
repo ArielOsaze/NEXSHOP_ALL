@@ -50,6 +50,88 @@ body:not(.nx26) .nx-header-inner {
   row-gap: 8px;
 }
 
+/**
+ * Satu palet aksi untuk semua halaman lama.
+ *
+ * Banyak komponen lama masih memakai token --nx-action bawaan (#3157D5) atau
+ * biru literal, sehingga tombol "Login", "Bayar", chip aktif, dan tombol
+ * cookie tampil beda-beda. Nilai di bawah menyatukan semuanya ke biru 2026.
+ */
+body:not(.nx26) {
+  --nx-action: #00529C;
+  --nx-action-hover: #003F7A;
+  --nx-action-soft: #E0EDF9;
+  --nx-brand-600: #00529C;
+  --nx-brand-700: #003F7A;
+  --nx-brand-100: #E0EDF9;
+  --blue: #00529C;
+  --blue-dark: #003F7A;
+  --blue-soft: #E0EDF9;
+  --cyan: #00529C;
+  --cyan-2: #003F7A;
+}
+
+body:not(.nx26) .btn-primary,
+body:not(.nx26) .btn-bayar,
+body:not(.nx26) .tv-auth-primary,
+body:not(.nx26) .chip[aria-pressed="true"],
+body:not(.nx26) .nexshop-cookie-button--primary {
+  background: var(--nx26-primary) !important;
+  border-color: var(--nx26-primary) !important;
+  color: #fff !important;
+}
+
+body:not(.nx26) .btn-primary:hover,
+body:not(.nx26) .btn-bayar:hover,
+body:not(.nx26) .tv-auth-primary:hover {
+  background: var(--nx26-primary-hover) !important;
+  border-color: var(--nx26-primary-hover) !important;
+}
+
+body:not(.nx26) .pw-lihat {
+  color: var(--nx26-primary) !important;
+}
+
+/* Portal reseller: aturan lama memakai #1F4ED8 dengan specificity tinggi. */
+html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth #btnLoginSubmit,
+html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-card .tv-auth-primary,
+html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-card button[type="submit"] {
+  background: var(--nx26-primary) !important;
+  border-color: var(--nx26-primary) !important;
+  color: #fff !important;
+}
+
+html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth #btnLoginSubmit:hover,
+html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-card .tv-auth-primary:hover,
+html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-card button[type="submit"]:hover {
+  background: var(--nx26-primary-hover) !important;
+  border-color: var(--nx26-primary-hover) !important;
+}
+
+html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-card input:focus,
+html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-card select:focus {
+  border-color: var(--nx26-primary) !important;
+  outline-color: var(--nx26-primary) !important;
+}
+
+/* Banner cookie: dua pilihan harus tampil setara di semua halaman. */
+body .nexshop-cookie-banner .nexshop-cookie-button,
+body .nexshop-cookie-banner .nexshop-cookie-button--primary {
+  background: #fff !important;
+  color: #1e293b !important;
+  border: 1px solid #94a3b8 !important;
+}
+
+/* Halaman login dulu bertema gelap; sekarang terang, jadi banner ikut terang. */
+body.public-login-page .nexshop-cookie-banner {
+  background: #fff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12) !important;
+}
+body.public-login-page .nexshop-cookie-banner h2 { color: #0f172a !important; }
+body.public-login-page .nexshop-cookie-banner p { color: #475569 !important; }
+
 body:not(.nx26) .brand,
 body:not(.nx26) .nx-brand {
   color: var(--nx26-ink) !important;
