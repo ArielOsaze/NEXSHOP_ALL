@@ -12,9 +12,101 @@ body.news-page {
   --nws-ink: #0F172A;
   --nws-muted: #475569;
   --nws-line: #E2E8F0;
+
+  /**
+   * Selaraskan tangga token lama dengan palet 2026.
+   *
+   * news-portal.css memetakan --blue ke --nx-brand-600, sehingga satu definisi
+   * di sini mengganti 59 pemakaian var(--blue) sekaligus: judul iklan, chip
+   * kategori, tab aktif, nomor populer, tombol notifikasi, dan tautan footer.
+   * Tanpa ini halaman berita memakai dua biru berbeda (lama #3157D5, baru #00529C).
+   */
+  --nx-brand-50: #F0F6FC;
+  --nx-brand-100: #E0EDF9;
+  --nx-brand-200: #BFD8F2;
+  --nx-brand-300: #8FBCE6;
+  --nx-brand-400: #4A9AD4;
+  --nx-brand-500: #0077C8;
+  --nx-brand-600: #00529C;
+  --nx-brand-700: #003F7A;
+  --nx-brand-800: #002F5C;
+  --nx-brand-900: #001F3D;
+  --nx-neutral-50: #F4F7FB;
+  --nx-neutral-100: #EEF2F8;
+  --nx-neutral-200: #E2E8F0;
+  --nx-neutral-300: #CBD5E1;
+  --nx-neutral-600: #475569;
+  --nx-neutral-900: #0F172A;
+
+  /**
+   * Token turunan harus ditimpa langsung, bukan hanya tangga brand.
+   *
+   * `:root` sudah menghitung --nx-action: var(--nx-brand-600) menjadi #3157D5,
+   * lalu mewariskan nilai jadi itu ke seluruh dokumen. Mengubah --nx-brand-600
+   * di body tidak mengubah nilai yang sudah terwarisi; karena itu --nx-action
+   * dan kawan-kawan didefinisikan ulang di sini.
+   */
+  --nx-action: #00529C;
+  --nx-action-hover: #003F7A;
+  --nx-action-soft: #E0EDF9;
+  --nx-on-action: #FFFFFF;
+  --nx-focus: #00AEEF;
+  --nx-text: #0F172A;
+  --nx-text-secondary: #475569;
+  --nx-text-muted: #475569;
+  --nx-canvas: #F4F7FB;
+  --nx-surface: #FFFFFF;
+  --nx-surface-subtle: #FAFCFE;
+  --nx-surface-muted: #EEF2F8;
+  --nx-border: #E2E8F0;
+  --nx-border-strong: #CBD5E1;
+
+  /* Alias lama yang masih dipakai form langganan dan beberapa komponen. */
+  --cyan: #00529C;
+  --cyan-2: #003F7A;
+  --cyan-soft: #E0EDF9;
+
   background: var(--nws-canvas) !important;
   color: var(--nws-ink) !important;
 }
+
+/* Tab aktif: satu bahasa visual dengan chip kategori (biru solid, teks putih). */
+body.news-page .nws-tab.is-active,
+body.news-page .nws-tab[aria-selected="true"] {
+  background: var(--nws-primary) !important;
+  border-color: var(--nws-primary) !important;
+  color: #fff !important;
+}
+
+/* Nomor populer memakai aksen sekunder, bukan biru yang sama dengan judul. */
+body.news-page .nws-popular__rank {
+  color: var(--nws-secondary) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ikon Phosphor: satu ukuran, satu warna, tidak ada ikon raksasa. */
+body.news-page i.ph-duotone,
+body.news-page i.ph {
+  font-size: 1.05em;
+  line-height: 1;
+  color: inherit;
+}
+body.news-page .nws-search__btn i.ph-duotone { font-size: 16px; color: #fff; }
+body.news-page .nws-push__btn i.ph-duotone { font-size: 16px; color: #fff; }
+body.news-page .nws-form__submit i.ph-duotone { font-size: 16px; color: #fff; }
+
+/* Form langganan: paksa biru aksi baru; sebagian aturan lama masih memakai biru #3157D5. */
+body.news-page .nws-form__submit {
+  background: var(--nws-primary) !important;
+  border-color: var(--nws-primary) !important;
+  color: #fff !important;
+}
+body.news-page .nws-form__submit:hover {
+  background: var(--nws-primary-dark) !important;
+}
+
+/* Footer: tautan memakai biru aksi, bukan biru lama. */
+body.news-page .nx-footer--news a:hover { color: var(--nws-primary) !important; }
 
 body.news-page .nws-shell {
   width: 100%;
@@ -99,6 +191,27 @@ body.news-page .nws-search__input {
   font-family: Inter, sans-serif !important;
   font-size: 13px !important;
   color: var(--nws-ink) !important;
+}
+
+/**
+ * Input di dalam pil pencarian tidak boleh punya garis sendiri.
+ *
+ * Aturan lama `.nws-search input` masih memberi border + background putih,
+ * sehingga di dalam pil muncul kotak kedua (border dobel yang terlihat miring).
+ */
+body.news-page .nws-search .nws-search__input,
+html body.news-page form.nws-search input.nws-search__input,
+body.news-page input#nwsSearchInput {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
 }
 body.news-page .nws-search__btn {
   display: grid !important;
@@ -546,7 +659,7 @@ body.news-page .nx-footer--news {
   body.news-page .nws-masthead { padding: 18px 0 16px !important; }
   body.news-page .nws-masthead__brand { font-size: 26px !important; }
   body.news-page .nws-masthead__inner { align-items: flex-start !important; }
-  body.news-page .nws-search__input { width: 150px !important; }
+  body.news-page .nws-search__input { width: auto !important; }
   body.news-page .nws-masthead__date { display: none !important; }
   body.news-page .articles-grid { grid-template-columns: 1fr !important; }
   body.news-page .hero-article { min-height: 280px !important; }
