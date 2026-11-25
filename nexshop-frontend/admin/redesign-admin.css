@@ -6,14 +6,16 @@
   --admin-ink: #111827;
   --admin-muted: #5f6b7f;
   --admin-line: #e4e9f2;
-  --admin-blue: #1f4ed8;
+  --admin-blue: #00529c;
+  --admin-blue-hover: #003f7a;
+  --admin-blue-soft: #e0edf9;
 }
 
 body,
 .app-container {
   background: var(--admin-canvas) !important;
   color: var(--admin-ink) !important;
-  font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
+  font-family: Inter, "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important;
 }
 
 /* Sidebar */
@@ -29,12 +31,12 @@ body,
 }
 .sidebar a:hover,
 .sidebar .nav-link:hover {
-  background: #eef3ff !important;
+  background: var(--admin-blue-soft) !important;
   color: var(--admin-blue) !important;
 }
 .sidebar .nav-link.active,
 .sidebar a.active {
-  background: #eef3ff !important;
+  background: var(--admin-blue-soft) !important;
   color: var(--admin-blue) !important;
   font-weight: 700 !important;
 }
@@ -73,8 +75,27 @@ header.navbar {
   color: #fff !important;
 }
 .btn-primary:hover {
-  background: #173eaa !important;
-  border-color: #173eaa !important;
+  background: var(--admin-blue-hover) !important;
+  border-color: var(--admin-blue-hover) !important;
+}
+/* Tombol admin mengikuti bentuk pil situs publik. */
+.btn {
+  border-radius: 999px !important;
+  font-weight: 700;
+}
+.btn-sm {
+  font-weight: 600;
+}
+/* Tombol masuk di halaman login admin. */
+body.nx-login .nx-masuk {
+  height: 44px !important;
+  border-radius: 999px !important;
+  background: var(--admin-blue) !important;
+  font-weight: 700 !important;
+  font-size: 14.5px !important;
+}
+body.nx-login .nx-masuk:hover {
+  background: var(--admin-blue-hover) !important;
 }
 .btn-outline-secondary,
 .btn-outline-dark {
@@ -105,13 +126,59 @@ header.navbar {
 .form-control:focus,
 .form-select:focus {
   border-color: var(--admin-blue) !important;
-  box-shadow: 0 0 0 3px rgba(31, 78, 216, .15) !important;
+  box-shadow: 0 0 0 3px rgba(0, 82, 156, .15) !important;
 }
 
 /* Badge status tetap semantik */
 .badge.bg-success { background: #0f766e !important; }
 .badge.bg-danger { background: #b42318 !important; }
 .badge.bg-warning { background: #b45309 !important; color: #fff !important; }
+
+/* Sidebar terang: teks gelap, hover biru muda, aktif biru solid. */
+#sidebarNav .nav-link,
+#sidebarNav .sidebar-dashboard-link,
+#sidebarNav .sidebar-section-items .nav-link {
+  color: var(--admin-muted) !important;
+}
+#sidebarNav .nav-link:hover,
+#sidebarNav .nav-link:focus-visible,
+#sidebarNav .sidebar-section-toggle:hover,
+.sidebar-nav-group.is-open > .sidebar-section-toggle {
+  background: var(--admin-blue-soft) !important;
+  color: var(--admin-blue) !important;
+}
+#sidebarNav .nav-link.active,
+#sidebarNav .sidebar-dashboard-link.active {
+  background: var(--admin-blue) !important;
+  color: #fff !important;
+}
+.sidebar-section-toggle { color: #64748b !important; }
+.sidebar-section-toggle:hover,
+.sidebar-nav-group.is-open > .sidebar-section-toggle { color: var(--admin-blue) !important; }
+.sidebar-section-toggle .bi-chevron-down { color: #94a3b8 !important; }
+.sidebar-foot { color: #64748b !important; }
+
+/* Tombol outline: warna eksplisit, jangan bergantung --danger yang tak selalu ada. */
+.btn.btn-outline-danger {
+  border-color: #b42318 !important;
+  color: #b42318 !important;
+}
+.btn.btn-outline-danger:hover,
+.btn.btn-outline-danger:focus-visible {
+  background: #fee4e2 !important;
+  border-color: #b42318 !important;
+  color: #b42318 !important;
+}
+.btn.btn-outline-primary {
+  border-color: var(--admin-blue) !important;
+  color: var(--admin-blue) !important;
+}
+.btn.btn-outline-primary:hover,
+.btn.btn-outline-primary:focus-visible {
+  background: var(--admin-blue-soft) !important;
+  border-color: var(--admin-blue) !important;
+  color: var(--admin-blue) !important;
+}
 
 /* Mode gelap admin mengikuti token global */
 [data-theme="dark"] body,

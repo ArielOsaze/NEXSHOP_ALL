@@ -3,6 +3,10 @@
 const express = require("express");
 const crypto = require("crypto");
 const gobiz = require("../services/gobizService");
+const authMiddleware = require("../middleware/authMiddleware");
+const adminMiddleware = require("../middleware/adminMiddleware");
+const superAdminMiddleware = require("../middleware/superAdminMiddleware");
+const { requireAdminPin } = require("../middleware/adminPinMiddleware");
 
 const router = express.Router();
 
@@ -59,20 +63,42 @@ router.post("/unlock", (req, res) => {
     res.json({ ok: true });
 });
 
-function kunciAdmin(req, res, next) {
+function kunciValid(req) {
     const kunci = kunciEnv();
-    if (!kunci) return res.status(503).json({ message: "GOBIZ_ADMIN_KEY belum diatur." });
-
+    if (!kunci) return false;
     const header = req.get("x-gobiz-key") || "";
     const cookie = cookieDari(req, "gobiz_admin");
-    if (sama(header, kunci) || sama(cookie, tokenCookie())) return next();
+    return sama(header, kunci) || sama(cookie, tokenCookie());
+}
 
+function kunciSaja(req, res, next) {
+    if (kunciValid(req)) return next();
     return res.status(401).json({ message: "Kunci admin salah." });
 }
 
-router.use(kunciAdmin);
+/**
+ * Baca status: kunci admin ATAU sesi admin yang sudah login.
+ * Tidak perlu PIN — hanya melihat status koneksi.
+ */
+function bolehBaca(req, res, next) {
+    if (kunciValid(req)) return next();
+    return authMiddleware(req, res, () => adminMiddleware(req, res, next));
+}
 
-router.get("/status", async (req, res) => {
+/**
+ * Ubah koneksi (OTP, polling, putus sesi): kunci admin ATAU Admin + Security PIN.
+ * PIN hanya diminta saat ada perubahan, bukan saat membuka panel.
+ */
+function bolehUbah(req, res, next) {
+    if (kunciValid(req)) return next();
+    return authMiddleware(req, res, () =>
+        superAdminMiddleware(req, res, () =>
+            requireAdminPin(req, res, next)
+        )
+    );
+}
+
+router.get("/status", bolehBaca, async (req, res) => {
     const s = await gobiz.bacaSesi();
     if (!s) return res.json({ connected: false });
     res.json({
@@ -84,7 +110,7 @@ router.get("/status", async (req, res) => {
     });
 });
 
-router.post("/request-otp", async (req, res) => {
+router.post("/request-otp", bolehUbah, async (req, res) => {
     try {
         const hasil = await gobiz.requestOtp(req.body?.phone);
         res.json(hasil);
@@ -93,7 +119,7 @@ router.post("/request-otp", async (req, res) => {
     }
 });
 
-router.post("/verify-otp", async (req, res) => {
+router.post("/verify-otp", bolehUbah, async (req, res) => {
     try {
         const sesi = await gobiz.verifyOtp({
             phone: req.body?.phone,
@@ -107,7 +133,7 @@ router.post("/verify-otp", async (req, res) => {
     }
 });
 
-router.post("/poll", async (req, res) => {
+router.post("/poll", bolehUbah, async (req, res) => {
     try {
         res.json(await gobiz.cocokkanPembayaran({ menit: Number(req.body?.menit) || 90 }));
     } catch (e) {
@@ -115,14 +141,14 @@ router.post("/poll", async (req, res) => {
     }
 });
 
-router.delete("/session", async (req, res) => {
+router.delete("/session", bolehUbah, async (req, res) => {
     await gobiz.hapusSesi();
     res.json({ connected: false });
 });
 
 // Dipanggil cron eksternal (cron-job.org / Vercel Cron) tiap menit.
 // Header x-gobiz-key tetap wajib supaya endpoint tidak bisa dipicu publik.
-router.get("/cron", async (req, res) => {
+router.get("/cron", kunciSaja, async (req, res) => {
     try {
         const hasil = await gobiz.cocokkanPembayaran({ menit: 120 });
         res.json({ ok: true, ...hasil, waktu: new Date().toISOString() });

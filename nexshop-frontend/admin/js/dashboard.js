@@ -381,40 +381,11 @@ async function bootAdminGate() {
         return;
     }
 
-    // ── Security PIN Admin ──────────────────────────────────────────────
-    // Hanya Admin yang boleh melewati gerbang ini. Endpoint sensitif tetap
-    // memverifikasi role + PIN kembali di server pada setiap aksi.
-    let statusPin = null;
-    try {
-        statusPin = await getAdminPinStatus();
-    } catch (err) {
-        if (err.message === "unauthorized") return;
-        tampilkanLewatiPin(`Security PIN tidak bisa diperiksa: ${err.message}`);
-        return;
-    }
-
-    try {
-        if (!statusPin.configured) {
-            setAdminGateStatus("Security PIN belum dibuat. Buat PIN 6 digit dulu untuk membuka dashboard.");
-            // Berhasil membuat PIN = identitas sudah terbukti di sesi ini,
-            // jadi gak perlu langsung disuruh mengetik PIN yang sama lagi.
-            await requestAdminPin(true, "mengaktifkan Security PIN dashboard");
-            markAdminPinTrusted();
-        } else if (isAdminPinTrusted()) {
-            // PIN dashboard sudah diverifikasi sebelumnya di tab ini (mis.
-            // user cuma nge-refresh) -- gak perlu nanya lagi tiap reload.
-            setAdminGateStatus("Membuka dashboard…");
-        } else {
-            setAdminGateStatus("Masukkan Security PIN untuk membuka dashboard.");
-            await requestAdminPin(false, "membuka dashboard admin");
-            markAdminPinTrusted();
-        }
-    } catch (err) {
-        if (err.message === "unauthorized") return;
-        setAdminGateStatus(`${escapeHtml(err.message || "Verifikasi Security PIN dibatalkan")}. Dashboard tetap terkunci.`, true);
-        return;
-    }
-
+    // ── Tanpa Security PIN saat membuka dashboard ───────────────────────
+    // Dashboard hanya terbuka setelah token + role diverifikasi server.
+    // Security PIN sekarang diminta HANYA saat mengonfirmasi perubahan
+    // (withAdminPin), bukan setiap kali panel dibuka atau di-refresh.
+    setAdminGateStatus("Membuka dashboard…");
     unlockAdminDashboard();
 }
 
@@ -695,7 +666,7 @@ function openNavGroupForView(view) {
     if (group) setNavGroupState(group, true);
 }
 
-const STAFF_BLOCKED_VIEWS = new Set(["users", "waApi", "aimgmt", "musicplayer"]);
+const STAFF_BLOCKED_VIEWS = new Set(["users", "waApi", "gobiz", "aimgmt", "musicplayer"]);
 
 function isStaffBlockedView(view) {
     return currentUser?.role === "staff" && STAFF_BLOCKED_VIEWS.has(view);
@@ -771,6 +742,7 @@ function switchView(view) {
     if (view !== "topup" && typeof topupAutoRefreshTimer !== "undefined") clearTimeout(topupAutoRefreshTimer);
 
     if (view === "orders" && !ordersLoaded) loadOrders();
+    if (view === "gobiz" && typeof muatGobiz === "function") muatGobiz();
     if (view === "users") openUsersSecurely();
     if (view === "promo" && !promoLoaded) loadPromo();
     if (view === "promocodes" && !promoCodesLoaded) loadPromoCodes();
