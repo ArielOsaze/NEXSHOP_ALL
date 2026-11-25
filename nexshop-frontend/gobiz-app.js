@@ -4,13 +4,13 @@
   var el = function (id) { return document.getElementById(id); };
   var otpToken = "", deviceId = "";
 
-  function kunci() { return sessionStorage.getItem("gobizKey") || el("kunci").value.trim(); }
   function pesan(t, jenis) { var p = el("pesan"); p.textContent = t; p.className = "pesan on " + (jenis || "err"); }
   function bersih() { el("pesan").className = "pesan"; }
 
   function panggil(path, opts) {
     var o = opts || {};
-    o.headers = Object.assign({ "Content-Type": "application/json", "x-gobiz-key": kunci() }, o.headers || {});
+    o.credentials = "same-origin";
+    o.headers = Object.assign({ "Content-Type": "application/json" }, o.headers || {});
     return fetch(API + path, o).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) throw new Error(d.message || "HTTP " + r.status);
@@ -18,6 +18,29 @@
       });
     });
   }
+
+  /**
+   * Tukar kunci admin dengan cookie HttpOnly.
+   *
+   * Kunci tidak disimpan di JavaScript atau sessionStorage: setelah unlock,
+   * server mengirim cookie yang tidak bisa dibaca skrip. Kunci hanya diketik
+   * sekali per perangkat (berlaku 30 hari).
+   */
+  function buka(kunci) {
+    return fetch(API + "/unlock", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: kunci })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) throw new Error(d.message || "Kunci admin salah.");
+        return true;
+      });
+    });
+  }
+
+  function fieldKunci() { return el("kunci") ? el("kunci").closest(".gobiz-field") : null; }
 
   function tampilStatus(d) {
     if (d.connected) {
@@ -32,29 +55,53 @@
     }
   }
 
+  function tampilKunci(teks) {
+    el("badge").textContent = "ISI KUNCI";
+    el("badge").className = "badge bad";
+    el("statusTeks").textContent = teks || "Masukkan kunci admin sekali. Setelah itu halaman terbuka sendiri.";
+    var f = fieldKunci();
+    if (f) f.hidden = false;
+    if (el("kunci")) el("kunci").focus();
+  }
+
   function muatStatus() {
-    if (!kunci()) { el("badge").textContent = "ISI KUNCI"; el("badge").className = "badge bad"; el("statusTeks").textContent = "Masukkan kunci admin untuk mulai."; return; }
-    panggil("/status").then(tampilStatus).catch(function (e) {
-      el("badge").textContent = "GAGAL";
-      el("badge").className = "badge bad";
-      el("statusTeks").textContent = e.message;
+    return panggil("/status").then(function (d) {
+      var f = fieldKunci();
+      if (f) f.hidden = true;
+      tampilStatus(d);
+    }).catch(function (e) {
+      if (/kunci|401/i.test(e.message)) {
+        tampilKunci(e.message);
+      } else {
+        el("badge").textContent = "GAGAL";
+        el("badge").className = "badge bad";
+        el("statusTeks").textContent = e.message;
+      }
     });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var tersimpan = sessionStorage.getItem("gobizKey");
-    if (tersimpan) el("kunci").value = tersimpan;
+    var f = fieldKunci();
+    if (f) f.hidden = true;
 
     el("kunci").addEventListener("change", function () {
-      sessionStorage.setItem("gobizKey", el("kunci").value.trim());
-      muatStatus();
+      var k = el("kunci").value.trim();
+      if (!k) return;
+      el("statusTeks").textContent = "Membuka…";
+      buka(k).then(function () {
+        el("kunci").value = "";
+        bersih();
+        return muatStatus();
+      }).catch(function (e) {
+        pesan(e.message);
+        tampilKunci(e.message);
+      });
     });
 
     el("btnOtp").addEventListener("click", function () {
       bersih();
       var hp = el("hp").value.trim();
       if (!hp) { pesan("Isi nomor HP merchant dulu."); return; }
-      sessionStorage.setItem("gobizKey", el("kunci").value.trim());
       el("btnOtp").disabled = true;
       panggil("/request-otp", { method: "POST", body: JSON.stringify({ phone: hp }) })
         .then(function (d) {
