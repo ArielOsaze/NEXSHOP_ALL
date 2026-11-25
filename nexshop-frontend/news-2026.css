@@ -346,6 +346,21 @@ body.news-page .nws-ticker__sep {
   color: rgba(255, 255, 255, .45) !important;
 }
 
+/* Strip indeks: beri ruang di kanan agar item terakhir tidak menempel tepi. */
+body.news-page .nws-market__list {
+  padding-right: 18px !important;
+  scroll-snap-type: x proximity;
+  /* Tepi kanan memudar: menandakan strip bisa digeser, bukan terpotong. */
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
+}
+body.news-page .nws-market__item {
+  scroll-snap-align: start;
+}
+body.news-page .nws-market__inner {
+  gap: 12px !important;
+}
+
 /* ── Lead ─────────────────────────────────────────────────────────────────── */
 
 body.news-page main#main-content {
@@ -360,7 +375,9 @@ body.news-page .nws-lead {
 }
 
 body.news-page .hero-article {
-  display: block !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
   position: relative !important;
   overflow: hidden !important;
   border-radius: 20px !important;
@@ -678,6 +695,32 @@ body.news-page .nx-footer--news {
 
 @media (max-width: 640px) {
   body.news-page .nws-shell { padding: 0 16px !important; }
+  /* Mobile hanya menampilkan 4 kategori utama: Semua, Teknologi, Esports, Olahraga.
+     Sisanya disembunyikan supaya filter tidak memakan 4 baris. */
+  body.news-page .nws-nav__scroll .cat-btn:nth-child(n+5) { display: none !important; }
+  body.news-page .nws-nav__scroll { flex-wrap: nowrap !important; gap: 6px !important; }
+  body.news-page .nws-nav__scroll .cat-btn {
+    min-height: 32px !important;
+    padding: 0 11px !important;
+    font-size: 12.5px !important;
+    flex: 0 0 auto !important;
+  }
+  /* Banner cookie dibuat ringkas agar tidak menutupi separuh layar berita. */
+  body.news-page .nexshop-cookie-banner { padding: 14px !important; }
+  body.news-page .nexshop-cookie-banner p {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+  body.news-page .nexshop-cookie-actions { grid-template-columns: 1fr 1fr !important; }
+  body.news-page .nexshop-cookie-button {
+    min-height: 40px !important;
+    font-size: 12.5px !important;
+    width: auto !important;
+  }
   body.news-page .nws-masthead { padding: 18px 0 16px !important; }
   body.news-page .nws-masthead__brand { font-size: 26px !important; }
   body.news-page .nws-masthead__brand img { height: 32px !important; }
@@ -685,7 +728,8 @@ body.news-page .nx-footer--news {
   body.news-page .nws-search__input { width: auto !important; }
   body.news-page .nws-masthead__date { display: none !important; }
   body.news-page .articles-grid { grid-template-columns: 1fr !important; }
-  body.news-page .hero-article { min-height: 280px !important; }
+  body.news-page .hero-article { min-height: 300px !important; }
+  body.news-page .hero-article .card-meta { color: rgba(255, 255, 255, .88) !important; }
   body.news-page .hero-title { font-size: 22px !important; margin: 12px 18px 8px !important; }
   body.news-page .hero-excerpt { margin: 0 18px 10px !important; }
   body.news-page .hero-article .article-cat-badge { margin: 18px 18px 0 !important; }

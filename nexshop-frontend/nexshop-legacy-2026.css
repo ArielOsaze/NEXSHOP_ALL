@@ -45,6 +45,9 @@ body:not(.nx26) .nx-site-header {
 body:not(.nx26) .top-in,
 body:not(.nx26) .nx-header-inner {
   max-width: 1280px !important;
+  /* Kalau ruang sempit, header membungkus daripada tombol saling menimpa. */
+  flex-wrap: wrap;
+  row-gap: 8px;
 }
 
 body:not(.nx26) .brand,
