@@ -30,15 +30,12 @@
         return;
     }
 
-    try {
-        if (!isAdmin) {
-            // Situs publik hanya punya tema terang; preferensi "dark" lama tidak dipakai lagi.
-            apply("light", false);
-            return;
-        }
-        const saved = localStorage.getItem("nexshop-admin-theme");
-        apply(saved === "light" ? "light" : "dark", true);
-    } catch {
-        apply(isAdmin ? "dark" : "light", isAdmin);
-    }
+    /**
+     * Situs hanya punya satu tema: terang.
+     *
+     * Dulu admin memaksa `dark` secara default. Akibatnya `color-scheme: dark`
+     * membuat input, autofill, dan widget Turnstile di halaman login admin
+     * dirender gelap, padahal panelnya terang. Sekarang admin ikut terang.
+     */
+    apply("light", isAdmin);
 })();

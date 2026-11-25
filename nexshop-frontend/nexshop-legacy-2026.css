@@ -54,6 +54,12 @@ body:not(.nx26) .nx-brand {
   font-weight: 700 !important;
 }
 
+/* Situs hanya punya satu tema (terang); kontrol ganti tema tidak punya efek. */
+body:not(.nx26) .theme-toggle,
+body:not(.nx26) #themeToggle {
+  display: none !important;
+}
+
 /**
  * Satu logo untuk semua halaman lama.
  *
