@@ -241,8 +241,13 @@
        */
       const banner = document.querySelector(".nx26-hero2-banner");
       const first = state.games[0];
-      if (banner && first && first.logo) {
-        banner.style.setProperty("--hero-art", `url("${nxImg(first.logo, 640)}")`);
+      if (banner) {
+        /**
+         * Latar promo memakai splash art asli, bukan logo katalog: logo Mobile Legends
+         * hanya wordmark emas di latar hitam sehingga saat di-blur terlihat seperti
+         * kotak gelap kosong. Splash art memberi tekstur dan warna game yang nyata.
+         */
+        banner.style.setProperty("--hero-art", 'url("/images/hero-promo-mlbb.jpg")');
       }
 
       const miniPrice = byId("miniGamePrice");
