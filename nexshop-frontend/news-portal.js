@@ -141,6 +141,33 @@
         return "";
     }
 
+    /* Sampul kategori dipakai saat artikel tidak punya foto atau fotonya 404.
+       Berkas statis di /images/news-fallback/ dibuat sekali, bukan kotak abu-abu. */
+    var FALLBACK_KATEGORI = {
+        teknologi: 1, esports: 1, gaming: 1, olahraga: 1, internasional: 1,
+        ekonomi: 1, kesehatan: 1, nasional: 1, hiburan: 1
+    };
+
+    function fallbackImage(category) {
+        var k = String(category || "").toLowerCase().trim();
+        return "/images/news-fallback/" + (FALLBACK_KATEGORI[k] ? k : "umum") + ".jpg";
+    }
+
+    function imgTag(src, fallback, alt, eager) {
+        return '<img src="' + esc(src) + '" data-fallback="' + esc(fallback) + '" alt="'
+            + esc(alt || "") + '" loading="' + (eager ? "eager" : "lazy") + '" decoding="async">';
+    }
+
+    /* Gambar yang gagal dimuat (404 dari data lama) langsung diganti sampul
+       kategori. Listener capture dipasang sekali, bukan atribut onerror
+       karena CSP produksi melarang skrip inline. */
+    document.addEventListener("error", function (event) {
+        var img = event.target;
+        if (!img || img.tagName !== "IMG" || !img.getAttribute) return;
+        var fb = img.getAttribute("data-fallback");
+        if (fb && img.getAttribute("src") !== fb) img.setAttribute("src", fb);
+    }, true);
+
     /* Satu tempat yang menentukan bentuk URL artikel. Dipakai semua kartu,
        supaya tidak ada kartu yang diam-diam memakai .html lagi.
        URL bersih /berita/:slug adalah kontrak produksi
@@ -214,13 +241,10 @@
         var badge = article.category
             ? '<span class="article-cat-badge">' + esc(article.category) + "</span>"
             : "";
-        var media = safeUrl(article.image_url)
-            ? '<div class="hero-media">'
-                + '<img src="' + esc(safeUrl(article.image_url)) + '" alt="'
-                + esc(article.image_alt || article.title || "") + '" loading="eager" decoding="async">'
-                + badge + "</div>"
-            : '<div class="hero-media"><div class="hero-media__empty">'
-                + '<i class="ph-duotone ph-newspaper" aria-hidden="true"></i></div>' + badge + "</div>";
+        var heroSrc = safeUrl(article.image_url) || fallbackImage(article.category);
+        var media = '<div class="hero-media">'
+            + imgTag(heroSrc, fallbackImage(article.category), article.image_alt || article.title, true)
+            + badge + "</div>";
 
         return '<a class="hero-article" href="' + esc(articlePath(article.slug)) + '">'
             + media
@@ -238,16 +262,11 @@
 
     function renderSideItem(article) {
         var src = safeUrl(article.image_url);
-        /* PENTING: kalau berita belum punya foto, JANGAN biarkan wadahnya
-           kosong -- dulu baris ini hanya membuat <span> tanpa isi, sehingga
-           di halaman muncul kotak abu-abu kosong yang terlihat seperti
-           gambar rusak (dilaporkan pemilik toko: "thumbnail foto berita
-           gada"). Sekarang dipakai ikon surat kabar sebagai penanda, sama
-           seperti yang sudah dipakai kartu grid di renderCard(). */
-        var media = src
-            ? '<span class="nws-side-item__media"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></span>'
-            : '<span class="nws-side-item__media nws-side-item__media--empty" aria-hidden="true">'
-                + '<i class="ph-duotone ph-newspaper"></i></span>';
+        var fb = fallbackImage(article.category);
+        /* Foto yang hilang diganti sampul kategori: kartu tetap punya gambar,
+           tidak ada kotak abu-abu atau ikon surat kabar yang terlihat rusak. */
+        var media = '<span class="nws-side-item__media">'
+            + imgTag(src || fb, fb, "") + '</span>';
         return '<a class="nws-side-item" href="' + esc(articlePath(article.slug)) + '">'
             + media
             + "<span>"
@@ -260,12 +279,11 @@
        produksi (regtest/qa_news_pagination_production.js) — jangan diganti. */
     function renderCard(article) {
         var src = safeUrl(article.image_url);
+        var fb = fallbackImage(article.category);
         return '<a class="article-card" href="' + esc(articlePath(article.slug)) + '">'
-            + (src
-                ? '<div class="article-card__media"><img src="' + esc(src) + '" alt="'
-                    + esc(article.image_alt || article.title || "") + '" loading="lazy" decoding="async"></div>'
-                : '<div class="article-card__media article-card__media--empty" aria-hidden="true">'
-                    + '<i class="ph-duotone ph-newspaper"></i></div>')
+            + '<div class="article-card__media">'
+            + imgTag(src || fb, fb, article.image_alt || article.title)
+            + '</div>'
             + (article.category
                 ? '<span class="article-cat-badge">' + esc(article.category) + "</span>"
                 : "")
@@ -1064,9 +1082,10 @@ function renderSubscribe() {
                 if (!daftar.length) { wadah.hidden = true; return; }
                 wadah.hidden = false;
                 list.innerHTML = daftar.map(function (a) {
-                    var img = a.image_url
-                        ? '<img class="nws-editor__img" src="' + esc(a.image_url) + '" alt="' + esc(a.image_alt || a.title) + '" loading="lazy">'
-                        : "";
+                    var fb = fallbackImage(a.category);
+                    var img = '<img class="nws-editor__img" src="' + esc(safeUrl(a.image_url) || fb)
+                        + '" data-fallback="' + esc(fb) + '" alt="' + esc(a.image_alt || a.title)
+                        + '" loading="lazy" decoding="async">';
                     return '<a class="nws-editor__kartu" href="' + esc(articlePath(a.slug)) + '">'
                         + img
                         + '<span class="nws-editor__kategori">' + esc(a.category || "") + "</span>"
