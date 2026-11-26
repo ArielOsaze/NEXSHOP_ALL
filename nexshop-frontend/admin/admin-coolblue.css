@@ -225,3 +225,23 @@ a,
   background-color: var(--admin-blue-strong) !important;
   border-color: var(--admin-blue-strong) !important;
 }
+
+/* Tanpa prefix shell: berlaku di semua tabel admin */
+.table .btn,
+.table button {
+  background-color: var(--admin-blue) !important;
+  border-color: var(--admin-blue) !important;
+  color: #fff !important;
+  border-radius: 9px;
+  font-weight: 600;
+}
+.table .btn:hover,
+.table button:hover {
+  background-color: var(--admin-blue-strong) !important;
+  border-color: var(--admin-blue-strong) !important;
+}
+.btn-warning {
+  background-color: var(--admin-blue) !important;
+  border-color: var(--admin-blue) !important;
+  color: #fff !important;
+}
