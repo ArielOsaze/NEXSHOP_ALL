@@ -9,8 +9,15 @@ const button = document.getElementById("loginButton");
 
 async function finishGoogleLogin(data) {
     localStorage.setItem(PUBLIC_TOKEN_STORAGE_KEY, data.token);
-    localStorage.setItem("nexshop_user", JSON.stringify(data.user));
-    window.location.assign("/");
+    let user = data.user || null;
+    if (!user) {
+        try {
+            const profil = await fetch(`${API_BASE}/users/me`, { headers: { Authorization: `Bearer ${data.token}` } });
+            if (profil.ok) user = (await profil.json()).user || (await profil.json()) || null;
+        } catch (_) {}
+    }
+    if (user) localStorage.setItem("nexshop_user", JSON.stringify(user));
+    window.location.assign("/riwayat");
 }
 
 async function initPublicLoginSecurity() {
@@ -81,7 +88,7 @@ form.addEventListener("submit", async (event) => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok || !data.token) {
             window.NexShopAuthSecurity?.resetCaptcha("public-login");
-            throw new Error(data.message || "Login gagal. Coba lagi.");
+            throw new Error(data.message || `Login gagal (HTTP ${response.status}). Coba lagi.`);
         }
 
         window.NexShopAuthSecurity?.resetCaptcha("public-login");
