@@ -319,3 +319,11 @@ a,
   border-radius: 999px;
   background: var(--admin-blue);
 }
+
+/* Reset padding kartu admin yang terwarisi aturan kartu publik (0 0 12px) */
+.card {
+  padding: 18px 20px !important;
+}
+.dash-stat.card {
+  padding: 20px 20px 18px !important;
+}
