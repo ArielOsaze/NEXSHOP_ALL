@@ -1,0 +1,29 @@
+/* Ukuran logo merek seragam di semua halaman */
+.nx26-brand img,
+.w-brand img,
+.brand img,
+header.top .brand img,
+.nws-masthead__brand img,
+.rs-brand img,
+.tv-portal-brand img,
+.login-brand img,
+.admin-brand img {
+  height: 36px !important;
+  width: auto !important;
+  max-width: 160px !important;
+  display: block;
+}
+@media (max-width: 640px) {
+  .nx26-brand img,
+  .w-brand img,
+  .brand img,
+  header.top .brand img,
+  .nws-masthead__brand img,
+  .rs-brand img,
+  .tv-portal-brand img,
+  .login-brand img,
+  .admin-brand img {
+    height: 30px !important;
+    max-width: 132px !important;
+  }
+}
