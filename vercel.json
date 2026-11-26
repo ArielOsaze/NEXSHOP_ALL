@@ -13,6 +13,18 @@
   },
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/berita/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/berita/news-sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/berita/:slug",
       "destination": "/berita-artikel"
     },

@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
 
-# Portal berita
 Sitemap: https://nexshop.cloud/sitemap.xml
-Sitemap: https://nexshop.cloud/berita/sitemap.xml
-Sitemap: https://nexshop.cloud/berita/news-sitemap.xml

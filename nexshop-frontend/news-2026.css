@@ -809,3 +809,10 @@ body.news-page .idx-item__judul:hover {
   color: #111827 !important;
   text-decoration: none !important;
 }
+
+/* Cegah teks keluar dari kotaknya di sidebar berita */
+.nws-popular__item{min-width:0}
+.nws-popular__rank{flex:0 0 34px!important;min-width:34px!important;width:34px!important;text-align:left}
+.nws-popular__title{min-width:0;overflow-wrap:anywhere}
+.nws-market__list{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.nws-market__list::-webkit-scrollbar{display:none}
