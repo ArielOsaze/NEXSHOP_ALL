@@ -125,3 +125,7 @@ body.wallet-page{margin:0;background:var(--w-canvas);color:var(--w-ink);font-fam
   .w-noms{grid-template-columns:repeat(2,minmax(0,1fr))}
   .w-head h1{font-size:24px}
 }
+.w-hero-id{color:rgba(255,255,255,.9)}
+.w-pay{align-self:start}
+.w-nom .w-fav{top:-7px;right:10px}
+.w-hero-actions{position:relative;z-index:2}
