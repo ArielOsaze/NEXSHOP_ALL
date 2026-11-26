@@ -4083,3 +4083,14 @@ body.news-page .nws-spotlight__rail{box-sizing:border-box!important;max-width:10
 body.news-page .nws-ticker__label{white-space:nowrap!important;flex:0 0 auto!important;padding:0 12px!important;position:static!important}
 body.news-page .nws-market__name,body.news-page .nws-market__value{white-space:nowrap!important}
 body.news-page .nws-ticker{overflow:hidden!important}
+
+/* Section kategori ala portal besar */
+.nws-cat-section{margin:26px 0 8px}
+.nws-cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--nws-ink,#0f172a);padding-bottom:8px;margin-bottom:14px}
+.nws-cat-head h2{margin:0;font-size:18px;letter-spacing:.02em;text-transform:uppercase}
+.nws-cat-head a{font-size:12px;font-weight:700;color:var(--nws-accent,#0060AF);text-decoration:none}
+.nws-cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.nws-cat-card .card-title{font-size:14.5px}
+.nws-cat-card .card-meta{font-size:11.5px;color:#5F6B7F;margin-top:4px}
+@media (max-width:860px){.nws-cat-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.nws-cat-grid{grid-template-columns:1fr}}
