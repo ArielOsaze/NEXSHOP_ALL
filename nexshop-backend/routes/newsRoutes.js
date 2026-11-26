@@ -1,5 +1,11 @@
 const express = require("express");
 const router = express.Router();
+const cachePublik = (req, res, next) => {
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600");
+    res.set("CDN-Cache-Control", "public, s-maxage=300, stale-while-revalidate=86400");
+    res.set("Vercel-CDN-Cache-Control", "public, s-maxage=300, stale-while-revalidate=86400");
+    next();
+};
 const articleController = require("../controllers/newsArticleController");
 const marketDataController = require("../controllers/marketDataController");
 const subscriberController = require("../controllers/newsSubscriberController");
@@ -24,7 +30,7 @@ const adminMiddleware = require("../middleware/adminMiddleware");
 
 // Public endpoints (tidak butuh auth)
 // ─────────────────────────────────────────────────────────────────────────────
-router.get("/articles",      articleController.getPublicArticles);
+router.get("/articles", cachePublik,      articleController.getPublicArticles);
 router.get("/articles/:slug", articleController.getPublicArticleBySlug);
 
 // Daftar kategori yang benar-benar ada (dipakai menu kategori portal).

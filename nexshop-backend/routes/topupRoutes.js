@@ -5,6 +5,8 @@ const router = express.Router();
 // setiap kunjungan menunggu supplier + Supabase (terukur 5-15 detik).
 const cacheKatalogPublik = (req, res, next) => {
     res.set("Cache-Control", "public, s-maxage=120, stale-while-revalidate=600");
+    res.set("CDN-Cache-Control", "public, s-maxage=600, stale-while-revalidate=86400");
+    res.set("Vercel-CDN-Cache-Control", "public, s-maxage=600, stale-while-revalidate=86400");
     next();
 };
 const topupController = require("../controllers/topupController");
