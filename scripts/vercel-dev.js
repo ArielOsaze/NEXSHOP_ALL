@@ -102,7 +102,15 @@ const server = http.createServer((req, res) => {
         return app(req, res);
     }
 
-    const berkas = berkasUntuk(req.url);
+    // Clean URL artikel: /berita/<slug> disajikan oleh berita-artikel.html,
+    // skrip halaman membaca slug dari location.pathname.
+    let jalurBerkas = req.url;
+    const artikel = urlPath.match(/^\/berita\/([^/]+)$/);
+    if (artikel && !["indeks", "kategori", "sitemap.xml", "rss.xml"].includes(artikel[1])) {
+        jalurBerkas = "/berita-artikel.html";
+    }
+
+    const berkas = berkasUntuk(jalurBerkas);
     if (!berkas) {
         res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
         return res.end("404");

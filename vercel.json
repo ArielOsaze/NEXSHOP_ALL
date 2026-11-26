@@ -13,6 +13,10 @@
   },
   "rewrites": [
     {
+      "source": "/berita/:slug",
+      "destination": "/berita-artikel.html"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api"
     }
