@@ -247,7 +247,7 @@
          * hanya wordmark emas di latar hitam sehingga saat di-blur terlihat seperti
          * kotak gelap kosong. Splash art memberi tekstur dan warna game yang nyata.
          */
-        banner.style.setProperty("--hero-art", 'url("/images/hero-promo-mlbb.jpg")');
+        banner.style.setProperty("--hero-art", 'url("/images/hero-promo-hd.jpg")');
       }
 
       const miniPrice = byId("miniGamePrice");
