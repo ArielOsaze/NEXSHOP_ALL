@@ -1360,3 +1360,10 @@ body.rs-portal-page .tv-auth-intro .ax-panel.pr-hero-welcome {
   overflow: hidden;
 }
 body.rs-portal-page .tv-auth-intro .ax-stats { margin-bottom: 0 !important; }
+@media (max-width:640px){
+  .rs-subnav .rs-container{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:4px;padding-top:6px;padding-bottom:6px}
+  .rs-subnav .rs-subnav-cta{margin-left:0!important;width:100%;justify-content:center;border:1px solid var(--rs-line);white-space:normal!important}
+  .rs-subnav a{min-height:36px;padding:6px 10px}
+}
+.rs-container{max-width:100%!important}
+.rs-tier b,.rs-tier-name{overflow-wrap:anywhere}

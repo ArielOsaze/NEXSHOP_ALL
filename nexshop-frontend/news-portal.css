@@ -4071,3 +4071,12 @@ body.news-page .nexshop-cookie-button--primary {
 .nws-ticker__label { background: var(--nx-action) !important; color: var(--nx-on-action) !important; }
 .nexshop-cookie-button--primary { background: var(--nx-action) !important; border-color: var(--nx-action) !important; color: var(--nx-on-action) !important; }
 .nexshop-cookie-button--primary:hover { background: var(--nx-action-hover) !important; border-color: var(--nx-action-hover) !important; }
+@media (max-width:640px){
+  body.news-page .nws-market{overflow-x:auto!important}
+  body.news-page .nws-market__item{flex:0 0 auto}
+  body.news-page .nws-ticker__label{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+  body.news-page .article-card .card-title{overflow-wrap:anywhere!important;padding-right:2px!important}
+  body.news-page .nws-shell{overflow-x:clip!important}
+  body.news-page .nws-spotlight__rail{min-width:0!important;max-width:100%!important}
+}
+body.news-page .nws-spotlight__rail{box-sizing:border-box!important;max-width:100%!important;min-width:0!important}

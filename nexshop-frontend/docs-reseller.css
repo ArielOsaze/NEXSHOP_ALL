@@ -1271,3 +1271,9 @@ html body.reseller-docs-page .docs-nav-section * {
     pre{overflow-x:auto;max-width:100%}
 code{white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;max-width:100%;display:inline}
 
+@media (max-width:900px){
+  .docs-layout{grid-template-columns:1fr!important}
+  .docs-content,.docs-section,.docs-cta-banner{min-width:0!important;max-width:100%!important}
+  .docs-endpoint-header{flex-wrap:wrap!important}
+  .docs-endpoint-header code,.docs-endpoint-header pre{white-space:pre-wrap!important;word-break:break-word!important;min-width:0!important}
+}
