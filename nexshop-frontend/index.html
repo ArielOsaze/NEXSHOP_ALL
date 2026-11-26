@@ -207,6 +207,28 @@
           </div>
         </div>
 
+        <div class="nx26-step2" data-order-panel="pulsa" hidden>
+          <span class="nx26-step2-num">1</span>
+          <div class="nx26-step2-body">
+            <label class="nx26-label" for="pulsaOperator">Operator</label>
+            <select class="nx26-select" id="pulsaOperator"><option value="">Memuat…</option></select>
+            <label class="nx26-label" for="pulsaNomor" style="margin-top:10px">Nomor HP</label>
+            <input class="nx26-input" id="pulsaNomor" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="off">
+            <p class="nx26-step2-hint">Pilih nominal, lalu lanjut ke pembayaran.</p>
+            <div class="nx26-nominals" id="pulsaNominals" style="margin-top:8px"></div>
+          </div>
+        </div>
+
+        <div class="nx26-step2" data-order-panel="pln" hidden>
+          <span class="nx26-step2-num">1</span>
+          <div class="nx26-step2-body">
+            <label class="nx26-label" for="plnId">ID Pelanggan / Meter</label>
+            <input class="nx26-input" id="plnId" inputmode="numeric" placeholder="Contoh: 12345678901" autocomplete="off">
+            <p class="nx26-step2-hint">Token listrik masuk otomatis setelah pembayaran.</p>
+            <div class="nx26-nominals" id="plnNominals" style="margin-top:8px"></div>
+          </div>
+        </div>
+
         <div class="nx26-quick-foot">
           <div class="nx26-quick-total">
             <small>Total bayar</small>
@@ -432,6 +454,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script src="/game-picker.js?v=20261127-g1" defer></script>
+<script src="/quick-ppob.js?v=20261127-q1" defer></script>
 <script src="/shell.js?v=20261126-r1" defer></script>
 <script src="/nav-mobile.js?v=20261127-r1" defer></script>
 </body>
