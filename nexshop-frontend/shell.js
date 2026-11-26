@@ -65,3 +65,64 @@
     bottomNav();
   });
 })();
+
+/* Sinkronkan header dengan sesi tersimpan di semua halaman.
+   Halaman baru (beranda fintech, riwayat, invoice) tidak memuat script.js,
+   jadi tanpa ini header tetap menampilkan "Masuk / Daftar" walau sudah login. */
+(function () {
+  "use strict";
+  var KUNCI_TOKEN = "nexshop-public-token";
+  var KUNCI_USER = "nexshop_user";
+
+  function token() {
+    try { return localStorage.getItem(KUNCI_TOKEN) || localStorage.getItem("token") || ""; } catch (e) { return ""; }
+  }
+  function user() {
+    try { return JSON.parse(localStorage.getItem(KUNCI_USER) || "null"); } catch (e) { return null; }
+  }
+
+  function terapkan(u) {
+    var masuk = document.querySelector('.nx26-header-actions a[href="/login"], .header-actions a[href="/login"]');
+    var avatar = document.querySelector('.nx26-avatar[href="/login"], .header-actions a[aria-label="Akun"]');
+    if (!masuk) return;
+    if (!u) return;
+    var nama = String(u.fullname || u.name || u.email || "Akun").trim().split(/\s+/)[0];
+    masuk.textContent = nama;
+    masuk.setAttribute("href", "/riwayat");
+    masuk.setAttribute("aria-label", "Akun " + (u.fullname || nama));
+    if (avatar) {
+      avatar.setAttribute("href", "/riwayat");
+      avatar.setAttribute("aria-label", "Akun " + (u.fullname || nama));
+      var foto = u.avatar_url || u.avatar || u.picture || "";
+      if (foto) {
+        avatar.innerHTML = "";
+        avatar.style.backgroundImage = "url('" + String(foto).replace(/'/g, "%27") + "')";
+        avatar.style.backgroundSize = "cover";
+        avatar.style.backgroundPosition = "center";
+      } else {
+        avatar.innerHTML = "";
+        avatar.textContent = nama.charAt(0).toUpperCase();
+        avatar.classList.add("has-initial");
+      }
+    }
+  }
+
+  function sinkron() {
+    if (!token()) return;
+    var u = user();
+    if (u) { terapkan(u); return; }
+    fetch("/api/users/me", { headers: { Authorization: "Bearer " + token(), Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var profil = d && (d.user || d.data || d);
+        if (profil && (profil.email || profil.fullname)) {
+          try { localStorage.setItem(KUNCI_USER, JSON.stringify(profil)); } catch (e) {}
+          terapkan(profil);
+        }
+      })
+      .catch(function () {});
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sinkron);
+  else sinkron();
+})();

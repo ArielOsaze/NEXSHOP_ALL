@@ -1203,3 +1203,9 @@ body.page-login input,body.page-login select{color-scheme:light!important;backgr
 body.page-login input:-webkit-autofill,body.page-login input:-webkit-autofill:hover,body.page-login input:-webkit-autofill:focus{
   -webkit-text-fill-color:#0F172A!important;-webkit-box-shadow:0 0 0 1000px #fff inset!important;caret-color:#0F172A!important
 }
+body.page-login .pw-lihat{min-width:42px!important;width:42px!important;padding:0!important;right:4px!important;background:transparent!important;border:0!important}
+body.page-login .pw-lihat svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.page-login .pw-lihat .pw-ikon--sembunyi{display:none}
+body.page-login .pw-lihat.is-visible .pw-ikon--lihat{display:none}
+body.page-login .pw-lihat.is-visible .pw-ikon--sembunyi{display:block}
+body.page-login .pw-wrap>input{padding-right:54px!important}
