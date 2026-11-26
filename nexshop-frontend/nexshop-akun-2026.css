@@ -1198,3 +1198,8 @@ body.page-gobiz .gobiz-footlink a:hover {
     break-inside: avoid;
   }
 }
+body.page-login main,body.page-login .akun-shell{padding-bottom:180px!important}
+body.page-login input,body.page-login select{color-scheme:light!important;background-color:#fff!important;color:#0F172A!important}
+body.page-login input:-webkit-autofill,body.page-login input:-webkit-autofill:hover,body.page-login input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#0F172A!important;-webkit-box-shadow:0 0 0 1000px #fff inset!important;caret-color:#0F172A!important
+}
