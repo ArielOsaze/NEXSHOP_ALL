@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Banner promo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081426"/>
+      <stop offset=".55" stop-color="#0d2340"/>
+      <stop offset="1" stop-color="#132f52"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4655"/>
+      <stop offset="1" stop-color="#b3202c"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="520" fill="url(#bg)"/>
+
+  <!-- garis grid halus -->
+  <g stroke="#7fb2ff" stroke-opacity=".10" stroke-width="1">
+    <path d="M0 130h1600M0 260h1600M0 390h1600"/>
+    <path d="M200 0v520M500 0v520M800 0v520M1100 0v520M1400 0v520"/>
+  </g>
+
+  <!-- bentuk V besar -->
+  <path d="M980 40h210l-235 440H745z" fill="url(#red)" opacity=".92"/>
+  <path d="M1160 40h150l-190 356-86-160z" fill="#ff6b78" opacity=".55"/>
+
+  <!-- panel miring -->
+  <path d="M0 380 420 210l90 160L120 520H0z" fill="#0a1b31" opacity=".85"/>
+  <path d="M0 430 330 300l40 70L0 500z" fill="url(#red)" opacity=".35"/>
+
+  <!-- aksen garis -->
+  <path d="M700 470h520" stroke="#ff4655" stroke-width="3" opacity=".5"/>
+  <circle cx="1330" cy="120" r="64" fill="none" stroke="#ff4655" stroke-opacity=".35" stroke-width="2"/>
+  <circle cx="1330" cy="120" r="30" fill="none" stroke="#ff4655" stroke-opacity=".25" stroke-width="2"/>
+
+  <rect width="1600" height="520" fill="url(#sheen)"/>
+</svg>

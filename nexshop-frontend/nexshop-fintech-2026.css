@@ -2249,3 +2249,5 @@ html{color-scheme:light!important}
     caret-color:#0F172A!important;
   }
 }
+.nx26-cta{background-image:url("/images/promo-banner-valorant.svg")!important;background-size:cover!important;background-position:center!important}
+.nx26-cta p{color:rgba(255,255,255,.93)!important;font-size:14px!important}
