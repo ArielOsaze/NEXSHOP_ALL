@@ -164,9 +164,19 @@
           <span class="nx26-step2-num">1</span>
           <div class="nx26-step2-body">
             <label class="nx26-label" for="orderGame">Pilih game</label>
-            <select class="nx26-select" id="orderGame" aria-label="Pilih game">
-              <option value="">Memuat katalog…</option>
-            </select>
+            <div class="nx-pick" id="gamePick">
+              <button type="button" class="nx-pick__btn" id="gamePickBtn" aria-haspopup="listbox" aria-expanded="false">
+                <span id="gamePickLabel">Memuat katalog…</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="nx-pick__panel" id="gamePickPanel" hidden>
+                <input type="search" class="nx-pick__search" id="gamePickSearch" placeholder="Cari game…" autocomplete="off" aria-label="Cari game">
+                <div class="nx-pick__list" id="gamePickList" role="listbox" aria-label="Daftar game"></div>
+              </div>
+              <select class="nx26-select" id="orderGame" aria-label="Pilih game" hidden>
+                <option value="">Memuat katalog…</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -421,6 +431,7 @@
 <script src="/home-order.js?v=20261127-r1" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
+<script src="/game-picker.js?v=20261127-g1" defer></script>
 <script src="/shell.js?v=20261126-r1" defer></script>
 <script src="/nav-mobile.js?v=20261127-r1" defer></script>
 </body>

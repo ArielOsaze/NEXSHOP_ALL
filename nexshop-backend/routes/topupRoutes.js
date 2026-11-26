@@ -1,5 +1,12 @@
 const express = require("express");
 const router = express.Router();
+
+// Cache katalog publik di CDN Vercel. Data katalog berubah lambat; tanpa ini
+// setiap kunjungan menunggu supplier + Supabase (terukur 5-15 detik).
+const cacheKatalogPublik = (req, res, next) => {
+    res.set("Cache-Control", "public, s-maxage=120, stale-while-revalidate=600");
+    next();
+};
 const topupController = require("../controllers/topupController");
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
@@ -37,16 +44,16 @@ const directTokoVoucherPurchaseLimiter = rateLimit({
 // Tiga route ini menggantikan pola "tarik seluruh katalog sekali jalan".
 // Kartu dikirim per halaman, dan pencariannya dijalankan server atas SELURUH
 // indeks katalog -- jadi produk yang kartunya belum termuat tetap ketemu.
-router.get("/catalog/games", publicCatalogLimiter, optionalAuthMiddleware, topupController.getCatalogGames);
-router.get("/catalog/operators", publicCatalogLimiter, optionalAuthMiddleware, topupController.getCatalogOperators);
-router.get("/catalog/group/:jenis/slug/:slug", publicCatalogLimiter, optionalAuthMiddleware, topupController.getCatalogGroupBySlug);
-router.get("/catalog/group/:jenis/:id/products", publicCatalogLimiter, optionalAuthMiddleware, topupController.getCatalogGroupProducts);
+router.get("/catalog/games", cacheKatalogPublik, publicCatalogLimiter, optionalAuthMiddleware, topupController.getCatalogGames);
+router.get("/catalog/operators", cacheKatalogPublik, publicCatalogLimiter, optionalAuthMiddleware, topupController.getCatalogOperators);
+router.get("/catalog/group/:jenis/slug/:slug", cacheKatalogPublik, publicCatalogLimiter, optionalAuthMiddleware, topupController.getCatalogGroupBySlug);
+router.get("/catalog/group/:jenis/:id/products", cacheKatalogPublik, publicCatalogLimiter, optionalAuthMiddleware, topupController.getCatalogGroupProducts);
 
 // Endpoint lama tetap ada supaya integrasi/halaman yang belum dimigrasi
 // tidak rusak mendadak.
-router.get("/public-catalog", publicCatalogLimiter, optionalAuthMiddleware, topupController.getPublicCatalog);
+router.get("/public-catalog", cacheKatalogPublik, publicCatalogLimiter, optionalAuthMiddleware, topupController.getPublicCatalog);
 
-router.get("/products", publicCatalogLimiter, optionalAuthMiddleware, topupController.getProducts);
+router.get("/products", cacheKatalogPublik, publicCatalogLimiter, optionalAuthMiddleware, topupController.getProducts);
 router.post("/check-nickname", checkNicknameLimiter, topupController.checkNicknameHandler); // publik — cek akun sebelum checkout
 router.post("/validate-promo", promoValidationLimiter, topupController.validatePromo); // publik — tombol "Terapkan" kode promo di halaman topup
 // Publik tapi di-rate-limit KETAT: tiap cek tagihan motong saldo TokoVoucher
