@@ -2173,3 +2173,13 @@ body.nx26, body.nx26 * { font-family: "Segoe UI", Arial, Helvetica, sans-serif !
 .nx26-cta{position:relative;overflow:hidden;background-image:url("/images/hero-promo-mlbb.jpg")!important;background-size:cover!important;background-position:center 30%!important}
 .nx26-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,32,64,.92),rgba(0,32,64,.55));pointer-events:none}
 .nx26-cta > *{position:relative;z-index:1}
+
+/* Kartu katalog: tanpa badge menutupi gambar, tanpa tombol semu. */
+body.nx26 .nx-product-card{padding:0 0 12px!important;border-radius:14px!important;background:#fff!important;gap:0}
+body.nx26 .nx-product-card::before,
+body.nx26 .nx-product-card::after{content:none!important;display:none!important}
+body.nx26 .nx-product-card .nx-product-logo{aspect-ratio:1/1!important;padding:16px!important;background:#F7F9FC!important;margin:0 0 10px!important}
+body.nx26 .nx-product-card > strong{margin:0 12px!important;font-size:13px!important;line-height:1.35!important;min-height:2.7em!important}
+body.nx26 .nx-product-card > small{margin:2px 12px 0!important;font-size:11px!important}
+body.nx26 .nx-product-price{margin:auto 12px 0!important;padding-top:10px!important;font-size:12.5px!important;border-top:1px solid var(--nx26-line);margin-top:10px!important}
+body.nx26 .nx-product-card:hover{transform:translateY(-2px)!important;box-shadow:0 8px 24px rgba(16,42,80,.10)!important}
