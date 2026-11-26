@@ -333,3 +333,19 @@ body .card {
 body .dash-stat.card {
   padding: 20px 20px 18px !important;
 }
+
+/* Napas vertikal kartu statistik */
+body .dash-stat.card {
+  gap: 8px !important;
+  padding: 22px 22px 20px !important;
+}
+body .dash-stat.card small {
+  margin-bottom: 4px !important;
+}
+body .dash-stat.card h2 {
+  margin: 0 0 6px !important;
+}
+body .dash-stat.card .dash-stat-note {
+  margin-top: 0 !important;
+  min-height: 3.2em;
+}
