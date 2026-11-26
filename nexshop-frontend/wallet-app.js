@@ -46,7 +46,7 @@
       document.querySelectorAll("#nominalCepat button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
       b.setAttribute("aria-pressed", "true");
       nominalTerpilih = Number(b.dataset.nom);
-      el("nominal").value = String(nominalTerpilih);
+      el("nominal").value = Number(nominalTerpilih).toLocaleString("id-ID");
     });
   });
 
@@ -56,7 +56,7 @@
     var btn = el("btnTopup");
     btn.disabled = true;
     el("topupStatus").textContent = "Membuat tagihan…";
-    el("qrBox").style.display = "none";
+    el("qrBox").hidden = true; el("qrBox").style.display = "none";
 
     fetch(API + "/wallet/topup", {
       method: "POST",
@@ -67,12 +67,12 @@
       .then(function (res) {
         if (!res.ok) throw new Error(res.d.message || "Gagal membuat tagihan");
         el("topupStatus").textContent = "Tagihan dibuat. Scan QRIS di bawah.";
-        if (res.d.qr_image) { el("qrImg").src = res.d.qr_image; el("qrBox").style.display = "block"; }
+        if (res.d.qr_image) { el("qrImg").src = res.d.qr_image; el("qrBox").hidden = false; el("qrBox").style.display = "block"; }
         if (res.d.payment_url) {
           var link = el("qrLink");
           link.href = res.d.payment_url;
           link.style.display = res.d.qr_image ? "none" : "block";
-          el("qrBox").style.display = "block";
+          el("qrBox").hidden = false; el("qrBox").style.display = "block";
         }
         mulaiPoll(res.d.topup_id);
       })

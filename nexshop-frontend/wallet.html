@@ -14,7 +14,7 @@
   .wallet-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
   .wallet-head h1{font-size:24px;margin:0}
   .wallet-saldo{background:#0F2A4A;color:#fff;border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .wallet-saldo small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9DB6D4}
+  .wallet-saldo small{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9DB6D4}
   .wallet-saldo strong{font-size:32px;font-variant-numeric:tabular-nums}
   .wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
   .wallet-card{background:#fff;border:1px solid #E4E9F2;border-radius:14px;padding:18px}
@@ -67,7 +67,7 @@
       <input class="wallet-input" id="nominal" inputmode="numeric" placeholder="100000" autocomplete="off">
       <button class="wallet-btn" id="btnTopup" type="button">Buat QRIS</button>
       <p class="wallet-status" id="topupStatus"></p>
-      <div class="wallet-qr" id="qrBox">
+      <div class="wallet-qr" id="qrBox" hidden>
         <img id="qrImg" alt="QRIS top up saldo">
         <p class="wallet-status">Scan QRIS, saldo masuk otomatis setelah pembayaran terverifikasi.</p>
         <a class="wallet-btn" id="qrLink" href="#" target="_blank" rel="noopener" style="display:none;text-align:center;line-height:46px;text-decoration:none">Buka halaman pembayaran</a>
@@ -86,3 +86,4 @@
 <script src="/shell.js?v=20261126-r1"></script>
 </body>
 </html>
+<style>.wallet-qr[hidden]{display:none!important}</style>
