@@ -237,6 +237,7 @@ app.use(express.static(path.join(__dirname, "public")));
 // API Routes
 // =========================
 app.get("/api/sitemap", sitemapController.generateSitemap);
+app.get("/sitemap.xml", sitemapController.generateSitemap);
 app.use("/api/seo", seoRoutes);
 app.use("/api/docs", docsRoutes);
 app.use("/api/auth", authRoutes);
