@@ -881,3 +881,12 @@ img { max-width: 100%; height: auto; }
 img, .nx-product-logo, .nx26-product-logo {
   background-image: none !important;
 }
+
+/* Cegah dark-mode otomatis browser */
+html{color-scheme:light!important}
+@media (prefers-color-scheme:dark){
+  html,body{background:#F4F7FB!important;color:#0F172A!important}
+  input,select,textarea{background:#fff!important;color:#0F172A!important;border-color:#CBD5E1!important}
+  input::placeholder,textarea::placeholder{color:#64748B!important}
+  input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#0F172A!important;-webkit-box-shadow:0 0 0 1000px #fff inset!important;caret-color:#0F172A!important}
+}

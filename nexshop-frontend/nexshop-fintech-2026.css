@@ -2236,3 +2236,16 @@ body.nx26 .nx-product-card > small{margin:3px 12px 0!important}
   .nx-bottom-nav a{min-width:0!important;padding:0 4px!important}
   .nx-bottom-nav a span,.nx-bottom-nav a small,.nx-bottom-nav a b{font-size:10px!important;line-height:1.15!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;display:block!important;text-align:center}
 }
+
+/* Cegah dark-mode otomatis browser pada halaman terang */
+html{color-scheme:light!important}
+@media (prefers-color-scheme:dark){
+  html,body{background:#F4F7FB!important;color:#0F172A!important}
+  input,select,textarea{background:#fff!important;color:#0F172A!important;border-color:#CBD5E1!important}
+  input::placeholder,textarea::placeholder{color:#64748B!important}
+  input:-webkit-autofill,input:-webkit-autofill:focus{
+    -webkit-text-fill-color:#0F172A!important;
+    -webkit-box-shadow:0 0 0 1000px #fff inset!important;
+    caret-color:#0F172A!important;
+  }
+}
