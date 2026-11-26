@@ -1,0 +1,165 @@
+/* Admin console — palet BCA blue, kontras teks, spasi & tipografi seragam. */
+:root {
+  --admin-blue: #0060AF;
+  --admin-blue-strong: #00508F;
+  --admin-blue-soft: #E8F1FA;
+  --admin-ink: #0F172A;
+  --admin-muted: #475569;
+  --admin-line: #DCE5F0;
+}
+
+body,
+.admin-shell,
+.dashboard-page {
+  color: var(--admin-ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* Teks sekunder harus tetap terbaca */
+.text-muted,
+.text-secondary,
+.dash-stat small,
+.dash-stat .dash-stat-sub,
+.dash-hero p,
+.dash-hero small,
+.card small,
+.card .text-muted,
+.table small,
+.admin-workbench small {
+  color: var(--admin-muted) !important;
+}
+
+/* Biru aksi seragam BCA */
+.btn-primary,
+.btn-admin-primary,
+.sidebar-link.active,
+.nav-link.active,
+.dash-hero .badge,
+.badge.bg-primary,
+.progress-bar,
+.page-item.active .page-link {
+  background-color: var(--admin-blue) !important;
+  border-color: var(--admin-blue) !important;
+}
+.btn-primary:hover,
+.btn-admin-primary:hover {
+  background-color: var(--admin-blue-strong) !important;
+  border-color: var(--admin-blue-strong) !important;
+}
+a,
+.link-primary,
+.sidebar-link:hover {
+  color: var(--admin-blue);
+}
+.dash-hero {
+  background: linear-gradient(135deg, #F4F8FD 0%, #E8F1FA 100%) !important;
+  border: 1px solid var(--admin-line);
+}
+.dash-hero::before,
+.dash-hero::after {
+  display: none !important;
+}
+
+/* Kartu statistik: tinggi & baseline seragam */
+.dash-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 148px;
+  padding: 18px 18px 16px !important;
+}
+.dash-stat h3,
+.dash-stat .dash-stat-value,
+.dash-stat .stat-value {
+  font-size: clamp(24px, 2vw, 30px) !important;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.dash-stat small,
+.dash-stat p {
+  font-size: 12.5px !important;
+  line-height: 1.45;
+  margin: 0;
+}
+.dash-stat .progress {
+  margin-top: auto;
+  height: 6px;
+  border-radius: 999px;
+}
+
+/* Aktivitas: kode panjang tidak merusak grid */
+.dashboard-activity .activity-row,
+.dashboard-activity li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid #EEF2F8;
+}
+.dashboard-activity code,
+.dashboard-activity .activity-code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11.5px;
+  color: #334155;
+}
+.dashboard-activity time,
+.dashboard-activity .activity-time {
+  white-space: nowrap;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+/* Tabel antrean */
+.table thead th {
+  background: var(--admin-blue) !important;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: .01em;
+  padding: 10px 12px !important;
+  border-color: var(--admin-blue) !important;
+}
+.table tbody td {
+  padding: 11px 12px !important;
+  vertical-align: middle;
+  font-size: 13px;
+  color: var(--admin-ink);
+}
+.table tbody tr:nth-child(even) {
+  background: #F8FAFD;
+}
+.table tbody tr:hover {
+  background: var(--admin-blue-soft);
+}
+.table .btn {
+  white-space: nowrap;
+}
+
+/* Baris aksi cepat */
+.admin-workbench .btn,
+.admin-workbench .workbench-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px !important;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Label grup sidebar tidak terlalu pucat */
+.sidebar-heading,
+.sidebar .nav-heading,
+.sidebar-group-label {
+  color: #64748B !important;
+  font-size: 11px;
+  letter-spacing: .08em;
+  font-weight: 700;
+}
