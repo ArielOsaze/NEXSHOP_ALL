@@ -736,3 +736,12 @@ body.news-page .nx-footer--news {
   body.news-page .hero-article .card-meta { margin: 0 18px 18px !important; }
   body.news-page .nws-ticker__track { display: none !important; }
 }
+
+/* Kartu artikel konsisten seperti portal berita */
+body.news-page .articles-grid{align-items:stretch!important}
+body.news-page .article-card{display:flex!important;flex-direction:column!important;height:100%!important}
+body.news-page .article-card__media{aspect-ratio:16/9!important;overflow:hidden!important;border-radius:12px!important;background:#EEF2F8!important}
+body.news-page .article-card__media img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+body.news-page .article-card .card-title{display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;margin-top:8px!important}
+body.news-page .article-card .card-excerpt{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.news-page .article-card .card-meta{margin-top:auto!important}
