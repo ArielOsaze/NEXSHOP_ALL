@@ -1435,3 +1435,13 @@ body.article-shell .skeleton {
         transition-duration: .001ms !important;
     }
 }
+
+/* Perapian tata letak artikel: kontainer sejajar, kolom lebih lega */
+body.article-shell .nws-masthead__inner{max-width:1240px;margin:0 auto;padding-inline:24px}
+@media (min-width:1080px){
+  body.article-shell .article-page{grid-template-columns:minmax(0,820px) 300px!important;gap:48px!important;max-width:1240px!important;padding-inline:24px!important;align-items:start!important}
+  body.article-shell .article-sidebar{top:96px!important}
+  body.article-shell .article-main .breadcrumb-nav{margin-bottom:18px!important}
+  body.article-shell .article-main .article-cat-badge{margin-bottom:10px!important}
+  body.article-shell .article-main h1{max-width:100%!important}
+}
