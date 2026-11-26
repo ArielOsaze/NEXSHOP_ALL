@@ -2188,3 +2188,23 @@ body.nx26 .nx-product-card .nx-product-price{display:none!important}
 body.nx26 .nx-product-card{padding-bottom:14px!important}
 body.nx26 .nx-product-card > strong{margin:0 12px!important}
 body.nx26 .nx-product-card > small{margin:3px 12px 0!important}
+
+/* Panel top up kilat: field jelas, nominal rata, total sejajar */
+.nx26-quick .nx26-input,.nx26-quick .nx26-select{border-color:#CBD5E1!important;background:#F8FAFC!important;min-height:42px!important}
+.nx26-quick .nx26-label{font-size:11px!important;font-weight:600!important;letter-spacing:.01em;margin-bottom:6px!important}
+.nx26-step2{gap:12px!important}
+.nx26-step2-num{margin-top:3px!important}
+.nx26-step2-row{gap:10px!important}
+.nx26-quick .nx26-nominal{min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-color:#D5DDEA!important}
+.nx26-quick .nx26-nominal[aria-pressed="true"]{border-color:var(--nx26-primary)!important;box-shadow:0 0 0 1px var(--nx26-primary) inset}
+.nx26-quick-total{align-items:baseline!important}
+.nx26-quick-total strong{line-height:1!important}
+.nx26-quick .nx26-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+@media (max-width:640px){
+  .nx26-games{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+  .nx26-games .nx-product-card .nx-product-logo{padding:8px!important;margin-bottom:6px!important}
+  .nx26-games .nx-product-card > strong{font-size:10.5px!important;margin:0 7px!important;min-height:2.8em!important}
+  .nx26-games .nx-product-card > small{font-size:9.5px!important;margin:1px 7px 0!important}
+  .nx26-games .nx-product-card{padding-bottom:9px!important}
+  .nx26-qa{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}

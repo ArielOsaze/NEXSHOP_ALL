@@ -24,7 +24,7 @@
     var ket = g.kategori || g.category || "";
     var harga = g.harga_mulai || g.min_price || g.price || null;
     return '<button class="card" type="button" data-slug="' + esc(slug(g)) + '">'
-      + (ikon ? '<img src="' + esc(nxImg(ikon, 96)) + '" alt="" loading="lazy" decoding="async">' : '<img src="/images/nexshop-route-mark.svg" alt="">')
+      + (ikon ? '<img src="' + esc(nxImg(ikon, 360)) + '" alt="" loading="lazy" decoding="async">' : '<img src="/images/nexshop-route-mark.svg" alt="">')
       + '<b>' + esc(nama) + '</b>'
       + '<small>' + esc(ket) + '</small>'
       + '<span class="price">' + (harga ? 'Mulai <strong>' + rupiah(harga) + '</strong>' : 'Lihat nominal') + '</span>'
