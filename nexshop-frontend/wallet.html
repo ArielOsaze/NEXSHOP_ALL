@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexShop Wallet — Saldo & Top Up</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts-local.css?v=20261125-r1">
+<link rel="stylesheet" href="/nexshop-fintech-2026.css?v=20261126-r2">
+<link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
+<style>
+  .wallet-wrap{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+  .wallet-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+  .wallet-head h1{font-size:24px;margin:0}
+  .wallet-saldo{background:#0F2A4A;color:#fff;border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .wallet-saldo small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9DB6D4}
+  .wallet-saldo strong{font-size:32px;font-variant-numeric:tabular-nums}
+  .wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .wallet-card{background:#fff;border:1px solid #E4E9F2;border-radius:14px;padding:18px}
+  .wallet-card h2{font-size:15px;margin:0 0 12px}
+  .wallet-nominal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+  .wallet-nominal button{min-height:42px;border:1px solid #D5DDEA;background:#F8FAFC;border-radius:10px;font-weight:700;cursor:pointer}
+  .wallet-nominal button[aria-pressed="true"]{border-color:#1F4ED8;background:#EEF3FF;color:#1F4ED8}
+  .wallet-input{width:100%;min-height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font-size:15px;background:#fff;color:#0F172A}
+  .wallet-btn{width:100%;min-height:46px;border:0;border-radius:10px;background:#1F4ED8;color:#fff;font-weight:700;cursor:pointer;margin-top:10px}
+  .wallet-btn[disabled]{opacity:.55;cursor:not-allowed}
+  .wallet-status{font-size:12.5px;color:#5F6B7F;margin-top:8px;min-height:16px}
+  .wallet-qr{display:none;margin-top:12px;text-align:center}
+  .wallet-qr img{width:220px;height:220px;object-fit:contain;border:1px solid #E4E9F2;border-radius:12px;background:#fff}
+  .wallet-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .wallet-list li{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px solid #EEF2F8;padding-bottom:8px}
+  .wallet-list b{font-variant-numeric:tabular-nums}
+  .wallet-empty{color:#5F6B7F;font-size:13px}
+  @media(max-width:720px){.wallet-grid{grid-template-columns:1fr}.wallet-saldo strong{font-size:26px}}
+</style>
+</head>
+<body class="nx26">
+<header class="nx26-header"><div class="nx26-wrap nx26-header-in">
+  <a class="nx26-brand" href="/"><img src="/images/nexshop-route-lockup.png" alt="NexShop" width="168" height="48"></a>
+  <div class="nx26-header-actions">
+    <a class="nx26-toplink" href="/riwayat">Riwayat</a>
+    <a class="nx26-btn nx26-btn--secondary nx26-btn--sm" href="/">Beranda</a>
+  </div>
+</div></header>
+
+<main class="wallet-wrap">
+  <div class="wallet-head">
+    <h1>NexShop Wallet</h1>
+    <span class="nx26-badge">Saldo</span>
+  </div>
+
+  <section class="wallet-saldo" aria-live="polite">
+    <div><small>Saldo tersedia</small><strong id="saldo">Rp0</strong></div>
+    <div style="text-align:right"><small>Status</small><span id="statusDompet">—</span></div>
+  </section>
+
+  <div class="wallet-grid">
+    <section class="wallet-card">
+      <h2>Top up saldo</h2>
+      <div class="wallet-nominal" id="nominalCepat">
+        <button type="button" data-nom="100000">Rp100.000</button>
+        <button type="button" data-nom="200000">Rp200.000</button>
+        <button type="button" data-nom="500000">Rp500.000</button>
+      </div>
+      <label class="nx26-label" for="nominal">Nominal lain (min. Rp100.000)</label>
+      <input class="wallet-input" id="nominal" inputmode="numeric" placeholder="100000" autocomplete="off">
+      <button class="wallet-btn" id="btnTopup" type="button">Buat QRIS</button>
+      <p class="wallet-status" id="topupStatus"></p>
+      <div class="wallet-qr" id="qrBox">
+        <img id="qrImg" alt="QRIS top up saldo">
+        <p class="wallet-status">Scan QRIS, saldo masuk otomatis setelah pembayaran terverifikasi.</p>
+        <a class="wallet-btn" id="qrLink" href="#" target="_blank" rel="noopener" style="display:none;text-align:center;line-height:46px;text-decoration:none">Buka halaman pembayaran</a>
+      </div>
+    </section>
+
+    <section class="wallet-card">
+      <h2>Mutasi terakhir</h2>
+      <ul class="wallet-list" id="mutasi"><li class="wallet-empty">Memuat…</li></ul>
+    </section>
+  </div>
+</main>
+
+<script src="/theme-init.js?v=20261125-t1"></script>
+<script src="/wallet-app.js?v=20261127-w1"></script>
+<script src="/shell.js?v=20261126-r1"></script>
+</body>
+</html>
