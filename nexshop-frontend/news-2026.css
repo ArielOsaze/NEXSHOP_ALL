@@ -780,3 +780,6 @@ html body.news-page .hero-article time{color:rgba(255,255,255,.88)!important}
 html body.news-page .hero-article .card-meta{padding-left:0!important;margin-left:0!important;overflow:visible!important}
 html body.news-page .hero-article::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,45,.10) 0%,rgba(0,20,45,.55) 55%,rgba(0,20,45,.92) 100%);pointer-events:none;z-index:0}
 html body.news-page .hero-article > :not(.hero-media){position:relative;z-index:1}
+html body.news-page .hero-article span:not(.article-cat-badge),
+html body.news-page .hero-article small,
+html body.news-page .hero-article b{color:rgba(255,255,255,.9)!important}
