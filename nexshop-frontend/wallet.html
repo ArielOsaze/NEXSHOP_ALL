@@ -4,86 +4,147 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NexShop Wallet — Saldo & Top Up</title>
+<title>NexWallet — Saldo & Riwayat | NexShop</title>
+<meta name="description" content="NexWallet: dompet digital NexShop. Cek saldo, top up QRIS, dan lihat mutasi transaksi.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/fonts-local.css?v=20261125-r1">
-<link rel="stylesheet" href="/nexshop-fintech-2026.css?v=20261126-r2">
-<link rel="stylesheet" href="/redesign-v2.css?v=20261124-r1">
-<style>
-  .wallet-wrap{max-width:880px;margin:0 auto;padding:28px 20px 80px}
-  .wallet-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
-  .wallet-head h1{font-size:24px;margin:0}
-  .wallet-saldo{background:#0F2A4A;color:#fff;border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .wallet-saldo small{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9DB6D4}
-  .wallet-saldo strong{font-size:32px;font-variant-numeric:tabular-nums}
-  .wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-  .wallet-card{background:#fff;border:1px solid #E4E9F2;border-radius:14px;padding:18px}
-  .wallet-card h2{font-size:15px;margin:0 0 12px}
-  .wallet-nominal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-  .wallet-nominal button{min-height:42px;border:1px solid #D5DDEA;background:#F8FAFC;border-radius:10px;font-weight:700;cursor:pointer}
-  .wallet-nominal button[aria-pressed="true"]{border-color:#1F4ED8;background:#EEF3FF;color:#1F4ED8}
-  .wallet-input{width:100%;min-height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font-size:15px;background:#fff;color:#0F172A}
-  .wallet-btn{width:100%;min-height:46px;border:0;border-radius:10px;background:#1F4ED8;color:#fff;font-weight:700;cursor:pointer;margin-top:10px}
-  .wallet-btn[disabled]{opacity:.55;cursor:not-allowed}
-  .wallet-status{font-size:12.5px;color:#5F6B7F;margin-top:8px;min-height:16px}
-  .wallet-qr{display:none;margin-top:12px;text-align:center}
-  .wallet-qr img{width:220px;height:220px;object-fit:contain;border:1px solid #E4E9F2;border-radius:12px;background:#fff}
-  .wallet-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-  .wallet-list li{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px solid #EEF2F8;padding-bottom:8px}
-  .wallet-list b{font-variant-numeric:tabular-nums}
-  .wallet-empty{color:#5F6B7F;font-size:13px}
-  @media(max-width:720px){.wallet-grid{grid-template-columns:1fr}.wallet-saldo strong{font-size:26px}}
-</style>
+<link rel="stylesheet" href="/nexwallet.css?v=20261127-w2">
 </head>
-<body class="nx26">
-<header class="nx26-header"><div class="nx26-wrap nx26-header-in">
-  <a class="nx26-brand" href="/"><img src="/images/nexshop-route-lockup.png" alt="NexShop" width="168" height="48"></a>
-  <div class="nx26-header-actions">
-    <a class="nx26-toplink" href="/riwayat">Riwayat</a>
-    <a class="nx26-btn nx26-btn--secondary nx26-btn--sm" href="/">Beranda</a>
+<body class="wallet-page">
+<header class="w-header">
+  <div class="w-wrap w-header-in">
+    <a class="w-brand" href="/"><img src="/images/nexshop-route-lockup.png" alt="NexShop" width="168" height="48"></a>
+    <nav class="w-nav" aria-label="Navigasi dompet">
+      <a href="/">Beranda</a>
+      <a href="/topup">Top Up Game</a>
+      <a href="/marketplace">PPOB</a>
+      <a href="/wallet" aria-current="page">NexWallet</a>
+      <a href="/riwayat">Riwayat</a>
+    </nav>
+    <div class="w-actions">
+      <a class="w-btn w-btn--ghost" href="/riwayat">Riwayat</a>
+      <a class="w-btn" href="/topup">Top up</a>
+    </div>
   </div>
-</div></header>
+</header>
 
-<main class="wallet-wrap">
-  <div class="wallet-head">
-    <h1>NexShop Wallet</h1>
-    <span class="nx26-badge">Saldo</span>
-  </div>
-
-  <section class="wallet-saldo" aria-live="polite">
-    <div><small>Saldo tersedia</small><strong id="saldo">Rp0</strong></div>
-    <div style="text-align:right"><small>Status</small><span id="statusDompet">—</span></div>
-  </section>
-
-  <div class="wallet-grid">
-    <section class="wallet-card">
-      <h2>Top up saldo</h2>
-      <div class="wallet-nominal" id="nominalCepat">
-        <button type="button" data-nom="100000">Rp100.000</button>
-        <button type="button" data-nom="200000">Rp200.000</button>
-        <button type="button" data-nom="500000">Rp500.000</button>
+<main class="w-main">
+  <div class="w-wrap">
+    <div class="w-head">
+      <div>
+        <h1>NexWallet</h1>
+        <p>Dompet digital NexShop — saldo, top up QRIS, dan mutasi dalam satu tempat.</p>
       </div>
-      <label class="nx26-label" for="nominal">Nominal lain (min. Rp100.000)</label>
-      <input class="wallet-input" id="nominal" inputmode="numeric" placeholder="100000" autocomplete="off">
-      <button class="wallet-btn" id="btnTopup" type="button">Buat QRIS</button>
-      <p class="wallet-status" id="topupStatus"></p>
-      <div class="wallet-qr" id="qrBox" hidden>
-        <img id="qrImg" alt="QRIS top up saldo">
-        <p class="wallet-status">Scan QRIS, saldo masuk otomatis setelah pembayaran terverifikasi.</p>
-        <a class="wallet-btn" id="qrLink" href="#" target="_blank" rel="noopener" style="display:none;text-align:center;line-height:46px;text-decoration:none">Buka halaman pembayaran</a>
+      <span class="w-live"><i></i>Sistem aktif 24/7</span>
+    </div>
+
+    <section class="w-hero" aria-live="polite">
+      <div class="w-hero-main">
+        <small>Saldo tersedia</small>
+        <div class="w-hero-balance" id="saldo">Rp0</div>
+        <div class="w-hero-id"><span id="walletId">NexWallet</span> · <span id="statusDompet">memuat…</span></div>
+      </div>
+      <div class="w-hero-actions">
+        <a class="w-btn" href="#topup">Top up saldo</a>
+        <a class="w-btn w-btn--outline" href="/riwayat">Mutasi pesanan</a>
       </div>
     </section>
 
-    <section class="wallet-card">
-      <h2>Mutasi terakhir</h2>
-      <ul class="wallet-list" id="mutasi"><li class="wallet-empty">Memuat…</li></ul>
+    <div class="w-grid">
+      <section class="w-card" id="topup" aria-labelledby="topupTitle">
+        <h2 id="topupTitle">Top up saldo</h2>
+        <p class="w-sub">Pilih nominal, lalu buat kode QRIS. Saldo masuk otomatis setelah pembayaran terverifikasi.</p>
+
+        <div class="w-step"><b>1</b><span>Pilih nominal</span></div>
+        <div class="w-noms" id="nominalCepat">
+          <button class="w-nom" type="button" data-nom="100000"><span class="w-fav">Favorit</span><strong>Rp100.000</strong><small>Paling sering</small></button>
+          <button class="w-nom" type="button" data-nom="200000"><strong>Rp200.000</strong><small>Hemat</small></button>
+          <button class="w-nom" type="button" data-nom="500000"><strong>Rp500.000</strong><small>Banyak</small></button>
+        </div>
+
+        <div class="w-field">
+          <label for="nominal">Nominal lain (min. Rp100.000)</label>
+          <input class="w-input" id="nominal" inputmode="numeric" placeholder="100.000" autocomplete="off">
+        </div>
+
+        <div class="w-step" style="margin-top:18px"><b>2</b><span>Metode pembayaran</span></div>
+        <div class="w-method">
+          <span class="w-method-ic">QR</span>
+          <div style="flex:1">
+            <b>QRIS Instant Otomatis</b>
+            <small>GoPay, OVO, DANA, ShopeePay, BCA Mobile, Livin, BRImo</small>
+          </div>
+          <span class="w-badge w-badge--green">0% admin</span>
+        </div>
+
+        <button class="w-btn w-btn--block" id="btnTopup" type="button" style="margin-top:16px">Buat kode pembayaran QRIS</button>
+        <p class="w-note" id="topupStatus">Saldo masuk otomatis, tanpa perlu konfirmasi manual.</p>
+      </section>
+
+      <aside class="w-card w-pay" aria-labelledby="payTitle">
+        <div class="w-pay-head">
+          <h2 id="payTitle" style="margin:0;font-size:16px">Pembayaran</h2>
+          <span class="w-timer" id="timer" hidden>15:00</span>
+        </div>
+        <div id="payEmpty">
+          <p class="w-note" style="margin-top:0">Belum ada tagihan. Pilih nominal lalu buat kode QRIS.</p>
+          <ul class="w-guide">
+            <li><b>1.</b> Pilih nominal top up.</li>
+            <li><b>2.</b> Buat kode QRIS.</li>
+            <li><b>3.</b> Scan dengan aplikasi pembayaran apa pun.</li>
+          </ul>
+        </div>
+        <div id="payBox" hidden>
+          <div class="w-sum" id="paySum"></div>
+          <div class="w-qr" id="qrBox">
+            <img id="qrImg" alt="Kode QRIS top up saldo" hidden>
+            <p id="qrHint">Menyiapkan kode QRIS…</p>
+          </div>
+          <a class="w-btn w-btn--ghost w-btn--block" id="qrLink" href="#" target="_blank" rel="noopener" hidden>Buka halaman pembayaran</a>
+          <ul class="w-guide">
+            <li><b>1.</b> Buka aplikasi e-wallet / m-banking.</li>
+            <li><b>2.</b> Pilih Scan QRIS, arahkan ke kode.</li>
+            <li><b>3.</b> Periksa nominal, lalu bayar.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="w-promo" aria-label="Promo NexWallet">
+      <span class="w-promo-ic">%</span>
+      <div>
+        <b>Cashback 10% untuk top up saldo pertamamu</b>
+        <small>Berlaku untuk semua metode QRIS. Saldo cashback masuk maksimal 1×24 jam setelah transaksi sukses.</small>
+      </div>
+    </section>
+
+    <section class="w-history" aria-labelledby="histTitle">
+      <div class="w-hist-head">
+        <h2 id="histTitle">Mutasi transaksi terakhir</h2>
+        <div class="w-tabs" id="histTabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-filter="all">Semua</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="in">Masuk</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="out">Keluar</button>
+        </div>
+      </div>
+      <div class="w-hist-tools">
+        <input class="w-input" id="histSearch" type="search" placeholder="Cari keterangan atau referensi…" aria-label="Cari mutasi">
+      </div>
+      <ul class="w-list" id="mutasi"><li class="w-empty">Memuat mutasi…</li></ul>
     </section>
   </div>
 </main>
 
+<footer class="w-foot">
+  <div class="w-wrap w-foot-in">
+    <span>© 2026 NexShop · NexWallet</span>
+    <span>Syarat &amp; Ketentuan · Kebijakan Refund · Bantuan</span>
+    <span>Powered by <a href="https://xinet.id" style="color:var(--w-blue);text-decoration:none">Xinet Group</a></span>
+  </div>
+</footer>
+
 <script src="/theme-init.js?v=20261125-t1"></script>
-<script src="/wallet-app.js?v=20261127-w1"></script>
+<script src="/wallet-app.js?v=20261127-w2"></script>
 <script src="/shell.js?v=20261126-r1"></script>
 </body>
 </html>
-<style>.wallet-qr[hidden]{display:none!important}</style>
