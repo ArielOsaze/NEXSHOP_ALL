@@ -1630,7 +1630,7 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
   border-radius: var(--nx26-r-xl);
   background: #003B73;
   /* Splash art asli Mobile Legends sebagai latar promo. */
-  --hero-art: url("/images/hero-promo-mlbb.jpg");
+  --hero-art: url("/images/hero-promo-mlbb.webp");
   color: #fff;
 }
 
@@ -2170,7 +2170,7 @@ body.nx26, body.nx26 * { font-family: "Segoe UI", Arial, Helvetica, sans-serif !
 .nx26-hero2-art{filter:none!important;opacity:1!important}
 .nx26-hero2-banner::after{background:linear-gradient(90deg,rgba(0,32,64,.86) 0%,rgba(0,32,64,.55) 46%,rgba(0,32,64,.12) 100%)!important}
 /* Banner promo: latar preview game */
-.nx26-cta{position:relative;overflow:hidden;background-image:url("/images/hero-promo-valorant.jpg")!important;background-size:cover!important;background-position:center 28%!important}
+.nx26-cta{position:relative;overflow:hidden;background-image:url("/images/hero-promo-valorant.webp")!important;background-size:cover!important;background-position:center 28%!important}
 .nx26-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,32,64,.92),rgba(0,32,64,.55));pointer-events:none}
 .nx26-cta > *{position:relative;z-index:1}
 
