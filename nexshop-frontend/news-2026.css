@@ -764,3 +764,19 @@ body.news-page .top-cta{display:flex!important;flex-direction:row!important;alig
 /* Kartu hero: beri ruang byline, jangan terpotong */
 body.news-page .hero-article{height:auto!important;min-height:420px!important;padding-bottom:16px!important}
 body.news-page .hero-article .card-meta,body.news-page .hero-article .hero-meta{margin-bottom:0!important}
+
+/* Paksa kontras judul & meta di atas gambar hero */
+html body.news-page .hero-article .hero-title,
+html body.news-page .hero-article h1,
+html body.news-page .hero-article h2{
+  color:#fff!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.55)!important;
+}
+html body.news-page .hero-article .hero-excerpt,
+html body.news-page .hero-article p{color:rgba(255,255,255,.94)!important;text-shadow:0 1px 8px rgba(0,0,0,.45)!important}
+html body.news-page .hero-article .card-meta,
+html body.news-page .hero-article .hero-meta,
+html body.news-page .hero-article time{color:rgba(255,255,255,.88)!important}
+html body.news-page .hero-article .card-meta{padding-left:0!important;margin-left:0!important;overflow:visible!important}
+html body.news-page .hero-article::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,45,.10) 0%,rgba(0,20,45,.55) 55%,rgba(0,20,45,.92) 100%);pointer-events:none;z-index:0}
+html body.news-page .hero-article > :not(.hero-media){position:relative;z-index:1}
