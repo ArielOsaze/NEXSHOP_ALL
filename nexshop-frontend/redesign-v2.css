@@ -890,3 +890,6 @@ html{color-scheme:light!important}
   input::placeholder,textarea::placeholder{color:#64748B!important}
   input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#0F172A!important;-webkit-box-shadow:0 0 0 1000px #fff inset!important;caret-color:#0F172A!important}
 }
+
+/* Kredit foto berita */
+.nws-credit{display:block;font-size:10.5px;color:#5F6B7F;margin:4px 0 0;line-height:1.3}

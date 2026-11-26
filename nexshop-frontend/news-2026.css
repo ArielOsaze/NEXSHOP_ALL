@@ -786,3 +786,11 @@ html body.news-page .hero-article b{color:rgba(255,255,255,.9)!important}
 
 /* Kontainer berita di tengah (file ini dimuat setelah news-portal.css) */
 body.news-page .nws-shell{max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important}
+
+/* Kredit gambar + perapian section kategori */
+.nws-credit{display:block;font-size:10.5px;color:#5F6B7F;margin:4px 0 0}
+.nws-cat-lead .nws-credit{margin-bottom:2px}
+.nws-cat-section{padding-top:6px}
+.nws-cat-head h2{font-size:19px}
+.nws-cat-lead h3{font-size:21px;letter-spacing:-.01em}
+.nws-cat-item b{font-size:13.5px}
