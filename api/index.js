@@ -122,18 +122,20 @@ module.exports = function handler(req, res) {
         if (!cron && key !== (process.env.WARM_KEY || "")) {
             res.statusCode = 403; res.end("forbidden"); return;
         }
-        const slugs = ["mobile-legends","free-fire","pubg-mobile","call-of-duty-mobile","genshin-impact","valorant","arena-of-valor","honor-of-kings"];
-        const hasil = [];
-        await Promise.all(slugs.map(async (slug) => {
-            try {
-                const r = await fetch(`https://nexshop.cloud/api/topup/catalog/group/game/slug/${slug}`);
-                hasil.push(slug + ":" + r.status);
-            } catch (e) { hasil.push(slug + ":err"); }
-        }));
-        res.statusCode = 200;
-        res.setHeader("Content-Type", "application/json");
-        res.setHeader("Cache-Control", "no-store");
-        res.end(JSON.stringify({ ok: true, hasil }));
+        (async () => {
+            const slugs = ["mobile-legends","free-fire","pubg-mobile","call-of-duty-mobile","genshin-impact","valorant","arena-of-valor","honor-of-kings"];
+            const hasil = [];
+            await Promise.all(slugs.map(async (slug) => {
+                try {
+                    const r = await fetch(`https://nexshop.cloud/api/topup/catalog/group/game/slug/${slug}`);
+                    hasil.push(slug + ":" + r.status);
+                } catch (e) { hasil.push(slug + ":err"); }
+            }));
+            res.statusCode = 200;
+            res.setHeader("Content-Type", "application/json");
+            res.setHeader("Cache-Control", "no-store");
+            res.end(JSON.stringify({ ok: true, hasil }));
+        })();
         return;
     }
     if ((req.url || "").startsWith("/api/_engine")) {
