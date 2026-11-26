@@ -757,3 +757,10 @@ body.news-page .nws-shell{max-width:100%!important}
   body.news-page .article-card .card-title{overflow-wrap:anywhere!important;padding-right:2px!important}
   body.news-page .nws-shell{overflow-x:clip!important}
 }
+
+/* Header berita: CTA sejajar, tidak menumpuk */
+body.news-page .top-cta{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important}
+@media (max-width:1180px){ body.news-page .top-cta .btn:not(.btn-ink){display:none!important} }
+/* Kartu hero: beri ruang byline, jangan terpotong */
+body.news-page .hero-article{height:auto!important;min-height:420px!important;padding-bottom:16px!important}
+body.news-page .hero-article .card-meta,body.news-page .hero-article .hero-meta{margin-bottom:0!important}
