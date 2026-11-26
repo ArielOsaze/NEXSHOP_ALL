@@ -794,3 +794,18 @@ body.news-page .nws-shell{max-width:1200px!important;margin-left:auto!important;
 .nws-cat-head h2{font-size:19px}
 .nws-cat-lead h3{font-size:21px;letter-spacing:-.01em}
 .nws-cat-item b{font-size:13.5px}
+
+/* Judul berita tidak berubah biru saat kursor diarahkan */
+body.news-page .article-card:hover .card-title,
+body.news-page .article-card:hover h3,
+body.news-page .hero-article:hover .hero-title,
+body.news-page .nws-cat-lead:hover h3,
+body.news-page .nws-cat-item:hover b,
+body.news-page .nws-side-item:hover .nws-side-item__title,
+body.news-page .nws-popular__item:hover .nws-popular__title,
+body.news-page .nws-editor__kartu:hover .nws-editor__judul,
+body.news-page .nws-ps5pc__kartu:hover .nws-ps5pc__judul,
+body.news-page .idx-item__judul:hover {
+  color: #111827 !important;
+  text-decoration: none !important;
+}
