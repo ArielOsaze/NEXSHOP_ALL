@@ -2162,3 +2162,6 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
 }
 body.nx26, body.nx26 * { font-family: "Segoe UI", Arial, Helvetica, sans-serif !important; }
 .nx26-ico{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.14em}
+.nx26-mini-ico{background:#E8EEFA!important;color:#1F4ED8!important}
+.nx26-promo-art{width:200px;height:auto;border-radius:12px;flex:0 0 auto}
+@media (max-width:720px){.nx26-promo-art{display:none}}
