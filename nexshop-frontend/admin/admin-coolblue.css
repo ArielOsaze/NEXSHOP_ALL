@@ -209,3 +209,19 @@ a,
   word-break: break-word;
   white-space: normal;
 }
+
+/* Tombol aksi di tabel memakai biru BCA, bukan hitam */
+.admin-shell .table .btn,
+.admin-shell .table button,
+.admin-shell .btn-dark,
+.admin-shell .btn-secondary {
+  background-color: var(--admin-blue) !important;
+  border-color: var(--admin-blue) !important;
+  color: #fff !important;
+}
+.admin-shell .table .btn:hover,
+.admin-shell .btn-dark:hover,
+.admin-shell .btn-secondary:hover {
+  background-color: var(--admin-blue-strong) !important;
+  border-color: var(--admin-blue-strong) !important;
+}
