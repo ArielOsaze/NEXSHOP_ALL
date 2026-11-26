@@ -2154,3 +2154,11 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
   .nx26-hide-sm { display: none; }
   .nx26-header-actions .nx26-btn--primary { padding: 0 13px; font-size: 12.5px; }
 }
+
+/* Anti-slop: tipografi sistem, tanpa gradasi dekoratif */
+:root {
+  --nx26-font-body: "Segoe UI", Arial, Helvetica, sans-serif;
+  --nx26-font-display: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+body.nx26, body.nx26 * { font-family: "Segoe UI", Arial, Helvetica, sans-serif !important; }
+body.nx26 * { background-image: none !important; }

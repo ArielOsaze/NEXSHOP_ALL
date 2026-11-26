@@ -40,7 +40,7 @@ body.rs-page {
     background: var(--rs-surface);
     color: var(--rs-ink);
     color-scheme: light;
-    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -49,7 +49,7 @@ body.rs-page {
 .rs-page h2,
 .rs-page h3,
 .rs-page .rs-brand-copy strong {
-    font-family: "Sora", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-family: "Sora", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
 }
 
 /* The shared public stylesheet paints a theme-aware fixed background on

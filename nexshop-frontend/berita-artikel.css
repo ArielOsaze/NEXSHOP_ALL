@@ -1,4 +1,4 @@
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif}
+h1,h2,h3{font-family: "Space Grotesk",Segoe UI,sans-serif}
 
 /* =============================
    NexShop News — berita-artikel.html
@@ -265,7 +265,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif}
     background: var(--bg-panel); color: var(--text-muted);
     font-size: 0.78rem; font-weight: 600; cursor: pointer;
     text-decoration: none; transition: all 0.18s;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
 }
 .share-btn:hover { border-color: var(--violet); color: var(--text); }
 .share-btn.copied { border-color: var(--success); color: var(--success); }

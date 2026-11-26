@@ -10,7 +10,7 @@
 
 /* ── Tipografi ──────────────────────────────────────────────────────────── */
 html body {
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+    font-family: "Segoe UI", system-ui, -apple-system, "Segoe UI", sans-serif !important;
 }
 
 html body h1,

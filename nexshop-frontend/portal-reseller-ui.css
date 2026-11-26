@@ -118,7 +118,7 @@
     min-height: 100vh;
     background: var(--pr-bg);
     color: var(--pr-ink);
-    font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: "Plus Jakarta Sans", Segoe UI, system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 15px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;

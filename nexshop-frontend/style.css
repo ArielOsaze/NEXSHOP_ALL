@@ -125,7 +125,7 @@ html {
 body {
     background-color: var(--bg-void);
     color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.55;
     letter-spacing: 0.01em;
     text-rendering: optimizeLegibility;
@@ -2111,7 +2111,7 @@ nav#mainNav.nav-scrolled {
     border-radius: 100px;
     background: var(--bg-panel);
     border: 1px solid var(--line);
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-size: 14px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
     outline: none;
@@ -2444,7 +2444,7 @@ nav#mainNav.nav-scrolled {
 }
 
 .card-body h4 {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-size: 15px;
     line-height: 1.4;
     font-weight: 700;
@@ -2497,7 +2497,7 @@ nav#mainNav.nav-scrolled {
 }
 
 .price-main {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-weight: 700;
     font-size: 15px;
     line-height: 1.2;
@@ -2514,7 +2514,7 @@ nav#mainNav.nav-scrolled {
 }
 
 .price-strike {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-size: 11px;
     line-height: 1.2;
     font-weight: 500;
@@ -3043,7 +3043,7 @@ nav#mainNav.nav-scrolled {
 }
 
 .tw-field-group label {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-size: 12px;
     font-weight: 600;
     color: var(--text-muted);
@@ -3071,7 +3071,7 @@ nav#mainNav.nav-scrolled {
     background: var(--bg-void);
     border: 1px solid var(--line);
     color: var(--text);
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-size: 13.5px;
     outline: none;
     transition: border-color .2s, box-shadow .2s, background .2s;
@@ -3104,7 +3104,7 @@ nav#mainNav.nav-scrolled {
     background: var(--nx-action);
     border: 1px solid transparent;
     color: var(--nx-on-action);
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-size: 13px;
     font-weight: 700;
     box-shadow: var(--nx-shadow-sm);
@@ -3316,7 +3316,7 @@ nav#mainNav.nav-scrolled {
 }
 
 .tw-product-card h5 {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-size: clamp(.62rem, 2.35vw, .82rem);
     line-height: 1.25;
     font-weight: 600;
@@ -4377,7 +4377,7 @@ nav#mainNav.nav-scrolled {
 }
 
 .footer-social-label {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--text);
@@ -4950,7 +4950,7 @@ nav#mainNav.nav-scrolled {
 
 /* Purchase panel â€” price + quantity + CTA grouped visually */
 .pm-price {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-weight: 700;
     font-size: 26px;
     color: var(--text);
@@ -8385,7 +8385,7 @@ input::placeholder {
 
 /* Typography & Layout within columns */
 .nx-footer__brand-logo {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-weight: 800;
     font-size: 1.5rem;
     line-height: 1;
@@ -8415,7 +8415,7 @@ input::placeholder {
 }
 
 .nx-footer__heading {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     font-weight: 700;
     font-size: 0.875rem;
     color: var(--text);
@@ -10581,7 +10581,7 @@ html:not(.dark) .home-glass-badge {
 .logout-confirm-copy h2 {
     margin: 0;
     color: var(--text);
-    font-family: Sora, Inter, sans-serif;
+    font-family: Sora, Segoe UI, sans-serif;
     font-size: clamp(1.35rem, 4vw, 1.7rem);
     font-weight: 800;
     letter-spacing: -.04em;

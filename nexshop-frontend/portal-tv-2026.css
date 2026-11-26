@@ -1032,7 +1032,7 @@ html:has(#sectionDashboard) #sectionDashboard .tv-badge-tier {
 .rs-portal-page input,
 .rs-portal-page select,
 .rs-portal-page textarea {
-    font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif !important;
+    font-family: "Segoe UI", "Plus Jakarta Sans", system-ui, sans-serif !important;
 }
 
 @media (min-width: 901px) {

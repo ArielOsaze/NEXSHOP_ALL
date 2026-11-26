@@ -18,7 +18,7 @@
 body:not(.nx26) {
   background: var(--nx26-canvas) !important;
   color: var(--nx26-ink) !important;
-  font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
+  font-family: "Segoe UI", "Segoe UI", Arial, sans-serif !important;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -224,7 +224,7 @@ body:not(.nx26) textarea {
   border-radius: 8px !important;
   background: #fff !important;
   color: var(--nx26-ink) !important;
-  font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
+  font-family: "Segoe UI", "Segoe UI", Arial, sans-serif !important;
 }
 
 body:not(.nx26) input:focus,

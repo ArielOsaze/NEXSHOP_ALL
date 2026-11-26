@@ -210,7 +210,7 @@ body.news-page .nws-search__input {
   border: 0 !important;
   outline: none !important;
   background: transparent !important;
-  font-family: Inter, sans-serif !important;
+  font-family: Segoe UI, sans-serif !important;
   font-size: 13px !important;
   color: var(--nws-ink) !important;
 }
