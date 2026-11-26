@@ -5,8 +5,8 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 body.news-page {
-  --nws-primary: #00529C;
-  --nws-primary-dark: #003F7A;
+  --nws-primary: #1F4ED8;
+  --nws-primary-dark: #173FAE;
   --nws-secondary: #00AEEF;
   --nws-canvas: #F4F7FB;
   --nws-ink: #0F172A;
@@ -19,7 +19,7 @@ body.news-page {
    * news-portal.css memetakan --blue ke --nx-brand-600, sehingga satu definisi
    * di sini mengganti 59 pemakaian var(--blue) sekaligus: judul iklan, chip
    * kategori, tab aktif, nomor populer, tombol notifikasi, dan tautan footer.
-   * Tanpa ini halaman berita memakai dua biru berbeda (lama #3157D5, baru #00529C).
+   * Tanpa ini halaman berita memakai dua biru berbeda (lama #3157D5, baru #1F4ED8).
    */
   --nx-brand-50: #F0F6FC;
   --nx-brand-100: #E0EDF9;
@@ -27,8 +27,8 @@ body.news-page {
   --nx-brand-300: #8FBCE6;
   --nx-brand-400: #4A9AD4;
   --nx-brand-500: #0077C8;
-  --nx-brand-600: #00529C;
-  --nx-brand-700: #003F7A;
+  --nx-brand-600: #1F4ED8;
+  --nx-brand-700: #173FAE;
   --nx-brand-800: #002F5C;
   --nx-brand-900: #001F3D;
   --nx-neutral-50: #F4F7FB;
@@ -46,8 +46,8 @@ body.news-page {
    * di body tidak mengubah nilai yang sudah terwarisi; karena itu --nx-action
    * dan kawan-kawan didefinisikan ulang di sini.
    */
-  --nx-action: #00529C;
-  --nx-action-hover: #003F7A;
+  --nx-action: #1F4ED8;
+  --nx-action-hover: #173FAE;
   --nx-action-soft: #E0EDF9;
   --nx-on-action: #FFFFFF;
   --nx-focus: #00AEEF;
@@ -62,8 +62,8 @@ body.news-page {
   --nx-border-strong: #CBD5E1;
 
   /* Alias lama yang masih dipakai form langganan dan beberapa komponen. */
-  --cyan: #00529C;
-  --cyan-2: #003F7A;
+  --cyan: #1F4ED8;
+  --cyan-2: #173FAE;
   --cyan-soft: #E0EDF9;
 
   background: var(--nws-canvas) !important;
@@ -402,7 +402,7 @@ body.news-page .hero-media::after {
   background: linear-gradient(180deg, rgba(0, 59, 115, .1) 0%, rgba(0, 40, 80, .9) 100%) !important;
 }
 body.news-page .hero-media__empty {
-  background: linear-gradient(135deg, #003F7A, #00529C) !important;
+  background: linear-gradient(135deg, #173FAE, #1F4ED8) !important;
 }
 body.news-page .hero-article > :not(.hero-media) {
   position: relative !important;

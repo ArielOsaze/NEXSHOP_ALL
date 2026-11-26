@@ -7,8 +7,8 @@
   --cyan:var(--nx-action);
   --ok:var(--nx-success);
   --bad:var(--nx-danger);
-  --nx-action:#00529C;
-  --nx-action-hover:#003F7A;
+  --nx-action:#1F4ED8;
+  --nx-action-hover:#173FAE;
   --nx-action-soft:#E0EDF9;
 }
 *{box-sizing:border-box}

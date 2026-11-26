@@ -6,8 +6,8 @@
 
 :root {
   /* Primary — Deep Royal Blue */
-  --nx26-primary: #00529C;
-  --nx26-primary-hover: #003F7A;
+  --nx26-primary: #1F4ED8;
+  --nx26-primary-hover: #173FAE;
   --nx26-primary-soft: rgba(0, 82, 156, .08);
   --nx26-primary-line: rgba(0, 82, 156, .28);
 
@@ -696,7 +696,7 @@ body.nx26 :focus-visible {
   gap: 32px;
   padding: 40px;
   border-radius: var(--nx26-r-xl);
-  background: #00529C;
+  background: #1F4ED8;
   color: #fff;
 }
 .nx26-cta h2 { color: #fff; margin-bottom: 10px; }
@@ -2048,7 +2048,7 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
 }
 
 .nx26-stats-strip {
-  background: #00529C;
+  background: #1F4ED8;
   color: #fff;
   padding: 22px 0;
 }
