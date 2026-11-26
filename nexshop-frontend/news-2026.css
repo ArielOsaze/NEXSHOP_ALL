@@ -783,3 +783,6 @@ html body.news-page .hero-article > :not(.hero-media){position:relative;z-index:
 html body.news-page .hero-article span:not(.article-cat-badge),
 html body.news-page .hero-article small,
 html body.news-page .hero-article b{color:rgba(255,255,255,.9)!important}
+
+/* Kontainer berita di tengah (file ini dimuat setelah news-portal.css) */
+body.news-page .nws-shell{max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important}
