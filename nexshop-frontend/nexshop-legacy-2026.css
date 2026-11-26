@@ -271,3 +271,8 @@ body:not(.nx26) :focus-visible {
   outline: 3px solid rgba(0, 174, 239, .45);
   outline-offset: 2px;
 }
+
+/* Footer riwayat selalu di bawah layar */
+body{min-height:100vh;display:flex;flex-direction:column}
+body>main.wrap{flex:1 0 auto;width:100%}
+body>footer{margin-top:auto!important;padding-bottom:28px}
