@@ -1766,12 +1766,12 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
 .nx26-quick {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 18px;
+  gap: 14px;
+  padding: 20px;
   background: var(--nx26-surface);
   border: 1px solid var(--nx26-line);
-  border-radius: var(--nx26-r-xl);
-  box-shadow: var(--nx26-shadow-lg);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, .16);
 }
 
 .nx26-quick-head {
@@ -2190,16 +2190,20 @@ body.nx26 .nx-product-card > strong{margin:0 12px!important}
 body.nx26 .nx-product-card > small{margin:3px 12px 0!important}
 
 /* Panel top up kilat: field jelas, nominal rata, total sejajar */
-.nx26-quick .nx26-input,.nx26-quick .nx26-select{border-color:#CBD5E1!important;background:#F8FAFC!important;min-height:42px!important}
-.nx26-quick .nx26-label{font-size:11px!important;font-weight:600!important;letter-spacing:.01em;margin-bottom:6px!important}
-.nx26-step2{gap:12px!important}
+.nx26-quick-title h2{font-size:15px}
+.nx26-quick-title p{font-size:11.5px}
+.nx26-quick .nx26-input,.nx26-quick .nx26-select{border:1px solid #CBD5E1!important;background:#fff!important;min-height:42px!important;font-size:13px!important}
+.nx26-quick .nx26-input::placeholder{font-size:12.5px}
+.nx26-quick .nx26-label{font-size:11.5px!important;font-weight:600!important;letter-spacing:.01em;margin-bottom:6px!important}
+.nx26-step2{gap:10px!important}
 .nx26-step2-num{margin-top:3px!important}
 .nx26-step2-row{gap:10px!important}
-.nx26-quick .nx26-nominal{min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-color:#D5DDEA!important}
-.nx26-quick .nx26-nominal[aria-pressed="true"]{border-color:var(--nx26-primary)!important;box-shadow:0 0 0 1px var(--nx26-primary) inset}
+.nx26-quick .nx26-nominal{min-height:60px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:9px 10px;border:1px solid #D5DDEA!important}
+.nx26-quick .nx26-nominal strong,.nx26-quick .nx26-nominal span{font-size:12px}
+.nx26-quick .nx26-nominal[aria-pressed="true"]{padding:8px 9px;border:2px solid var(--nx26-primary)!important;background:#EFF6FF!important;box-shadow:none}
 .nx26-quick-total{align-items:baseline!important}
 .nx26-quick-total strong{line-height:1!important}
-.nx26-quick .nx26-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.nx26-quick .nx26-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;box-shadow:0 6px 16px -8px rgba(0,82,156,.55)}
 @media (max-width:640px){
   .nx26-games{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
   .nx26-games .nx-product-card .nx-product-logo{padding:8px!important;margin-bottom:6px!important}
