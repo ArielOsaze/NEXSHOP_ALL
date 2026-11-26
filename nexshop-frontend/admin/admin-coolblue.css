@@ -163,3 +163,49 @@ a,
   letter-spacing: .08em;
   font-weight: 700;
 }
+
+/* Satu token biru untuk semua aksi admin */
+.admin-shell .btn-info,
+.admin-shell .btn-primary,
+.admin-shell .btn-dark,
+.admin-shell .bg-primary,
+.admin-shell .badge.bg-primary,
+.admin-shell .text-primary,
+.admin-shell .page-link.active {
+  background-color: var(--admin-blue) !important;
+  border-color: var(--admin-blue) !important;
+  color: #fff !important;
+}
+.admin-shell .btn-outline-primary {
+  color: var(--admin-blue) !important;
+  border-color: var(--admin-blue) !important;
+}
+.admin-shell .btn-outline-primary:hover {
+  background: var(--admin-blue) !important;
+  color: #fff !important;
+}
+.admin-shell .btn-info:hover,
+.admin-shell .btn-dark:hover {
+  background-color: var(--admin-blue-strong) !important;
+  border-color: var(--admin-blue-strong) !important;
+}
+
+/* Teks panjang di kartu statistik tidak merusak tinggi kartu */
+.dash-stat small,
+.dash-stat p,
+.dash-stat .dash-stat-sub {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Kartu kesehatan sistem: nilai panjang tetap di dalam kotak */
+.card code,
+.card .small,
+.card .font-monospace {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}

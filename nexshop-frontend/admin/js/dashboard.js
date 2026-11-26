@@ -5776,7 +5776,7 @@ async function loadCustomTestimonials() {
         }
 
         tbody.innerHTML = customTestimonials.map(t => {
-            const stars = "★".repeat(t.score) + "☆".repeat(5 - t.score);
+            const stars = t.score + "/5";
             const avatarHtml = t.avatar_url
                 ? `<img src="${escapeHtml(t.avatar_url)}" data-csp-style="sf5611d5ae226f9">`
                 : `<div class="d-flex align-items-center justify-content-center rounded-circle bg-secondary text-white" data-csp-style="sa9fa791baffc3b">${escapeHtml((t.name || "?").charAt(0).toUpperCase())}</div>`;
