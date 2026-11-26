@@ -133,3 +133,4 @@ body.wallet-page{margin:0;background:var(--w-canvas);color:var(--w-ink);font-fam
 .w-hero-id{color:rgba(255,255,255,.95)}
 .w-foot a{color:var(--w-blue);text-decoration:none;font-weight:600}
 .w-foot a:hover{text-decoration:underline}
+@media (max-width:820px){ body.wallet-page{padding-bottom:64px} .w-foot{padding-bottom:18px} }

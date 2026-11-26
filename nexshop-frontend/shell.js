@@ -126,3 +126,18 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sinkron);
   else sinkron();
 })();
+  // Ikon NexWallet di bar atas semua halaman.
+  function pasangIkonDompet() {
+    var aksi = document.querySelector('.nx26-header-actions');
+    if (!aksi || aksi.querySelector('.nx26-wallet-btn')) return;
+    var a = document.createElement('a');
+    a.className = 'nx26-wallet-btn';
+    a.href = '/wallet';
+    a.setAttribute('aria-label', 'NexWallet');
+    a.title = 'NexWallet';
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M3.5 9.5h17M15.5 13.5h3"/></svg>';
+    var avatar = aksi.querySelector('.nx26-avatar');
+    aksi.insertBefore(a, avatar || aksi.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasangIkonDompet);
+  else pasangIkonDompet();
