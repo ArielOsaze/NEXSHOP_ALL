@@ -4080,3 +4080,6 @@ body.news-page .nexshop-cookie-button--primary {
   body.news-page .nws-spotlight__rail{min-width:0!important;max-width:100%!important}
 }
 body.news-page .nws-spotlight__rail{box-sizing:border-box!important;max-width:100%!important;min-width:0!important}
+body.news-page .nws-ticker__label{white-space:nowrap!important;flex:0 0 auto!important;padding:0 12px!important;position:static!important}
+body.news-page .nws-market__name,body.news-page .nws-market__value{white-space:nowrap!important}
+body.news-page .nws-ticker{overflow:hidden!important}
