@@ -6,8 +6,8 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --nx26-primary: #1F4ED8;
-  --nx26-primary-hover: #173FAE;
+  --nx26-primary: #0060AF;
+  --nx26-primary-hover: #004B8A;
   --nx26-secondary: #00AEEF;
   --nx26-canvas: #F4F7FB;
   --nx26-ink: #0F172A;
@@ -58,17 +58,17 @@ body:not(.nx26) .nx-header-inner {
  * cookie tampil beda-beda. Nilai di bawah menyatukan semuanya ke biru 2026.
  */
 body:not(.nx26) {
-  --nx-action: #1F4ED8;
-  --nx-action-hover: #173FAE;
+  --nx-action: #0060AF;
+  --nx-action-hover: #004B8A;
   --nx-action-soft: #E0EDF9;
-  --nx-brand-600: #1F4ED8;
-  --nx-brand-700: #173FAE;
+  --nx-brand-600: #0060AF;
+  --nx-brand-700: #004B8A;
   --nx-brand-100: #E0EDF9;
-  --blue: #1F4ED8;
-  --blue-dark: #173FAE;
+  --blue: #0060AF;
+  --blue-dark: #004B8A;
   --blue-soft: #E0EDF9;
-  --cyan: #1F4ED8;
-  --cyan-2: #173FAE;
+  --cyan: #0060AF;
+  --cyan-2: #004B8A;
 }
 
 body:not(.nx26) .btn-primary,
@@ -92,7 +92,7 @@ body:not(.nx26) .pw-lihat {
   color: var(--nx26-primary) !important;
 }
 
-/* Portal reseller: aturan lama memakai #1F4ED8 dengan specificity tinggi. */
+/* Portal reseller: aturan lama memakai #0060AF dengan specificity tinggi. */
 html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth #btnLoginSubmit,
 html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-card .tv-auth-primary,
 html:has(#sectionAuth) body.rs-portal-page.rs-portal-page #sectionAuth .tv-auth-card button[type="submit"] {

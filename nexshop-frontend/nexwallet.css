@@ -1,6 +1,6 @@
 /* NexWallet — halaman dompet NexShop (palet v2) */
 :root{
-  --w-blue:#1F4ED8; --w-blue-dark:#173FAE; --w-blue-soft:#EEF3FF;
+  --w-blue:#0060AF; --w-blue-dark:#004B8A; --w-blue-soft:#E6F0FA;
   --w-canvas:#F7F9FC; --w-surface:#FFFFFF; --w-line:#E4E9F2;
   --w-ink:#111827; --w-muted:#5F6B7F; --w-green:#047857; --w-green-soft:#E8F7F1;
   --w-amber:#B45309; --w-amber-soft:#FEF3C7; --w-red:#B42318;
@@ -21,7 +21,7 @@ body.wallet-page{margin:0;background:var(--w-canvas);color:var(--w-ink);font-fam
 .w-btn:hover{background:var(--w-blue-dark)}
 .w-btn--ghost{background:#fff;border-color:#CBD5E1;color:var(--w-ink)}
 .w-btn--ghost:hover{background:#F8FAFC}
-.w-btn--soft{background:var(--w-blue-soft);color:var(--w-blue);border-color:#D6E2FF}
+.w-btn--soft{background:var(--w-blue-soft);color:var(--w-blue);border-color:#C9DDF0}
 .w-btn--block{width:100%}
 .w-btn[disabled]{opacity:.55;cursor:not-allowed}
 
@@ -41,7 +41,7 @@ body.wallet-page{margin:0;background:var(--w-canvas);color:var(--w-ink);font-fam
 .w-hero-id{font-size:12.5px;color:rgba(255,255,255,.78)}
 .w-hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
 .w-hero-actions .w-btn{background:#fff;color:var(--w-blue)}
-.w-hero-actions .w-btn:hover{background:#EEF3FF}
+.w-hero-actions .w-btn:hover{background:#E6F0FA}
 .w-hero-actions .w-btn--outline{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
 .w-hero-actions .w-btn--outline:hover{background:rgba(255,255,255,.12)}
 
@@ -61,7 +61,7 @@ body.wallet-page{margin:0;background:var(--w-canvas);color:var(--w-ink);font-fam
 .w-field{margin-top:12px}
 .w-field label{display:block;font-size:11.5px;font-weight:700;margin-bottom:6px}
 .w-input{width:100%;min-height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;color:var(--w-ink)}
-.w-input:focus{outline:none;border-color:#0284C7;box-shadow:0 0 0 3px rgba(2,132,199,.12)}
+.w-input:focus{outline:none;border-color:#0077C8;box-shadow:0 0 0 3px rgba(2,132,199,.12)}
 .w-method{display:flex;align-items:center;gap:12px;border:1px solid var(--w-line);border-radius:12px;padding:12px;background:#F8FAFC}
 .w-method .w-method-ic{width:40px;height:40px;border-radius:10px;background:var(--w-blue-soft);color:var(--w-blue);display:grid;place-items:center;font-weight:800}
 .w-method b{font-size:13px}
@@ -85,7 +85,7 @@ body.wallet-page{margin:0;background:var(--w-canvas);color:var(--w-ink);font-fam
 .w-guide li{display:flex;gap:8px;font-size:12px;color:var(--w-muted)}
 .w-guide b{color:var(--w-ink)}
 
-.w-promo{margin-top:20px;display:flex;align-items:center;gap:14px;background:var(--w-blue-soft);border:1px solid #D6E2FF;border-radius:14px;padding:16px 18px}
+.w-promo{margin-top:20px;display:flex;align-items:center;gap:14px;background:var(--w-blue-soft);border:1px solid #C9DDF0;border-radius:14px;padding:16px 18px}
 .w-promo .w-promo-ic{width:40px;height:40px;border-radius:10px;background:#fff;color:var(--w-blue);display:grid;place-items:center;font-weight:800}
 .w-promo b{display:block;font-size:13.5px}
 .w-promo small{color:var(--w-muted);font-size:12px}
@@ -129,3 +129,7 @@ body.wallet-page{margin:0;background:var(--w-canvas);color:var(--w-ink);font-fam
 .w-pay{align-self:start}
 .w-nom .w-fav{top:-7px;right:10px}
 .w-hero-actions{position:relative;z-index:2}
+.w-hero small{color:rgba(255,255,255,.9)}
+.w-hero-id{color:rgba(255,255,255,.95)}
+.w-foot a{color:var(--w-blue);text-decoration:none;font-weight:600}
+.w-foot a:hover{text-decoration:underline}

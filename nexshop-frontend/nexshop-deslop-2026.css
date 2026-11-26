@@ -134,7 +134,7 @@ html body .overlay {
 }
 
 /* Sisa warna ungu/indigo di mana pun */
-html body [style*="#6366f1"], html body [style*="#1f4ed8"],
+html body [style*="#6366f1"], html body [style*="#0060af"],
 html body [style*="#a855f7"], html body [style*="#7c3aed"],
 html body [style*="#4f46e5"] {
     background-color: #0891B2 !important;

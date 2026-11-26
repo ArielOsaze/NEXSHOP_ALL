@@ -6,8 +6,8 @@
 
 :root {
   /* Primary — Deep Royal Blue */
-  --nx26-primary: #1F4ED8;
-  --nx26-primary-hover: #173FAE;
+  --nx26-primary: #0060AF;
+  --nx26-primary-hover: #004B8A;
   --nx26-primary-soft: rgba(0, 82, 156, .08);
   --nx26-primary-line: rgba(0, 82, 156, .28);
 
@@ -696,14 +696,14 @@ body.nx26 :focus-visible {
   gap: 32px;
   padding: 40px;
   border-radius: var(--nx26-r-xl);
-  background: #1F4ED8;
+  background: #0060AF;
   color: #fff;
 }
 .nx26-cta h2 { color: #fff; margin-bottom: 10px; }
 .nx26-cta p { color: rgba(255, 255, 255, .82); max-width: 56ch; }
 .nx26-cta .nx26-eyebrow { color: rgba(255, 255, 255, .68); }
 .nx26-cta .nx26-btn { background: #fff; color: var(--nx26-primary); flex: 0 0 auto; }
-.nx26-cta .nx26-btn:hover { background: #EEF3FF; }
+.nx26-cta .nx26-btn:hover { background: #E6F0FA; }
 
 /* ── News ─────────────────────────────────────────────────────────────────── */
 
@@ -2048,7 +2048,7 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
 }
 
 .nx26-stats-strip {
-  background: #1F4ED8;
+  background: #0060AF;
   color: #fff;
   padding: 22px 0;
 }
@@ -2162,7 +2162,7 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
 }
 body.nx26, body.nx26 * { font-family: "Segoe UI", Arial, Helvetica, sans-serif !important; }
 .nx26-ico{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.14em}
-.nx26-mini-ico{background:#E8EEFA!important;color:#1F4ED8!important}
+.nx26-mini-ico{background:#E8EEFA!important;color:#0060AF!important}
 .nx26-promo-art{width:200px;height:auto;border-radius:12px;flex:0 0 auto}
 @media (max-width:720px){.nx26-promo-art{display:none}}
 
@@ -2267,7 +2267,7 @@ html{color-scheme:light!important}
 .nx-pick__list{max-height:248px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;overscroll-behavior:contain}
 .nx-pick__item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#0F172A;font-size:13px;text-align:left;cursor:pointer}
 .nx-pick__item:hover{background:#F1F5FB}
-.nx-pick__item.is-active{background:#EEF3FF;color:#1F4ED8;font-weight:700}
+.nx-pick__item.is-active{background:#E6F0FA;color:#0060AF;font-weight:700}
 .nx-pick__item svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nx-pick__empty{margin:8px;font-size:12.5px;color:#5F6B7F}
 @media (max-width:820px){

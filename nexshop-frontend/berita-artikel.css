@@ -621,21 +621,21 @@ body.article-shell {
     --muted: #5f6b7f;
     --line: #e4e9f2;
     --line2: #d7dfec;
-    --soft: #eef3ff;
-    --blue: #1f4ed8;
+    --soft: #e6f0fa;
+    --blue: #0060af;
     --blue-dark: #173eaa;
-    --blue-soft: #eef3ff;
+    --blue-soft: #e6f0fa;
 
     --bg-void: #f7f9fc;
     --bg-void-2: #f7f9fc;
     --bg-panel: #ffffff;
     --bg-panel-2: #f7f9fc;
-    --bg-panel-3: #eef3ff;
-    --violet: #1f4ed8;
+    --bg-panel-3: #e6f0fa;
+    --violet: #0060af;
     --violet-2: #173eaa;
-    --cyan: #1f4ed8;
+    --cyan: #0060af;
     --cyan-2: #173eaa;
-    --magenta: #1f4ed8;
+    --magenta: #0060af;
     --text: #111827;
     --text-muted: #5f6b7f;
     --text-dim: #5f6b7f;
