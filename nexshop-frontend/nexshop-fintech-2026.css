@@ -2281,3 +2281,6 @@ html{color-scheme:light!important}
 .nx26-wallet-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--nx26-line);background:#fff;color:var(--nx26-primary);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 .nx26-wallet-btn:hover{background:var(--nx26-primary-soft)}
 .nx26-wallet-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Strip atas dihapus: tampilan lebih bersih tanpa pita promo tipis. */
+.nx26-topbar{display:none!important}

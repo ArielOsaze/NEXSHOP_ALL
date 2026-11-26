@@ -1,0 +1,16 @@
+/* Halaman akun */
+.a-profile{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--w-line);border-radius:16px;padding:22px}
+.a-avatar-wrap{position:relative;flex:0 0 auto;text-align:center}
+.a-avatar{width:88px;height:88px;border-radius:50%;background:var(--w-blue);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800;background-size:cover;background-position:center}
+.a-avatar-edit{position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;border:1px solid var(--w-line);background:#fff;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:700;color:var(--w-blue);cursor:pointer;white-space:nowrap}
+.a-ident h2{margin:0;font-size:20px}
+.a-ident p{margin:3px 0;color:var(--w-muted);font-size:13px}
+.a-links{margin-top:18px;background:#fff;border:1px solid var(--w-line);border-radius:16px;overflow:hidden}
+.a-links a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #EEF2F8;text-decoration:none;color:var(--w-ink)}
+.a-links a:last-child{border-bottom:0}
+.a-links a:hover{background:#F8FAFC}
+.a-links .a-ic{width:36px;height:36px;border-radius:10px;background:var(--w-blue-soft);color:var(--w-blue);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.a-links b{display:block;font-size:13.5px}
+.a-links small{color:var(--w-muted);font-size:11.5px}
+.a-links .a-arrow{margin-left:auto;color:var(--w-muted);font-size:20px}
+@media(max-width:560px){.a-profile{flex-direction:column;text-align:center}.a-ident{text-align:center}}

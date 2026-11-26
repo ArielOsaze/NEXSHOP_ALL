@@ -42,12 +42,14 @@
 
   function bottomNav() {
     if (document.querySelector(".nx-bottom-nav")) return;
+    var token = "";
+    try { token = localStorage.getItem("nexshop-public-token") || localStorage.getItem("token") || ""; } catch (e) {}
     var halaman = (location.pathname.replace(/\/$/, "") || "/");
     var item = [
       ["/", "Beranda", '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/>'],
       ["/marketplace", "Marketplace", '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'],
       ["/riwayat", "Pesanan", '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/>'],
-      ["/login", "Akun", '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']
+      [token ? "/akun" : "/login", "Akun", '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']
     ];
     var nav = document.createElement("nav");
     nav.className = "nx-bottom-nav";
@@ -88,10 +90,10 @@
     if (!u) return;
     var nama = String(u.fullname || u.name || u.email || "Akun").trim().split(/\s+/)[0];
     masuk.textContent = nama;
-    masuk.setAttribute("href", "/riwayat");
+    masuk.setAttribute("href", "/akun");
     masuk.setAttribute("aria-label", "Akun " + (u.fullname || nama));
     if (avatar) {
-      avatar.setAttribute("href", "/riwayat");
+      avatar.setAttribute("href", "/akun");
       avatar.setAttribute("aria-label", "Akun " + (u.fullname || nama));
       var foto = u.avatar_url || u.avatar || u.picture || "";
       if (foto) {
