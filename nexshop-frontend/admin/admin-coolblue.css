@@ -267,3 +267,55 @@ a,
   --nx-brand-800: #003F73;
   --nx-brand-900: #002F57;
 }
+
+/* Kartu statistik: spasi lega, teks tidak mepet, baseline sejajar */
+.dash-stat {
+  padding: 20px 20px 18px !important;
+  gap: 4px !important;
+  min-height: 178px !important;
+}
+.dash-stat small {
+  display: block;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .045em !important;
+  text-transform: uppercase;
+  color: #475569 !important;
+  line-height: 1.4 !important;
+  margin: 0 0 6px !important;
+}
+.dash-stat h2,
+.dash-stat .dash-stat-value {
+  font-size: clamp(26px, 2.1vw, 31px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.015em;
+  margin: 0 0 4px !important;
+  font-variant-numeric: tabular-nums;
+}
+.dash-stat-note {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12.5px !important;
+  line-height: 1.6 !important;
+  color: #475569 !important;
+  min-height: 2.6em;
+  margin: 2px 0 0 !important;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.dash-stat .metric-meter {
+  margin-top: auto !important;
+  padding-top: 14px;
+  height: 8px;
+  border-radius: 999px;
+  background: #E8EEF6;
+  overflow: hidden;
+}
+.dash-stat .metric-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--admin-blue);
+}
