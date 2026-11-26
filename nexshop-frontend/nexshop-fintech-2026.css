@@ -2161,3 +2161,4 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
   --nx26-font-display: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 body.nx26, body.nx26 * { font-family: "Segoe UI", Arial, Helvetica, sans-serif !important; }
+.nx26-ico{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.14em}

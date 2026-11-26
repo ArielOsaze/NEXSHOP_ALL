@@ -14,7 +14,7 @@
   "rewrites": [
     {
       "source": "/berita/:slug",
-      "destination": "/berita-artikel.html"
+      "destination": "/berita-artikel"
     },
     {
       "source": "/api/(.*)",
