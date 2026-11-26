@@ -1,3 +1,4 @@
+require("./gen-sitemap-pages");
 "use strict";
 
 /**

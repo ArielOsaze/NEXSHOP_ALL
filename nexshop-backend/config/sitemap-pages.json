@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/",
+    "changefreq": "daily",
+    "priority": "1.0"
+  },
+  {
+    "path": "/berita",
+    "changefreq": "daily",
+    "priority": "0.9"
+  },
+  {
+    "path": "/berita-indeks",
+    "changefreq": "weekly",
+    "priority": "0.6"
+  },
+  {
+    "path": "/docs-reseller",
+    "changefreq": "weekly",
+    "priority": "0.8"
+  },
+  {
+    "path": "/game",
+    "changefreq": "weekly",
+    "priority": "0.6"
+  },
+  {
+    "path": "/marketplace",
+    "changefreq": "weekly",
+    "priority": "0.9"
+  },
+  {
+    "path": "/pasang-iklan",
+    "changefreq": "weekly",
+    "priority": "0.6"
+  },
+  {
+    "path": "/redaksi",
+    "changefreq": "weekly",
+    "priority": "0.6"
+  },
+  {
+    "path": "/reseller",
+    "changefreq": "weekly",
+    "priority": "0.8"
+  },
+  {
+    "path": "/syarat",
+    "changefreq": "weekly",
+    "priority": "0.4"
+  },
+  {
+    "path": "/topup",
+    "changefreq": "weekly",
+    "priority": "0.9"
+  },
+  {
+    "path": "/wallet",
+    "changefreq": "weekly",
+    "priority": "0.6"
+  }
+]

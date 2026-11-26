@@ -48,13 +48,21 @@ exports.generateSitemap = async (req, res) => {
         // Seluruh halaman publik dengan canonical URL bersih. Login, admin,
         // dan Partner Portal sengaja tidak masuk karena bukan landing page
         // publik yang perlu ditemukan lewat mesin pencari.
-        const staticPages = [
-            { path: "/", changefreq: "daily", priority: "1.0" },
-            { path: "/marketplace", changefreq: "daily", priority: "0.9" },
-            { path: "/berita", changefreq: "daily", priority: "0.9" },
-            { path: "/reseller", changefreq: "weekly", priority: "0.8" },
-            { path: "/docs-reseller", changefreq: "weekly", priority: "0.7" }
-        ];
+        // Daftar halaman publik dibuat otomatis oleh scripts/gen-sitemap-pages.js
+        // saat build: setiap file HTML publik baru langsung ikut sitemap.
+        let staticPages;
+        try {
+            staticPages = require("../config/sitemap-pages.json");
+        } catch (e) {
+            staticPages = [
+                { path: "/", changefreq: "daily", priority: "1.0" },
+                { path: "/topup", changefreq: "daily", priority: "0.9" },
+                { path: "/marketplace", changefreq: "daily", priority: "0.9" },
+                { path: "/berita", changefreq: "daily", priority: "0.9" },
+                { path: "/reseller", changefreq: "weekly", priority: "0.8" },
+                { path: "/docs-reseller", changefreq: "weekly", priority: "0.7" }
+            ];
+        }
 
         for (const page of staticPages) {
             xml += `  <url>\n`;
@@ -83,7 +91,7 @@ exports.generateSitemap = async (req, res) => {
         xml += `</urlset>`;
 
         res.header("Content-Type", "application/xml; charset=utf-8");
-        res.header("Cache-Control", "public, max-age=900, stale-while-revalidate=86400");
+        res.header("Cache-Control", "public, max-age=60, s-maxage=60, stale-while-revalidate=300");
         res.send(xml);
 
     } catch (err) {

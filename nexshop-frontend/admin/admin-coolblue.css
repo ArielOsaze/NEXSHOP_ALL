@@ -245,3 +245,25 @@ a,
   border-color: var(--admin-blue) !important;
   color: #fff !important;
 }
+
+/* Semua skala biru brand admin dipetakan ke biru BCA (bukan indigo) */
+:root {
+  --blue: #0060AF;
+  --blue-dark: #00508F;
+  --blue-soft: #E8F1FA;
+  --nx-action: #0060AF;
+  --nx-action-hover: #00508F;
+  --nx-action-soft: #E8F1FA;
+  --bs-primary: #0060AF;
+  --bs-primary-rgb: 0, 96, 175;
+  --nx-brand-50: #EAF3FB;
+  --nx-brand-100: #D6E7F6;
+  --nx-brand-200: #AFCFEC;
+  --nx-brand-300: #7FB2DE;
+  --nx-brand-400: #4A8FCB;
+  --nx-brand-500: #1F73B7;
+  --nx-brand-600: #0060AF;
+  --nx-brand-700: #00508F;
+  --nx-brand-800: #003F73;
+  --nx-brand-900: #002F57;
+}
