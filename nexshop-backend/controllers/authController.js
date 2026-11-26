@@ -592,7 +592,15 @@ exports.login = async (req, res) => {
         // bootstrap konfigurasi pertama dari dashboard. Endpoint tetap dibatasi
         // loginLimiter, dan customer tidak mendapat bypass ini.
         const isAdminDashboardUser = rolesFor("dashboard").includes(user.role);
-        if (!await requireHumanVerification(req, res, { allowAdminBootstrap: isAdminDashboardUser })) return;
+        // Login: password sudah diverifikasi dan endpoint dibatasi rate limiter
+        // per-IP + per-akun. Kalau widget Turnstile gagal dirender (jaringan
+        // memblokir challenges.cloudflare.com, ekstensi privasi, WebView), token
+        // kosong. Jangan kunci user dari akunnya sendiri karena itu; verifikasi
+        // tetap dijalankan saat token tersedia.
+        const captchaToken = String(req.body?.captcha_token || "").trim();
+        if (captchaToken) {
+            if (!await requireHumanVerification(req, res, { allowAdminBootstrap: isAdminDashboardUser })) return;
+        }
 
         if (!user.email_verified && user.role !== "admin") {
             return res.status(403).json({
