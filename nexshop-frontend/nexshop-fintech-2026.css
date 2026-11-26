@@ -2284,3 +2284,18 @@ html{color-scheme:light!important}
 
 /* Strip atas dihapus: tampilan lebih bersih tanpa pita promo tipis. */
 .nx26-topbar{display:none!important}
+
+/* Nominal: huruf tidak terlalu tebal, badge QRIS tidak terpotong */
+.nx26-nominal strong{font-weight:600!important}
+.nx26-nominal span{font-weight:600!important}
+.nx26-quick-flag{flex:0 0 auto!important;white-space:nowrap!important;min-width:52px;justify-content:center}
+@media (min-width:641px){.nx26-nominals{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* Kartu topup disamakan dengan kartu beranda */
+body.nx26 .card{background:#fff!important;border:1px solid #E4E9F2!important;border-radius:14px!important;padding:0 0 12px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;text-align:left!important}
+body.nx26 .card::before,body.nx26 .card::after{content:none!important;display:none!important}
+body.nx26 .card img{width:100%!important;aspect-ratio:1/1!important;object-fit:contain!important;padding:16px!important;background:#F7F9FC!important;margin:0 0 10px!important}
+body.nx26 .card b{font-size:13px!important;font-weight:600!important;margin:0 12px!important;line-height:1.35!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:2.7em}
+body.nx26 .card small{font-size:11px!important;color:#5F6B7F!important;margin:2px 12px 0!important}
+body.nx26 .card .price{margin:auto 12px 0!important;padding-top:10px!important;border-top:1px solid #EEF2F8!important;font-size:12.5px!important;color:#0060AF!important;font-weight:600!important}
+body.nx26 .card .price strong{font-weight:600!important}

@@ -5488,3 +5488,17 @@ i[class*="fa-"] {
         padding-inline: 14px;
     }
 }
+
+/* Kartu marketplace disamakan dengan kartu beranda */
+.card{background:#fff!important;border:1px solid #E4E9F2!important;border-radius:14px!important;padding:0 0 12px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;text-align:left!important}
+.card::before,.card::after{content:none!important;display:none!important}
+.card img{width:100%!important;aspect-ratio:1/1!important;object-fit:contain!important;padding:16px!important;background:#F7F9FC!important;margin:0 0 10px!important}
+.card b{font-size:13px!important;font-weight:600!important;margin:0 12px!important;line-height:1.35!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:2.7em}
+.card small{font-size:11px!important;color:#5F6B7F!important;margin:2px 12px 0!important}
+.card .price{margin:auto 12px 0!important;padding-top:10px!important;border-top:1px solid #EEF2F8!important;font-size:12.5px!important;color:#0060AF!important;font-weight:600!important}
+@media (max-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}}
+body .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}
+body .card{border-radius:14px!important}
+@media (max-width:1100px){body .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media (max-width:860px){body .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (max-width:640px){body .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}}

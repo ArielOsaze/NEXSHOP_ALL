@@ -85,13 +85,13 @@
      * pilihan yang dicari orang. Mulai dari 20% dan berhenti di 90% memberi rentang harga yang
      * masuk akal tanpa menyentuh paket pemula dan paket paling mahal.
      */
-    const lo = Math.floor(active.length * 0.2);
-    const hi = Math.max(lo, Math.floor(active.length * 0.9));
+    const lo = Math.floor(active.length * 0.15);
+    const hi = Math.max(lo, Math.floor(active.length * 0.92));
     const span = hi - lo;
 
     const picked = [];
-    for (let i = 0; i < 4; i++) {
-      const item = active[lo + Math.round((span * i) / 3)];
+    for (let i = 0; i < 6; i++) {
+      const item = active[lo + Math.round((span * i) / 5)];
       if (item && !picked.includes(item)) picked.push(item);
     }
     return picked;
