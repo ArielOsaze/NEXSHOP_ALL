@@ -874,7 +874,7 @@ html, body { overflow-x: clip; }
 img { max-width: 100%; height: auto; }
 
 /* Anti-slop: buang gradasi dekoratif, pakai bidang solid */
-.nx26-hero2-banner, .nx26-cta, .nx26-promo, .nx-hero-banner {
+.nx26-promo, .nx-hero-banner {
   background-image: none !important;
   background-color: var(--ink) !important;
 }

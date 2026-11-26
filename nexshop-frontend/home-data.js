@@ -3,7 +3,7 @@
 
   const API = "/api";
   const state = {
-    category: "all",
+    category: "game",
     query: "",
     controller: null,
     requestId: 0,
@@ -247,12 +247,12 @@
     if (category !== "all" && category !== "game") operatorParams.set("kategori", category);
 
     const requests = [];
-    if (category === "all" || category === "game") {
+    if (true) {
       requests.push(fetchJson(`/topup/catalog/games?${gameParams}`, options));
     } else {
       requests.push(Promise.resolve({ items: [], total: 0 }));
     }
-    if (category !== "game") {
+    if (false) {
       requests.push(fetchJson(`/topup/catalog/operators?${operatorParams}`, options));
     } else {
       requests.push(Promise.resolve({ items: [], total: 0, categories: [] }));
@@ -264,8 +264,8 @@
     const games = results[0].status === "fulfilled" ? results[0].value : { items: [], total: 0 };
     const operators = results[1].status === "fulfilled" ? results[1].value : { items: [], total: 0, categories: [] };
     const categories = Array.isArray(operators.categories) ? operators.categories : [];
-    if (categories.length) renderFilters(categories);
-    else updateFilterState();
+    filters.hidden = true;
+    updateFilterState();
 
     if (results.every((result) => result.status === "rejected")) {
       showCatalogError();
