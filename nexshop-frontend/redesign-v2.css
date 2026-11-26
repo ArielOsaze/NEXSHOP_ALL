@@ -219,7 +219,7 @@ a.btn-ink:hover, .btn.btn-ink:hover, .btn-ink:hover, .btn-dark:hover, .btn-hitam
   .nx-bottom-nav {
     display: grid; grid-template-columns: repeat(4, 1fr);
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
-    background: var(--surface); border-top: 1px solid var(--line);
+    background: #fff; border-top: 1px solid #E4E9F2;
     padding-bottom: env(safe-area-inset-bottom, 0);
   }
   .nx-bottom-nav a {

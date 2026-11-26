@@ -17,7 +17,7 @@ async function finishGoogleLogin(data) {
         } catch (_) {}
     }
     if (user) localStorage.setItem("nexshop_user", JSON.stringify(user));
-    window.location.assign("/riwayat");
+    window.location.assign("/akun");
 }
 
 async function initPublicLoginSecurity() {
