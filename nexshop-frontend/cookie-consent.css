@@ -236,3 +236,4 @@ body:has(.nexshop-cookie-banner:not([hidden])) {
 /* Banner cookie tidak memotong teks di layar kecil */
 .nexshop-cookie-banner{max-height:70vh!important;overflow-y:auto!important}
 .nexshop-cookie-banner p{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;white-space:normal!important}
+html body .nexshop-cookie-banner p#nexshopCookieDescription{display:block!important;overflow:visible!important;-webkit-line-clamp:none!important;-webkit-box-orient:initial!important;height:auto!important;max-height:none!important}
