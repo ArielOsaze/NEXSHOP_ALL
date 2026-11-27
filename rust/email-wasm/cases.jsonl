@@ -1,0 +1,32 @@
+{"fn":"normalizeEmail","args":["User@GMAIL.com"],"ok":"User@gmail.com"}
+{"fn":"normalizeEmail","args":["  Ariel@Example.COM  "],"ok":"Ariel@example.com"}
+{"fn":"normalizeEmail","args":["a@b"],"ok":"a@b"}
+{"fn":"normalizeEmail","args":["@b.com"],"ok":"@b.com"}
+{"fn":"normalizeEmail","args":["a@"],"ok":"a@"}
+{"fn":"normalizeEmail","args":["a@@b.com"],"ok":"a@@b.com"}
+{"fn":"normalizeEmail","args":["a@B@C.com"],"ok":"a@B@c.com"}
+{"fn":"normalizeEmail","args":[null],"ok":""}
+{"fn":"normalizeEmail","args":[123],"ok":""}
+{"fn":"normalizeEmail","args":[""],"ok":""}
+{"fn":"normalizeEmail","args":[" user@mail.com "],"ok":"user@mail.com"}
+{"fn":"normalizeEmail","args":["üser@MAIL.com"],"ok":"üser@mail.com"}
+{"fn":"validateEmail","args":["User@GMAIL.com"],"ok":{"valid":true,"value":"User@gmail.com","message":""}}
+{"fn":"validateEmail","args":["  Ariel@Example.COM  "],"ok":{"valid":true,"value":"Ariel@example.com","message":""}}
+{"fn":"validateEmail","args":["a@b"],"ok":{"valid":false,"value":"a@b","message":"Format email belum valid. Contoh: user@gmail.com."}}
+{"fn":"validateEmail","args":["a@b.c"],"ok":{"valid":true,"value":"a@b.c","message":""}}
+{"fn":"validateEmail","args":["a@b@c.com"],"ok":{"valid":false,"value":"a@b@c.com","message":"Format email belum valid. Contoh: user@gmail.com."}}
+{"fn":"validateEmail","args":["a b@c.com"],"ok":{"valid":false,"value":"a b@c.com","message":"Format email belum valid. Contoh: user@gmail.com."}}
+{"fn":"validateEmail","args":["a@b c.com"],"ok":{"valid":false,"value":"a@b c.com","message":"Format email belum valid. Contoh: user@gmail.com."}}
+{"fn":"validateEmail","args":["@b.com"],"ok":{"valid":false,"value":"@b.com","message":"Format email belum valid. Contoh: user@gmail.com."}}
+{"fn":"validateEmail","args":["a@"],"ok":{"valid":false,"value":"a@","message":"Format email belum valid. Contoh: user@gmail.com."}}
+{"fn":"validateEmail","args":["a@b."],"ok":{"valid":false,"value":"a@b.","message":"Format email belum valid. Contoh: user@gmail.com."}}
+{"fn":"validateEmail","args":["a@bcom"],"ok":{"valid":false,"value":"a@bcom","message":"Format email belum valid. Contoh: user@gmail.com."}}
+{"fn":"validateEmail","args":["user@gmail.com"],"ok":{"valid":true,"value":"user@gmail.com","message":""}}
+{"fn":"validateEmail","args":["user.name+tag@gmail.co.id"],"ok":{"valid":true,"value":"user.name+tag@gmail.co.id","message":""}}
+{"fn":"validateEmail","args":["user@gmail.com\n"],"ok":{"valid":true,"value":"user@gmail.com","message":""}}
+{"fn":"validateEmail","args":["üser@mail.com"],"ok":{"valid":true,"value":"üser@mail.com","message":""}}
+{"fn":"validateEmail","args":[null],"ok":{"valid":false,"value":"","message":"Email wajib diisi."}}
+{"fn":"validateEmail","args":[123],"ok":{"valid":false,"value":"","message":"Email wajib diisi."}}
+{"fn":"validateEmail","args":[""],"ok":{"valid":false,"value":"","message":"Email wajib diisi."}}
+{"fn":"validateEmail","args":["   "],"ok":{"valid":false,"value":"","message":"Email wajib diisi."}}
+{"fn":"validateEmail","args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.com"],"ok":{"valid":false,"value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.com","message":"Email terlalu panjang."}}

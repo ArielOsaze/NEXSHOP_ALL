@@ -144,6 +144,7 @@ module.exports = function handler(req, res) {
         try { mesin.harga = require("../nexshop-backend/utils/resellerPricing").mesin; } catch (e) { mesin.harga = "error"; }
         try { mesin.telepon = require("../nexshop-backend/utils/phoneNumber").mesin; } catch (e) { mesin.telepon = "error"; }
         try { mesin.promo = require("../nexshop-backend/utils/promoDiscountSplit").mesin; } catch (e) { mesin.promo = "error"; }
+        try { mesin.email = require("../nexshop-backend/utils/emailValidation").mesin; } catch (e) { mesin.email = "error"; }
         res.statusCode = 200;
         res.setHeader("Content-Type", "application/json");
         res.setHeader("Cache-Control", "no-store");
