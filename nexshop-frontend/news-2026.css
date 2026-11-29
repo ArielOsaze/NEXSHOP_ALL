@@ -816,3 +816,4 @@ body.news-page .idx-item__judul:hover {
 .nws-popular__title{min-width:0;overflow-wrap:anywhere}
 .nws-market__list{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 .nws-market__list::-webkit-scrollbar{display:none}
+.nws-market__list:focus-visible{outline:2px solid var(--nx-focus, #2563EB);outline-offset:2px;border-radius:6px}

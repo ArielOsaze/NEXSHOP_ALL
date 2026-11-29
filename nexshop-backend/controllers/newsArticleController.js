@@ -319,8 +319,8 @@ function publicArticleShape(article, sources = []) {
         id:              article.id,
         slug:            article.slug,
         title:           removeGeminiCitations(article.title),
-        excerpt:         removeGeminiCitations(article.excerpt || null),
-        content:         sanitizeHtml(article.content || ""),
+        excerpt:         bersihkanTeksArtikel(removeGeminiCitations(article.excerpt || null)),
+        content:         bersihkanTeksArtikel(sanitizeHtml(article.content || "")),
         category:        article.category,
         tags:            article.tags || [],
         author:          article.author,
@@ -330,7 +330,7 @@ function publicArticleShape(article, sources = []) {
         image_alt:       article.image_alt || null,
         image_credit:    article.image_credit || null,
         seo_title:       removeGeminiCitations(article.seo_title || null),
-        seo_description: removeGeminiCitations(article.seo_description || null),
+        seo_description: deskripsiUnik(article),
         keywords:        article.keywords || [],
         is_featured:     article.is_featured,
         is_pinned:       article.is_pinned,
@@ -343,6 +343,101 @@ function publicArticleShape(article, sources = []) {
             // notes TIDAK di-expose ke publik
         }))
     };
+}
+
+// ─────────────────────────────────────────────
+// Pembersih teks saat disajikan
+// ─────────────────────────────────────────────
+// Data lama di database masih membawa sisa scrape (entitas double-encoded,
+// literal "undefined", UI akun/pagination sumber). Membersihkan di ingest
+// saja tidak menolong artikel yang sudah terlanjur terbit, jadi pembersihan
+// terakhir dilakukan saat disajikan — idempoten, aman diulang.
+
+const ARTEFAK_SCRAPE = [
+    /^halo,?\s*profile,?\s*kirim,?\s*images,?\s*logout\.?$/i,
+    /^masuk ke akun anda\.?$/i,
+    /^belum punya akun\??$/i,
+    /^halaman\s*\d+\s*\/\s*\d+(\s+\d+)*$/i,
+    /^link copied!?$/i,
+    /^halaman\s+\d+$/i
+];
+
+function dekodeEntitasSekali(teks) {
+    if (!/&(#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]{1,10});/.test(teks)) return teks;
+    try {
+        return cheerio.load(`<span>${teks}</span>`, null, false)("span").text();
+    } catch (_) {
+        return teks;
+    }
+}
+
+function bersihkanTeksArtikel(html) {
+    if (!html || typeof html !== "string") return html;
+    let hasil = html;
+    try {
+        const $ = cheerio.load(hasil, null, false);
+
+        // Buang blok yang seluruhnya artefak UI situs sumber.
+        $("p, li, div, span").each((_, node) => {
+            const el = $(node);
+            if (el.children().length) return;
+            const teks = el.text().replace(/\s+/g, " ").trim();
+            if (ARTEFAK_SCRAPE.some((pola) => pola.test(teks))) el.remove();
+        });
+
+        // Decode entity yang masih tampil sebagai teks (double encoding:
+        // "&amp;#x27;" tampil apa adanya karena sudah lolos satu lapis).
+        $("*").contents().each((_, node) => {
+            if (node.type !== "text") return;
+            let teks = node.data || "";
+            teks = dekodeEntitasSekali(teks);
+            teks = teks.replace(/\bundefined\b/g, "").replace(/[ \t]{2,}/g, " ");
+            node.data = teks;
+        });
+
+        hasil = $.root().html().trim();
+    } catch (_) {
+        // Kalau parser gagal, setidaknya buang literal "undefined" dan
+        // entitas yang paling umum muncul sebagai teks.
+        hasil = hasil
+            .replace(/\bundefined\b/g, "")
+            .replace(/&#8211;/g, "–")
+            .replace(/&#8217;/g, "’")
+            .replace(/&#8216;/g, "‘")
+            .replace(/&#8220;/g, "“")
+            .replace(/&#8221;/g, "”")
+            .replace(/&quot;/g, '"')
+            .replace(/&amp;/g, "&");
+    }
+    return hasil;
+}
+
+const DESKRIPSI_TEMPLATE = new Set([
+    "baca artikel gaming terbaru dari nexshop news.",
+    "berita gaming dari nexshop news."
+]);
+
+// Meta description harus mencerminkan isi artikel. Deskripsi template atau
+// daftar jaringan sumber (kasus Tribun) diganti ringkasan dari isi artikel.
+function deskripsiUnik(article) {
+    const kandidat = removeGeminiCitations(article.seo_description || "").trim();
+    const template = !kandidat
+        || DESKRIPSI_TEMPLATE.has(kandidat.toLowerCase())
+        || /tribun/i.test(kandidat);
+    if (!template) return kandidat.slice(0, 160);
+
+    const polos = (nilai) => {
+        try {
+            return cheerio.load(String(nilai || ""), null, false).root().text().replace(/\s+/g, " ").trim();
+        } catch (_) {
+            return String(nilai || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        }
+    };
+    const dasar = polos(article.excerpt) || polos(article.content);
+    if (!dasar) return "Berita gaming, esports, dan teknologi dari NexShop News.";
+    const potong = dasar.slice(0, 155);
+    const spasi = potong.lastIndexOf(" ");
+    return (spasi > 80 ? potong.slice(0, spasi) : potong).replace(/[.,;:\s]+$/, "") + "…";
 }
 
 // ─────────────────────────────────────────────
@@ -399,9 +494,9 @@ exports.getPublicArticles = async (req, res) => {
         const cleanedData = (data || []).map(a => ({
             ...a,
             title: removeGeminiCitations(a.title),
-            excerpt: removeGeminiCitations(a.excerpt || null),
+            excerpt: bersihkanTeksArtikel(removeGeminiCitations(a.excerpt || null)),
             seo_title: removeGeminiCitations(a.seo_title || null),
-            seo_description: removeGeminiCitations(a.seo_description || null)
+            seo_description: deskripsiUnik(a)
         }));
 
         return res.json({
@@ -1131,5 +1226,7 @@ exports.runScheduledPublish = async () => {
 // Export internal functions for regression testing
 exports._test = {
     sanitizeHtml,
-    removeGeminiCitations
+    removeGeminiCitations,
+    bersihkanTeksArtikel,
+    deskripsiUnik
 };

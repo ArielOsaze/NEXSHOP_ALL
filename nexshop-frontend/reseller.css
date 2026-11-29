@@ -44,6 +44,14 @@ body.rs-page {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Bottom navigation (shell.js) setinggi ~57 px + safe area. Tanpa ruang ini
+   footer "Powered by / Xinet Group" tertutup navigasi pada scroll maksimum. */
+@media (max-width: 820px) {
+    body.rs-page {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+
 /* Sora is reserved for display hierarchy; body copy stays Plus Jakarta Sans. */
 .rs-page h1,
 .rs-page h2,

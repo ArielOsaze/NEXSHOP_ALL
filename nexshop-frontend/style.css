@@ -7974,8 +7974,10 @@ input::placeholder {
 }
 
 @media (max-width: 768px) {
+    /* Di atas bottom navigation (57 px + safe area). Sebelumnya widget duduk
+       tepat di area tombol "Akun" dan klik Akun malah membuka chat. */
     .nexbot-widget {
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
         right: 12px;
         z-index: 10000;
     }
@@ -8574,9 +8576,9 @@ input::placeholder {
 }
 
 /* Kredit developer -- kecil & senada dengan baris copyright, bukan
-   banner terpisah. */
+   banner terpisah. Opacity 0.65 di atas --text-dim menjatuhkan kontras ke
+   ~2.6:1; tanpa opacity, --text-dim sudah di atas 4.5:1 di latar terang. */
 .nx-footer__credit {
-    opacity: 0.65;
     font-size: 0.9em;
     font-weight: 400;
 }
@@ -8592,6 +8594,9 @@ input::placeholder {
     border-bottom: 1px solid currentColor;
     padding-bottom: 0.5px;
     transition: opacity 0.2s ease;
+    /* Audit mengukur link Xinet 3.09:1. Warna aksi di tema terang
+       (--nx-action) terlalu muda untuk teks 13 px di atas putih. */
+    color: var(--nx-action-hover);
 }
 
 .nx-footer__credit a:hover,

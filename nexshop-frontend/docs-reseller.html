@@ -967,14 +967,14 @@ X-NexShop-Signature: a1b2c3d4e5f6... (hex HMAC SHA-256)</code></pre>
 
                 <!-- Tabs Contoh Kode -->
                 <div data-csp-style="s442b023e5539d8">
-                    <div class="docs-tabs" role="tablist">
-                        <button type="button" class="docs-tab-btn active" data-target="tab-node">Node.js (Express)</button>
-                        <button type="button" class="docs-tab-btn" data-target="tab-php">PHP Native</button>
-                        <button type="button" class="docs-tab-btn" data-target="tab-python">Python (FastAPI)</button>
+                    <div class="docs-tabs" role="tablist" aria-label="Contoh kode webhook">
+                        <button type="button" class="docs-tab-btn active" role="tab" id="tabBtnNode" aria-selected="true" aria-controls="tab-node" data-target="tab-node">Node.js (Express)</button>
+                        <button type="button" class="docs-tab-btn" role="tab" id="tabBtnPhp" aria-selected="false" aria-controls="tab-php" data-target="tab-php">PHP Native</button>
+                        <button type="button" class="docs-tab-btn" role="tab" id="tabBtnPython" aria-selected="false" aria-controls="tab-python" data-target="tab-python">Python (FastAPI)</button>
                     </div>
 
                     <!-- Node.js Tab -->
-                    <div id="tab-node" class="docs-tab-pane active">
+                    <div id="tab-node" class="docs-tab-pane active" role="tabpanel" aria-labelledby="tabBtnNode">
                         <div class="docs-code-block">
                             <div class="docs-code-header">
                                 <span>webhook-handler.js (Node.js Express)</span>
@@ -1019,7 +1019,7 @@ app.<span class="function">listen</span>(<span class="number">8000</span>, () =>
                     </div>
 
                     <!-- PHP Tab -->
-                    <div id="tab-php" class="docs-tab-pane">
+                    <div id="tab-php" class="docs-tab-pane" role="tabpanel" aria-labelledby="tabBtnPhp">
                         <div class="docs-code-block">
                             <div class="docs-code-header">
                                 <span>callback.php (PHP)</span>
@@ -1051,7 +1051,7 @@ app.<span class="function">listen</span>(<span class="number">8000</span>, () =>
                     </div>
 
                     <!-- Python Tab -->
-                    <div id="tab-python" class="docs-tab-pane">
+                    <div id="tab-python" class="docs-tab-pane" role="tabpanel" aria-labelledby="tabBtnPython">
                         <div class="docs-code-block">
                             <div class="docs-code-header">
                                 <span>main.py (FastAPI)</span>
@@ -1608,10 +1608,14 @@ app.<span class="function">post</span>(<span class="string">"/webhook/nexshop"</
             const tabBtns = document.querySelectorAll(".docs-tab-btn");
             tabBtns.forEach(btn => {
                 btn.addEventListener("click", () => {
-                    tabBtns.forEach(b => b.classList.remove("active"));
+                    tabBtns.forEach(b => {
+                        b.classList.remove("active");
+                        b.setAttribute("aria-selected", "false");
+                    });
                     document.querySelectorAll(".docs-tab-pane").forEach(p => p.classList.remove("active"));
 
                     btn.classList.add("active");
+                    btn.setAttribute("aria-selected", "true");
                     const targetId = btn.dataset.target;
                     const targetPane = document.getElementById(targetId);
                     if (targetPane) targetPane.classList.add("active");

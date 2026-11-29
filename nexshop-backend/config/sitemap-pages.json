@@ -20,11 +20,6 @@
     "priority": "0.8"
   },
   {
-    "path": "/game",
-    "changefreq": "weekly",
-    "priority": "0.6"
-  },
-  {
     "path": "/marketplace",
     "changefreq": "weekly",
     "priority": "0.9"
@@ -53,10 +48,5 @@
     "path": "/topup",
     "changefreq": "weekly",
     "priority": "0.9"
-  },
-  {
-    "path": "/wallet",
-    "changefreq": "weekly",
-    "priority": "0.6"
   }
 ]

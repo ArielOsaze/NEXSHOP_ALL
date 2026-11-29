@@ -88,6 +88,10 @@ h1,h2,h3{font-family: "Space Grotesk",Segoe UI,sans-serif}
     font-size: 1.05rem; font-weight: 500; line-height: 1.65;
     color: var(--text-muted); margin-bottom: 1.25rem;
     border-left: 3px solid var(--violet); padding-left: 1rem;
+    /* Excerpt kadang memuat URL Play Store yang sangat panjang tanpa spasi.
+       Tanpa aturan wrap, satu baris bisa melewati container dan viewport. */
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 .article-meta {
     display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
@@ -160,6 +164,7 @@ h1,h2,h3{font-family: "Space Grotesk",Segoe UI,sans-serif}
 .article-body {
     font-size: calc(1rem * var(--art-skala, 1)); line-height: 1.8;
     color: var(--text); margin-bottom: 2rem;
+    overflow-wrap: break-word;
 }
 .article-body h2, .article-body h3, .article-body h4 {
     font-family: 'Sora', sans-serif; font-weight: 700;
@@ -172,6 +177,7 @@ h1,h2,h3{font-family: "Space Grotesk",Segoe UI,sans-serif}
 .article-body a {
     color: var(--violet); text-decoration: underline;
     text-underline-offset: 3px;
+    overflow-wrap: anywhere;
 }
 .article-body a:hover { color: var(--cyan); }
 .article-body blockquote {
@@ -237,7 +243,7 @@ h1,h2,h3{font-family: "Space Grotesk",Segoe UI,sans-serif}
 
 /* Tags */
 .tags-section { margin-bottom: 2rem; }
-.tags-section h4 {
+.tags-section h4, .tags-section h2 {
     font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 0.6rem;
 }
@@ -253,7 +259,7 @@ h1,h2,h3{font-family: "Space Grotesk",Segoe UI,sans-serif}
 
 /* Share buttons */
 .share-section { margin-bottom: 2rem; }
-.share-section h4 {
+.share-section h4, .share-section h2 {
     font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 0.75rem;
 }
@@ -276,7 +282,7 @@ h1,h2,h3{font-family: "Space Grotesk",Segoe UI,sans-serif}
     border-radius: var(--radius); padding: 1.25rem 1.5rem;
     margin-bottom: 2.5rem;
 }
-.sources-section h4 {
+.sources-section h4, .sources-section h2 {
     font-family: 'Sora', sans-serif; font-size: 0.85rem;
     font-weight: 700; color: var(--text-muted);
     text-transform: uppercase; letter-spacing: 0.06em;
@@ -293,12 +299,12 @@ h1,h2,h3{font-family: "Space Grotesk",Segoe UI,sans-serif}
 
 /* Related articles */
 .related-section { margin-bottom: 2rem; }
-.related-section h3 {
+.related-section h3, .related-section h2 {
     font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 700;
     color: var(--text); margin-bottom: 1rem;
     display: flex; align-items: center; gap: 0.5rem;
 }
-.related-section h3::before {
+.related-section h3::before, .related-section h2::before {
     content: ''; display: block; width: 4px; height: 18px;
     background: var(--violet); border-radius: 2px;
 }
@@ -816,6 +822,7 @@ body.article-shell h4,
 body.article-shell .article-h1,
 body.article-shell .sidebar-widget__title,
 body.article-shell .related-section h3,
+body.article-shell .related-section h2,
 body.article-shell .nx-footer__brand-logo,
 body.article-shell .nx-footer__heading {
     font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
@@ -1071,8 +1078,11 @@ body.article-shell .sources-section {
 }
 
 body.article-shell .sources-section h4,
+body.article-shell .sources-section h2,
+body.article-shell .tags-section h2,
+body.article-shell .share-section h2,
 body.article-shell .tags-section h4,
-body.article-shell .share-section h4 {
+body.article-shell .share-section h4, .share-section h2 {
     color: var(--muted);
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 11px;
@@ -1123,7 +1133,7 @@ body.article-shell .share-btn.copied {
 
 /* --- Artikel terkait ---------------------------------------------------- */
 
-body.article-shell .related-section h3::before {
+body.article-shell .related-section h3::before, .related-section h2::before {
     background: var(--blue);
 }
 

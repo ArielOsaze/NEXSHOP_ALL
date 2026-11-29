@@ -202,11 +202,11 @@
                 </div>
 
             <!-- Tab Switcher (Masuk vs Daftar) -->
-            <div class="tv-auth-tabs">
-                <button type="button" id="tabBtnLogin" data-csp-onclick="h9499b9134d8993" class="tv-auth-tab" data-csp-style="s6127fc805b9a59">
+            <div class="tv-auth-tabs" role="tablist" aria-label="Masuk atau daftar portal reseller">
+                <button type="button" id="tabBtnLogin" role="tab" aria-selected="true" aria-controls="authPaneLogin" data-csp-onclick="h9499b9134d8993" class="tv-auth-tab" data-csp-style="s6127fc805b9a59">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 4.8h3.2a1.6 1.6 0 0 1 1.6 1.6v11.2a1.6 1.6 0 0 1-1.6 1.6h-3.2"/><path d="M9.6 12h9"/><path d="m13 8.4 3.6 3.6-3.6 3.6"/><path d="M4.8 4.8v14.4"/></svg> Masuk Portal Reseller
                 </button>
-                <button type="button" id="tabBtnRegister" data-csp-onclick="h565fef13a99a44" class="tv-auth-tab" data-csp-style="sc07d4979c47463">
+                <button type="button" id="tabBtnRegister" role="tab" aria-selected="false" aria-controls="authPaneRegister" data-csp-onclick="h565fef13a99a44" class="tv-auth-tab" data-csp-style="sc07d4979c47463">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8.4" r="3.6"/><path d="M4.2 19.2c0-3.2 2.6-5.2 5.8-5.2 1.4 0 2.6.4 3.6 1"/><path d="m14.8 17.4 1.7 1.7 3.3-3.4"/></svg> Daftar Baru &amp; KYC
                 </button>
             </div>
@@ -214,7 +214,7 @@
             <div class="tv-auth-separation-note" data-csp-style="s40782bc0dac034"><strong>Akun portal terpisah.</strong><span>Pakai email &amp; password khusus portal ini. Akun belanja NexShop tidak bisa membuka portal.</span></div>
 
             <!-- TAB 1: FORM LOGIN MITRA -->
-            <div id="authPaneLogin">
+            <div id="authPaneLogin" role="tabpanel" aria-labelledby="tabBtnLogin">
                 <form id="formResellerLogin">
                     <div id="loginErrorMsg" class="tv-auth-error-message" role="alert" aria-live="polite" data-csp-style="sc6479dc91a2daf"></div>
 
@@ -287,7 +287,7 @@
             </div>
 
             <!-- TAB 2: FORM DAFTAR MITRA & KYC -->
-            <div id="authPaneRegister" hidden data-csp-style="sd0466aa33fa806">
+            <div id="authPaneRegister" hidden role="tabpanel" aria-labelledby="tabBtnRegister" data-csp-style="sd0466aa33fa806">
                 <form id="formResellerRegister">
                     <div id="regErrorMsg" class="tv-auth-error-message" data-csp-style="sc6479dc91a2daf"></div>
 
@@ -1682,7 +1682,7 @@
     </div>
 
     <!-- ── Floating Help Button ── -->
-    <a data-wa-pesan="Halo Admin NexShop, saya butuh bantuan mengenai Partner Portal." target="_blank" rel="noopener noreferrer" class="tv-fab-help" data-csp-style="sd0466aa33fa806">
+    <a href="https://wa.me/" data-wa-pesan="Halo Admin NexShop, saya butuh bantuan mengenai Partner Portal." target="_blank" rel="noopener noreferrer" class="tv-fab-help" aria-label="Bantuan Partner Portal via WhatsApp" data-csp-style="sd0466aa33fa806">
         <span class="tv-fab-dot"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 14v-2a7.6 7.6 0 0 1 15.2 0v2"/><rect x="3.2" y="13.6" width="3.6" height="5.6" rx="1.6"/><rect x="17.2" y="13.6" width="3.6" height="5.6" rx="1.6"/><path d="M19 19.2v.8a2 2 0 0 1-2 2h-3.2"/></svg>
         <span>Bantuan</span>

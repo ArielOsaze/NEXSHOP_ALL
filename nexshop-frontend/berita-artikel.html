@@ -57,7 +57,7 @@
 <div class="read-progress" aria-hidden="true"><div class="read-progress__fill" id="readProgressFill"></div></div>
 
 <!-- Navigation -->
-<header class="top news-nav" role="navigation" aria-label="Navigasi artikel">
+<header class="top news-nav">
     <div class="wrap top-in">
         <a class="brand" href="/"><img src="/images/nexshop-route-lockup.png" alt="NexShop" width="168" height="48"></a>
         <nav class="nav" aria-label="Navigasi utama">
@@ -92,7 +92,7 @@
 <!-- Article content injected by JS -->
 <main id="articleMain" aria-label="Artikel berita" aria-live="polite">
     <div class="article-page">
-        <div class="state-block" id="loadingState" aria-label="Memuat artikel...">
+        <div class="state-block" id="loadingState" role="status" aria-live="polite">
             <div class="skeleton" data-csp-style="s4cafb77eb929e7" aria-hidden="true"></div>
             <div class="skeleton" data-csp-style="s7a8faded15d567" aria-hidden="true"></div>
             <div class="skeleton" data-csp-style="s8abb330878d43f" aria-hidden="true"></div>
@@ -114,7 +114,7 @@
             
             <!-- Navigasi -->
             <div>
-                <h4 class="nx-footer__heading" data-csp-style="s4555334f959080">Navigasi</h4>
+                <h2 class="nx-footer__heading" data-csp-style="s4555334f959080">Navigasi</h2>
                 <ul class="nx-footer__link-list" data-csp-style="s4555334f959080">
                     <li><a href="/" class="nx-footer__link">Beranda</a></li>
                     <li><a href="/berita" class="nx-footer__link">Berita</a></li>
@@ -123,7 +123,7 @@
             
             <!-- Legalitas -->
             <div class="nx-footer__legal" data-csp-style="se3bb78ea1040f1">
-                <h4 class="nx-footer__heading">Legalitas</h4>
+                <h2 class="nx-footer__heading">Legalitas</h2>
                 
                 <div class="nx-footer__legal-name">
                     <strong>NexShop</strong>
@@ -339,7 +339,7 @@ function renderArticle(article, related) {
     // Build sources HTML
     const sourcesHtml = article.sources && article.sources.length
         ? `<div class="sources-section" aria-label="Sumber referensi">
-                <h4><i class="ph-duotone ph-link" aria-hidden="true"></i> Sumber Referensi</h4>
+                <h2><i class="ph-duotone ph-link" aria-hidden="true"></i> Sumber Referensi</h2>
                 <ul class="sources-list">
                     ${article.sources.map(s => `
                         <li>
@@ -356,7 +356,7 @@ function renderArticle(article, related) {
     // Build tags HTML
     const tagsHtml = article.tags && article.tags.length
         ? `<div class="tags-section">
-                <h4>Tags</h4>
+                <h2>Tags</h2>
                 <div class="tags-list">
                     ${article.tags.map(t => `<a href="/berita?cat=${encodeURIComponent(t)}" class="tag-chip">#${safeText(t,50)}</a>`).join("")}
                 </div>
@@ -366,13 +366,13 @@ function renderArticle(article, related) {
     // Build related HTML
     const relatedHtml = related && related.length
         ? `<div class="related-section">
-                <h3>Artikel Terkait</h3>
+                <h2>Artikel Terkait</h2>
                 <div class="related-grid">
                     ${related.map(r => `
                         <a href="${articlePath(r.slug)}" class="related-card" aria-label="Baca: ${safeText(r.title,80)}">
                             <div class="related-img">
                                 ${r.image_url
-                                    ? `<img src="${safeText(r.image_url,500)}" alt="${safeText(r.image_alt||r.title||'',100)}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=\\'related-img-placeholder\\'><i class=\\'ph-duotone ph-game-controller\\'></i></div>'">`
+                                    ? `<img src="${safeText(r.image_url,500)}" alt="${safeText(r.image_alt||r.title||'',100)}" loading="lazy">`
                                     : `<div class="related-img-placeholder"><i class="ph-duotone ${categoryIcon(r.category)}" aria-hidden="true"></i></div>`
                                 }
                             </div>
@@ -490,7 +490,7 @@ function renderArticle(article, related) {
     const sidebarHtml = `
         <aside class="article-sidebar" aria-label="Berita terpopuler">
             <div class="sidebar-widget">
-                <h3 class="sidebar-widget__title"><i class="ph-duotone ph-fire" aria-hidden="true"></i> Terpopuler</h3>
+                <h2 class="sidebar-widget__title"><i class="ph-duotone ph-fire" aria-hidden="true"></i> Terpopuler</h2>
                 <ol class="sidebar-popular" id="sidebarPopuler">
                     <li class="sidebar-popular__item"><span class="sidebar-popular__rank">1</span><div class="sidebar-popular__body"><span class="sidebar-popular__title">Memuat berita terpopuler…</span></div></li>
                 </ol>
@@ -556,7 +556,7 @@ function renderArticle(article, related) {
             <!-- Hero image -->
             <div class="article-hero-img-wrap">
                 ${article.image_url
-                    ? `<img src="${safeText(article.image_url,500)}" alt="${safeText(article.image_alt||article.title||'',255)}" loading="eager" itemprop="image" onerror="this.parentNode.innerHTML='<div class=\\'article-hero-img-placeholder\\'><i class=\\'ph-duotone ph-game-controller\\'></i></div>'">`
+                    ? `<img src="${safeText(article.image_url,500)}" alt="${safeText(article.image_alt||article.title||'',255)}" loading="eager" itemprop="image">`
                     : `<div class="article-hero-img-placeholder"><i class="ph-duotone ${categoryIcon(article.category)}" aria-hidden="true"></i></div>`
                 }
             </div>
@@ -574,9 +574,9 @@ function renderArticle(article, related) {
 
             <!-- Share -->
             <div class="share-section">
-                <h4><i class="ph-duotone ph-share-network" aria-hidden="true"></i> Bagikan Artikel</h4>
+                <h2><i class="ph-duotone ph-share-network" aria-hidden="true"></i> Bagikan Artikel</h2>
                 <div class="share-buttons">
-                    <button class="share-btn" id="copyLinkBtn" onclick="copyLink('${safeText(canon,500)}')" aria-label="Salin link artikel">
+                    <button class="share-btn" id="copyLinkBtn" aria-label="Salin link artikel">
                         <i class="ph-duotone ph-copy" aria-hidden="true"></i> Salin Link
                     </button>
                     <a class="share-btn" href="${shareX}" target="_blank" rel="noopener noreferrer" aria-label="Bagikan ke X (Twitter)">
@@ -612,6 +612,10 @@ function renderArticle(article, related) {
 
     // Isi sidebar "Terpopuler" tanpa menunggu artikel utama
     loadTerpopuler(article.slug);
+
+    // Handler dipasang lewat JS karena CSP produksi melarang atribut onclick.
+    const salin = document.getElementById("copyLinkBtn");
+    if (salin) salin.addEventListener("click", () => copyLink(canon));
 }
 
 function copyLink(url) {
@@ -628,6 +632,22 @@ function copyLink(url) {
 }
 
 // ── Error states ─────────────────────────────────────────────
+function setErrorSeo(judul, noindex) {
+    // Metadata fallback daftar ("NexShop News" + canonical /berita) tidak
+    // boleh tertinggal pada halaman artikel yang gagal dimuat.
+    document.getElementById("docTitle").textContent = judul + " — NexShop News";
+    const canon = SLUG ? `https://nexshop.cloud/berita/${encodeURIComponent(SLUG)}` : "https://nexshop.cloud/berita";
+    document.getElementById("linkCanonical").href = canon;
+    document.getElementById("ogUrl").content = canon;
+    const robots = document.querySelector('meta[name="robots"]') || (() => {
+        const m = document.createElement("meta");
+        m.setAttribute("name", "robots");
+        document.head.appendChild(m);
+        return m;
+    })();
+    robots.setAttribute("content", noindex ? "noindex,follow" : "index,follow");
+}
+
 function renderNotFound() {
     document.getElementById("articleMain").innerHTML = `
         <div class="article-page">
@@ -640,19 +660,24 @@ function renderNotFound() {
                 </a>
             </div>
         </div>`;
-    document.getElementById("docTitle").textContent = "Artikel Tidak Ditemukan — NexShop News";
+    setErrorSeo("Artikel Tidak Ditemukan", true);
 }
 
-function renderError() {
+function renderError(pesanKhusus) {
     document.getElementById("articleMain").innerHTML = `
         <div class="article-page">
             <div class="state-block" role="alert">
                 <div class="state-icon"><i class="ph-duotone ph-warning" aria-hidden="true"></i></div>
                 <h4>Gagal Memuat Artikel</h4>
-                <p>Terjadi kesalahan jaringan. Coba lagi beberapa saat.</p>
-                <button class="tag-chip" onclick="loadArticle()" style="margin-top:0.5rem; cursor:pointer;">Coba Lagi</button>
+                <p>${pesanKhusus || "Terjadi kesalahan jaringan. Coba lagi beberapa saat."}</p>
+                <button class="tag-chip" id="retryArtikelBtn" type="button" style="margin-top:0.5rem; cursor:pointer;">Coba Lagi</button>
             </div>
         </div>`;
+    const ulang = document.getElementById("retryArtikelBtn");
+    if (ulang) ulang.addEventListener("click", loadArticle);
+    // Konten tidak tampil: jangan biarkan mesin pencari mengindeks halaman ini
+    // dengan metadata daftar.
+    setErrorSeo("Gagal Memuat Artikel", true);
 }
 
 // ── Sidebar "Terpopuler" ───────────────────────────────────────────
@@ -848,13 +873,28 @@ function pasangProgresBaca() {
 }
 
 // ── Main fetch ─────────────────────────────────────────────
+// Rate limit / gangguan sesaat bukan "artikel rusak". Satu percobaan ulang
+// setelah jeda pendek menghilangkan error state palsu yang muncul di audit.
+async function fetchArtikel(slug, percobaan) {
+    const res = await fetch(`${API_BASE}/news/articles/${encodeURIComponent(slug)}`, { headers: { Accept: "application/json" } });
+    if ((res.status === 429 || res.status >= 500) && percobaan < 2) {
+        await new Promise((r) => setTimeout(r, 900 * percobaan));
+        return fetchArtikel(slug, percobaan + 1);
+    }
+    return res;
+}
+
 async function loadArticle() {
     if (!SLUG) { renderNotFound(); return; }
 
     try {
-        const res = await fetch(`${API_BASE}/news/articles/${encodeURIComponent(SLUG)}`);
+        const res = await fetchArtikel(SLUG, 1);
 
         if (res.status === 404) { renderNotFound(); return; }
+        if (res.status === 429) {
+            renderError("Server sedang membatasi permintaan. Tunggu satu menit lalu coba lagi.");
+            return;
+        }
         if (!res.ok) {
             let errMsg = `HTTP ${res.status}`;
             try { const errJson = await res.json(); errMsg += ` - ${errJson.message}`; } catch(e) {}
@@ -875,7 +915,7 @@ async function loadArticle() {
 
     } catch (err) {
         console.error("NexShop News article fetch error:", err);
-        renderError();
+        renderError("Koneksi ke server berita gagal. Periksa jaringan, lalu coba lagi.");
     }
 }
 

@@ -179,6 +179,11 @@
   async function loadProducts(slug) {
     const requestId = ++state.requestId;
     state.slug = slug;
+    // Saat game berganti, nominal lama tidak boleh tetap tampil di ringkasan
+    // atau ikut terbawa ke tautan pembayaran.
+    state.selectedProduct = null;
+    state.products = [];
+    updateTotal();
     nominals.setAttribute("aria-busy", "true");
     nominals.replaceChildren();
 
@@ -211,10 +216,32 @@
     }
   }
 
+  async function loadAllGames() {
+    const first = await fetchJson("/topup/catalog/games?limit=60");
+    let items = itemsFrom(first);
+    // Picker harus memuat SELURUH katalog; 60 kartu pertama bukan katalog.
+    // Ikuti total_pages supaya Zepeto dan game lain di luar 60 teratas tetap
+    // bisa dipilih.
+    const totalPages = Math.max(1, Math.min(20, Number(first.total_pages) || 1));
+    if (first.has_more && totalPages > 1) {
+      const pages = [];
+      for (let p = 2; p <= totalPages; p++) pages.push(p);
+      const rest = await Promise.all(
+        pages.map((p) =>
+          fetchJson(`/topup/catalog/games?page=${p}&limit=60`)
+            .then((payload) => itemsFrom(payload))
+            .catch(() => [])
+        )
+      );
+      rest.forEach((chunk) => { items = items.concat(chunk); });
+    }
+    return items;
+  }
+
   async function init() {
     try {
-      const payload = await fetchJson("/topup/catalog/games?limit=60");
-      state.games = itemsFrom(payload).filter((g) => g && (g.product_count === undefined || Number(g.product_count) > 0));
+      const items = await loadAllGames();
+      state.games = items.filter((g) => g && (g.product_count === undefined || Number(g.product_count) > 0));
 
       select.replaceChildren();
       state.games.forEach((game) => {

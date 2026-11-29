@@ -16,6 +16,18 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function pesan(t) { var p = el("pesan"); p.textContent = t; p.className = "pesan on err"; }
 
+  // Harus sama persis dengan slugifyCatalogName() di backend: "&" -> "and".
+  function slugifyNama(value) {
+    return String(value || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim()
+      .replace(/&/g, "and")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
   function segarkan() {
     var tujuan = el("tujuan").value.trim();
     var server = el("server").value.trim();
@@ -54,6 +66,27 @@
     segarkan();
   }
 
+  // Terapkan produk/tujuan/server dari query string (dipakai kartu beranda
+  // dan tautan yang sudah dibagikan). Parameter yang tidak cocok tidak
+  // memaksa state campuran: kembali ke pilihan pertama + pesan jelas.
+  function terapkanParameter() {
+    var kode = (params.get("produk") || "").trim();
+    var tujuan = (params.get("tujuan") || "").trim();
+    var server = (params.get("server") || "").trim();
+    if (tujuan) el("tujuan").value = tujuan;
+    if (server) el("server").value = server;
+    if (!kode) return;
+    var idx = -1;
+    for (var i = 0; i < produk.length; i++) {
+      if (String(produk[i].kode_produk) === kode) { idx = i; break; }
+    }
+    if (idx >= 0) {
+      pilih(idx);
+    } else {
+      pesan("Nominal yang diminta tidak tersedia lagi. Pilih nominal lain di bawah.");
+    }
+  }
+
   function tampil(d) {
     grup = d;
     el("nama").textContent = d.name || d.nama || "Layanan";
@@ -87,16 +120,54 @@
         "<b>" + esc(p.nama || p.kode_produk) + "</b><strong>" + rupiah(p.harga_jual) + "</strong></button>";
     }).join("");
     pilih(0);
+    terapkanParameter();
+  }
+
+  // Slug lama/pendek (mis. "free-fire" padahal resminya
+  // "free-fire-and-ffmax") dicari lewat katalog. Hanya dipakai bila tepat
+  // satu kandidat — menebak di antara beberapa game berbahaya.
+  function cariAlternatif() {
+    var kata = slug.split("-").filter(Boolean)[0];
+    if (!kata) return Promise.resolve(null);
+    return fetch(API + "/topup/catalog/games?limit=60&q=" + encodeURIComponent(kata))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var items = (d && (d.items || d.data)) || [];
+        var cocok = items.filter(function (g) { return slugifyNama(g.name || g.nama).indexOf(slug) === 0; });
+        if (cocok.length !== 1) return null;
+        var slugResmi = slugifyNama(cocok[0].name || cocok[0].nama);
+        return fetch(API + "/topup/catalog/group/game/slug/" + encodeURIComponent(slugResmi))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (grupData) {
+            if (!grupData) return null;
+            slug = slugResmi;
+            history.replaceState(null, "", "/game?slug=" + encodeURIComponent(slugResmi) + location.hash);
+            return grupData;
+          });
+      })
+      .catch(function () { return null; });
+  }
+
+  function tampilkanKosong() {
+    var grid = document.querySelector(".grid2");
+    if (grid) grid.hidden = true;
+    var kosong = el("gameEmpty");
+    if (kosong) kosong.hidden = false;
+    el("nama").textContent = "Pilih game dulu";
+    el("ket").textContent = "Halaman ini butuh parameter game dari katalog.";
+    var robots = document.getElementById("robotsMeta");
+    if (robots) robots.setAttribute("content", "noindex,follow");
+    var canonical = document.getElementById("canonicalUrl");
+    if (canonical) canonical.setAttribute("href", "https://nexshop.cloud/topup");
+    document.title = "Pilih game — NexShop";
   }
 
   function muat() {
-    if (!slug) { pesan("Slug layanan tidak ada di URL."); el("nama").textContent = "Layanan tidak ditemukan"; return; }
+    if (!slug) { tampilkanKosong(); return; }
     fetch(API + "/topup/catalog/group/game/slug/" + encodeURIComponent(slug))
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (d) return d;
-        return fetch(API + "/topup/catalog/group/operator/slug/" + encodeURIComponent(slug)).then(function (r) { return r.ok ? r.json() : null; });
-      })
+      .then(function (d) { return d || fetch(API + "/topup/catalog/group/operator/slug/" + encodeURIComponent(slug)).then(function (r) { return r.ok ? r.json() : null; }); })
+      .then(function (d) { return d || cariAlternatif(); })
       .then(function (d) {
         if (!d) throw new Error("tidak ditemukan");
         tampil(d);
@@ -104,6 +175,8 @@
       .catch(function () {
         el("nama").textContent = "Layanan tidak ditemukan";
         pesan("Layanan tidak ditemukan. Kembali ke katalog dan pilih ulang.");
+        var denoms = el("denoms");
+        if (denoms) denoms.innerHTML = '<p class="hint">Belum ada nominal. <a href="/topup">Buka katalog game</a>.</p>';
       });
   }
 

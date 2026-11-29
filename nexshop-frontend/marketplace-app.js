@@ -16,7 +16,17 @@
 
   function rupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function slug(g) { return String(g.nama || g.name || g.id || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  // Sama dengan slugifyCatalogName() di backend ("&" -> "and").
+  function slug(g) {
+    return String(g.nama || g.name || g.id || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim()
+      .replace(/&/g, "and")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
 
   function kartu(g) {
     var nama = g.nama || g.name || "Layanan";
@@ -55,6 +65,19 @@
     return true;
   }
 
+  // URL adalah sumber kebenaran: reload mempertahankan filter, dan klik chip
+  // memperbarui URL supaya hasilnya bisa dibagikan. Tanpa ini chip "Semua"
+  // tetap menyala walau URL memfilter kategori.
+  function sinkronUrl() {
+    try {
+      var url = new URL(location.href);
+      var nilai = kategori || (kategoriAwal.length ? kategoriAwal.join(",") : "");
+      if (nilai) url.searchParams.set("kategori", nilai);
+      else url.searchParams.delete("kategori");
+      history.replaceState(null, "", url.pathname + (url.search ? url.search : "") + url.hash);
+    } catch (_) { /* URLSearchParams tidak tersedia: biarkan URL apa adanya */ }
+  }
+
   function render() {
     var q = el("q").value.trim().toLowerCase();
     HASIL = semua.filter(function (g) {
@@ -83,14 +106,19 @@
     var daftar = [["", "Semua (" + semua.length + ")"]];
     Object.keys(hitung).sort().forEach(function (k) { daftar.push([k, k + " (" + hitung[k] + ")"]); });
     el("chips").innerHTML = daftar.map(function (d) {
-      return '<button class="chip" type="button" data-kat="' + esc(d[0]) + '" aria-pressed="' + (kategori === d[0]) + '">' + esc(d[1]) + '</button>';
+      // Chip dianggap aktif bila kategorinya ada di filter (tunggal dari chip,
+      // atau daftar dari URL).
+      var aktif = d[0] === ""
+        ? (!kategori && !kategoriAwal.length)
+        : (d[0] === kategori || (!kategori && kategoriAwal.indexOf(d[0]) !== -1));
+      return '<button class="chip" type="button" data-kat="' + esc(d[0]) + '" aria-pressed="' + aktif + '">' + esc(d[1]) + '</button>';
     }).join("");
   }
 
   function muat() {
     (async function () {
       var kumpul = [], hal = 1, lanjut = true;
-      while (lanjut && hal <= 6) {
+      while (lanjut && hal <= 10) {
         var r = await fetch(API + "/topup/catalog/operators?page=" + hal + "&limit=60");
         var d = await r.json();
         kumpul = kumpul.concat(d.items || d.data || []);
@@ -125,6 +153,7 @@
       if (!b) return;
       kategori = b.getAttribute("data-kat");
       kategoriAwal = [];
+      sinkronUrl();
       renderChips();
       render();
     });

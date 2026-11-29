@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/theme-init.js?v=20261127cb22"></script>
 <title>Pilih nominal — NexShop</title>
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta id="robotsMeta" name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" id="canonicalUrl" href="https://nexshop.cloud/game">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="NexShop">
@@ -64,6 +64,10 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
 .pesan{border-radius:8px;padding:12px 14px;font-size:13.5px;margin-top:12px;display:none}
 .pesan.on{display:block}
 .pesan.err{background:var(--nx-danger-soft);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+#gameEmpty{display:block;background:var(--nx-surface);border:1px solid var(--line);margin:0 0 20px;padding:16px 18px}
+#gameEmpty[hidden]{display:none}
+#gameEmpty strong{display:block;font-size:15px;margin-bottom:4px}
+#gameEmpty a{color:var(--cyan);font-weight:600}
 .foot{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;font-size:13px;color:var(--muted)}
 .foot-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .foot-brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
@@ -126,6 +130,10 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
     </div>
   </div>
 
+  <div class="pesan" id="gameEmpty" hidden role="status">
+    <strong>Halaman ini butuh game yang dipilih.</strong>
+    <span>Buka katalog, pilih game, lalu masukkan ID. <a href="/topup">Buka katalog game</a></span>
+  </div>
   <div class="grid2">
     <section class="card">
       <h2>Masukkan ID</h2>

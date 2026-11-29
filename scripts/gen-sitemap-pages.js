@@ -11,7 +11,10 @@ const OUT = path.join(__dirname, "..", "nexshop-backend", "config", "sitemap-pag
 const TIDAK_PUBLIK = new Set([
   "login", "daftar", "akun", "riwayat", "invoice", "checkout", "bayar",
   "keranjang", "portal-reseller", "gobiz", "security", "admin", "404",
-  "berita-artikel", "lupa-password", "reset-password", "verifikasi"
+  "berita-artikel", "lupa-password", "reset-password", "verifikasi",
+  // /wallet hanya redirect client-side ke /login; /game tanpa ?slug= tidak
+  // punya konten yang bisa diindeks. Keduanya soft 404 kalau masuk sitemap.
+  "wallet", "game"
 ]);
 
 function prioritas(nama) {

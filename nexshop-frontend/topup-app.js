@@ -15,6 +15,20 @@
   function el(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
+  // Harus sama persis dengan slugifyCatalogName() di backend: "&" -> "and".
+  // Sebelumnya "Free Fire & FFMAX" menjadi "free-fire-ffmax" (404), padahal
+  // slug resmi API adalah "free-fire-and-ffmax".
+  function slugifyNama(value){
+    return String(value||"")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim()
+      .replace(/&/g, "and")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
   function renderChips(){
     if (!document.getElementById("chips")) return;
     var jenis = {};
@@ -110,15 +124,19 @@
       var r1 = await fetch(API + "/topup/catalog/games?page=1&limit=60");
       var d1 = await r1.json();
       var kumpul = (d1.items || d1.data || []).slice();
-      if (d1.has_more) {
-        // Sisa halaman diambil paralel: 129 layanan tidak perlu menunggu
-        // tiga putaran berurutan.
-        var sisa = await Promise.all([2,3,4,5].map(function(hal){
-          return fetch(API + "/topup/catalog/games?page=" + hal + "&limit=60")
-            .then(function(r){ return r.json(); })
-            .then(function(d){ return d.items || d.data || []; })
-            .catch(function(){ return []; });
-        }));
+      // Ikuti total_pages dari API, bukan daftar halaman tetap 2..5. Jumlah
+      // game berubah-ubah, jadi permintaan ke halaman yang tidak ada hanya
+      // membuang kuota (dan sempat memicu 404 di audit).
+      var totalHalaman = Math.max(1, Math.min(20, Number(d1.total_pages) || 1));
+      if (d1.has_more && totalHalaman > 1) {
+        var sisa = await Promise.all(
+          Array.from({ length: totalHalaman - 1 }, function(_, i){ return i + 2; }).map(function(hal){
+            return fetch(API + "/topup/catalog/games?page=" + hal + "&limit=60")
+              .then(function(r){ return r.json(); })
+              .then(function(d){ return d.items || d.data || []; })
+              .catch(function(){ return []; });
+          })
+        );
         sisa.forEach(function(bagian){ kumpul = kumpul.concat(bagian); });
       }
       return kumpul;
@@ -127,6 +145,9 @@
         semua = items.filter(function(x){ return (x.product_count === undefined) || Number(x.product_count) > 0; }).map(function(x){
           return Object.assign({}, x, { nama: x.nama || x.name, jenis: "game" });
         });
+        // Angka hero dan grid memakai satu sumber: jumlah kartu yang benar-benar dirender.
+        var heroJumlah = document.querySelector(".nx26-hero .nx26-eyebrow");
+        if (heroJumlah) heroJumlah.textContent = "Katalog resmi · " + semua.length + " game";
         renderChips(); renderPopuler(); renderGrid();
       })
       .catch(function(){
@@ -138,7 +159,7 @@
   function buka(g){
     // Kartu langsung membuka halaman layanan sendiri, bukan panel yang
     // menggulung halaman ke bawah.
-    var slug = g.slug || String(g.id || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    var slug = g.slug || slugifyNama(g.nama || g.name || g.id);
     location.href = "/game?slug=" + encodeURIComponent(slug);
   }
 
@@ -189,7 +210,7 @@
   el("pTutup").addEventListener("click", function(){ el("panel").classList.remove("on"); });
   el("btnLanjut").addEventListener("click", function(){
     if (!grup || !terpilih) return;
-    var slugGrup = grup.slug || String(grup.id || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    var slugGrup = grup.slug || slugifyNama(grup.nama || grup.name || grup.id);
     var q = "?slug=" + encodeURIComponent(slugGrup) + "&produk=" + encodeURIComponent(terpilih.kode_produk || terpilih.id || "") + "&tujuan=" + encodeURIComponent(el("tujuan").value.trim());
     var srv = el("server") ? el("server").value.trim() : "";
     if (srv) q += "&server=" + encodeURIComponent(srv);
