@@ -1413,7 +1413,7 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
 .nx26-table td { color: var(--nx26-muted); }
 .nx26-tag-ok, .nx26-tag-no {
   display: inline-block;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: var(--nx26-pill);
   font-family: var(--nx26-font-display);
   font-size: 11px;
@@ -1481,6 +1481,7 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
 .nx-bottom-nav { display: none; }
 
 @media (max-width: 820px) {
+  .nx26-header-actions .nx26-account-btn { display: none !important; }
   .nx-bottom-nav {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -2278,9 +2279,11 @@ html{color-scheme:light!important}
 
 /* Panel tab yang tidak aktif benar-benar disembunyikan (display:flex menimpa [hidden]) */
 .nx26-step2[hidden],.nx26-quick-foot[hidden]{display:none!important}
-.nx26-wallet-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--nx26-line);background:#fff;color:var(--nx26-primary);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
-.nx26-wallet-btn:hover{background:var(--nx26-primary-soft)}
-.nx26-wallet-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nx26-wallet-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--nx26-line);background:#fff;color:var(--nx26-primary);text-decoration:none;flex:0 0 auto}
+.nx26-wallet-btn:hover{background:var(--nx26-primary-soft);border-color:var(--nx26-primary-line)}
+.nx26-wallet-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.nx26-wallet-amount{font-family:var(--nx26-font-display);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--nx26-ink)}
+@media (max-width:520px){.nx26-wallet-btn{padding:0 9px;gap:5px}.nx26-wallet-amount{font-size:11.5px}}
 
 /* Strip atas dihapus: tampilan lebih bersih tanpa pita promo tipis. */
 .nx26-topbar{display:none!important}

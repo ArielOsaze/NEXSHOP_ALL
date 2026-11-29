@@ -817,3 +817,60 @@ body.news-page .idx-item__judul:hover {
 .nws-market__list{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 .nws-market__list::-webkit-scrollbar{display:none}
 .nws-market__list:focus-visible{outline:2px solid var(--nx-focus, #2563EB);outline-offset:2px;border-radius:6px}
+
+/* Perapian padding portal: aturan ini dimuat terakhir agar menang atas
+   override lama yang memaksa gutter 24px di layar kecil. */
+body.news-page .nws-market__list {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+body.news-page .nws-spotlight__rail {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+body.news-page .nws-spotlight__rail > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+body.news-page .nws-side__head--tabs {
+  flex-wrap: wrap !important;
+  gap: 8px 12px !important;
+}
+
+body.news-page .nws-tabs {
+  flex-wrap: wrap !important;
+  max-width: 100% !important;
+}
+
+body.news-page .nws-ad__rumah,
+body.news-page .nws-ad__link {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  body.news-page .nws-shell {
+    padding-inline: 16px !important;
+  }
+
+  body.news-page .nws-market {
+    overflow: visible !important;
+  }
+
+  body.news-page .nws-market__inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px !important;
+    padding-block: 10px;
+  }
+
+  body.news-page .nws-market__list {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 0 !important;
+  }
+}

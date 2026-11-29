@@ -11,6 +11,8 @@
     slug = /^game(\.html)?$/i.test(ekor) ? "" : ekor;
   }
   var grup = null, produk = [], terpilih = null;
+  // Diisi prefillKontak(); dipakai segarkan() sebelum prefill berjalan.
+  var sesiLogin = false;
 
   function rupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -28,6 +30,105 @@
       .replace(/^-+|-+$/g, "");
   }
 
+  // Cermin resolveGameCode() di backend: hanya game yang didukung ApiGames.
+  function namaDidukungCek(nama) {
+    var n = String(nama || "").toLowerCase().trim();
+    return /^mobile legends?\b|^mlbb\b|^free ?fire|^ff\b/.test(n);
+  }
+
+  var cekState = { didukung: null, batas: false };
+
+  function tampilkanHasilCek(status, teks) {
+    var kotak = el("cekHasil");
+    if (!kotak) return;
+    kotak.hidden = false;
+    kotak.setAttribute("data-status", status);
+    kotak.innerHTML = teks;
+  }
+
+  function sembunyikanHasilCek() {
+    var kotak = el("cekHasil");
+    if (!kotak) return;
+    kotak.hidden = true;
+    kotak.textContent = "";
+    kotak.removeAttribute("data-status");
+  }
+
+  // Cek akun memanggil provider berbayar; jangan panggil berulang untuk
+  // ID yang sama, dan hormati batas 429.
+  function cekAkun() {
+    var btn = el("btnCekAkun");
+    var tujuan = el("tujuan").value.trim();
+    var server = el("server").value.trim();
+    var butuhServer = !!(grup && grup.butuh_server_id);
+
+    if (!tujuan) {
+      tampilkanHasilCek("warn", "Masukkan User ID dulu sebelum cek akun.");
+      return;
+    }
+    if (butuhServer && !server) {
+      tampilkanHasilCek("warn", "Masukkan Server ID dulu sebelum cek akun.");
+      return;
+    }
+    if (cekState.batas) {
+      tampilkanHasilCek("warn", "Terlalu banyak percobaan cek akun. Tunggu sebentar lalu coba lagi.");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Mengecek…";
+    sembunyikanHasilCek();
+
+    fetch(API + "/topup/check-nickname", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        kategori: grup && (grup.name || grup.nama),
+        tujuan: tujuan,
+        serverId: server || undefined
+      })
+    })
+      .then(function (r) {
+        if (r.status === 429) { cekState.batas = true; return { available: false, reason: "rate_limited" }; }
+        return r.json().catch(function () { return { available: false, reason: "provider_unavailable" }; });
+      })
+      .then(function (d) {
+        if (d && d.available && d.is_valid) {
+          var nama = String(d.username || "").trim();
+          tampilkanHasilCek("ok", nama
+            ? "Akun ditemukan: <strong>" + esc(nama) + "</strong>. Pastikan ini akun yang benar."
+            : "Akun ditemukan. Pastikan User ID sudah benar.");
+          return;
+        }
+        if (d && d.available && d.is_valid === false) {
+          tampilkanHasilCek("invalid", "User ID" + (butuhServer ? "/Server ID" : "") + " tidak ditemukan. Periksa kembali sebelum melanjutkan.");
+          return;
+        }
+        var alasan = (d && d.reason) || "";
+        if (alasan === "game_unsupported") {
+          btn.hidden = true;
+          return;
+        }
+        if (alasan === "credentials_rejected") {
+          tampilkanHasilCek("warn", "Verifikasi nickname belum aktif di server ini. Pastikan data akun sudah benar sebelum melanjutkan.");
+          btn.hidden = true;
+          return;
+        }
+        if (alasan === "rate_limited") {
+          tampilkanHasilCek("warn", "Terlalu banyak percobaan cek akun. Tunggu sebentar lalu coba lagi.");
+          return;
+        }
+        tampilkanHasilCek("warn", "Layanan verifikasi nickname sedang gangguan. Kamu tetap bisa melanjutkan setelah memastikan data akun benar.");
+      })
+      .catch(function () {
+        tampilkanHasilCek("warn", "Koneksi ke layanan verifikasi gagal. Kamu tetap bisa melanjutkan setelah memastikan data akun benar.");
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = "Cek Akun";
+      });
+  }
+
   function segarkan() {
     var tujuan = el("tujuan").value.trim();
     var server = el("server").value.trim();
@@ -42,13 +143,19 @@
     var hpBersih = telepon.replace(/[^0-9]/g, "");
     var emailOk = email.indexOf("@") > 0 && email.indexOf(".") > email.indexOf("@");
     var hpValid = hpBersih.length >= 10 && (hpBersih.indexOf("08") === 0 || hpBersih.indexOf("628") === 0);
-    var siap = !!(terpilih && tujuan && emailOk && hpValid && (!butuhServer || server));
+    // Login: identitas diambil server dari profil, jadi email/HP tidak
+    // boleh menjadi syarat tombol lanjut.
+    var kontakSiap = sesiLogin ? true : (emailOk && hpValid);
+    var siap = !!(terpilih && tujuan && kontakSiap && (!butuhServer || server));
     var btn = el("btnLanjut");
     btn.setAttribute("aria-disabled", String(!siap));
     btn.style.pointerEvents = siap ? "auto" : "none";
     btn.style.opacity = siap ? "1" : ".45";
     if (siap) {
-      var q = "?slug=" + encodeURIComponent(slug) + "&produk=" + encodeURIComponent(terpilih.kode_produk) + "&tujuan=" + encodeURIComponent(tujuan) + "&email=" + encodeURIComponent(email) + "&telepon=" + encodeURIComponent(telepon);
+      var q = "?slug=" + encodeURIComponent(slug) + "&produk=" + encodeURIComponent(terpilih.kode_produk) + "&tujuan=" + encodeURIComponent(tujuan);
+      if (!sesiLogin) {
+        q += "&email=" + encodeURIComponent(email) + "&telepon=" + encodeURIComponent(telepon);
+      }
       if (server) q += "&server=" + encodeURIComponent(server);
       btn.href = "/checkout" + q;
     } else {
@@ -108,6 +215,10 @@
       el("hintTujuan").textContent = "Masukkan User ID akun game, bukan nickname.";
     }
 
+    // Tombol Cek Akun hanya untuk game yang didukung provider verifikasi.
+    var tombolCek = el("btnCekAkun");
+    if (tombolCek) tombolCek.hidden = !namaDidukungCek(d.name || d.nama || "");
+
     produk = (d.products || []).filter(function (p) {
       return p.is_active !== false && String(p.status || "").toLowerCase() !== "inactive";
     });
@@ -165,17 +276,42 @@
   function muat() {
     if (!slug) { tampilkanKosong(); return; }
     fetch(API + "/topup/catalog/group/game/slug/" + encodeURIComponent(slug))
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { return d || fetch(API + "/topup/catalog/group/operator/slug/" + encodeURIComponent(slug)).then(function (r) { return r.ok ? r.json() : null; }); })
+      .then(function (r) {
+        // 429/5xx bukan "layanan tidak ditemukan". Bedakan supaya pengguna
+        // tidak mengira game-nya hilang padahal hanya kena batas permintaan.
+        if (r.status === 429) throw { jenis: "batas" };
+        if (r.status >= 500) throw { jenis: "server" };
+        return r.ok ? r.json() : null;
+      })
+      .then(function (d) {
+        if (d) return d;
+        return fetch(API + "/topup/catalog/group/operator/slug/" + encodeURIComponent(slug))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      })
       .then(function (d) { return d || cariAlternatif(); })
       .then(function (d) {
         if (!d) throw new Error("tidak ditemukan");
         tampil(d);
       })
-      .catch(function () {
+      .catch(function (e) {
+        var denoms = el("denoms");
+        if (e && e.jenis === "batas") {
+          el("nama").textContent = "Coba lagi sebentar";
+          pesan("Server sedang membatasi permintaan. Tunggu satu menit lalu muat ulang halaman.");
+          if (denoms) denoms.innerHTML = '<p class="hint">Nominal belum bisa dimuat. <button type="button" class="denom" id="gameRetry">Muat ulang</button></p>';
+          var ulang = el("gameRetry");
+          if (ulang) ulang.addEventListener("click", muat);
+          return;
+        }
+        if (e && e.jenis === "server") {
+          el("nama").textContent = "Layanan sedang gangguan";
+          pesan("Server katalog tidak merespons dengan benar. Coba lagi beberapa saat.");
+          if (denoms) denoms.innerHTML = '<p class="hint">Belum ada nominal. <a href="/topup">Buka katalog game</a>.</p>';
+          return;
+        }
         el("nama").textContent = "Layanan tidak ditemukan";
         pesan("Layanan tidak ditemukan. Kembali ke katalog dan pilih ulang.");
-        var denoms = el("denoms");
         if (denoms) denoms.innerHTML = '<p class="hint">Belum ada nominal. <a href="/topup">Buka katalog game</a>.</p>';
       });
   }
@@ -183,17 +319,42 @@
   // Isi otomatis dari data yang tersimpan: kontak terakhir atau profil login.
   function prefillKontak() {
     var email = "", telepon = "";
+    var token = "";
     try {
-      var k = JSON.parse(localStorage.getItem("nexshop_contact") || "{}");
-      email = k.email || ""; telepon = k.telepon || "";
+      token = localStorage.getItem("nexshop-public-token") || localStorage.getItem("token") || "";
+      var u = JSON.parse(localStorage.getItem("nexshop_user") || "null") || {};
+      email = u.email || "";
+      telepon = u.telepon || u.phone || u.whatsapp || "";
       if (!email || !telepon) {
-        var u = JSON.parse(localStorage.getItem("nexshop_user") || "null") || {};
-        email = email || u.email || "";
-        telepon = telepon || u.telepon || u.phone || u.whatsapp || "";
+        var k = JSON.parse(localStorage.getItem("nexshop_contact") || "{}");
+        email = email || k.email || "";
+        telepon = telepon || k.telepon || "";
       }
     } catch (e) { /* localStorage bisa diblokir */ }
     if (email && !el("email").value) el("email").value = email;
     if (telepon && !el("telepon").value) el("telepon").value = telepon;
+
+    sesiLogin = !!token;
+    // Pengguna login tidak perlu mengisi ulang email/HP: identitas checkout
+    // selalu dibaca server dari profil database (getCheckoutIdentity).
+    if (sesiLogin) {
+      var fieldTelepon = el("telepon") && el("telepon").closest(".field");
+      var fieldEmail = el("email") && el("email").closest(".field");
+      if (fieldTelepon) fieldTelepon.hidden = true;
+      if (fieldEmail) fieldEmail.hidden = true;
+      if (!email || !telepon) {
+        fetch(API + "/users/me", { headers: { Authorization: "Bearer " + token, Accept: "application/json" } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            var u2 = (d && (d.user || d.data || d)) || {};
+            if (u2.email && el("email") && !el("email").value) el("email").value = u2.email;
+            var hp = u2.telepon || u2.phone || u2.whatsapp || "";
+            if (hp && el("telepon") && !el("telepon").value) el("telepon").value = hp;
+            segarkan();
+          })
+          .catch(function () {});
+      }
+    }
   }
 
   function simpanKontak() {
@@ -211,10 +372,12 @@
       var b = e.target.closest(".denom");
       if (b) pilih(Number(b.getAttribute("data-i")));
     });
-    el("tujuan").addEventListener("input", segarkan);
-    el("server").addEventListener("input", segarkan);
+    el("tujuan").addEventListener("input", function () { sembunyikanHasilCek(); segarkan(); });
+    el("server").addEventListener("input", function () { sembunyikanHasilCek(); segarkan(); });
     el("email").addEventListener("input", function () { simpanKontak(); segarkan(); });
     el("telepon").addEventListener("input", function () { simpanKontak(); segarkan(); });
+    var btnCek = el("btnCekAkun");
+    if (btnCek) btnCek.addEventListener("click", cekAkun);
     muat();
     segarkan();
   });

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/theme-init.js?v=20261127cb22"></script>
+<script src="/theme-init.js?v=20261129"></script>
 <title>Konfirmasi pesanan — NexShop</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/images/nexshop-route-mark-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/nexshop-route-192.png">
-<link rel="stylesheet" href="/tokens.css?v=20261127cb22">
-<link rel="stylesheet" href="/fonts-local.css?v=20261127cb22">
-<link rel="stylesheet" href="/fonts/phosphor/style.css?v=20261127cb22">
+<link rel="stylesheet" href="/tokens.css?v=20261129">
+<link rel="stylesheet" href="/fonts-local.css?v=20261129">
+<link rel="stylesheet" href="/fonts/phosphor/style.css?v=20261129">
 <style>
 :root{--ink:var(--nx-text);--ink2:var(--nx-text-secondary);--muted:var(--nx-text-secondary);--line:var(--nx-border);--line2:var(--nx-border-strong);--paper:var(--nx-canvas);--soft:var(--nx-action-soft);--cyan:var(--nx-action);--cyan2:var(--nx-action-hover);--bad:var(--nx-danger)}
 *{box-sizing:border-box;min-width:0}
@@ -53,6 +53,17 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(-
 input{width:100%;height:44px;border:1px solid var(--line2);border-radius:8px;padding:0 12px;font:inherit;background:var(--nx-surface)}
 input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(--cyan)}
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.metode{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.metode-label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+.metode-opsi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metode-btn{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line2);border-radius:10px;background:var(--nx-surface);color:var(--ink);text-align:left;cursor:pointer;font:inherit;min-width:0}
+.metode-btn i{font-size:20px;color:var(--muted);flex:0 0 auto;margin-top:1px}
+.metode-btn b{display:block;font-size:13.5px;line-height:1.3}
+.metode-btn small{display:block;margin-top:2px;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.metode-btn:hover{border-color:var(--cyan)}
+.metode-btn.is-aktif{border-color:var(--cyan);background:var(--soft);box-shadow:inset 0 0 0 1px var(--cyan)}
+.metode-btn.is-aktif i{color:var(--cyan)}
+@media(max-width:520px){.metode-opsi{grid-template-columns:1fr}}
 .pesan{border-radius:8px;padding:12px 14px;font-size:13.5px;margin-top:14px;display:none}
 .pesan.on{display:block}
 .pesan.err{background:var(--nx-danger-soft);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
@@ -69,9 +80,9 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
 @media(max-width:820px){.nav{display:none}.top-cta .btn:first-child{display:none}.foot-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr}.foot-xinet{margin-left:0}.wrap{padding:20px 16px 40px}}
 </style>
-<link rel="stylesheet" href="/redesign-v2.css?v=20261127cb22">
-<link rel="stylesheet" href="/nexshop-legacy-2026.css?v=20261127cb22">
-<link rel="stylesheet" href="/brand-size.css?v=20261127cb22">
+<link rel="stylesheet" href="/redesign-v2.css?v=20261129">
+<link rel="stylesheet" href="/nexshop-legacy-2026.css?v=20261129">
+<link rel="stylesheet" href="/brand-size.css?v=20261129">
 </head>
 <body>
 <header class="top">
@@ -104,9 +115,8 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
       <dt>Produk</dt><dd id="rProduk">—</dd>
       <dt>Tujuan</dt><dd class="mono" id="rTujuan">—</dd>
       <dt id="dtServer" hidden>Server</dt><dd class="mono" id="rServer" hidden>—</dd>
-      <dt>No. HP</dt><dd class="mono" id="rHp">—</dd>
-      <dt>Email</dt><dd id="rEmail">—</dd>
-      <dt>Pembayaran</dt><dd>QRIS</dd>
+      <dt id="dtHp">No. HP</dt><dd class="mono" id="rHp">—</dd>
+      <dt id="dtEmail">Email</dt><dd id="rEmail">—</dd>
     </dl>
 
     <div class="total"><span>Total</span><b id="rTotal">Rp 0</b></div>
@@ -114,6 +124,33 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
     <div id="formTujuan" class="field" hidden>
       <label for="tujuan">ID / nomor tujuan</label>
       <input id="tujuan" autocomplete="off" placeholder="Masukkan ID">
+    </div>
+
+    <!-- Kontak tamu: disembunyikan untuk pengguna login (identitas dari profil). -->
+    <div class="field" id="fieldEmail">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="nama@email.com">
+      <p class="hint">Struk dan detail pesanan dikirim ke email ini.</p>
+    </div>
+    <div class="field" id="fieldTelepon">
+      <label for="telepon">No. HP (WhatsApp)</label>
+      <input id="telepon" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
+      <p class="hint">Dipakai kalau pesanan butuh konfirmasi.</p>
+    </div>
+
+    <!-- Metode bayar: saldo hanya untuk pengguna login. Tamu tetap QRIS. -->
+    <div class="metode" id="metodeBayar" hidden>
+      <span class="metode-label">Metode pembayaran</span>
+      <div class="metode-opsi" role="group" aria-label="Pilih metode pembayaran">
+        <button type="button" class="metode-btn is-aktif" data-metode="qris_statis" aria-pressed="true">
+          <i class="ph-duotone ph-qr-code" aria-hidden="true"></i>
+          <span><b>QRIS</b><small>Scan dari aplikasi bank atau e-wallet</small></span>
+        </button>
+        <button type="button" class="metode-btn" data-metode="wallet" aria-pressed="false">
+          <i class="ph-duotone ph-wallet" aria-hidden="true"></i>
+          <span><b>Saldo NexWallet</b><small id="saldoInfo" hidden></small></span>
+        </button>
+      </div>
     </div>
 
     <div class="aksi">
@@ -155,10 +192,10 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
   </div>
 </footer>
 
-<script src="/checkout-app.js?v=20261127cb22" defer></script>
+<script src="/checkout-app.js?v=20261129" defer></script>
 <!-- Vercel Web Analytics + Speed Insights -->
-<script defer src="/_vercel/insights/script.js?v=20261127cb22"></script>
-<script defer src="/_vercel/speed-insights/script.js?v=20261127cb22"></script>
-<script src="/shell.js?v=20261127cb22" defer></script>
+<script defer src="/_vercel/insights/script.js?v=20261129"></script>
+<script defer src="/_vercel/speed-insights/script.js?v=20261129"></script>
+<script src="/shell.js?v=20261129" defer></script>
 </body>
 </html>

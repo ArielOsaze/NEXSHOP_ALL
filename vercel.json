@@ -38,11 +38,6 @@
       "source": "/legalitas",
       "destination": "/syarat",
       "permanent": true
-    },
-    {
-      "source": "/wallet",
-      "destination": "/login?next=/wallet",
-      "permanent": false
     }
   ],
   "headers": [

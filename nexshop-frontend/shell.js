@@ -83,36 +83,79 @@
     try { return JSON.parse(localStorage.getItem(KUNCI_USER) || "null"); } catch (e) { return null; }
   }
 
+  function rupiahSingkat(nilai) {
+    var n = Number(nilai || 0);
+    if (!isFinite(n)) return "";
+    if (n >= 1000000) return "Rp" + (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1).replace(".", ",") + "jt";
+    if (n >= 1000) return "Rp" + Math.round(n / 1000) + "rb";
+    return "Rp" + n.toLocaleString("id-ID");
+  }
+
+  /* Satu identitas saja di header.
+     Sebelumnya pill nama, ikon dompet, dan avatar "A" tampil bersamaan —
+     tiga elemen untuk satu akun. Sekarang: pill nama = akun, tombol dompet
+     = ikon + saldo. */
   function terapkan(u) {
-    var masuk = document.querySelector('.nx26-header-actions a[href="/login"], .header-actions a[href="/login"]');
-    var avatar = document.querySelector('.nx26-avatar[href="/login"], .header-actions a[aria-label="Akun"]');
-    if (!masuk) return;
     if (!u) return;
     var nama = String(u.fullname || u.name || u.email || "Akun").trim().split(/\s+/)[0];
-    masuk.textContent = nama;
-    masuk.setAttribute("href", "/akun");
-    masuk.setAttribute("aria-label", "Akun " + (u.fullname || nama));
-    if (avatar) {
-      avatar.setAttribute("href", "/akun");
-      avatar.setAttribute("aria-label", "Akun " + (u.fullname || nama));
-      var foto = u.avatar_url || u.avatar || u.picture || "";
-      if (foto) {
-        avatar.innerHTML = "";
-        avatar.style.backgroundImage = "url('" + String(foto).replace(/'/g, "%27") + "')";
-        avatar.style.backgroundSize = "cover";
-        avatar.style.backgroundPosition = "center";
-      } else {
-        avatar.innerHTML = "";
-        avatar.textContent = nama.charAt(0).toUpperCase();
-        avatar.classList.add("has-initial");
-      }
+    var masuk = document.querySelector('.nx26-header-actions a[href="/login"], .header-actions a[href="/login"], .top-cta a[href="/login"]');
+    if (masuk) {
+      masuk.textContent = nama;
+      masuk.classList.add("nx26-account-btn");
+      masuk.setAttribute("href", "/akun");
+      masuk.setAttribute("aria-label", "Akun " + (u.fullname || nama));
     }
+    // Avatar terpisah dihapus dari markup; kalau halaman lama masih punya,
+    // sembunyikan supaya tidak ada dua representasi akun.
+    document.querySelectorAll(".nx26-avatar, .header-actions a[aria-label^='Akun ']:not(.nx26-btn)").forEach(function (el) {
+      if (el !== masuk) el.hidden = true;
+    });
+  }
+
+  function tampilkanSaldo(nilai) {
+    var kotak = document.getElementById("headerWalletAmount");
+    if (!kotak) return;
+    var teks = rupiahSingkat(nilai);
+    if (!teks) return;
+    kotak.textContent = teks;
+    kotak.hidden = false;
+    var tombol = kotak.closest(".nx26-wallet-btn");
+    if (tombol) tombol.setAttribute("aria-label", "NexWallet, saldo " + teks);
+  }
+
+  function muatSaldo() {
+    if (!token()) return;
+    fetch("/api/wallet/me", { headers: { Authorization: "Bearer " + token(), Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.wallet) tampilkanSaldo(d.wallet.balance);
+      })
+      .catch(function () {});
+  }
+
+  /* Halaman selain beranda tidak punya tombol dompet di markup. Suntik satu
+     tombol ikon (tanpa teks "Dompet" terpisah) sebelum tombol akun. */
+  function pasangTombolDompet() {
+    var aksi = document.querySelector(".nx26-header-actions, .header-actions, .top-cta");
+    if (!aksi || aksi.querySelector(".nx26-wallet-btn")) return;
+    var a = document.createElement("a");
+    a.className = "nx26-wallet-btn";
+    a.href = "/wallet";
+    a.id = "headerWallet";
+    a.setAttribute("aria-label", "NexWallet");
+    a.title = "NexWallet";
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M3.5 9.5h17M15.5 13.5h3"/></svg>'
+      + '<span class="nx26-wallet-amount" id="headerWalletAmount" hidden></span>';
+    var masuk = aksi.querySelector('a[href="/login"]');
+    if (masuk) aksi.insertBefore(a, masuk);
+    else aksi.appendChild(a);
   }
 
   function sinkron() {
+    pasangTombolDompet();
     if (!token()) return;
     var u = user();
-    if (u) { terapkan(u); return; }
+    if (u) { terapkan(u); muatSaldo(); return; }
     fetch("/api/users/me", { headers: { Authorization: "Bearer " + token(), Accept: "application/json" } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -121,6 +164,7 @@
           try { localStorage.setItem(KUNCI_USER, JSON.stringify(profil)); } catch (e) {}
           terapkan(profil);
         }
+        muatSaldo();
       })
       .catch(function () {});
   }
@@ -128,18 +172,3 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sinkron);
   else sinkron();
 })();
-  // Ikon NexWallet di bar atas semua halaman.
-  function pasangIkonDompet() {
-    var aksi = document.querySelector('.nx26-header-actions');
-    if (!aksi || aksi.querySelector('.nx26-wallet-btn')) return;
-    var a = document.createElement('a');
-    a.className = 'nx26-wallet-btn';
-    a.href = '/wallet';
-    a.setAttribute('aria-label', 'NexWallet');
-    a.title = 'NexWallet';
-    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M3.5 9.5h17M15.5 13.5h3"/></svg>';
-    var avatar = aksi.querySelector('.nx26-avatar');
-    aksi.insertBefore(a, avatar || aksi.firstChild);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasangIkonDompet);
-  else pasangIkonDompet();

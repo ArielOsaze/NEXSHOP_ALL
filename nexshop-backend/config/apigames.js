@@ -15,6 +15,9 @@ const SUPPORTED_GAMES = {
     "mlbb": "mobilelegend",
     "free fire": "freefire",
     "free fire max": "freefire",
+    "free fire and ffmax": "freefire",
+    "free fire & ffmax": "freefire",
+    "freefire": "freefire",
     "ff": "freefire"
 };
 
@@ -22,10 +25,25 @@ function md5(str) {
     return crypto.createHash("md5").update(str).digest("hex");
 }
 
+/**
+ * Nama game dari katalog tidak selalu sama dengan daftar dukungan ApiGames.
+ * "Free Fire & FFMAX" (nama grup di katalog) dan "Mobile Legend Kios Pintar"
+ * adalah dua contoh yang dulu lolos ke cabang game_unsupported padahal
+ * provider mendukungnya. Awalan yang cocok sudah cukup: "mobile legend kios
+ * pintar" tetap game Mobile Legends.
+ */
 function resolveGameCode(kategori) {
     if (!kategori) return null;
-    const normalized = String(kategori).trim().toLowerCase().replace(/[\s_-]+/g, " ");
-    return SUPPORTED_GAMES[normalized] || null;
+    const normalized = String(kategori)
+        .trim()
+        .toLowerCase()
+        .replace(/&/g, " and ")
+        .replace(/[\s_-]+/g, " ")
+        .trim();
+    if (SUPPORTED_GAMES[normalized]) return SUPPORTED_GAMES[normalized];
+    if (/^free ?fire/.test(normalized)) return "freefire";
+    if (/^mobile legends?\b/.test(normalized)) return "mobilelegend";
+    return null;
 }
 
 async function getCreds() {
@@ -59,9 +77,20 @@ async function checkNickname({ kategori, tujuan, serverId }) {
 
         // ApiGames mengembalikan status 0 jika user_id tidak ditemukan atau invalid
         if (data && (data.status === 0 || data.status === "0")) {
+            const errMsg = (data.error_msg || "").toLowerCase();
+            // Signature salah / kredensial dicabut BUKAN "akun tidak ada".
+            // Tanpa pemisahan ini, seluruh pelanggan melihat "User ID tidak
+            // ditemukan" padahal yang rusak konfigurasi merchant.
+            if (errMsg.includes("unauthorized") || errMsg.includes("signature") || errMsg.includes("merchant")) {
+                console.log("[ApiGames] kredensial ditolak:", data.error_msg);
+                return {
+                    available: false,
+                    reason: "credentials_rejected",
+                    message: "Verifikasi nickname belum aktif: kredensial ApiGames ditolak. Hubungi admin."
+                };
+            }
             // Bisa jadi invalid/not found, atau signature salah.
             // Kita anggap is_valid: false jika error_msg mengindikasikan tidak ketemu.
-            const errMsg = (data.error_msg || "").toLowerCase();
             if (errMsg.includes("not found") || errMsg.includes("tidak ditemukan") || errMsg.includes("invalid") || errMsg.includes("salah")) {
                 return { available: true, is_valid: false, username: "" };
             }

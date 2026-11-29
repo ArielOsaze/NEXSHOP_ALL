@@ -70,19 +70,28 @@
     return payload.items || payload.data || [];
   }
 
-  /** Memilih nominal yang paling masuk akal untuk ditampilkan sebagai "populer". */
+  /**
+   * Memilih nominal yang paling masuk akal untuk ditampilkan sebagai "populer".
+   *
+   * Panel Top Up Kilat hanya memuat sebagian katalog; enam pilihan terasa
+   * terlalu sedikit (paket favorit seperti 86/172 diamond sering tidak
+   * muncul). Delapan pilihan mengisi empat baris grid dua kolom tanpa
+   * membuat panel menggulung terlalu panjang.
+   */
+  const JUMLAH_NOMINAL_POPULER = 8;
+
   function pickPopular(products) {
     const active = products
       .filter((p) => p && Number(p.harga_jual) > 0)
       .filter((p) => !/nonaktif|tidak aktif/i.test(String(p.nama || "")));
 
-    if (active.length <= 4) return active;
+    if (active.length <= JUMLAH_NOMINAL_POPULER) return active;
 
     /**
-     * Ambil empat nominal yang tersebar di bagian tengah katalog, bukan dari ujung ke ujung.
+     * Ambil nominal yang tersebar di bagian tengah katalog, bukan dari ujung ke ujung.
      *
      * Menyebar dari indeks 0 selalu memasukkan nominal terkecil (5 diamond) yang tidak mewakili
-     * pilihan yang dicari orang. Mulai dari 20% dan berhenti di 90% memberi rentang harga yang
+     * pilihan yang dicari orang. Mulai dari 15% dan berhenti di 92% memberi rentang harga yang
      * masuk akal tanpa menyentuh paket pemula dan paket paling mahal.
      */
     const lo = Math.floor(active.length * 0.15);
@@ -90,8 +99,8 @@
     const span = hi - lo;
 
     const picked = [];
-    for (let i = 0; i < 6; i++) {
-      const item = active[lo + Math.round((span * i) / 5)];
+    for (let i = 0; i < JUMLAH_NOMINAL_POPULER; i++) {
+      const item = active[lo + Math.round((span * i) / (JUMLAH_NOMINAL_POPULER - 1))];
       if (item && !picked.includes(item)) picked.push(item);
     }
     return picked;

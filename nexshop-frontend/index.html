@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="/images/nexshop-route-192.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#00529C">
-<script src="/theme-init.js?v=20261127cb22"></script>
+<script src="/theme-init.js?v=20261129"></script>
 <title>NexShop — Top Up Game, PPOB &amp; Tagihan Instan</title>
 <meta name="description" content="Top up game, pulsa, paket data, token listrik, dan e-wallet di NexShop. Harga transparan, proses otomatis 24 jam, bayar QRIS, dan pesanan bisa dipantau.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -24,12 +24,12 @@
 <meta name="twitter:description" content="Top up game, pulsa, data, token listrik, dan e-wallet dalam satu alur yang jelas.">
 <meta name="twitter:image" content="https://nexshop.cloud/images/nexshop-og-v3.jpg">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"NexShop","url":"https://nexshop.cloud/","logo":"https://nexshop.cloud/images/nexshop-route-512.png","sameAs":["https://xinet.id"]},{"@context":"https://schema.org","@type":"WebSite","name":"NexShop","url":"https://nexshop.cloud/"}]</script>
-<link rel="stylesheet" href="/fonts-local.css?v=20261127cb22">
-<link rel="stylesheet" href="/fonts/phosphor/style.css?v=20261127cb22">
-<link rel="stylesheet" href="/nexshop-icons-2026.css?v=20261127cb22">
-<link rel="stylesheet" href="/nexshop-fintech-2026.css?v=20261127cb22">
-<link rel="stylesheet" href="/redesign-v2.css?v=20261127cb22">
-<link rel="stylesheet" href="/brand-size.css?v=20261127cb22">
+<link rel="stylesheet" href="/fonts-local.css?v=20261129">
+<link rel="stylesheet" href="/fonts/phosphor/style.css?v=20261129">
+<link rel="stylesheet" href="/nexshop-icons-2026.css?v=20261129">
+<link rel="stylesheet" href="/nexshop-fintech-2026.css?v=20261129">
+<link rel="stylesheet" href="/redesign-v2.css?v=20261129">
+<link rel="stylesheet" href="/brand-size.css?v=20261129">
 </head>
 <body class="nx26">
 <a class="nx26-skip" href="#konten">Lewati ke konten</a>
@@ -85,12 +85,12 @@
     </nav>
 
     <div class="nx26-header-actions header-actions">
-      <a class="nx26-toplink" href="/wallet">Dompet</a>
       <a class="nx26-toplink" href="/riwayat">Cek Transaksi</a>
-      <a class="nx26-btn nx26-btn--primary nx26-btn--sm" href="/login">Masuk<span class="nx26-hide-sm"> / Daftar</span></a>
-      <a class="nx26-avatar" href="/login" aria-label="Akun">
-        <svg class="nx26-ico" aria-hidden="true"><use href="#i-user"></use></svg>
+      <a class="nx26-wallet-btn" href="/wallet" id="headerWallet" aria-label="NexWallet" title="NexWallet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M3.5 9.5h17M15.5 13.5h3"/></svg>
+        <span class="nx26-wallet-amount" id="headerWalletAmount" hidden></span>
       </a>
+      <a class="nx26-btn nx26-btn--primary nx26-btn--sm" href="/login">Masuk<span class="nx26-hide-sm"> / Daftar</span></a>
       <button class="nx26-burger" type="button" aria-label="Buka menu" aria-expanded="false">
         <svg class="nx26-ico" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
@@ -449,14 +449,14 @@
 
 <div id="homeToast" class="nx26-sr-only" role="status" aria-live="polite" hidden></div>
 
-<script src="/home-data.js?v=20261127cb22" defer></script>
-<script src="/home-order.js?v=20261127cb22" defer></script>
-<script defer src="/_vercel/insights/script.js?v=20261127cb22"></script>
-<script defer src="/_vercel/speed-insights/script.js?v=20261127cb22"></script>
-<script src="/game-picker.js?v=20261127cb22" defer></script>
-<script src="/quick-ppob.js?v=20261127cb22" defer></script>
-<script src="/shell.js?v=20261127cb22" defer></script>
-<script src="/nav-mobile.js?v=20261127cb22" defer></script>
-<script src="/news-image-fix.js?v=20261127cb22" defer></script>
+<script src="/home-data.js?v=20261129" defer></script>
+<script src="/home-order.js?v=20261129" defer></script>
+<script defer src="/_vercel/insights/script.js?v=20261129"></script>
+<script defer src="/_vercel/speed-insights/script.js?v=20261129"></script>
+<script src="/game-picker.js?v=20261129" defer></script>
+<script src="/quick-ppob.js?v=20261129" defer></script>
+<script src="/shell.js?v=20261129" defer></script>
+<script src="/nav-mobile.js?v=20261129" defer></script>
+<script src="/news-image-fix.js?v=20261129" defer></script>
 </body>
 </html>

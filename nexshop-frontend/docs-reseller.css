@@ -1074,7 +1074,7 @@ html body.reseller-docs-page .docs-nav-section * {
             display: inline-block;
             background: color-mix(in srgb, var(--mkt-accent) 12%, transparent);
             color: var(--mkt-accent);
-            padding: 0.1em 0.45em;
+            padding: 0.18em 0.5em;
             border-radius: 5px;
             font-size: 0.85em;
             font-family: 'Fira Code', 'Courier New', monospace;

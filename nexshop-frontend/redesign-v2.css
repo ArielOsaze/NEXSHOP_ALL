@@ -239,6 +239,9 @@ a.btn-ink:hover, .btn.btn-ink:hover, .btn-ink:hover, .btn-dark:hover, .btn-hitam
 }
 
 @media (max-width: 820px) {
+  .nx26-header-actions .nx26-account-btn,
+  .top-cta .nx26-account-btn,
+  .top-cta .btn-ink { display: none !important; }
   main, .wrap, .store-container { padding-bottom: 96px !important; }
 }
 

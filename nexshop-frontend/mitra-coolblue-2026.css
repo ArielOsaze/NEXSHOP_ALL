@@ -196,12 +196,6 @@ footer.foot .foot-xinet a {
   .top .nav {
     display: none;
   }
-  .top-cta .btn {
-    display: inline-flex !important;
-  }
-  .top-cta .btn:first-child {
-    display: none !important;
-  }
 }
 @media (max-width: 560px) {
   .foot-grid {

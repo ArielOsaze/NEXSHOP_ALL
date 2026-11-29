@@ -1456,3 +1456,10 @@ body.article-shell .nws-masthead__inner{max-width:1240px;margin:0 auto;padding-i
   body.article-shell .article-main h1{max-width:100%!important}
 }
 body.article-shell{padding-bottom:170px}
+
+@media (max-width: 640px) {
+  body.article-shell .nws-masthead__inner,
+  body.article-shell .article-page {
+    padding-inline: 16px !important;
+  }
+}
