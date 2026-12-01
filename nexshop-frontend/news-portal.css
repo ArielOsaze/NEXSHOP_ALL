@@ -931,6 +931,13 @@
     color: var(--cyan);
 }
 
+/* Nomor peringkat satu sumber: HTML merender angka; pseudo-element lama
+   menghasilkan nomor ganda. */
+.nws-popular li::before {
+    content: none;
+    display: none;
+}
+
 .nws-popular__meta {
     display: block;
     margin-top: 0.2rem;
@@ -3414,50 +3421,6 @@ body.news-page .nws-market__change.is-down {
     color: var(--danger);
 }
 
-/* --- 20.6 Kartu, judul bagian, daftar ----------------------------------- */
-
-body.news-page .nws-section__head {
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 10px;
-    margin-bottom: 18px;
-}
-
-body.news-page .nws-side__head {
-    color: var(--muted);
-    font-family: var(--nx-font-body);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-}
-
-body.news-page .nws-side__head::before {
-    background: var(--blue);
-}
-
-body.news-page .article-card,
-body.news-page .hero-article,
-body.news-page .nws-side-item {
-    border-radius: var(--radius);
-}
-
-body.news-page .article-card__media,
-body.news-page .hero-media,
-body.news-page .nws-side-item__media {
-    border-radius: var(--radius);
-    background: var(--soft);
-}
-
-body.news-page .card-title,
-body.news-page .hero-title {
-    color: var(--ink) !important;
-}
-
-body.news-page .article-card:hover .card-title,
-body.news-page .hero-article:hover .hero-title,
-body.news-page .nws-side-item:hover .nws-side-item__title {
-    color: var(--blue) !important;
-}
-
 body.news-page .article-cat-badge {
     background: var(--blue) !important;
     color: var(--nx-on-action) !important;
@@ -3468,35 +3431,6 @@ body.news-page .article-cat-badge {
     padding: 4px 10px;
 }
 
-body.news-page .nws-popular__item {
-    border-bottom: 1px solid var(--line);
-}
-
-body.news-page .nws-popular__rank {
-    color: var(--blue);
-    font-family: var(--nx-font-body);
-}
-
-body.news-page .nws-popular__title {
-    color: var(--ink);
-}
-
-body.news-page .nws-popular__item:hover .nws-popular__title {
-    color: var(--blue);
-}
-
-body.news-page .nws-tab {
-    border-radius: 999px;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 10px;
-}
-
-body.news-page .nws-tab.is-active {
-    background: var(--blue-soft);
-    color: var(--blue);
-}
 
 body.news-page .nws-topik__chip,
 body.news-page .tag-chip {

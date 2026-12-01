@@ -68,7 +68,7 @@
         if (!cocok.length) return "";
         return '<section class="nws-cat-section" aria-label="' + esc(k) + '">' +
           '<div class="nws-cat-head"><h2>' + esc(k) + '</h2>' +
-          '<a href="/berita-indeks?kategori=' + encodeURIComponent(k) + '">Artikel lainnya ›</a></div>' +
+          '<a href="/berita/indeks?kategori=' + encodeURIComponent(k) + '">Artikel lainnya ›</a></div>' +
           '<div class="nws-cat-body">' + lead(cocok[0], k) +
           '<div class="nws-cat-list">' + cocok.slice(1).map(function (a) { return item(a, k); }).join("") + '</div></div></section>';
       }).join("");

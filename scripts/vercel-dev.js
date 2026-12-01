@@ -105,6 +105,11 @@ const server = http.createServer((req, res) => {
     // Clean URL artikel: /berita/<slug> disajikan oleh berita-artikel.html,
     // skrip halaman membaca slug dari location.pathname.
     let jalurBerkas = req.url;
+    if (urlPath === "/berita/indeks") {
+        jalurBerkas = "/berita-indeks.html";
+    } else if (/^\/berita\/kategori\/[^/]+$/.test(urlPath)) {
+        jalurBerkas = "/berita.html";
+    }
     const artikel = urlPath.match(/^\/berita\/([^/]+)$/);
     if (artikel && !["indeks", "kategori", "sitemap.xml", "rss.xml"].includes(artikel[1])) {
         jalurBerkas = "/berita-artikel.html";

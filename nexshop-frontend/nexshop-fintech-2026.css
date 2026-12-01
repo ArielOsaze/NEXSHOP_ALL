@@ -2149,11 +2149,14 @@ body.nx26 .denom[aria-pressed="true"] { border: 2px solid var(--nx26-secondary);
  */
 @media (max-width: 380px) {
   .nx26-header-actions .nx26-btn--icon { display: none; }
-  .nx26-brand img { height: 26px; width: auto; }
-  .nx26-header-actions { gap: 8px; }
-  .nx26-header-in { gap: 10px; }
+  /* Di 320px dompet + Masuk/Daftar + burger masih meluber; aksi dirampingkan
+     (ukuran lockup diatur brand-size.css) supaya tetap satu baris. */
+  .nx26-header-actions { gap: 6px; }
+  .nx26-header-in { gap: 8px; }
   .nx26-hide-sm { display: none; }
-  .nx26-header-actions .nx26-btn--primary { padding: 0 13px; font-size: 12.5px; }
+  .nx26-header-actions .nx26-btn--primary { padding: 0 10px; font-size: 12px; }
+  .nx26-header-actions .nx26-burger { width: 36px; height: 36px; }
+  .nx26-header-actions .nx26-wallet-btn { height: 34px; padding: 0 8px; }
 }
 
 /* Anti-slop: tipografi sistem, tanpa gradasi dekoratif */

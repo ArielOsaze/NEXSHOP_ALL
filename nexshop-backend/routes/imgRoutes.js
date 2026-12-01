@@ -33,11 +33,16 @@ router.get("/", async (req, res) => {
         const r = await fetch(u.href, { signal: ac.signal, headers: { "User-Agent": "Mozilla/5.0 NexShopImageProxy" } });
         clearTimeout(t);
         if (!r.ok) return res.status(502).send("upstream " + r.status);
-        const tipe = r.headers.get("content-type") || "";
-        if (!tipe.startsWith("image/")) return res.status(415).send("bukan gambar");
         const buf = Buffer.from(await r.arrayBuffer());
         if (buf.length > 5 * 1024 * 1024) return res.status(413).send("besar");
-        const hasil = await sharp(buf).resize({ width: lebar, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+        // CDN supplier kadang mengirim gambar valid sebagai application/octet-stream
+        // (.jfif), jadi keputusan gambar/tidak diambil dari hasil decode sharp.
+        let hasil;
+        try {
+            hasil = await sharp(buf).resize({ width: lebar, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+        } catch (e) {
+            return res.status(415).send("bukan gambar");
+        }
         if (cache.size > 300) cache.clear();
         cache.set(kunci, hasil);
         res.set("Content-Type", "image/webp");

@@ -64,7 +64,7 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
 .ringkas{position:sticky;top:88px}
 .ringkas dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0 0 16px;font-size:13.5px}
-.ringkas dt{color:var(--muted)}.ringkas dd{margin:0;text-align:right;font-weight:600}
+.ringkas dt{color:var(--muted)}.ringkas dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
 .ringkas .total{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .ringkas .total dd{font:700 20px "Space Grotesk",sans-serif}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border:0;border-radius:8px;background:var(--ink);color:var(--nx-surface);font:600 14.5px Inter,sans-serif;cursor:pointer;width:100%;text-decoration:none}
@@ -182,6 +182,7 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
         <dt>Nominal</dt><dd id="rProduk">—</dd>
         <dt>Tujuan</dt><dd id="rTujuan">—</dd>
         <dt id="barisServer" hidden>Server</dt><dd id="rServer" hidden>—</dd>
+        <dt id="barisNickname" hidden>Nama akun</dt><dd id="rNickname" hidden>—</dd>
         <dt>Metode</dt><dd>QRIS</dd>
       </dl>
       <dl><div class="total" style="display:contents"><dt>Total</dt><dd id="rTotal">Rp 0</dd></div></dl>
@@ -222,7 +223,7 @@ input:focus{outline:2px solid var(--cyan2);outline-offset:1px;border-color:var(-
   </div>
 </footer>
 
-<script src="/game-app.js?v=20261129" defer></script>
+<script src="/game-app.js?v=20261129-2" defer></script>
 <!-- Vercel Web Analytics + Speed Insights -->
 <script defer src="/_vercel/insights/script.js?v=20261129"></script>
 <script defer src="/_vercel/speed-insights/script.js?v=20261129"></script>

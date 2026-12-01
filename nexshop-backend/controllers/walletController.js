@@ -103,8 +103,8 @@ exports.createTopup = async (req, res) => {
     const paymentChannel = req.body.payment_channel ? String(req.body.payment_channel).toLowerCase().trim() : undefined;
 
     const amount = parseInt(rawAmount, 10);
-    if (!amount || isNaN(amount) || amount < 100000) {
-        return res.status(400).json({ message: "Minimal deposit Rp 100.000" });
+    if (!amount || isNaN(amount) || amount < 10000) {
+        return res.status(400).json({ message: "Minimal deposit Rp 10.000" });
     }
     if (amount > 10000000) {
         return res.status(400).json({ message: "Nominal topup maksimal Rp 10.000.000 per transaksi" });

@@ -27,3 +27,9 @@ header.top .brand img,
     max-width: 132px !important;
   }
 }
+/* Di 320px lockup 30px + aksi header melebihi layar 6px; 26px pas satu baris. */
+@media (max-width: 380px) {
+  .nx26-brand img {
+    height: 26px !important;
+  }
+}

@@ -85,8 +85,10 @@
         });
     }
 
-    function drawCover(ctx, image, x, y, width, height) {
-        const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    function drawContain(ctx, image, x, y, width, height) {
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(x, y, width, height);
+        const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
         const drawWidth = image.naturalWidth * scale;
         const drawHeight = image.naturalHeight * scale;
         ctx.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
@@ -131,7 +133,7 @@
         ctx.clip();
         try {
             const image = await loadImage(meta.imageUrl);
-            drawCover(ctx, image, imageX, imageY, imageWidth, imageHeight);
+            drawContain(ctx, image, imageX, imageY, imageWidth, imageHeight);
             const overlay = ctx.createLinearGradient(0, imageY, 0, imageY + imageHeight);
             overlay.addColorStop(0, "rgba(0,0,0,0.05)");
             overlay.addColorStop(1, "rgba(0,0,0,0.78)");

@@ -28,7 +28,7 @@
         : "/api";
 
     var semua = [];
-    var kategoriTerpilih = "";
+    var kategoriTerpilih = new URLSearchParams(window.location.search).get("kategori") || "";
     var kategoriDaftar = [];
 
     function el(id) { return document.getElementById(id); }
@@ -149,6 +149,10 @@
         wadah.querySelectorAll("[data-idx-cat]").forEach(function (b) {
             b.addEventListener("click", function () {
                 kategoriTerpilih = b.getAttribute("data-idx-cat") || "";
+                var url = new URL(window.location.href);
+                if (kategoriTerpilih) url.searchParams.set("kategori", kategoriTerpilih);
+                else url.searchParams.delete("kategori");
+                window.history.replaceState(null, "", url);
                 renderFilter();
                 render();
             });
@@ -162,6 +166,7 @@
                 var set = {};
                 semua.forEach(function (a) { if (a.category) set[a.category] = true; });
                 kategoriDaftar = Object.keys(set).sort();
+                if (kategoriTerpilih && !kategoriDaftar.includes(kategoriTerpilih)) kategoriTerpilih = "";
                 renderFilter();
                 render();
             })

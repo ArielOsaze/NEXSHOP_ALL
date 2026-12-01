@@ -83,6 +83,23 @@ function teksBersih(html) {
         .trim();
 }
 
+function gambarDariHtml(html, gambarUtama) {
+    const hasil = [];
+    const pola = /<img\b[^>]*?>/gi;
+    let cocok;
+    while ((cocok = pola.exec(String(html || ""))) !== null) {
+        const tag = cocok[0];
+        const src = (tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i) || [])[1]
+            || (tag.match(/\bdata-src\s*=\s*["']([^"']+)["']/i) || [])[1];
+        if (!src || src.startsWith("data:")) continue;
+        if (/gravatar|avatar|logo|icon|emoji|spacer|pixel|badge|banner-iklan/i.test(src)) continue;
+        if (gambarUtama && src === gambarUtama) continue;
+        if (!hasil.includes(src)) hasil.push(src);
+        if (hasil.length >= 3) break;
+    }
+    return hasil;
+}
+
 const PS5PC = /(ps5|playstation).*(pc|komputer)|(pc|komputer).*(ps5|playstation)|(port(ing|ed)?|hadir|rilis|tayang|menuju).*(pc|steam|epic)/i;
 
 /* ── RSS/Atom ── */
@@ -205,6 +222,7 @@ async function gambarMedia(host, id) {
                     ringkas: it.ringkas,
                     isi: "",   // diisi penulis dari fakta judul+ringkas, atau fetch lanjutan
                     gambar: it.gambar,
+                    galeri: [],
                     tanggal: iso,
                     ps5pc: PS5PC.test(it.judulSumber + " " + it.ringkas)
                 });
@@ -245,6 +263,7 @@ async function gambarMedia(host, id) {
                     ringkas: teksBersih(pos.excerpt && pos.excerpt.rendered).slice(0, 320),
                     isi: isi.slice(0, 4500),
                     gambar,
+                    galeri: gambarDariHtml(pos.content && pos.content.rendered, gambar),
                     tanggal: pos.date || null,
                     ps5pc: PS5PC.test(judul + " " + isi.slice(0, 1500))
                 });

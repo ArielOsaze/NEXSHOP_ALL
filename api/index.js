@@ -40,12 +40,17 @@ async function layaniGambar(req, res, urlObj) {
         const r = await fetch(u.href, { signal: ac.signal, headers: { "User-Agent": "Mozilla/5.0 NexShopImageProxy" } });
         clearTimeout(t);
         if (!r.ok) { res.statusCode = 502; return res.end("upstream " + r.status); }
-        const tipe = r.headers.get("content-type") || "";
-        if (!tipe.startsWith("image/")) { res.statusCode = 415; return res.end("bukan gambar"); }
         const buf = Buffer.from(await r.arrayBuffer());
         if (buf.length > 5 * 1024 * 1024) { res.statusCode = 413; return res.end("besar"); }
+        // CDN supplier kadang mengirim gambar valid sebagai application/octet-stream
+        // (.jfif), jadi keputusan gambar/tidak diambil dari hasil decode sharp.
         const sharp = require("sharp");
-        const hasil = await sharp(buf).resize({ width: lebar, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+        let hasil;
+        try {
+            hasil = await sharp(buf).resize({ width: lebar, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+        } catch (e) {
+            res.statusCode = 415; return res.end("bukan gambar");
+        }
         if (imgCache.size > 300) imgCache.clear();
         imgCache.set(kunci, hasil);
         res.statusCode = 200;

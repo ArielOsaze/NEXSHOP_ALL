@@ -11,6 +11,7 @@
     slug = /^game(\.html)?$/i.test(ekor) ? "" : ekor;
   }
   var grup = null, produk = [], terpilih = null;
+  var nickname = "", cekToken = 0;
   // Diisi prefillKontak(); dipakai segarkan() sebelum prefill berjalan.
   var sesiLogin = false;
 
@@ -54,6 +55,28 @@
     kotak.removeAttribute("data-status");
   }
 
+  function setNickname(nama) {
+    nickname = String(nama || "").trim();
+    var baris = el("barisNickname");
+    var nilai = el("rNickname");
+    if (baris) baris.hidden = !nickname;
+    if (nilai) {
+      nilai.hidden = !nickname;
+      nilai.textContent = nickname;
+    }
+  }
+
+  function resetCek() {
+    cekToken += 1;
+    setNickname("");
+    sembunyikanHasilCek();
+    var btn = el("btnCekAkun");
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Cek Akun";
+    }
+  }
+
   // Cek akun memanggil provider berbayar; jangan panggil berulang untuk
   // ID yang sama, dan hormati batas 429.
   function cekAkun() {
@@ -75,6 +98,8 @@
       return;
     }
 
+    var requestToken = ++cekToken;
+    setNickname("");
     btn.disabled = true;
     btn.textContent = "Mengecek…";
     sembunyikanHasilCek();
@@ -89,12 +114,15 @@
       })
     })
       .then(function (r) {
+        if (requestToken !== cekToken) return null;
         if (r.status === 429) { cekState.batas = true; return { available: false, reason: "rate_limited" }; }
         return r.json().catch(function () { return { available: false, reason: "provider_unavailable" }; });
       })
       .then(function (d) {
+        if (requestToken !== cekToken) return;
         if (d && d.available && d.is_valid) {
           var nama = String(d.username || "").trim();
+          setNickname(nama);
           tampilkanHasilCek("ok", nama
             ? "Akun ditemukan: <strong>" + esc(nama) + "</strong>. Pastikan ini akun yang benar."
             : "Akun ditemukan. Pastikan User ID sudah benar.");
@@ -110,8 +138,7 @@
           return;
         }
         if (alasan === "credentials_rejected") {
-          tampilkanHasilCek("warn", "Verifikasi nickname belum aktif di server ini. Pastikan data akun sudah benar sebelum melanjutkan.");
-          btn.hidden = true;
+          tampilkanHasilCek("warn", "Verifikasi nickname belum aktif di server ini. Coba lagi nanti atau pastikan data akun sudah benar.");
           return;
         }
         if (alasan === "rate_limited") {
@@ -121,9 +148,11 @@
         tampilkanHasilCek("warn", "Layanan verifikasi nickname sedang gangguan. Kamu tetap bisa melanjutkan setelah memastikan data akun benar.");
       })
       .catch(function () {
+        if (requestToken !== cekToken) return;
         tampilkanHasilCek("warn", "Koneksi ke layanan verifikasi gagal. Kamu tetap bisa melanjutkan setelah memastikan data akun benar.");
       })
       .then(function () {
+        if (requestToken !== cekToken) return;
         btn.disabled = false;
         btn.textContent = "Cek Akun";
       });
@@ -195,6 +224,8 @@
   }
 
   function tampil(d) {
+    cekToken += 1;
+    setNickname("");
     grup = d;
     el("nama").textContent = d.name || d.nama || "Layanan";
     el("ket").textContent = (d.category || d.kategori || "") + (d.butuh_server_id ? " · butuh Server ID" : "");
@@ -372,8 +403,8 @@
       var b = e.target.closest(".denom");
       if (b) pilih(Number(b.getAttribute("data-i")));
     });
-    el("tujuan").addEventListener("input", function () { sembunyikanHasilCek(); segarkan(); });
-    el("server").addEventListener("input", function () { sembunyikanHasilCek(); segarkan(); });
+    el("tujuan").addEventListener("input", function () { resetCek(); segarkan(); });
+    el("server").addEventListener("input", function () { resetCek(); segarkan(); });
     el("email").addEventListener("input", function () { simpanKontak(); segarkan(); });
     el("telepon").addEventListener("input", function () { simpanKontak(); segarkan(); });
     var btnCek = el("btnCekAkun");

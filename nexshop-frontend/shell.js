@@ -42,6 +42,8 @@
 
   function bottomNav() {
     if (document.querySelector(".nx-bottom-nav")) return;
+    var badan = document.body;
+    if (badan && (badan.classList.contains("news-page") || badan.classList.contains("article-shell"))) return;
     var token = "";
     try { token = localStorage.getItem("nexshop-public-token") || localStorage.getItem("token") || ""; } catch (e) {}
     var halaman = (location.pathname.replace(/\/$/, "") || "/");
@@ -152,6 +154,8 @@
   }
 
   function sinkron() {
+    var badan = document.body;
+    if (badan && (badan.classList.contains("news-page") || badan.classList.contains("article-shell"))) return;
     pasangTombolDompet();
     if (!token()) return;
     var u = user();

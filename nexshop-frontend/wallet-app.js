@@ -98,7 +98,7 @@
 
   el("btnTopup").addEventListener("click", function () {
     var n = Number(String(el("nominal").value || "").replace(/\D/g, "")) || nominal;
-    if (!n || n < 100000) { el("topupStatus").textContent = "Minimal top up Rp100.000."; return; }
+    if (!n || n < 10000) { el("topupStatus").textContent = "Minimal top up Rp10.000."; return; }
     var btn = el("btnTopup");
     btn.disabled = true;
     el("topupStatus").textContent = "Membuat tagihan…";

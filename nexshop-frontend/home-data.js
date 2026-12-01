@@ -352,6 +352,13 @@
     return visual;
   }
 
+  const KATEGORI_GAMBAR = ["teknologi", "esports", "gaming", "olahraga", "internasional", "ekonomi", "kesehatan", "nasional", "hiburan"];
+
+  function fallbackKategori(kategori) {
+    const kunci = String(kategori || "").toLowerCase().trim();
+    return `/images/news-fallback/${KATEGORI_GAMBAR.includes(kunci) ? kunci : "umum"}.jpg`;
+  }
+
   function createStory(article, featured) {
     const slug = article.slug || article.id;
     const link = document.createElement("a");
@@ -370,8 +377,15 @@
       const imageVisual = document.createElement("span");
       imageVisual.className = "nx-story-visual";
       const image = document.createElement("img");
-      // Sama seperti kartu produk: handler dipasang sebelum `src` agar kegagalan dari cache tertangkap.
-      image.addEventListener("error", () => imageVisual.replaceWith(storyPlaceholder()), { once: true });
+      // Berlapis: foto artikel -> sampul kategori yang relevan -> logo sebagai upaya terakhir.
+      const cadangan = fallbackKategori(article.category);
+      image.addEventListener("error", () => {
+        if (image.getAttribute("src") !== cadangan) {
+          image.src = cadangan;
+          return;
+        }
+        imageVisual.replaceWith(storyPlaceholder());
+      });
       image.src = nxImg(article.image_url, 720);
       image.alt = article.image_alt || "";
       image.width = 640;
