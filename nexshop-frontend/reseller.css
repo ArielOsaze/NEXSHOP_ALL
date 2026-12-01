@@ -4228,9 +4228,11 @@ body.rs-page.rs-motion-ready .rs-hero::before { animation: rs-hero-grid-drift 20
     .rs-page .rs-network-card .rs-network-node { position: relative; inset: auto !important; translate: none !important; transform: none !important; min-width: 0; width: 100%; justify-self: stretch; }
     .rs-page .rs-network-card .rs-network-node-center { grid-column: 1 / -1; width: min(100%, 126px); justify-self: center; }
     .rs-page .rs-network-card .rs-network-node i { flex: 0 0 auto; }
-    .rs-page .rs-universe-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(64px, auto); gap: 10px; min-height: 470px; padding: 104px 12px 42px; overflow: hidden; }
+    /* Center card absolut + padding-top 104px membuatnya menimpa baris kartu
+       kategori (tinggi asli ~117px), jadi dipakai grid statis seperti ≤860. */
+    .rs-page .rs-universe-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 16px; overflow: visible; }
     .rs-page .rs-universe-orbit, .rs-page .rs-universe-route { display: none; }
-    .rs-page .rs-universe-center { position: absolute; top: 20px; left: 50%; width: min(190px, calc(100% - 28px)); min-width: 0; padding: 12px; transform: translateX(-50%) !important; }
+    .rs-page .rs-universe-center { position: static; width: min(190px, calc(100% - 28px)); min-width: 0; margin: 0 auto 6px; padding: 12px; transform: none !important; }
     .rs-page .rs-universe-node, .rs-page .rs-universe-node-pulsa, .rs-page .rs-universe-node-pln, .rs-page .rs-universe-node-ewallet, .rs-page .rs-universe-node-game, .rs-page .rs-universe-node-voucher, .rs-page .rs-universe-node-bill { position: relative; inset: auto !important; width: 100%; min-width: 0; max-width: none; transform: none !important; overflow: hidden; }
     .rs-page .rs-universe-node b, .rs-page .rs-universe-node small, .rs-page .rs-universe-node span { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
     .rs-page .rs-universe-node b { font-size: 0.68rem; }

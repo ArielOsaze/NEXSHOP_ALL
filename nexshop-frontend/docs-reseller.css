@@ -1277,3 +1277,16 @@ code{white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;max-width:
   .docs-endpoint-header{flex-wrap:wrap!important}
   .docs-endpoint-header code,.docs-endpoint-header pre{white-space:pre-wrap!important;word-break:break-word!important;min-width:0!important}
 }
+
+/* Di ≤520 kolom tabel tier terlalu sempit sampai kata terpotong
+   ("TINGK ATAN", "hing ga 2%"). Beri lebar minimum dan biarkan
+   wrapper-nya (overflow-x:auto) yang menggulir mendatar. */
+@media (max-width: 520px) {
+  .reseller-docs-page .docs-tier-table {
+    min-width: 480px;
+  }
+  .reseller-docs-page .docs-tier-table th,
+  .reseller-docs-page .docs-tier-table td {
+    overflow-wrap: normal;
+  }
+}

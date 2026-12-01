@@ -1155,6 +1155,9 @@ body.nx26 .card b {
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 2.6em;
+  /* Kartu 4 kolom di ponsel hanya ~65px; kata panjang tanpa spasi
+     ("Echocalypse") lebih lebar dari kartu dan terpotong di tepinya. */
+  overflow-wrap: anywhere;
 }
 body.nx26 .card small {
   margin: 0 14px;

@@ -33,3 +33,12 @@ header.top .brand img,
     height: 26px !important;
   }
 }
+/* Di ≤380 label tab portal reseller lebih lebar dari setengah baris;
+   teks + ikon meluber keluar pill. Kontainer dipaksa kolom (menang atas
+   display:flex !important dari portal-kontras-2026.css). */
+@media (max-width: 380px) {
+  html:has(#sectionAuth:not([hidden])) body.rs-portal-page #sectionAuth .tv-auth-tabs {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}

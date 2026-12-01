@@ -902,14 +902,6 @@ body.reseller-docs-page :is(h1, h2, h3, h4) {
   font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
   color: var(--docs-ink) !important;
 }
-body.reseller-docs-page .nexshop-cookie-banner h2,
-body.rs-page .nexshop-cookie-banner h2 {
-  color: #f5f7fb !important;
-}
-body.reseller-docs-page .nexshop-cookie-banner p,
-body.rs-page .nexshop-cookie-banner p {
-  color: #a9b4c7 !important;
-}
 body.reseller-docs-page .mkt-hero-accent {
   color: var(--docs-blue) !important;
 }
