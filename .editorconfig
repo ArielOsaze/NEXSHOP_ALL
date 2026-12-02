@@ -1,0 +1,26 @@
+# Konvensi tata letak dasar.
+#
+# Diukur dari baris ber-indentasi di seluruh sumber yang dilacak git: langkah
+# 4 spasi dan LF dominan, jadi berkas ini mencatat gaya itu. Berkas 2 spasi yang
+# sudah ada dibiarkan — berkas ini tidak dimaksudkan untuk reformasi massal, dan
+# spasi akhir sengaja tidak dihapus supaya simpanan biasa tidak memicu diff besar.
+#
+# Kenapa tidak eslint/prettier: tidak ada devDependencies di akar dan pemasangan
+# dependency tidak diizinkan. Pemeriksaan yang tersedia sekarang hanya
+# `node --check` per berkas JS dan build (`npm run build`).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+trim_trailing_whitespace = false
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{yml,yaml}]
+indent_size = 2
