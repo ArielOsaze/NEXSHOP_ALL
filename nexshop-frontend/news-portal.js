@@ -1554,9 +1554,43 @@ function renderSubscribe() {
         els.searchForm.addEventListener("submit", function (event) {
             event.preventDefault();
             var next = els.searchInput ? els.searchInput.value.trim() : "";
+            tutupPanelCari();
             if (next === state.search) return;
             state.search = next;
             load(1);
+        });
+    }
+
+    /* Panel cari di header: tertutup secara bawaan agar bilah atas tetap
+       satu baris tipis. Ikon kaca pembesar membuka panel dan memfokuskan
+       kolom; Escape, klik di luar, atau submit menutupnya kembali. */
+    var panelCari = document.getElementById("nwsSearchPanel");
+    var tombolCari = document.getElementById("nwsSearchToggle");
+
+    function tutupPanelCari() {
+        if (!panelCari || panelCari.hidden) return;
+        panelCari.hidden = true;
+        if (tombolCari) tombolCari.setAttribute("aria-expanded", "false");
+        tutupSaran();
+    }
+
+    if (tombolCari && panelCari) {
+        tombolCari.addEventListener("click", function () {
+            if (panelCari.hidden) {
+                panelCari.hidden = false;
+                tombolCari.setAttribute("aria-expanded", "true");
+                if (els.searchInput) els.searchInput.focus();
+            } else {
+                tutupPanelCari();
+            }
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") tutupPanelCari();
+        });
+        document.addEventListener("click", function (e) {
+            if (panelCari.hidden) return;
+            if (panelCari.contains(e.target) || tombolCari.contains(e.target)) return;
+            tutupPanelCari();
         });
     }
 

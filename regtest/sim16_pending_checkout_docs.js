@@ -60,9 +60,18 @@ test("kedua jalur checkout memblokir pending order dengan status 409", () => {
 });
 
 test("Marketplace menyertakan token login saat checkout topup", () => {
-    assert.ok(marketplace.includes('const checkoutHeaders = { "Content-Type": "application/json" };'));
-    assert.ok(marketplace.includes("checkoutHeaders.Authorization = `Bearer ${token}`"));
-    assert.ok(marketplace.includes("headers: checkoutHeaders"));
+    // Sejak marketplace ditulis ulang (k29ad306), checkout tidak lagi inline:
+    // kartu mengarah ke /game, game ke /checkout, dan checkout-app.js yang
+    // mengirim token. Test mengunci rantai itu, bukan markup lama.
+    const marketplaceApp = baca("nexshop-frontend/marketplace-app.js");
+    const gameApp = baca("nexshop-frontend/game-app.js");
+    const checkoutApp = baca("nexshop-frontend/checkout-app.js");
+    assert.ok(!marketplace.includes("checkoutHeaders"), "checkout tidak boleh kembali inline di marketplace.html");
+    assert.ok(marketplaceApp.includes('"/game?slug="'));
+    assert.ok(gameApp.includes('btn.href = "/checkout" + q'));
+    assert.ok(checkoutApp.includes('var headers = { "Content-Type": "application/json" };'));
+    assert.ok(checkoutApp.includes('headers.Authorization = "Bearer " + sesi.token'));
+    assert.ok(checkoutApp.includes("headers: headers"));
 });
 
 const berita = baca("nexshop-frontend/berita.html");

@@ -106,22 +106,15 @@
                 </div>
             </nav>
             <div class="top-cta nws-site-head__actions">
+                <button type="button" class="nws-search-toggle" id="nwsSearchToggle"
+                    aria-expanded="false" aria-controls="nwsSearchPanel" aria-label="Cari berita">
+                    <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+                </button>
                 <a class="btn btn-ink" href="/pasang-iklan">Pasang Iklan</a>
             </div>
         </div>
-    </header>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         BAR BERITA — wordmark NexShop News, tagline, dan pencarian
-         ══════════════════════════════════════════════════════════════════════ -->
-    <h1 class="nws-sr-only">Berita gaming dan esports terkini dari NexShop</h1>
-    <div class="nws-masthead">
-        <div class="nws-shell nws-masthead__inner">
-            <div>
-                <span class="nws-masthead__kicker">NexShop News</span>
-                <span class="nws-masthead__tag">Liputan original gaming, esports, dan teknologi Indonesia</span>
-            </div>
-            <div class="nws-masthead__aside">
+        <div class="nws-search-panel" id="nwsSearchPanel" hidden>
+            <div class="wrap nws-search-panel__in">
                 <form class="nws-search" id="nwsSearchForm" role="search">
                     <input class="nws-search__input" id="nwsSearchInput" type="search" name="q"
                         placeholder="Cari berita" aria-label="Cari berita" autocomplete="off">
@@ -129,10 +122,11 @@
                         <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
                     </button>
                 </form>
-                <span class="nws-masthead__date" id="nwsToday"></span>
             </div>
         </div>
-    </div>
+    </header>
+
+    <h1 class="nws-sr-only">Berita gaming dan esports terkini dari NexShop</h1>
 
     <!-- TICKER TERKINI — diisi judul artikel terbaru dari database -->
     <section class="nws-ticker" id="nwsTicker" aria-label="Berita terkini">

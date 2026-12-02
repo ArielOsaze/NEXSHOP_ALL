@@ -231,79 +231,41 @@ body.article-shell .nws-site-head__actions .btn:not(.btn-ink):hover {
   color: var(--nws-primary) !important;
 }
 
-body.news-page .nws-masthead {
+/* ── Pencarian ────────────────────────────────────────────────────────────── */
+
+/* Panel pencarian berada di dalam header sticky dan tertutup sampai ikon
+   kaca pembesar ditekan, supaya bilah atas tetap satu baris tipis. */
+body.news-page .nws-search-toggle {
+  display: grid !important;
+  place-items: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  border: 1px solid var(--nws-line) !important;
+  border-radius: 8px !important;
   background: #fff !important;
-  border-bottom: 1px solid var(--nws-line) !important;
-  padding: 20px 0 18px !important;
-}
-
-body.news-page .nws-masthead__inner {
-  display: flex !important;
-  align-items: flex-end !important;
-  justify-content: space-between !important;
-  gap: 24px !important;
-  flex-wrap: wrap !important;
-}
-
-body.news-page .nws-masthead__brand {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 34px !important;
-  font-weight: 800 !important;
-  letter-spacing: -.03em !important;
-  color: var(--nws-primary) !important;
-  text-decoration: none !important;
-}
-
-/**
- * Nameplate memakai berkas lockup yang sama dengan header, bukan wordmark teks.
- * Dua bentuk logo berbeda dalam satu layar membuat merek terlihat tidak konsisten.
- */
-body.news-page .nws-masthead__brand img {
-  height: 42px !important;
-  width: auto !important;
-  max-width: 100% !important;
-  display: block !important;
-  object-fit: contain;
-}
-body.news-page .nws-masthead__brand em {
-  font-style: normal !important;
-  color: var(--nws-primary) !important;
-}
-body.news-page .nws-masthead__suffix {
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  letter-spacing: .08em !important;
-  text-transform: uppercase !important;
-  color: var(--nws-secondary) !important;
-  padding: 4px 9px !important;
-  border-radius: 999px !important;
-  background: rgba(0, 174, 239, .1) !important;
-}
-body.news-page .nws-masthead__kicker {
-  display: inline-block !important;
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 800 !important;
-  letter-spacing: .16em !important;
-  text-transform: uppercase !important;
-  color: var(--nws-primary) !important;
-}
-
-body.news-page .nws-masthead__tag {
-  display: block !important;
-  margin-top: 8px !important;
-  font-size: 13px !important;
   color: var(--nws-muted) !important;
+  font-size: 17px !important;
+  cursor: pointer;
 }
-
-body.news-page .nws-masthead__aside {
+body.news-page .nws-search-toggle:hover,
+body.news-page .nws-search-toggle[aria-expanded="true"] {
+  border-color: var(--nws-primary) !important;
+  color: var(--nws-primary) !important;
+}
+body.news-page .nws-search-panel {
+  background: #fff !important;
+  border-top: 1px solid var(--nws-line) !important;
+  padding: 10px 0 !important;
+}
+body.news-page .nws-search-panel__in {
   display: flex !important;
-  align-items: center !important;
-  gap: 16px !important;
-  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  /* redesign-v2.css memberi `.wrap` padding-bottom 96px di mobile — bukan
+     untuk bilah header; tanpa ini panel cari menyisakan ruang kosong. */
+  padding-bottom: 0 !important;
+}
+body.news-page .nws-search-panel .nws-search {
+  width: min(480px, 100%) !important;
 }
 body.news-page .nws-search {
   display: flex !important;
@@ -360,18 +322,16 @@ body.news-page .nws-search__btn {
   color: #fff !important;
   font-size: 16px !important;
 }
-body.news-page .nws-masthead__date {
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  color: var(--nws-muted) !important;
-}
 
 /* ── Nav kategori ─────────────────────────────────────────────────────────── */
 
 /* Satu bilah navigasi: filter kategori hidup di dalam header sticky,
    menggantikan nav link statis + baris pil terpisah. Pil dapat digeser
-   mendatar; Indeks/Redaksi menempel di ujung baris yang sama. */
+   mendatar; Indeks/Redaksi menempel di ujung baris yang sama. Gap header
+   dirapatkan agar pil + ikon cari muat tanpa gulir di desktop. */
+body.news-page .nws-site-head .top-in {
+  gap: 20px !important;
+}
 body.news-page .nws-site-head__nav {
   flex: 1 1 0 !important;
   min-width: 0 !important;
@@ -380,7 +340,7 @@ body.news-page .nws-site-head .nws-nav__scroll {
   display: flex !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
-  gap: 3px !important;
+  gap: 2px !important;
   width: 100% !important;
   overflow-x: auto !important;
   scrollbar-width: none !important;
@@ -389,7 +349,7 @@ body.news-page .nws-site-head .nws-nav__scroll::-webkit-scrollbar { display: non
 body.news-page .nws-site-head .cat-btn {
   flex: 0 0 auto !important;
   min-height: 32px !important;
-  padding: 0 8px !important;
+  padding: 0 7px !important;
   font-size: 12px !important;
 }
 body.news-page .nws-site-head .nws-nav__util {
@@ -996,12 +956,9 @@ body.news-page .nx-footer--news {
     font-size: 12.5px !important;
     width: auto !important;
   }
-  body.news-page .nws-masthead { padding: 18px 0 16px !important; }
-  body.news-page .nws-masthead__brand { font-size: 26px !important; }
-  body.news-page .nws-masthead__brand img { height: 32px !important; }
-  body.news-page .nws-masthead__inner { align-items: flex-start !important; }
+  body.news-page .nws-search-panel__in { justify-content: stretch !important; }
+  body.news-page .nws-search-panel .nws-search { width: 100% !important; }
   body.news-page .nws-search__input { width: auto !important; }
-  body.news-page .nws-masthead__date { display: none !important; }
   body.news-page .articles-grid { grid-template-columns: 1fr !important; }
   body.news-page .hero-article { min-height: 300px !important; }
   body.news-page .hero-article .card-meta { color: rgba(255, 255, 255, .88) !important; }
