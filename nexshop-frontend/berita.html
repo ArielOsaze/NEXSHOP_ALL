@@ -92,7 +92,7 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         HEADER SITUS — logo kiri, navigasi utama, Masuk + Top up sekarang
+         HEADER SITUS — satu bilah: logo, filter kategori (dinamis), Pasang Iklan
          ══════════════════════════════════════════════════════════════════════ -->
     <header class="top nws-site-head">
         <div class="wrap top-in">
@@ -101,15 +101,11 @@
                 <span>Nex<em>Shop</em> <b>News</b></span>
             </a>
             <nav class="nav nws-site-head__nav" aria-label="Navigasi portal berita">
-                <a href="/berita" aria-current="page">Beranda</a>
-                <a href="/berita/kategori/gaming">Gaming</a>
-                <a href="/berita/kategori/esports">Esports</a>
-                <a href="/berita/kategori/teknologi">Teknologi</a>
-                <a href="/berita/indeks">Indeks</a>
-                <a href="/redaksi">Redaksi</a>
+                <div class="nws-nav__scroll" id="catFilterWrap" role="group" aria-label="Filter kategori berita">
+                    <button type="button" class="cat-btn active" data-cat="" aria-pressed="true">Semua</button>
+                </div>
             </nav>
             <div class="top-cta nws-site-head__actions">
-                <a class="btn" href="/berita/rss.xml">RSS</a>
                 <a class="btn btn-ink" href="/pasang-iklan">Pasang Iklan</a>
             </div>
         </div>
@@ -138,21 +134,7 @@
         </div>
     </div>
 
-    <!-- ══════════════════════════════════════════════════════════════════════
-         NAV KATEGORI — isinya dirender dari kategori yang benar-benar ada
-         di database, bukan daftar tetap di markup.
-         ══════════════════════════════════════════════════════════════════════ -->
-    <nav class="news-nav" role="navigation" aria-label="Kategori berita">
-        <div class="nws-shell">
-            <div class="nws-nav__scroll" id="catFilterWrap" role="group" aria-label="Filter kategori berita">
-                <button type="button" class="cat-btn active" data-cat="" aria-pressed="true">Semua</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         TICKER TERKINI — diisi judul artikel terbaru dari database
-         ══════════════════════════════════════════════════════════════════════ -->
+    <!-- TICKER TERKINI — diisi judul artikel terbaru dari database -->
     <section class="nws-ticker" id="nwsTicker" aria-label="Berita terkini">
         <div class="nws-shell nws-ticker__inner">
             <span class="nws-ticker__label" id="nwsTickerLabel">Terkini</span>
@@ -295,7 +277,6 @@
                         <li><a href="/berita" class="nx-footer__link">Berita</a></li>
                         <li><a href="/berita/indeks" class="nx-footer__link">Indeks Berita</a></li>
                         <li><a href="/redaksi" class="nx-footer__link">Redaksi</a></li>
-                        <li><a href="/berita/rss.xml" class="nx-footer__link">RSS</a></li>
                         <li><a href="/pasang-iklan" class="nx-footer__link">Pasang Iklan</a></li>
                     </ul>
                 </div>

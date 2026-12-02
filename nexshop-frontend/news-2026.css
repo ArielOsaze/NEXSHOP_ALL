@@ -369,31 +369,42 @@ body.news-page .nws-masthead__date {
 
 /* ── Nav kategori ─────────────────────────────────────────────────────────── */
 
-/* Tinggi header sticky (73px di ≥1024; di bawah itu nav kategori tidak
-   sticky sehingga offset tidak dibutuhkan). Dipakai nav kategori agar kedua
-   bilah bertumpuk rapi alih-alih saling menimpa di top:0. */
-body.news-page { --nws-head-h: 73px; }
-
-body.news-page .news-nav {
-  background: #fff !important;
-  border-bottom: 1px solid var(--nws-line) !important;
-  padding: 10px 0 !important;
-  position: static !important;
-  z-index: 40 !important;
+/* Satu bilah navigasi: filter kategori hidup di dalam header sticky,
+   menggantikan nav link statis + baris pil terpisah. Pil dapat digeser
+   mendatar; Indeks/Redaksi menempel di ujung baris yang sama. */
+body.news-page .nws-site-head__nav {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
 }
-/* Hanya di desktop nav kategori menemani header; di layar kecil satu bilah
-   sticky (header) sudah cukup dan hemat ruang baca. */
-@media (min-width: 1024px) {
-  body.news-page .news-nav {
-    position: sticky !important;
-    top: var(--nws-head-h) !important;
-  }
-}
-body.news-page .nws-nav__scroll {
+body.news-page .nws-site-head .nws-nav__scroll {
   display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
 }
+body.news-page .nws-site-head .nws-nav__scroll::-webkit-scrollbar { display: none !important; }
+body.news-page .nws-site-head .cat-btn {
+  flex: 0 0 auto !important;
+  min-height: 32px !important;
+  padding: 0 8px !important;
+  font-size: 12px !important;
+}
+body.news-page .nws-site-head .nws-nav__util {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 8px;
+  color: var(--nws-muted);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+body.news-page .nws-site-head .nws-nav__util:hover { color: var(--nws-primary); }
 body.news-page .cat-btn {
   min-height: 36px !important;
   padding: 0 15px !important;
@@ -960,9 +971,8 @@ body.news-page .nx-footer--news {
 
 @media (max-width: 640px) {
   body.news-page .nws-shell { padding: 0 16px !important; }
-  /* Mobile hanya menampilkan 4 kategori utama: Semua, Teknologi, Esports, Olahraga.
-     Sisanya disembunyikan supaya filter tidak memakan 4 baris. */
-  body.news-page .nws-nav__scroll .cat-btn:nth-child(n+5) { display: none !important; }
+  /* Semua kategori tetap terjangkau: baris pil di header digeser mendatar,
+     bukan dipotong seperti sebelumnya. */
   body.news-page .nws-nav__scroll { flex-wrap: nowrap !important; gap: 6px !important; }
   body.news-page .nws-nav__scroll .cat-btn {
     min-height: 32px !important;

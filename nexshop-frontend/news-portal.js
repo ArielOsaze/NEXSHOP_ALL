@@ -1277,7 +1277,9 @@ function renderSubscribe() {
                 + ' data-cat="' + esc(item.value) + '"'
                 + ' aria-pressed="' + (active ? "true" : "false") + '">'
                 + esc(item.label) + "</button>";
-        }).join("");
+        }).join("")
+            + '<a class="nws-nav__util" href="/berita/indeks">Indeks</a>'
+            + '<a class="nws-nav__util" href="/redaksi">Redaksi</a>';
     }
 
     /* ─────────────────────────────────────────────────────────────────────
