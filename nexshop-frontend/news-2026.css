@@ -369,13 +369,25 @@ body.news-page .nws-masthead__date {
 
 /* ── Nav kategori ─────────────────────────────────────────────────────────── */
 
+/* Tinggi header sticky (73px di ≥1024; di bawah itu nav kategori tidak
+   sticky sehingga offset tidak dibutuhkan). Dipakai nav kategori agar kedua
+   bilah bertumpuk rapi alih-alih saling menimpa di top:0. */
+body.news-page { --nws-head-h: 73px; }
+
 body.news-page .news-nav {
   background: #fff !important;
   border-bottom: 1px solid var(--nws-line) !important;
   padding: 10px 0 !important;
-  position: sticky !important;
-  top: 0 !important;
+  position: static !important;
   z-index: 40 !important;
+}
+/* Hanya di desktop nav kategori menemani header; di layar kecil satu bilah
+   sticky (header) sudah cukup dan hemat ruang baca. */
+@media (min-width: 1024px) {
+  body.news-page .news-nav {
+    position: sticky !important;
+    top: var(--nws-head-h) !important;
+  }
 }
 body.news-page .nws-nav__scroll {
   display: flex !important;
@@ -486,6 +498,13 @@ body.news-page .nws-lead {
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important;
   gap: 20px !important;
   margin-bottom: 30px !important;
+}
+
+/* JS menandai paket utama dengan atribut hidden saat pembaca memfilter
+   kategori. Aturan display:grid di atas mengalahkan [hidden] bawaan browser,
+   jadi kotak kosong 45px tertinggal; paksa atribut itu menang. */
+body.news-page .nws-lead[hidden] {
+  display: none !important;
 }
 
 body.news-page .hero-article {
@@ -884,11 +903,34 @@ body.news-page .nx-footer--news {
   body.news-page .nws-site-head .top-in,
   body.article-shell .nws-site-head .top-in {
     gap: 16px !important;
+    row-gap: 0 !important;
     min-height: 60px !important;
+    flex-wrap: wrap !important;
+    padding-bottom: 2px !important;
   }
+  /* Di layar kecil navigasi situs tidak lagi disembunyikan: ia turun menjadi
+     baris kedua yang bisa digeser, sehingga portal tetap bisa dijelajahi
+     tanpa tombol burger. */
   body.news-page .nws-site-head__nav,
   body.article-shell .nws-site-head__nav {
+    display: flex !important;
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    gap: 0 !important;
+    min-height: 34px !important;
+    scrollbar-width: none !important;
+  }
+  body.news-page .nws-site-head__nav::-webkit-scrollbar,
+  body.article-shell .nws-site-head__nav::-webkit-scrollbar {
     display: none !important;
+  }
+  body.news-page .nws-site-head__nav a,
+  body.article-shell .nws-site-head__nav a {
+    flex: 0 0 auto !important;
+    min-height: 34px !important;
+    padding: 0 9px !important;
   }
   body.news-page .nws-site-head__actions,
   body.article-shell .nws-site-head__actions {
@@ -957,7 +999,15 @@ body.news-page .nx-footer--news {
   body.news-page .hero-excerpt { margin: 0 18px 10px !important; }
   body.news-page .hero-article .article-cat-badge { margin: 18px 18px 0 !important; }
   body.news-page .hero-article .card-meta { margin: 0 18px 18px !important; }
-  body.news-page .nws-ticker__track { display: none !important; }
+  /* Di ponsel isi ticker tidak lagi disembunyikan (dulu menyisakan bilah
+     biru kosong); ia dapat digeser seperti strip indeks pasar. */
+  body.news-page .nws-ticker__track {
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.news-page .nws-ticker__track::-webkit-scrollbar { display: none; }
+  body.news-page .nws-ticker__item { flex: 0 0 auto; }
 }
 
 /* Kartu artikel konsisten seperti portal berita */

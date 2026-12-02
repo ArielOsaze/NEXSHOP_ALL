@@ -660,6 +660,18 @@ html:has(#sectionDashboard) #sectionDashboard table tbody td {
     padding: 18px 24px 0 !important;
 }
 
+/* Di desktop baris judul topbar disembunyikan untuk view non-beranda.
+   Topbar bertinggi tetap 68px; judul 24px + subtitle yang ikut dirender di
+   dalamnya meluber dan baris pencarian terdorong keluar. Setiap halaman
+   konsol sudah memakai kepala kontennya sendiri (remah + judul + deskripsi),
+   jadi tidak ada informasi yang hilang. Di ponsel baris ini tetap tampil
+   sebagai app-bar. */
+@media (min-width: 993px) {
+  .rs-portal-page .tv-console-main:has(#view-dashboard:not(.active)) .tv-portal-title-row {
+    display: none !important;
+  }
+}
+
 .rs-portal-page .tv-console-main:has(#view-dashboard:not(.active)) .tv-page-title {
     display: block !important;
     background: transparent !important;

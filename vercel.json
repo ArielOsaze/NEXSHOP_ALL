@@ -25,6 +25,10 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/berita/rss.xml",
+      "destination": "/api"
+    },
+    {
       "source": "/berita/indeks",
       "destination": "/berita-indeks"
     },

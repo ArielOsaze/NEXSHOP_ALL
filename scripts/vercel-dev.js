@@ -102,6 +102,17 @@ const server = http.createServer((req, res) => {
         return app(req, res);
     }
 
+    // Samakan dengan rewrite vercel.json: umpan RSS dan sitemap dilayani
+    // Express, bukan berkas statis.
+    if (
+        urlPath === "/berita/rss.xml" ||
+        urlPath === "/berita/sitemap.xml" ||
+        urlPath === "/berita/news-sitemap.xml" ||
+        urlPath === "/sitemap.xml"
+    ) {
+        return app(req, res);
+    }
+
     // Clean URL artikel: /berita/<slug> disajikan oleh berita-artikel.html,
     // skrip halaman membaca slug dari location.pathname.
     let jalurBerkas = req.url;
