@@ -194,6 +194,37 @@ async function sendUserSecurityWhatsApp(targetNumber, message) {
 }
 
 /**
+ * Kirim pesan interaktif (list/quick reply) lewat gateway WhatsApp.
+ * Gateway membangun native flow message karena Baileys 7 tidak lagi
+ * mendukung buttons/list lewat sendMessage biasa.
+ */
+async function sendWhatsAppInteractive(targetNumber, interactive) {
+    try {
+        const canonicalTarget = toFonntePhone(String(targetNumber || ""));
+        if (!canonicalTarget) return { success: false, reason: "invalid_phone" };
+        const { url, key } = await getWaApiConfig({ fresh: true });
+        if (!key) return { success: false, reason: "missing_gateway_key" };
+        const response = await axios.post(`${url}/send-message`, {
+            phone: canonicalTarget,
+            interactive
+        }, {
+            headers: { "Content-Type": "application/json", "X-API-Key": key },
+            timeout: 15000
+        });
+        if (response.data?.success !== true) {
+            return { success: false, reason: "api_error", error: response.data?.message || "gateway_rejected" };
+        }
+        return { success: true, status: "sent", response: response.data };
+    } catch (error) {
+        return {
+            success: false,
+            reason: [400, 401, 403, 404, 422].includes(error.response?.status) ? "permanent" : "transient",
+            error: error.response?.data?.message || error.message
+        };
+    }
+}
+
+/**
  * Test koneksi WA API (ganti dari Fonnte test connection)
  * Dipanggil dari Settings > API Keys dashboard "Test" button
  */
@@ -256,6 +287,7 @@ async function sendMarketingWhatsApp(targetNumber, message) {
 module.exports = {
     sendUserWhatsApp,
     sendUserSecurityWhatsApp,
+    sendWhatsAppInteractive,
     testFonnteConnection,
     parseTemplate,
     sendToWaApi,  // export juga untuk pemakaian langsung/testing

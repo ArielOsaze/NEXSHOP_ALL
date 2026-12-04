@@ -273,9 +273,111 @@ async function sendMediaMessage(phone, mediaUrl, caption) {
     return { id: result?.key?.id || null };
 }
 
+function invalidInteractive(message) {
+    const error = new Error(message);
+    error.code = "INVALID_INTERACTIVE";
+    return error;
+}
+
+function sanitizeInteractive(input) {
+    const body = String(input?.body || "").trim();
+    if (!body) throw invalidInteractive("Teks menu interaktif wajib diisi.");
+
+    // WhatsApp membatasi list maksimal 10 baris total lintas section.
+    const sections = [];
+    let totalRows = 0;
+    for (const section of Array.isArray(input?.sections) ? input.sections : []) {
+        if (totalRows >= 10) break;
+        const rows = (Array.isArray(section?.rows) ? section.rows : [])
+            .filter((row) => row && typeof row.id === "string" && row.id.trim())
+            .slice(0, 10 - totalRows)
+            .map((row) => ({
+                id: String(row.id).trim().slice(0, 200),
+                header: String(row.header || "").trim().slice(0, 24) || undefined,
+                title: String(row.title || row.id).trim().slice(0, 24),
+                description: String(row.description || "").trim().slice(0, 72) || undefined
+            }));
+        if (!rows.length) continue;
+        totalRows += rows.length;
+        sections.push({
+            title: String(section?.title || "").trim().slice(0, 24) || undefined,
+            rows
+        });
+    }
+
+    const replies = (Array.isArray(input?.quickReplies) ? input.quickReplies : [])
+        .filter((reply) => reply && typeof reply.id === "string" && reply.id.trim())
+        .slice(0, 2)
+        .map((reply) => ({
+            id: String(reply.id).trim().slice(0, 200),
+            label: String(reply.label || reply.id).trim().slice(0, 20) || "Pilih"
+        }));
+
+    if (!sections.length && !replies.length) throw invalidInteractive("Menu interaktif tidak memiliki opsi.");
+
+    return {
+        body: body.slice(0, 1024),
+        header: String(input?.header || "").trim().slice(0, 60) || undefined,
+        footer: String(input?.footer || "").trim().slice(0, 60) || undefined,
+        buttonText: String(input?.buttonText || "Pilih opsi").trim().slice(0, 20) || "Pilih opsi",
+        sections,
+        replies
+    };
+}
+
+async function sendInteractiveMessage(phone, input) {
+    if (!socket || connectionState !== "connected") {
+        const error = new Error("WhatsApp belum terhubung. Scan QR terlebih dahulu.");
+        error.code = "WA_NOT_CONNECTED";
+        throw error;
+    }
+    const menu = sanitizeInteractive(input);
+    const buttons = [];
+    if (menu.sections.length) {
+        buttons.push({
+            name: "single_select",
+            buttonParamsJson: JSON.stringify({ title: menu.buttonText, sections: menu.sections })
+        });
+    }
+    for (const reply of menu.replies) {
+        buttons.push({
+            name: "quick_reply",
+            buttonParamsJson: JSON.stringify({ display_text: reply.label, id: reply.id })
+        });
+    }
+
+    // Baileys 7 tidak lagi mendukung buttons/list lewat sendMessage biasa,
+    // jadi pesan dibangun langsung di level proto lalu direlay.
+    const { generateWAMessageFromContent } = await import("@whiskeysockets/baileys/lib/Utils/messages.js");
+    const jid = `${phone}@s.whatsapp.net`;
+    const msg = generateWAMessageFromContent(jid, {
+        interactiveMessage: {
+            header: menu.header ? { title: menu.header, hasMediaAttachment: false } : undefined,
+            body: { text: menu.body },
+            footer: menu.footer ? { text: menu.footer } : undefined,
+            nativeFlowMessage: { buttons, messageParamsJson: "{}" }
+        }
+    }, { userJid: socket.user?.id, timestamp: new Date() });
+    await socket.relayMessage(jid, msg.message, { messageId: msg.key.id });
+    return { id: msg.key.id || null };
+}
+
 function extractIncomingText(message) {
     const content = message?.message || {};
-    return String(content.conversation || content.extendedTextMessage?.text || content.imageMessage?.caption || content.videoMessage?.caption || content.documentMessage?.caption || "").trim();
+    const flow = content.interactiveResponseMessage?.nativeFlowResponseMessage;
+    if (flow?.paramsJson) {
+        try {
+            const params = JSON.parse(flow.paramsJson);
+            const id = params?.id || params?.selectedId || params?.selected_id || params?.buttonId;
+            if (id) return String(id).trim();
+        } catch (_) {
+            // paramsJson bukan JSON valid — lanjut ke fallback di bawah.
+        }
+    }
+    const picked = content.buttonsResponseMessage?.selectedButtonId
+        || content.listResponseMessage?.singleSelectReply?.selectedRowId
+        || content.templateButtonReplyMessage?.selectedId;
+    return String(picked || content.conversation || content.extendedTextMessage?.text || content.imageMessage?.caption || content.videoMessage?.caption || content.documentMessage?.caption || "").trim();
 }
 
 function extractIncomingType(message) {
@@ -454,13 +556,15 @@ app.post("/send-transaction", requireApiKey, async (req, res) => {
 app.post("/send-message", requireApiKey, async (req, res) => {
     const phone = normalizeIndonesianPhone(req.body?.phone);
     const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
+    const interactive = req.body?.interactive && typeof req.body.interactive === "object" ? req.body.interactive : null;
     if (!phone) return res.status(400).json({ success: false, message: "Nomor WhatsApp Indonesia tidak valid." });
-    if (!message || message.length > MAX_MESSAGE_LENGTH) return res.status(400).json({ success: false, message: "Pesan wajib diisi dan maksimal sesuai batas gateway." });
+    if (!interactive && (!message || message.length > MAX_MESSAGE_LENGTH)) return res.status(400).json({ success: false, message: "Pesan wajib diisi dan maksimal sesuai batas gateway." });
     try {
-        const sent = await sendMessage(phone, message);
+        const sent = interactive ? await sendInteractiveMessage(phone, interactive) : await sendMessage(phone, message);
         res.json({ success: true, message: "Pesan diterima gateway.", messageId: sent.id });
     } catch (error) {
-        res.status(error.code === "WA_NOT_CONNECTED" ? 503 : 502).json({ success: false, message: error.message });
+        const status = error.code === "WA_NOT_CONNECTED" ? 503 : error.code === "INVALID_INTERACTIVE" ? 400 : 502;
+        res.status(status).json({ success: false, message: error.message });
     }
 });
 

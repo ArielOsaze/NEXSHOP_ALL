@@ -16,7 +16,7 @@
 const supabase = require("../config/db");
 const tokovoucher = require("../config/tokovoucher");
 const { getWaApiConfig } = require("../config/settings");
-const { sendUserSecurityWhatsApp } = require("./userWhatsAppService");
+const { sendUserSecurityWhatsApp, sendWhatsAppInteractive } = require("./userWhatsAppService");
 const { stripNonOperationalOrders } = require("../utils/orderMode");
 const { isMissingOrderModeColumn } = require("./orderModeService");
 const { normalizePhoneNumber, toFonntePhone } = require("../utils/phoneNumber");
@@ -303,6 +303,122 @@ function menuTeks() {
         "",
         "Contoh: /terbaru 3 atau /cari NX1A2B3C"
     ].join("\n");
+}
+
+/**
+ * Menu klik (native flow list + quick reply). WhatsApp membatasi satu list
+ * maksimal 10 baris, jadi menu dibuat dua tingkat: kategori di menu utama,
+ * lalu aksi detail di submenu. Baris mengirim ID berupa perintah sehingga
+ * gateway cukup meneruskannya seperti chat biasa.
+ */
+const MENU_SUBMENU = {
+    pesanan: {
+        judul: "Pesanan",
+        intro: "Semua aksi pesanan ada di sini.",
+        rows: [
+            { id: "/terbaru 5", title: "Pesanan terbaru", description: "5 transaksi terakhir" },
+            { id: "/pending", title: "Belum selesai", description: "Menunggu & diproses" },
+            { id: "/telat", title: "Pending telat", description: "Lebih dari 30 menit" },
+            { id: "/status sukses", title: "Status: sukses", description: "Pesanan berhasil" },
+            { id: "/status gagal", title: "Status: gagal", description: "Pesanan gagal/batal" },
+            { id: "/status pending", title: "Status: menunggu", description: "Pesanan belum dibayar" },
+            { id: "/cari", title: "Cari pesanan", description: "Ketik: /cari <ID pesanan>" },
+            { id: "/carihp", title: "Cari per nomor HP", description: "Ketik: /carihp <nomor>" },
+            { id: "/menu", title: "‹ Menu utama", description: "Kembali ke menu awal" }
+        ]
+    },
+    laporan: {
+        judul: "Laporan",
+        intro: "Rekap penjualan dan performa toko.",
+        rows: [
+            { id: "/hari", title: "Ringkasan hari ini", description: "Omzet & pesanan hari ini" },
+            { id: "/minggu", title: "7 hari terakhir", description: "Rekap seminggu" },
+            { id: "/bulan", title: "Bulan berjalan", description: "Rekap bulan ini" },
+            { id: "/terlaris 5", title: "Produk terlaris", description: "Top 5 produk 30 hari" },
+            { id: "/topspender 5", title: "Pembeli teratas", description: "Top 5 pembeli 30 hari" },
+            { id: "/menu", title: "‹ Menu utama", description: "Kembali ke menu awal" }
+        ]
+    },
+    pelanggan: {
+        judul: "Pelanggan",
+        intro: "Statistik dan pencarian pelanggan.",
+        rows: [
+            { id: "/pengguna", title: "Statistik pengguna", description: "Total & pengguna baru" },
+            { id: "/cariuser", title: "Cari pelanggan", description: "Ketik: /cariuser <email/HP>" },
+            { id: "/riwayat", title: "Riwayat pelanggan", description: "Ketik: /riwayat <email/HP>" },
+            { id: "/menu", title: "‹ Menu utama", description: "Kembali ke menu awal" }
+        ]
+    },
+    katalog: {
+        judul: "Katalog & Saldo",
+        intro: "Produk, saldo supplier, promo, dan rating.",
+        rows: [
+            { id: "/produk", title: "Cari produk", description: "Ketik: /produk <kata kunci>" },
+            { id: "/katalog", title: "Ringkasan katalog", description: "Jumlah produk aktif" },
+            { id: "/saldo", title: "Saldo TokoVoucher", description: "Cek saldo supplier" },
+            { id: "/promo", title: "Promo aktif", description: "Voucher berjalan" },
+            { id: "/rating", title: "Rating pelanggan", description: "Ulasan terbaru" },
+            { id: "/menu", title: "‹ Menu utama", description: "Kembali ke menu awal" }
+        ]
+    },
+    sistem: {
+        judul: "Sistem",
+        intro: "Status layanan pendukung toko.",
+        rows: [
+            { id: "/wa", title: "Status gateway WA", description: "Koneksi WhatsApp bot" },
+            { id: "/menu", title: "‹ Menu utama", description: "Kembali ke menu awal" }
+        ]
+    }
+};
+
+function menuInteraktif(grup, bodyOverride) {
+    const intro = String(bodyOverride || "").trim();
+    const sub = MENU_SUBMENU[String(grup || "").toLowerCase().trim()];
+
+    if (sub) {
+        return {
+            header: `NexShop • ${sub.judul}`,
+            body: intro || sub.intro,
+            footer: "Balasan otomatis NexShop",
+            buttonText: "Pilih Aksi",
+            sections: [{ title: sub.judul, rows: sub.rows }],
+            quickReplies: [
+                { id: "/menu", label: "Menu utama" },
+                { id: "/wa", label: "Status WA" }
+            ]
+        };
+    }
+
+    return {
+        header: "NexShop • Admin",
+        body: intro || "Halo Bos! Pilih menu lewat tombol di bawah — tidak perlu ketik ulang. Command manual tetap bisa, contoh /terbaru 5.",
+        footer: "Balasan otomatis NexShop",
+        buttonText: "Buka Menu",
+        sections: [
+            {
+                title: "Populer",
+                rows: [
+                    { id: "/terbaru 5", title: "Pesanan terbaru", description: "5 transaksi terakhir" },
+                    { id: "/pending", title: "Belum selesai", description: "Menunggu & diproses" },
+                    { id: "/hari", title: "Ringkasan hari ini", description: "Omzet & pesanan hari ini" }
+                ]
+            },
+            {
+                title: "Kategori",
+                rows: [
+                    { id: "/menu pesanan", title: "Pesanan lainnya", description: "Status, telat, cari pesanan" },
+                    { id: "/menu laporan", title: "Laporan & omzet", description: "Mingguan, bulanan, terlaris" },
+                    { id: "/menu pelanggan", title: "Pelanggan", description: "Statistik, cari, riwayat" },
+                    { id: "/menu katalog", title: "Katalog & saldo", description: "Produk, saldo, promo, rating" },
+                    { id: "/menu sistem", title: "Sistem", description: "Status gateway WhatsApp" }
+                ]
+            }
+        ],
+        quickReplies: [
+            { id: "/telat", label: "Pesanan telat" },
+            { id: "/wa", label: "Status WA" }
+        ]
+    };
 }
 
 async function jawabTerbaru(arg) {
@@ -733,12 +849,15 @@ async function maybeHandleOwnerCommand(payload) {
     const pemilik = await nomorPemilik();
     if (!pengirim || !pemilik || pengirim !== pemilik) return { handled: false };
 
-    let balasan;
+    let balasan = "";
+    let pakaiMenuKlik = false;
+    let menuGrup = "";
     switch (parsed.perintah) {
         case "menu":
         case "help":
         case "bantuan":
-            balasan = menuTeks();
+            pakaiMenuKlik = true;
+            menuGrup = parsed.arg;
             break;
         case "terbaru":
         case "order":
@@ -824,15 +943,25 @@ async function maybeHandleOwnerCommand(payload) {
             balasan = await jawabWa();
             break;
         default:
-            balasan = `Perintah "/${parsed.perintah}" tidak dikenal.\n\n${menuTeks()}`;
+            pakaiMenuKlik = true;
+            balasan = `Perintah "/${parsed.perintah}" tidak dikenal.`;
     }
 
     try {
-        const hasil = await sendUserSecurityWhatsApp(toFonntePhone(pengirim), balasan.slice(0, 3800));
+        let hasil;
+        if (pakaiMenuKlik) {
+            hasil = await sendWhatsAppInteractive(toFonntePhone(pengirim), menuInteraktif(menuGrup, balasan));
+            if (hasil?.success === false) {
+                console.error("Menu interaktif ditolak gateway:", hasil.reason || hasil.error || "unknown");
+                hasil = await sendUserSecurityWhatsApp(toFonntePhone(pengirim), menuTeks().slice(0, 3800));
+            }
+        } else {
+            hasil = await sendUserSecurityWhatsApp(toFonntePhone(pengirim), balasan.slice(0, 3800));
+        }
         if (hasil?.success === false) {
             console.error("Balasan perintah WA ditolak gateway:", hasil.reason || hasil.error || "unknown");
         }
-        return { handled: true, command: parsed.perintah, replySent: hasil?.success !== false };
+        return { handled: true, command: parsed.perintah, replySent: hasil?.success !== false, interactive: pakaiMenuKlik };
     } catch (error) {
         console.error("Balasan perintah WA gagal:", error.message);
         return { handled: true, command: parsed.perintah, replySent: false };
