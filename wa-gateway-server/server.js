@@ -44,7 +44,13 @@ function apiKeyMatches(candidate) {
 
 function isLoopbackRequest(req) {
     const address = String(req.socket?.remoteAddress || "").replace(/^::ffff:/, "");
-    return address === "127.0.0.1" || address === "::1";
+    if (address !== "127.0.0.1" && address !== "::1") return false;
+    /* Saat gateway berada di host yang sama dengan tunnel (cloudflared),
+       remoteAddress tetap 127.0.0.1 walau request datang dari internet.
+       Tolak juga jika Host bukan loopback, supaya /qr-public dan
+       /internal/configure tidak bisa dijangkau lewat domain publik. */
+    const host = String(req.headers?.host || "").replace(/:\d+$/, "").toLowerCase();
+    return host === "127.0.0.1" || host === "localhost" || host === "::1" || host === "[::1]";
 }
 
 function requireLocalBackend(req, res, next) {
