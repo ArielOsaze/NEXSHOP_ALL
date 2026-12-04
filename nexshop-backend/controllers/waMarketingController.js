@@ -3,11 +3,7 @@
 const crypto = require("crypto");
 const { getWaApiConfig } = require("../config/settings");
 const waMarketing = require("../services/waMarketingService");
-
-function isLoopback(req) {
-    const address = String(req.socket?.remoteAddress || "").replace(/^::ffff:/, "");
-    return address === "127.0.0.1" || address === "::1";
-}
+const { maybeHandleOwnerCommand } = require("../services/waOwnerCommands");
 
 function safeSecretEqual(left, right) {
     const a = Buffer.from(String(left || ""));
@@ -92,17 +88,40 @@ exports.runNow = async (req, res) => {
 };
 
 exports.receiveInbound = async (req, res) => {
-    if (!isLoopback(req) || req.get("X-NexShop-WA-Gateway") !== "loopback") {
-        return res.status(403).json({ success: false, message: "Inbound WhatsApp hanya boleh dari gateway lokal." });
+    // Backend kini bisa berjalan di Vercel sementara gateway di VPS rumah,
+    // jadi pemeriksaan "harus loopback" diganti: header penanda wajib ADA,
+    // dan autentikasi sebenarnya adalah X-WA-Gateway-Key yang nilainya sama
+    // dengan api_keys.waapi_key (rahasia, hanya diketahui gateway & backend).
+    if (req.get("X-NexShop-WA-Gateway") !== "loopback") {
+        return res.status(403).json({ success: false, message: "Inbound WhatsApp hanya boleh dari gateway NexShop." });
     }
+
+    const payload = req.body || {};
+    let command = { handled: false };
     try {
         const { key } = await getWaApiConfig({ fresh: true });
         if (!safeSecretEqual(req.get("X-WA-Gateway-Key"), key)) {
             return res.status(401).json({ success: false, message: "Inbound gateway tidak terautentikasi." });
         }
-        const result = await waMarketing.handleInboundMessage(req.body || {});
-        return res.status(result.accepted ? 202 : 400).json({ success: result.accepted, ...result });
+        command = await maybeHandleOwnerCommand(payload);
     } catch (error) {
+        console.error("WA inbound command error:", error.message);
+    }
+
+    try {
+        const result = await waMarketing.handleInboundMessage(payload);
+        return res.status(result.accepted || command.handled ? 202 : 400).json({
+            success: result.accepted || command.handled,
+            ...result,
+            command: command.handled ? { name: command.command, replySent: command.replySent } : undefined
+        });
+    } catch (error) {
+        // Perintah owner tetap dijawab walau tabel marketing belum dibuat;
+        // kegagalan penyimpanan chat tidak boleh ikut menggagalkan balasan.
+        if (command.handled) {
+            console.error("WA inbound store error (command tetap dijawab):", error.message);
+            return res.status(202).json({ success: true, accepted: false, command: { name: command.command, replySent: command.replySent } });
+        }
         if (isSchemaMissing(error)) return setupRequired(res);
         console.error("WA inbound message error:", error.message);
         return res.status(500).json({ success: false, message: "Gagal menyimpan chat WhatsApp." });
