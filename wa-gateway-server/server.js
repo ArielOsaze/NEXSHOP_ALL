@@ -11,6 +11,11 @@ const { createRuntimeConfigStore, normalizeApiKey } = require("./runtimeConfig")
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || "127.0.0.1";
 const ENV_API_KEY = String(process.env.WA_API_KEY || "").trim(); // kompatibilitas migrasi lama saja
+// Halaman QR hanya boleh dibuka pemilik. Bila password diisi, halaman bisa
+// diakses dari domain tunnel dengan login Basic; bila kosong, halaman tetap
+// terkunci untuk loopback saja (perilaku aman sebelumnya).
+const DASHBOARD_USER = String(process.env.DASHBOARD_USER || "admin").trim();
+const DASHBOARD_PASSWORD = String(process.env.DASHBOARD_PASSWORD || "");
 const MAX_MESSAGE_LENGTH = Number(process.env.MAX_MESSAGE_LENGTH || 4096);
 const INBOUND_WEBHOOK_URL = String(process.env.INBOUND_WEBHOOK_URL || "http://127.0.0.1:3000/api/wa-marketing/inbound").trim();
 const MAX_MEDIA_BYTES = 8 * 1024 * 1024;
@@ -65,6 +70,63 @@ function requireApiKey(req, res, next) {
         return res.status(401).json({ success: false, message: "API key tidak valid." });
     }
     next();
+}
+
+/* Gerbang password halaman QR. Batas percobaan dihitung per IP pengunjung
+   tunnel (CF-Connecting-IP diisi cloudflared, tidak bisa dipalsukan pembeli). */
+const AUTH_WINDOW_MS = 10 * 60 * 1000;
+const AUTH_MAX_FAILURES = 10;
+const authFailures = new Map();
+
+function safeEqual(a, b) {
+    const x = Buffer.from(String(a));
+    const y = Buffer.from(String(b));
+    return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
+function dashboardClientKey(req) {
+    const forwarded = String(req.headers["cf-connecting-ip"] || "").trim();
+    return forwarded || String(req.socket?.remoteAddress || "unknown");
+}
+
+function recordAuthFailure(key) {
+    const now = Date.now();
+    const prev = authFailures.get(key);
+    const withinWindow = prev && now - prev.first < AUTH_WINDOW_MS;
+    const count = (withinWindow ? prev.count : 0) + 1;
+    authFailures.set(key, {
+        first: withinWindow ? prev.first : now,
+        count,
+        until: count >= AUTH_MAX_FAILURES ? now + AUTH_WINDOW_MS : 0
+    });
+}
+
+function requireDashboardAuth(req, res, next) {
+    if (!DASHBOARD_PASSWORD) return requireLocalBackend(req, res, next);
+
+    const key = dashboardClientKey(req);
+    const now = Date.now();
+    const entry = authFailures.get(key);
+    if (entry && entry.until > now) {
+        res.set("Retry-After", String(Math.ceil((entry.until - now) / 1000)));
+        return res.status(429).json({ success: false, message: "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." });
+    }
+
+    const header = String(req.headers.authorization || "");
+    if (header.startsWith("Basic ")) {
+        const decoded = Buffer.from(header.slice(6), "base64").toString("utf8");
+        const idx = decoded.indexOf(":");
+        const user = idx >= 0 ? decoded.slice(0, idx) : "";
+        const pass = idx >= 0 ? decoded.slice(idx + 1) : "";
+        if (safeEqual(user, DASHBOARD_USER) && safeEqual(pass, DASHBOARD_PASSWORD)) {
+            authFailures.delete(key);
+            return next();
+        }
+    }
+
+    recordAuthFailure(key);
+    res.set("WWW-Authenticate", 'Basic realm="NexShop WA Gateway", charset="UTF-8"');
+    return res.status(401).send("Password diperlukan untuk membuka halaman ini.");
 }
 
 function normalizeIndonesianPhone(rawPhone) {
@@ -308,11 +370,16 @@ small{display:block;margin-top:10px;color:#4A5A63;font-size:11.5px}
   muat();setInterval(muat,4000);
 })();
 </script></body></html>`;
-app.get("/qr-public", requireLocalBackend, (req, res) => {
-    res.json({ success: true, waConnected: connectionState === "open", qrImage: latestQrImage, state: connectionState });
+// Liveness publik untuk healthcheck Docker — tanpa data sensitif.
+app.get("/ping", (req, res) => {
+    res.json({ success: true, service: "nexshop-wa-api" });
 });
 
-app.get("/", (req, res) => {
+app.get("/qr-public", requireDashboardAuth, (req, res) => {
+    res.json({ success: true, waConnected: connectionState === "connected", qrImage: latestQrImage, state: connectionState });
+});
+
+app.get("/", requireDashboardAuth, (req, res) => {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.end(HALAMAN_QR);
 });
