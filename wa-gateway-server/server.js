@@ -287,10 +287,24 @@ function extractIncomingType(message) {
 }
 
 async function relayIncomingMessage(message) {
-    const jid = String(message?.key?.remoteJid || "");
-    if (message?.key?.fromMe || !jid.endsWith("@s.whatsapp.net")) return;
-    const phone = jid.slice(0, -"@s.whatsapp.net".length);
-    if (!/^62\d{8,15}$/.test(phone) || !INBOUND_WEBHOOK_URL) return;
+    if (message?.key?.fromMe) return;
+    // Baileys 7 bisa mengalamatkan chat sebagai <lid>@lid; nomor teleponnya
+    // ada di remoteJidAlt. Tanpa fallback ini chat dari pengguna LID hilang
+    // diam-diam (tidak pernah sampai ke backend).
+    const jids = [message?.key?.remoteJid, message?.key?.remoteJidAlt].filter(Boolean).map(String);
+    const pnJid = jids.find((jid) => jid.endsWith("@s.whatsapp.net"));
+    if (!pnJid) {
+        if (jids.some((jid) => jid.endsWith("@lid"))) {
+            logger.warn({ jids }, "Pesan masuk ber-LID tanpa remoteJidAlt — dilewati");
+        }
+        return;
+    }
+    const phone = pnJid.slice(0, -"@s.whatsapp.net".length);
+    if (!/^62\d{8,15}$/.test(phone)) return;
+    if (!INBOUND_WEBHOOK_URL) {
+        logger.warn({ phone }, "INBOUND_WEBHOOK_URL kosong — pesan tidak diteruskan");
+        return;
+    }
     const response = await fetch(INBOUND_WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-NexShop-WA-Gateway": "loopback", "X-WA-Gateway-Key": apiKey },
@@ -304,6 +318,7 @@ async function relayIncomingMessage(message) {
         })
     });
     if (!response.ok) throw new Error(`Backend inbound menolak HTTP ${response.status}`);
+    logger.info({ phone, status: response.status }, "Chat inbound diteruskan");
 }
 
 async function resetSession() {
